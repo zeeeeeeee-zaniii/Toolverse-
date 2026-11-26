@@ -1,0 +1,147 @@
+import type { UnitTableDefinition, UnitTableEntry } from './lengthUnits';
+
+/**
+ * Exact SI decimal and IEC binary data transfer rate factors relative to 1 bit per second.
+ * KB/MB/GB/TB/PB are decimal SI (1 KB = 1000 bytes = 8000 bits).
+ * Kibibit/Mebibit are IEC binary (1 Kibibit = 1024 bits, 1 Mebibit = 1048576 bits).
+ * Zero rounded approximations are used anywhere in this table.
+ */
+export const DATA_TRANSFER_UNITS: readonly UnitTableEntry[] = [
+  {
+    id: 'bit-per-second',
+    slugPart: 'bit-per-second',
+    symbol: 'bps',
+    name: { en: 'bit per Second', ur: 'بٹ فی سیکنڈ' },
+    pluralName: { en: 'bits per Second', ur: 'بٹس فی سیکنڈ' },
+    factorToBase: 1,
+    aliases: ['bit per second', 'bits per second', 'bps', 'bit/s', 'bit s', 'ek bit'],
+  },
+  {
+    id: 'kbit-per-second',
+    slugPart: 'kbit-per-second',
+    symbol: 'Kbps',
+    name: { en: 'Kbit per Second', ur: 'کلوبٹ فی سیکنڈ' },
+    pluralName: { en: 'Kbits per Second', ur: 'کلوبٹس فی سیکنڈ' },
+    factorToBase: 1000,
+    aliases: ['kbit per second', 'kilobit per second', 'kilobits per second', 'kbps', 'kbit/s', 'kilo bit'],
+  },
+  {
+    id: 'mbit-per-second',
+    slugPart: 'mbit-per-second',
+    symbol: 'Mbps',
+    name: { en: 'Mbit per Second', ur: 'میگابٹ فی سیکنڈ' },
+    pluralName: { en: 'Mbits per Second', ur: 'میگابٹس فی سیکنڈ' },
+    factorToBase: 1000000,
+    aliases: ['mbit per second', 'megabit per second', 'megabits per second', 'mbps', 'mbit/s', 'mega bit'],
+  },
+  {
+    id: 'gbit-per-second',
+    slugPart: 'gbit-per-second',
+    symbol: 'Gbps',
+    name: { en: 'Gbit per Second', ur: 'گیگابٹ فی سیکنڈ' },
+    pluralName: { en: 'Gbits per Second', ur: 'گیگابٹس فی سیکنڈ' },
+    factorToBase: 1000000000,
+    aliases: ['gbit per second', 'gigabit per second', 'gigabits per second', 'gbps', 'gbit/s', 'giga bit'],
+  },
+  {
+    id: 'tbit-per-second',
+    slugPart: 'tbit-per-second',
+    symbol: 'Tbps',
+    name: { en: 'Tbit per Second', ur: 'ٹیرابٹ فی سیکنڈ' },
+    pluralName: { en: 'Tbits per Second', ur: 'ٹیرابٹس فی سیکنڈ' },
+    factorToBase: 1000000000000,
+    aliases: ['tbit per second', 'terabit per second', 'terabits per second', 'tbps', 'tbit/s', 'tera bit'],
+  },
+  {
+    id: 'pbit-per-second',
+    slugPart: 'pbit-per-second',
+    symbol: 'Pbps',
+    name: { en: 'Pbit per Second', ur: 'پیٹابٹ فی سیکنڈ' },
+    pluralName: { en: 'Pbits per Second', ur: 'پیٹابٹس فی سیکنڈ' },
+    factorToBase: 1000000000000000,
+    aliases: ['pbit per second', 'petabit per second', 'petabits per second', 'pbps', 'pbit/s', 'peta bit'],
+  },
+  {
+    id: 'byte-per-second',
+    slugPart: 'byte-per-second',
+    symbol: 'B/s',
+    name: { en: 'Byte per Second', ur: 'بائٹ فی سیکنڈ' },
+    pluralName: { en: 'Bytes per Second', ur: 'بائٹس فی سیکنڈ' },
+    factorToBase: 8,
+    aliases: ['byte per second', 'bytes per second', 'b/s', 'bps byte', 'ek byte'],
+  },
+  {
+    id: 'kb-per-second',
+    slugPart: 'kb-per-second',
+    symbol: 'KB/s',
+    name: { en: 'KB per Second', ur: 'کلوبائٹ فی سیکنڈ' },
+    pluralName: { en: 'KB per Second', ur: 'کلوبائٹس فی سیکنڈ' },
+    factorToBase: 8000,
+    aliases: ['kb per second', 'kilobyte per second', 'kilobytes per second', 'kb/s', 'kbps byte'],
+  },
+  {
+    id: 'mb-per-second',
+    slugPart: 'mb-per-second',
+    symbol: 'MB/s',
+    name: { en: 'MB per Second', ur: 'میگابائٹ فی سیکنڈ' },
+    pluralName: { en: 'MB per Second', ur: 'میگابائٹس فی سیکنڈ' },
+    factorToBase: 8000000,
+    aliases: ['mb per second', 'megabyte per second', 'megabytes per second', 'mb/s', 'mega byte'],
+  },
+  {
+    id: 'gb-per-second',
+    slugPart: 'gb-per-second',
+    symbol: 'GB/s',
+    name: { en: 'GB per Second', ur: 'گیگابائٹ فی سیکنڈ' },
+    pluralName: { en: 'GB per Second', ur: 'گیگابائٹس فی سیکنڈ' },
+    factorToBase: 8000000000,
+    aliases: ['gb per second', 'gigabyte per second', 'gigabytes per second', 'gb/s', 'giga byte'],
+  },
+  {
+    id: 'tb-per-second',
+    slugPart: 'tb-per-second',
+    symbol: 'TB/s',
+    name: { en: 'TB per Second', ur: 'ٹیرابائٹ فی سیکنڈ' },
+    pluralName: { en: 'TB per Second', ur: 'ٹیرابائٹس فی سیکنڈ' },
+    factorToBase: 8000000000000,
+    aliases: ['tb per second', 'terabyte per second', 'terabytes per second', 'tb/s', 'tera byte'],
+  },
+  {
+    id: 'pb-per-second',
+    slugPart: 'pb-per-second',
+    symbol: 'PB/s',
+    name: { en: 'PB per Second', ur: 'پیٹابائٹ فی سیکنڈ' },
+    pluralName: { en: 'PB per Second', ur: 'پیٹابائٹس فی سیکنڈ' },
+    factorToBase: 8000000000000000,
+    aliases: ['pb per second', 'petabyte per second', 'petabytes per second', 'pb/s', 'peta byte'],
+  },
+  {
+    id: 'kibibit-per-second',
+    slugPart: 'kibibit-per-second',
+    symbol: 'Kibps',
+    name: { en: 'Kibibit per Second', ur: 'کیبی بٹ فی سیکنڈ' },
+    pluralName: { en: 'Kibibits per Second', ur: 'کیبی بٹس فی سیکنڈ' },
+    factorToBase: 1024,
+    aliases: ['kibibit per second', 'kibibits per second', 'kibps', 'kibit/s', 'binary kilobit'],
+  },
+  {
+    id: 'mebibit-per-second',
+    slugPart: 'mebibit-per-second',
+    symbol: 'Mibps',
+    name: { en: 'Mebibit per Second', ur: 'میبی بٹ فی سیکنڈ' },
+    pluralName: { en: 'Mebibits per Second', ur: 'میبی بٹس فی سیکنڈ' },
+    factorToBase: 1048576,
+    aliases: ['mebibit per second', 'mebibits per second', 'mibps', 'mibit/s', 'binary megabit'],
+  },
+] as const;
+
+export const DATA_TRANSFER_UNIT_TABLE: UnitTableDefinition = {
+  id: 'data-transfer',
+  categorySlug: 'data-transfer',
+  baseUnitId: 'bit-per-second',
+  title: {
+    en: 'Data Transfer Rate Units',
+    ur: 'ڈیٹا ٹرانسفر ریٹ کی اکائیاں',
+  },
+  units: DATA_TRANSFER_UNITS,
+};

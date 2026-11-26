@@ -1,0 +1,270 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    background-color: var(--tv-ground);
+    color: var(--tv-ink);
+    font-family: var(--tv-font-sans);
+    scroll-behavior: smooth;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-size: 1rem;
+    line-height: 1.6;
+    background-color: var(--tv-ground);
+    color: var(--tv-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    max-width: 100%;
+    overflow-x: clip;
+    transition: background-color var(--tv-dur-fast) ease, color var(--tv-dur-fast) ease;
+  }
+
+  /* Visible accessible focus ring using gold accent */
+  *:focus-visible {
+    outline: 2px solid var(--tv-gold-lit);
+    outline-offset: 3px;
+  }
+
+  /* Normal system cursor only */
+  button,
+  [role="button"],
+  a {
+    cursor: pointer;
+  }
+}
+
+/* Per-script typography outside @layer base so Urdu Nastaliq line-height always wins cleanly */
+html[lang="ur"] body {
+  font-family: var(--tv-font-urdu);
+  font-size: 1.04rem;
+  line-height: 2.05;
+  letter-spacing: 0;
+}
+
+html[lang="en"] .tv-display {
+  font-family: var(--tv-font-display);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.tv-hero-title {
+  line-height: 1.05;
+}
+
+html[lang="ur"] .tv-display,
+html[lang="ur"] .tv-hero-title {
+  font-family: var(--tv-font-urdu);
+  letter-spacing: 0;
+  line-height: 1.85;
+  text-transform: none;
+}
+
+.tv-hero-italic {
+  font-family: var(--tv-font-serif-italic);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+html[lang="ur"] .tv-hero-italic {
+  font-family: var(--tv-font-urdu);
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.tv-smallcaps {
+  font-family: var(--tv-font-sans);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+html[lang="ur"] .tv-smallcaps {
+  font-family: var(--tv-font-urdu);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.tv-mono {
+  font-family: var(--tv-font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+.tv-card {
+  background-color: var(--tv-surface-card);
+  border: 1px solid var(--tv-hairline);
+  border-radius: var(--tv-radius-card);
+  box-shadow: var(--tv-shadow-soft);
+}
+
+.tv-stage {
+  background-color: var(--tv-surface);
+  border: 1px solid var(--tv-hairline);
+  border-radius: var(--tv-radius-stage);
+  box-shadow: var(--tv-shadow-soft);
+}
+
+.tv-recess {
+  background-color: var(--tv-surface-lift);
+  border: 1px solid var(--tv-hairline);
+  border-radius: var(--tv-radius-card);
+}
+
+.tv-control {
+  border-radius: var(--tv-radius-control);
+}
+
+/* Toolverse hero banner adaptive photo veil fading cleanly to solid ground at bottom */
+.tv-hero-veil-layer {
+  background: linear-gradient(
+    to bottom,
+    var(--tv-hero-veil) 0%,
+    var(--tv-hero-veil-mid) 56%,
+    var(--tv-ground) 100%
+  );
+}
+
+/* Confident tool card hover lift */
+.tv-tool-card {
+  background-color: var(--tv-surface-card);
+  border: 1px solid var(--tv-hairline);
+  border-radius: var(--tv-radius-card);
+  box-shadow: var(--tv-shadow-soft);
+  transition:
+    transform var(--tv-dur-fast) var(--tv-ease-calm),
+    border-color var(--tv-dur-fast) ease,
+    box-shadow var(--tv-dur-fast) var(--tv-ease-calm);
+}
+
+.tv-tool-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--tv-gold);
+  box-shadow: var(--tv-shadow-lift);
+}
+
+/* Marquee strip: seamless horizontal ticker (always LTR track for smooth continuous flow) */
+@keyframes tv-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.tv-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: tv-marquee-scroll 46s linear infinite;
+}
+
+.tv-marquee-viewport:hover .tv-marquee-track,
+.tv-marquee-viewport:focus-within .tv-marquee-track {
+  animation-play-state: paused;
+}
+
+/* CSS 3D perspective stage for discovery cards (opacity stays visible; transform-only) */
+.tv-tilt-stage {
+  perspective: 950px;
+}
+
+.tv-tilt-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: border-color var(--tv-dur-fast) ease, box-shadow var(--tv-dur-fast) ease;
+}
+
+.tv-tilt-card:hover {
+  border-color: var(--tv-gold);
+}
+
+/* Pure CSS 3D Gold Cube (preserve-3d, zero WebGL, static isometric under reduced motion) */
+.tv-cube-scene {
+  width: 84px;
+  height: 84px;
+  perspective: 720px;
+}
+
+.tv-cube {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(-22deg) rotateY(34deg);
+  will-change: transform;
+}
+
+.tv-cube-face {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--tv-gold);
+  background-color: rgba(182, 139, 58, 0.08);
+  border-radius: 6px;
+  backface-visibility: visible;
+}
+
+.tv-cube-front {
+  transform: translateZ(42px);
+}
+.tv-cube-back {
+  transform: rotateY(180deg) translateZ(42px);
+}
+.tv-cube-right {
+  transform: rotateY(90deg) translateZ(42px);
+}
+.tv-cube-left {
+  transform: rotateY(-90deg) translateZ(42px);
+}
+.tv-cube-top {
+  transform: rotateX(90deg) translateZ(42px);
+}
+.tv-cube-bottom {
+  transform: rotateX(-90deg) translateZ(42px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .tv-tilt-card,
+  .tv-tool-card:hover {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .tv-marquee-track {
+    animation: none !important;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+    transform: none !important;
+  }
+
+  .tv-marquee-duplicate {
+    display: none !important;
+  }
+
+  .tv-cube {
+    transform: rotateX(-22deg) rotateY(34deg) !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

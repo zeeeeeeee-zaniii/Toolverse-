@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-tv-palette="gold-light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Toolverse Editorial Workbench</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Nastaliq+Urdu:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        // Prevent extension error: "TypeError: Cannot set property fetch of #<Window> which has only a getter"
+        try {
+          var originalFetch = window.fetch;
+          var activeFetch = typeof originalFetch === 'function' ? originalFetch.bind(window) : originalFetch;
+          Object.defineProperty(window, 'fetch', {
+            configurable: true,
+            enumerable: true,
+            get: function () {
+              return activeFetch;
+            },
+            set: function (fn) {
+              activeFetch = fn;
+            },
+          });
+        } catch (e1) {
+          try {
+            var proto = Object.getPrototypeOf(window);
+            if (proto) {
+              var protoFetch = proto.fetch || window.fetch;
+              var activeProtoFetch = typeof protoFetch === 'function' ? protoFetch.bind(window) : protoFetch;
+              Object.defineProperty(proto, 'fetch', {
+                configurable: true,
+                enumerable: true,
+                get: function () {
+                  return activeProtoFetch;
+                },
+                set: function (fn) {
+                  activeProtoFetch = fn;
+                },
+              });
+            }
+          } catch (e2) {}
+        }
+
+        // Suppress external extension errors (e.g. requests.js / executors.js) so they do not trigger runtime error overlays
+        window.addEventListener(
+          'error',
+          function (e) {
+            if (!e) return;
+            var msg = e.message || '';
+            var fn = e.filename || '';
+            if (
+              (msg.indexOf('fetch') !== -1 && msg.indexOf('getter') !== -1) ||
+              fn.indexOf('chrome-extension://') !== -1 ||
+              fn.indexOf('moz-extension://') !== -1
+            ) {
+              if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+              if (e.preventDefault) e.preventDefault();
+              return true;
+            }
+          },
+          true
+        );
+
+        try {
+          var root = document.documentElement;
+          var savedTheme = localStorage.getItem('tv-theme');
+          var prefersDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+            root.classList.add('dark');
+          } else {
+            root.classList.remove('dark');
+          }
+          var savedPalette = localStorage.getItem('tv-palette');
+          var validPalettes = ['gold-light', 'burgundy', 'black', 'rose-light'];
+          if (savedPalette && validPalettes.indexOf(savedPalette) !== -1) {
+            root.setAttribute('data-tv-palette', savedPalette);
+          } else {
+            root.setAttribute('data-tv-palette', 'gold-light');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="admin-root"></div>
+    <noscript>
+      <div
+        style="
+          max-width: 680px;
+          margin: 48px auto;
+          padding: 32px;
+          font-family: 'Plus Jakarta Sans', sans-serif;
+          background: #fbf7ec;
+          color: #17120e;
+          border: 1px solid #b68b3a;
+          border-radius: 16px;
+        "
+      >
+        <p style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #731a2f; margin: 0 0 8px;">
+          TOOLVERSE EDITORIAL WORKBENCH · PRIVATE
+        </p>
+        <h1 style="font-size: 28px; margin: 0 0 12px; font-weight: 700;">
+          Sign-in required for Zainab Fatima
+        </h1>
+        <p style="line-height: 1.65; color: #52473b; margin: 0;">
+          Enable scripting in your browser to unlock the private Toolverse editorial workbench.
+        </p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/admin/main.tsx"></script>
+  </body>
+</html>

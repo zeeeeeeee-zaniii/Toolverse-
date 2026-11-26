@@ -1,0 +1,2230 @@
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import type {
+  AdminCategory,
+  AdminLocale,
+  AdminProgressSummary,
+  AdminSettings,
+  AdminTool,
+  AuditEntry,
+  BulkImportReport,
+  BulkImportRowResult,
+  CategoryProgressItem,
+  DeployEvent,
+  LocaleProgressItem,
+  PaginatedToolsResponse,
+  RoleSummary,
+  ToolStatus,
+  ToolTranslation,
+  ToolVersionSnapshot,
+  TranslationStatus,
+} from '../admin/types.ts';
+import {
+  buildEmptyTranslation,
+  normalizeSlug,
+  parseCsvRows,
+  validateToolPayload,
+  type ToolUpsertPayload,
+} from './adminValidation.ts';
+import { discoverServerEngineTools } from './toolDiscovery.ts';
+
+const NOW_BASE = new Date('2026-11-24T12:00:00.000Z').getTime();
+const isoAtOffset = (hoursOffset: number): string =>
+  new Date(NOW_BASE + hoursOffset * 3600 * 1000).toISOString();
+
+const locales: AdminLocale[] = [
+  { code: 'en', endonym: 'English', direction: 'ltr', supportLevel: 'A', wave: 1, isActive: true },
+  { code: 'ur', endonym: 'اردو', direction: 'rtl', supportLevel: 'A', wave: 1, isActive: true },
+  { code: 'ar', endonym: 'العربية', direction: 'rtl', supportLevel: 'B', wave: 2, isActive: true },
+  { code: 'hi', endonym: 'हिन्दी', direction: 'ltr', supportLevel: 'B', wave: 2, isActive: true },
+  { code: 'bn', endonym: 'বাংলা', direction: 'ltr', supportLevel: 'C', wave: 2, isActive: true },
+];
+
+const categories: AdminCategory[] = [
+  {
+    id: 'cat-01',
+    slug: 'writing-text',
+    nameEn: 'Writing & Text',
+    nameUr: 'تحریر اور متن',
+    descriptionEn: 'Measure, inspect, and clean everyday text in any language.',
+    sortOrder: 1,
+    isActive: true,
+  },
+  {
+    id: 'cat-02',
+    slug: 'everyday-math',
+    nameEn: 'Everyday & Math',
+    nameUr: 'روزمرہ اور ریاضی',
+    descriptionEn: 'Quick calculations, date offsets, and unit conversions in your browser.',
+    sortOrder: 2,
+    isActive: true,
+  },
+  {
+    id: 'cat-03',
+    slug: 'image-visuals',
+    nameEn: 'Image & Visuals',
+    nameUr: 'تصاویر اور بصریات',
+    descriptionEn: 'Resize, crop, and convert raster images privately in the browser.',
+    sortOrder: 2,
+    isActive: true,
+  },
+  {
+    id: 'cat-08',
+    slug: 'code-data',
+    nameEn: 'Code & Data',
+    nameUr: 'کوڈ اور ڈیٹا',
+    descriptionEn: 'Format, validate, and compare structured developer text.',
+    sortOrder: 3,
+    isActive: true,
+  },
+  {
+    id: 'cat-19',
+    slug: 'pdf-documents',
+    nameEn: 'PDF & Documents',
+    nameUr: 'پی ڈی ایف اور دستاویزات',
+    descriptionEn: 'Compress, split, and prepare documents without leaving your device.',
+    sortOrder: 4,
+    isActive: true,
+  },
+  {
+    id: 'cat-20',
+    slug: 'converters-formatters',
+    nameEn: 'Converters & Formatters',
+    nameUr: 'کنورٹرز اور فارمیٹرز',
+    descriptionEn: 'Clean multi-format conversions for names, slugs, and units.',
+    sortOrder: 5,
+    isActive: true,
+  },
+  {
+    id: 'cat-length',
+    slug: 'length',
+    nameEn: 'Length Converters',
+    nameUr: 'لمبائی کنورٹرز',
+    descriptionEn: 'Exact data-driven metric, imperial, nautical, and astronomical length converters.',
+    sortOrder: 6,
+    isActive: true,
+  },
+  {
+    id: 'cat-volume',
+    slug: 'volume',
+    nameEn: 'Volume Converters',
+    nameUr: 'حجم کنورٹرز',
+    descriptionEn: 'Exact data-driven metric, US customary, and UK imperial volume converters.',
+    sortOrder: 7,
+    isActive: true,
+  },
+  {
+    id: 'cat-data-transfer',
+    slug: 'data-transfer',
+    nameEn: 'Data Transfer Rate',
+    nameUr: 'ڈیٹا ٹرانسفر ریٹ',
+    descriptionEn: 'Exact data-driven bit, byte, SI decimal, and IEC binary data transfer rate converters.',
+    sortOrder: 8,
+    isActive: true,
+  },
+  {
+    id: 'cat-colour',
+    slug: 'colour',
+    nameEn: 'Colour Converters',
+    nameUr: 'رنگ کنورٹرز',
+    descriptionEn: 'Exact sRGB/D65 mathematical conversions and closest CIELAB swatch matches across 14 colour formats.',
+    sortOrder: 9,
+    isActive: true,
+  },
+  {
+    id: 'cat-angle',
+    slug: 'angle',
+    nameEn: 'Angle Converters',
+    nameUr: 'زاویہ کنورٹرز',
+    descriptionEn: 'Exact data-driven radian, degree, gradian, arcminute, arcsecond, and mil angle converters.',
+    sortOrder: 10,
+    isActive: true,
+  },
+  {
+    id: 'cat-time',
+    slug: 'time',
+    nameEn: 'Time Converters',
+    nameUr: 'وقت کے کنورٹرز',
+    descriptionEn: 'Exact data-driven nanosecond, second, minute, hour, day, week, month, year, decade, and century converters.',
+    sortOrder: 11,
+    isActive: true,
+  },
+];
+
+function isEngineCategoryId(categoryId: string): boolean {
+  return (
+    categoryId === 'cat-length' ||
+    categoryId === 'cat-volume' ||
+    categoryId === 'cat-data-transfer' ||
+    categoryId === 'cat-colour' ||
+    categoryId === 'cat-angle' ||
+    categoryId === 'cat-time'
+  );
+}
+
+function makeTranslation(
+  locale: string,
+  title: string,
+  summary: string,
+  seoTitle: string,
+  seoDescription: string,
+  translationStatus: TranslationStatus,
+  hoursOffset = -6,
+): ToolTranslation {
+  const ts = isoAtOffset(hoursOffset);
+  return {
+    locale,
+    title,
+    summary,
+    seoTitle,
+    seoDescription,
+    h1: title,
+    translationStatus,
+    reviewedBy: translationStatus === 'reviewed' ? 'Zainab Fatima' : null,
+    reviewedAt: translationStatus === 'reviewed' ? ts : null,
+    updatedAt: ts,
+  };
+}
+
+function makeSeedTool(params: {
+  id: string;
+  slug: string;
+  categoryId: string;
+  primarySubcategory: string;
+  status: ToolStatus;
+  processingMode: 'browser' | 'server';
+  scheduledAt?: string | null;
+  publishedAt?: string | null;
+  tags: string[];
+  supportedLanguages: string[];
+  accepts: string;
+  produces: string;
+  fields: AdminTool['ioSchema']['fields'];
+  translations: Record<string, ToolTranslation>;
+  hoursAgo: number;
+}): AdminTool {
+  const cat = categories.find((c) => c.id === params.categoryId)!;
+  const canonicalPath = `${cat.slug}/${params.slug}`;
+  const updatedAt = isoAtOffset(params.hoursAgo);
+  const fullTranslations: Record<string, ToolTranslation> = {};
+  for (const loc of locales) {
+    fullTranslations[loc.code] =
+      params.translations[loc.code] ?? buildEmptyTranslation(loc.code);
+  }
+  const baseState: ToolVersionSnapshot['state'] = {
+    slug: params.slug,
+    categoryId: params.categoryId,
+    primarySubcategory: params.primarySubcategory,
+    canonicalPath,
+    status: params.status,
+    processingMode: params.processingMode,
+    scheduledAt: params.scheduledAt ?? null,
+    tags: params.tags,
+    supportedLanguages: params.supportedLanguages,
+    ioSchema: {
+      accepts: params.accepts,
+      produces: params.produces,
+      fields: params.fields,
+    },
+    translations: JSON.parse(JSON.stringify(fullTranslations)) as Record<string, ToolTranslation>,
+  };
+
+  return {
+    id: params.id,
+    slug: params.slug,
+    categoryId: params.categoryId,
+    primarySubcategory: params.primarySubcategory,
+    canonicalPath,
+    status: params.status,
+    processingMode: params.processingMode,
+    scheduledAt: params.scheduledAt ?? null,
+    publishedAt: params.publishedAt ?? null,
+    currentVersion: 2,
+    tags: params.tags,
+    supportedLanguages: params.supportedLanguages,
+    ioSchema: baseState.ioSchema,
+    translations: fullTranslations,
+    versions: [
+      {
+        version: 1,
+        createdAt: isoAtOffset(params.hoursAgo - 24),
+        createdBy: 'Zainab Fatima',
+        changeNote: 'Initial test fixture draft created',
+        state: {
+          ...JSON.parse(JSON.stringify(baseState)),
+          status: 'draft',
+        },
+      },
+      {
+        version: 2,
+        createdAt: updatedAt,
+        createdBy: 'Zainab Fatima',
+        changeNote: 'Validated input/output contract and bilingual metadata',
+        state: JSON.parse(JSON.stringify(baseState)),
+      },
+    ],
+    updatedAt,
+    updatedBy: 'Zainab Fatima',
+  };
+}
+
+// Isolated TEST tool definitions (Phase 2 verification fixtures only; public homepage stays untouched)
+const tools: AdminTool[] = [
+  makeSeedTool({
+    id: 'tool-test-001',
+    slug: 'word-counter',
+    categoryId: 'cat-01',
+    primarySubcategory: 'Word & Text Metrics',
+    status: 'published',
+    processingMode: 'browser',
+    publishedAt: isoAtOffset(-48),
+    tags: [
+      'word',
+      'words',
+      'count words',
+      'character',
+      'characters',
+      'alfaz ginti',
+      'alfaz',
+      'ginti',
+      '.txt',
+      '.md',
+      'markdown',
+      'plain text',
+      'utf-8',
+      'reading time',
+      'urdu',
+      'writing',
+    ],
+    supportedLanguages: ['en', 'ur', 'ar'],
+    accepts: 'Plain text, Markdown (.md), or .txt file',
+    produces: 'Live word, character, sentence, byte, and reading-time metrics',
+    fields: [
+      { name: 'strip_whitespace', label: 'Exclude spaces in secondary count', kind: 'boolean', required: false },
+      { name: 'reading_wpm', label: 'Reading speed (WPM)', kind: 'number', required: true },
+    ],
+    translations: {
+      en: makeTranslation(
+        'en',
+        'Combined Word & Character Counter',
+        'Count words, characters with or without spaces, sentences, paragraphs, reading time, and UTF-8 bytes in real time.',
+        'Combined Word & Character Counter — Free Zero-Upload Tool',
+        'Count words and characters across English and Urdu with zero uploads and instant browser-side metrics.',
+        'reviewed',
+        -48,
+      ),
+      ur: makeTranslation(
+        'ur',
+        'لفظ اور حرف شمار کنندہ',
+        'الفاظ، حروف (فاصلے سمیت اور بغیر)، جملے، پیراگراف، مطالعہ کا وقت اور متن کا حجم فوری گنیں۔',
+        'لفظ اور حرف شمار کنندہ — ToolVerse',
+        'انگریزی اور اردو متن کے الفاظ، حروف اور جملے بغیر کسی فائل اپ لوڈ کے گنیں۔',
+        'reviewed',
+        -36,
+      ),
+      ar: makeTranslation(
+        'ar',
+        'عداد الكلمات والأحرف',
+        'احسب الكلمات والأحرف والجمل وزمن القراءة مباشرة داخل المتصفح.',
+        'عداد الكلمات والأحرف — مجاني بدون رفع ملفات',
+        'أداة مجانية لحساب الكلمات والأحرف بدقة داخل المتصفح دون رفع أي بيانات.',
+        'translated',
+        -20,
+      ),
+      hi: makeTranslation(
+        'hi',
+        'शब्द और अक्षर गणक',
+        'ब्राउज़र के भीतर शब्द, अक्षर और पढ़ने का समय तुरंत गिनें।',
+        'शब्द और अक्षर गणक — टूलवर्स',
+        'बिना किसी अपलोड के शब्दों और अक्षरों की गिनती करें।',
+        'draft',
+        -12,
+      ),
+    },
+    hoursAgo: -12,
+  }),
+  makeSeedTool({
+    id: 'tool-test-011',
+    slug: 'case-converter',
+    categoryId: 'cat-01',
+    primarySubcategory: 'Casing & Slugs',
+    status: 'published',
+    processingMode: 'browser',
+    publishedAt: isoAtOffset(-40),
+    tags: ['case', 'uppercase', 'lowercase', 'title case', 'slug', 'kebab-case', 'snake_case', 'camelCase', 'chotay harf', 'baray harf'],
+    supportedLanguages: ['en', 'ur'],
+    accepts: 'Plain text heading or sentence',
+    produces: 'Instant conversions for uppercase, lowercase, title case, camelCase, snake_case, kebab-case, and URL slugs',
+    fields: [],
+    translations: {
+      en: makeTranslation(
+        'en',
+        'Text Case Converter & Slug Formatter',
+        'Convert text between UPPERCASE, lowercase, Title Case, camelCase, snake_case, kebab-case, and clean URL slugs instantly.',
+        'Text Case Converter & Slug Formatter — ToolVerse',
+        'Convert text casing and format clean URL slugs right inside your browser.',
+        'reviewed',
+        -40,
+      ),
+      ur: makeTranslation(
+        'ur',
+        'حروف کی ترتیب اور سلیگ کنورٹر',
+        'متن کو بڑے، چھوٹے، ٹائٹل کیس یا سلیگ فارمیٹ میں فوری تبدیل کریں۔',
+        'حروف کی ترتیب اور سلیگ کنورٹر — ToolVerse',
+        'انگریزی اور اردو تحریر کے حروف کی ترتیب اور سلیگ فارمیٹ تبدیل کریں۔',
+        'reviewed',
+        -30,
+      ),
+    },
+    hoursAgo: -10,
+  }),
+  makeSeedTool({
+    id: 'tool-test-012',
+    slug: 'text-cleaner',
+    categoryId: 'cat-01',
+    primarySubcategory: 'Text Cleaning',
+    status: 'published',
+    processingMode: 'browser',
+    publishedAt: isoAtOffset(-38),
+    tags: ['clean text', 'remove spaces', 'whitespace', 'strip lines', 'duplicate lines', 'matn saaf', 'faslay khatam'],
+    supportedLanguages: ['en', 'ur'],
+    accepts: 'Raw unformatted text with extra spacing or breaks',
+    produces: 'Cleaned text with trimmed lines and collapsed whitespace',
+    fields: [],
+    translations: {
+      en: makeTranslation(
+        'en',
+        'Text Cleaner & Whitespace Remover',
+        'Remove extra spaces, duplicate line breaks, trailing whitespace, and unwanted punctuation in real time.',
+        'Text Cleaner & Whitespace Remover — ToolVerse',
+        'Clean raw text and remove redundant whitespace instantly in your browser.',
+        'reviewed',
+        -38,
+      ),
+      ur: makeTranslation(
+        'ur',
+        'متن صاف کرنے والا اور اضافی فاصلے ہٹانے والا',
+        'اضافی فاصلے، خالی سطریں اور فالتو علامات فوری طور پر صاف کریں۔',
+        'متن صاف کرنے والا — ToolVerse',
+        'اپنے براؤزر میں متن کے اضافی فاصلے اور بے قاعدگی صاف کریں۔',
+        'reviewed',
+        -28,
+      ),
+    },
+    hoursAgo: -9,
+  }),
+  makeSeedTool({
+    id: 'tool-test-013',
+    slug: 'text-diff-checker',
+    categoryId: 'cat-01',
+    primarySubcategory: 'Text Comparison',
+    status: 'published',
+    processingMode: 'browser',
+    publishedAt: isoAtOffset(-35),
+    tags: ['diff', 'compare text', 'text diff', 'changes', 'text comparison', 'farq', 'mawazna'],
+    supportedLanguages: ['en', 'ur'],
+    accepts: 'Two text inputs (Original and Modified)',
+    produces: 'Side-by-side or line-by-line diff comparison with additions and deletions highlighted',
+    fields: [],
+    translations: {
+      en: makeTranslation(
+        'en',
+        'Side-by-Side Text Diff & Comparison',
+        'Compare two blocks of text side-by-side or line-by-line to instantly spot additions, deletions, and differences.',
+        'Side-by-Side Text Diff & Comparison — ToolVerse',
+        'Compare text versions locally in your browser with clear diff highlighting.',
+        'reviewed',
+        -35,
+      ),
+      ur: makeTranslation(
+        'ur',
+        'متن کا موازنہ اور فرق جانچنے والا',
+        'دو مختلف متون کا آپس میں موازنہ کریں اور تبدیلیاں نمایاں دیکھیں۔',
+        'متن کا موازنہ اور فرق — ToolVerse',
+        'براؤزر میں دو تحریروں کا فرق اور موازنہ فوری جانچیں۔',
+        'reviewed',
+        -25,
+      ),
+    },
+    hoursAgo: -8,
+  }),
+  makeSeedTool({
+    id: 'tool-test-002',
+    slug: 'json-formatter',
+    categoryId: 'cat-08',
+    primarySubcategory: 'JSON Utilities',
+    status: 'published',
+    processingMode: 'browser',
+    publishedAt: isoAtOffset(-65),
+    tags: ['json', 'formatter', 'validator', 'pretty', 'minify', 'json check'],
+    supportedLanguages: ['en', 'ur'],
+    accepts: 'Raw JSON string',
+    produces: 'Formatted or minified JSON with syntax diagnostics',
+    fields: [],
+    translations: {
+      en: makeTranslation(
+        'en',
+        'JSON Formatter & Validator',
+        'Inspect, format, and validate structured JSON text locally in your browser with zero server uploads.',
+        'JSON Formatter & Validator — ToolVerse',
+        'Format and validate JSON cleanly in your browser with line diagnostics.',
+        'reviewed',
+        -65,
+      ),
+      ur: makeTranslation(
+        'ur',
+        'جے سون فارمیٹر اور جانچ کار',
+        'اپنے براؤزر میں ساختہ متن کو صاف کریں اور املائی غلطیاں فوراً شناخت کریں۔',
+        'جے سون فارمیٹر — ToolVerse',
+        'براؤزر میں محفوظ طریقے سے ڈیٹا کو ترتیب دیں اور غلطیاں تلاش کریں۔',
+        'reviewed',
+        -55,
+      ),
+    },
+    hoursAgo: -22,
+  }),
+  makeSeedTool({
+    id: 'tool-test-042',
+    slug: 'base64-encoder',
+    categoryId: 'cat-08',
+    primarySubcategory: 'Base64 Coding',
+    status: 'published',
+    processingMode: 'browser',
+    publishedAt: isoAtOffset(-62),
+    tags: ['base64', 'encode', 'decode', 'base64 code', 'base64 decode'],
+    supportedLanguages: ['en', 'ur'],
+    accepts: 'Plain text or Base64 string',
+    produces: 'Base64 encoded string or decoded plain text',
+    fields: [],
+    translations: {
+      en: makeTranslation(
+        'en',
+        'Base64 Encoder & Decoder',
+        'Encode text to Base64 or decode Base64 strings locally in your browser with zero server uploads.',
+        'Base64 Encoder & Decoder — ToolVerse',
+        'Encode and decode Base64 strings privately in your browser.',
+        'reviewed',
+        -62,
+      ),
+      ur: makeTranslation(
+        'ur',
+        'بیس 64 انکوڈر اور ڈیکوڈر',
+        'متن کو بیس 64 میں انکوڈ کریں یا ڈیکوڈ کریں، بغیر کسی سرور اپ لوڈ کے۔',
+        'بیس 64 انکوڈر — ToolVerse',
+        'براؤزر میں بیس 64 انکوڈنگ اور ڈیکوڈنگ کریں۔',
+        'reviewed',
+        -52,
+      ),
+    },
+    hoursAgo: -21,
+  }),
+  makeSeedTool({
+    id: 'tool-test-043',
+    slug: 'uuid-generator',
+    categoryId: 'cat-08',
+    primarySubcategory: 'UUID Generation',
+    status: 'published',
+    processingMode: 'browser',
+    publishedAt: isoAtOffset(-59),
+    tags: ['uuid', 'uuidv4', 'guid', 'uuid generator', 'random id'],
+    supportedLanguages: ['en', 'ur'],
+    accepts: 'Batch count selection',
+    produces: 'Batch of random cryptographic UUID v4 identifiers',
+    fields: [],
+    translations: {
+      en: makeTranslation(
+        'en',
+        'UUID v4 Generator',
+        'Generate random UUID v4 identifiers locally in your browser with zero server calls.',
+        'UUID v4 Generator — ToolVerse',
+        'Generate secure random UUID v4 strings instantly.',
+        'reviewed',
+        -59,
+      ),
+      ur: makeTranslation(
+        'ur',
+        'UUID v4 جنریٹر',
+        'براؤزر میں محفوظ اور بے ترتیب UUID v4 شناختی نمبر تیار کریں۔',
+        'UUID v4 جنریٹر — ToolVerse',
+        'فوری طور پر رینڈم UUID v4 تیار کریں۔',
+        'reviewed',
+        -49,
+      ),
+    },
+    hoursAgo: -20,
+  }),
+  makeSeedTool({
+    id: 'tool-test-051',
+    slug: 'calculator',
+    categoryId: 'cat-02',
+    primarySubcategory: 'Everyday Arithmetic',
+    status: 'published',
+    processingMode: 'browser',
+    publishedAt: isoAtOffset(-65),
+    tags: ['calculator', 'calc', 'standard calculator', 'percentage calculator', 'hisab kitab', 'kalkuleta'],
+    supportedLanguages: ['en', 'ur'],
+    accepts: 'Arithmetic expression or percentage values',
+    produces: 'Calculation result and step-by-step percentage breakdown',
+    fields: [],
+    translations: {
+      en: makeTranslation(
+        'en',
+        'Calculator (Standard & Percentage)',
+        'Perform standard arithmetic calculations and determine percentage values, proportions, and percentage changes locally.',
+        'Online Calculator & Percentage Tool — ToolVerse',
+        'Free browser-based standard calculator and percentage increase/decrease utility.',
+        'reviewed',
+        -65,
+      ),
+      ur: makeTranslation(
+        'ur',
+        'کیلکولیٹر اور فیصد حساب کار',
+        'معیاری ریاضی کے حسابات اور فیصد کی تبدیلیاں براؤزر میں فوری حل کریں۔',
+        'کیلکولیٹر اور فیصد ٹول — ToolVerse',
+        'براؤزر میں مفت معیاری کیلکولیٹر اور فیصد کا حساب۔',
+        'reviewed',
+        -55,
+      ),
+    },
+    hoursAgo: -22,
+  }),
+  makeSeedTool({
+    id: 'tool-test-052',
+    slug: 'date-calculator',
+    categoryId: 'cat-02',
+    primarySubcategory: 'Date Calculations',
+    status: 'published',
+    processingMode: 'browser',
+    publishedAt: isoAtOffset(-64),
+    tags: ['date calculator', 'days between dates', 'date diff', 'add days', 'subtract days', 'workdays', 'tarikh hisab', 'dino ka farq'],
+    supportedLanguages: ['en', 'ur'],
+    accepts: 'Two dates or a base date with an offset count',
+    produces: 'Total days, weeks, business days, or target calendar date',
+    fields: [],
+    translations: {
+      en: makeTranslation(
+        'en',
+        'Date Calculator & Duration Counter',
+        'Calculate exact days between two dates, business days vs weekend breakdown, or add and subtract days from any date.',
+        'Date Calculator — Days Between Dates & Date Math — ToolVerse',
+        'Calculate days between dates and add or subtract days locally in your browser.',
+        'reviewed',
+        -64,
+      ),
+      ur: makeTranslation(
+        'ur',
+        'تاریخ اور دنوں کا کیلکولیٹر',
+        'دو تاریخوں کے درمیان کل دن معلوم کریں یا کسی تاریخ میں دن جمع یا منہا کریں۔',
+        'تاریخ اور دنوں کا کیلکولیٹر — ToolVerse',
+        'براؤزر میں تاریخوں کے درمیان دن اور مدت کا حساب لگائیں۔',
+        'reviewed',
+        -54,
+      ),
+    },
+    hoursAgo: -22,
+  }),
+  makeSeedTool({
+    id: 'tool-test-053',
+    slug: 'unit-converter',
+    categoryId: 'cat-02',
+    primarySubcategory: 'Unit Conversion',
+    status: 'published',
+    processingMode: 'browser',
+    publishedAt: isoAtOffset(-63),
+    tags: ['unit converter', 'convert length', 'weight converter', 'temperature converter', 'unit tabdili', 'wazan', 'lambai'],
+    supportedLanguages: ['en', 'ur'],
+    accepts: 'Input measurement with source and target units',
+    produces: 'Converted measurement value with mathematical formula reference',
+    fields: [],
+    translations: {
+      en: makeTranslation(
+        'en',
+        'Unit Converter (Length, Weight, Temperature)',
+        'Convert measurements across length, weight, and temperature instantly in your browser with zero server uploads.',
+        'Unit Converter — Length, Weight & Temperature — ToolVerse',
+        'Fast, private browser unit conversion for meters, feet, kilograms, pounds, Celsius, Fahrenheit and more.',
+        'reviewed',
+        -63,
+      ),
+      ur: makeTranslation(
+        'ur',
+        'یونٹ کنورٹر (پیمائشوں کی تبدیلی)',
+        'لمبائی، وزن اور درجہ حرارت کی پیمائشیں مقامی طور پر براؤزر میں تبدیل کریں۔',
+        'یونٹ کنورٹر — ToolVerse',
+        'براؤزر میں لمبائی، وزن اور درجہ حرارت کے یونٹس تبدیل کریں۔',
+        'reviewed',
+        -53,
+      ),
+    },
+    hoursAgo: -21,
+  }),
+  makeSeedTool({
+    id: 'tool-test-031',
+    slug: 'pdf-merger',
+    categoryId: 'cat-19',
+    primarySubcategory: 'PDF Merging',
+    status: 'published',
+    processingMode: 'browser',
+    publishedAt: isoAtOffset(-60),
+    tags: ['pdf merger', 'combine pdf', 'join pdf', 'pdf jorna', 'milana'],
+    supportedLanguages: ['en', 'ur'],
+    accepts: 'Multiple PDF or document files',
+    produces: 'Single merged PDF file generated locally with zero uploads',
+    fields: [],
+    translations: {
+      en: makeTranslation(
+        'en',
+        'Browser PDF Merger',
+        'Combine multiple PDF or document files into a single merged PDF locally with zero uploads.',
+        'Browser PDF Merger — ToolVerse',
+        'Merge PDF documents securely inside your browser without uploading files.',
+        'reviewed',
+        -60,
+      ),
+      ur: makeTranslation(
+        'ur',
+        'پی ڈی ایف مرجر (ضم کرنے والا)',
+        'متعدد پی ڈی ایف فائلوں کو ایک دستاویز میں براؤزر کے اندر ضم کریں۔',
+        'پی ڈی ایف مرجر — ToolVerse',
+        'براؤزر میں محفوظ طریقے سے پی ڈی ایف فائلیں آپس میں جوڑیں۔',
+        'reviewed',
+        -50,
+      ),
+    },
+    hoursAgo: -20,
+  }),
+  makeSeedTool({
+    id: 'tool-test-032',
+    slug: 'pdf-splitter',
+    categoryId: 'cat-19',
+    primarySubcategory: 'PDF Splitting',
+    status: 'published',
+    processingMode: 'browser',
+    publishedAt: isoAtOffset(-58),
+    tags: ['pdf splitter', 'split pdf', 'extract pages', 'pdf alag karna'],
+    supportedLanguages: ['en', 'ur'],
+    accepts: 'Single PDF document',
+    produces: 'Extracted PDF pages or ranges generated locally',
+    fields: [],
+    translations: {
+      en: makeTranslation(
+        'en',
+        'Browser PDF Splitter',
+        'Split PDF pages or extract specific page ranges locally in your browser with zero uploads.',
+        'Browser PDF Splitter — ToolVerse',
+        'Extract and split PDF pages privately on your device.',
+        'reviewed',
+        -58,
+      ),
+      ur: makeTranslation(
+        'ur',
+        'براؤزر پی ڈی ایف اسپلٹر',
+        'پی ڈی ایف کے صفحات کو الگ کریں یا مخصوص صفحات نکالیں۔',
+        'براؤزر پی ڈی ایف اسپلٹر — ToolVerse',
+        'براؤزر میں پی ڈی ایف کے صفحات علیحدہ کریں۔',
+        'reviewed',
+        -48,
+      ),
+    },
+    hoursAgo: -19,
+  }),
+  makeSeedTool({
+    id: 'tool-test-033',
+    slug: 'pdf-to-image',
+    categoryId: 'cat-19',
+    primarySubcategory: 'PDF Rendering',
+    status: 'published',
+    processingMode: 'browser',
+    publishedAt: isoAtOffset(-55),
+    tags: ['pdf to image', 'convert pdf to png', 'pdf tasveer', 'render pdf'],
+    supportedLanguages: ['en', 'ur'],
+    accepts: 'Single PDF document',
+    produces: 'High-resolution PNG/JPG images rendered from PDF pages',
+    fields: [],
+    translations: {
+      en: makeTranslation(
+        'en',
+        'Browser PDF to Image Converter',
+        'Convert PDF pages into high-resolution PNG images locally in your browser.',
+        'Browser PDF to Image Converter — ToolVerse',
+        'Render PDF pages as crisp images directly inside your browser.',
+        'reviewed',
+        -55,
+      ),
+      ur: makeTranslation(
+        'ur',
+        'پی ڈی ایف سے تصویر کنورٹر',
+        'پی ڈی ایف کے صفحات کو پی این جی تصاویر میں تبدیل کریں۔',
+        'پی ڈی ایف سے تصویر کنورٹر — ToolVerse',
+        'براؤزر میں پی ڈی ایف صفحات کو تصاویر میں بدلیں۔',
+        'reviewed',
+        -45,
+      ),
+    },
+    hoursAgo: -18,
+  }),
+  makeSeedTool({
+    id: 'tool-test-034',
+    slug: 'image-to-pdf',
+    categoryId: 'cat-19',
+    primarySubcategory: 'Image to PDF Generation',
+    status: 'published',
+    processingMode: 'browser',
+    publishedAt: isoAtOffset(-52),
+    tags: ['image to pdf', 'convert photos to pdf', 'tasveer se pdf'],
+    supportedLanguages: ['en', 'ur'],
+    accepts: 'Multiple PNG, JPEG, or WebP images',
+    produces: 'Structured PDF document containing source images',
+    fields: [],
+    translations: {
+      en: makeTranslation(
+        'en',
+        'Browser Image to PDF Converter',
+        'Convert JPG, PNG, or WebP images into a structured PDF document locally with zero uploads.',
+        'Browser Image to PDF Converter — ToolVerse',
+        'Create professional PDF documents from photos and scans directly in your browser.',
+        'reviewed',
+        -52,
+      ),
+      ur: makeTranslation(
+        'ur',
+        'تصویر سے پی ڈی ایف کنورٹر',
+        'تصاویر کو ایک منظم پی ڈی ایف دستاویز میں تبدیل کریں۔',
+        'تصویر سے پی ڈی ایف کنورٹر — ToolVerse',
+        'براؤزر میں تصاویر سے پی ڈی ایف فائل بنائیں۔',
+        'reviewed',
+        -42,
+      ),
+    },
+    hoursAgo: -17,
+  }),
+  makeSeedTool({
+    id: 'tool-test-021',
+    slug: 'image-compressor',
+    categoryId: 'cat-03',
+    primarySubcategory: 'Image Compression',
+    status: 'published',
+    processingMode: 'browser',
+    publishedAt: isoAtOffset(-50),
+    tags: ['image', 'compress', 'jpg', 'png', 'webp', 'tasveer compress', 'chota karna'],
+    supportedLanguages: ['en', 'ur'],
+    accepts: 'PNG, JPEG, or WebP image file',
+    produces: 'Locally compressed image file with reduced file size and zero uploads',
+    fields: [
+      { name: 'quality', label: 'Compression quality percentage', kind: 'number', required: true },
+    ],
+    translations: {
+      en: makeTranslation(
+        'en',
+        'Browser Image Compressor',
+        'Compress JPEG, PNG, and WebP images locally in your browser with adjustable quality and zero uploads.',
+        'Browser Image Compressor — ToolVerse',
+        'Shrink image file size directly in your browser without uploading private photos.',
+        'reviewed',
+        -50,
+      ),
+      ur: makeTranslation(
+        'ur',
+        'براؤزر امیج کمپریسر',
+        'براؤزر میں جے پی جی، پی این جی اور ویب پی تصویر کا حجم بغیر اپ لوڈ کے کم کریں۔',
+        'براؤزر امیج کمپریسر — ToolVerse',
+        'تصویر کا حجم محفوظ طریقے سے براؤزر کے اندر کم کریں۔',
+        'reviewed',
+        -40,
+      ),
+    },
+    hoursAgo: -15,
+  }),
+  makeSeedTool({
+    id: 'tool-test-022',
+    slug: 'image-resizer',
+    categoryId: 'cat-03',
+    primarySubcategory: 'Image Resize & Export',
+    status: 'published',
+    processingMode: 'browser',
+    publishedAt: isoAtOffset(-45),
+    tags: ['image', 'resize', 'dimensions', 'width', 'height', 'tasveer resize', 'paimaish'],
+    supportedLanguages: ['en', 'ur'],
+    accepts: 'PNG, JPEG, or WebP image file',
+    produces: 'Resized image file with custom pixel dimensions and locked aspect ratio',
+    fields: [
+      { name: 'target_width', label: 'Target width in pixels', kind: 'number', required: true },
+    ],
+    translations: {
+      en: makeTranslation(
+        'en',
+        'Browser Image Resizer & Dimension Adjuster',
+        'Resize photos and illustrations by exact pixel dimensions locally in your browser.',
+        'Browser Image Resizer & Dimension Adjuster — ToolVerse',
+        'Change image width and height privately in your browser with zero file uploads.',
+        'reviewed',
+        -45,
+      ),
+      ur: makeTranslation(
+        'ur',
+        'براؤزر امیج ری سائزر',
+        'تصویر کی چوڑائی اور اونچائی پکسلز میں تبدیل کریں، بغیر کسی سرور اپ لوڈ کے۔',
+        'براؤزر امیج ری سائزر — ToolVerse',
+        'براؤزر میں تصاویر کا سائز اور ابعاد درست کریں۔',
+        'reviewed',
+        -35,
+      ),
+    },
+    hoursAgo: -14,
+  }),
+  makeSeedTool({
+    id: 'tool-test-023',
+    slug: 'image-format-converter',
+    categoryId: 'cat-03',
+    primarySubcategory: 'Image Format Conversion',
+    status: 'published',
+    processingMode: 'browser',
+    publishedAt: isoAtOffset(-42),
+    tags: ['image converter', 'webp', 'png', 'jpeg', 'convert format', 'format badalna'],
+    supportedLanguages: ['en', 'ur'],
+    accepts: 'PNG, JPEG, or WebP image file',
+    produces: 'Converted image file in PNG, JPEG, or WebP format',
+    fields: [],
+    translations: {
+      en: makeTranslation(
+        'en',
+        'Browser Image Format Converter',
+        'Convert image formats between PNG, JPEG, and WebP instantly inside your browser.',
+        'Browser Image Format Converter — ToolVerse',
+        'Switch image formats between WebP, PNG, and JPEG locally with zero uploads.',
+        'reviewed',
+        -42,
+      ),
+      ur: makeTranslation(
+        'ur',
+        'براؤزر امیج فارمیٹ کنورٹر',
+        'تصاویر کے فارمیٹ کو پی این جی، جے پی جی اور ویب پی میں فوری تبدیل کریں۔',
+        'براؤزر امیج فارمیٹ کنورٹر — ToolVerse',
+        'تصویر کا فارمیٹ براؤزر کے اندر تبدیل کریں۔',
+        'reviewed',
+        -32,
+      ),
+    },
+    hoursAgo: -13,
+  }),
+  makeSeedTool({
+    id: 'tool-test-005',
+    slug: 'case-slug-converter',
+    categoryId: 'cat-20',
+    primarySubcategory: 'Slug & Case Utilities',
+    status: 'draft',
+    processingMode: 'browser',
+    scheduledAt: isoAtOffset(48),
+    tags: ['slug', 'case', 'kebab', 'title-case'],
+    supportedLanguages: ['en'],
+    accepts: 'Text lines or headings',
+    produces: 'URL-safe slugs, camelCase, snake_case, and Title Case strings',
+    fields: [
+      { name: 'target_case', label: 'Target case style', kind: 'select', required: true },
+      { name: 'preserve_unicode', label: 'Keep transliterated characters', kind: 'boolean', required: false },
+    ],
+    translations: {
+      en: makeTranslation(
+        'en',
+        'Case & Slug Converter',
+        'Convert headings and filenames between clean URL slugs, Title Case, and snake case instantly.',
+        'Case & Slug Converter — Clean Formatting Utility',
+        'Convert text into URL slugs and clean casing formats privately in the browser.',
+        'translated',
+        -15,
+      ),
+    },
+    hoursAgo: -4,
+  }),
+  makeSeedTool({
+    id: 'tool-test-006',
+    slug: 'urdu-roman-transliteration-pad',
+    categoryId: 'cat-01',
+    primarySubcategory: 'Multilingual Writing Aids',
+    status: 'review',
+    processingMode: 'browser',
+    tags: ['urdu', 'roman-urdu', 'transliteration', 'rtl'],
+    supportedLanguages: ['en', 'ur'],
+    accepts: 'Roman Urdu or Urdu script text',
+    produces: 'Cleaned Nastaliq-ready Urdu draft with punctuation spacing',
+    fields: [
+      { name: 'normalize_punctuation', label: 'Apply Urdu dash and question mark rules', kind: 'boolean', required: false },
+    ],
+    translations: {
+      en: makeTranslation(
+        'en',
+        'Urdu & Roman Script Normalizer',
+        'Clean spacing, punctuation marks, and directional isolation for mixed English and Urdu drafts.',
+        'Urdu & Roman Script Normalizer — Clean RTL Text',
+        'Format mixed Urdu and English drafts cleanly with right-to-left punctuation spacing.',
+        'reviewed',
+        -9,
+      ),
+      ur: makeTranslation(
+        'ur',
+        'اردو اور رومن متن ترتیب کار',
+        'انگریزی اور اردو مخلوط تحریر میں وقفوں اور علامات کو درست کریں۔',
+        'اردو متن ترتیب کار — ٹول ورس',
+        'اردو تحریر کی ترتیب اور رموزِ اوقاف کو براؤزر میں درست کریں۔',
+        'reviewed',
+        -7,
+      ),
+    },
+    hoursAgo: -2,
+  }),
+];
+
+const auditLog: AuditEntry[] = [
+  {
+    id: 'aud-seed-001',
+    toolId: 'tool-test-001',
+    actor: 'Zainab Fatima',
+    action: 'tool.published',
+    before: { status: 'review' },
+    after: { status: 'published', affectedLocales: ['en', 'ur'] },
+    at: isoAtOffset(-48),
+  },
+  {
+    id: 'aud-seed-002',
+    toolId: 'tool-test-004',
+    actor: 'Zainab Fatima',
+    action: 'tool.published',
+    before: { status: 'review' },
+    after: { status: 'published', affectedLocales: ['en', 'ur'] },
+    at: isoAtOffset(-72),
+  },
+  {
+    id: 'aud-seed-003',
+    toolId: 'tool-test-002',
+    actor: 'Zainab Fatima',
+    action: 'workflow.submitted_for_review',
+    before: { status: 'draft' },
+    after: { status: 'review' },
+    at: isoAtOffset(-8),
+  },
+  {
+    id: 'aud-seed-004',
+    toolId: 'tool-test-005',
+    actor: 'Zainab Fatima',
+    action: 'workflow.scheduled',
+    before: { scheduledAt: null },
+    after: { scheduledAt: isoAtOffset(48) },
+    at: isoAtOffset(-4),
+  },
+];
+
+const deployHistory: DeployEvent[] = [
+  {
+    id: 'dep-seed-001',
+    toolId: 'tool-test-001',
+    toolSlug: 'word-counter',
+    action: 'publish',
+    affectedPaths: [
+      '/en/word-counter/',
+      '/ur/word-counter/',
+      '/en/',
+      '/ur/',
+      '/slice1-manifest.json',
+      '/sitemap.xml',
+    ],
+    sitemapUpdated: true,
+    searchIndexLocales: ['en', 'ur'],
+    webhookStatus: 'dry-run',
+    webhookDetail: 'Slice 1 baseline published manifest ready',
+    at: isoAtOffset(-48),
+  },
+];
+
+const settings: AdminSettings = {
+  siteName: 'ToolVerse',
+  defaultLocale: 'en',
+  requireReviewBeforePublish: true,
+  previewTokenTtlMinutes: 30,
+  deployHookConfigured: Boolean(process.env.DEPLOY_WEBHOOK_URL?.trim()),
+  remoteStoreConfigured: Boolean(
+    process.env.SUPABASE_URL?.trim() && process.env.SUPABASE_SERVICE_ROLE_KEY?.trim(),
+  ),
+};
+
+export function appendAudit(entry: Omit<AuditEntry, 'id' | 'at'>): AuditEntry {
+  const full: AuditEntry = {
+    id: `aud-${crypto.randomUUID().slice(0, 8)}`,
+    at: new Date().toISOString(),
+    ...entry,
+  };
+  auditLog.unshift(full);
+  return full;
+}
+
+export function listTools(query: {
+  page?: number;
+  pageSize?: number;
+  search?: string;
+  status?: string;
+  categoryId?: string;
+  missingLocale?: string;
+}): PaginatedToolsResponse {
+  const countsByStatus: Record<ToolStatus, number> = {
+    draft: 0,
+    review: 0,
+    published: 0,
+    disabled: 0,
+  };
+  for (const item of tools) {
+    countsByStatus[item.status] += 1;
+  }
+
+  const searchTerm = (query.search ?? '').trim().toLowerCase();
+  const statusFilter = (query.status ?? '').trim();
+  const categoryFilter = (query.categoryId ?? '').trim();
+  const missingLocale = (query.missingLocale ?? '').trim();
+
+  const filtered = tools.filter((tool) => {
+    if (statusFilter && statusFilter !== 'all' && tool.status !== statusFilter) {
+      return false;
+    }
+    if (categoryFilter && categoryFilter !== 'all' && tool.categoryId !== categoryFilter) {
+      return false;
+    }
+    if (missingLocale && missingLocale !== 'all') {
+      const tr = tool.translations[missingLocale];
+      if (tr && tr.translationStatus === 'reviewed') {
+        return false;
+      }
+    }
+    if (searchTerm) {
+      const enTitle = tool.translations.en?.title.toLowerCase() ?? '';
+      const urTitle = tool.translations.ur?.title.toLowerCase() ?? '';
+      const hit =
+        tool.slug.toLowerCase().includes(searchTerm) ||
+        tool.canonicalPath.toLowerCase().includes(searchTerm) ||
+        enTitle.includes(searchTerm) ||
+        urTitle.includes(searchTerm) ||
+        tool.tags.some((tag) => tag.toLowerCase().includes(searchTerm));
+      if (!hit) return false;
+    }
+    return true;
+  });
+
+  filtered.sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime());
+
+  const pageSize = Math.max(1, Math.min(1500, Number(query.pageSize) || 10));
+  const total = filtered.length;
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const page = Math.max(1, Math.min(totalPages, Number(query.page) || 1));
+  const start = (page - 1) * pageSize;
+
+  return {
+    items: filtered.slice(start, start + pageSize),
+    page,
+    pageSize,
+    total,
+    totalPages,
+    countsByStatus,
+  };
+}
+
+export function getToolById(id: string): AdminTool | undefined {
+  return tools.find((t) => t.id === id);
+}
+
+export function checkSlugAvailability(slugRaw: string, excludeId?: string): {
+  normalized: string;
+  available: boolean;
+  reason?: string;
+} {
+  const normalized = normalizeSlug(slugRaw);
+  if (normalized.length < 3) {
+    return { normalized, available: false, reason: 'Slug must be at least 3 characters.' };
+  }
+  const existing = tools.find((t) => t.slug.toLowerCase() === normalized && t.id !== excludeId);
+  if (existing) {
+    return {
+      normalized,
+      available: false,
+      reason: `Already used by "${existing.translations.en?.title ?? existing.slug}".`,
+    };
+  }
+  return { normalized, available: true };
+}
+
+function createVersionSnapshot(tool: AdminTool, version: number, changeNote: string): ToolVersionSnapshot {
+  return {
+    version,
+    createdAt: new Date().toISOString(),
+    createdBy: 'Zainab Fatima',
+    changeNote: changeNote || `Snapshot v${version}`,
+    state: {
+      slug: tool.slug,
+      categoryId: tool.categoryId,
+      primarySubcategory: tool.primarySubcategory,
+      canonicalPath: tool.canonicalPath,
+      status: tool.status,
+      processingMode: tool.processingMode,
+      scheduledAt: tool.scheduledAt,
+      tags: [...tool.tags],
+      supportedLanguages: [...tool.supportedLanguages],
+      ioSchema: JSON.parse(JSON.stringify(tool.ioSchema)),
+      translations: JSON.parse(JSON.stringify(tool.translations)),
+    },
+  };
+}
+
+export function createToolRecord(payloadInput: unknown):
+  | { ok: true; tool: AdminTool }
+  | { ok: false; errors: Record<string, string> } {
+  const validation = validateToolPayload(payloadInput, categories, tools);
+  if (!validation.ok) {
+    return validation;
+  }
+
+  const data: ToolUpsertPayload = validation.data;
+  const cat = categories.find((c) => c.id === data.categoryId)!;
+  const now = new Date().toISOString();
+  const fullTranslations: Record<string, ToolTranslation> = {};
+  for (const loc of locales) {
+    const incoming = data.translations[loc.code];
+    if (incoming && (incoming.title || incoming.summary)) {
+      fullTranslations[loc.code] = {
+        locale: loc.code,
+        title: incoming.title,
+        summary: incoming.summary,
+        seoTitle: incoming.seoTitle,
+        seoDescription: incoming.seoDescription,
+        h1: incoming.h1 || incoming.title,
+        translationStatus: incoming.translationStatus,
+        reviewedBy: incoming.translationStatus === 'reviewed' ? 'Zainab Fatima' : null,
+        reviewedAt: incoming.translationStatus === 'reviewed' ? now : null,
+        updatedAt: now,
+      };
+    } else {
+      fullTranslations[loc.code] = buildEmptyTranslation(loc.code);
+    }
+  }
+
+  const newTool: AdminTool = {
+    id: `tool-${crypto.randomUUID().slice(0, 8)}`,
+    slug: data.slug,
+    categoryId: data.categoryId,
+    primarySubcategory: data.primarySubcategory,
+    canonicalPath: `${cat.slug}/${data.slug}`,
+    status: data.status,
+    processingMode: data.processingMode,
+    scheduledAt: data.scheduledAt,
+    publishedAt: data.status === 'published' ? now : null,
+    currentVersion: 1,
+    tags: data.tags,
+    supportedLanguages: data.supportedLanguages,
+    ioSchema: data.ioSchema,
+    translations: fullTranslations,
+    versions: [],
+    updatedAt: now,
+    updatedBy: 'Zainab Fatima',
+  };
+
+  newTool.versions.push(
+    createVersionSnapshot(newTool, 1, data.changeNote || 'Created new tool definition'),
+  );
+  tools.unshift(newTool);
+
+  appendAudit({
+    toolId: newTool.id,
+    actor: 'Zainab Fatima',
+    action: 'tool.created',
+    before: null,
+    after: {
+      slug: newTool.slug,
+      status: newTool.status,
+      canonicalPath: newTool.canonicalPath,
+    },
+  });
+
+  return { ok: true, tool: newTool };
+}
+
+export function updateToolRecord(id: string, payloadInput: unknown):
+  | { ok: true; tool: AdminTool }
+  | { ok: false; notFound?: boolean; errors: Record<string, string> } {
+  const existing = getToolById(id);
+  if (!existing) {
+    return { ok: false, notFound: true, errors: { _form: 'Tool definition not found.' } };
+  }
+
+  const validation = validateToolPayload(payloadInput, categories, tools, id);
+  if (!validation.ok) {
+    return validation;
+  }
+
+  const data = validation.data;
+  const cat = categories.find((c) => c.id === data.categoryId)!;
+  const now = new Date().toISOString();
+  const beforeSummary = {
+    slug: existing.slug,
+    categoryId: existing.categoryId,
+    status: existing.status,
+    scheduledAt: existing.scheduledAt,
+    version: existing.currentVersion,
+  };
+
+  existing.slug = data.slug;
+  existing.categoryId = data.categoryId;
+  existing.primarySubcategory = data.primarySubcategory;
+  existing.canonicalPath = `${cat.slug}/${data.slug}`;
+  existing.status = data.status;
+  existing.processingMode = data.processingMode;
+  existing.scheduledAt = data.scheduledAt;
+  if (data.status === 'published' && !existing.publishedAt) {
+    existing.publishedAt = now;
+  }
+  existing.tags = data.tags;
+  existing.supportedLanguages = data.supportedLanguages;
+  existing.ioSchema = data.ioSchema;
+
+  for (const loc of locales) {
+    const incoming = data.translations[loc.code];
+    if (incoming && (incoming.title || incoming.summary)) {
+      existing.translations[loc.code] = {
+        locale: loc.code,
+        title: incoming.title,
+        summary: incoming.summary,
+        seoTitle: incoming.seoTitle,
+        seoDescription: incoming.seoDescription,
+        h1: incoming.h1 || incoming.title,
+        translationStatus: incoming.translationStatus,
+        reviewedBy:
+          incoming.translationStatus === 'reviewed'
+            ? existing.translations[loc.code]?.reviewedBy ?? 'Zainab Fatima'
+            : null,
+        reviewedAt:
+          incoming.translationStatus === 'reviewed'
+            ? existing.translations[loc.code]?.reviewedAt ?? now
+            : null,
+        updatedAt: now,
+      };
+    }
+  }
+
+  existing.currentVersion += 1;
+  existing.updatedAt = now;
+  existing.updatedBy = 'Zainab Fatima';
+  existing.versions.unshift(
+    createVersionSnapshot(existing, existing.currentVersion, data.changeNote || 'Edited tool definition'),
+  );
+
+  appendAudit({
+    toolId: existing.id,
+    actor: 'Zainab Fatima',
+    action: 'tool.updated',
+    before: beforeSummary,
+    after: {
+      slug: existing.slug,
+      categoryId: existing.categoryId,
+      status: existing.status,
+      scheduledAt: existing.scheduledAt,
+      version: existing.currentVersion,
+    },
+  });
+
+  if (
+    existing.slug === 'word-counter' ||
+    beforeSummary.slug === 'word-counter' ||
+    isEngineCategoryId(existing.categoryId)
+  ) {
+    syncStaticPublicManifest();
+  }
+
+  return { ok: true, tool: existing };
+}
+
+export async function triggerDeployHook(
+  tool: AdminTool,
+  action: 'publish' | 'unpublish',
+): Promise<DeployEvent> {
+  syncStaticPublicManifest();
+  const reviewedLocales = locales
+    .filter((loc) =>
+      (loc.code === 'en' || loc.code === 'ur') &&
+      tool.translations[loc.code]?.translationStatus === 'reviewed',
+    )
+    .map((loc) => loc.code);
+  const effectiveLocales = reviewedLocales.length > 0 ? reviewedLocales : ['en'];
+  const affectedPaths = [
+    ...effectiveLocales.map((loc) =>
+      isEngineCategoryId(tool.categoryId)
+        ? `/${loc}/${tool.canonicalPath}/`
+        : `/${loc}/${tool.slug}/`,
+    ),
+    ...effectiveLocales.map((loc) => `/${loc}/`),
+    '/slice1-manifest.json',
+    '/sitemap.xml',
+  ];
+
+  const webhookUrl = process.env.DEPLOY_WEBHOOK_URL?.trim() ?? '';
+  let webhookStatus: DeployEvent['webhookStatus'] = 'dry-run';
+  let webhookDetail = 'Revalidated affected paths locally (webhook URL not configured)';
+
+  if (webhookUrl) {
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 3500);
+      const response = await fetch(webhookUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
+        body: JSON.stringify({
+          event: `tool.${action}`,
+          toolSlug: tool.slug,
+          affectedPaths,
+          sitemapUpdated: true,
+          searchIndexLocales: effectiveLocales,
+          timestamp: new Date().toISOString(),
+        }),
+      });
+      clearTimeout(timer);
+      webhookStatus = response.ok ? 'dispatched' : 'error';
+      webhookDetail = response.ok
+        ? 'External deploy hook acknowledged incremental revalidation'
+        : 'External deploy hook returned a non-success response';
+    } catch {
+      webhookStatus = 'error';
+      webhookDetail = 'Could not reach configured deploy hook endpoint';
+    }
+  }
+
+  const event: DeployEvent = {
+    id: `dep-${crypto.randomUUID().slice(0, 8)}`,
+    toolId: tool.id,
+    toolSlug: tool.slug,
+    action,
+    affectedPaths,
+    sitemapUpdated: true,
+    searchIndexLocales: effectiveLocales,
+    webhookStatus,
+    webhookDetail,
+    at: new Date().toISOString(),
+  };
+  deployHistory.unshift(event);
+  return event;
+}
+
+export async function transitionWorkflow(
+  id: string,
+  targetStatus: ToolStatus,
+  scheduledAtInput?: string | null,
+): Promise<
+  | { ok: true; tool: AdminTool; deployEvent?: DeployEvent }
+  | { ok: false; notFound?: boolean; error: string }
+> {
+  const tool = getToolById(id);
+  if (!tool) {
+    return { ok: false, notFound: true, error: 'Tool definition not found.' };
+  }
+
+  if (!['draft', 'review', 'published', 'disabled'].includes(targetStatus)) {
+    return { ok: false, error: 'Unsupported workflow status.' };
+  }
+
+  if (targetStatus === 'published') {
+    if (settings.requireReviewBeforePublish && tool.status === 'draft') {
+      return {
+        ok: false,
+        error: 'Move this tool through Review before publishing while review gate is enabled.',
+      };
+    }
+    const enTr = tool.translations.en;
+    if (!enTr || !enTr.title || !enTr.seoTitle || !enTr.seoDescription) {
+      return {
+        ok: false,
+        error: 'English title and search metadata must be complete before publishing.',
+      };
+    }
+  }
+
+  let parsedSchedule: string | null = tool.scheduledAt;
+  if (scheduledAtInput !== undefined) {
+    if (scheduledAtInput === null || String(scheduledAtInput).trim() === '') {
+      parsedSchedule = null;
+    } else {
+      const dt = new Date(scheduledAtInput);
+      if (Number.isNaN(dt.getTime())) {
+        return { ok: false, error: 'Provide a valid scheduled date and time.' };
+      }
+      parsedSchedule = dt.toISOString();
+    }
+  }
+
+  const beforeState = { status: tool.status, scheduledAt: tool.scheduledAt };
+  const now = new Date().toISOString();
+  const previousStatus = tool.status;
+
+  tool.status = targetStatus;
+  tool.scheduledAt = parsedSchedule;
+  if (targetStatus === 'published') {
+    tool.publishedAt = now;
+  }
+  tool.currentVersion += 1;
+  tool.updatedAt = now;
+  tool.updatedBy = 'Zainab Fatima';
+  tool.versions.unshift(
+    createVersionSnapshot(
+      tool,
+      tool.currentVersion,
+      `Workflow changed from ${previousStatus} to ${targetStatus}`,
+    ),
+  );
+
+  appendAudit({
+    toolId: tool.id,
+    actor: 'Zainab Fatima',
+    action: `workflow.${targetStatus}`,
+    before: beforeState,
+    after: { status: tool.status, scheduledAt: tool.scheduledAt },
+  });
+
+  let deployEvent: DeployEvent | undefined;
+  if (targetStatus === 'published' || previousStatus === 'published') {
+    deployEvent = await triggerDeployHook(
+      tool,
+      targetStatus === 'published' ? 'publish' : 'unpublish',
+    );
+  }
+
+  return { ok: true, tool, deployEvent };
+}
+
+export function rollbackToolVersion(
+  id: string,
+  targetVersion: number,
+): { ok: true; tool: AdminTool } | { ok: false; error: string } {
+  const tool = getToolById(id);
+  if (!tool) {
+    return { ok: false, error: 'Tool definition not found.' };
+  }
+  const snapshot = tool.versions.find((v) => v.version === targetVersion);
+  if (!snapshot) {
+    return { ok: false, error: 'Selected version snapshot was not found.' };
+  }
+
+  const conflict = tools.find(
+    (other) => other.id !== tool.id && other.slug === snapshot.state.slug,
+  );
+  if (conflict) {
+    return {
+      ok: false,
+      error: `Cannot restore because slug "${snapshot.state.slug}" is now assigned elsewhere.`,
+    };
+  }
+
+  const beforeState = {
+    version: tool.currentVersion,
+    slug: tool.slug,
+    status: tool.status,
+  };
+  const now = new Date().toISOString();
+  const s = JSON.parse(JSON.stringify(snapshot.state)) as ToolVersionSnapshot['state'];
+
+  tool.slug = s.slug;
+  tool.categoryId = s.categoryId;
+  tool.primarySubcategory = s.primarySubcategory;
+  tool.canonicalPath = s.canonicalPath;
+  tool.status = s.status;
+  tool.processingMode = s.processingMode;
+  tool.scheduledAt = s.scheduledAt;
+  tool.tags = s.tags;
+  tool.supportedLanguages = s.supportedLanguages;
+  tool.ioSchema = s.ioSchema;
+  tool.translations = s.translations;
+  tool.currentVersion += 1;
+  tool.updatedAt = now;
+  tool.updatedBy = 'Zainab Fatima';
+
+  tool.versions.unshift(
+    createVersionSnapshot(tool, tool.currentVersion, `Rolled back to v${targetVersion}`),
+  );
+
+  appendAudit({
+    toolId: tool.id,
+    actor: 'Zainab Fatima',
+    action: 'tool.rollback',
+    before: beforeState,
+    after: {
+      restoredFromVersion: targetVersion,
+      newVersion: tool.currentVersion,
+      status: tool.status,
+    },
+  });
+
+  if (tool.slug === 'word-counter' || beforeState.slug === 'word-counter') {
+    syncStaticPublicManifest();
+  }
+
+  return { ok: true, tool };
+}
+
+export function upsertToolTranslation(
+  toolId: string,
+  locale: string,
+  input: {
+    title: string;
+    summary: string;
+    seoTitle: string;
+    seoDescription: string;
+    h1?: string;
+    translationStatus: TranslationStatus;
+  },
+): { ok: true; tool: AdminTool } | { ok: false; error: string } {
+  const tool = getToolById(toolId);
+  if (!tool) {
+    return { ok: false, error: 'Tool definition not found.' };
+  }
+  const loc = locales.find((l) => l.code === locale);
+  if (!loc) {
+    return { ok: false, error: 'Unsupported locale code.' };
+  }
+
+  const title = input.title.trim();
+  const summary = input.summary.trim();
+  const seoTitle = input.seoTitle.trim();
+  const seoDescription = input.seoDescription.trim();
+  if (input.translationStatus !== 'missing') {
+    if (title.length < 2 || summary.length < 5 || seoTitle.length < 4 || seoDescription.length < 10) {
+      return {
+        ok: false,
+        error: 'Provide complete title, summary, page title, and search description before saving.',
+      };
+    }
+  }
+
+  const now = new Date().toISOString();
+  const before = tool.translations[locale] ? { ...tool.translations[locale] } : null;
+
+  tool.translations[locale] = {
+    locale,
+    title,
+    summary,
+    seoTitle,
+    seoDescription,
+    h1: (input.h1 ?? title).trim() || title,
+    translationStatus: input.translationStatus,
+    reviewedBy: input.translationStatus === 'reviewed' ? 'Zainab Fatima' : null,
+    reviewedAt: input.translationStatus === 'reviewed' ? now : null,
+    updatedAt: now,
+  };
+
+  if (
+    (input.translationStatus === 'translated' || input.translationStatus === 'reviewed') &&
+    !tool.supportedLanguages.includes(locale)
+  ) {
+    tool.supportedLanguages.push(locale);
+  }
+  tool.updatedAt = now;
+  tool.updatedBy = 'Zainab Fatima';
+
+  appendAudit({
+    toolId: tool.id,
+    actor: 'Zainab Fatima',
+    action: `translation.${input.translationStatus}`,
+    before: before ? { locale, status: before.translationStatus } : null,
+    after: { locale, status: input.translationStatus, title },
+  });
+
+  if (tool.slug === 'word-counter') {
+    syncStaticPublicManifest();
+  }
+
+  return { ok: true, tool };
+}
+
+export function bulkImportTools(rawPayload: {
+  format: 'json' | 'csv';
+  content: string;
+}): BulkImportReport {
+  let candidateRows: Array<Record<string, unknown>> = [];
+
+  if (rawPayload.format === 'json') {
+    try {
+      const parsed = JSON.parse(rawPayload.content);
+      if (!Array.isArray(parsed)) {
+        return {
+          totalRows: 1,
+          acceptedCount: 0,
+          skippedCount: 0,
+          errorCount: 1,
+          rows: [
+            {
+              rowNumber: 1,
+              slug: '-',
+              outcome: 'error',
+              errors: ['Structured import must be a list of tool entries.'],
+            },
+          ],
+        };
+      }
+      candidateRows = parsed.filter((r): r is Record<string, unknown> => Boolean(r && typeof r === 'object'));
+    } catch {
+      return {
+        totalRows: 1,
+        acceptedCount: 0,
+        skippedCount: 0,
+        errorCount: 1,
+        rows: [
+          {
+            rowNumber: 1,
+            slug: '-',
+            outcome: 'error',
+            errors: ['Could not parse JSON import text. Check commas and brackets.'],
+          },
+        ],
+      };
+    }
+  } else {
+    const csvParsed = parseCsvRows(rawPayload.content);
+    candidateRows = csvParsed.map((row) => ({
+      slug: row.slug ?? '',
+      categoryId: row.categoryId || row.category_id || 'cat-01',
+      primarySubcategory: row.primarySubcategory || row.subcategory || 'General Text',
+      status: 'draft',
+      processingMode: row.processingMode === 'server' ? 'server' : 'browser',
+      tags: (row.tags || '')
+        .split('|')
+        .map((s) => s.trim())
+        .filter(Boolean),
+      supportedLanguages: (row.supportedLanguages || 'en')
+        .split('|')
+        .map((s) => s.trim())
+        .filter(Boolean),
+      ioSchema: {
+        accepts: row.accepts || 'Plain text input',
+        produces: row.produces || 'Formatted text output',
+        fields: [],
+      },
+      translations: {
+        en: {
+          title: row.title || '',
+          summary: row.summary || '',
+          seoTitle: row.seoTitle || row.title || '',
+          seoDescription: row.seoDescription || row.summary || '',
+          h1: row.title || '',
+          translationStatus: 'draft',
+        },
+      },
+      changeNote: 'Imported via bulk CSV batch',
+    }));
+  }
+
+  if (candidateRows.length === 0) {
+    return {
+      totalRows: 0,
+      acceptedCount: 0,
+      skippedCount: 0,
+      errorCount: 1,
+      rows: [
+        {
+          rowNumber: 1,
+          slug: '-',
+          outcome: 'error',
+          errors: ['No import rows found. Include a header row and at least one entry.'],
+        },
+      ],
+    };
+  }
+
+  const rowResults: BulkImportRowResult[] = [];
+  let acceptedCount = 0;
+  let skippedCount = 0;
+  let errorCount = 0;
+
+  candidateRows.slice(0, 50).forEach((entry, index) => {
+    const rowNumber = index + 1;
+    const rawSlug = typeof entry.slug === 'string' ? normalizeSlug(entry.slug) : '';
+    const existingDuplicate = rawSlug && tools.some((t) => t.slug.toLowerCase() === rawSlug);
+    if (existingDuplicate) {
+      skippedCount += 1;
+      rowResults.push({
+        rowNumber,
+        slug: rawSlug,
+        outcome: 'skipped',
+        errors: [`Duplicate slug "${rawSlug}" skipped to protect existing definition.`],
+      });
+      return;
+    }
+
+    // Force bulk imports into draft/review until reviewed by Zainab Fatima
+    const safeEntry = {
+      ...entry,
+      status: entry.status === 'review' ? 'review' : 'draft',
+    };
+
+    const created = createToolRecord(safeEntry);
+    if (created.ok) {
+      acceptedCount += 1;
+      rowResults.push({
+        rowNumber,
+        slug: created.tool.slug,
+        outcome: 'accepted',
+        errors: [],
+      });
+    } else {
+      errorCount += 1;
+      rowResults.push({
+        rowNumber,
+        slug: rawSlug || `row-${rowNumber}`,
+        outcome: 'error',
+        errors: Object.values(created.errors),
+      });
+    }
+  });
+
+  appendAudit({
+    toolId: null,
+    actor: 'Zainab Fatima',
+    action: 'tools.bulk_import',
+    before: null,
+    after: {
+      format: rawPayload.format,
+      totalRows: candidateRows.length,
+      acceptedCount,
+      skippedCount,
+      errorCount,
+    },
+  });
+
+  return {
+    totalRows: candidateRows.length,
+    acceptedCount,
+    skippedCount,
+    errorCount,
+    rows: rowResults,
+  };
+}
+
+export function getLocaleProgress(): LocaleProgressItem[] {
+  const totalTools = tools.length;
+  return locales.map((loc) => {
+    let translatedCount = 0;
+    let reviewedCount = 0;
+    for (const tool of tools) {
+      const tr = tool.translations[loc.code];
+      if (!tr) continue;
+      if (tr.translationStatus === 'translated' || tr.translationStatus === 'reviewed') {
+        translatedCount += 1;
+      }
+      if (tr.translationStatus === 'reviewed') {
+        reviewedCount += 1;
+      }
+    }
+    return {
+      ...loc,
+      totalTools,
+      translatedCount,
+      reviewedCount,
+      translatedPct: totalTools === 0 ? 0 : Math.round((translatedCount / totalTools) * 100),
+      reviewedPct: totalTools === 0 ? 0 : Math.round((reviewedCount / totalTools) * 100),
+    };
+  });
+}
+
+export function getCategories(): AdminCategory[] {
+  return [...categories].sort((a, b) => a.sortOrder - b.sortOrder);
+}
+
+export function upsertCategory(input: {
+  id?: string;
+  slug: string;
+  nameEn: string;
+  nameUr: string;
+  descriptionEn: string;
+  isActive: boolean;
+}): { ok: true; category: AdminCategory } | { ok: false; error: string } {
+  const cleanSlug = normalizeSlug(input.slug);
+  const nameEn = input.nameEn.trim();
+  const nameUr = input.nameUr.trim();
+  const descriptionEn = input.descriptionEn.trim();
+  if (!cleanSlug || cleanSlug.length < 2 || nameEn.length < 2) {
+    return { ok: false, error: 'Category slug and English name are required.' };
+  }
+
+  const existing = input.id ? categories.find((c) => c.id === input.id) : undefined;
+  const dupSlug = categories.find((c) => c.slug === cleanSlug && c.id !== existing?.id);
+  if (dupSlug) {
+    return { ok: false, error: `Category slug "${cleanSlug}" already exists.` };
+  }
+
+  if (existing) {
+    const before = { ...existing };
+    existing.slug = cleanSlug;
+    existing.nameEn = nameEn;
+    existing.nameUr = nameUr;
+    existing.descriptionEn = descriptionEn;
+    existing.isActive = input.isActive;
+
+    for (const tool of tools) {
+      if (tool.categoryId === existing.id) {
+        tool.canonicalPath = `${existing.slug}/${tool.slug}`;
+      }
+    }
+
+    appendAudit({
+      toolId: null,
+      actor: 'Zainab Fatima',
+      action: 'category.updated',
+      before: { id: before.id, slug: before.slug, nameEn: before.nameEn },
+      after: { id: existing.id, slug: existing.slug, nameEn: existing.nameEn },
+    });
+    return { ok: true, category: existing };
+  }
+
+  const newCat: AdminCategory = {
+    id: `cat-${String(categories.length + 21).padStart(2, '0')}`,
+    slug: cleanSlug,
+    nameEn,
+    nameUr,
+    descriptionEn,
+    sortOrder: categories.length + 1,
+    isActive: input.isActive,
+  };
+  categories.push(newCat);
+
+  appendAudit({
+    toolId: null,
+    actor: 'Zainab Fatima',
+    action: 'category.created',
+    before: null,
+    after: { id: newCat.id, slug: newCat.slug, nameEn: newCat.nameEn },
+  });
+  return { ok: true, category: newCat };
+}
+
+export function getSettings(): AdminSettings {
+  return {
+    ...settings,
+    deployHookConfigured: Boolean(process.env.DEPLOY_WEBHOOK_URL?.trim()),
+    remoteStoreConfigured: Boolean(
+      process.env.SUPABASE_URL?.trim() && process.env.SUPABASE_SERVICE_ROLE_KEY?.trim(),
+    ),
+  };
+}
+
+export function updateSettings(input: Partial<AdminSettings>): AdminSettings {
+  const before = { ...settings };
+  if (typeof input.siteName === 'string' && input.siteName.trim().length >= 2) {
+    settings.siteName = input.siteName.trim().slice(0, 48);
+  }
+  if (typeof input.defaultLocale === 'string' && locales.some((l) => l.code === input.defaultLocale)) {
+    settings.defaultLocale = input.defaultLocale;
+  }
+  if (typeof input.requireReviewBeforePublish === 'boolean') {
+    settings.requireReviewBeforePublish = input.requireReviewBeforePublish;
+  }
+  if (typeof input.previewTokenTtlMinutes === 'number') {
+    settings.previewTokenTtlMinutes = Math.max(5, Math.min(240, Math.round(input.previewTokenTtlMinutes)));
+  }
+
+  appendAudit({
+    toolId: null,
+    actor: 'Zainab Fatima',
+    action: 'settings.updated',
+    before,
+    after: { ...settings },
+  });
+  return getSettings();
+}
+
+export function getRolesSummary(): RoleSummary[] {
+  return [
+    {
+      key: 'super-admin',
+      label: 'Owner (Super Admin)',
+      description: 'Full editorial control, publishing approval, category taxonomy, settings, and member permissions.',
+      permissions: ['Create & edit tools', 'Approve & publish', 'Schedule & rollback', 'Manage categories & settings', 'Inspect audit history'],
+      isDormant: false,
+      accountCount: 1,
+      activeAccounts: ['Zainab Fatima'],
+    },
+    {
+      key: 'editor',
+      label: 'Editor',
+      description: 'Create and edit tool drafts and submit them into the review queue. Cannot publish directly.',
+      permissions: ['Create & edit drafts', 'Submit for review', 'Edit English copy'],
+      isDormant: true,
+      accountCount: 0,
+      activeAccounts: [],
+    },
+    {
+      key: 'reviewer',
+      label: 'Reviewer / Translator',
+      description: 'Translate and mark locale copy as reviewed without modifying tool schemas or publishing.',
+      permissions: ['Edit locale copy', 'Mark translations reviewed', 'Inspect draft previews'],
+      isDormant: true,
+      accountCount: 0,
+      activeAccounts: [],
+    },
+    {
+      key: 'viewer',
+      label: 'Viewer',
+      description: 'Read-only access to tool definitions, locale progress, and draft previews.',
+      permissions: ['Read catalog drafts', 'View locale progress'],
+      isDormant: true,
+      accountCount: 0,
+      activeAccounts: [],
+    },
+  ];
+}
+
+export function getAuditLog(limit = 50): AuditEntry[] {
+  return auditLog.slice(0, Math.max(1, Math.min(200, limit)));
+}
+
+export function getDeployHistory(limit = 25): DeployEvent[] {
+  return deployHistory.slice(0, Math.max(1, Math.min(100, limit)));
+}
+
+const engineToolSlugs = new Set<string>();
+let engineToolsRegistered = false;
+
+export async function registerEngineToolsIntoStore(): Promise<number> {
+  if (engineToolsRegistered) {
+    return engineToolSlugs.size;
+  }
+  const discovered = await discoverServerEngineTools();
+  let added = 0;
+
+  for (const def of discovered) {
+    engineToolSlugs.add(def.slug);
+    const exists = tools.some((t) => t.slug === def.slug);
+    if (exists) continue;
+
+    const seeded = makeSeedTool({
+      id: `engine-${def.slug}`,
+      slug: def.slug,
+      categoryId: def.categoryId,
+      primarySubcategory:
+        def.categorySlug === 'colour'
+          ? 'Colour Pairs'
+          : def.categorySlug === 'data-transfer'
+            ? 'Data Transfer Pairs'
+            : def.categorySlug === 'volume'
+              ? 'Volume Pairs'
+              : 'Length Pairs',
+      status: 'published',
+      processingMode: 'browser',
+      publishedAt: isoAtOffset(-1),
+      tags: def.metadata.keywords,
+      supportedLanguages: ['en', 'ur'],
+      accepts:
+        def.categorySlug === 'colour'
+          ? 'Colour notation or swatch code'
+          : 'Numeric value + source & target units',
+      produces: def.metadata.summary.en,
+      fields: def.fields.map((f) => ({
+        name: f.name,
+        label: f.label.en,
+        kind: f.kind === 'number' ? 'number' : f.kind === 'unit-select' ? 'select' : 'text',
+        required: true,
+      })),
+      translations: {
+        en: makeTranslation(
+          'en',
+          def.metadata.title.en,
+          def.metadata.summary.en,
+          def.metadata.seoTitle.en,
+          def.metadata.seoDescription.en,
+          'reviewed',
+          -1,
+        ),
+        ur: makeTranslation(
+          'ur',
+          def.metadata.title.ur,
+          def.metadata.summary.ur,
+          def.metadata.seoTitle.ur,
+          def.metadata.seoDescription.ur,
+          'reviewed',
+          -1,
+        ),
+      },
+      hoursAgo: -1,
+    });
+    tools.push(seeded);
+    added += 1;
+  }
+
+  engineToolsRegistered = true;
+  return added;
+}
+
+export function getAdminProgressSummary(): AdminProgressSummary {
+  const countsByStatus: Record<ToolStatus, number> = {
+    draft: 0,
+    review: 0,
+    published: 0,
+    disabled: 0,
+  };
+  let corePublishedCount = 0;
+  let engineToolsCount = 0;
+
+  for (const item of tools) {
+    countsByStatus[item.status] += 1;
+    const isEngine = engineToolSlugs.has(item.slug) || isEngineCategoryId(item.categoryId);
+    if (isEngine) {
+      engineToolsCount += 1;
+    } else if (item.status === 'published') {
+      corePublishedCount += 1;
+    }
+  }
+
+  const categoryTargets: Record<string, number> = {
+    'cat-01': 4,
+    'cat-02': 3,
+    'cat-03': 3,
+    'cat-08': 3,
+    'cat-19': 4,
+    'cat-length': 132,
+    'cat-volume': 182,
+    'cat-data-transfer': 182,
+    'cat-colour': 182,
+    'cat-angle': 154,
+    'cat-time': 132,
+  };
+
+  const categoriesProgress: CategoryProgressItem[] = getCategories().map((cat) => {
+    const catTools = tools.filter((t) => t.categoryId === cat.id);
+    const published = catTools.filter((t) => t.status === 'published').length;
+    const review = catTools.filter((t) => t.status === 'review').length;
+    const draft = catTools.filter((t) => t.status === 'draft').length;
+    const disabled = catTools.filter((t) => t.status === 'disabled').length;
+    return {
+      id: cat.id,
+      slug: cat.slug,
+      nameEn: cat.nameEn,
+      nameUr: cat.nameUr,
+      total: catTools.length,
+      published,
+      review,
+      draft,
+      disabled,
+      target: categoryTargets[cat.id] ?? catTools.length,
+    };
+  });
+
+  return {
+    coreToolsCount: corePublishedCount,
+    engineToolsCount,
+    combinedActiveCount: corePublishedCount + engineToolsCount,
+    totalDefinitionsCount: tools.length,
+    countsByStatus,
+    categoriesProgress,
+  };
+}
+
+export interface Slice1PublicManifest {
+  generatedAt: string;
+  verifiedLiveCount: number;
+  publishedTools: Array<{
+    id: string;
+    slug: string;
+    categorySlug?: string;
+    status: 'live';
+    paths: { en: string; ur: string };
+    title: { en: string; ur: string };
+    summary: { en: string; ur: string };
+    seoTitle: { en: string; ur: string };
+    seoDescription: { en: string; ur: string };
+    category: { en: string; ur: string };
+    formats: string[];
+    keywords: string[];
+    version: number;
+    publishedAt: string | null;
+  }>;
+}
+
+export function getPublishedPublicManifest(): Slice1PublicManifest {
+  const publishedTools = tools.filter(
+    (item) =>
+      (item.categoryId === 'cat-01' ||
+        item.categoryId === 'cat-02' ||
+        item.categoryId === 'cat-03' ||
+        item.categoryId === 'cat-08' ||
+        item.categoryId === 'cat-19' ||
+        item.categoryId === 'cat-20' ||
+        isEngineCategoryId(item.categoryId)) &&
+      item.status === 'published',
+  );
+
+  if (publishedTools.length === 0) {
+    return {
+      generatedAt: new Date().toISOString(),
+      verifiedLiveCount: 0,
+      publishedTools: [],
+    };
+  }
+
+  const mapped = publishedTools.map((tool) => {
+    const cat = categories.find((c) => c.id === tool.categoryId);
+    const enTr = tool.translations.en;
+    const urTr = tool.translations.ur;
+    const urReviewed = urTr && urTr.translationStatus === 'reviewed';
+    const isCategoryRouted = isEngineCategoryId(tool.categoryId);
+    const catSlug = isCategoryRouted && cat ? cat.slug : undefined;
+
+    return {
+      id: tool.slug,
+      slug: tool.slug,
+      ...(catSlug ? { categorySlug: catSlug } : {}),
+      status: 'live' as const,
+      paths: {
+        en: catSlug ? `/en/${catSlug}/${tool.slug}/` : `/en/${tool.slug}/`,
+        ur: catSlug ? `/ur/${catSlug}/${tool.slug}/` : `/ur/${tool.slug}/`,
+      },
+      title: {
+        en: enTr?.title || tool.slug,
+        ur: urReviewed && urTr.title ? urTr.title : (enTr?.title || tool.slug),
+      },
+      summary: {
+        en: enTr?.summary || tool.ioSchema.produces,
+        ur: urReviewed && urTr.summary ? urTr.summary : (enTr?.summary || tool.ioSchema.produces),
+      },
+      seoTitle: {
+        en: enTr?.seoTitle || `${enTr?.title || tool.slug} — ToolVerse`,
+        ur: urReviewed && urTr.seoTitle ? urTr.seoTitle : `${urTr?.title || tool.slug} — ToolVerse`,
+      },
+      seoDescription: {
+        en: enTr?.seoDescription || enTr?.summary || tool.ioSchema.produces,
+        ur: urReviewed && urTr.seoDescription ? urTr.seoDescription : (urTr?.summary || 'متن کی افادیت'),
+      },
+      category: {
+        en: cat?.nameEn || 'Writing & Text',
+        ur: cat?.nameUr || 'تحریر اور متن',
+      },
+      formats: isCategoryRouted ? ['exact SI', 'browser'] : ['.txt', '.md', 'markdown', 'plain text', 'utf-8'],
+      keywords: Array.from(new Set([...tool.tags, tool.slug])),
+      version: tool.currentVersion,
+      publishedAt: tool.publishedAt,
+    };
+  });
+
+  return {
+    generatedAt: new Date().toISOString(),
+    verifiedLiveCount: mapped.length,
+    publishedTools: mapped,
+  };
+}
+
+export function syncStaticPublicManifest(): Slice1PublicManifest {
+  const manifest = getPublishedPublicManifest();
+  const json = `${JSON.stringify(manifest, null, 2)}\n`;
+  try {
+    const publicDir = path.resolve(process.cwd(), 'public');
+    if (fs.existsSync(publicDir)) {
+      fs.writeFileSync(path.join(publicDir, 'slice1-manifest.json'), json, 'utf-8');
+    }
+    const distDir = path.resolve(process.cwd(), 'dist');
+    if (fs.existsSync(distDir)) {
+      fs.writeFileSync(path.join(distDir, 'slice1-manifest.json'), json, 'utf-8');
+    }
+  } catch {
+    // Non-fatal in read-only environments; /slice1-manifest.json route still serves live manifest
+  }
+  return manifest;
+}
+

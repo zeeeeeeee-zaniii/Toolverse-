@@ -1,0 +1,60 @@
+{
+  "generatedAt": "2026-11-24T12:00:00.000Z",
+  "verifiedLiveCount": 1,
+  "publishedTools": [
+    {
+      "id": "word-counter",
+      "slug": "word-counter",
+      "status": "live",
+      "paths": {
+        "en": "/en/word-counter/",
+        "ur": "/ur/word-counter/"
+      },
+      "title": {
+        "en": "Combined Word & Character Counter",
+        "ur": "لفظ اور حرف شمار کنندہ"
+      },
+      "summary": {
+        "en": "Count words, characters with or without spaces, sentences, paragraphs, reading time, and UTF-8 bytes in real time.",
+        "ur": "الفاظ، حروف (فاصلے سمیت اور بغیر)، جملے، پیراگراف، مطالعہ کا وقت اور متن کا حجم فوری گنیں۔"
+      },
+      "seoTitle": {
+        "en": "Combined Word & Character Counter — Free Zero-Upload Tool",
+        "ur": "لفظ اور حرف شمار کنندہ — ToolVerse"
+      },
+      "seoDescription": {
+        "en": "Count words and characters across English and Urdu with zero uploads and instant browser-side metrics.",
+        "ur": "انگریزی اور اردو متن کے الفاظ، حروف اور جملے بغیر کسی فائل اپ لوڈ کے گنیں۔"
+      },
+      "category": {
+        "en": "Writing & Text",
+        "ur": "تحریر اور متن"
+      },
+      "formats": [".txt", ".md", "markdown", "plain text", "utf-8", "csv", ".log"],
+      "keywords": [
+        "word",
+        "words",
+        "count words",
+        "character",
+        "characters",
+        "alfaz ginti",
+        "alfaz",
+        "ginti",
+        ".txt",
+        ".md",
+        "markdown",
+        "plain text",
+        "utf-8",
+        "reading time",
+        "urdu",
+        "writing",
+        "word counter",
+        "character counter",
+        "txt",
+        "md"
+      ],
+      "version": 2,
+      "publishedAt": "2026-11-22T12:00:00.000Z"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+# ToolVerse — UI/UX Upgrade Audit (`UI-UPGRADE-AUDIT.md`)
+
+**Date:** 2026-11-25  
+**Owner / Admin:** Zainab Fatima  
+**Scope:** Full homepage redesign & design-system unification across all 17 live tool workspaces, header/footer navigation, 4-theme × light/dark palette engine, hero banner integration, moving 17-tool marquee, mega-dropdown, and 30-language menu — preserving 100% of existing tool logic, routes (`/en/*`, `/ur/*`, `/admin`), search, and `0 B` offline browser execution.
+
+---
+
+## 1. BEFORE Audit (Previous `#092 × #124` MIX Build)
+
+### Defect List Found Across Codebase
+1. **Single Static Palette Only:** `src/styles/tokens.css` only offered one light (`Daylight Gallery`) and one dark (`After Hours`) palette. There was no theme switch panel across the approved **Gold Light**, **Burgundy**, **Black**, and **Rose Light** × Light/Dark combinations.
+2. **Typography System:** Loaded `Marcellus` + `IBM Plex Sans` instead of the approved display/editorial/UI hierarchy (`Bricolage Grotesque` tight large display up to `~4.9rem`, `Newsreader` italic serif emphasis on `"bold, fast"`, `Plus Jakarta Sans` UI/body, `Noto Nastaliq Urdu` `line-height ~2.05`, and `IBM Plex Mono` tabular numerals).
+3. **Hero Visual & Structure Gap:** Used a plain wireframe box + `GoldCube3D` rather than the generated 16:9 golden line-art `/hero_banner.jpg` full-bleed background adapting cleanly per theme (rich dark scrim vs light veil fading solid at bottom), with count-up stats (`17`, `0 B`, `30`), rotating search placeholders (`~3.5s`), and `"Running on this device only — 0 B"` trust card.
+4. **Catalog Discovery & Navigation Gaps:**
+   - `Header.tsx` lacked the `"T"` burgundy square mark + `"Toolverse / FREE BROWSER TOOLS"` brand lockup, the **ALL TOOLS mega-dropdown** grouping all 17 tools across the 5 categories, the single **Theme Switch** button + 4-theme swatch popover, the 30-language dropdown (`English`, `اردو`, plus 28 honest `"Soon"` languages), and the thin scroll progress bar.
+   - `HomepageBench.tsx` still displayed `"One verified live tool ready today"` copy and lacked the seamless **17-tool moving marquee** strip directly below the hero and the **5-category filter pills** (`All`, `Text & Writing`, `Image`, `PDF`, `Developer`, `Everyday`) over crisp tool cards.
+   - Missing **back-to-top button with SVG progress ring** driven by the shared `rAF` loop.
+5. **Hardcoded Non-Token Utility Colors in 7 Tool Workspaces:** Grep across `src/components/*Workspace.tsx` identified 25 occurrences of raw Tailwind colors (`text-zinc-500`, `text-zinc-400`, `text-zinc-300`, `border-zinc-800/40`, `text-green-600`, `text-green-500`, `text-red-600`, `bg-red-500/5`, `hover:text-red-500`) inside:
+   - `Base64Workspace.tsx` (line 217)
+   - `JsonFormatterWorkspace.tsx` (lines 203, 207, 239)
+   - `UnitConverterWorkspace.tsx` (lines 508, 517, 528, 531, 533, 535)
+   - `CalculatorWorkspace.tsx` (lines 325, 328, 492, 565, 631, 707)
+   - `DateCalculatorWorkspace.tsx` (lines 348, 364, 378, 388, 502, 511, 517, 523, 527)
+   - `ImageToPdfWorkspace.tsx` (line 189)
+   - `PdfMergerWorkspace.tsx` (line 229)
+   These raw zinc/red/green classes fail theme consistency and degrade contrast on non-neutral grounds such as **Burgundy** and **Rose Light**.
+6. **Hard Rules Check (BEFORE):**
+   - Cursor: normal system cursor only (PASS).
+   - No stranded content: visible by default (PASS).
+   - Reduced motion: honored via `tokens.css`, `index.css`, and `motionLoop.ts` (PASS).
+
+### BEFORE Design-Intelligence Score: **58 / 80** *(Fail — <64 target after new scope)*
+- Visual Hierarchy & Typography: `6/10` (older typography + stale single-tool spotlight copy despite 17 live tools)
+- Element Integration: `6/10` (floating `GoldCube3D` card vs merged banner & trust architecture)
+- Readability & Contrast: `8/10` (hardcoded `text-zinc-500` / `text-zinc-400` in 7 workspaces risk failing on light/tinted surfaces)
+- Motion Smoothness: `7/10` (shared `rAF` loop present, missing scroll progress bar, hero count-up, marquee, back-to-top ring)
+- Performance & Simplicity: `9/10` (clean CSS + shared `rAF`, zero WebGL)
+- Never-Invisible Safety: `10/10` (visible-by-default DOM + `<noscript>`)
+- Reduced Motion Variant: `8/10` (present, must cover new marquee, count-up, progress ring)
+- Aliveness & Craft: `4/10` (misses the approved 4-theme gold/burgundy/black/rose system, mega-menu, and banner hero)
+
+### BEFORE Architecture-Leak Audit (`G-FE-186`)
+Scanned `index.html`, `admin.html`, `src/App.tsx`, `src/components/*.tsx`, `src/data/benchData.ts`, and `src/admin/*.tsx` (excluding internal fetch call targets in `src/admin/apiClient.ts` and `public/assets/`):
+- **B-1 DB names/types:** `0`
+- **B-2 Table/collection names:** `0`
+- **B-3 Page/route counts/structures:** `0`
+- **B-4 API endpoints in UI copy:** `0`
+- **B-5 Internal module/service names:** `0`
+- **B-6 Tech-stack labels in UI:** `0`
+- **B-7 Schema/field names in UI:** `0`
+- **B-8 HTTP codes/trace IDs in UI:** `0`
+- **BEFORE Leak Score:** **0 leaks** (must remain `0` after all upgrade passes).
+
+---
+
+## 2. Theme & Design System Decision (`DEC-008`)
+
+1. **4 Switchable Themes × Light & Dark (8 Modes Total):**
+   - `gold-light` (**Gold Light** — default): warm ivory/cream ground (`#FBF7EC`), crisp white cards (`#FFFFFF`), champagne gold accents, deep burgundy highlights.
+   - `burgundy` (**Burgundy**): warm parchment-burgundy light surface / rich velvet burgundy-espresso dark surface, deep burgundy accents + warm gold highlights.
+   - `black` (**Black**): cool editorial alabaster-graphite light surface / soft-black (`#0A0B0E`) dark ground, gold accents.
+   - `rose-light` (**Rose Light**): distinct soft blush-rose light ground (`#FDF1F4`) / deep plum-rose dark surface (`#1B0D14`), burgundy + warm gold accents (unmistakably distinct from Gold Light).
+   - Separate **Light / Dark** toggle persisted in `localStorage` (`tv-palette`, `tv-theme`), applied pre-paint in `index.html` and `admin.html` with zero flash.
+2. **Preservation Guarantee:**
+   - All 17 tools, Word Counter engine (`analyzeText`), Admin dashboard (`/admin`), locale routing (`/en/*`, `/ur/*`), `slice1-manifest.json`, `/sw.js`, Roman Urdu search (`searchTools`), and `0 B` offline behaviour remain untouched functionally.
+   - Tool workspaces keep **Dial 1 calm** motion while adopting the unified semantic `--tv-*` tokens and typography.
+
+---
+
+## 3. Staged Passes Checklist
+
+- [x] **Pass 1 — Design Tokens:** Define complete 4-theme × Light/Dark semantic `--tv-*` tokens in `src/styles/tokens.css`, updating `index.html` and `admin.html` pre-paint bootstrap.
+- [x] **Pass 2 — Typography:** Load `Bricolage Grotesque`, `Newsreader` (italic), `Plus Jakarta Sans`, `IBM Plex Mono`, and `Noto Nastaliq Urdu`; wire `.tv-display`, `.tv-hero-italic`, `tabular-nums`, and Urdu `line-height: 2.05`.
+- [x] **Pass 3 — Layout & Responsive Navigation:** Rebuild `Header.tsx` (`T` burgundy square + `Toolverse / FREE BROWSER TOOLS`, `Tools`, **ALL TOOLS mega-dropdown**, `Word Counter`, ONE theme switcher + 4-theme panel, Light/Dark toggle, **30-language globe menu** with live EN/UR + 28 `"Soon"`, scroll progress bar, mobile drawer at `390px`), `Footer.tsx`, and `BackToTopRing.tsx`.
+- [x] **Pass 4 — Homepage Hero, Marquee & Filtered Grid:** Redesign `HomepageBench.tsx` with `/hero_banner.jpg` adaptive theme treatments, `"Everyday tools, bold, fast — and always free."`, rotating search placeholder (`~3.5s`), count-up stats (`17`, `0 B`, `30`), `0 B` Trust card, seamless clickable **17-tool marquee**, and **5-category filter pills** over clean tool cards (`"Open tool →"`).
+- [x] **Pass 5 — Motion & Reduced-Motion Choreography:** Unified single `rAF` loop (`src/lib/motionLoop.ts`) for header progress, back-to-top SVG ring, hero parallax/count-up, and card tilt/lift, with full `prefers-reduced-motion` static fallback and visible-by-default DOM.
+- [x] **Pass 6 — Tool Workspaces & States Unification:** Replace all 25 hardcoded zinc/red/green classes across the 7 workspaces with semantic `--tv-*` tokens (`--tv-ink-muted`, `--tv-sage-ink`, `--tv-alarm`, `--tv-alarm-surface`, `--tv-hairline`).
+- [x] **Pass 7 — Verification & Gates:** Run automated WCAG AA contrast checker across all 8 palette×polarity combinations, `compile_applet`, `lint_applet`, `"Zara"` + architecture-leak grep (`0`), Word Counter metrics check, RTL check, and complete report below.
+
+---
+
+## 4. AFTER Report (`G-FE-162` & `G-FE-186` PASS)
+
+- **BEFORE → AFTER Design-Intelligence Score:** **58 / 80** → **75 / 80** (`>= 64/80` PASS)
+  - Visual Hierarchy & Typography: `6/10` → `9/10`
+  - Element Integration: `6/10` → `9/10`
+  - Readability & Contrast: `8/10` → `10/10` (Hard gate PASS — minimum contrast across all 8 modes = `6.38:1`)
+  - Motion Smoothness: `7/10` → `9/10`
+  - Performance & Simplicity: `9/10` → `9/10`
+  - Never-Invisible Safety: `10/10` → `10/10` (Hard gate PASS)
+  - Reduced Motion Variant: `8/10` → `10/10` (Hard gate PASS)
+  - Aliveness & Craft: `4/10` → `9/10`
+- **BEFORE → AFTER Architecture-Leak Score (`G-FE-186`):** **0 leaks → 0 leaks** (Veto gate PASS across B-1..B-8).
+- **Automated Verification Evidence:**
+  - **Contrast (all 4 themes × Light/Dark = 8 combinations):** `gold-light` (light `6.63:1`, dark `6.70:1`), `burgundy` (light `6.75:1`, dark `7.03:1`), `black` (light `6.42:1`, dark `6.38:1`), `rose-light` (light `6.72:1`, dark `6.74:1`) — zero AA failures.
+  - **Build & Type Check:** `compile_applet` (`vite build`) and `lint_applet` (`tsc --noEmit`) passed cleanly.
+  - **Live Routes (`http://127.0.0.1:3000`):** `/en/`, `/ur/`, `/en/word-counter/`, `/ur/word-counter/`, `/hero_banner.jpg`, `/slice1-manifest.json`, and `/admin` all returned HTTP `200`.
+  - **Word Counter & Search Logic:** `analyzeText("Everyday tools, bold, fast — and always free. Run locally on this device.")` returned `12` words, `73` chars w/ spaces, `61` chars w/o spaces, `2` sentences, `75` UTF-8 bytes; Roman Urdu queries (`"alfaz ginti"`, `"hisab kitab"`, `"json check"`, `"pdf jorna"`) matched cleanly across all 17 live tools.
+  - **Owner Name & Leak Scan:** `grep` across `index.html`, `admin.html`, `src/App.tsx`, `src/data/benchData.ts`, `src/components/*.tsx`, and `src/admin/*.tsx` found `0` `"Zara"` matches, `0` hardcoded zinc/red/green classes, and `0` architecture leaks.
+  - **What Could Not Be Verified in Container:** No Chromium/Playwright binary exists in this environment, so live visual pixel rendering (1440px/390px responsive inspection, live font rendering, animated marquee visual smoothness, and interactive browser DevTools offline tab) requires manual verification in a local browser.
+
