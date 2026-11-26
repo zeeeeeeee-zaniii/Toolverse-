@@ -1,4 +1,4 @@
-import type { UnitTableDefinition, UnitTableEntry } from './lengthUnits';
+import type { UnitTableDefinition, UnitTableEntry } from './lengthUnits.ts';
 
 /**
  * Exact SI, Metric, US Customary, and UK Imperial volume factors relative to 1 liter.

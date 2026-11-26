@@ -1,5 +1,5 @@
-import { DATA_TRANSFER_UNIT_TABLE } from '../unit-converter/dataTransferUnits';
-import { generateOrderedUnitPairTools } from '../unit-converter/template';
+import { DATA_TRANSFER_UNIT_TABLE } from '../unit-converter/dataTransferUnits.ts';
+import { generateOrderedUnitPairTools } from '../unit-converter/template.ts';
 
 /**
  * Third engine batch: 14 Data Transfer Rate units × 13 ordered pairs = 182 tools.

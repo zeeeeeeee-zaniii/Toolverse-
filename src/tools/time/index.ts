@@ -1,5 +1,5 @@
-import { createUnitConverterTool } from '../unit-converter/template';
-import { generateTimePairTools } from '../unit-converter/timeUnits';
+import { createUnitConverterTool } from '../unit-converter/template.ts';
+import { generateTimePairTools } from '../unit-converter/timeUnits.ts';
 
 // Auto-discovered by src/tools/registry.ts (Vite glob) and src/server/toolDiscovery.ts
 // Exactly 132 Time converters (12 units × 11 targets) on the existing unit converter template

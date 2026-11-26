@@ -1,4 +1,4 @@
-import type { UnitTableDefinition, UnitTableEntry } from './lengthUnits';
+import type { UnitTableDefinition, UnitTableEntry } from './lengthUnits.ts';
 
 /**
  * Exact SI decimal and IEC binary data transfer rate factors relative to 1 bit per second.

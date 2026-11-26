@@ -1,8 +1,8 @@
-import type { Lang } from '../../data/benchData';
-import { ANGLE_UNIT_TABLE } from './angleUnits';
-import { DATA_TRANSFER_UNIT_TABLE } from './dataTransferUnits';
-import { TIME_UNIT_TABLE } from './timeUnits';
-import { VOLUME_UNIT_TABLE } from './volumeUnits';
+import type { Lang } from '../../data/benchData.ts';
+import { ANGLE_UNIT_TABLE } from './angleUnits.ts';
+import { DATA_TRANSFER_UNIT_TABLE } from './dataTransferUnits.ts';
+import { TIME_UNIT_TABLE } from './timeUnits.ts';
+import { VOLUME_UNIT_TABLE } from './volumeUnits.ts';
 
 export interface UnitTableEntry {
   id: string;

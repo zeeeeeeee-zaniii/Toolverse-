@@ -1,5 +1,5 @@
-import { defineTool } from '../../engine/defineTool';
-import { tv, type SchemaType, type ValidationResult } from '../../engine/types';
+import { defineTool } from '../../engine/defineTool.ts';
+import { tv, type SchemaType, type ValidationResult } from '../../engine/types.ts';
 import {
   COLOR_FORMATS,
   COLOR_FORMAT_MAP,
@@ -8,7 +8,7 @@ import {
   rgbaToHex,
   type ColorFormatId,
   type ColorFormatMeta,
-} from './colorMath';
+} from './colorMath.ts';
 
 export interface ColorConversionInput {
   value: string;

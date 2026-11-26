@@ -110,9 +110,16 @@ function parseLocaleRouteFromLocation(): { lang: Lang; view: PageView; needsNorm
       qLang === 'ur' || qLang === 'en' ? qLang : saved === 'ur' ? 'ur' : 'en';
 
     let resolvedView: PageView = 'home';
-    if (qTool && ALL_VIEWS.includes(qTool as PageView)) {
+    const bareEngineMatch = /^\/([a-z0-9-]+)\/([a-z0-9-]+)$/.exec(clean);
+    if (bareEngineMatch) {
+      const matchedBareTool = getEngineToolByRoute(bareEngineMatch[1], bareEngineMatch[2]);
+      if (matchedBareTool) {
+        resolvedView = `${matchedBareTool.categorySlug}/${matchedBareTool.slug}` as PageView;
+      }
+    }
+    if (resolvedView === 'home' && qTool && ALL_VIEWS.includes(qTool as PageView)) {
       resolvedView = qTool as PageView;
-    } else {
+    } else if (resolvedView === 'home') {
       for (const viewName of ALL_VIEWS) {
         if (clean.endsWith(`/${viewName}`)) {
           resolvedView = viewName;
@@ -164,7 +171,7 @@ function readCachedManifest(): Slice1PublicManifest | null {
     const raw = window.localStorage.getItem(STORAGE_KEYS.manifest);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Slice1PublicManifest;
-    if (parsed && Array.isArray(parsed.publishedTools)) {
+    if (parsed && Array.isArray(parsed.publishedTools) && parsed.publishedTools.length > 17) {
       return parsed;
     }
   } catch {
@@ -348,7 +355,7 @@ export default function App() {
   // Single read-only manifest sync on mount (cached cleanly for offline Wi-Fi-off use; zero user data sent)
   useEffect(() => {
     let cancelled = false;
-    fetch('/slice1-manifest.json', { cache: 'no-cache' })
+    fetch('/slice1-manifest.json', { cache: 'no-store' })
       .then((res) => (res.ok ? res.json() : null))
       .then((data: Slice1PublicManifest | null) => {
         if (cancelled || !data || !Array.isArray(data.publishedTools)) return;

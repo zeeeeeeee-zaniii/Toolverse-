@@ -1,5 +1,5 @@
-import { createUnitConverterTool } from '../unit-converter/template';
-import { generateAnglePairTools } from '../unit-converter/angleUnits';
+import { createUnitConverterTool } from '../unit-converter/template.ts';
+import { generateAnglePairTools } from '../unit-converter/angleUnits.ts';
 
 // Auto-discovered by src/tools/registry.ts (Vite glob) and src/server/toolDiscovery.ts
 // Exactly 154 Angle converters (98 full + 56 partial) on the existing unit converter template

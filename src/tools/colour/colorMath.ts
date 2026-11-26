@@ -1,4 +1,4 @@
-import type { Lang } from '../../data/benchData';
+import type { Lang } from '../../data/benchData.ts';
 
 export type ColorFormatId =
   | 'hex'

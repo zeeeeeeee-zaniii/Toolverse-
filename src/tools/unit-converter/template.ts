@@ -1,11 +1,11 @@
-import { defineTool } from '../../engine/defineTool';
-import { tv } from '../../engine/types';
+import { defineTool } from '../../engine/defineTool.ts';
+import { tv } from '../../engine/types.ts';
 import {
   convertUnitValue,
   formatConvertedNumber,
   type UnitTableDefinition,
   type UnitTableEntry,
-} from './lengthUnits';
+} from './lengthUnits.ts';
 
 export interface UnitConversionInput {
   value: number;
@@ -72,7 +72,11 @@ export function createUnitConverterTool(options: UnitPairToolOptions) {
           ? 'volume'
           : table.id === 'data-transfer'
             ? 'data-transfer'
-            : 'everyday',
+            : table.id === 'angle'
+              ? 'angle'
+              : table.id === 'time'
+                ? 'time'
+                : 'everyday',
     layout: 'unit-converter',
     maxInputBytes: 8192,
     timeoutMs: 5000,

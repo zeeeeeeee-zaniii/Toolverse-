@@ -1,4 +1,4 @@
-import type { Lang, ToolFilterGroup } from '../data/benchData';
+import type { Lang, ToolFilterGroup } from '../data/benchData.ts';
 
 export type ToolLayoutKind = 'unit-converter' | 'color-converter' | 'standard-io';
 

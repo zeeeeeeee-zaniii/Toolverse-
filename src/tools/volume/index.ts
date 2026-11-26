@@ -1,5 +1,5 @@
-import { VOLUME_UNIT_TABLE } from '../unit-converter/volumeUnits';
-import { generateOrderedUnitPairTools } from '../unit-converter/template';
+import { VOLUME_UNIT_TABLE } from '../unit-converter/volumeUnits.ts';
+import { generateOrderedUnitPairTools } from '../unit-converter/template.ts';
 
 /**
  * Second engine batch: 14 Volume units × 13 ordered pairs = 182 tools.

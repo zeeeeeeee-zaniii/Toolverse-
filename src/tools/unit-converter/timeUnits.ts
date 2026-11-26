@@ -1,5 +1,5 @@
-import type { Lang } from '../../data/benchData';
-import type { UnitTableDefinition } from './lengthUnits';
+import type { Lang } from '../../data/benchData.ts';
+import type { UnitTableDefinition } from './lengthUnits.ts';
 
 export const TIME_UNIT_TABLE: UnitTableDefinition = {
   id: 'time',

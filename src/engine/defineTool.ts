@@ -4,7 +4,7 @@ import type {
   ToolExecutionMeta,
   ToolLayoutKind,
   ToolResult,
-} from './types';
+} from './types.ts';
 
 export const DEFAULT_MAX_INPUT_BYTES = 65_536;
 export const DEFAULT_TIMEOUT_MS = 5000;

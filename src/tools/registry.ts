@@ -7,10 +7,15 @@ interface ToolModuleExports {
 }
 
 // Vite build-time glob auto-discovery across src/tools/*/index.ts — never a manual import file.
-const discoveredModules: Record<string, ToolModuleExports> =
-  typeof import.meta !== 'undefined' && typeof import.meta.glob === 'function'
-    ? (import.meta.glob('./*/index.ts', { eager: true }) as Record<string, ToolModuleExports>)
-    : {};
+const discoveredModules: Record<string, ToolModuleExports> = (() => {
+  try {
+    return import.meta.glob('./*/index.ts', {
+      eager: true,
+    }) as Record<string, ToolModuleExports>;
+  } catch {
+    return {};
+  }
+})();
 
 const hydratedFallbackTools: EngineToolDefinition[] = [];
 

@@ -236,7 +236,9 @@ export const Header: React.FC<HeaderProps> = ({
                       cat.id === 'length' ||
                       cat.id === 'volume' ||
                       cat.id === 'data-transfer' ||
-                      cat.id === 'colour';
+                      cat.id === 'colour' ||
+                      cat.id === 'angle' ||
+                      cat.id === 'time';
                     const displayTools =
                       isLargeEngineCat ? catTools.slice(0, 4) : catTools;
                     return (
@@ -668,7 +670,9 @@ export const Header: React.FC<HeaderProps> = ({
                 cat.id === 'length' ||
                 cat.id === 'volume' ||
                 cat.id === 'data-transfer' ||
-                cat.id === 'colour'
+                cat.id === 'colour' ||
+                cat.id === 'angle' ||
+                cat.id === 'time'
                   ? catTools.slice(0, 4)
                   : catTools;
               return (

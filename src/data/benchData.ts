@@ -1470,8 +1470,12 @@ export function buildBenchToolsFromManifest(
   const baseCatalog = [...BENCH_TOOLS, ...extraTools];
   if (!manifest) return baseCatalog;
 
+  const publishedBySlug = new Map(
+    manifest.publishedTools.map((item) => [item.slug, item] as const),
+  );
+
   return baseCatalog.map((tool) => {
-    const publishedMatch = manifest.publishedTools.find((item) => item.slug === tool.slug);
+    const publishedMatch = publishedBySlug.get(tool.slug);
     if (!publishedMatch) {
       if (tool.status === 'live') {
         return {
