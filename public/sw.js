@@ -1,11 +1,10 @@
-const CACHE_NAME = 'toolverse-slice1-v8';
+const CACHE_NAME = 'toolverse-slice1-v10';
 const APP_SHELL_URLS = [
   '/',
   '/en/',
   '/ur/',
   '/en/word-counter/',
   '/ur/word-counter/',
-  '/hero_banner.jpg',
   '/slice1-manifest.json',
 ];
 

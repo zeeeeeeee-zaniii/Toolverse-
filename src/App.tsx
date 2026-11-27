@@ -22,16 +22,21 @@ import { TextDiffCheckerWorkspace } from './components/TextDiffCheckerWorkspace'
 import { UnitConverterWorkspace } from './components/UnitConverterWorkspace';
 import { UuidGeneratorWorkspace } from './components/UuidGeneratorWorkspace';
 import { WordCounterWorkspace } from './components/WordCounterWorkspace';
+import { ToolBreadcrumbBar, ToolRelatedStrip } from './components/ToolFlowChrome';
+import { ScrollProgressBar } from './components/ScrollProgressBar';
+import { KeyboardShortcutsModal } from './components/KeyboardShortcutsModal';
 import {
   BENCH_TOOLS,
   UI_COPY,
   buildBenchToolsFromManifest,
+  getToolFilterGroup,
   type BenchToolItem,
   type Lang,
   type PageView,
   type Slice1PublicManifest,
   type ThemeMode,
   type ThemePalette,
+  type ToolFilterGroup,
 } from './data/benchData';
 import { benchMotionLoop } from './lib/motionLoop';
 import {
@@ -152,7 +157,7 @@ function readInitialTheme(): ThemeMode {
   return 'light';
 }
 
-const VALID_PALETTES: ThemePalette[] = ['gold-light', 'burgundy', 'black', 'rose-light'];
+const VALID_PALETTES: ThemePalette[] = ['slate-blue', 'forest-emerald'];
 
 function readInitialPalette(): ThemePalette {
   try {
@@ -163,7 +168,7 @@ function readInitialPalette(): ThemePalette {
   } catch {
     // Ignore storage restriction
   }
-  return 'gold-light';
+  return 'slate-blue';
 }
 
 function readCachedManifest(): Slice1PublicManifest | null {
@@ -240,6 +245,8 @@ export default function App() {
   const [bannerDismissed, setBannerDismissed] = useState<boolean>(readBannerDismissed);
   const [searchModalOpen, setSearchModalOpen] = useState(false);
   const [searchModalQuery, setSearchModalQuery] = useState('');
+  const [shortcutsModalOpen, setShortcutsModalOpen] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState<'all' | ToolFilterGroup>('all');
 
   const engineTools = useMemo(() => getAllEngineTools(), []);
   const engineBenchItems = useMemo(() => getEngineBenchItems(), []);
@@ -256,6 +263,11 @@ export default function App() {
     if (!activeEngineTool) return undefined;
     return catalogTools.find((item) => item.slug === activeEngineTool.slug);
   }, [activeEngineTool, catalogTools]);
+  const activeToolItem = useMemo(() => {
+    if (view === 'home') return undefined;
+    if (activeEngineBenchItem) return activeEngineBenchItem;
+    return catalogTools.find((item) => item.id === view);
+  }, [activeEngineBenchItem, catalogTools, view]);
   const wordCounterTool = useMemo(
     () => catalogTools.find((item) => item.id === 'word-counter') ?? BENCH_TOOLS[0],
     [catalogTools],
@@ -542,6 +554,12 @@ export default function App() {
         return;
       }
 
+      if (!inEditable && (e.key === '?' || (e.key === '/' && e.shiftKey)) && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        setShortcutsModalOpen((prev) => !prev);
+        return;
+      }
+
       if (!inEditable && e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey) {
         e.preventDefault();
         setSearchModalQuery('');
@@ -615,6 +633,15 @@ export default function App() {
     [lang, scrollToPosition],
   );
 
+  const handleSelectCategory = useCallback(
+    (category: 'all' | ToolFilterGroup) => {
+      setSelectedCategory(category);
+      const targetId = category === 'all' ? 'all-tools-grid' : `cat-${category}`;
+      handleNavigate('home', targetId);
+    },
+    [handleNavigate],
+  );
+
   const handleOpenTool = useCallback(
     (tool: BenchToolItem) => {
       if (tool.status === 'live') {
@@ -681,6 +708,7 @@ export default function App() {
 
   return (
     <div id="top" className="min-h-screen flex flex-col">
+      <ScrollProgressBar lang={lang} />
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-xl focus:text-sm focus:font-semibold"
@@ -702,11 +730,21 @@ export default function App() {
         onToggleTheme={handleToggleTheme}
         onSelectPalette={handleSelectPalette}
         onNavigate={handleNavigate}
+        onSelectCategory={handleSelectCategory}
         onOpenTool={handleOpenTool}
         onOpenSearch={() => handleOpenSearchModal('')}
+        onOpenShortcuts={() => setShortcutsModalOpen(true)}
       />
 
       <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
+        {view !== 'home' && activeToolItem && (
+          <ToolBreadcrumbBar
+            lang={lang}
+            tool={activeToolItem}
+            onBackHome={() => handleNavigate('home')}
+            onSelectCategory={handleSelectCategory}
+          />
+        )}
         {view === 'word-counter' ? (
           <WordCounterWorkspace
             lang={lang}
@@ -869,6 +907,7 @@ export default function App() {
             isPublished={activeEngineBenchItem.status === 'live'}
             isSaved={savedIds.includes(activeEngineBenchItem.id)}
             onBackHome={() => handleNavigate('home')}
+            onBackCategory={() => handleSelectCategory(getToolFilterGroup(activeEngineBenchItem))}
             onToggleSave={() => handleToggleSave(activeEngineBenchItem.id)}
             onNavigateTool={(catSlug, slug) =>
               handleNavigate(`${catSlug}/${slug}` as PageView)
@@ -880,6 +919,8 @@ export default function App() {
             tools={catalogTools}
             savedIds={savedIds}
             recentIds={recentIds}
+            selectedCategory={selectedCategory}
+            onResetCategory={() => setSelectedCategory('all')}
             showUrduBanner={!bannerDismissed && lang === 'en'}
             onDismissUrduBanner={handleDismissUrduBanner}
             onToggleLang={handleToggleLang}
@@ -888,6 +929,16 @@ export default function App() {
             onClearHistory={handleClearHistory}
             onOpenSearchModal={handleOpenSearchModal}
             onSaveRequest={handleSaveRequest}
+          />
+        )}
+        {view !== 'home' && !activeEngineTool && activeToolItem && activeToolItem.status === 'live' && (
+          <ToolRelatedStrip
+            lang={lang}
+            currentTool={activeToolItem}
+            tools={catalogTools}
+            onOpenTool={handleOpenTool}
+            onSelectCategory={handleSelectCategory}
+            onBackHome={() => handleNavigate('home')}
           />
         )}
       </main>
@@ -912,6 +963,12 @@ export default function App() {
         onClose={() => setSearchModalOpen(false)}
         onSelectTool={handleOpenTool}
         onSaveRequest={handleSaveRequest}
+      />
+
+      <KeyboardShortcutsModal
+        open={shortcutsModalOpen}
+        lang={lang}
+        onClose={() => setShortcutsModalOpen(false)}
       />
     </div>
   );

@@ -9,6 +9,7 @@ import {
   Check,
   Clock,
   Copy,
+  HardDrive,
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
@@ -33,6 +34,7 @@ interface EngineToolShellProps {
   isPublished: boolean;
   isSaved: boolean;
   onBackHome: () => void;
+  onBackCategory?: () => void;
   onToggleSave: () => void;
   onNavigateTool: (categorySlug: string, slug: string) => void;
 }
@@ -47,6 +49,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
   isPublished,
   isSaved,
   onBackHome,
+  onBackCategory,
   onToggleSave,
   onNavigateTool,
 }) => {
@@ -494,6 +497,38 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                 </div>
               )}
 
+              {unitTable?.id === 'data-storage' && (
+                <div
+                  className="p-3 text-xs rounded-lg border flex items-start gap-2"
+                  style={{
+                    backgroundColor: 'var(--tv-surface-raised)',
+                    borderColor: 'var(--tv-gold)',
+                    color: 'var(--tv-ink)',
+                  }}
+                >
+                  <HardDrive className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--tv-gold-ink)' }} aria-hidden="true" />
+                  <div>
+                    <span className="font-bold">
+                      {lang === 'ur' ? 'اسٹوریج سسٹم (اعشاری SI بمقابلہ بائنری IEC):' : 'Storage System (Decimal SI vs. Binary IEC):'}
+                    </span>{' '}
+                    {(() => {
+                      const describeSystem = (unitId?: string) => {
+                        if (unitId === 'kibibyte' || unitId === 'mebibyte' || unitId === 'gibibyte' || unitId === 'tebibyte') {
+                          return lang === 'ur' ? 'بائنری (IEC، 1024 کی طاقت)' : 'Binary (IEC, powers of 1024)';
+                        }
+                        if (unitId === 'kilobyte' || unitId === 'megabyte' || unitId === 'gigabyte' || unitId === 'terabyte' || unitId === 'petabyte' || unitId === 'exabyte') {
+                          return lang === 'ur' ? 'اعشاری (SI، 1000 کی طاقت)' : 'Decimal (SI, powers of 1000)';
+                        }
+                        return lang === 'ur' ? 'بنیادی اکائی (اعشاری اور بائنری دونوں میں مشترک)' : 'Base unit (shared by Decimal & Binary)';
+                      };
+                      return lang === 'ur'
+                        ? `${activeFromUnit?.name.ur} (${unitOutput.fromSymbol}): ${describeSystem(activeFromUnit?.id)} · ${activeToUnit?.name.ur} (${unitOutput.toSymbol}): ${describeSystem(activeToUnit?.id)}۔ نوٹ: 1 کلو بائٹ (KB) = 1,000 بائٹس (اعشاری)، جبکہ 1 کیبی بائٹ (KiB) = 1,024 بائٹس (بائنری)۔`
+                        : `${activeFromUnit?.name.en} (${unitOutput.fromSymbol}): ${describeSystem(activeFromUnit?.id)} · ${activeToUnit?.name.en} (${unitOutput.toSymbol}): ${describeSystem(activeToUnit?.id)}. Kilobyte (1 KB = 1,000 B) is Decimal SI; Kibibyte (1 KiB = 1,024 B) is Binary IEC.`;
+                    })()}
+                  </div>
+                </div>
+              )}
+
               {/* Exact Factor & Execution Metadata */}
               <div
                 className="pt-3 border-t flex flex-wrap items-center justify-between gap-3 text-xs"
@@ -517,8 +552,15 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
           ) : null}
 
           <noscript>
-            <div className="tv-recess p-4 border text-sm" style={{ borderColor: 'var(--tv-hairline)' }}>
-              {toolDef.metadata.summary[lang]}
+            <div className="tv-recess p-4 border text-sm space-y-1" style={{ borderColor: 'var(--tv-hairline)' }}>
+              <div>{toolDef.metadata.summary[lang]}</div>
+              {unitTable?.id === 'data-storage' && (
+                <div className="text-xs opacity-80">
+                  {lang === 'ur'
+                    ? 'اعشاری SI اکائیاں (KB, MB, GB, TB, PB, EB) 1000 کی طاقت استعمال کرتی ہیں اور بائنری IEC اکائیاں (KiB, MiB, GiB, TiB) 1024 کی طاقت۔'
+                    : 'Decimal SI units (KB, MB, GB, TB, PB, EB) use powers of 1000; Binary IEC units (KiB, MiB, GiB, TiB) use powers of 1024.'}
+                </div>
+              )}
             </div>
           </noscript>
         </section>
@@ -822,17 +864,39 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
       {/* Related Converters */}
       {relatedTools.length > 0 && (
         <section className="space-y-4">
-          <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} aria-hidden="true" />
-            <h2 className="tv-display text-xl sm:text-2xl m-0" style={{ color: 'var(--tv-ink)' }}>
-              {toolDef.categorySlug === 'colour'
-                ? lang === 'ur'
-                  ? 'متعلقہ رنگ کنورٹرز'
-                  : 'Related colour converters'
-                : lang === 'ur'
-                  ? 'متعلقہ کنورٹرز'
-                  : 'Related converters'}
-            </h2>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <Sparkles className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} aria-hidden="true" />
+              <h2 className="tv-display text-xl sm:text-2xl m-0" style={{ color: 'var(--tv-ink)' }}>
+                {toolDef.categorySlug === 'colour'
+                  ? lang === 'ur'
+                    ? 'متعلقہ رنگ کنورٹرز'
+                    : 'Related colour converters'
+                  : lang === 'ur'
+                    ? 'متعلقہ کنورٹرز'
+                    : 'Related converters'}
+              </h2>
+            </div>
+
+            {onBackCategory && (
+              <button
+                type="button"
+                onClick={onBackCategory}
+                className="tv-control min-h-[38px] px-3.5 border text-xs font-semibold inline-flex items-center gap-1.5 transition-colors hover:border-[var(--tv-accent)]"
+                style={{
+                  backgroundColor: 'var(--tv-surface)',
+                  borderColor: 'var(--tv-hairline-strong)',
+                  color: 'var(--tv-accent-ink)',
+                }}
+              >
+                <span>
+                  {lang === 'ur'
+                    ? `تمام ${benchTool.category[lang]}`
+                    : `View all ${benchTool.category[lang]}`}
+                </span>
+                <ArrowRight className={`w-3.5 h-3.5 ${lang === 'ur' ? 'rotate-180' : ''}`} aria-hidden="true" />
+              </button>
+            )}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">

@@ -26,9 +26,9 @@
     transition: background-color var(--tv-dur-fast) ease, color var(--tv-dur-fast) ease;
   }
 
-  /* Visible accessible focus ring using gold accent */
+  /* Visible accessible focus ring using palette accent */
   *:focus-visible {
-    outline: 2px solid var(--tv-gold-lit);
+    outline: 2px solid var(--tv-accent-lit);
     outline-offset: 3px;
   }
 
@@ -50,12 +50,12 @@ html[lang="ur"] body {
 
 html[lang="en"] .tv-display {
   font-family: var(--tv-font-display);
-  font-weight: 800;
-  letter-spacing: -0.025em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .tv-hero-title {
-  line-height: 1.05;
+  line-height: 1.12;
 }
 
 html[lang="ur"] .tv-display,
@@ -67,10 +67,10 @@ html[lang="ur"] .tv-hero-title {
 }
 
 .tv-hero-italic {
-  font-family: var(--tv-font-serif-italic);
-  font-style: italic;
-  font-weight: 500;
-  letter-spacing: -0.015em;
+  font-family: var(--tv-font-display);
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 html[lang="ur"] .tv-hero-italic {
@@ -82,8 +82,8 @@ html[lang="ur"] .tv-hero-italic {
 
 .tv-smallcaps {
   font-family: var(--tv-font-sans);
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
@@ -124,35 +124,125 @@ html[lang="ur"] .tv-smallcaps {
   border-radius: var(--tv-radius-control);
 }
 
-/* Toolverse hero banner adaptive photo veil fading cleanly to solid ground at bottom */
-.tv-hero-veil-layer {
+/* Clean soft palette gradient behind centered hero */
+.tv-hero-gradient-layer {
+  background: var(--tv-hero-gradient);
+}
+
+/* Slow, blurred, video-like drifting tools backdrop using existing theme colors only */
+@keyframes tv-backdrop-drift-a {
+  0% {
+    transform: translate3d(-4%, -2%, 0) scale(1) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) scale(1.06) rotate(2deg);
+  }
+  100% {
+    transform: translate3d(-4%, -2%, 0) scale(1) rotate(-2deg);
+  }
+}
+
+@keyframes tv-backdrop-drift-b {
+  0% {
+    transform: translate3d(5%, 2%, 0) scale(1.04) rotate(2deg);
+  }
+  50% {
+    transform: translate3d(-5%, -3%, 0) scale(0.98) rotate(-2deg);
+  }
+  100% {
+    transform: translate3d(5%, 2%, 0) scale(1.04) rotate(2deg);
+  }
+}
+
+.tv-backdrop-video {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.tv-backdrop-layer {
+  position: absolute;
+  inset: -12%;
+  filter: blur(34px);
+  opacity: 0.24;
+  will-change: transform;
+}
+
+html.dark .tv-backdrop-layer {
+  opacity: 0.28;
+}
+
+.tv-backdrop-drift-a {
+  animation: tv-backdrop-drift-a 48s ease-in-out infinite;
+}
+
+.tv-backdrop-drift-b {
+  animation: tv-backdrop-drift-b 64s ease-in-out infinite;
+}
+
+.tv-backdrop-veil {
+  position: absolute;
+  inset: 0;
   background: linear-gradient(
-    to bottom,
-    var(--tv-hero-veil) 0%,
-    var(--tv-hero-veil-mid) 56%,
-    var(--tv-ground) 100%
+    180deg,
+    color-mix(in srgb, var(--tv-ground) 72%, transparent) 0%,
+    color-mix(in srgb, var(--tv-ground) 86%, transparent) 42%,
+    color-mix(in srgb, var(--tv-ground) 92%, transparent) 100%
   );
 }
 
-/* Confident tool card hover lift */
+/* ToolDeft-style pastel icon tiles (harmonized across Light & Dark existing themes) */
+.tv-pastel-tile {
+  background-color: var(--tv-tile-bg);
+  color: var(--tv-tile-ink);
+  border-color: var(--tv-tile-border);
+}
+
+html.dark .tv-pastel-tile {
+  background-color: var(--tv-tile-dark-bg);
+  color: var(--tv-tile-dark-ink);
+  border-color: var(--tv-tile-dark-border);
+}
+
+/* Subtle tool card motion (one hairline border, one soft shadow, transform-only lift) */
 .tv-tool-card {
   background-color: var(--tv-surface-card);
   border: 1px solid var(--tv-hairline);
   border-radius: var(--tv-radius-card);
   box-shadow: var(--tv-shadow-soft);
   transition:
-    transform var(--tv-dur-fast) var(--tv-ease-calm),
-    border-color var(--tv-dur-fast) ease,
-    box-shadow var(--tv-dur-fast) var(--tv-ease-calm);
+    transform 220ms var(--tv-ease-calm),
+    border-color 220ms ease;
 }
 
 .tv-tool-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--tv-gold);
-  box-shadow: var(--tv-shadow-lift);
+  transform: translateY(-3px);
+  border-color: var(--tv-accent);
 }
 
-/* Marquee strip: seamless horizontal ticker (always LTR track for smooth continuous flow) */
+.tv-tool-card .tv-tool-logo {
+  transition: transform 220ms var(--tv-ease-calm);
+}
+
+.tv-tool-card:hover .tv-tool-logo {
+  transform: scale(1.05);
+}
+
+.tv-tool-card .tv-tool-arrow {
+  transition: transform 220ms var(--tv-ease-calm);
+}
+
+.tv-tool-card:hover .tv-tool-arrow {
+  transform: translateX(3px);
+}
+
+html[dir="rtl"] .tv-tool-card:hover .tv-tool-arrow {
+  transform: translateX(-3px);
+}
+
+/* Marquee strip: slowed to half speed (600s) for calm legibility */
 @keyframes tv-marquee-scroll {
   0% {
     transform: translate3d(0, 0, 0);
@@ -166,7 +256,7 @@ html[lang="ur"] .tv-smallcaps {
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: tv-marquee-scroll 46s linear infinite;
+  animation: tv-marquee-scroll 600s linear infinite;
 }
 
 .tv-marquee-viewport:hover .tv-marquee-track,
@@ -174,63 +264,18 @@ html[lang="ur"] .tv-smallcaps {
   animation-play-state: paused;
 }
 
-/* CSS 3D perspective stage for discovery cards (opacity stays visible; transform-only) */
+/* Gentle scroll settle wrapper for discovery cards (opacity stays >= 0.96 so content is never hidden) */
 .tv-tilt-stage {
-  perspective: 950px;
+  will-change: transform;
 }
 
 .tv-tilt-card {
-  transform-style: preserve-3d;
   will-change: transform;
-  transition: border-color var(--tv-dur-fast) ease, box-shadow var(--tv-dur-fast) ease;
+  transition: border-color var(--tv-dur-fast) ease;
 }
 
 .tv-tilt-card:hover {
-  border-color: var(--tv-gold);
-}
-
-/* Pure CSS 3D Gold Cube (preserve-3d, zero WebGL, static isometric under reduced motion) */
-.tv-cube-scene {
-  width: 84px;
-  height: 84px;
-  perspective: 720px;
-}
-
-.tv-cube {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  transform: rotateX(-22deg) rotateY(34deg);
-  will-change: transform;
-}
-
-.tv-cube-face {
-  position: absolute;
-  inset: 0;
-  border: 1.5px solid var(--tv-gold);
-  background-color: rgba(182, 139, 58, 0.08);
-  border-radius: 6px;
-  backface-visibility: visible;
-}
-
-.tv-cube-front {
-  transform: translateZ(42px);
-}
-.tv-cube-back {
-  transform: rotateY(180deg) translateZ(42px);
-}
-.tv-cube-right {
-  transform: rotateY(90deg) translateZ(42px);
-}
-.tv-cube-left {
-  transform: rotateY(-90deg) translateZ(42px);
-}
-.tv-cube-top {
-  transform: rotateX(90deg) translateZ(42px);
-}
-.tv-cube-bottom {
-  transform: rotateX(-90deg) translateZ(42px);
+  border-color: var(--tv-accent);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -238,8 +283,16 @@ html[lang="ur"] .tv-smallcaps {
     scroll-behavior: auto;
   }
 
+  .tv-backdrop-drift-a,
+  .tv-backdrop-drift-b {
+    animation: none !important;
+    transform: none !important;
+  }
+
   .tv-tilt-card,
-  .tv-tool-card:hover {
+  .tv-tool-card:hover,
+  .tv-tool-card:hover .tv-tool-logo,
+  .tv-tool-card:hover .tv-tool-arrow {
     transform: none !important;
     opacity: 1 !important;
   }
@@ -254,10 +307,6 @@ html[lang="ur"] .tv-smallcaps {
 
   .tv-marquee-duplicate {
     display: none !important;
-  }
-
-  .tv-cube {
-    transform: rotateX(-22deg) rotateY(34deg) !important;
   }
 
   *,

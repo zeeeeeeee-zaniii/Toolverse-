@@ -7,9 +7,9 @@ interface ScrollTiltCardProps {
 }
 
 /**
- * Homepage-only CSS perspective scroll tilt & lift wrapper.
- * Uses the single shared lerped rAF loop and cached card offsets (zero per-frame layout reads).
- * Opacity stays >= 0.94 so content is never stranded invisible.
+ * Subtle, calm viewport entrance settle wrapper for discovery cards.
+ * Uses the single shared lerped rAF loop and cached offsets (zero per-frame layout reads).
+ * Opacity stays >= 0.96 so content is always readable and never stranded invisible.
  */
 export const ScrollTiltCard: React.FC<ScrollTiltCardProps> = ({ children, className = '' }) => {
   const id = useId();
@@ -36,18 +36,17 @@ export const ScrollTiltCard: React.FC<ScrollTiltCardProps> = ({ children, classN
           el.style.opacity = '1';
           return;
         }
-        const triggerBottom = scrollY + viewportHeight * 0.96;
-        const span = Math.max(180, viewportHeight * 0.38);
+        const triggerBottom = scrollY + viewportHeight * 0.98;
+        const span = Math.max(160, viewportHeight * 0.34);
         const raw = (triggerBottom - cardTopRef.current) / span;
         const progress = Math.max(0, Math.min(1, raw));
         const eased = 1 - Math.pow(1 - progress, 2);
-        const liftY = (1 - eased) * 18;
-        const tiltX = (1 - eased) * 6.5;
-        const opacity = 0.94 + eased * 0.06;
+        const liftY = (1 - eased) * 10;
+        const opacity = 0.96 + eased * 0.04;
 
-        el.style.transform = `perspective(950px) translate3d(0, ${liftY.toFixed(2)}px, 0) rotateX(${tiltX.toFixed(2)}deg)`;
+        el.style.transform = `translate3d(0, ${liftY.toFixed(2)}px, 0)`;
         el.style.opacity = opacity.toFixed(3);
-      }
+      },
     );
 
     return () => {

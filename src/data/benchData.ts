@@ -1,6 +1,6 @@
 export type Lang = 'en' | 'ur';
 export type ThemeMode = 'light' | 'dark';
-export type ThemePalette = 'gold-light' | 'burgundy' | 'black' | 'rose-light';
+export type ThemePalette = 'slate-blue' | 'forest-emerald';
 export type ToolFilterGroup =
   | 'text'
   | 'image'
@@ -12,7 +12,11 @@ export type ToolFilterGroup =
   | 'data-transfer'
   | 'colour'
   | 'angle'
-  | 'time';
+  | 'time'
+  | 'pressure'
+  | 'mass-weight'
+  | 'energy'
+  | 'data-storage';
 export type CorePageView =
   | 'home'
   | 'word-counter'
@@ -38,45 +42,27 @@ export interface ThemeOption {
   id: ThemePalette;
   name: Record<Lang, string>;
   description: Record<Lang, string>;
-  swatches: [string, string, string];
+  swatches: string[];
 }
 
 export const THEME_OPTIONS: ThemeOption[] = [
   {
-    id: 'gold-light',
-    name: { en: 'Gold Light', ur: 'گولڈ لائٹ' },
+    id: 'slate-blue',
+    name: { en: 'Slate Blue', ur: 'سلیٹ بلیو' },
     description: {
-      en: 'Warm ivory cream, brass gold accents, burgundy highlights',
-      ur: 'ہلکی کریم سطح، سنہری نمایاں رنگ اور برگنڈی جھلک',
+      en: 'Cool mist, steel blue & midnight navy',
+      ur: 'ہلکی برفانی سطح، اسٹیل بلیو اور گہرا نیوی',
     },
-    swatches: ['#FBF7EC', '#B68B3A', '#731A2F'],
+    swatches: ['#101722', '#26364C', '#4D6680', '#829AB0', '#B8C6D2', '#F0F2F3'],
   },
   {
-    id: 'burgundy',
-    name: { en: 'Burgundy', ur: 'برگنڈی' },
+    id: 'forest-emerald',
+    name: { en: 'Forest Emerald', ur: 'فاریسٹ ایمرلڈ' },
     description: {
-      en: 'Deep velvet burgundy accents with warm cream & wine surfaces',
-      ur: 'گہرے برگنڈی رنگ اور متوازن گرم سطوح',
+      en: 'Warm cream, botanical sage & deep pine',
+      ur: 'نرم کریم، قدرتی سبز اور گہرا زمرد',
     },
-    swatches: ['#6F122A', '#CCA152', '#FAF3F4'],
-  },
-  {
-    id: 'black',
-    name: { en: 'Black', ur: 'بلیک' },
-    description: {
-      en: 'Soft obsidian black ground paired with crisp champagne gold',
-      ur: 'نرم سیاہ پس منظر اور چمکتا سنہری انداز',
-    },
-    swatches: ['#090A0C', '#C89F4F', '#F4EFE4'],
-  },
-  {
-    id: 'rose-light',
-    name: { en: 'Rose Light', ur: 'روز لائٹ' },
-    description: {
-      en: 'Soft blush-rose canvas with burgundy and warm gold touches',
-      ur: 'نرم گلابی پس منظر اور برگنڈی و سنہری جھلک',
-    },
-    swatches: ['#FCECEF', '#831C3A', '#B68841'],
+    swatches: ['#071B18', '#123C35', '#286451', '#638B72', '#B8C8A7', '#F4EAD8'],
   },
 ];
 
@@ -175,6 +161,38 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
       ur: 'وقت کی تمام 132 نینو سیکنڈ، سیکنڈ، منٹ، گھنٹے، دن، مہینے اور سال تبدیلیاں',
     },
   },
+  {
+    id: 'pressure',
+    label: { en: 'Pressure', ur: 'دباؤ' },
+    shortDesc: {
+      en: 'All 132 exact Pascal, Kilopascal, Megapascal, Bar, Millibar, hPa, Atmosphere, PSI, Torr, mmHg, inHg, and kg/cm² converters',
+      ur: 'دباؤ کی تمام 132 پاسکل، بار، ایٹموسفیئر، PSI، Torr، mmHg اور inHg تبدیلیاں',
+    },
+  },
+  {
+    id: 'mass-weight',
+    label: { en: 'Mass & Weight', ur: 'کمیت اور وزن' },
+    shortDesc: {
+      en: 'All 132 exact kilogram, gram, milligram, tonne, UK ton, US ton, pound, ounce, troy ounce, stone, carat, and AMU converters',
+      ur: 'وزن اور کمیت کی تمام 132 کلوگرام، گرام، ٹن، پاؤنڈ، اونس، اسٹون اور قیراط تبدیلیاں',
+    },
+  },
+  {
+    id: 'energy',
+    label: { en: 'Energy', ur: 'توانائی' },
+    shortDesc: {
+      en: 'All 132 exact Joule, Kilojoule, Calorie, Kilocalorie, BTU, Foot Pound, Erg, eV, Watt Hour, kWh, Therm, and Ton TNT converters',
+      ur: 'توانائی کی تمام 132 جول، کیلوری، BTU، واٹ گھنٹہ، kWh، تھرم اور الیکٹران وولٹ تبدیلیاں',
+    },
+  },
+  {
+    id: 'data-storage',
+    label: { en: 'Data Storage', ur: 'ڈیٹا اسٹوریج' },
+    shortDesc: {
+      en: 'All 132 exact Decimal SI (KB–EB, powers of 1000) and Binary IEC (KiB–TiB, powers of 1024) data storage converters',
+      ur: 'ڈیٹا اسٹوریج کی تمام 132 اعشاری (KB–EB) اور بائنری (KiB–TiB) تبدیلیاں',
+    },
+  },
 ];
 
 export interface PlannedLanguageItem {
@@ -220,17 +238,16 @@ export const PLANNED_LANGUAGES: PlannedLanguageItem[] = [
 
 export const ROTATING_SEARCH_PLACEHOLDERS: Record<Lang, string[]> = {
   en: [
-    'Search tools — try "word counter" or "alfaz ginti"...',
-    'Try "hex to rgb" or "rang badlo"...',
-    'Try "compress image" or "tasveer chota"...',
+    'Search tools — try "word counter" or "hex to rgb"...',
+    'Try "compress image" or "resize photo"...',
     'Try "merge pdf" or "split pdf"...',
     'Try "calculator", "mbps to kbps", or "liter to gallon"...',
   ],
   ur: [
-    'آلہ تلاش کریں — لکھیں "الفاظ" یا "alfaz ginti"...',
-    'لکھیں "hex to rgb" یا "rang badlo"...',
-    'لکھیں "تصویر کمپریس" یا "tasveer"...',
-    'لکھیں "پی ڈی ایف جوڑیں" یا "pdf"...',
+    'آلہ تلاش کریں — لکھیں "الفاظ گنتی" یا "حروف"...',
+    'لکھیں "hex to rgb" یا "رنگ بدلیں"...',
+    'لکھیں "تصویر کمپریس" یا "تصویر سائز"...',
+    'لکھیں "پی ڈی ایف جوڑیں" یا "پی ڈی ایف"...',
     'لکھیں "mbps to kbps"، "لیٹر گیلن" یا "وزن"...',
   ],
 };
@@ -302,6 +319,66 @@ const TIME_SLUG_PARTS = new Set([
   'century',
 ]);
 
+const PRESSURE_SLUG_PARTS = new Set([
+  'pascal',
+  'kilopascal',
+  'megapascal',
+  'bar',
+  'millibar',
+  'hpa',
+  'atmosphere',
+  'psi',
+  'torr',
+  'mmhg',
+  'inhg',
+  'kg-per-sq-cm',
+]);
+
+const MASS_WEIGHT_SLUG_PARTS = new Set([
+  'atomic-mass-unit',
+  'carat',
+  'gram',
+  'kilogram',
+  'milligram',
+  'ounce',
+  'pound',
+  'stone',
+  'tonne',
+  'troy-ounce',
+  'uk-ton',
+  'us-ton',
+]);
+
+const ENERGY_SLUG_PARTS = new Set([
+  'btu',
+  'calorie',
+  'electronvolt',
+  'erg',
+  'foot-pound',
+  'joule',
+  'kilocalorie',
+  'kilojoule',
+  'kilowatt-hour',
+  'therm',
+  'ton-tnt',
+  'watt-hour',
+]);
+
+const DATA_STORAGE_SLUG_PARTS = new Set([
+  'bit',
+  'byte',
+  'exabyte',
+  'gibibyte',
+  'gigabyte',
+  'kibibyte',
+  'kilobyte',
+  'mebibyte',
+  'megabyte',
+  'petabyte',
+  'tebibyte',
+  'terabyte',
+]);
+
 export function getToolFilterGroup(
   toolOrId: string | { id: string; categorySlug?: string },
 ): ToolFilterGroup {
@@ -314,6 +391,10 @@ export function getToolFilterGroup(
   if (catSlug === 'colour') return 'colour';
   if (catSlug === 'angle') return 'angle';
   if (catSlug === 'time') return 'time';
+  if (catSlug === 'pressure') return 'pressure';
+  if (catSlug === 'mass-weight') return 'mass-weight';
+  if (catSlug === 'energy') return 'energy';
+  if (catSlug === 'data-storage') return 'data-storage';
 
   if (
     toolId === 'word-counter' ||
@@ -368,6 +449,18 @@ export function getToolFilterGroup(
     }
     if (TIME_SLUG_PARTS.has(fromPart)) {
       return 'time';
+    }
+    if (PRESSURE_SLUG_PARTS.has(fromPart)) {
+      return 'pressure';
+    }
+    if (MASS_WEIGHT_SLUG_PARTS.has(fromPart)) {
+      return 'mass-weight';
+    }
+    if (ENERGY_SLUG_PARTS.has(fromPart)) {
+      return 'energy';
+    }
+    if (DATA_STORAGE_SLUG_PARTS.has(fromPart)) {
+      return 'data-storage';
     }
     return 'length';
   }
@@ -1164,8 +1257,8 @@ export const POPULAR_SEARCH_CHIPS: Record<Lang, Array<{ label: string; query: st
   en: [
     { label: 'Word counter', query: 'word' },
     { label: 'Reading time', query: 'reading time' },
-    { label: 'الفاظ گنتی', query: 'alfaz' },
-    { label: 'PDF 200 KB', query: 'pdf' },
+    { label: 'Hex to RGB', query: 'hex to rgb' },
+    { label: 'PDF merger', query: 'pdf' },
   ],
   ur: [
     { label: 'الفاظ گنتی', query: 'الفاظ' },
@@ -1205,13 +1298,13 @@ export const UI_COPY = {
     switchPolarityAria: 'Toggle light or dark mode',
     langSoonBadge: 'Soon',
     heroEyebrow: 'Free forever · No login · 0 B uploaded',
-    heroHeadline: 'Everyday tools, bold, fast — and always free.',
+    heroHeadline: 'Everyday tools, clear, fast — and always free.',
     heroHeadlineStart: 'Everyday tools, ',
-    heroHeadlineItalic: 'bold, fast',
+    heroHeadlineItalic: 'clear, fast',
     heroHeadlineEnd: ' — and always free.',
     heroSubhead:
-      'Count words, shrink photos, merge PDFs, validate JSON, and calculate dates in seconds — running strictly on this device with zero uploads.',
-    searchPlaceholder: 'Search tools — try "word counter" or "alfaz ginti"...',
+      'Count words, shrink photos, merge PDFs, validate JSON, and convert units in seconds — running strictly on this device with zero uploads.',
+    searchPlaceholder: 'Search tools — try "word counter" or "hex to rgb"...',
     searchButton: 'Find tool',
     statsToolsLabel: 'tools built',
     statsUploadedLabel: 'uploaded ever',
@@ -1349,7 +1442,7 @@ export const UI_COPY = {
     heroHeadlineEnd: ' — اور ہمیشہ مفت۔',
     heroSubhead:
       'الفاظ گنیں، تصاویر کا حجم کم کریں، پی ڈی ایف جوڑیں، جے سون جانچیں اور تاریخوں کا حساب لگائیں — صفر اپلوڈ کے ساتھ صرف آپ کے آلے پر۔',
-    searchPlaceholder: 'آلہ تلاش کریں — لکھیں "الفاظ" یا "alfaz ginti"...',
+    searchPlaceholder: 'آلہ تلاش کریں — لکھیں "الفاظ گنتی" یا "hex to rgb"...',
     searchButton: 'تلاش کریں',
     statsToolsLabel: 'تیار اوزار',
     statsUploadedLabel: 'اپلوڈ کبھی نہیں',
@@ -1698,6 +1791,155 @@ const UNIT_QUERY_CANONICAL: Record<string, string> = {
   octant: 'octant',
   sign: 'sign',
   mil: 'mil',
+  pa: 'pascal',
+  pascal: 'pascal',
+  pascals: 'pascal',
+  kpa: 'kilopascal',
+  kilopascal: 'kilopascal',
+  kilopascals: 'kilopascal',
+  mpa: 'megapascal',
+  megapascal: 'megapascal',
+  megapascals: 'megapascal',
+  bar: 'bar',
+  bars: 'bar',
+  baar: 'bar',
+  mbar: 'millibar',
+  millibar: 'millibar',
+  millibars: 'millibar',
+  hpa: 'hpa',
+  hectopascal: 'hpa',
+  hectopascals: 'hpa',
+  atm: 'atmosphere',
+  atmosphere: 'atmosphere',
+  atmospheres: 'atmosphere',
+  psi: 'psi',
+  torr: 'torr',
+  torrs: 'torr',
+  mmhg: 'mmhg',
+  inhg: 'inhg',
+  'kg/cm2': 'kg-per-sq-cm',
+  'kg/cm²': 'kg-per-sq-cm',
+  'kgf/cm2': 'kg-per-sq-cm',
+  kgcm2: 'kg-per-sq-cm',
+  'kg-per-sq-cm': 'kg-per-sq-cm',
+  kg: 'kilogram',
+  kilo: 'kilogram',
+  kilogram: 'kilogram',
+  kilograms: 'kilogram',
+  g: 'gram',
+  gm: 'gram',
+  gram: 'gram',
+  grams: 'gram',
+  garm: 'gram',
+  mg: 'milligram',
+  milligram: 'milligram',
+  milligrams: 'milligram',
+  t: 'tonne',
+  tonne: 'tonne',
+  tonnes: 'tonne',
+  'metric-ton': 'tonne',
+  'uk-ton': 'uk-ton',
+  'uk-tons': 'uk-ton',
+  'long-ton': 'uk-ton',
+  'us-ton': 'us-ton',
+  'us-tons': 'us-ton',
+  'short-ton': 'us-ton',
+  lb: 'pound',
+  lbs: 'pound',
+  pound: 'pound',
+  pounds: 'pound',
+  paund: 'pound',
+  oz: 'ounce',
+  ounce: 'ounce',
+  ounces: 'ounce',
+  ozt: 'troy-ounce',
+  'oz-t': 'troy-ounce',
+  'troy-ounce': 'troy-ounce',
+  'troy-ounces': 'troy-ounce',
+  st: 'stone',
+  stone: 'stone',
+  stones: 'stone',
+  ct: 'carat',
+  carat: 'carat',
+  carats: 'carat',
+  qirat: 'carat',
+  amu: 'atomic-mass-unit',
+  u: 'atomic-mass-unit',
+  da: 'atomic-mass-unit',
+  dalton: 'atomic-mass-unit',
+  'atomic-mass-unit': 'atomic-mass-unit',
+  j: 'joule',
+  joule: 'joule',
+  joules: 'joule',
+  jool: 'joule',
+  kj: 'kilojoule',
+  kilojoule: 'kilojoule',
+  kilojoules: 'kilojoule',
+  cal: 'calorie',
+  calorie: 'calorie',
+  calories: 'calorie',
+  kcal: 'kilocalorie',
+  kilocalorie: 'kilocalorie',
+  kilocalories: 'kilocalorie',
+  btu: 'btu',
+  'ft-lb': 'foot-pound',
+  ftlb: 'foot-pound',
+  'foot-pound': 'foot-pound',
+  'foot-pounds': 'foot-pound',
+  erg: 'erg',
+  ergs: 'erg',
+  ev: 'electronvolt',
+  electronvolt: 'electronvolt',
+  electronvolts: 'electronvolt',
+  'electron-volt': 'electronvolt',
+  wh: 'watt-hour',
+  'watt-hour': 'watt-hour',
+  'watt-hours': 'watt-hour',
+  kwh: 'kilowatt-hour',
+  'kilowatt-hour': 'kilowatt-hour',
+  'kilowatt-hours': 'kilowatt-hour',
+  thm: 'therm',
+  therm: 'therm',
+  therms: 'therm',
+  tnt: 'ton-tnt',
+  'ton-tnt': 'ton-tnt',
+  'tons-of-tnt': 'ton-tnt',
+  bit: 'bit',
+  bits: 'bit',
+  b: 'byte',
+  byte: 'byte',
+  bytes: 'byte',
+  bait: 'byte',
+  kb: 'kilobyte',
+  kilobyte: 'kilobyte',
+  kilobytes: 'kilobyte',
+  mb: 'megabyte',
+  megabyte: 'megabyte',
+  megabytes: 'megabyte',
+  gb: 'gigabyte',
+  gigabyte: 'gigabyte',
+  gigabytes: 'gigabyte',
+  tb: 'terabyte',
+  terabyte: 'terabyte',
+  terabytes: 'terabyte',
+  pb: 'petabyte',
+  petabyte: 'petabyte',
+  petabytes: 'petabyte',
+  eb: 'exabyte',
+  exabyte: 'exabyte',
+  exabytes: 'exabyte',
+  kib: 'kibibyte',
+  kibibyte: 'kibibyte',
+  kibibytes: 'kibibyte',
+  mib: 'mebibyte',
+  mebibyte: 'mebibyte',
+  mebibytes: 'mebibyte',
+  gib: 'gibibyte',
+  gibibyte: 'gibibyte',
+  gibibytes: 'gibibyte',
+  tib: 'tebibyte',
+  tebibyte: 'tebibyte',
+  tebibytes: 'tebibyte',
 };
 
 function canonicalizeUnitPhrase(phrase: string): string {

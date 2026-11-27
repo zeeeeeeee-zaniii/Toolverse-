@@ -76,7 +76,15 @@ export function createUnitConverterTool(options: UnitPairToolOptions) {
               ? 'angle'
               : table.id === 'time'
                 ? 'time'
-                : 'everyday',
+                : table.id === 'pressure'
+                  ? 'pressure'
+                  : table.id === 'mass-weight'
+                    ? 'mass-weight'
+                    : table.id === 'energy'
+                      ? 'energy'
+                      : table.id === 'data-storage'
+                        ? 'data-storage'
+                        : 'everyday',
     layout: 'unit-converter',
     maxInputBytes: 8192,
     timeoutMs: 5000,

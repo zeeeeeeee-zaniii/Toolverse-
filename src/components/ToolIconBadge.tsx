@@ -1,182 +1,572 @@
 import React from 'react';
 import {
-  Beaker,
+  Activity,
+  ArrowRightLeft,
   Binary,
   Braces,
   Calculator,
   CalendarDays,
+  CaseSensitive,
   Clock,
   Combine,
   Compass,
+  Droplets,
+  Eraser,
+  FileDown,
   FileImage,
   FilePlus2,
   FileText,
   Fingerprint,
   Gauge,
   GitCompareArrows,
+  HardDrive,
   Image as ImageIcon,
-  Maximize2,
-  Minimize2,
   Palette,
   Ruler,
+  Scale,
+  Scaling,
   Scissors,
-  Sparkles,
-  Type,
+  SlidersHorizontal,
   Wrench,
+  Zap,
 } from 'lucide-react';
+import type { ToolFilterGroup } from '../data/benchData';
 
 interface ToolIconBadgeProps {
   toolId: string;
   size?: 'xs' | 'sm' | 'md';
+  className?: string;
 }
 
-const TOOL_ICON_MAP: Record<
-  string,
-  { bg: string; Icon: React.FC<{ className?: string; strokeWidth?: number }> }
-> = {
-  'word-counter': { bg: '#9A5B13', Icon: FileText },
-  'case-converter': { bg: '#B45309', Icon: Type },
-  'text-cleaner': { bg: '#7C2D12', Icon: Sparkles },
-  'text-diff-checker': { bg: '#A16207', Icon: GitCompareArrows },
-  'image-compressor': { bg: '#0F766E', Icon: Minimize2 },
-  'image-resizer': { bg: '#0E7490', Icon: Maximize2 },
-  'image-format-converter': { bg: '#047857', Icon: ImageIcon },
-  'pdf-merger': { bg: '#9F1239', Icon: Combine },
-  'pdf-splitter': { bg: '#881337', Icon: Scissors },
-  'pdf-to-image': { bg: '#BE123C', Icon: FileImage },
-  'image-to-pdf': { bg: '#9D174D', Icon: FilePlus2 },
-  'json-formatter': { bg: '#4338CA', Icon: Braces },
-  'base64-encoder': { bg: '#3730A3', Icon: Binary },
-  'uuid-generator': { bg: '#6D28D9', Icon: Fingerprint },
-  calculator: { bg: '#15803D', Icon: Calculator },
-  'date-calculator': { bg: '#166534', Icon: CalendarDays },
-  'unit-converter': { bg: '#0369A1', Icon: Ruler },
+interface PastelPalette {
+  bg: string;
+  ink: string;
+  border: string;
+  darkBg: string;
+  darkInk: string;
+  darkBorder: string;
+}
+
+const PASTEL_TONES: Record<string, PastelPalette> = {
+  lavender: {
+    bg: '#F1EEFF',
+    ink: '#48329B',
+    border: 'rgba(72, 50, 155, 0.16)',
+    darkBg: 'rgba(166, 148, 255, 0.16)',
+    darkInk: '#D5C8FF',
+    darkBorder: 'rgba(182, 166, 255, 0.28)',
+  },
+  sky: {
+    bg: '#EAF3FE',
+    ink: '#1C528A',
+    border: 'rgba(28, 82, 138, 0.16)',
+    darkBg: 'rgba(120, 184, 255, 0.16)',
+    darkInk: '#C4E1FF',
+    darkBorder: 'rgba(140, 196, 255, 0.28)',
+  },
+  mint: {
+    bg: '#E8F7EF',
+    ink: '#166141',
+    border: 'rgba(22, 97, 65, 0.16)',
+    darkBg: 'rgba(110, 224, 172, 0.15)',
+    darkInk: '#B8F2D6',
+    darkBorder: 'rgba(128, 230, 184, 0.28)',
+  },
+  rose: {
+    bg: '#FFEDF2',
+    ink: '#98264C',
+    border: 'rgba(152, 38, 76, 0.16)',
+    darkBg: 'rgba(255, 140, 178, 0.16)',
+    darkInk: '#FFC7D9',
+    darkBorder: 'rgba(255, 160, 192, 0.28)',
+  },
+  coral: {
+    bg: '#FFEEEA',
+    ink: '#9B3524',
+    border: 'rgba(155, 53, 36, 0.16)',
+    darkBg: 'rgba(255, 154, 132, 0.16)',
+    darkInk: '#FFD0C4',
+    darkBorder: 'rgba(255, 168, 148, 0.28)',
+  },
+  amber: {
+    bg: '#FFF6E3',
+    ink: '#85520A',
+    border: 'rgba(133, 82, 10, 0.16)',
+    darkBg: 'rgba(255, 200, 110, 0.16)',
+    darkInk: '#FFE0AE',
+    darkBorder: 'rgba(255, 208, 128, 0.28)',
+  },
+  teal: {
+    bg: '#E6F6F6',
+    ink: '#125B63',
+    border: 'rgba(18, 91, 99, 0.16)',
+    darkBg: 'rgba(110, 220, 226, 0.16)',
+    darkInk: '#BCEFF2',
+    darkBorder: 'rgba(132, 228, 234, 0.28)',
+  },
+  plum: {
+    bg: '#F8ECFA',
+    ink: '#742B82',
+    border: 'rgba(116, 43, 130, 0.16)',
+    darkBg: 'rgba(222, 148, 240, 0.16)',
+    darkInk: '#F0C9FA',
+    darkBorder: 'rgba(232, 166, 246, 0.28)',
+  },
+  cobalt: {
+    bg: '#ECF0FF',
+    ink: '#28459B',
+    border: 'rgba(40, 69, 155, 0.16)',
+    darkBg: 'rgba(136, 164, 255, 0.16)',
+    darkInk: '#C9D7FF',
+    darkBorder: 'rgba(154, 178, 255, 0.28)',
+  },
+  sage: {
+    bg: '#EBF5EC',
+    ink: '#225932',
+    border: 'rgba(34, 89, 50, 0.16)',
+    darkBg: 'rgba(132, 214, 154, 0.16)',
+    darkInk: '#C2F0CE',
+    darkBorder: 'rgba(148, 222, 168, 0.28)',
+  },
+  peach: {
+    bg: '#FFF1E5',
+    ink: '#914612',
+    border: 'rgba(145, 70, 18, 0.16)',
+    darkBg: 'rgba(255, 176, 118, 0.16)',
+    darkInk: '#FFD8BA',
+    darkBorder: 'rgba(255, 188, 136, 0.28)',
+  },
+  aqua: {
+    bg: '#E8F7FD',
+    ink: '#125A7A',
+    border: 'rgba(18, 90, 122, 0.16)',
+    darkBg: 'rgba(110, 210, 245, 0.16)',
+    darkInk: '#BCEBFF',
+    darkBorder: 'rgba(134, 220, 250, 0.28)',
+  },
+  berry: {
+    bg: '#FCEBF5',
+    ink: '#8C2561',
+    border: 'rgba(140, 37, 97, 0.16)',
+    darkBg: 'rgba(245, 140, 198, 0.16)',
+    darkInk: '#FFCAE6',
+    darkBorder: 'rgba(250, 162, 210, 0.28)',
+  },
+  slate: {
+    bg: '#EDF1F6',
+    ink: '#294059',
+    border: 'rgba(41, 64, 89, 0.16)',
+    darkBg: 'rgba(164, 192, 220, 0.16)',
+    darkInk: '#CFE0F2',
+    darkBorder: 'rgba(178, 204, 230, 0.28)',
+  },
+  indigo: {
+    bg: '#EEF0FF',
+    ink: '#363B99',
+    border: 'rgba(54, 59, 153, 0.16)',
+    darkBg: 'rgba(148, 154, 255, 0.16)',
+    darkInk: '#CFD3FF',
+    darkBorder: 'rgba(166, 172, 255, 0.28)',
+  },
+  emerald: {
+    bg: '#E6F6EE',
+    ink: '#105A3D',
+    border: 'rgba(16, 90, 61, 0.16)',
+    darkBg: 'rgba(110, 220, 174, 0.16)',
+    darkInk: '#B8F2DA',
+    darkBorder: 'rgba(130, 228, 188, 0.28)',
+  },
+  ochre: {
+    bg: '#FBF3E0',
+    ink: '#78500B',
+    border: 'rgba(120, 80, 11, 0.16)',
+    darkBg: 'rgba(244, 196, 110, 0.16)',
+    darkInk: '#FCE0AA',
+    darkBorder: 'rgba(250, 208, 130, 0.28)',
+  },
 };
 
-const VOLUME_TOKEN_PREFIXES = [
-  'milliliter-',
-  'liter-',
-  'cubic-centimeter-',
-  'cubic-meter-',
-  'cubic-inch-',
-  'cubic-foot-',
-  'us-gallon-',
-  'uk-gallon-',
-  'us-fluid-ounce-',
-  'cup-',
-  'pint-',
-  'quart-',
-  'tablespoon-',
-  'teaspoon-',
+type IconComponent = React.FC<{ className?: string; strokeWidth?: number }>;
+
+const TOOL_ICON_MAP: Record<string, { tone: PastelPalette; Icon: IconComponent }> = {
+  'word-counter': { tone: PASTEL_TONES.indigo, Icon: FileText },
+  'case-converter': { tone: PASTEL_TONES.sky, Icon: CaseSensitive },
+  'text-cleaner': { tone: PASTEL_TONES.mint, Icon: Eraser },
+  'text-diff-checker': { tone: PASTEL_TONES.plum, Icon: GitCompareArrows },
+  'image-compressor': { tone: PASTEL_TONES.emerald, Icon: SlidersHorizontal },
+  'image-resizer': { tone: PASTEL_TONES.aqua, Icon: Scaling },
+  'image-format-converter': { tone: PASTEL_TONES.teal, Icon: ImageIcon },
+  'pdf-merger': { tone: PASTEL_TONES.rose, Icon: Combine },
+  'pdf-splitter': { tone: PASTEL_TONES.coral, Icon: Scissors },
+  'pdf-to-image': { tone: PASTEL_TONES.amber, Icon: FileImage },
+  'image-to-pdf': { tone: PASTEL_TONES.berry, Icon: FilePlus2 },
+  'pdf-size-target': { tone: PASTEL_TONES.peach, Icon: FileDown },
+  'json-formatter': { tone: PASTEL_TONES.cobalt, Icon: Braces },
+  'base64-encoder': { tone: PASTEL_TONES.slate, Icon: Binary },
+  'uuid-generator': { tone: PASTEL_TONES.lavender, Icon: Fingerprint },
+  calculator: { tone: PASTEL_TONES.sage, Icon: Calculator },
+  'date-calculator': { tone: PASTEL_TONES.ochre, Icon: CalendarDays },
+  'unit-converter': { tone: PASTEL_TONES.teal, Icon: ArrowRightLeft },
+};
+
+const UNIT_SHORT_CODES: Record<string, string> = {
+  // Length
+  millimeter: 'mm',
+  millimetre: 'mm',
+  centimeter: 'cm',
+  centimetre: 'cm',
+  meter: 'm',
+  metre: 'm',
+  kilometer: 'km',
+  kilometre: 'km',
+  inch: 'in',
+  foot: 'ft',
+  yard: 'yd',
+  mile: 'mi',
+  'nautical-mile': 'nmi',
+  micrometer: 'μm',
+  micrometre: 'μm',
+  nanometer: 'nm',
+  nanometre: 'nm',
+  'light-year': 'ly',
+  // Volume
+  milliliter: 'mL',
+  liter: 'L',
+  'cubic-centimeter': 'cm³',
+  'cubic-meter': 'm³',
+  'cubic-inch': 'in³',
+  'cubic-foot': 'ft³',
+  'us-gallon': 'USg',
+  'uk-gallon': 'UKg',
+  'us-fluid-ounce': 'floz',
+  cup: 'cup',
+  pint: 'pt',
+  quart: 'qt',
+  tablespoon: 'tbsp',
+  teaspoon: 'tsp',
+  // Data transfer
+  'bit-per-second': 'b/s',
+  'kbit-per-second': 'Kb/s',
+  'mbit-per-second': 'Mb/s',
+  'gbit-per-second': 'Gb/s',
+  'tbit-per-second': 'Tb/s',
+  'pbit-per-second': 'Pb/s',
+  'byte-per-second': 'B/s',
+  'kb-per-second': 'KB/s',
+  'mb-per-second': 'MB/s',
+  'gb-per-second': 'GB/s',
+  'tb-per-second': 'TB/s',
+  'pb-per-second': 'PB/s',
+  'kibibit-per-second': 'Kib',
+  'mebibit-per-second': 'Mib',
+  // Colour
+  hex: 'HEX',
+  rgb: 'RGB',
+  rgba: 'RGBA',
+  hsl: 'HSL',
+  hsv: 'HSV',
+  hsb: 'HSB',
+  cmyk: 'CMYK',
+  xyz: 'XYZ',
+  yuv: 'YUV',
+  lab: 'LAB',
+  lch: 'LCH',
+  ncs: 'NCS',
+  pantone: 'PMS',
+  ral: 'RAL',
+  // Angle
+  radian: 'rad',
+  degree: 'deg',
+  gradian: 'grad',
+  turn: 'turn',
+  revolution: 'rev',
+  cycle: 'cyc',
+  milliradian: 'mrd',
+  microradian: 'μrd',
+  arcminute: 'arc′',
+  arcsecond: 'arc″',
+  quadrant: 'quad',
+  sextant: 'sext',
+  octant: 'oct',
+  sign: 'sign',
+  mil: 'mil',
+  // Time
+  nanosecond: 'ns',
+  microsecond: 'μs',
+  millisecond: 'ms',
+  second: 's',
+  minute: 'min',
+  hour: 'hr',
+  day: 'd',
+  week: 'wk',
+  month: 'mo',
+  year: 'yr',
+  decade: 'dec',
+  century: 'cen',
+  // Pressure
+  pascal: 'Pa',
+  kilopascal: 'kPa',
+  megapascal: 'MPa',
+  bar: 'bar',
+  millibar: 'mbar',
+  hpa: 'hPa',
+  atmosphere: 'atm',
+  psi: 'psi',
+  torr: 'Torr',
+  mmhg: 'mmHg',
+  inhg: 'inHg',
+  'kg-per-sq-cm': 'kgf',
+  // Mass & Weight
+  'atomic-mass-unit': 'u',
+  carat: 'ct',
+  gram: 'g',
+  kilogram: 'kg',
+  milligram: 'mg',
+  ounce: 'oz',
+  pound: 'lb',
+  stone: 'st',
+  tonne: 't',
+  'troy-ounce': 'ozt',
+  'uk-ton': 'UKt',
+  'us-ton': 'USt',
+  // Energy
+  btu: 'BTU',
+  calorie: 'cal',
+  electronvolt: 'eV',
+  erg: 'erg',
+  'foot-pound': 'ftlb',
+  joule: 'J',
+  kilocalorie: 'kcal',
+  kilojoule: 'kJ',
+  'kilowatt-hour': 'kWh',
+  therm: 'thm',
+  'ton-tnt': 'TNT',
+  'watt-hour': 'Wh',
+  // Data Storage
+  bit: 'b',
+  byte: 'B',
+  exabyte: 'EB',
+  gibibyte: 'GiB',
+  gigabyte: 'GB',
+  kibibyte: 'KiB',
+  kilobyte: 'KB',
+  mebibyte: 'MiB',
+  megabyte: 'MB',
+  petabyte: 'PB',
+  tebibyte: 'TiB',
+  terabyte: 'TB',
+};
+
+const UNIT_FAMILY_META: Record<
+  'length' | 'volume' | 'data-transfer' | 'colour' | 'angle' | 'time' | 'pressure' | 'mass-weight' | 'energy' | 'data-storage',
+  { Icon: IconComponent; palettes: PastelPalette[] }
+> = {
+  length: {
+    Icon: Ruler,
+    palettes: [PASTEL_TONES.sky, PASTEL_TONES.cobalt, PASTEL_TONES.aqua],
+  },
+  volume: {
+    Icon: Droplets,
+    palettes: [PASTEL_TONES.teal, PASTEL_TONES.aqua, PASTEL_TONES.mint],
+  },
+  'data-transfer': {
+    Icon: Gauge,
+    palettes: [PASTEL_TONES.indigo, PASTEL_TONES.sky, PASTEL_TONES.slate],
+  },
+  colour: {
+    Icon: Palette,
+    palettes: [PASTEL_TONES.rose, PASTEL_TONES.plum, PASTEL_TONES.berry, PASTEL_TONES.lavender],
+  },
+  angle: {
+    Icon: Compass,
+    palettes: [PASTEL_TONES.peach, PASTEL_TONES.amber, PASTEL_TONES.coral],
+  },
+  time: {
+    Icon: Clock,
+    palettes: [PASTEL_TONES.lavender, PASTEL_TONES.indigo, PASTEL_TONES.plum],
+  },
+  pressure: {
+    Icon: Activity,
+    palettes: [PASTEL_TONES.coral, PASTEL_TONES.peach, PASTEL_TONES.rose],
+  },
+  'mass-weight': {
+    Icon: Scale,
+    palettes: [PASTEL_TONES.sage, PASTEL_TONES.emerald, PASTEL_TONES.mint],
+  },
+  energy: {
+    Icon: Zap,
+    palettes: [PASTEL_TONES.amber, PASTEL_TONES.ochre, PASTEL_TONES.peach],
+  },
+  'data-storage': {
+    Icon: HardDrive,
+    palettes: [PASTEL_TONES.slate, PASTEL_TONES.cobalt, PASTEL_TONES.teal],
+  },
+};
+
+const SLUG_TO_FAMILY: Record<string, keyof typeof UNIT_FAMILY_META> = {};
+const FAMILY_GROUPS: Array<[keyof typeof UNIT_FAMILY_META, string[]]> = [
+  ['length', ['millimeter', 'millimetre', 'centimeter', 'centimetre', 'meter', 'metre', 'kilometer', 'kilometre', 'inch', 'foot', 'yard', 'mile', 'nautical-mile', 'micrometer', 'micrometre', 'nanometer', 'nanometre', 'light-year']],
+  ['volume', ['milliliter', 'liter', 'cubic-centimeter', 'cubic-meter', 'cubic-inch', 'cubic-foot', 'us-gallon', 'uk-gallon', 'us-fluid-ounce', 'cup', 'pint', 'quart', 'tablespoon', 'teaspoon']],
+  ['data-transfer', ['bit-per-second', 'kbit-per-second', 'mbit-per-second', 'gbit-per-second', 'tbit-per-second', 'pbit-per-second', 'byte-per-second', 'kb-per-second', 'mb-per-second', 'gb-per-second', 'tb-per-second', 'pb-per-second', 'kibibit-per-second', 'mebibit-per-second']],
+  ['colour', ['hex', 'rgb', 'rgba', 'hsl', 'hsv', 'hsb', 'cmyk', 'xyz', 'yuv', 'lab', 'lch', 'ncs', 'pantone', 'ral']],
+  ['angle', ['radian', 'degree', 'gradian', 'turn', 'revolution', 'cycle', 'milliradian', 'microradian', 'arcminute', 'arcsecond', 'quadrant', 'sextant', 'octant', 'sign', 'mil']],
+  ['time', ['nanosecond', 'microsecond', 'millisecond', 'second', 'minute', 'hour', 'day', 'week', 'month', 'year', 'decade', 'century']],
+  ['pressure', ['pascal', 'kilopascal', 'megapascal', 'bar', 'millibar', 'hpa', 'atmosphere', 'psi', 'torr', 'mmhg', 'inhg', 'kg-per-sq-cm']],
+  ['mass-weight', ['atomic-mass-unit', 'carat', 'gram', 'kilogram', 'milligram', 'ounce', 'pound', 'stone', 'tonne', 'troy-ounce', 'uk-ton', 'us-ton']],
+  ['energy', ['btu', 'calorie', 'electronvolt', 'erg', 'foot-pound', 'joule', 'kilocalorie', 'kilojoule', 'kilowatt-hour', 'therm', 'ton-tnt', 'watt-hour']],
+  ['data-storage', ['bit', 'byte', 'exabyte', 'gibibyte', 'gigabyte', 'kibibyte', 'kilobyte', 'mebibyte', 'megabyte', 'petabyte', 'tebibyte', 'terabyte']],
 ];
+for (const [fam, keys] of FAMILY_GROUPS) {
+  for (const k of keys) SLUG_TO_FAMILY[k] = fam;
+}
 
-const COLOUR_TOKEN_PREFIXES = [
-  'hex-to-',
-  'rgb-to-',
-  'rgba-to-',
-  'hsl-to-',
-  'hsv-to-',
-  'hsb-to-',
-  'cmyk-to-',
-  'xyz-to-',
-  'yuv-to-',
-  'lab-to-',
-  'lch-to-',
-  'ncs-to-',
-  'pantone-to-',
-  'ral-to-',
-];
+function hashString(input: string): number {
+  let hash = 2166136261;
+  for (let i = 0; i < input.length; i += 1) {
+    hash ^= input.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return hash >>> 0;
+}
 
-const ANGLE_TOKEN_PREFIXES = [
-  'radian-',
-  'degree-',
-  'gradian-',
-  'turn-',
-  'revolution-',
-  'cycle-',
-  'milliradian-',
-  'microradian-',
-  'arcminute-',
-  'arcsecond-',
-  'quadrant-',
-  'sextant-',
-  'octant-',
-  'sign-',
-  'mil-',
-];
+function getShortUnitCode(slugPart: string): string {
+  const known = UNIT_SHORT_CODES[slugPart];
+  if (known) return known;
+  return slugPart
+    .split('-')
+    .map((p) => p.slice(0, 2))
+    .join('')
+    .slice(0, 4)
+    .toUpperCase();
+}
 
-const TIME_TOKEN_PREFIXES = [
-  'nanosecond-',
-  'microsecond-',
-  'millisecond-',
-  'second-',
-  'minute-',
-  'hour-',
-  'day-',
-  'week-',
-  'month-',
-  'year-',
-  'decade-',
-  'century-',
-];
+function tileStyleVars(tone: PastelPalette): React.CSSProperties {
+  return {
+    '--tv-tile-bg': tone.bg,
+    '--tv-tile-ink': tone.ink,
+    '--tv-tile-border': tone.border,
+    '--tv-tile-dark-bg': tone.darkBg,
+    '--tv-tile-dark-ink': tone.darkInk,
+    '--tv-tile-dark-border': tone.darkBorder,
+  } as React.CSSProperties;
+}
 
-export const ToolIconBadge: React.FC<ToolIconBadgeProps> = ({ toolId, size = 'sm' }) => {
-  const isConverter = toolId.includes('-to-') && toolId.endsWith('-converter');
-  const isDataTransferConverter = isConverter && toolId.includes('-per-second-');
-  const isColourConverter =
-    isConverter && COLOUR_TOKEN_PREFIXES.some((prefix) => toolId.startsWith(prefix));
-  const isVolumeConverter =
-    isConverter &&
-    !isDataTransferConverter &&
-    !isColourConverter &&
-    VOLUME_TOKEN_PREFIXES.some((prefix) => toolId.startsWith(prefix));
-  const isAngleConverter =
-    isConverter &&
-    !isDataTransferConverter &&
-    !isColourConverter &&
-    !isVolumeConverter &&
-    ANGLE_TOKEN_PREFIXES.some((prefix) => toolId.startsWith(prefix));
-  const isTimeConverter =
-    isConverter &&
-    !isDataTransferConverter &&
-    !isColourConverter &&
-    !isVolumeConverter &&
-    !isAngleConverter &&
-    TIME_TOKEN_PREFIXES.some((prefix) => toolId.startsWith(prefix));
-
-  const entry =
-    TOOL_ICON_MAP[toolId] ??
-    (isColourConverter
-      ? { bg: '#9D174D', Icon: Palette }
-      : isDataTransferConverter
-        ? { bg: '#4338CA', Icon: Gauge }
-        : isVolumeConverter
-          ? { bg: '#0F766E', Icon: Beaker }
-          : isAngleConverter
-            ? { bg: '#B45309', Icon: Compass }
-            : isTimeConverter
-              ? { bg: '#7C3AED', Icon: Clock }
-              : isConverter
-                ? { bg: '#0369A1', Icon: Ruler }
-                : { bg: '#731A2F', Icon: Wrench });
-  const { bg, Icon } = entry;
+export const ToolIconBadge: React.FC<ToolIconBadgeProps> = ({
+  toolId,
+  size = 'sm',
+  className = '',
+}) => {
+  const coreEntry = TOOL_ICON_MAP[toolId];
 
   const boxClass =
     size === 'xs'
-      ? 'w-6 h-6 rounded-md'
+      ? 'w-7 h-7 rounded-lg'
       : size === 'md'
-        ? 'w-10 h-10 rounded-xl'
-        : 'w-8 h-8 rounded-lg';
+        ? 'w-11 h-11 rounded-xl'
+        : 'w-9 h-9 rounded-lg';
 
   const iconClass = size === 'xs' ? 'w-3.5 h-3.5' : size === 'md' ? 'w-5 h-5' : 'w-4 h-4';
 
+  if (coreEntry) {
+    const { tone, Icon } = coreEntry;
+    return (
+      <span
+        className={`tv-tool-logo tv-pastel-tile ${boxClass} inline-flex items-center justify-center shrink-0 border ${className}`}
+        style={tileStyleVars(tone)}
+        aria-hidden="true"
+      >
+        <Icon className={iconClass} strokeWidth={2} />
+      </span>
+    );
+  }
+
+  // Pair converters: category pastel tile + matching icon / unit pair
+  const pairMatch = /^(.+)-to-(.+)-converter$/.exec(toolId);
+  if (pairMatch) {
+    const fromSlug = pairMatch[1];
+    const toSlug = pairMatch[2];
+    const fromCode = getShortUnitCode(fromSlug);
+    const toCode = getShortUnitCode(toSlug);
+    const familyKey = SLUG_TO_FAMILY[fromSlug] ?? 'length';
+    const familyMeta = UNIT_FAMILY_META[familyKey];
+    const tone = familyMeta.palettes[hashString(toolId) % familyMeta.palettes.length];
+    const FamilyIcon = familyMeta.Icon;
+
+    if (size === 'xs') {
+      return (
+        <span
+          className={`tv-tool-logo tv-pastel-tile ${boxClass} inline-flex items-center justify-center shrink-0 border ${className}`}
+          style={tileStyleVars(tone)}
+          aria-hidden="true"
+        >
+          <FamilyIcon className={iconClass} strokeWidth={2} />
+        </span>
+      );
+    }
+
+    return (
+      <span
+        className={`tv-tool-logo tv-pastel-tile ${boxClass} inline-flex flex-col items-center justify-center shrink-0 border font-mono leading-none px-1 gap-0.5 ${className}`}
+        style={tileStyleVars(tone)}
+        dir="ltr"
+        aria-hidden="true"
+      >
+        <span className="inline-flex items-center gap-0.5">
+          <FamilyIcon className="w-2.5 h-2.5 shrink-0 opacity-85" strokeWidth={2.2} />
+          <span className="text-[8.5px] font-bold tracking-tight truncate max-w-[26px]">
+            {fromCode}
+          </span>
+        </span>
+        <span className="text-[8px] font-semibold opacity-80 tracking-tight truncate max-w-full">
+          →{toCode}
+        </span>
+      </span>
+    );
+  }
+
   return (
     <span
-      className={`${boxClass} inline-flex items-center justify-center shrink-0 shadow-xs`}
-      style={{ backgroundColor: bg, color: '#FFFFFF' }}
+      className={`tv-tool-logo tv-pastel-tile ${boxClass} inline-flex items-center justify-center shrink-0 border ${className}`}
+      style={tileStyleVars(PASTEL_TONES.slate)}
       aria-hidden="true"
     >
-      <Icon className={iconClass} strokeWidth={2} />
+      <Wrench className={iconClass} strokeWidth={2} />
     </span>
+  );
+};
+
+const CATEGORY_VISUAL_MAP: Record<ToolFilterGroup, { tone: PastelPalette; Icon: IconComponent }> = {
+  text: { tone: PASTEL_TONES.indigo, Icon: FileText },
+  image: { tone: PASTEL_TONES.emerald, Icon: ImageIcon },
+  pdf: { tone: PASTEL_TONES.rose, Icon: Combine },
+  developer: { tone: PASTEL_TONES.cobalt, Icon: Braces },
+  everyday: { tone: PASTEL_TONES.sage, Icon: Calculator },
+  length: { tone: PASTEL_TONES.sky, Icon: Ruler },
+  volume: { tone: PASTEL_TONES.teal, Icon: Droplets },
+  'data-transfer': { tone: PASTEL_TONES.indigo, Icon: Gauge },
+  colour: { tone: PASTEL_TONES.plum, Icon: Palette },
+  angle: { tone: PASTEL_TONES.peach, Icon: Compass },
+  time: { tone: PASTEL_TONES.lavender, Icon: Clock },
+  pressure: { tone: PASTEL_TONES.coral, Icon: Activity },
+  'mass-weight': { tone: PASTEL_TONES.mint, Icon: Scale },
+  energy: { tone: PASTEL_TONES.amber, Icon: Zap },
+  'data-storage': { tone: PASTEL_TONES.slate, Icon: HardDrive },
+};
+
+export const CategoryDefiningVisual: React.FC<{ categoryId: ToolFilterGroup }> = ({ categoryId }) => {
+  const entry = CATEGORY_VISUAL_MAP[categoryId] ?? CATEGORY_VISUAL_MAP.text;
+  const { tone, Icon } = entry;
+
+  return (
+    <div
+      className="tv-pastel-tile w-12 h-12 rounded-xl border inline-flex items-center justify-center shrink-0 relative overflow-hidden"
+      style={tileStyleVars(tone)}
+      aria-hidden="true"
+    >
+      <div className="absolute -end-2 -bottom-2 opacity-15">
+        <Icon className="w-8 h-8" strokeWidth={1.5} />
+      </div>
+      <Icon className="w-6 h-6 relative z-10" strokeWidth={2} />
+    </div>
   );
 };

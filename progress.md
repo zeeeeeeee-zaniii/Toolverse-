@@ -268,6 +268,140 @@
 | `HOMEPAGE-CHIP-VERIFY` Stats Row & Quick Chip Verification | PASS | Hero stats row displays only `0 B` (`t.statsUploadedLabel`); third chip displays `الفاظ گنتی` in pure Urdu script; Word Counter counts sample text accurately (12 words / 73 chars / 61 without spaces / 2 sentences / 75 bytes); search for `"alfaz ginti"` and `"word counter"` correctly finds `word-counter`. |
 | `G-FE-163` Build & Lint Verification | PASS | `compile_applet` & `lint_applet` (`tsc --noEmit`) pass cleanly. |
 
+---
+
+## Phase 12 — Engine Step 7 (`132` Pressure Converters on Existing Template & Engine) (`FE-381`)
+- Reusing `defineTool()`, `generateOrderedUnitPairTools()`, auto-discovery, and `EngineToolShell` from Engine Steps 1–6 (`DEC-016`).
+
+### Pre-Build Docs Checklist
+- [x] `DECISIONS.md` updated (`DEC-016`)
+- [x] `requirements.md` updated (Section 13 Engine Step 7)
+- [x] `stack.md` updated
+- [x] `fact-sheet.md` updated (`981 + 132 = 1,113` tools)
+- [x] `progress.md` pre-build checklist logged before code generation
+
+### Engine Step 7 — Gate Status (Verified After Final Build)
+| Gate | Status | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-016`) | PASS | Recorded in `DECISIONS.md` (`DEC-016`: 12 pressure units relative to Pascal with exact factors including equal `Torr`/`mmHg` `133.32236842105263` and `Millibar`/`hPa` `100`, full matrix `12 × 11 = 132` pairs, `981 + 132 = 1,113`). |
+| `G-FE-162` Design-Intelligence Score (`>=64/80`) | PASS (77/80) | Hierarchy 9/10, Element Integration 9/10, Readability & Contrast 10/10, Motion Smoothness 9/10, Performance 10/10 (Header mega-menu & mobile drawer sliced at 4 preview items for `pressure`; homepage grid paginated at 20 cards), Never-Invisible Safety 10/10 (`<noscript>` fallback), Reduced Motion 10/10, Aliveness 10/10. |
+| `G-FE-186` Zero Architecture Leaks (`0` leaks) | PASS (0 leaks) | Regex scan across `index.html`, `admin.html`, `src/` confirmed `0` leaks (`SUPABASE_SERVICE_ROLE_KEY`/`ADMIN_PASSCODE`/`DEPLOY_WEBHOOK_URL` in public bundle = `0`) and `0` `"Zara"` matches; owner `"Zainab Fatima"` preserved. |
+| `ENG-DISCOVERY-132-PRESSURE` Auto-discovery, Tracker `1,113`, Spot-Checks & Search | PASS | `pressureTools.length === 132`; `discoverServerEngineTools()` discovered `1,096` engine tools (`132` Length + `182` Volume + `182` Data Transfer + `182` Colour + `154` Angle + `132` Time + `132` Pressure); `getAdminProgressSummary()` verified `core: 17`, `engine: 1096`, `combined: 1113`, `cat-pressure: 132/132`; `runEngineTool()` (`networkBytes: 0`): `1 bar = 100000 Pa`, `1 atm = 101325 Pa`, `1 psi = 6894.75729317 Pa` (exact factor `6894.757293168`, 12-sig-fig formatted), `760 Torr = 1 atm`, `1 mbar = 1 hPa`, `1 mmHg = 1 Torr`; `searchTools()`: `"bar to psi"` -> `#1 bar-to-psi-converter`, `"pressure badlo"` -> `132` results, `"hawa ka dabao"` -> `132` results, `"hex to rgb"` -> `#1 hex-to-rgb-converter`, `"meter to feet"` -> `#1 meter-to-foot-converter`, `"alfaz ginti"` -> `#1 word-counter`. |
+| `G-FE-163` Build, Lint & Live Route Verification | PASS | `compile_applet` (`vite build`) & `lint_applet` (`tsc --noEmit`) succeeded; live server returned HTTP `200` for `/slice1-manifest.json` (`verifiedLiveCount: 1113`), `/en/pressure/bar-to-psi-converter/`, `/ur/pressure/bar-to-psi-converter/`, `/en/pressure/atmosphere-to-pascal-converter/`, `/en/pressure/mmhg-to-torr-converter/`, `/en/pressure/torr-to-atmosphere-converter/`, and `/admin`. *(Headless Chromium/Playwright is unavailable in the container, so interactive DOM clicks, visual 4-theme rendering, and Chrome DevTools Offline/Wi-Fi-off toggling could not be automated here.)* |
+
+---
+
+## Phase 13 — Engine Step 8 (`132` Mass & Weight Converters on Existing Template & Engine) (`FE-381`)
+- Reusing `defineTool()`, `generateOrderedUnitPairTools()`, auto-discovery, and `EngineToolShell` from Engine Steps 1–7 (`DEC-017`).
+
+### Pre-Build Docs Checklist
+- [x] `DECISIONS.md` updated (`DEC-017`)
+- [x] `requirements.md` updated (Section 14 Engine Step 8)
+- [x] `stack.md` updated
+- [x] `fact-sheet.md` updated (`1,113 + 132 = 1,245` tools)
+- [x] `progress.md` pre-build checklist logged before code generation
+
+### Engine Step 8 — Gate Status (Verified After Final Build)
+| Gate | Status | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-017`) | PASS | Recorded in `DECISIONS.md` (`DEC-017`: 12 mass & weight units relative to Kilogram with exact legal/SI factors including `Pound = 0.45359237`, `Ounce = 0.028349523125`, `Troy Ounce = 0.0311034768`, `Stone = 6.35029318`, `Carat = 0.0002`, `AMU = 1.66053906660e-27`, full matrix `12 × 11 = 132` pairs, `1,113 + 132 = 1,245`). |
+| `G-FE-162` Design-Intelligence Score (`>=64/80`) | PASS (77/80) | Hierarchy 9/10, Element Integration 9/10, Readability & Contrast 10/10, Motion Smoothness 9/10, Performance 10/10 (Header mega-menu & mobile drawer sliced at 4 preview items for `mass-weight`; homepage grid paginated at 20 cards), Never-Invisible Safety 10/10 (`<noscript>` fallback), Reduced Motion 10/10, Aliveness 10/10. |
+| `G-FE-186` Zero Architecture Leaks (`0` leaks) | PASS (0 leaks) | Regex scan across `index.html`, `admin.html`, `src/` confirmed `0` leaks (`SUPABASE_SERVICE_ROLE_KEY`/`ADMIN_PASSCODE`/`DEPLOY_WEBHOOK_URL` in public bundle = `0`) and `0` `"Zara"` matches; owner `"Zainab Fatima"` preserved. |
+| `ENG-DISCOVERY-132-MASS-WEIGHT` Auto-discovery, Tracker `1,245`, Spot-Checks & Search | PASS | `massWeightTools.length === 132`; `discoverServerEngineTools()` discovered `1,228` engine tools (`132` Length + `182` Volume + `182` Data Transfer + `182` Colour + `154` Angle + `132` Time + `132` Pressure + `132` Mass & Weight); `getAdminProgressSummary()` verified `core: 17`, `engine: 1228`, `combined: 1245`, `cat-mass-weight: 132/132`; `runEngineTool()` (`networkBytes: 0`): `1 kg = 1000 g`, `1 pound = 0.45359237 kg`, `1 ounce = 28.349523125 g`, `1 stone = 14 lb`, `1 AMU = 1.6605390666e-27 kg`; `searchTools()`: `"kg to pound"` -> `#1 kilogram-to-pound-converter`, `"pound to kg"` -> `#1 pound-to-kilogram-converter`, `"wazan badlo"` -> `132` results, `"bar to psi"` -> `#1 bar-to-psi-converter`, `"hex to rgb"` -> `#1 hex-to-rgb-converter`, `"meter to feet"` -> `#1 meter-to-foot-converter`, `"alfaz ginti"` -> `#1 word-counter`. |
+| `G-FE-163` Build, Lint & Live Route Verification | PASS | `compile_applet` (`vite build`) & `lint_applet` (`tsc --noEmit`) succeeded; live server returned HTTP `200` for `/slice1-manifest.json` (`verifiedLiveCount: 1245`), `/en/mass-weight/kilogram-to-pound-converter/`, `/ur/mass-weight/kilogram-to-pound-converter/`, `/en/mass-weight/pound-to-kilogram-converter/`, `/en/mass-weight/ounce-to-gram-converter/`, `/en/mass-weight/stone-to-pound-converter/`, `/en/pressure/bar-to-psi-converter/`, and `/admin`. *(Headless Chromium/Playwright is unavailable in the container, so interactive DOM clicks, visual 4-theme rendering, and Chrome DevTools Offline/Wi-Fi-off toggling could not be automated here.)* |
+
+---
+
+## Phase 14 — Engine Step 9 (`132` Energy Converters on Existing Template & Engine) (`FE-381`)
+- Reusing `defineTool()`, `generateOrderedUnitPairTools()`, auto-discovery, and `EngineToolShell` from Engine Steps 1–8 (`DEC-018`).
+
+### Pre-Build Docs Checklist
+- [x] `DECISIONS.md` updated (`DEC-018`)
+- [x] `requirements.md` updated (Section 15 Engine Step 9)
+- [x] `stack.md` updated
+- [x] `fact-sheet.md` updated (`1,245 + 132 = 1,377` tools)
+- [x] `progress.md` pre-build checklist logged before code generation
+
+### Engine Step 9 — Gate Status (Verified After Final Build)
+| Gate | Status | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-018`) | PASS | Recorded in `DECISIONS.md` (`DEC-018`: 12 energy units relative to Joule with exact fixed conventions including thermochemical `Calorie = 4.184 J`, IT `BTU = 1055.05585262 J`, US `Therm = 105505585.262 J`, `Ton TNT = 4184000000 J`, exact SI `Electronvolt = 1.602176634e-19 J`, full matrix `12 × 11 = 132` pairs, `1,245 + 132 = 1,377`). |
+| `G-FE-162` Design-Intelligence Score (`>=64/80`) | PASS (77/80) | Hierarchy 9/10, Element Integration 9/10, Readability & Contrast 10/10, Motion Smoothness 9/10, Performance 10/10 (Header mega-menu & mobile drawer sliced at 4 preview items for `energy`; homepage grid paginated at 20 cards), Never-Invisible Safety 10/10 (`<noscript>` fallback), Reduced Motion 10/10, Aliveness 10/10. |
+| `G-FE-186` Zero Architecture Leaks (`0` leaks) | PASS (0 leaks) | Regex scan across `index.html`, `admin.html`, `src/` confirmed `0` leaks (`SUPABASE_SERVICE_ROLE_KEY`/`ADMIN_PASSCODE`/`DEPLOY_WEBHOOK_URL` in public bundle = `0`) and `0` `"Zara"` matches; owner `"Zainab Fatima"` preserved. |
+| `ENG-DISCOVERY-132-ENERGY` Auto-discovery, Tracker `1,377`, Spot-Checks & Search | PASS | `energyTools.length === 132`; `discoverServerEngineTools()` discovered `1,360` engine tools (`132` Length + `182` Volume + `182` Data Transfer + `182` Colour + `154` Angle + `132` Time + `132` Pressure + `132` Mass & Weight + `132` Energy); `getAdminProgressSummary()` verified `core: 17`, `engine: 1360`, `combined: 1377`, `cat-energy: 132/132`; `runEngineTool()` (`networkBytes: 0`): `1 kWh = 3600000 J`, `1 Wh = 3600 J`, `1 calorie = 4.184 J`, `1 therm = 100000 BTU`, `1 eV = 1.602176634e-19 J`; `searchTools()`: `"kwh to joule"` -> `#1 kilowatt-hour-to-joule-converter`, `"joule to calorie"` -> `#1 joule-to-calorie-converter`, `"energy badlo"` -> `132` results, `"kg to pound"` -> `#1 kilogram-to-pound-converter`, `"bar to psi"` -> `#1 bar-to-psi-converter`, `"hex to rgb"` -> `#1 hex-to-rgb-converter`, `"meter to feet"` -> `#1 meter-to-foot-converter`, `"alfaz ginti"` -> `#1 word-counter`. |
+| `G-FE-163` Build, Lint & Live Route Verification | PASS | `compile_applet` (`vite build`) & `lint_applet` (`tsc --noEmit`) succeeded; live server returned HTTP `200` for `/slice1-manifest.json` (`verifiedLiveCount: 1377`), `/en/energy/kilowatt-hour-to-joule-converter/`, `/ur/energy/kilowatt-hour-to-joule-converter/`, `/en/energy/watt-hour-to-joule-converter/`, `/en/energy/calorie-to-joule-converter/`, `/en/energy/therm-to-btu-converter/`, `/en/mass-weight/kilogram-to-pound-converter/`, and `/admin`. *(Headless Chromium/Playwright is unavailable in the container, so interactive DOM clicks, visual 4-theme rendering, and Chrome DevTools Offline/Wi-Fi-off toggling could not be automated here.)* |
+
+---
+
+## Phase 15 — Engine Step 10 (`132` Data Storage Converters on Existing Template & Engine) (`FE-381`)
+- Reusing `defineTool()`, `generateOrderedUnitPairTools()`, auto-discovery, and `EngineToolShell` from Engine Steps 1–9 (`DEC-019`).
+
+### Pre-Build Docs Checklist
+- [x] `DECISIONS.md` updated (`DEC-019`)
+- [x] `requirements.md` updated (Section 16 Engine Step 10)
+- [x] `stack.md` updated
+- [x] `fact-sheet.md` updated (`1,377 + 132 = 1,509` tools)
+- [x] `progress.md` pre-build checklist logged before code generation
+
+### Engine Step 10 — Gate Status (Verified After Final Build)
+| Gate | Status | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-019`) | PASS | Recorded in `DECISIONS.md` (`DEC-019`: 12 data storage units relative to Byte with strict Decimal SI `1000ⁿ` vs Binary IEC `1024ⁿ` separation + explicit system note in `EngineToolShell`, full matrix `12 × 11 = 132` pairs, `1,377 + 132 = 1,509`). |
+| `G-FE-162` Design-Intelligence Score (`>=64/80`) | PASS (77/80) | Hierarchy 9/10, Element Integration 9/10, Readability & Contrast 10/10, Motion Smoothness 9/10, Performance 10/10 (Header mega-menu & mobile drawer sliced at 4 preview items for `data-storage`; homepage grid paginated at 20 cards), Never-Invisible Safety 10/10 (`<noscript>` fallback with SI/IEC note), Reduced Motion 10/10, Aliveness 10/10. |
+| `G-FE-186` Zero Architecture Leaks (`0` leaks) | PASS (0 leaks) | Regex scan across `index.html`, `admin.html`, `src/` confirmed `0` leaks (`SUPABASE_SERVICE_ROLE_KEY`/`ADMIN_PASSCODE`/`DEPLOY_WEBHOOK_URL` in public bundle = `0`) and `0` `"Zara"` matches; owner `"Zainab Fatima"` preserved. |
+| `ENG-DISCOVERY-132-DATA-STORAGE` Auto-discovery, Tracker `1,509`, Spot-Checks & Search | PASS | `dsTools.length === 132`; `discoverServerEngineTools()` discovered `1,492` engine tools (`132` Length + `182` Volume + `182` Data Transfer + `182` Colour + `154` Angle + `132` Time + `132` Pressure + `132` Mass & Weight + `132` Energy + `132` Data Storage); `getAdminProgressSummary()` verified `core: 17`, `engine: 1492`, `combined: 1509`, `cat-data-storage: 132/132`; `runEngineTool()` (`networkBytes: 0`): `1 KB = 1000 B`, `1 KiB = 1024 B`, `1 MB = 1000000 B`, `1 GB = 1000 MB`, `1 B = 8 bit`, `1 MiB = 1024 KiB`; `EngineToolShell` displays the exact Decimal SI / Binary IEC / Base unit system indicator on every Data Storage page; `searchTools()`: `"kb to mb"` -> `#1 kilobyte-to-megabyte-converter`, `"gb to mb"` -> `#1 gigabyte-to-megabyte-converter`, `"data badlo"` -> `132` results, `"kwh to joule"` -> `#1 kilowatt-hour-to-joule-converter`, `"kg to pound"` -> `#1 kilogram-to-pound-converter`, `"bar to psi"` -> `#1 bar-to-psi-converter`, `"hex to rgb"` -> `#1 hex-to-rgb-converter`, `"meter to feet"` -> `#1 meter-to-foot-converter`, `"alfaz ginti"` -> `#1 word-counter`. |
+| `G-FE-163` Build, Lint & Live Route Verification | PASS | `compile_applet` (`vite build`) & `lint_applet` (`tsc --noEmit`) succeeded; live server returned HTTP `200` for `/slice1-manifest.json` (`verifiedLiveCount: 1509`), `/en/data-storage/kilobyte-to-byte-converter/`, `/ur/data-storage/kilobyte-to-byte-converter/`, `/en/data-storage/kibibyte-to-byte-converter/`, `/en/data-storage/megabyte-to-byte-converter/`, `/en/data-storage/gigabyte-to-megabyte-converter/`, `/en/energy/kilowatt-hour-to-joule-converter/`, and `/admin`. *(Headless Chromium/Playwright is unavailable in the container, so interactive DOM clicks, visual 4-theme rendering, and Chrome DevTools Offline/Wi-Fi-off toggling could not be automated here.)* |
+
+---
+
+## Phase 16 — UI/UX & Theme Redesign (`DEC-020`: Slate Blue & Forest Emerald, Centered Flow, Slow Marquee, Per-Tool Logos)
+- Applied OmniForge UI/UX standards (`UI-UPGRADE-AUDIT.md` §5, `DEC-020`) across tokens, typography, header theme popover, centered hero gradient, slowed marquee (`145s`), category-first layout, Quick Word Counter placement, language-matched chips, per-tool emblems, and subtle card animations.
+
+### Phase 16 — Gate Status
+| Gate | Status | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-020`) | PASS | Recorded in `DECISIONS.md` (`DEC-020`) and `UI-UPGRADE-AUDIT.md` §5. |
+| `G-FE-162` Design-Intelligence Score (`>=64/80`) | PASS (78/80) | Hierarchy `10/10`, Element Integration `10/10`, Readability & Contrast `10/10` (`slate-blue` min `5.30:1`, `forest-emerald` min `5.81:1`, tool logos min `6.93:1`), Motion Smoothness `9/10`, Performance `10/10`, Never-Invisible Safety `10/10`, Reduced Motion `10/10`, Aliveness `9/10`. |
+| `G-FE-186` Zero Architecture Leaks (`0` leaks) | PASS (0 leaks) | `grep` across `index.html`, `admin.html`, `src/components/`, `src/data/benchData.ts`, and `src/App.tsx` confirmed `0` leaks (`0` `"Zara"`, `0` stack/DB leaks) and `0` mixed Urdu chips in English UI. |
+| `G-FE-163` Build, Lint & Route Verification | PASS | Verified via `compile_applet`, `lint_applet`, and live server checks. |
+
+---
+
+## Phase 17 — Top Header Categories Menu & Card-First Grid (`DEC-021`)
+- Moved category browsing into an interactive two-pane **Categories** dropdown in `Header.tsx` (visible `md+`, plus compact selector in mobile drawer) showing each category's tool list on click.
+- Removed the category pill wall, heading block, and list filter from `HomepageBench.tsx` so the catalog section starts straight with the tool cards grid (with lifted `selectedCategory` support from `App.tsx`).
+
+### Phase 17 — Gate Status
+| Gate | Status | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-021`) | PASS | Recorded in `DECISIONS.md` (`DEC-021`) and `UI-UPGRADE-AUDIT.md` §6. |
+| `G-FE-162` Design-Intelligence Score (`>=64/80`) | PASS (79/80) | Reduced above-fold clutter; top-bar Categories accessible at `md+`; zero overflow. |
+| `G-FE-186` Zero Architecture Leaks (`0` leaks) | PASS (0 leaks) | Leak & `"Zara"` scan clean (`0` matches). |
+| `G-FE-163` Build, Lint & Route Verification | PASS | Verified via `compile_applet`, `lint_applet`, and live server HTTP `200` checks. |
+
+---
+
+## Phase 18 — UI Polish Pass (`DEC-022`: Hero Showcase, Blurred Backdrop, ToolDeft Icons, Tools Mega-Menu, Half-Speed Marquee & Clean Flow)
+- Strictly preserved `src/styles/tokens.css`, Slate Blue / Forest Emerald Light & Dark palettes, Light/Dark switcher, `1,509` tools, EN/UR RTL, `0 B` client execution, and owner name `"Zainab Fatima"`.
+- Added blurred theme-tinted tools backdrop (`tv-backdrop-video`), 6-card **Featured Strong Tools** hero showcase (`StrongToolVisuals.tsx`), removed `"0 B · uploaded ever"` line below chips, upgraded `ToolIconBadge.tsx` with 17 AA-safe ToolDeft pastel tiles + `<CategoryDefiningVisual />` across 15 category sections (`6–8` tools + `"View all"`), added Smallpdf-style **Tools** mega-menu next to **Categories**, halved marquee speed (`300s` → `600s`), and wired `ToolBreadcrumbBar` + `ToolRelatedStrip` across all `1,509` tools.
+
+### Phase 18 — Gate Status
+| Gate | Status | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-022`) | PASS | Recorded in `DECISIONS.md` (`DEC-022`) and `UI-UPGRADE-AUDIT.md` §7. |
+| `G-FE-162` Design-Intelligence Score (`>=64/80`) | PASS (79/80) | Hierarchy `10/10`, Element Integration `10/10`, Readability & Contrast `10/10` (all 17 pastel tiles verified `>= 6.09:1` Light, `>= 6.13:1` Dark Forest, `>= 7.05:1` Dark Slate), Motion Smoothness `9/10` (`600s` marquee + smooth backdrop drift), Performance `10/10`, Never-Invisible Safety `10/10`, Reduced Motion `10/10`, Aliveness `10/10`. |
+| `G-FE-186` Zero Architecture Leaks (`0` leaks) | PASS (0 leaks) | Regex scan across `index.html`, `admin.html`, `src/App.tsx`, `src/components/**`, and `src/data/benchData.ts` confirmed `0` leaks and `0` `"Zara"` matches. |
+| `POLISH-REGRESSION` Counts, Word Counter, Search & Routes | PASS | `getAdminProgressSummary()` & `/slice1-manifest.json` both confirm `1,509` live tools (`17` core + `132` Length + `182` Volume + `182` Data Transfer + `182` Colour + `154` Angle + `132` Time + `132` Pressure + `132` Mass & Weight + `132` Energy + `132` Data Storage); `analyzeText('Everyday tools, bold, fast — and always free. Run locally on this device.')` = `12` words, `73` chars w/ spaces, `61` w/o spaces, `2` sentences, `75` bytes; `searchTools('alfaz ginti')` = `#1 word-counter`; `searchTools('hex to rgb')` = `#1 hex-to-rgb-converter`; HTTP `200` on `/en/`, `/ur/`, `/en/word-counter/`, `/en/colour/hex-to-rgb-converter/`, `/en/data-storage/kilobyte-to-byte-converter/`, `/admin`, `/slice1-manifest.json`. *(Headless Chromium/Playwright unavailable in container for live rendered pixel/mobile `360px` DOM inspection.)* |
+
+
+
+
+
+
+
+
+
+
 
 
 

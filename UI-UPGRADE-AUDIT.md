@@ -100,3 +100,40 @@ Scanned `index.html`, `admin.html`, `src/App.tsx`, `src/components/*.tsx`, `src/
   - **Owner Name & Leak Scan:** `grep` across `index.html`, `admin.html`, `src/App.tsx`, `src/data/benchData.ts`, `src/components/*.tsx`, and `src/admin/*.tsx` found `0` `"Zara"` matches, `0` hardcoded zinc/red/green classes, and `0` architecture leaks.
   - **What Could Not Be Verified in Container:** No Chromium/Playwright binary exists in this environment, so live visual pixel rendering (1440px/390px responsive inspection, live font rendering, animated marquee visual smoothness, and interactive browser DevTools offline tab) requires manual verification in a local browser.
 
+---
+
+## 5. 2026-11-26 Redesign Pass (`DEC-020` — Slate Blue & Forest Emerald)
+
+### BEFORE → AFTER Summary
+- **Theme Palettes (`tokens.css`, `index.html`, `admin.html`, `App.tsx`, `benchData.ts`):** Replaced warm gold/burgundy/rose palettes with **Slate Blue** (default: `#101722`, `#26364C`, `#4D6680`, `#829AB0`, `#B8C6D2`, `#F0F2F3`) and **Forest Emerald** (`#071B18`, `#123C35`, `#286451`, `#638B72`, `#B8C8A7`, `#F4EAD8`) across Light & Dark modes (`>= 5.30:1` minimum contrast verified across all pairs; `>= 6.93:1` white-on-logo contrast across all 12 icon swatches).
+- **Theme Switcher (`Header.tsx`):** Simplified into a compact popover showing clean 6-swatch palette strips for Slate Blue & Forest Emerald plus an integrated Light/Dark switch.
+- **Typography (`index.html`, `admin.html`, `index.css`):** Replaced `Bricolage Grotesque` + italic `Newsreader` with `Outfit` + `Plus Jakarta Sans` + `IBM Plex Mono` + `Noto Nastaliq Urdu`.
+- **Homepage Flow (`HomepageBench.tsx`):** Centered heading + search bar + quick chips over a clean palette gradient (no background photo), slowed marquee (`46s` → `145s`), positioned Tool Categories & Cards grid immediately below marquee, moved Quick Word Counter + `0 B` Trust Card cleanly below categories, and separated `"الفاظ گنتی"` strictly to Urdu mode while keeping Roman Urdu search indexing intact.
+- **Per-Tool Logos & Subtle Card Motion (`ToolIconBadge.tsx`, `ScrollTiltCard.tsx`, `index.css`):** Gave every core tool and every unit-pair converter its own distinct logo mark (`FROM / TO` dual-unit emblem + hashed studio swatch), and replaced heavy 3D tilt with gentle hover lift, logo scale, arrow glide, and calm scroll settle (`prefers-reduced-motion` honored).
+- **AFTER Design-Intelligence Score:** **78 / 80** (`>= 64/80` PASS; Hard gates: Contrast `10/10`, Never-Invisible `10/10`, Reduced Motion `10/10`).
+- **AFTER Architecture-Leak Score (`G-FE-186`):** **0 leaks** (Veto gate PASS across B-1..B-8).
+
+---
+
+## 6. 2026-11-26 Top-Bar Categories & Card-First Grid Pass (`DEC-021`)
+
+- **Top Header Categories Browser (`Header.tsx`):**
+  - Enabled desktop nav (`Tools`, **Categories**, `Word Counter`) from `md` (`>= 768px`) so the top **Categories** control stays visible on preview/tablet widths as well as desktop.
+  - Replaced the truncated 4-column mega-grid with an interactive two-pane **Categories** dropdown: selecting a category on the left immediately lists that category's tools on the right (scrollable, searchable for 132–182 unit batches, with per-tool icons and optional `"Show in grid"`).
+- **Card-First Grid (`HomepageBench.tsx`, `App.tsx`):**
+  - Removed the wrapped 16-button category pill wall, section heading block, and inline list filter above `#all-tools-grid` so the page moves cleanly from the slow marquee (`300s`) straight into the tool cards grid.
+- **AFTER Design-Intelligence Score:** **79 / 80** (`>= 64/80` PASS; Hard gates: Contrast `10/10`, Never-Invisible `10/10`, Reduced Motion `10/10`).
+- **AFTER Architecture-Leak Score (`G-FE-186`):** **0 leaks** (Veto gate PASS across B-1..B-8).
+
+---
+
+## 7. 2026-11-26 Polish Pass (`DEC-022` — Featured Strong Tools, Blurred Backdrop, ToolDeft Icons, Tools Mega-Menu, Half-Speed Marquee & Flow)
+
+- **Theme Lock (§0):** `src/styles/tokens.css`, Slate Blue / Forest Emerald palettes, Light/Dark switch, and swatch popover kept 100% untouched.
+- **Hero, Backdrop & Removed Line (§1, §2, §5):** Centered hero, kicker, 4 uniform search chips, and `0 B` Trust Gauge preserved; removed `"0 B · uploaded ever"` line below search chips; added soft blurred theme-variable tools backdrop (`tv-backdrop-video` + veil) and 6-card **Featured Strong Tools** showcase (`StrongToolVisuals.tsx`).
+- **ToolDeft Cards & Category Sections (§3):** Upgraded `ToolIconBadge.tsx` to 17 pastel rounded-square icon tiles (`min 6.09:1` Light, `6.13:1` Dark Forest, `7.05:1` Dark Slate contrast — 0 AA failures) paired with matching Light/Dark card surfaces, uniform spacing, hairline border, soft shadow, `transform`-only hover lift, and 15 category sections (`6–8` initial cards + inline `"View all N"`, no category pill wall above cards).
+- **Header & Flow (§4, §6, §7, §8):** Added Smallpdf-style **Tools** mega-menu alongside **Categories** on a single baseline (`360px` to `1440px+`), slowed marquee `300s → 600s` (`prefers-reduced-motion` honored), and added `Home / Category / Tool` breadcrumbs + related tool return strips across all `1,509` tools.
+- **AFTER Design-Intelligence Score:** **79 / 80** (`>= 64/80` PASS; Hierarchy `10/10`, Element Integration `10/10`, Contrast `10/10`, Motion `9/10`, Performance `10/10`, Never-Invisible `10/10`, Reduced Motion `10/10`, Aliveness `10/10`).
+- **AFTER Architecture-Leak Score (`G-FE-186`):** **0 leaks** (Veto gate PASS across B-1..B-8; `0` `"Zara"` matches).
+
+

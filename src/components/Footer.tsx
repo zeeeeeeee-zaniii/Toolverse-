@@ -53,8 +53,8 @@ export const Footer: React.FC<FooterProps> = ({
               <span
                 className="w-8 h-8 rounded-lg inline-flex items-center justify-center font-bold text-lg shrink-0"
                 style={{
-                  backgroundColor: 'var(--tv-burgundy)',
-                  color: 'var(--tv-burgundy-contrast)',
+                  backgroundColor: 'var(--tv-primary)',
+                  color: 'var(--tv-primary-contrast)',
                   fontFamily: 'var(--tv-font-display)',
                 }}
                 dir="ltr"
@@ -62,26 +62,19 @@ export const Footer: React.FC<FooterProps> = ({
               >
                 T
               </span>
-              <span className="flex flex-col leading-none" dir="ltr">
-                <span
-                  className="text-xl font-bold tracking-tight"
-                  style={{ fontFamily: 'var(--tv-font-display)', color: 'var(--tv-ink)' }}
-                >
-                  {t.brand}
-                </span>
-                <span
-                  className="text-[9px] font-bold tracking-[0.14em] uppercase mt-0.5"
-                  style={{ color: 'var(--tv-gold-ink)' }}
-                >
-                  {t.brandTagline}
-                </span>
+              <span
+                className="text-xl font-bold tracking-tight"
+                style={{ fontFamily: 'var(--tv-font-display)', color: 'var(--tv-ink)' }}
+                dir="ltr"
+              >
+                {t.brand}
               </span>
             </a>
 
             <p className="text-base max-w-md leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
               {t.footerTagline}
             </p>
-            <div className="tv-mono text-xs pt-1" style={{ color: 'var(--tv-gold-ink)' }} dir="ltr">
+            <div className="tv-mono text-xs pt-1" style={{ color: 'var(--tv-accent-ink)' }} dir="ltr">
               0 B UPLOADED · FREE FOREVER · NO LOGIN REQUIRED
             </div>
           </div>
@@ -169,7 +162,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <span>{theme === 'light' ? t.themeDark : t.themeLight}</span>
               </button>
             </div>
-            <div className="flex flex-wrap gap-1.5 pt-1">
+            <div className="flex flex-wrap gap-2 pt-1">
               {THEME_OPTIONS.map((opt) => {
                 const active = opt.id === palette;
                 return (
@@ -178,17 +171,17 @@ export const Footer: React.FC<FooterProps> = ({
                     type="button"
                     onClick={() => onSelectPalette(opt.id)}
                     aria-pressed={active}
-                    className="tv-control min-h-[44px] px-3 border text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+                    className="tv-control min-h-[44px] px-3 border text-xs font-semibold inline-flex items-center gap-2 transition-colors"
                     style={{
-                      backgroundColor: active ? 'var(--tv-burgundy)' : 'var(--tv-ground)',
-                      borderColor: active ? 'var(--tv-burgundy)' : 'var(--tv-hairline)',
-                      color: active ? 'var(--tv-burgundy-contrast)' : 'var(--tv-ink)',
+                      backgroundColor: active ? 'var(--tv-primary)' : 'var(--tv-ground)',
+                      borderColor: active ? 'var(--tv-primary)' : 'var(--tv-hairline)',
+                      color: active ? 'var(--tv-primary-contrast)' : 'var(--tv-ink)',
                     }}
                   >
                     <span
-                      className="w-2.5 h-2.5 rounded-full border"
+                      className="w-3 h-3 rounded-full border"
                       style={{
-                        backgroundColor: opt.swatches[1],
+                        backgroundColor: opt.swatches[2],
                         borderColor: 'var(--tv-hairline-strong)',
                       }}
                       aria-hidden="true"

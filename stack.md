@@ -16,4 +16,14 @@
 - **Engine Step 2 (`182` Volume Converters):** Pure 14-unit Volume data table (`src/tools/unit-converter/volumeUnits.ts`) and `src/tools/volume/index.ts` auto-discovered without modifying engine or shell code (`331` total live tools).
 - **Engine Step 3 (`182` Data Transfer Rate Converters):** Pure 14-unit Data Transfer Rate data table (`src/tools/unit-converter/dataTransferUnits.ts`) and `src/tools/data-transfer/index.ts` auto-discovered on the existing Unit Converter template (`513` total live tools).
 - **Engine Step 4 (`182` Colour Converters):** Pure 14-format colour math (`src/tools/colour/colorMath.ts`, exact sRGB/D65 + CIELAB ΔE nearest-match swatches for NCS/Pantone/RAL) and `src/tools/colour/index.ts` rendered via shared `EngineToolShell` with live swatch preview (`695` total live tools).
+- **Engine Step 5 (`154` Angle Converters):** Pure 15-unit angle table (`src/tools/unit-converter/angleUnits.ts`) and `src/tools/angle/index.ts` rendered via shared `EngineToolShell` (`849` total live tools).
+- **Engine Step 6 (`132` Time Converters):** Pure 12-unit time table (`src/tools/unit-converter/timeUnits.ts`, Julian year + average month notice) and `src/tools/time/index.ts` rendered via shared `EngineToolShell` (`981` total live tools).
+- **Engine Step 7 (`132` Pressure Converters):** Pure 12-unit pressure table relative to Pascal (`src/tools/unit-converter/pressureUnits.ts`) and `src/tools/pressure/index.ts` auto-discovered on the existing Unit Converter template and rendered via shared `EngineToolShell` (`1,113` total live tools).
+- **Engine Step 8 (`132` Mass & Weight Converters):** Pure 12-unit mass & weight table relative to Kilogram (`src/tools/unit-converter/massWeightUnits.ts`) and `src/tools/mass-weight/index.ts` auto-discovered on the existing Unit Converter template and rendered via shared `EngineToolShell` (`1,245` total live tools).
+- **Engine Step 9 (`132` Energy Converters):** Pure 12-unit energy table relative to Joule (`src/tools/unit-converter/energyUnits.ts`) and `src/tools/energy/index.ts` auto-discovered on the existing Unit Converter template and rendered via shared `EngineToolShell` (`1,377` total live tools).
+- **Engine Step 10 (`132` Data Storage Converters):** Pure 12-unit data storage table relative to Byte (`src/tools/unit-converter/dataStorageUnits.ts`, strict Decimal SI `1000ⁿ` vs Binary IEC `1024ⁿ` split) and `src/tools/data-storage/index.ts` rendered via shared `EngineToolShell` with Decimal/Binary system badge (`1,509` total live tools).
+
+
+
+
 

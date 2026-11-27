@@ -147,6 +147,68 @@ ToolVerse helps visitors find the right browser utility for their task quickly, 
 1. **Stats Row Clean-Up:**
    - Removed stale live counters ("tools built" and "languages planned") from the hero stats row beneath popular chips.
    - Preserved the prominent `0 B` privacy proof (`0 B uploaded ever` / `0 B اپلوڈ کبھی نہیں`).
-2. **Single-Script Quick Chip:**
-   - Third quick chip displays exclusively in Urdu script: `الفاظ گنتی` (not `"Urdu alfaz ginti"` or mixed scripts).
-   - Other chips (`Word counter`, `Reading time`, `PDF 200 KB`) remain unchanged. Search retains full indexing for `"alfaz ginti"` and `"word counter"`.
+- **Single-Script Quick Chip:**
+  - Third quick chip displays exclusively in Urdu script: `الفاظ گنتی` (not `"Urdu alfaz ginti"` or mixed scripts).
+  - Other chips (`Word counter`, `Reading time`, `PDF 200 KB`) remain unchanged. Search retains full indexing for `"alfaz ginti"` and `"word counter"`.
+
+---
+
+## 13. Engine Step 7 — 132 Pressure Converters on Existing Template & Shell
+1. **Zero New Engine / UI Duplication:**
+   - Reuses `defineTool()`, `generateOrderedUnitPairTools()`, auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell` cleanly with zero per-tool UI code.
+2. **Exact 12-Unit Pressure Table (`base = pascal`):**
+   - `Pascal (1)`, `Kilopascal (1000)`, `Megapascal (1000000)`, `Bar (100000)`, `Millibar (100)`, `hPa (100)`, `Atmosphere (101325)`, `PSI (6894.757293168)`, `Torr (133.32236842105263)`, `mmHg (133.32236842105263)`, `inHg (3386.388666666667)`, `kg per sq cm (98066.5)`.
+   - Equal scientific factors (`Torr`/`mmHg` and `Millibar`/`hPa`) remain strictly identical.
+3. **132 Ordered Pairs + Bilingual & Roman Urdu Search:**
+   - Generates `12 × 11 = 132` converters at `/<locale>/pressure/<from>-to-<to>-converter/` with EN + اردو labels and Roman Urdu search (`"bar to psi"`, `"pressure badlo"`, `"hawa ka dabao"`).
+   - Exact spot checks: `1 bar = 100,000 Pa`, `1 atm = 101,325 Pa`, `1 PSI = 6,894.757293168 Pa`, `760 Torr = 1 atm`.
+4. **Admin Tracker Update:**
+   - Admin Progress shows `981 + 132 = 1,113` live tools (`Pressure 132 / 132`, `Time 132 / 132`, `Angle 154 / 154`, `Colour 182 / 182`, `Data Transfer Rate 182 / 182`, `Volume 182 / 182`, `Length 132 / 132`, `Core 17`).
+
+---
+
+## 14. Engine Step 8 — 132 Mass & Weight Converters on Existing Template & Shell
+1. **Zero New Engine / UI Duplication:**
+   - Reuses `defineTool()`, `generateOrderedUnitPairTools()`, auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell` cleanly with zero per-tool UI code.
+2. **Exact 12-Unit Mass & Weight Table (`base = kilogram`):**
+   - `Kilogram (1)`, `Gram (0.001)`, `Milligram (0.000001)`, `Tonne (1000)`, `UK Ton (1016.0469088)`, `US Ton (907.18474)`, `Pound (0.45359237)`, `Ounce (0.028349523125)`, `Troy Ounce (0.0311034768)`, `Stone (6.35029318)`, `Carat (0.0002)`, `Atomic Mass Unit (1.66053906660e-27)`.
+   - Exact legal/SI definitions preserved unrounded.
+3. **132 Ordered Pairs + Bilingual & Roman Urdu Search:**
+   - Generates `12 × 11 = 132` converters at `/<locale>/mass-weight/<from>-to-<to>-converter/` with EN + اردو labels and Roman Urdu search (`"kg to pound"`, `"wazan badlo"`, `"pound to kg"`).
+   - Exact spot checks: `1 kg = 1000 g`, `1 pound = 0.45359237 kg`, `1 ounce = 28.349523125 g`, `1 stone = 14 pounds`.
+4. **Admin Tracker Update:**
+   - Admin Progress shows `1,113 + 132 = 1,245` live tools (`Mass & Weight 132 / 132`, `Pressure 132 / 132`, `Time 132 / 132`, `Angle 154 / 154`, `Colour 182 / 182`, `Data Transfer Rate 182 / 182`, `Volume 182 / 182`, `Length 132 / 132`, `Core 17`).
+
+---
+
+## 15. Engine Step 9 — 132 Energy Converters on Existing Template & Shell
+1. **Zero New Engine / UI Duplication:**
+   - Reuses `defineTool()`, `generateOrderedUnitPairTools()`, auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell` cleanly with zero per-tool UI code.
+2. **Exact 12-Unit Energy Table (`base = joule`):**
+   - `Joule (1)`, `Kilojoule (1000)`, `Calorie (4.184)`, `Kilocalorie (4184)`, `BTU (1055.05585262)`, `Foot Pound (1.3558179483314004)`, `Erg (0.0000001)`, `Electronvolt (1.602176634e-19)`, `Watt Hour (3600)`, `Kilowatt Hour (3600000)`, `Therm (105505585.262)`, `Ton TNT (4184000000)`.
+   - Fixed conventions preserved: thermochemical calorie (`4.184 J`), IT BTU (`1055.05585262 J`), US Therm (`100,000 BTU`), Ton TNT (`4.184 GJ`), exact SI eV (`1.602176634e-19 J`).
+3. **132 Ordered Pairs + Bilingual & Roman Urdu Search:**
+   - Generates `12 × 11 = 132` converters at `/<locale>/energy/<from>-to-<to>-converter/` with EN + اردو labels and Roman Urdu search (`"kwh to joule"`, `"energy badlo"`, `"joule to calorie"`).
+   - Exact spot checks: `1 kWh = 3,600,000 J`, `1 Wh = 3600 J`, `1 calorie = 4.184 J`, `1 therm = 100,000 BTU`.
+4. **Admin Tracker Update:**
+   - Admin Progress shows `1,245 + 132 = 1,377` live tools (`Energy 132 / 132`, `Mass & Weight 132 / 132`, `Pressure 132 / 132`, `Time 132 / 132`, `Angle 154 / 154`, `Colour 182 / 182`, `Data Transfer Rate 182 / 182`, `Volume 182 / 182`, `Length 132 / 132`, `Core 17`).
+
+---
+
+## 16. Engine Step 10 — 132 Data Storage Converters on Existing Template & Shell
+1. **Zero New Engine / UI Duplication:**
+   - Reuses `defineTool()`, `generateOrderedUnitPairTools()`, auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell` cleanly with zero per-tool UI code; renders the Decimal (SI) vs. Binary (IEC) system indicator once inside `EngineToolShell`.
+2. **Exact 12-Unit Data Storage Table (`base = byte`):**
+   - Base: `Byte (1)`, `Bit (0.125)`.
+   - Decimal SI (`1000ⁿ`): `Kilobyte (1000)`, `Megabyte (1000000)`, `Gigabyte (1000000000)`, `Terabyte (1000000000000)`, `Petabyte (1000000000000000)`, `Exabyte (1000000000000000000)`.
+   - Binary IEC (`1024ⁿ`): `Kibibyte (1024)`, `Mebibyte (1048576)`, `Gibibyte (1073741824)`, `Tebibyte (1099511627776)`.
+   - Decimal vs Binary system clearly indicated on every tool page (`1 KB = 1,000 B`, `1 KiB = 1,024 B`).
+3. **132 Ordered Pairs + Bilingual & Roman Urdu Search:**
+   - Generates `12 × 11 = 132` converters at `/<locale>/data-storage/<from>-to-<to>-converter/` with EN + اردو labels and Roman Urdu search (`"kb to mb"`, `"data badlo"`, `"gb to mb"`).
+   - Exact spot checks: `1 KB = 1000 B`, `1 KiB = 1024 B`, `1 MB = 1,000,000 B`, `1 GB = 1000 MB`.
+4. **Admin Tracker Update:**
+   - Admin Progress shows `1,377 + 132 = 1,509` live tools (`Data Storage 132 / 132`, `Energy 132 / 132`, `Mass & Weight 132 / 132`, `Pressure 132 / 132`, `Time 132 / 132`, `Angle 154 / 154`, `Colour 182 / 182`, `Data Transfer Rate 182 / 182`, `Volume 182 / 182`, `Length 132 / 132`, `Core 17`).
+
+
+
+

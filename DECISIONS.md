@@ -117,3 +117,85 @@
   1. **Stats Row Clean-Up:** Removed live "tools built" and "languages planned" numbers from the homepage stats row beneath search chips. As tools scale rapidly across batch releases (now 981 tools), hardcoded or animated numbers quickly turn stale; language coverage is already accessible directly via the top header language button. The `0 B` offline privacy indicator is preserved as an immutable proof of privacy rather than a volatile metric.
   2. **Single-Script Urdu Chip:** Updated the third search chip to pure Urdu script `الفاظ گنتی` in `POPULAR_SEARCH_CHIPS`, eliminating Roman Urdu and dual-script clutter (`"Urdu alfaz ginti"`). Other chips (`Word counter`, `Reading time`, `PDF 200 KB`) remain unchanged. Search retains full indexing for `"alfaz ginti"` and `"word counter"`.
 - **Rejected Alternative:** Replacing tool/language counts with other volatile counters — rejected because the single, prominent `0 B uploaded ever` proof provides focused clarity without maintenance overhead.
+
+## DEC-016 — Engine Step 7: 132 Pressure Converters on Existing Template & Shell (2026-11-26)
+- **Approved by Owner / Admin:** Zainab Fatima
+- **Reuse Policy:** Zero new engine architecture and zero per-tool UI components — reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and the single shared `EngineToolShell` (`Dial 1` still workspace, `--tv-*` tokens, `0 B` Trust Gauge, EN + اردو RTL).
+- **Pressure Table (`12` units, `base = pascal`):**
+  - `Pascal (1)`, `Kilopascal (1000)`, `Megapascal (1000000)`, `Bar (100000)`, `Millibar (100)`, `hPa (100)`, `Atmosphere (101325)`, `PSI (6894.757293168)`, `Torr (133.32236842105263)`, `mmHg (133.32236842105263)`, `inHg (3386.388666666667)`, `kg per sq cm (98066.5)`.
+  - Conversion formula `value × factor(from) ÷ factor(to)` with exact factors only.
+  - Equal conversion factors are intentionally preserved by scientific definition (`Torr` & `mmHg` both `101325 / 760 = 133.32236842105263 Pa`; `Millibar` & `hPa` both `100 Pa`).
+- **Full Matrix Batch Generation:** Generates all `12 × 11 = 132` ordered pairs under `src/tools/pressure/index.ts` routed at `/<locale>/pressure/<from>-to-<to>-converter/` (`bar-to-psi-converter`, `atmosphere-to-pascal-converter`, `mmhg-to-torr-converter`, etc.) with EN + اردو labels and Roman Urdu search (`"bar to psi"`, `"pressure badlo"`, `"hawa ka dabao"`).
+- **Scale & Admin Tracking:** Brings total live tools to `981 + 132 = 1,113` (`17` core + `132` Length + `182` Volume + `182` Data Transfer Rate + `182` Colour + `154` Angle + `132` Time + `132` Pressure) in `/admin` **Build Progress**, `/slice1-manifest.json`, and `/sitemap.xml`.
+- **Rejected Alternative:** Hand-coding separate pressure gauges or altering equal standard factors (`Torr` vs `mmHg`, `Millibar` vs `hPa`) — rejected because standard SI/barometric equivalence is scientifically exact and derives cleanly from `PRESSURE_UNIT_TABLE`.
+
+## DEC-017 — Engine Step 8: 132 Mass & Weight Converters on Existing Template & Shell (2026-11-26)
+- **Approved by Owner / Admin:** Zainab Fatima
+- **Reuse Policy:** Zero new engine architecture and zero per-tool UI components — reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and the single shared `EngineToolShell` (`Dial 1` still workspace, `--tv-*` tokens, `0 B` Trust Gauge, EN + اردو RTL).
+- **Mass & Weight Table (`12` units, `base = kilogram`):**
+  - `Kilogram (1)`, `Gram (0.001)`, `Milligram (0.000001)`, `Tonne (1000)`, `UK Ton (1016.0469088)`, `US Ton (907.18474)`, `Pound (0.45359237)`, `Ounce (0.028349523125)`, `Troy Ounce (0.0311034768)`, `Stone (6.35029318)`, `Carat (0.0002)`, `Atomic Mass Unit (1.66053906660e-27)`.
+  - Conversion formula `value × factor(from) ÷ factor(to)` with exact international avoirdupois, troy, metric, and SI/CODATA factors only (`1 lb = 0.45359237 kg`, `1 oz = 1/16 lb`, `1 st = 14 lb`, `1 US ton = 2000 lb`, `1 UK ton = 2240 lb`, `1 oz t = 31.1034768 g`, `1 ct = 0.2 g`, `1 u = 1.66053906660e-27 kg`).
+- **Full Matrix Batch Generation:** Generates all `12 × 11 = 132` ordered pairs under `src/tools/mass-weight/index.ts` routed at `/<locale>/mass-weight/<from>-to-<to>-converter/` (`kilogram-to-pound-converter`, `pound-to-kilogram-converter`, `stone-to-pound-converter`, etc.) with EN + اردو labels and Roman Urdu search (`"kg to pound"`, `"wazan badlo"`, `"pound to kg"`).
+- **Scale & Admin Tracking:** Brings total live tools to `1,113 + 132 = 1,245` (`17` core + `132` Length + `182` Volume + `182` Data Transfer Rate + `182` Colour + `154` Angle + `132` Time + `132` Pressure + `132` Mass & Weight) in `/admin` **Build Progress**, `/slice1-manifest.json`, and `/sitemap.xml`.
+- **Rejected Alternative:** Rounding avoirdupois or atomic mass constants (e.g., `0.454` for Pound or `28.35` for Ounce) or duplicating converter shell code — rejected because exact legal/SI factors derive cleanly from `MASS_WEIGHT_UNIT_TABLE`.
+
+## DEC-018 — Engine Step 9: 132 Energy Converters on Existing Template & Shell (2026-11-26)
+- **Approved by Owner / Admin:** Zainab Fatima
+- **Reuse Policy:** Zero new engine architecture and zero per-tool UI components — reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and the single shared `EngineToolShell` (`Dial 1` still workspace, `--tv-*` tokens, `0 B` Trust Gauge, EN + اردو RTL).
+- **Energy Table (`12` units, `base = joule`):**
+  - `Joule (1)`, `Kilojoule (1000)`, `Calorie (4.184)`, `Kilocalorie (4184)`, `BTU (1055.05585262)`, `Foot Pound (1.3558179483314004)`, `Erg (0.0000001)`, `Electronvolt (1.602176634e-19)`, `Watt Hour (3600)`, `Kilowatt Hour (3600000)`, `Therm (105505585.262)`, `Ton TNT (4184000000)`.
+  - Fixed scientific conventions enforced without modification: thermochemical calorie (`4.184 J`), International Table BTU (`1055.05585262 J`), US Therm (`100,000 BTU = 105,505,585.262 J`), Ton TNT (`4.184 GJ`), exact SI Electronvolt (`1.602176634e-19 J`).
+- **Full Matrix Batch Generation:** Generates all `12 × 11 = 132` ordered pairs under `src/tools/energy/index.ts` routed at `/<locale>/energy/<from>-to-<to>-converter/` (`kilowatt-hour-to-joule-converter`, `joule-to-calorie-converter`, `therm-to-btu-converter`, etc.) with EN + اردو labels and Roman Urdu search (`"kwh to joule"`, `"energy badlo"`, `"joule to calorie"`).
+- **Scale & Admin Tracking:** Brings total live tools to `1,245 + 132 = 1,377` (`17` core + `132` Length + `182` Volume + `182` Data Transfer Rate + `182` Colour + `154` Angle + `132` Time + `132` Pressure + `132` Mass & Weight + `132` Energy) in `/admin` **Build Progress**, `/slice1-manifest.json`, and `/sitemap.xml`.
+- **Rejected Alternative:** Using ISO 4.1868 J calories, ISO/EC therm definitions, or duplicating converter shell code — rejected because the fixed thermochemical/IT/US conventions and single-table generator maintain strict consistency across all 132 pairs.
+
+## DEC-019 — Engine Step 10: 132 Data Storage Converters on Existing Template & Shell (2026-11-26)
+- **Approved by Owner / Admin:** Zainab Fatima
+- **Reuse Policy:** Zero new engine architecture and zero per-tool UI components — reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and the single shared `EngineToolShell` (`Dial 1` still workspace, `--tv-*` tokens, `0 B` Trust Gauge, EN + اردو RTL).
+- **Data Storage Table (`12` units, `base = byte`):**
+  - Base / Sub-byte: `Byte (1)`, `Bit (0.125)`.
+  - Decimal SI (powers of `1000`): `Kilobyte (1000)`, `Megabyte (1000000)`, `Gigabyte (1000000000)`, `Terabyte (1000000000000)`, `Petabyte (1000000000000000)`, `Exabyte (1000000000000000000)`.
+  - Binary IEC (powers of `1024`): `Kibibyte (1024)`, `Mebibyte (1048576)`, `Gibibyte (1073741824)`, `Tebibyte (1099511627776)`.
+  - Fixed decimal vs binary split enforced: `Kilobyte = 1000 B` (Decimal SI) and `Kibibyte = 1024 B` (Binary IEC). Every Data Storage tool page explicitly displays the storage system (`Decimal SI` vs `Binary IEC` vs `Base unit`) for both active units once inside `EngineToolShell`.
+- **Full Matrix Batch Generation:** Generates all `12 × 11 = 132` ordered pairs under `src/tools/data-storage/index.ts` routed at `/<locale>/data-storage/<from>-to-<to>-converter/` (`kilobyte-to-megabyte-converter`, `kibibyte-to-byte-converter`, `gigabyte-to-megabyte-converter`, etc.) with EN + اردو labels and Roman Urdu search (`"kb to mb"`, `"data badlo"`, `"gb to mb"`).
+- **Scale & Admin Tracking:** Brings total live tools to `1,377 + 132 = 1,509` (`17` core + `132` Length + `182` Volume + `182` Data Transfer Rate + `182` Colour + `154` Angle + `132` Time + `132` Pressure + `132` Mass & Weight + `132` Energy + `132` Data Storage) in `/admin` **Build Progress**, `/slice1-manifest.json`, and `/sitemap.xml`.
+- **Rejected Alternative:** Treating Kilobyte as 1024 bytes (mixing IEC binary and SI decimal definitions) or duplicating converter shell code — rejected because strict SI/IEC distinction eliminates byte-size confusion cleanly in one table and one shared shell note.
+
+## DEC-020 — UI/UX Redesign: Slate Blue & Forest Emerald Palettes, Centered Hero, Slow Marquee & Unique Tool Logos (2026-11-26)
+- **Approved by Owner / Admin:** Zainab Fatima
+- **Theme System (`2` Palettes × Light/Dark = `4` Modes):**
+  1. `slate-blue` (**Slate Blue**, default): `#101722`, `#26364C`, `#4D6680`, `#829AB0`, `#B8C6D2`, `#F0F2F3`.
+  2. `forest-emerald` (**Forest Emerald**, option): `#071B18`, `#123C35`, `#286451`, `#638B72`, `#B8C8A7`, `#F4EAD8`.
+  - Replaced legacy Gold/Burgundy/Black/Rose themes (`DEC-008`) with the user's two exact palettes and migrated the header theme selector to a compact visual swatch popover with an integrated Light/Dark switch.
+- **Typography & Hero Composition:** Replaced `Bricolage Grotesque` + italic `Newsreader` with friendly geometric sans pairing (`Outfit` display + `Plus Jakarta Sans` UI/body + `IBM Plex Mono` tabular numerals + `Noto Nastaliq Urdu` RTL). Replaced background photo hero with a soft palette-matched gradient (`--tv-hero-gradient`), centered heading, centered search bar, and centered language-matched quick chips (`Word counter`, `Reading time`, `Hex to RGB`, `PDF merger` in English; `الفاظ گنتی`, `مطالعہ کا وقت`, `حروف اور جملے`, `پی ڈی ایف` strictly in Urdu while retaining Roman Urdu search indexing).
+- **Layout Flow, Marquee, Card Motion & Per-Tool Logos:**
+  - Moved Tool Categories & Cards Grid immediately below the slowed marquee (`145s` cycle) and placed the Quick Word Counter + `0 B` Device Privacy card in a balanced section below categories.
+  - Upgraded `ToolIconBadge` so every core tool and every unit-pair converter renders its own distinct logo mark (`FROM / TO` emblem + curated studio mineral/slate/emerald swatch).
+  - Replaced heavy 3D card tilt with calm upward entrance settle (`ScrollTiltCard`) and subtle CSS hover transitions (`tv-tool-card`, `tv-tool-logo`, `tv-tool-arrow`), honoring `prefers-reduced-motion`.
+- **Rejected Alternative:** Keeping the legacy cream/gold/burgundy palettes or retaining `"الفاظ گنتی"` in English UI chips — rejected per owner feedback for a calmer modern utility aesthetic and clean per-language UI labeling.
+
+## DEC-021 — Top Header Two-Pane Categories Menu & Card-First Grid (`2026-11-26`)
+- **Approved by Owner / Admin:** Zainab Fatima
+- **Header Navigation & Categories Browser (`Header.tsx`):**
+  - Made desktop primary nav (`Tools`, **Categories**, `Word Counter`) visible starting at `md` (`>= 768px`) so it remains accessible in medium/preview viewports alongside full desktop.
+  - Upgraded the mega-dropdown into a clean **Two-Pane Categories Browser**: left pane lists all `15` categories with live tool counts; clicking any category displays its complete scrollable list of tools on the right (with unique `<ToolIconBadge />`, inline filter for large categories, one-click tool open, and an optional `"Show in grid"` action). Updated the `< md` mobile drawer to use the same clean category-to-tool list pattern.
+- **Card-First Homepage Grid (`HomepageBench.tsx`, `App.tsx`):**
+  - Removed the wrapped 16-button category list, `"BROWSE BY CATEGORY / All browser tools"` heading block, and inline list filter from above the homepage cards so the catalog section starts straight with the 4-column tool cards grid (keeping only a minimal 1-line reset bar when a category is explicitly filtered via `"Show in grid"`).
+- **Rejected Alternative:** Keeping a 16-pill multi-row bar pinned above the homepage cards — rejected per owner visual feedback so the cards breathe right after the slow marquee.
+
+## DEC-022 — UI Polish Pass: Featured Strong Tools, Blurred Backdrop, ToolDeft Icons, Smallpdf Mega-Menu, Half-Speed Marquee & Clean Flow (2026-11-26)
+- **Approved by Owner / Admin:** Zainab Fatima
+- **Theme Lock Preserved (§0):** Strictly zero edits to `src/styles/tokens.css`, palette hex values (`Slate Blue` / `Forest Emerald`), Light/Dark toggle, or header swatch popover.
+- **Hero & Blurred Video-Like Backdrop (`HomepageBench.tsx`, `StrongToolVisuals.tsx`, `index.css`):**
+  - Preserved centered hero heading/subtext/search, top `"FREE FOREVER · NO LOGIN · 0 B UPLOADED"` kicker, 4 uniform search shortcut chips, and `"Running on this device only — 0 B"` Trust Gauge card; removed the extra `"0 B · uploaded ever"` line below search chips.
+  - Added a slow, blurred theme-tinted animated backdrop (`tv-backdrop-video` + `.tv-backdrop-drift-a` / `.tv-backdrop-drift-b` + `.tv-backdrop-veil`) behind homepage content using existing `--tv-*` CSS variables only, plus a 6-card **Featured Strong Tools** showcase (`Browser PDF Merger`, `Image Compressor`, `JSON Formatter & Validator`, `Unit Converter`, `Hex to RGB Converter`, `Calculator`) with custom theme-adaptive visuals.
+- **ToolDeft-Style Cards & Category Sections (`ToolIconBadge.tsx`, `HomepageBench.tsx`):**
+  - Upgraded `ToolIconBadge` to 17 theme-paired pastel rounded-square icon tiles (`min 6.09:1` Light, `6.13:1` Dark contrast) with domain-specific Lucide icons and dual-unit emblems.
+  - Organized homepage catalog into 15 category sections (`<CategoryDefiningVisual />` header + `6–8` initial cards + inline `"View all N"` toggle), with zero category pill bar above the cards and uniform Light (`#FFFFFF`) / Dark card styling, single hairline border, single soft shadow, and `transform`-only hover lift.
+- **Smallpdf-Style Header Tools Mega-Menu & Clean Tool Flow (`Header.tsx`, `ToolFlowChrome.tsx`, `EngineToolShell.tsx`, `App.tsx`):**
+  - Kept the existing two-pane **Categories** dropdown and added a Smallpdf-style **Tools** mega-menu (`LayoutGrid` + `"Tools"`) showing only popular picks + `"View all"` per category, aligned on a single header baseline across `360px` to `1440px+`.
+  - Halved marquee speed (`300s` → `600s`) while preserving all other timings/easings and `prefers-reduced-motion` support.
+  - Added interactive `Home / Category / Tool` breadcrumbs (`ToolBreadcrumbBar`) and sibling `ToolRelatedStrip` / category return actions across all `1,509` live tools (`17` core + `1,492` engine).
+- **Rejected Alternative:** Rendering all `1,509` cards uncollapsed in the initial homepage DOM or adding a multi-row filter pill wall above cards — rejected to keep initial paint fast, calm, and scannable while preserving instant `"View all"` expansion and `"Tools"` / `"Categories"` navigation.
+
+

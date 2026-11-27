@@ -1,6 +1,10 @@
 import type { Lang } from '../../data/benchData.ts';
 import { ANGLE_UNIT_TABLE } from './angleUnits.ts';
+import { DATA_STORAGE_UNIT_TABLE } from './dataStorageUnits.ts';
 import { DATA_TRANSFER_UNIT_TABLE } from './dataTransferUnits.ts';
+import { ENERGY_UNIT_TABLE } from './energyUnits.ts';
+import { MASS_WEIGHT_UNIT_TABLE } from './massWeightUnits.ts';
+import { PRESSURE_UNIT_TABLE } from './pressureUnits.ts';
 import { TIME_UNIT_TABLE } from './timeUnits.ts';
 import { VOLUME_UNIT_TABLE } from './volumeUnits.ts';
 
@@ -157,6 +161,10 @@ export const UNIT_TABLES: Record<string, UnitTableDefinition> = {
   'data-transfer': DATA_TRANSFER_UNIT_TABLE,
   angle: ANGLE_UNIT_TABLE,
   time: TIME_UNIT_TABLE,
+  pressure: PRESSURE_UNIT_TABLE,
+  'mass-weight': MASS_WEIGHT_UNIT_TABLE,
+  energy: ENERGY_UNIT_TABLE,
+  'data-storage': DATA_STORAGE_UNIT_TABLE,
 };
 
 export function formatConvertedNumber(value: number): string {

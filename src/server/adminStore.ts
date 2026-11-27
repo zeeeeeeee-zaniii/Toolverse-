@@ -150,6 +150,42 @@ const categories: AdminCategory[] = [
     sortOrder: 11,
     isActive: true,
   },
+  {
+    id: 'cat-pressure',
+    slug: 'pressure',
+    nameEn: 'Pressure Converters',
+    nameUr: 'دباؤ کے کنورٹرز',
+    descriptionEn: 'Exact data-driven Pascal, Kilopascal, Megapascal, Bar, Millibar, hPa, Atmosphere, PSI, Torr, mmHg, inHg, and kg/cm² converters.',
+    sortOrder: 12,
+    isActive: true,
+  },
+  {
+    id: 'cat-mass-weight',
+    slug: 'mass-weight',
+    nameEn: 'Mass & Weight Converters',
+    nameUr: 'کمیت اور وزن کے کنورٹرز',
+    descriptionEn: 'Exact data-driven kilogram, gram, milligram, tonne, UK ton, US ton, pound, ounce, troy ounce, stone, carat, and AMU converters.',
+    sortOrder: 13,
+    isActive: true,
+  },
+  {
+    id: 'cat-energy',
+    slug: 'energy',
+    nameEn: 'Energy Converters',
+    nameUr: 'توانائی کے کنورٹرز',
+    descriptionEn: 'Exact data-driven Joule, Kilojoule, Calorie, Kilocalorie, BTU, Foot Pound, Erg, eV, Watt Hour, kWh, Therm, and Ton TNT converters.',
+    sortOrder: 14,
+    isActive: true,
+  },
+  {
+    id: 'cat-data-storage',
+    slug: 'data-storage',
+    nameEn: 'Data Storage Converters',
+    nameUr: 'ڈیٹا اسٹوریج کنورٹرز',
+    descriptionEn: 'Exact data-driven Decimal SI (KB–EB, powers of 1000) and Binary IEC (KiB–TiB, powers of 1024) data storage converters.',
+    sortOrder: 15,
+    isActive: true,
+  },
 ];
 
 function isEngineCategoryId(categoryId: string): boolean {
@@ -159,7 +195,11 @@ function isEngineCategoryId(categoryId: string): boolean {
     categoryId === 'cat-data-transfer' ||
     categoryId === 'cat-colour' ||
     categoryId === 'cat-angle' ||
-    categoryId === 'cat-time'
+    categoryId === 'cat-time' ||
+    categoryId === 'cat-pressure' ||
+    categoryId === 'cat-mass-weight' ||
+    categoryId === 'cat-energy' ||
+    categoryId === 'cat-data-storage'
   );
 }
 
@@ -2006,7 +2046,19 @@ export async function registerEngineToolsIntoStore(): Promise<number> {
             ? 'Data Transfer Pairs'
             : def.categorySlug === 'volume'
               ? 'Volume Pairs'
-              : 'Length Pairs',
+              : def.categorySlug === 'angle'
+                ? 'Angle Pairs'
+                : def.categorySlug === 'time'
+                  ? 'Time Pairs'
+                  : def.categorySlug === 'pressure'
+                    ? 'Pressure Pairs'
+                    : def.categorySlug === 'mass-weight'
+                      ? 'Mass & Weight Pairs'
+                      : def.categorySlug === 'energy'
+                        ? 'Energy Pairs'
+                        : def.categorySlug === 'data-storage'
+                          ? 'Data Storage Pairs'
+                          : 'Length Pairs',
       status: 'published',
       processingMode: 'browser',
       publishedAt: isoAtOffset(-1),
@@ -2085,6 +2137,10 @@ export function getAdminProgressSummary(): AdminProgressSummary {
     'cat-colour': 182,
     'cat-angle': 154,
     'cat-time': 132,
+    'cat-pressure': 132,
+    'cat-mass-weight': 132,
+    'cat-energy': 132,
+    'cat-data-storage': 132,
   };
 
   const categoriesProgress: CategoryProgressItem[] = getCategories().map((cat) => {
