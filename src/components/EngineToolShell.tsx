@@ -12,6 +12,8 @@ import {
   HardDrive,
   ShieldCheck,
   Sparkles,
+  Wind,
+  Zap,
 } from 'lucide-react';
 import { UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
 import { runEngineTool } from '../engine/defineTool';
@@ -215,7 +217,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
           <p className="tv-smallcaps text-xs" style={{ color: 'var(--tv-gold-ink)' }}>
             {lang === 'ur' ? 'ادارتی جائزہ' : 'Editorial review'}
           </p>
-          <h1 className="tv-display text-3xl sm:text-4xl" style={{ color: 'var(--tv-ink)' }}>
+          <h1 className="tv-display text-3xl sm:text-4xl" style={{ color: 'var(--tv-heading-ink)' }}>
             {benchTool.title[lang]}
           </h1>
           <p className="text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
@@ -289,7 +291,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
             0 B {lang === 'ur' ? 'اپلوڈ' : 'uploaded'}
           </span>
         </div>
-        <h1 className="tv-display text-3xl sm:text-4xl leading-tight" style={{ color: 'var(--tv-ink)' }}>
+        <h1 className="tv-display text-3xl sm:text-4xl leading-tight" style={{ color: 'var(--tv-heading-ink)' }}>
           {benchTool.title[lang]}
         </h1>
         <p className="text-base leading-relaxed max-w-3xl" style={{ color: 'var(--tv-ink-muted)' }}>
@@ -428,9 +430,14 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                 color: 'var(--tv-alarm)',
               }}
             >
-              {lang === 'ur'
-                ? 'براہِ کرم درست عددی مقدار درج کریں۔'
-                : executionResult.error}
+              {(activeFromUnit?.paceNumerator !== undefined || activeToUnit?.paceNumerator !== undefined) &&
+              Number(inputValue) <= 0
+                ? lang === 'ur'
+                  ? 'پیس (time per distance) کی تبدیلی کے لیے 0 سے بڑا مثبت عدد درج کریں۔'
+                  : 'Pace conversions require a positive number greater than 0.'
+                : lang === 'ur'
+                  ? 'براہِ کرم درست عددی مقدار درج کریں۔'
+                  : executionResult.error}
             </div>
           ) : unitOutput ? (
             <div
@@ -529,6 +536,94 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                 </div>
               )}
 
+              {unitTable?.id === 'speed' &&
+                (activeFromUnit?.id === 'mach' || activeToUnit?.id === 'mach') && (
+                  <div
+                    className="p-3 text-xs rounded-lg border flex items-start gap-2"
+                    style={{
+                      backgroundColor: 'var(--tv-surface-raised)',
+                      borderColor: 'var(--tv-gold)',
+                      color: 'var(--tv-ink)',
+                    }}
+                  >
+                    <Wind className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--tv-gold-ink)' }} aria-hidden="true" />
+                    <div>
+                      <span className="font-bold">
+                        {lang === 'ur' ? 'ماک کا مقررہ معیار:' : 'Mach Convention Note:'}
+                      </span>{' '}
+                      {lang === 'ur'
+                        ? '1 ماک (Mach) = 343 میٹر فی سیکنڈ (سطحِ سمندر اور 20°C پر آواز کی رفتار)۔ درجہ حرارت بدلنے سے ماک کی رفتار بدلتی ہے، اس لیے یہاں یہی مقررہ معیار استعمال کیا گیا ہے۔'
+                        : '1 Mach = 343 m/s (speed of sound at sea level, 20°C). Because the speed of sound varies with air temperature, this tool uses the fixed 343 m/s sea-level convention.'}
+                    </div>
+                  </div>
+                )}
+
+              {unitTable?.id === 'speed' &&
+                (activeFromUnit?.paceNumerator !== undefined || activeToUnit?.paceNumerator !== undefined) && (
+                  <div
+                    className="p-3 text-xs rounded-lg border flex items-start gap-2"
+                    style={{
+                      backgroundColor: 'var(--tv-surface-raised)',
+                      borderColor: 'var(--tv-gold)',
+                      color: 'var(--tv-ink)',
+                    }}
+                  >
+                    <Clock className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--tv-gold-ink)' }} aria-hidden="true" />
+                    <div className="space-y-1">
+                      <div>
+                        <span className="font-bold">Pace Note:</span>{' '}
+                        This is a <strong>pace (time per distance), not a speed</strong> — faster speed means a lower pace number ({activeFromUnit?.id === 'minutes-per-kilometer' || activeToUnit?.id === 'minutes-per-kilometer' ? 'v = 16.6666667 ÷ min/km' : ''}{activeFromUnit?.id === 'minutes-per-mile' || activeToUnit?.id === 'minutes-per-mile' ? `${activeFromUnit?.id === 'minutes-per-kilometer' || activeToUnit?.id === 'minutes-per-kilometer' ? ' · ' : ''}v = 26.8224 ÷ min/mile` : ''}).
+                      </div>
+                      <div dir="rtl" className="text-right">
+                        <span className="font-bold">پیس نوٹ (اردو):</span>{' '}
+                        یہ <strong>پیس (فی فاصلہ وقت یعنی time per distance) ہے، رفتار (speed) نہیں</strong> — زیادہ تیز دوڑنے پر پیس کا عدد کم ہوتا ہے۔
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+              {unitTable?.id === 'power' &&
+                (activeFromUnit?.id === 'horsepower' ||
+                  activeToUnit?.id === 'horsepower' ||
+                  activeFromUnit?.id === 'metric-horsepower' ||
+                  activeToUnit?.id === 'metric-horsepower') && (
+                  <div
+                    className="p-3 text-xs rounded-lg border flex items-start gap-2"
+                    style={{
+                      backgroundColor: 'var(--tv-surface-raised)',
+                      borderColor: 'var(--tv-gold)',
+                      color: 'var(--tv-ink)',
+                    }}
+                  >
+                    <Zap className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--tv-gold-ink)' }} aria-hidden="true" />
+                    <div className="space-y-1">
+                      <div>
+                        <span className="font-bold">
+                          {lang === 'ur' ? 'ہارس پاور کا معیار:' : 'Horsepower Standard Note:'}
+                        </span>{' '}
+                        {(() => {
+                          const hasImp = activeFromUnit?.id === 'horsepower' || activeToUnit?.id === 'horsepower';
+                          const hasMetric =
+                            activeFromUnit?.id === 'metric-horsepower' || activeToUnit?.id === 'metric-horsepower';
+                          if (hasImp && hasMetric) {
+                            return lang === 'ur'
+                              ? 'امپیریل/میکینیکل ہارس پاور (1 hp = 745.699872 W) اور میٹرک ہارس پاور (1 PS = 735.49875 W، یعنی 75 kgf·m/s) دو مختلف معیارات ہیں۔'
+                              : 'This tool converts between two different standards: Imperial/mechanical Horsepower (1 hp = 745.699872 W) and Metric Horsepower (1 PS = 735.49875 W, or 75 kgf·m/s).';
+                          }
+                          if (hasImp) {
+                            return lang === 'ur'
+                              ? 'یہ آلہ امپیریل/میکینیکل ہارس پاور (1 hp = 745.699872 W) استعمال کرتا ہے — یہ میٹرک ہارس پاور (PS = 735.49875 W) سے مختلف ہے۔'
+                              : 'Uses Imperial/mechanical Horsepower (1 hp = 745.699872 W) — note that Metric Horsepower (PS = 735.49875 W) is a different unit.';
+                          }
+                          return lang === 'ur'
+                            ? 'یہ آلہ میٹرک ہارس پاور (1 PS = 735.49875 W، یعنی 75 kgf·m/s) استعمال کرتا ہے — یہ امپیریل ہارس پاور (hp = 745.699872 W) سے مختلف ہے۔'
+                            : 'Uses Metric Horsepower (1 PS = 735.49875 W, or 75 kgf·m/s) — note that Imperial/mechanical Horsepower (hp = 745.699872 W) is a different unit.';
+                        })()}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
               {/* Exact Factor & Execution Metadata */}
               <div
                 className="pt-3 border-t flex flex-wrap items-center justify-between gap-3 text-xs"
@@ -561,6 +656,27 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                     : 'Decimal SI units (KB, MB, GB, TB, PB, EB) use powers of 1000; Binary IEC units (KiB, MiB, GiB, TiB) use powers of 1024.'}
                 </div>
               )}
+              {unitTable?.id === 'speed' &&
+                (activeFromUnit?.id === 'mach' || activeToUnit?.id === 'mach') && (
+                  <div className="text-xs opacity-80">
+                    1 Mach = 343 m/s (speed of sound at sea level, 20°C).
+                  </div>
+                )}
+              {unitTable?.id === 'speed' &&
+                (activeFromUnit?.paceNumerator !== undefined || activeToUnit?.paceNumerator !== undefined) && (
+                  <div className="text-xs opacity-80">
+                    Pace (time per distance), not a speed — یہ پیس (فی فاصلہ وقت) ہے، رفتار نہیں۔
+                  </div>
+                )}
+              {unitTable?.id === 'power' &&
+                (activeFromUnit?.id === 'horsepower' ||
+                  activeToUnit?.id === 'horsepower' ||
+                  activeFromUnit?.id === 'metric-horsepower' ||
+                  activeToUnit?.id === 'metric-horsepower') && (
+                  <div className="text-xs opacity-80">
+                    Imperial/mechanical Horsepower (1 hp = 745.699872 W) and Metric Horsepower (1 PS = 735.49875 W) are distinct standards.
+                  </div>
+                )}
             </div>
           </noscript>
         </section>
@@ -867,7 +983,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} aria-hidden="true" />
-              <h2 className="tv-display text-xl sm:text-2xl m-0" style={{ color: 'var(--tv-ink)' }}>
+              <h2 className="tv-display text-xl sm:text-2xl m-0" style={{ color: 'var(--tv-heading-ink)' }}>
                 {toolDef.categorySlug === 'colour'
                   ? lang === 'ur'
                     ? 'متعلقہ رنگ کنورٹرز'
@@ -934,7 +1050,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
         <div className="space-y-1.5 min-w-0">
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 shrink-0" style={{ color: 'var(--tv-sage-ink)' }} aria-hidden="true" />
-            <h2 className="text-sm font-bold uppercase tracking-wider m-0" style={{ color: 'var(--tv-ink)' }}>
+            <h2 className="text-sm font-bold uppercase tracking-wider m-0" style={{ color: 'var(--tv-heading-ink)' }}>
               {t.privacyBoxTitle}
             </h2>
           </div>

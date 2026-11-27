@@ -79,22 +79,8 @@
 
         try {
           var root = document.documentElement;
-          var savedTheme = localStorage.getItem('tv-theme');
-          var prefersDark =
-            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-            root.classList.add('dark');
-          } else {
-            root.classList.remove('dark');
-          }
-
-          var savedPalette = localStorage.getItem('tv-palette');
-          var validPalettes = ['slate-blue', 'forest-emerald'];
-          if (savedPalette && validPalettes.indexOf(savedPalette) !== -1) {
-            root.setAttribute('data-tv-palette', savedPalette);
-          } else {
-            root.setAttribute('data-tv-palette', 'slate-blue');
-          }
+          root.classList.remove('dark');
+          root.setAttribute('data-tv-palette', 'slate-blue');
 
           var pathname = window.location.pathname || '/';
           var pathLang =

@@ -209,6 +209,68 @@ ToolVerse helps visitors find the right browser utility for their task quickly, 
 4. **Admin Tracker Update:**
    - Admin Progress shows `1,377 + 132 = 1,509` live tools (`Data Storage 132 / 132`, `Energy 132 / 132`, `Mass & Weight 132 / 132`, `Pressure 132 / 132`, `Time 132 / 132`, `Angle 154 / 154`, `Colour 182 / 182`, `Data Transfer Rate 182 / 182`, `Volume 182 / 182`, `Length 132 / 132`, `Core 17`).
 
+---
 
+## 17. Background Blurred Tool Icons Layer with Gentle Animation
+1. **Page-Wide Fixed Layer:**
+   - Fixed backdrop behind all content across the application (`BackgroundToolIcons variant="page"`).
+   - Made of 10 real tool icons matching Toolverse tools: PDF (`FilePlus2`), calculator (`Calculator`), colour palette (`Palette`), JSON braces (`Braces`), image (`Image`), converter arrows (`ArrowRightLeft`), clock (`Clock`), text (`FileText`), code (`Code`), hash (`Hash`).
+   - Small sizes (roughly 24–56 px, 26px to 50px), faint (low opacity 0.055 light / 0.085 dark), softly blurred (`1.5px`–`2px` blur), spread sparsely across the whole page.
+2. **Hero Backdrop Drifting Icons:**
+   - Drifting small blurred icons layer in the hero backdrop behind the headline and search (`BackgroundToolIcons variant="hero"`).
+   - Strictly preserves existing hero banner art (`tv-hero-gradient-layer`).
+3. **Gentle Animation & Reduced Motion:**
+   - Very slow drift (durations 28s–46s, subtle `translate3d` and rotate), transform + opacity only.
+   - Tied into `benchMotionLoop.registerScroll()` for gentle lerped vertical parallax scroll shift.
+   - `@media (prefers-reduced-motion: reduce)` disables all animations and transforms completely.
+4. **Readability First & Non-Interference:**
+   - Sits strictly behind all content (`z-index: 0`, pointer-events: none). Never intercepts clicks.
+   - Never reduces text readability across all themes and light/dark modes.
+5. **Strict Scope Protection:**
+   - No theme change, no colour change, no layout change, no card change, no tool added or removed (total tools stay 1,509). Owner name is "Zainab Fatima".
 
+---
+
+## 18. Engine Step 11 — 90 Speed & Pace Converters on Existing Template & Shell
+1. **Zero Theme Change & Zero UI Duplication:**
+   - Strictly preserves all existing themes/colors/layout, `1,509` existing tools, EN/UR RTL, `0 B` privacy, and `"Zainab Fatima"` ownership.
+   - Reuses `defineTool()`, `generateOrderedUnitPairTools()`, auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell` with only a small reciprocal `paceNumerator` extension on the Unit Converter template.
+2. **Exact 10-Unit Speed & Pace Table (`base = meters per second`):**
+   - **Linear (`8`):** `Meters per Second (1)`, `Kilometers per Hour (0.2777777777777778)`, `Miles per Hour (0.44704)`, `Feet per Second (0.3048)`, `Knots (0.5144444444444445)`, `Mach (343)`, `Speed of Light (299792458)`, `Centimeters per Second (0.01)`.
+   - **Reciprocal Pace (`2`):** `Minutes per Kilometer` (`v = 1000/60 ÷ pace ≈ 16.6666667 ÷ pace`; `5 min/km = 12 km/h`), `Minutes per Mile` (`v = 26.8224 ÷ pace`; `8 min/mile = 3.3528 m/s`). Pace↔pace routes via base speed `v`.
+3. **Mandatory Convention Callouts:**
+   - Every Mach page states the fixed sea-level `20°C` convention: `1 Mach = 343 m/s`.
+   - Every Pace page states in both EN and اردو that it is a **pace (time per distance), not a speed**.
+4. **90 Ordered Pairs + Bilingual Search + Admin Tracker:**
+   - Generates `10 × 9 = 90` converters at `/<locale>/speed/<from>-to-<to>-converter/` with EN + اردو labels and Roman Urdu search (`"kmh to mph"`, `"speed badlo"`, `"mph to kmh"`).
+   - Admin Progress updates to `1,509 + 90 = 1,599` live tools (`Speed 90 / 90`, preserving all prior step totals).
+
+---
+
+## 19. Engine Step 12 — 90 Power Converters on Existing Template & Shell
+1. **Zero Theme Change & Zero UI Duplication:**
+   - Strictly preserves all existing themes/colors/layout, `1,599` existing tools, EN/UR RTL, `0 B` privacy, and `"Zainab Fatima"` ownership.
+   - Reuses `defineTool()`, `generateOrderedUnitPairTools()`, auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell` without creating a new engine or copying UI code.
+2. **Exact 10-Unit Power Table (`base = watt`):**
+   - `Watt (1)`, `Kilowatt (1000)`, `Megawatt (1000000)`, `Horsepower (745.699872)`, `Metric Horsepower (735.49875)`, `BTU per Hour (0.2930710701722222)`, `Calorie per Second (4.184)`, `Erg per Second (0.0000001)`, `Foot Pound per Second (1.3558179483314004)`, `Ton of Refrigeration (3516.8528420666664)`.
+3. **Mandatory Horsepower & Physics Conventions:**
+   - Every horsepower page states clearly in EN + اردو whether it uses Imperial/Mechanical Horsepower (`745.699872 W`) or Metric Horsepower (`PS` = `735.49875 W`, `75 kgf·m/s`), noting that the two standards differ.
+   - IT BTU per hour (`1055.05585262 J / 3600 s`), thermochemical `cal/s` (`4.184 W`), exact `ft·lb/s` (`1.3558179483314004 W`), and `12,000 BTU/h` Ton of Refrigeration (`3516.8528420666664 W`) are preserved unrounded.
+4. **90 Ordered Pairs + Bilingual Search + Admin Tracker:**
+   - Generates `10 × 9 = 90` converters at `/<locale>/power/<from>-to-<to>-converter/` with EN + اردو labels and Roman Urdu search (`"watt to kilowatt"`, `"power badlo"`, `"hp to watt"`).
+   - Admin Progress updates to `1,599 + 90 = 1,689` live tools (`Power 90 / 90`, preserving all prior step totals).
+
+---
+
+## 20. Engine Step 13 — 90 Area Converters on Existing Template & Shell
+1. **Zero Theme Change & Zero UI Duplication:**
+   - Strictly preserves all existing themes/colors/layout, `1,689` existing tools, EN/UR RTL, `0 B` privacy, and `"Zainab Fatima"` ownership.
+   - Reuses `defineTool()`, `generateOrderedUnitPairTools()`, auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell` without creating a new engine or copying UI code.
+2. **Exact 10-Unit Area Table (`base = square meter`):**
+   - `Square Meter (1)`, `Square Kilometer (1000000)`, `Square Centimeter (0.0001)`, `Square Millimeter (0.000001)`, `Square Mile (2589988.110336)`, `Square Yard (0.83612736)`, `Square Foot (0.09290304)`, `Square Inch (0.00064516)`, `Acre (4046.8564224)`, `Hectare (10000)`.
+   - All imperial factors are exact squares of Length factors (`1609.344²`, `0.9144²`, `0.3048²`, `0.0254²`, `43,560 × 0.09290304`), never rounded.
+3. **90 Ordered Pairs + Bilingual Search + Admin Tracker:**
+   - Generates `10 × 9 = 90` converters at `/<locale>/area/<from>-to-<to>-converter/` with EN + اردو labels and Roman Urdu search (`"square meter to square foot"`, `"area badlo"`, `"acre to hectare"`).
+   - Exact spot-checks: `1 ha = 10,000 m²`, `1 acre = 4046.8564224 m²`, `1 sq mile = 2,589,988.110336 m²`, `1 sq ft = 0.09290304 m²`.
+   - Admin Progress updates to `1,689 + 90 = 1,779` live tools (`Area 90 / 90`, preserving all prior step totals).
 

@@ -21,12 +21,14 @@ import {
   GitCompareArrows,
   HardDrive,
   Image as ImageIcon,
+  Maximize2,
   Palette,
   Ruler,
   Scale,
   Scaling,
   Scissors,
   SlidersHorizontal,
+  Wind,
   Wrench,
   Zap,
 } from 'lucide-react';
@@ -355,10 +357,43 @@ const UNIT_SHORT_CODES: Record<string, string> = {
   petabyte: 'PB',
   tebibyte: 'TiB',
   terabyte: 'TB',
+  // Speed & Pace
+  'meters-per-second': 'm/s',
+  'kilometers-per-hour': 'km/h',
+  'miles-per-hour': 'mph',
+  'feet-per-second': 'ft/s',
+  knots: 'kt',
+  mach: 'Mach',
+  'speed-of-light': 'c',
+  'minutes-per-kilometer': '/km',
+  'minutes-per-mile': '/mi',
+  'centimeters-per-second': 'cm/s',
+  // Power
+  watt: 'W',
+  kilowatt: 'kW',
+  megawatt: 'MW',
+  horsepower: 'hp',
+  'metric-horsepower': 'PS',
+  'btu-per-hour': 'BTU/h',
+  'calorie-per-second': 'cal/s',
+  'erg-per-second': 'erg/s',
+  'foot-pound-per-second': 'ftlb/s',
+  'ton-of-refrigeration': 'TR',
+  // Area
+  'square-meter': 'm²',
+  'square-kilometer': 'km²',
+  'square-centimeter': 'cm²',
+  'square-millimeter': 'mm²',
+  'square-mile': 'mi²',
+  'square-yard': 'yd²',
+  'square-foot': 'ft²',
+  'square-inch': 'in²',
+  acre: 'ac',
+  hectare: 'ha',
 };
 
 const UNIT_FAMILY_META: Record<
-  'length' | 'volume' | 'data-transfer' | 'colour' | 'angle' | 'time' | 'pressure' | 'mass-weight' | 'energy' | 'data-storage',
+  'length' | 'volume' | 'data-transfer' | 'colour' | 'angle' | 'time' | 'pressure' | 'mass-weight' | 'energy' | 'data-storage' | 'speed' | 'power' | 'area',
   { Icon: IconComponent; palettes: PastelPalette[] }
 > = {
   length: {
@@ -401,10 +436,25 @@ const UNIT_FAMILY_META: Record<
     Icon: HardDrive,
     palettes: [PASTEL_TONES.slate, PASTEL_TONES.cobalt, PASTEL_TONES.teal],
   },
+  speed: {
+    Icon: Wind,
+    palettes: [PASTEL_TONES.aqua, PASTEL_TONES.teal, PASTEL_TONES.cobalt],
+  },
+  power: {
+    Icon: Zap,
+    palettes: [PASTEL_TONES.coral, PASTEL_TONES.amber, PASTEL_TONES.ochre],
+  },
+  area: {
+    Icon: Maximize2,
+    palettes: [PASTEL_TONES.mint, PASTEL_TONES.sage, PASTEL_TONES.emerald],
+  },
 };
 
 const SLUG_TO_FAMILY: Record<string, keyof typeof UNIT_FAMILY_META> = {};
 const FAMILY_GROUPS: Array<[keyof typeof UNIT_FAMILY_META, string[]]> = [
+  ['speed', ['meters-per-second', 'kilometers-per-hour', 'miles-per-hour', 'feet-per-second', 'knots', 'mach', 'speed-of-light', 'minutes-per-kilometer', 'minutes-per-mile', 'centimeters-per-second']],
+  ['power', ['watt', 'kilowatt', 'megawatt', 'horsepower', 'metric-horsepower', 'btu-per-hour', 'calorie-per-second', 'erg-per-second', 'foot-pound-per-second', 'ton-of-refrigeration']],
+  ['area', ['square-meter', 'square-kilometer', 'square-centimeter', 'square-millimeter', 'square-mile', 'square-yard', 'square-foot', 'square-inch', 'acre', 'hectare']],
   ['length', ['millimeter', 'millimetre', 'centimeter', 'centimetre', 'meter', 'metre', 'kilometer', 'kilometre', 'inch', 'foot', 'yard', 'mile', 'nautical-mile', 'micrometer', 'micrometre', 'nanometer', 'nanometre', 'light-year']],
   ['volume', ['milliliter', 'liter', 'cubic-centimeter', 'cubic-meter', 'cubic-inch', 'cubic-foot', 'us-gallon', 'uk-gallon', 'us-fluid-ounce', 'cup', 'pint', 'quart', 'tablespoon', 'teaspoon']],
   ['data-transfer', ['bit-per-second', 'kbit-per-second', 'mbit-per-second', 'gbit-per-second', 'tbit-per-second', 'pbit-per-second', 'byte-per-second', 'kb-per-second', 'mb-per-second', 'gb-per-second', 'tb-per-second', 'pb-per-second', 'kibibit-per-second', 'mebibit-per-second']],
@@ -551,22 +601,229 @@ const CATEGORY_VISUAL_MAP: Record<ToolFilterGroup, { tone: PastelPalette; Icon: 
   'mass-weight': { tone: PASTEL_TONES.mint, Icon: Scale },
   energy: { tone: PASTEL_TONES.amber, Icon: Zap },
   'data-storage': { tone: PASTEL_TONES.slate, Icon: HardDrive },
+  speed: { tone: PASTEL_TONES.aqua, Icon: Wind },
+  power: { tone: PASTEL_TONES.coral, Icon: Zap },
+  area: { tone: PASTEL_TONES.mint, Icon: Maximize2 },
 };
 
 export const CategoryDefiningVisual: React.FC<{ categoryId: ToolFilterGroup }> = ({ categoryId }) => {
   const entry = CATEGORY_VISUAL_MAP[categoryId] ?? CATEGORY_VISUAL_MAP.text;
   const { tone, Icon } = entry;
+  const catTheme = CATEGORY_CARD_THEMES[categoryId] ?? CATEGORY_CARD_THEMES.text;
 
   return (
     <div
-      className="tv-pastel-tile w-12 h-12 rounded-xl border inline-flex items-center justify-center shrink-0 relative overflow-hidden"
-      style={tileStyleVars(tone)}
+      className="w-12 h-12 rounded-xl border inline-flex items-center justify-center shrink-0 relative overflow-hidden transition-transform duration-200"
+      style={{
+        backgroundColor: catTheme.badgeBg,
+        borderColor: catTheme.cardBorder,
+        color: catTheme.primary,
+        boxShadow: `0 2px 8px -2px ${catTheme.cardBorder}`,
+      }}
       aria-hidden="true"
     >
-      <div className="absolute -end-2 -bottom-2 opacity-15">
+      <div className="absolute -end-2 -bottom-2 opacity-20">
         <Icon className="w-8 h-8" strokeWidth={1.5} />
       </div>
-      <Icon className="w-6 h-6 relative z-10" strokeWidth={2} />
+      <Icon className="w-6 h-6 relative z-10" strokeWidth={2.2} />
     </div>
   );
 };
+
+export interface CategoryCardTheme {
+  primary: string;
+  badgeBg: string;
+  badgeInk: string;
+  badgeBorder: string;
+  cardBorder: string;
+  cardHoverBorder: string;
+  cardHoverShadow: string;
+  accentBand: string;
+}
+
+export const CATEGORY_CARD_THEMES: Record<ToolFilterGroup, CategoryCardTheme> = {
+  text: {
+    primary: '#7C3AED',
+    badgeBg: '#F3E8FF',
+    badgeInk: '#6B21A8',
+    badgeBorder: 'rgba(124, 58, 237, 0.28)',
+    cardBorder: 'rgba(124, 58, 237, 0.22)',
+    cardHoverBorder: '#7C3AED',
+    cardHoverShadow: '0 8px 24px -4px rgba(124, 58, 237, 0.18)',
+    accentBand: '#7C3AED',
+  },
+  image: {
+    primary: '#EA580C',
+    badgeBg: '#FFEDD5',
+    badgeInk: '#9A3412',
+    badgeBorder: 'rgba(234, 88, 12, 0.28)',
+    cardBorder: 'rgba(234, 88, 12, 0.22)',
+    cardHoverBorder: '#EA580C',
+    cardHoverShadow: '0 8px 24px -4px rgba(234, 88, 12, 0.18)',
+    accentBand: '#EA580C',
+  },
+  pdf: {
+    primary: '#E11D48',
+    badgeBg: '#FFE4E6',
+    badgeInk: '#9F1239',
+    badgeBorder: 'rgba(225, 29, 72, 0.28)',
+    cardBorder: 'rgba(225, 29, 72, 0.22)',
+    cardHoverBorder: '#E11D48',
+    cardHoverShadow: '0 8px 24px -4px rgba(225, 29, 72, 0.18)',
+    accentBand: '#E11D48',
+  },
+  developer: {
+    primary: '#059669',
+    badgeBg: '#D1FAE5',
+    badgeInk: '#065F46',
+    badgeBorder: 'rgba(5, 150, 105, 0.28)',
+    cardBorder: 'rgba(5, 150, 105, 0.22)',
+    cardHoverBorder: '#059669',
+    cardHoverShadow: '0 8px 24px -4px rgba(5, 150, 105, 0.18)',
+    accentBand: '#059669',
+  },
+  everyday: {
+    primary: '#2563EB',
+    badgeBg: '#DBEAFE',
+    badgeInk: '#1E40AF',
+    badgeBorder: 'rgba(37, 99, 235, 0.28)',
+    cardBorder: 'rgba(37, 99, 235, 0.22)',
+    cardHoverBorder: '#2563EB',
+    cardHoverShadow: '0 8px 24px -4px rgba(37, 99, 235, 0.18)',
+    accentBand: '#2563EB',
+  },
+  length: {
+    primary: '#0284C7',
+    badgeBg: '#E0F2FE',
+    badgeInk: '#0369A1',
+    badgeBorder: 'rgba(2, 132, 199, 0.28)',
+    cardBorder: 'rgba(2, 132, 199, 0.22)',
+    cardHoverBorder: '#0284C7',
+    cardHoverShadow: '0 8px 24px -4px rgba(2, 132, 199, 0.18)',
+    accentBand: '#0284C7',
+  },
+  volume: {
+    primary: '#4F46E5',
+    badgeBg: '#EEF2FF',
+    badgeInk: '#3730A3',
+    badgeBorder: 'rgba(79, 70, 229, 0.28)',
+    cardBorder: 'rgba(79, 70, 229, 0.22)',
+    cardHoverBorder: '#4F46E5',
+    cardHoverShadow: '0 8px 24px -4px rgba(79, 70, 229, 0.18)',
+    accentBand: '#4F46E5',
+  },
+  'data-transfer': {
+    primary: '#0D9488',
+    badgeBg: '#CCFBF1',
+    badgeInk: '#115E59',
+    badgeBorder: 'rgba(13, 148, 136, 0.28)',
+    cardBorder: 'rgba(13, 148, 136, 0.22)',
+    cardHoverBorder: '#0D9488',
+    cardHoverShadow: '0 8px 24px -4px rgba(13, 148, 136, 0.18)',
+    accentBand: '#0D9488',
+  },
+  colour: {
+    primary: '#D946EF',
+    badgeBg: '#FAE8FF',
+    badgeInk: '#86198F',
+    badgeBorder: 'rgba(217, 70, 239, 0.28)',
+    cardBorder: 'rgba(217, 70, 239, 0.22)',
+    cardHoverBorder: '#D946EF',
+    cardHoverShadow: '0 8px 24px -4px rgba(217, 70, 239, 0.18)',
+    accentBand: '#D946EF',
+  },
+  angle: {
+    primary: '#D97706',
+    badgeBg: '#FEF3C7',
+    badgeInk: '#92400E',
+    badgeBorder: 'rgba(217, 119, 6, 0.28)',
+    cardBorder: 'rgba(217, 119, 6, 0.22)',
+    cardHoverBorder: '#D97706',
+    cardHoverShadow: '0 8px 24px -4px rgba(217, 119, 6, 0.18)',
+    accentBand: '#D97706',
+  },
+  time: {
+    primary: '#F43F5E',
+    badgeBg: '#FFE4E6',
+    badgeInk: '#9F1239',
+    badgeBorder: 'rgba(244, 63, 94, 0.28)',
+    cardBorder: 'rgba(244, 63, 94, 0.22)',
+    cardHoverBorder: '#F43F5E',
+    cardHoverShadow: '0 8px 24px -4px rgba(244, 63, 94, 0.18)',
+    accentBand: '#F43F5E',
+  },
+  pressure: {
+    primary: '#3B82F6',
+    badgeBg: '#EFF6FF',
+    badgeInk: '#1D4ED8',
+    badgeBorder: 'rgba(59, 130, 246, 0.28)',
+    cardBorder: 'rgba(59, 130, 246, 0.22)',
+    cardHoverBorder: '#3B82F6',
+    cardHoverShadow: '0 8px 24px -4px rgba(59, 130, 246, 0.18)',
+    accentBand: '#3B82F6',
+  },
+  'mass-weight': {
+    primary: '#10B981',
+    badgeBg: '#D1FAE5',
+    badgeInk: '#047857',
+    badgeBorder: 'rgba(16, 185, 129, 0.28)',
+    cardBorder: 'rgba(16, 185, 129, 0.22)',
+    cardHoverBorder: '#10B981',
+    cardHoverShadow: '0 8px 24px -4px rgba(16, 185, 129, 0.18)',
+    accentBand: '#10B981',
+  },
+  energy: {
+    primary: '#CA8A04',
+    badgeBg: '#FEF9C3',
+    badgeInk: '#854D0E',
+    badgeBorder: 'rgba(202, 138, 4, 0.28)',
+    cardBorder: 'rgba(202, 138, 4, 0.22)',
+    cardHoverBorder: '#CA8A04',
+    cardHoverShadow: '0 8px 24px -4px rgba(202, 138, 4, 0.18)',
+    accentBand: '#CA8A04',
+  },
+  'data-storage': {
+    primary: '#8B5CF6',
+    badgeBg: '#EDE9FE',
+    badgeInk: '#5B21B6',
+    badgeBorder: 'rgba(139, 92, 246, 0.28)',
+    cardBorder: 'rgba(139, 92, 246, 0.22)',
+    cardHoverBorder: '#8B5CF6',
+    cardHoverShadow: '0 8px 24px -4px rgba(139, 92, 246, 0.18)',
+    accentBand: '#8B5CF6',
+  },
+  speed: {
+    primary: '#0891B2',
+    badgeBg: '#CFFAFE',
+    badgeInk: '#155E75',
+    badgeBorder: 'rgba(8, 145, 178, 0.28)',
+    cardBorder: 'rgba(8, 145, 178, 0.22)',
+    cardHoverBorder: '#0891B2',
+    cardHoverShadow: '0 8px 24px -4px rgba(8, 145, 178, 0.18)',
+    accentBand: '#0891B2',
+  },
+  power: {
+    primary: '#DC2626',
+    badgeBg: '#FEE2E2',
+    badgeInk: '#991B1B',
+    badgeBorder: 'rgba(220, 38, 38, 0.28)',
+    cardBorder: 'rgba(220, 38, 38, 0.22)',
+    cardHoverBorder: '#DC2626',
+    cardHoverShadow: '0 8px 24px -4px rgba(220, 38, 38, 0.18)',
+    accentBand: '#DC2626',
+  },
+  area: {
+    primary: '#15803D',
+    badgeBg: '#DCFCE7',
+    badgeInk: '#166534',
+    badgeBorder: 'rgba(21, 128, 61, 0.28)',
+    cardBorder: 'rgba(21, 128, 61, 0.22)',
+    cardHoverBorder: '#15803D',
+    cardHoverShadow: '0 8px 24px -4px rgba(21, 128, 61, 0.18)',
+    accentBand: '#15803D',
+  },
+};
+
+export function getCategoryCardTheme(categoryId: ToolFilterGroup): CategoryCardTheme {
+  return CATEGORY_CARD_THEMES[categoryId] ?? CATEGORY_CARD_THEMES.text;
+}

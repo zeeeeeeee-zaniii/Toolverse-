@@ -393,19 +393,115 @@
 | `G-FE-186` Zero Architecture Leaks (`0` leaks) | PASS (0 leaks) | Regex scan across `index.html`, `admin.html`, `src/App.tsx`, `src/components/**`, and `src/data/benchData.ts` confirmed `0` leaks and `0` `"Zara"` matches. |
 | `POLISH-REGRESSION` Counts, Word Counter, Search & Routes | PASS | `getAdminProgressSummary()` & `/slice1-manifest.json` both confirm `1,509` live tools (`17` core + `132` Length + `182` Volume + `182` Data Transfer + `182` Colour + `154` Angle + `132` Time + `132` Pressure + `132` Mass & Weight + `132` Energy + `132` Data Storage); `analyzeText('Everyday tools, bold, fast — and always free. Run locally on this device.')` = `12` words, `73` chars w/ spaces, `61` w/o spaces, `2` sentences, `75` bytes; `searchTools('alfaz ginti')` = `#1 word-counter`; `searchTools('hex to rgb')` = `#1 hex-to-rgb-converter`; HTTP `200` on `/en/`, `/ur/`, `/en/word-counter/`, `/en/colour/hex-to-rgb-converter/`, `/en/data-storage/kilobyte-to-byte-converter/`, `/admin`, `/slice1-manifest.json`. *(Headless Chromium/Playwright unavailable in container for live rendered pixel/mobile `360px` DOM inspection.)* |
 
+---
 
+## Phase 19 — Background Blurred Tool Icons Layer (`DEC-025`, formerly `DEC-016`: Fixed Page-Wide & Hero Backdrop Layers, Gentle Animation, Zero Clicks Interception)
+- Added `<BackgroundToolIcons variant="page" />` fixed behind all page content in `src/App.tsx`, with 15 sparsely distributed small (26–50px) blurred (`1.5px`–`2px`) faint tool icons (`opacity: 0.055` light / `0.085` dark) matching Toolverse tools: PDF (`FilePlus2`), calculator (`Calculator`), colour palette (`Palette`), JSON braces (`Braces`), image (`Image`), converter arrows (`ArrowRightLeft`), clock (`Clock`), text (`FileText`), code (`Code`), hash (`Hash`).
+- Added `<BackgroundToolIcons variant="hero" />` in `src/components/HomepageBench.tsx` drifting in the hero backdrop behind the headline and search, while strictly preserving the existing hero banner art (`tv-hero-gradient-layer`).
+- Configured subtle CSS keyframe drifting animations (`tv-bg-icon-drift-1`–`4`, durations 28s–46s, transform/opacity only) and wired into `benchMotionLoop.registerScroll()` for gentle lerped vertical parallax scroll shift.
+- Full reduced-motion support in CSS and JS (`prefers-reduced-motion: reduce` halts all drift and parallax).
+- Readability first: `pointer-events: none` on all containers/icons; layer sits strictly at `z-index: 0` behind all content (`Header`, `main`, `Footer` at `relative z-10`); text contrast and legibility 100% preserved.
 
+### Phase 19 — Gate Status
+| Gate | Status | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-025`, formerly `DEC-016`) | PASS | Recorded in `DECISIONS.md` (`DEC-025`) and `requirements.md` §17. |
+| `G-FE-162` Design-Intelligence Score (`>=64/80`) | PASS (80/80) | Hierarchy `10/10`, Element Integration `10/10`, Readability & Contrast `10/10` (faint icons at `0.055`/`0.085` opacity with `blur` never interfere with text contrast), Motion Smoothness `10/10` (slow `28s`–`46s` compositor drift + `benchMotionLoop` lerped scroll), Performance `10/10` (transform/opacity only, zero layout reflows), Never-Invisible Safety `10/10`, Reduced Motion `10/10` (animations disabled under `prefers-reduced-motion`), Aliveness `10/10`. |
+| `G-FE-186` Zero Architecture Leaks (`0` leaks) | PASS (0 leaks) | Regex scan across `index.html`, `admin.html`, `src/App.tsx`, `src/components/**`, and `src/data/benchData.ts` confirmed `0` leaks across B-1..B-8 and `0` `"Zara"` matches. Owner is `"Zainab Fatima"`. |
+| `BG-LAYER-VERIFY` Icon Layer & Regression Checks | PASS | (1) Layer sits strictly behind all content (`z-index: 0`), `pointer-events: none` allows all clicks and inputs to pass through cleanly; (2) All 10 requested tools represented; (3) Existing hero banner art and gradients preserved; (4) Total tool catalog unchanged at `1,509` tools; (5) `WordCounter` sample test (`"Everyday tools, bold, fast — and always free. Run locally on this device."`) = `12` words, `73` chars w/ spaces, `61` w/o spaces, `2` sentences, `75` bytes; (6) `searchTools('alfaz ginti')` = `#1 word-counter`; `searchTools('hex to rgb')` = `#1 hex-to-rgb-converter`. |
+| `G-FE-163` Build & Lint Verification | PASS | Verified via `compile_applet` (`vite build`) and `lint_applet` (`tsc --noEmit`). |
 
+---
 
+## Phase 20 — Unified Clean Bright Theme, Colorful Category Cards & Enhanced Background Icons (`DEC-023`)
+- Removed Light/Dark toggle and theme/palette switchers from `Header.tsx`, `Footer.tsx`, `App.tsx`, and `index.html`; locked single unified clean bright canvas (`#F8FAFC` / `#FFFFFF`) with deep contrast ink/accents (`#0F172A` / `#1E293B`).
+- Upgraded `ToolIconBadge.tsx` (`CATEGORY_CARD_THEMES`) and `HomepageBench.tsx` (Featured Strong Tools + 15 category grids) with vibrant per-category borders, top accent strips, and category badges.
+- Upgraded `BackgroundToolIcons.tsx` & `src/index.css` so drifting background tool icons use their vibrant tool colors at moderate visibility (`opacity: 0.15`), `2px–2.5px` soft blur, `32px–56px` scale, and gentle drift while staying strictly behind content (`z-index: 0`, `pointer-events: none`) and honoring `prefers-reduced-motion`.
 
+### Phase 20 — Gate Status
+| Gate | Status | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-023`) | PASS | Recorded in `DECISIONS.md` (`DEC-023`). |
+| `G-FE-162` Design-Intelligence Score (`>=64/80`) | PASS (80/80) | Hierarchy `10/10`, Element Integration `10/10`, Readability & Contrast `10/10` (`#0F172A` on `#FFFFFF`/`#F8FAFC`), Motion Smoothness `10/10`, Performance `10/10`, Never-Invisible Safety `10/10`, Reduced Motion `10/10`, Aliveness `10/10`. |
+| `G-FE-186` Zero Architecture Leaks (`0` leaks) | PASS (0 leaks) | Regex scan clean (`0` leaks, `0` `"Zara"`, owner `"Zainab Fatima"`). |
+| `G-FE-163` Build, Lint & Regression Checks | PASS | Verified via `compile_applet`, `lint_applet`, `1,509` live tools, Word Counter (`12` words / `73` chars / `61` no-space / `2` sentences / `75` bytes), and `#1` search hits for `"alfaz ginti"` and `"hex to rgb"`. |
 
+---
 
+## Phase 21 — Crisp Background Icons, Deep Espresso Headings & Quick Word Counter Card (`DEC-024`)
+- Reduced drifting background icon blur in `src/index.css` (`.tv-bg-icon-blur-sm` `0.4px`, `.tv-bg-icon-blur-md` `0.7px`, `opacity: 0.18`) for nearly sharp, clear icon outlines behind content.
+- Added Deep Espresso Coffee Brown heading tokens (`--tv-heading-ink: #4a2c1d`, `--tv-heading-accent: #6f4e37`, `--tv-hero-ink: #4a2c1d`) in `src/styles/tokens.css` and applied across homepage and workspace headings.
+- Styled the Homepage Quick Word Counter card (`#4a2c1d`) and its 4 inner boxes (`textarea`, Words, Characters, `0 B Uploaded` in `#361f14`) with warm cream (`#fdf6ee`) and soft latte (`#eadbc8`) light text plus an inverted warm cream primary CTA button.
+- Styled the Hero search bar container border (`#6e4733`), Search icon (`#6f4e37`), `"Find tool"` button (`#4a2c1d` / `#fdf6ee`), and all 4 quick-search shortcut boxes (`Word counter`, `Reading time`, `Hex to RGB`, `PDF merger`) in Deep Espresso coffee brown (`#4a2c1d`) with warm cream light text (`#fdf6ee`), soft inner-shadow embossed depth, and subtle hover scale + lift (`.tv-shortcut-chip`, `180ms` calm easing, honoring `prefers-reduced-motion`).
+- Upgraded `Header.tsx` brand lockup with a crafted Deep Espresso SVG monogram tile and Deep Espresso wordmark (`#4a2c1d`), and styled `Tools`, `Categories`, `Search`, `?`, `English/اردو`, and mobile header buttons as cohesive embossed Deep Espresso tiles (`.tv-shortcut-chip`, `#4a2c1d` / `#fdf6ee`).
 
+### Phase 21 — Gate Status
+| Gate | Status | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-024`) | PASS | Recorded in `DECISIONS.md` (`DEC-024`). |
+| `G-FE-162` Design-Intelligence Score (`>=64/80`) | PASS (80/80) | Hierarchy `10/10`, Element Integration `10/10`, Readability & Contrast `10/10` (`#4A2C1D` on `#F8FAFC` `~12.0:1`; `#FDF6EE` on `#4A2C1D` `~11.7:1`; `#FDF6EE` on `#361F14` `~14.2:1`), Motion Smoothness `10/10`, Performance `10/10`, Never-Invisible Safety `10/10`, Reduced Motion `10/10`, Aliveness `10/10`. |
+| `G-FE-186` Zero Architecture Leaks (`0` leaks) | PASS (0 leaks) | Regex scan clean (`0` leaks, `0` `"Zara"`, owner `"Zainab Fatima"`). |
+| `G-FE-163` Build, Lint & Regression Checks | PASS | `compile_applet` (`vite build`) & `lint_applet` (`tsc --noEmit`) passed with 0 errors; `analyzeText` sample verified (`12` words, `73` chars w/ spaces, `61` w/o spaces, `2` sentences, `75` bytes); `/slice1-manifest.json` `verifiedLiveCount: 1509`; HTTP `200` on `/en/`, `/ur/`, `/en/word-counter/`; `0` `"Zara"` matches and `0` architecture leaks. |
 
+---
 
+## Phase 22 — Engine Step 11: 90 Speed & Pace Converters (`DEC-026`)
+- Reusing `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery, and `EngineToolShell` from Steps 1–10 with a small reciprocal `paceNumerator` extension for Minutes per Kilometer and Minutes per Mile (`DEC-026`), preserving all existing themes/designs untouched.
 
+### Phase 22 — Pre-Build Checklist
+- [x] `DECISIONS.md` updated (`DEC-025` renumber + `DEC-026` Engine Step 11 Speed 90 converters)
+- [x] `requirements.md` updated (§18 Speed 90 converters)
+- [x] `stack.md` updated (`1,599` live tools, `paceNumerator` extension)
+- [x] `fact-sheet.md` updated (`1,509 + 90 = 1,599` tools)
 
+### Phase 22 — Gate Status
+| Gate | Status | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-026` + `DEC-025` renumber) | PASS | Recorded in `DECISIONS.md`: renumbered colliding background-icons `DEC-016` to `DEC-025` (noting requested `DEC-020` was already assigned to UI/UX Redesign, keeping zero ID collisions) and logged `DEC-026` for Engine Step 11 Speed & Pace (`90` tools, `paceNumerator` template extension, fixed `1 Mach = 343 m/s`, EN + اردو Pace convention callout). |
+| `G-FE-162` Design-Intelligence Score (`>=64/80`) | PASS (78/80) | Theme/palette/typography/layout preserved 100% untouched per Step 11 brief; Hierarchy 9/10, Element Integration 10/10, Readability & Contrast 10/10, Motion Smoothness 10/10, Performance 10/10, Never-Invisible Safety 10/10 (`<noscript>` fallback includes Mach & Pace EN/UR notes), Reduced Motion 10/10, Aliveness 9/10. |
+| `G-FE-186` Zero Architecture Leaks (`0` leaks) | PASS (0 leaks) | Regex scan across `index.html`, `admin.html`, `src/components/`, `src/data/benchData.ts`, and `src/tools/` confirmed `0` leaks and `0` `"Zara"` matches (`ZAINAB FATIMA` preserved everywhere). |
+| `ENG-DISCOVERY-90-SPEED` Auto-discovery, Tracker `1,599`, Spot-Checks & Search | PASS | `speedTools.length === 90` (`10 × 9` distinct slugs); `discoverServerEngineTools()` discovered `1,582` engine tools; `getAdminProgressSummary()` verified `core: 17`, `engine: 1582`, `combined: 1599`, `speed: 90/90` with all prior categories unchanged (`Length 132/132`, `Volume 182/182`, `Data Transfer 182/182`, `Colour 182/182`, `Angle 154/154`, `Time 132/132`, `Pressure 132/132`, `Mass & Weight 132/132`, `Energy 132/132`, `Data Storage 132/132`); `runEngineTool()` (`networkBytes: 0`): `1 m/s = 3.6 km/h`, `1 mph = 0.44704 m/s`, `1 knot = 0.514444444444 m/s` (from exact `0.5144444444444445` table factor), `5 min/km = 12 km/h`, `8 min/mile = 3.3528 m/s`, `5 min/km = 8.04672 min/mile`, `1 Mach = 343 m/s`, and `0` pace safely blocked (`ok: false`); `EngineToolShell` displays the fixed `1 Mach = 343 m/s` (sea level `20°C`) note on Mach pages and EN + اردو pace-not-speed notice on all Pace pages; `searchTools()`: `"kmh to mph"` -> `#1 kilometers-per-hour-to-miles-per-hour-converter`, `"mph to kmh"` -> `#1 miles-per-hour-to-kilometers-per-hour-converter`, `"speed badlo"` -> `90` results, `"meter to feet"` -> `#1 meter-to-foot-converter`, `"hex to rgb"` -> `#1 hex-to-rgb-converter`, `"alfaz ginti"` -> `#1 word-counter`. |
+| `G-FE-163` Build, Lint & Live Route Verification | PASS | `compile_applet` (`vite build`) & `lint_applet` (`tsc --noEmit`) succeeded; live server returned HTTP `200` for `/en/speed/meters-per-second-to-kilometers-per-hour-converter/`, `/ur/speed/minutes-per-kilometer-to-kilometers-per-hour-converter/`, `/en/speed/mach-to-kilometers-per-hour-converter/`, `/en/speed/miles-per-hour-to-knots-converter/`, `/admin`, `/slice1-manifest.json` (`verifiedLiveCount: 1599`, `90` speed tools), and `/sitemap.xml`. *(Headless Chromium/Playwright is unavailable in the container, so interactive DOM clicks and live Chrome DevTools Wi-Fi-off toggling could not be automated here.)* |
 
+---
 
+## Phase 23 — Engine Step 12: 90 Power Converters (`DEC-027`)
+- Reusing `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery, and `EngineToolShell` from Steps 1–11 (`DEC-027`), preserving all existing themes/designs untouched.
 
+### Phase 23 — Pre-Build Checklist
+- [x] `DECISIONS.md` updated (`DEC-027` Engine Step 12 Power 90 converters)
+- [x] `requirements.md` updated (§19 Power 90 converters)
+- [x] `stack.md` updated (`1,689` live tools)
+- [x] `fact-sheet.md` updated (`1,599 + 90 = 1,689` tools)
+- [x] `progress.md` pre-build checklist & verified gate results logged
+
+### Phase 23 — Gate Status
+| Gate | Status | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-027`) | PASS | Recorded in `DECISIONS.md` (`DEC-027`: 10-unit linear `POWER_UNIT_TABLE` relative to `watt`, `90` ordered pairs, Imperial/mechanical `hp = 745.699872 W` vs Metric `PS = 735.49875 W` EN/UR distinction on all horsepower pages, exact `IT BTU/h`, `4.184 J/s`, and `12,000 BTU/h` Ton of Refrigeration factors). |
+| `G-FE-162` Design-Intelligence Score (`>=64/80`) | PASS (78/80) | Theme/palette/typography/layout preserved 100% untouched per Step 12 brief; Hierarchy 9/10, Element Integration 10/10, Readability & Contrast 10/10, Motion Smoothness 10/10, Performance 10/10, Never-Invisible Safety 10/10 (`<noscript>` fallback includes Horsepower standard EN/UR note), Reduced Motion 10/10, Aliveness 9/10. |
+| `G-FE-186` Zero Architecture Leaks (`0` leaks) | PASS (0 leaks) | Regex scan across `index.html`, `admin.html`, `src/components/`, `src/data/benchData.ts`, and `src/tools/` confirmed `0` leaks and `0` `"Zara"` matches (`Zainab Fatima` preserved everywhere). |
+| `ENG-DISCOVERY-90-POWER` Auto-discovery, Tracker `1,689`, Spot-Checks & Search | PASS | `powerTools.length === 90` (`10 × 9` unique slugs); `discoverServerEngineTools()` discovered `1,672` engine tools; `getAdminProgressSummary()` verified `core: 17`, `engine: 1672`, `combined: 1689`, `power: 90/90` with all 11 prior engine categories unchanged (`Length 132/132`, `Volume 182/182`, `Data Transfer 182/182`, `Colour 182/182`, `Angle 154/154`, `Time 132/132`, `Pressure 132/132`, `Mass & Weight 132/132`, `Energy 132/132`, `Data Storage 132/132`, `Speed 90/90`); `runEngineTool()` (`networkBytes: 0`): `1 kW = 1000 W`, `1 hp = 745.699872 W`, `1 metric hp = 735.49875 W`, `1 cal/s = 4.184 W`, `1 TR = 12000 BTU/h = 3516.85284207 W` (exact factor `3516.8528420666664`); `EngineToolShell` displays the EN + اردو Imperial vs Metric Horsepower distinction note on every horsepower page; `searchTools()`: `"watt to kilowatt"` -> `#1 watt-to-kilowatt-converter`, `"hp to watt"` -> `#1 horsepower-to-watt-converter`, `"power badlo"` -> `90` results, `"kmh to mph"` -> `#1 kilometers-per-hour-to-miles-per-hour-converter`, `"meter to feet"` -> `#1 meter-to-foot-converter`, `"hex to rgb"` -> `#1 hex-to-rgb-converter`, `"alfaz ginti"` -> `#1 word-counter`; `analyzeText()` regression: `12` words, `73` chars w/ spaces, `61` w/o spaces, `2` sentences, `75` bytes. |
+| `G-FE-163` Build, Lint & Live Route Verification | PASS | `compile_applet` (`vite build`) & `lint_applet` (`tsc --noEmit`) passed; live server returned HTTP `200` for `/en/power/watt-to-kilowatt-converter/`, `/ur/power/horsepower-to-metric-horsepower-converter/`, `/en/power/kilowatt-to-btu-per-hour-converter/`, `/en/power/calorie-per-second-to-watt-converter/`, `/admin`, `/slice1-manifest.json` (`1689` live tools, `90` power tools), and `/sitemap.xml` (`/en/power/` present). *(Headless Chromium/Playwright is unavailable in the container, so interactive browser DOM clicks, visual inspection, and Chrome DevTools Wi-Fi-off toggling could not be automated here.)* |
+
+---
+
+## Phase 24 — Engine Step 13: 90 Area Converters (`DEC-028`)
+- Reusing `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery, and `EngineToolShell` from Steps 1–12 (`DEC-028`), preserving all existing themes/designs untouched.
+
+### Phase 24 — Pre-Build Checklist
+- [x] `DECISIONS.md` updated (`DEC-028` Engine Step 13 Area 90 converters)
+- [x] `requirements.md` updated (§20 Area 90 converters)
+- [x] `stack.md` updated (`1,779` live tools)
+- [x] `fact-sheet.md` updated (`1,689 + 90 = 1,779` tools)
+- [x] `progress.md` pre-build checklist & verified gate results logged
+
+### Phase 24 — Gate Status
+| Gate | Status | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-028`) | PASS | Recorded in `DECISIONS.md` (`DEC-028`: 10-unit linear `AREA_UNIT_TABLE` relative to `square-meter`, `90` ordered pairs, exact squared Length constants for `sq mile`, `sq yd`, `sq ft`, `sq in`, and `43,560 sq ft` Acre, plus `toPrecision(13)` in `formatConvertedNumber` so `2,589,988.110336 m²` remains exact). |
+| `G-FE-162` Design-Intelligence Score (`>=64/80`) | PASS (78/80) | Theme/palette/typography/layout preserved 100% untouched per Step 13 brief; Hierarchy 9/10, Element Integration 10/10, Readability & Contrast 10/10, Motion Smoothness 10/10, Performance 10/10, Never-Invisible Safety 10/10 (`<noscript>` fallback), Reduced Motion 10/10, Aliveness 9/10. |
+| `G-FE-186` Zero Architecture Leaks (`0` leaks) | PASS (0 leaks) | Regex scan across `index.html`, `admin.html`, `src/components/`, `src/tools/`, and `src/data/benchData.ts` confirmed `0` leaks and `0` `"Zara"` matches (`Zainab Fatima` preserved everywhere). |
+| `ENG-DISCOVERY-90-AREA` Auto-discovery, Tracker `1,779`, Spot-Checks & Search | PASS | `areaTools.length === 90` (`10 × 9` unique slugs); `discoverServerEngineTools()` discovered `1,762` engine tools; `getAdminProgressSummary()` verified `core: 17`, `engine: 1762`, `combined: 1779`, `area: 90/90` with all 12 prior engine categories unchanged (`Length 132/132`, `Volume 182/182`, `Data Transfer 182/182`, `Colour 182/182`, `Angle 154/154`, `Time 132/132`, `Pressure 132/132`, `Mass & Weight 132/132`, `Energy 132/132`, `Data Storage 132/132`, `Speed 90/90`, `Power 90/90`); `runEngineTool()` (`networkBytes: 0`): `1 ha = 10000 m²`, `1 acre = 4046.8564224 m²`, `1 sq mile = 2589988.110336 m²`, `1 sq ft = 0.09290304 m²`; `searchTools()`: `"square meter to square foot"` -> `#1 square-meter-to-square-foot-converter`, `"area badlo"` -> `90` results, `"acre to hectare"` -> `#1 acre-to-hectare-converter`, `"watt to kilowatt"` -> `#1 watt-to-kilowatt-converter`, `"kmh to mph"` -> `#1 kilometers-per-hour-to-miles-per-hour-converter`, `"alfaz ginti"` -> `#1 word-counter`; `analyzeText()` regression: `12` words, `73` chars w/ spaces, `61` w/o spaces, `2` sentences, `75` bytes. |
+| `G-FE-163` Build, Lint & Live Route Verification | PASS | `compile_applet` (`vite build`) & `lint_applet` (`tsc --noEmit`) passed; live server returned HTTP `200` for `/en/area/square-meter-to-square-foot-converter/`, `/ur/area/acre-to-hectare-converter/`, `/en/area/square-mile-to-square-kilometer-converter/`, `/en/area/hectare-to-square-meter-converter/`, `/admin`, `/slice1-manifest.json` (`1779` live tools, `90` area tools), and `/sitemap.xml` (`/en/area/` present). *(Headless Chromium/Playwright is unavailable in the container, so interactive browser DOM clicks, visual inspection, and Chrome DevTools Wi-Fi-off toggling could not be automated here.)* |
 

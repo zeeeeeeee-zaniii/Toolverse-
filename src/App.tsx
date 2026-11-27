@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { BackToTopRing } from './components/BackToTopRing';
+import { BackgroundToolIcons } from './components/BackgroundToolIcons';
 import { Base64Workspace } from './components/Base64Workspace';
 import { CalculatorWorkspace } from './components/CalculatorWorkspace';
 import { CaseConverterWorkspace } from './components/CaseConverterWorkspace';
@@ -34,8 +35,6 @@ import {
   type Lang,
   type PageView,
   type Slice1PublicManifest,
-  type ThemeMode,
-  type ThemePalette,
   type ToolFilterGroup,
 } from './data/benchData';
 import { benchMotionLoop } from './lib/motionLoop';
@@ -46,8 +45,6 @@ import {
 } from './tools/registry';
 
 const STORAGE_KEYS = {
-  theme: 'tv-theme',
-  palette: 'tv-palette',
   lang: 'tv-lang',
   saved: 'tv-saved-tools',
   recent: 'tv-recent-tools',
@@ -143,34 +140,6 @@ function parseLocaleRouteFromLocation(): { lang: Lang; view: PageView; needsNorm
   }
 }
 
-function readInitialTheme(): ThemeMode {
-  try {
-    const saved = window.localStorage.getItem(STORAGE_KEYS.theme);
-    if (saved === 'dark' || saved === 'light') return saved;
-    if (window.document.documentElement.classList.contains('dark')) return 'dark';
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      return 'dark';
-    }
-  } catch {
-    // Ignore storage restriction
-  }
-  return 'light';
-}
-
-const VALID_PALETTES: ThemePalette[] = ['slate-blue', 'forest-emerald'];
-
-function readInitialPalette(): ThemePalette {
-  try {
-    const saved = window.localStorage.getItem(STORAGE_KEYS.palette) as ThemePalette | null;
-    if (saved && VALID_PALETTES.includes(saved)) return saved;
-    const attr = window.document.documentElement.getAttribute('data-tv-palette') as ThemePalette | null;
-    if (attr && VALID_PALETTES.includes(attr)) return attr;
-  } catch {
-    // Ignore storage restriction
-  }
-  return 'slate-blue';
-}
-
 function readCachedManifest(): Slice1PublicManifest | null {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEYS.manifest);
@@ -235,8 +204,6 @@ function upsertHeadMeta(selector: string, createEl: () => HTMLElement, apply: (e
 
 export default function App() {
   const initialRoute = useMemo(() => parseLocaleRouteFromLocation(), []);
-  const [theme, setTheme] = useState<ThemeMode>(readInitialTheme);
-  const [palette, setPalette] = useState<ThemePalette>(readInitialPalette);
   const [lang, setLang] = useState<Lang>(initialRoute.lang);
   const [view, setView] = useState<PageView>(initialRoute.view);
   const [manifest, setManifest] = useState<Slice1PublicManifest | null>(readCachedManifest);
@@ -386,44 +353,11 @@ export default function App() {
     };
   }, []);
 
-  // Sync <html class="dark" data-tv-palette="..."> and saved preferences
+  // Lock single unified clean bright theme on <html>
   useEffect(() => {
     const root = window.document.documentElement;
-    root.classList.toggle('dark', theme === 'dark');
-    try {
-      window.localStorage.setItem(STORAGE_KEYS.theme, theme);
-    } catch {
-      // Ignore storage error
-    }
-  }, [theme]);
-
-  useEffect(() => {
-    const root = window.document.documentElement;
-    root.setAttribute('data-tv-palette', palette);
-    try {
-      window.localStorage.setItem(STORAGE_KEYS.palette, palette);
-    } catch {
-      // Ignore storage error
-    }
-  }, [palette]);
-
-  // Follow OS prefers-color-scheme changes if user has not manually chosen a theme
-  useEffect(() => {
-    if (!window.matchMedia) return;
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    const onSchemeChange = (e: MediaQueryListEvent) => {
-      try {
-        if (!window.localStorage.getItem(STORAGE_KEYS.theme)) {
-          setTheme(e.matches ? 'dark' : 'light');
-        }
-      } catch {
-        // Ignore storage error
-      }
-    };
-    if (typeof mq.addEventListener === 'function') {
-      mq.addEventListener('change', onSchemeChange);
-      return () => mq.removeEventListener('change', onSchemeChange);
-    }
+    root.classList.remove('dark');
+    root.setAttribute('data-tv-palette', 'slate-blue');
   }, []);
 
   // Sync <html lang dir>, document title, description, canonical, and reciprocal hreflang links
@@ -589,14 +523,6 @@ export default function App() {
     }, 40);
   }, []);
 
-  const handleToggleTheme = useCallback(() => {
-    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
-  }, []);
-
-  const handleSelectPalette = useCallback((nextPalette: ThemePalette) => {
-    setPalette(nextPalette);
-  }, []);
-
   const handleSetLang = useCallback(
     (nextLang: Lang) => {
       setLang(nextLang);
@@ -707,7 +633,10 @@ export default function App() {
   }, []);
 
   return (
-    <div id="top" className="min-h-screen flex flex-col">
+    <div id="top" className="min-h-screen flex flex-col relative">
+      {/* Fixed page-wide background layer of small blurred drifting tool icons */}
+      <BackgroundToolIcons variant="page" />
+
       <ScrollProgressBar lang={lang} />
       <a
         href="#main-content"
@@ -722,13 +651,9 @@ export default function App() {
 
       <Header
         lang={lang}
-        theme={theme}
-        palette={palette}
         view={view}
         tools={catalogTools}
         onSetLang={handleSetLang}
-        onToggleTheme={handleToggleTheme}
-        onSelectPalette={handleSelectPalette}
         onNavigate={handleNavigate}
         onSelectCategory={handleSelectCategory}
         onOpenTool={handleOpenTool}
@@ -736,7 +661,7 @@ export default function App() {
         onOpenShortcuts={() => setShortcutsModalOpen(true)}
       />
 
-      <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
+      <main id="main-content" tabIndex={-1} className="flex-1 outline-none relative z-10">
         {view !== 'home' && activeToolItem && (
           <ToolBreadcrumbBar
             lang={lang}
@@ -945,11 +870,7 @@ export default function App() {
 
       <Footer
         lang={lang}
-        theme={theme}
-        palette={palette}
         onToggleLang={handleToggleLang}
-        onToggleTheme={handleToggleTheme}
-        onSelectPalette={handleSelectPalette}
         onNavigate={handleNavigate}
       />
 

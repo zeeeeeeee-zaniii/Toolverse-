@@ -16,7 +16,10 @@ export type ToolFilterGroup =
   | 'pressure'
   | 'mass-weight'
   | 'energy'
-  | 'data-storage';
+  | 'data-storage'
+  | 'speed'
+  | 'power'
+  | 'area';
 export type CorePageView =
   | 'home'
   | 'word-counter'
@@ -191,6 +194,30 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     shortDesc: {
       en: 'All 132 exact Decimal SI (KB–EB, powers of 1000) and Binary IEC (KiB–TiB, powers of 1024) data storage converters',
       ur: 'ڈیٹا اسٹوریج کی تمام 132 اعشاری (KB–EB) اور بائنری (KiB–TiB) تبدیلیاں',
+    },
+  },
+  {
+    id: 'speed',
+    label: { en: 'Speed', ur: 'رفتار اور پیس' },
+    shortDesc: {
+      en: 'All 90 exact speed & reciprocal running pace converters across m/s, km/h, mph, ft/s, knots, Mach, speed of light, min/km, min/mile & cm/s',
+      ur: 'رفتار اور پیس کی تمام 90 درست تبدیلیاں بشمول km/h، mph، m/s، ناٹس، ماک، روشنی کی رفتار اور منٹ فی کلومیٹر',
+    },
+  },
+  {
+    id: 'power',
+    label: { en: 'Power', ur: 'پاور (طاقت)' },
+    shortDesc: {
+      en: 'All 90 exact Watt, Kilowatt, Megawatt, Horsepower, Metric Horsepower (PS), BTU/h, cal/s, erg/s, ft·lb/s, and Ton of Refrigeration converters',
+      ur: 'پاور کی تمام 90 واٹ، کلو واٹ، میگا واٹ، ہارس پاور، میٹرک ہارس پاور، BTU/h اور ٹن آف ریفریجریشن تبدیلیاں',
+    },
+  },
+  {
+    id: 'area',
+    label: { en: 'Area', ur: 'رقبہ' },
+    shortDesc: {
+      en: 'All 90 exact Square Meter, Square Kilometer, Square Centimeter, Square Millimeter, Square Mile, Square Yard, Square Foot, Square Inch, Acre, and Hectare converters',
+      ur: 'رقبے کی تمام 90 مربع میٹر، مربع کلومیٹر، مربع فٹ، مربع گز، مربع میل، ایکڑ اور ہیکٹر تبدیلیاں',
     },
   },
 ];
@@ -379,6 +406,45 @@ const DATA_STORAGE_SLUG_PARTS = new Set([
   'terabyte',
 ]);
 
+const SPEED_SLUG_PARTS = new Set([
+  'meters-per-second',
+  'kilometers-per-hour',
+  'miles-per-hour',
+  'feet-per-second',
+  'knots',
+  'mach',
+  'speed-of-light',
+  'minutes-per-kilometer',
+  'minutes-per-mile',
+  'centimeters-per-second',
+]);
+
+const POWER_SLUG_PARTS = new Set([
+  'watt',
+  'kilowatt',
+  'megawatt',
+  'horsepower',
+  'metric-horsepower',
+  'btu-per-hour',
+  'calorie-per-second',
+  'erg-per-second',
+  'foot-pound-per-second',
+  'ton-of-refrigeration',
+]);
+
+const AREA_SLUG_PARTS = new Set([
+  'square-meter',
+  'square-kilometer',
+  'square-centimeter',
+  'square-millimeter',
+  'square-mile',
+  'square-yard',
+  'square-foot',
+  'square-inch',
+  'acre',
+  'hectare',
+]);
+
 export function getToolFilterGroup(
   toolOrId: string | { id: string; categorySlug?: string },
 ): ToolFilterGroup {
@@ -395,6 +461,9 @@ export function getToolFilterGroup(
   if (catSlug === 'mass-weight') return 'mass-weight';
   if (catSlug === 'energy') return 'energy';
   if (catSlug === 'data-storage') return 'data-storage';
+  if (catSlug === 'speed') return 'speed';
+  if (catSlug === 'power') return 'power';
+  if (catSlug === 'area') return 'area';
 
   if (
     toolId === 'word-counter' ||
@@ -434,10 +503,19 @@ export function getToolFilterGroup(
     return 'everyday';
   }
   if (toolId.endsWith('-converter') && toolId.includes('-to-')) {
+    const [fromPart] = toolId.replace(/-converter$/, '').split('-to-');
+    if (SPEED_SLUG_PARTS.has(fromPart)) {
+      return 'speed';
+    }
+    if (POWER_SLUG_PARTS.has(fromPart)) {
+      return 'power';
+    }
+    if (AREA_SLUG_PARTS.has(fromPart)) {
+      return 'area';
+    }
     if (toolId.includes('-per-second-')) {
       return 'data-transfer';
     }
-    const [fromPart] = toolId.replace(/-converter$/, '').split('-to-');
     if (COLOUR_SLUG_PARTS.has(fromPart)) {
       return 'colour';
     }
@@ -1940,6 +2018,139 @@ const UNIT_QUERY_CANONICAL: Record<string, string> = {
   tib: 'tebibyte',
   tebibyte: 'tebibyte',
   tebibytes: 'tebibyte',
+  'm/s': 'meters-per-second',
+  mps: 'meters-per-second',
+  'meters-per-second': 'meters-per-second',
+  'meter-per-second': 'meters-per-second',
+  'km/h': 'kilometers-per-hour',
+  kmh: 'kilometers-per-hour',
+  kph: 'kilometers-per-hour',
+  kmph: 'kilometers-per-hour',
+  'kilometers-per-hour': 'kilometers-per-hour',
+  'kilometer-per-hour': 'kilometers-per-hour',
+  mph: 'miles-per-hour',
+  'mi/h': 'miles-per-hour',
+  'miles-per-hour': 'miles-per-hour',
+  'mile-per-hour': 'miles-per-hour',
+  'ft/s': 'feet-per-second',
+  fps: 'feet-per-second',
+  'feet-per-second': 'feet-per-second',
+  'foot-per-second': 'feet-per-second',
+  kt: 'knots',
+  kn: 'knots',
+  knot: 'knots',
+  knots: 'knots',
+  mach: 'mach',
+  c: 'speed-of-light',
+  'speed-of-light': 'speed-of-light',
+  'light-speed': 'speed-of-light',
+  'min/km': 'minutes-per-kilometer',
+  'minutes-per-kilometer': 'minutes-per-kilometer',
+  'minute-per-kilometer': 'minutes-per-kilometer',
+  'min/mile': 'minutes-per-mile',
+  'min/mi': 'minutes-per-mile',
+  'minutes-per-mile': 'minutes-per-mile',
+  'minute-per-mile': 'minutes-per-mile',
+  'cm/s': 'centimeters-per-second',
+  cps: 'centimeters-per-second',
+  'centimeters-per-second': 'centimeters-per-second',
+  'centimeter-per-second': 'centimeters-per-second',
+  w: 'watt',
+  watt: 'watt',
+  watts: 'watt',
+  kw: 'kilowatt',
+  kilowatt: 'kilowatt',
+  kilowatts: 'kilowatt',
+  mw: 'megawatt',
+  megawatt: 'megawatt',
+  megawatts: 'megawatt',
+  hp: 'horsepower',
+  bhp: 'horsepower',
+  horsepower: 'horsepower',
+  ps: 'metric-horsepower',
+  'metric-hp': 'metric-horsepower',
+  'metric-horsepower': 'metric-horsepower',
+  'btu/h': 'btu-per-hour',
+  'btu/hr': 'btu-per-hour',
+  btuh: 'btu-per-hour',
+  'btu-per-hour': 'btu-per-hour',
+  'cal/s': 'calorie-per-second',
+  'calorie-per-second': 'calorie-per-second',
+  'calories-per-second': 'calorie-per-second',
+  'erg/s': 'erg-per-second',
+  'erg-per-second': 'erg-per-second',
+  'ergs-per-second': 'erg-per-second',
+  'ft-lb/s': 'foot-pound-per-second',
+  'ft·lb/s': 'foot-pound-per-second',
+  'foot-pound-per-second': 'foot-pound-per-second',
+  'foot-pounds-per-second': 'foot-pound-per-second',
+  tr: 'ton-of-refrigeration',
+  'ton-of-refrigeration': 'ton-of-refrigeration',
+  'tons-of-refrigeration': 'ton-of-refrigeration',
+  sqm: 'square-meter',
+  m2: 'square-meter',
+  'm²': 'square-meter',
+  'sq-m': 'square-meter',
+  'square-meter': 'square-meter',
+  'square-meters': 'square-meter',
+  'square-metre': 'square-meter',
+  'square-metres': 'square-meter',
+  sqkm: 'square-kilometer',
+  km2: 'square-kilometer',
+  'km²': 'square-kilometer',
+  'sq-km': 'square-kilometer',
+  'square-kilometer': 'square-kilometer',
+  'square-kilometers': 'square-kilometer',
+  'square-kilometre': 'square-kilometer',
+  sqcm: 'square-centimeter',
+  cm2: 'square-centimeter',
+  'cm²': 'square-centimeter',
+  'sq-cm': 'square-centimeter',
+  'square-centimeter': 'square-centimeter',
+  'square-centimeters': 'square-centimeter',
+  sqmm: 'square-millimeter',
+  mm2: 'square-millimeter',
+  'mm²': 'square-millimeter',
+  'sq-mm': 'square-millimeter',
+  'square-millimeter': 'square-millimeter',
+  'square-millimeters': 'square-millimeter',
+  sqmi: 'square-mile',
+  mi2: 'square-mile',
+  'mi²': 'square-mile',
+  'sq-mi': 'square-mile',
+  'sq-mile': 'square-mile',
+  'square-mile': 'square-mile',
+  'square-miles': 'square-mile',
+  sqyd: 'square-yard',
+  yd2: 'square-yard',
+  'yd²': 'square-yard',
+  'sq-yd': 'square-yard',
+  'sq-yard': 'square-yard',
+  'square-yard': 'square-yard',
+  'square-yards': 'square-yard',
+  sqft: 'square-foot',
+  ft2: 'square-foot',
+  'ft²': 'square-foot',
+  'sq-ft': 'square-foot',
+  'sq-foot': 'square-foot',
+  'sq-feet': 'square-foot',
+  'square-foot': 'square-foot',
+  'square-feet': 'square-foot',
+  sqin: 'square-inch',
+  in2: 'square-inch',
+  'in²': 'square-inch',
+  'sq-in': 'square-inch',
+  'sq-inch': 'square-inch',
+  'square-inch': 'square-inch',
+  'square-inches': 'square-inch',
+  ac: 'acre',
+  acre: 'acre',
+  acres: 'acre',
+  ekar: 'acre',
+  ha: 'hectare',
+  hectare: 'hectare',
+  hectares: 'hectare',
+  hektar: 'hectare',
 };
 
 function canonicalizeUnitPhrase(phrase: string): string {
@@ -2020,7 +2231,7 @@ export function searchTools(query: string, catalog: BenchToolItem[] = BENCH_TOOL
         const toPartial = Boolean(queryToCanon) && toPart.includes(queryToCanon);
 
         if (fromExact && toExact) {
-          score += 220;
+          score += 350;
           if (fromPart === 'us-gallon' || toPart === 'us-gallon') {
             score += 10;
           }

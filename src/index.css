@@ -193,6 +193,81 @@ html.dark .tv-backdrop-layer {
   );
 }
 
+/* Gentle drifting blurred tool icons layer */
+@keyframes tv-tool-icon-drift-1 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(10px, -14px, 0) rotate(2deg);
+  }
+  66% {
+    transform: translate3d(-8px, 10px, 0) rotate(-2deg);
+  }
+}
+
+@keyframes tv-tool-icon-drift-2 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(-12px, 8px, 0) rotate(-3deg);
+  }
+  66% {
+    transform: translate3d(8px, -12px, 0) rotate(2deg);
+  }
+}
+
+@keyframes tv-tool-icon-drift-3 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(12px, 12px, 0) rotate(3deg);
+  }
+}
+
+@keyframes tv-tool-icon-drift-4 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-10px, -14px, 0) rotate(-2.5deg);
+  }
+}
+
+.tv-bg-icon {
+  position: absolute;
+  pointer-events: none;
+  color: var(--tv-accent-ink);
+  opacity: 0.18;
+  will-change: transform;
+}
+
+.tv-bg-icon-blur-sm {
+  filter: blur(0.4px);
+}
+
+.tv-bg-icon-blur-md {
+  filter: blur(0.7px);
+}
+
+.tv-bg-icon-drift-1 {
+  animation: tv-tool-icon-drift-1 28s ease-in-out infinite;
+}
+
+.tv-bg-icon-drift-2 {
+  animation: tv-tool-icon-drift-2 34s ease-in-out infinite;
+}
+
+.tv-bg-icon-drift-3 {
+  animation: tv-tool-icon-drift-3 40s ease-in-out infinite;
+}
+
+.tv-bg-icon-drift-4 {
+  animation: tv-tool-icon-drift-4 46s ease-in-out infinite;
+}
+
 /* ToolDeft-style pastel icon tiles (harmonized across Light & Dark existing themes) */
 .tv-pastel-tile {
   background-color: var(--tv-tile-bg);
@@ -242,6 +317,32 @@ html[dir="rtl"] .tv-tool-card:hover .tv-tool-arrow {
   transform: translateX(-3px);
 }
 
+/* Tactile coffee-brown shortcut boxes: soft inner shadow + subtle scale and lift on hover */
+.tv-shortcut-chip {
+  box-shadow:
+    inset 0 1px 1px rgba(253, 246, 238, 0.2),
+    inset 0 -2px 5px rgba(20, 9, 4, 0.45),
+    0 2px 6px -2px rgba(74, 44, 29, 0.16);
+  transition:
+    transform 180ms var(--tv-ease-calm),
+    box-shadow 180ms var(--tv-ease-calm);
+}
+
+.tv-shortcut-chip:hover {
+  transform: translate3d(0, -2px, 0) scale(1.03);
+  box-shadow:
+    inset 0 1px 1px rgba(253, 246, 238, 0.28),
+    inset 0 -2px 6px rgba(20, 9, 4, 0.5),
+    0 6px 14px -4px rgba(74, 44, 29, 0.26);
+}
+
+.tv-shortcut-chip:active {
+  transform: translate3d(0, 0, 0) scale(0.99);
+  box-shadow:
+    inset 0 2px 5px rgba(20, 9, 4, 0.54),
+    inset 0 -1px 1px rgba(253, 246, 238, 0.14);
+}
+
 /* Marquee strip: slowed to half speed (600s) for calm legibility */
 @keyframes tv-marquee-scroll {
   0% {
@@ -284,12 +385,19 @@ html[dir="rtl"] .tv-tool-card:hover .tv-tool-arrow {
   }
 
   .tv-backdrop-drift-a,
-  .tv-backdrop-drift-b {
+  .tv-backdrop-drift-b,
+  .tv-bg-icon-drift-1,
+  .tv-bg-icon-drift-2,
+  .tv-bg-icon-drift-3,
+  .tv-bg-icon-drift-4,
+  .tv-bg-icon {
     animation: none !important;
     transform: none !important;
   }
 
   .tv-tilt-card,
+  .tv-shortcut-chip:hover,
+  .tv-shortcut-chip:active,
   .tv-tool-card:hover,
   .tv-tool-card:hover .tv-tool-logo,
   .tv-tool-card:hover .tv-tool-arrow {

@@ -41,11 +41,47 @@ export function createUnitConverterTool(options: UnitPairToolOptions) {
   const oneForward = formatConvertedNumber(convertUnitValue(1, fromUnit, toUnit));
   const oneInverse = formatConvertedNumber(convertUnitValue(1, toUnit, fromUnit));
 
+  const hasPace = fromUnit.paceNumerator !== undefined || toUnit.paceNumerator !== undefined;
+  const hasMach = fromUnit.id === 'mach' || toUnit.id === 'mach';
+  const paceNoteEn = hasPace
+    ? ' Note: pace measures time per distance (inverse of speed).'
+    : '';
+  const paceNoteUr = hasPace
+    ? ' نوٹ: یہ پیس (فی فاصلہ وقت) ہے، رفتار نہیں۔'
+    : '';
+  const machNoteEn = hasMach
+    ? ' Fixed convention: 1 Mach = 343 m/s (speed of sound at sea level, 20°C).'
+    : '';
+  const machNoteUr = hasMach
+    ? ' مقررہ معیار: 1 ماک = 343 میٹر فی سیکنڈ (سطحِ سمندر، 20°C)۔'
+    : '';
+  const hasImpHp = table.id === 'power' && (fromUnit.id === 'horsepower' || toUnit.id === 'horsepower');
+  const hasMetricHp =
+    table.id === 'power' && (fromUnit.id === 'metric-horsepower' || toUnit.id === 'metric-horsepower');
+  const hpNoteEn =
+    hasImpHp && hasMetricHp
+      ? ' Note: Imperial/mechanical Horsepower (1 hp = 745.699872 W) and Metric Horsepower (1 PS = 735.49875 W) are different standards.'
+      : hasImpHp
+        ? ' Uses Imperial/mechanical Horsepower (1 hp = 745.699872 W), distinct from Metric Horsepower (PS = 735.49875 W).'
+        : hasMetricHp
+          ? ' Uses Metric Horsepower (1 PS = 735.49875 W, 75 kgf·m/s), distinct from Imperial Horsepower (hp = 745.699872 W).'
+          : '';
+  const hpNoteUr =
+    hasImpHp && hasMetricHp
+      ? ' نوٹ: امپیریل ہارس پاور (745.699872 W) اور میٹرک ہارس پاور (735.49875 W) دو مختلف معیارات ہیں۔'
+      : hasImpHp
+        ? ' نوٹ: امپیریل/میکینیکل ہارس پاور = 745.699872 W (میٹرک PS = 735.49875 W سے مختلف)۔'
+        : hasMetricHp
+          ? ' نوٹ: میٹرک ہارس پاور (PS) = 735.49875 W (امپیریل ہارس پاور 745.699872 W سے مختلف)۔'
+          : '';
+
   const titleEn = `${fromUnit.name.en} to ${toUnit.name.en} Converter`;
   const titleUr = `${fromUnit.name.ur} سے ${toUnit.name.ur} کنورٹر`;
 
-  const summaryEn = `Convert ${fromUnit.pluralName.en.toLowerCase()} (${fromUnit.symbol}) to ${toUnit.pluralName.en.toLowerCase()} (${toUnit.symbol}) in your browser with exact factors — 1 ${fromUnit.symbol} = ${oneForward} ${toUnit.symbol}.`;
-  const summaryUr = `${fromUnit.name.ur} (${fromUnit.symbol}) کو ${toUnit.name.ur} (${toUnit.symbol}) میں درست حساب کے ساتھ براہِ راست براؤزر میں تبدیل کریں۔`;
+  const summaryEn = hasPace
+    ? `Convert ${fromUnit.pluralName.en.toLowerCase()} (${fromUnit.symbol}) to ${toUnit.pluralName.en.toLowerCase()} (${toUnit.symbol}) in your browser — at 1 ${fromUnit.symbol} = ${oneForward} ${toUnit.symbol}.${paceNoteEn}${machNoteEn}`
+    : `Convert ${fromUnit.pluralName.en.toLowerCase()} (${fromUnit.symbol}) to ${toUnit.pluralName.en.toLowerCase()} (${toUnit.symbol}) in your browser with exact factors — 1 ${fromUnit.symbol} = ${oneForward} ${toUnit.symbol}.${machNoteEn}${hpNoteEn}`;
+  const summaryUr = `${fromUnit.name.ur} (${fromUnit.symbol}) کو ${toUnit.name.ur} (${toUnit.symbol}) میں درست حساب کے ساتھ براہِ راست براؤزر میں تبدیل کریں۔${paceNoteUr}${machNoteUr}${hpNoteUr}`;
 
   const combinedKeywords = Array.from(
     new Set([
@@ -84,7 +120,13 @@ export function createUnitConverterTool(options: UnitPairToolOptions) {
                       ? 'energy'
                       : table.id === 'data-storage'
                         ? 'data-storage'
-                        : 'everyday',
+                        : table.id === 'speed'
+                          ? 'speed'
+                          : table.id === 'power'
+                            ? 'power'
+                            : table.id === 'area'
+                              ? 'area'
+                              : 'everyday',
     layout: 'unit-converter',
     maxInputBytes: 8192,
     timeoutMs: 5000,
@@ -144,11 +186,38 @@ export function createUnitConverterTool(options: UnitPairToolOptions) {
     execute(input) {
       const activeFrom = table.units.find((u) => u.id === input.fromUnitId)!;
       const activeTo = table.units.find((u) => u.id === input.toUnitId)!;
+      const involvesPace =
+        activeFrom.paceNumerator !== undefined || activeTo.paceNumerator !== undefined;
+      if (involvesPace && (!Number.isFinite(input.value) || input.value <= 0)) {
+        throw new Error('Pace conversions require a positive value greater than 0.');
+      }
+
       const raw = convertUnitValue(input.value, activeFrom, activeTo);
-      const resultValue = Number(raw.toPrecision(12));
+      if (!Number.isFinite(raw)) {
+        throw new Error('Unable to compute conversion for the supplied value.');
+      }
+      const resultValue = Number(raw.toPrecision(13));
       const formattedResult = formatConvertedNumber(raw);
       const unitFactorForward = formatConvertedNumber(convertUnitValue(1, activeFrom, activeTo));
       const unitFactorInverse = formatConvertedNumber(convertUnitValue(1, activeTo, activeFrom));
+
+      let formulaText = `1 ${activeFrom.symbol} = ${unitFactorForward} ${activeTo.symbol}`;
+      let inverseFormulaText = `1 ${activeTo.symbol} = ${unitFactorInverse} ${activeFrom.symbol}`;
+
+      if (involvesPace && activeFrom.id !== activeTo.id) {
+        if (activeFrom.paceNumerator !== undefined && activeTo.paceNumerator === undefined) {
+          const paceConst = activeFrom.id === 'minutes-per-kilometer' ? '16.6666667' : '26.8224';
+          formulaText = `v (m/s) = ${paceConst} ÷ ${activeFrom.symbol} · 1 ${activeFrom.symbol} = ${unitFactorForward} ${activeTo.symbol}`;
+          inverseFormulaText = `reciprocal pace · 1 ${activeTo.symbol} = ${unitFactorInverse} ${activeFrom.symbol}`;
+        } else if (activeFrom.paceNumerator === undefined && activeTo.paceNumerator !== undefined) {
+          const paceConst = activeTo.id === 'minutes-per-kilometer' ? '16.6666667' : '26.8224';
+          formulaText = `${activeTo.symbol} = ${paceConst} ÷ v (m/s) · 1 ${activeFrom.symbol} = ${unitFactorForward} ${activeTo.symbol}`;
+          inverseFormulaText = `reciprocal pace · 1 ${activeTo.symbol} = ${unitFactorInverse} ${activeFrom.symbol}`;
+        } else {
+          formulaText = `pace A → v (m/s) → pace B · 1 ${activeFrom.symbol} = ${unitFactorForward} ${activeTo.symbol}`;
+          inverseFormulaText = `1 ${activeTo.symbol} = ${unitFactorInverse} ${activeFrom.symbol}`;
+        }
+      }
 
       return {
         inputValue: input.value,
@@ -158,8 +227,8 @@ export function createUnitConverterTool(options: UnitPairToolOptions) {
         toUnitId: activeTo.id,
         fromSymbol: activeFrom.symbol,
         toSymbol: activeTo.symbol,
-        formulaText: `1 ${activeFrom.symbol} = ${unitFactorForward} ${activeTo.symbol}`,
-        inverseFormulaText: `1 ${activeTo.symbol} = ${unitFactorInverse} ${activeFrom.symbol}`,
+        formulaText,
+        inverseFormulaText,
       };
     },
   });

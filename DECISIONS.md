@@ -198,4 +198,83 @@
   - Added interactive `Home / Category / Tool` breadcrumbs (`ToolBreadcrumbBar`) and sibling `ToolRelatedStrip` / category return actions across all `1,509` live tools (`17` core + `1,492` engine).
 - **Rejected Alternative:** Rendering all `1,509` cards uncollapsed in the initial homepage DOM or adding a multi-row filter pill wall above cards — rejected to keep initial paint fast, calm, and scannable while preserving instant `"View all"` expansion and `"Tools"` / `"Categories"` navigation.
 
+## DEC-025 — Background Blurred Tool Icons Layer with Gentle Animation (2026-11-27)
+- *(Renumbered from `DEC-016` to resolve collision with Engine Step 7 Pressure's `DEC-016`; note `DEC-020` is already assigned to UI/UX Redesign above, so `DEC-025` avoids any duplicate record ID.)*
+- **Approved by Owner / Admin:** Zainab Fatima
+- **Scope & System:**
+  - Added a fixed, page-wide background layer (`BackgroundToolIcons variant="page"`) behind all content, composed of small tool icons (`PDF` FilePlus2, `calculator` Calculator, `colour palette` Palette, `JSON braces` Braces, `image` ImageIcon, `converter arrows` ArrowRightLeft, `clock` Clock, `text` FileText, `code` Code, `hash` Hash) matching real Toolverse tools.
+  - Added the same small blurred icons drifting in the hero backdrop (`BackgroundToolIcons variant="hero"`) behind the headline and search while strictly preserving the existing hero banner art (`tv-hero-gradient-layer`).
+- **Visual & Contrast Discipline:**
+  - Icons are small (roughly `24–56 px`, sized `26px` to `50px`), faint (`opacity: 0.055` in light mode, `0.085` in dark mode), and softly blurred (`filter: blur(1.5px)` / `blur(2px)`), sitting strictly behind all content (`z-index: 0` / pointer-events: none).
+  - Background layer never intercepts clicks, touch events, or focus. Text readability and contrast are 100% preserved across all themes and modes.
+- **Gentle Motion & Reduced Motion Standard:**
+  - Slow, subtle drifting animations (`tv-bg-icon-drift-1` through `4`, durations `28s` to `46s`, slight `translate3d` and rotate) running purely on compositor `transform` + `opacity`.
+  - Tied into the shared single `benchMotionLoop.registerScroll()` loop for gentle lerped vertical parallax scroll shift (`0.035` lerp factor).
+  - Complete `@media (prefers-reduced-motion: reduce)` support: disables all drift animations and halts parallax transform (`transform: none`).
+- **Zero Architecture Leaks & Exact Catalog Preservation:**
+  - Zero leaks (`G-FE-186` clean); zero changes to themes, colors, layouts, or existing tool engines.
+
+## DEC-023 — Unified Clean Bright Theme, Colorful Category Cards & Moderately Visible Drifting Icons (2026-11-27)
+- **Approved by Owner / Admin:** Zainab Fatima
+- **Single Unified Theme (No Light/Dark Toggle):**
+  - Removed manual theme/palette switchers from `Header.tsx`, `Footer.tsx`, and `App.tsx` (and locked `index.html` boot script to clean bright canvas).
+  - Unified `--tv-*` tokens in `src/styles/tokens.css` around a crisp pearl bright canvas (`#F8FAFC` ground, `#FFFFFF` cards, `#F1F5F9` lift surface) with deep obsidian contrast accents (`#0F172A` ink/primary, `#334155` muted ink, `#1E293B` accent ink).
+- **Colorful Category Cards (`ToolIconBadge.tsx`, `HomepageBench.tsx`):**
+  - Added distinct per-category `CATEGORY_CARD_THEMES` across all 15 categories (Royal Purple, Sunset Orange, Crimson Rose, Emerald, Cobalt, Sky, Indigo, Teal, Fuchsia, Amber, Warm Rose, Electric Blue, Mint, Golden Amber, Deep Violet) with matching colored borders, top 4px accent strip, pastel pill badges, and colored icon badges on both Featured Strong Tools and category tool grids.
+- **Moderately Visible Drifting Background Icons (`BackgroundToolIcons.tsx`, `index.css`):**
+  - Applied each tool's vibrant category color (`item.color`) to the background drifting icons (`32px–56px` page layer, `32px–52px` hero layer) with moderate opacity (`0.15`), soft atmospheric blur (`2px` / `2.5px`), and gentle `28s–46s` compositor drift + shared `benchMotionLoop` scroll parallax while preserving `pointer-events: none`, `z-index: 0` behind all content, and `prefers-reduced-motion` support.
+
+## DEC-024 — Crisp Background Icons, Deep Espresso Headings & Espresso Quick Word Counter Card (2026-11-27)
+- **Approved by Owner / Admin:** Zainab Fatima
+- **Background Icon Sharpness (`src/index.css`):**
+  - Reduced `.tv-bg-icon-blur-sm` (`2px` → `0.4px`) and `.tv-bg-icon-blur-md` (`2.5px` → `0.7px`) with `0.18` opacity so drifting tool icons render nearly sharp with crisp, recognizable outlines while staying behind content (`z-index: 0`, `pointer-events: none`) and honoring `prefers-reduced-motion`.
+- **Deep Espresso Coffee Brown Headings (`src/styles/tokens.css`, `HomepageBench.tsx`, `WordCounterWorkspace.tsx`, `EngineToolShell.tsx`):**
+  - Added `--tv-heading-ink: #4a2c1d` (Deep Espresso, `>= 12.0:1` WCAG AAA on `#F8FAFC`/`#FFFFFF`) and `--tv-heading-accent: #6f4e37` (Warm Roasted Coffee, `6.8:1` for large hero italic/eyebrow highlights), updating `--tv-hero-ink` and display/section headings across the homepage and tool workspaces while keeping dense body copy in crisp dark slate and category cards vibrant.
+- **Quick Word Counter Card & Inner Boxes (`HomepageBench.tsx`):**
+  - Styled Section 4's Quick Word Counter card (`#4a2c1d`, border `#6e4733`) and its 4 inner boxes (live text input `<textarea>` + Words + Characters + `0 B Uploaded` stat boxes in `#361f14`) with warm cream light text (`#fdf6ee`) and soft latte labels (`#eadbc8`, `>= 11.2:1` WCAG AAA contrast), paired with a warm cream primary CTA button (`#fdf6ee` fill / `#361f14` text).
+- **Hero Search Bar, Find Tool Button & 4 Shortcut Boxes (`HomepageBench.tsx`, `index.css`):**
+  - Styled the hero search bar border (`#6e4733`), leading Search icon (`#6f4e37`), `"Find tool"` submit button (`#4a2c1d` fill / `#fdf6ee` cream text), and all 4 quick-search shortcut buttons (`Word counter`, `Reading time`, `Hex to RGB`, `PDF merger` + Urdu counterparts) in Deep Espresso (`#4a2c1d`, border `#6e4733`) with warm cream text (`#fdf6ee`, `~11.7:1` WCAG AAA contrast), soft inner-shadow embossed bevel (`inset 0 1px 1px` highlight + `inset 0 -2px 5px` shadow), and subtle hover lift & scaling (`translate3d(0, -2px, 0) scale(1.03)`, disabled cleanly under `prefers-reduced-motion`).
+- **Top Header Brand Logo & Control Tiles (`Header.tsx`):**
+  - Upgraded the ToolVerse emblem with a custom Deep Espresso SVG monogram tile (`#4a2c1d` embossed badge with soft frame & cream `T` mark + Deep Espresso `#4a2c1d` wordmark) and unified `Tools`, `Categories`, `Search`, `?` Shortcuts, `English/اردو` Language selector, and mobile drawer trigger as matching embossed Deep Espresso tiles (`.tv-shortcut-chip`, `#4a2c1d` / `#fdf6ee` text) with Deep Espresso scroll progress indicator.
+
+## DEC-026 — Engine Step 11: 90 Speed & Pace Converters on Existing Template & Shell (2026-11-27)
+- **Approved by Owner / Admin:** Zainab Fatima
+- **Reuse Policy:** Zero new engine architecture, zero theme changes, and zero per-tool UI components — reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and the single shared `EngineToolShell` (`Dial 1` still workspace, `--tv-*` tokens, `0 B` Trust Gauge, EN + اردو RTL).
+- **Small Template Extension (`paceNumerator` Reciprocal Pace Support):**
+  - Extended `UnitTableEntry` and `convertUnitValue()` (`src/tools/unit-converter/lengthUnits.ts`) with an optional `paceNumerator` field for inverse pace units (`base speed v = paceNumerator ÷ pace`; `pace = paceNumerator ÷ v`).
+  - Pace↔pace pairs convert via speed `v (m/s)` as the intermediate step (`pace A → v → pace B`), and non-positive (`<= 0`) inputs on reciprocal pace tools fail safely without `Infinity` or division by zero.
+- **Speed & Pace Table (`10` units, `base = meters per second`):**
+  - **Linear Speeds (`8`):** `Meters per Second (1)`, `Kilometers per Hour (0.2777777777777778)`, `Miles per Hour (0.44704)`, `Feet per Second (0.3048)`, `Knots (0.5144444444444445)`, `Mach (343)`, `Speed of Light (299792458)`, `Centimeters per Second (0.01)`.
+  - **Reciprocal Paces (`2`):** `Minutes per Kilometer` (`paceNumerator = 1000 / 60 ≈ 16.6666667`, so `5 min/km = 12 km/h`), `Minutes per Mile` (`paceNumerator = 26.8224`, so `8 min/mile = 3.3528 m/s`).
+  - **Fixed Conventions Stated in Shared Shell (`EngineToolShell.tsx`):**
+    1. Every Mach tool explicitly states `1 Mach = 343 m/s` (speed of sound at sea level, `20°C`), because Mach varies with temperature.
+    2. Every Pace tool explicitly states in both **EN + اردو** that it measures **pace (time per distance), not a speed**.
+- **Full Matrix Batch Generation:** Generates all `10 × 9 = 90` ordered pairs under `src/tools/speed/index.ts` routed at `/<locale>/speed/<from>-to-<to>-converter/` (`meters-per-second-to-kilometers-per-hour-converter`, `minutes-per-kilometer-to-kilometers-per-hour-converter`, `miles-per-hour-to-knots-converter`, etc.) with EN + اردو labels and Roman Urdu search (`"kmh to mph"`, `"speed badlo"`, `"mph to kmh"`).
+- **Scale & Admin Tracking:** Brings total live tools to `1,509 + 90 = 1,599` (`17` core + `132` Length + `182` Volume + `182` Data Transfer Rate + `182` Colour + `154` Angle + `132` Time + `132` Pressure + `132` Mass & Weight + `132` Energy + `132` Data Storage + `90` Speed) in `/admin` **Build Progress**, `/slice1-manifest.json`, and `/sitemap.xml`.
+- **Rejected Alternative:** Building a separate Pace Engine or copying 90 converter files — rejected because adding `paceNumerator` cleanly to `convertUnitValue()` keeps all 90 speed & pace tools generated from one data table (`SPEED_UNIT_TABLE`) on the exact existing shell.
+
+## DEC-027 — Engine Step 12: 90 Power Converters on Existing Template & Shell (2026-11-27)
+- **Approved by Owner / Admin:** Zainab Fatima
+- **Reuse Policy:** Zero new engine architecture, zero theme changes, and zero per-tool UI components — reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and the single shared `EngineToolShell` (`Dial 1` still workspace, `--tv-*` tokens, `0 B` Trust Gauge, EN + اردو RTL).
+- **Power Table (`10` units, `base = watt`):**
+  - `Watt (1)`, `Kilowatt (1000)`, `Megawatt (1000000)`, `Horsepower (745.699872)`, `Metric Horsepower (735.49875)`, `BTU per Hour (0.2930710701722222)`, `Calorie per Second (4.184)`, `Erg per Second (0.0000001)`, `Foot Pound per Second (1.3558179483314004)`, `Ton of Refrigeration (3516.8528420666664)`.
+- **Scientific & Industrial Conventions Stated Explicitly:**
+  - **Horsepower Split:** Imperial/Mechanical Horsepower (`hp` = `745.699872 W`) and Metric Horsepower (`PS` = `735.49875 W`, `75 kgf·m/s`) are explicitly distinct. Every tool involving either horsepower unit states which standard is active (and that the two differ) in `EngineToolShell.tsx` and metadata summaries (EN + اردو).
+  - **BTU & Ton of Refrigeration:** `BTU/h` uses IT BTU (`1055.05585262 J ÷ 3600 s = 0.2930710701722222 W`), and `Ton of Refrigeration` derives as `12,000 BTU/h = 3516.8528420666664 W` (never rounded `3516.8525`).
+  - **Calorie & Foot Pound:** `Calorie per Second` uses the thermochemical calorie (`4.184 W`); `Foot Pound per Second` matches Energy Step 9 (`1.3558179483314004 W`).
+- **Full Matrix Batch Generation:** Generates all `10 × 9 = 90` ordered pairs under `src/tools/power/index.ts` routed at `/<locale>/power/<from>-to-<to>-converter/` (`watt-to-kilowatt-converter`, `horsepower-to-metric-horsepower-converter`, `kilowatt-to-btu-per-hour-converter`, etc.) with EN + اردو labels and Roman Urdu search (`"watt to kilowatt"`, `"power badlo"`, `"hp to watt"`).
+- **Scale & Admin Tracking:** Brings total live tools to `1,599 + 90 = 1,689` (`17` core + `132` Length + `182` Volume + `182` Data Transfer Rate + `182` Colour + `154` Angle + `132` Time + `132` Pressure + `132` Mass & Weight + `132` Energy + `132` Data Storage + `90` Speed + `90` Power) in `/admin` **Build Progress**, `/slice1-manifest.json`, and `/sitemap.xml`.
+- **Rejected Alternative:** Conflating mechanical `hp` (`745.699872 W`) with metric `PS` (`735.49875 W`), using rounded refrigeration factors (`3516.8525`), or copying converter UI files — rejected because one data table preserves exact constants and clean convention notices across all 90 pairs.
+
+## DEC-028 — Engine Step 13: 90 Area Converters on Existing Template & Shell (2026-11-27)
+- **Approved by Owner / Admin:** Zainab Fatima
+- **Reuse Policy:** Zero new engine architecture, zero theme changes, and zero per-tool UI components — reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and the single shared `EngineToolShell` (`Dial 1` still workspace, `--tv-*` tokens, `0 B` Trust Gauge, EN + اردو RTL).
+- **Area Table (`10` units, `base = square meter`):**
+  - `Square Meter (1)`, `Square Kilometer (1000000)`, `Square Centimeter (0.0001)`, `Square Millimeter (0.000001)`, `Square Mile (2589988.110336)`, `Square Yard (0.83612736)`, `Square Foot (0.09290304)`, `Square Inch (0.00064516)`, `Acre (4046.8564224)`, `Hectare (10000)`.
+- **Exact Factor Discipline:**
+  - All imperial factors are exact squares of the Length-step factors (`sq mile = 1609.344² = 2589988.110336`, `sq yd = 0.9144² = 0.83612736`, `sq ft = 0.3048² = 0.09290304`, `sq in = 0.0254² = 0.00064516`, `acre = 43,560 sq ft = 4046.8564224`); never rounded to `0.0929` or `4046.86`.
+  - Updated `formatConvertedNumber()` (`src/tools/unit-converter/lengthUnits.ts`) and `resultValue` rounding (`src/tools/unit-converter/template.ts`) from `toPrecision(12)` to `toPrecision(13)` so `1 sq mile = 2,589,988.110336 m²` (13 significant digits) renders exact to the final digit while continuing to strip IEEE-754 floating-point noise at digits 15–17.
+- **Full Matrix Batch Generation:** Generates all `10 × 9 = 90` ordered pairs under `src/tools/area/index.ts` routed at `/<locale>/area/<from>-to-<to>-converter/` (`square-meter-to-square-foot-converter`, `acre-to-hectare-converter`, `square-mile-to-square-kilometer-converter`, etc.) with EN + اردو labels and Roman Urdu search (`"square meter to square foot"`, `"area badlo"`, `"acre to hectare"`).
+- **Scale & Admin Tracking:** Brings total live tools to `1,689 + 90 = 1,779` (`17` core + `132` Length + `182` Volume + `182` Data Transfer Rate + `182` Colour + `154` Angle + `132` Time + `132` Pressure + `132` Mass & Weight + `132` Energy + `132` Data Storage + `90` Speed + `90` Power + `90` Area) in `/admin` **Build Progress**, `/slice1-manifest.json`, and `/sitemap.xml`.
+- **Rejected Alternative:** Rounding `Square Foot` (`0.0929`), `Acre` (`4046.86`), or `Square Mile` (`2589988.11034`), or copying 90 converter UI files — rejected because exact squared factors + one data table keep all 90 pairs exact and zero-duplication.
 

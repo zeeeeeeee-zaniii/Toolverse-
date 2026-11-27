@@ -1,10 +1,13 @@
 import type { Lang } from '../../data/benchData.ts';
 import { ANGLE_UNIT_TABLE } from './angleUnits.ts';
+import { AREA_UNIT_TABLE } from './areaUnits.ts';
 import { DATA_STORAGE_UNIT_TABLE } from './dataStorageUnits.ts';
 import { DATA_TRANSFER_UNIT_TABLE } from './dataTransferUnits.ts';
 import { ENERGY_UNIT_TABLE } from './energyUnits.ts';
 import { MASS_WEIGHT_UNIT_TABLE } from './massWeightUnits.ts';
+import { POWER_UNIT_TABLE } from './powerUnits.ts';
 import { PRESSURE_UNIT_TABLE } from './pressureUnits.ts';
+import { SPEED_UNIT_TABLE } from './speedUnits.ts';
 import { TIME_UNIT_TABLE } from './timeUnits.ts';
 import { VOLUME_UNIT_TABLE } from './volumeUnits.ts';
 
@@ -18,6 +21,8 @@ export interface UnitTableEntry {
   factorToBase: number;
   /** Optional affine offset for temperature-style units. */
   offset?: number;
+  /** Optional reciprocal numerator for pace units (base speed v = paceNumerator / value; pace = paceNumerator / v). */
+  paceNumerator?: number;
   aliases: string[];
 }
 
@@ -165,13 +170,16 @@ export const UNIT_TABLES: Record<string, UnitTableDefinition> = {
   'mass-weight': MASS_WEIGHT_UNIT_TABLE,
   energy: ENERGY_UNIT_TABLE,
   'data-storage': DATA_STORAGE_UNIT_TABLE,
+  speed: SPEED_UNIT_TABLE,
+  power: POWER_UNIT_TABLE,
+  area: AREA_UNIT_TABLE,
 };
 
 export function formatConvertedNumber(value: number): string {
   if (!Number.isFinite(value)) return '0';
   if (Object.is(value, -0) || value === 0) return '0';
 
-  const cleaned = Number(value.toPrecision(12));
+  const cleaned = Number(value.toPrecision(13));
   const abs = Math.abs(cleaned);
   if ((abs > 0 && abs < 1e-6) || abs >= 1e12) {
     return cleaned.toExponential(6).replace(/(\.\d*?[1-9])0+e/, '$1e').replace(/\.0+e/, 'e');
@@ -184,6 +192,23 @@ export function convertUnitValue(
   from: UnitTableEntry,
   to: UnitTableEntry,
 ): number {
+  if (from.paceNumerator !== undefined || to.paceNumerator !== undefined) {
+    if (from.id === to.id) return value;
+    if (!Number.isFinite(value) || value <= 0) {
+      return Number.NaN;
+    }
+    const inBase =
+      from.paceNumerator !== undefined
+        ? from.paceNumerator / value
+        : (value + (from.offset ?? 0)) * from.factorToBase;
+    if (!Number.isFinite(inBase) || inBase <= 0) {
+      return Number.NaN;
+    }
+    if (to.paceNumerator !== undefined) {
+      return to.paceNumerator / inBase;
+    }
+    return inBase / to.factorToBase - (to.offset ?? 0);
+  }
   const fromOffset = from.offset ?? 0;
   const toOffset = to.offset ?? 0;
   const inBase = (value + fromOffset) * from.factorToBase;

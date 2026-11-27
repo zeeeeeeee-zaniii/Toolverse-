@@ -1,60 +1,68 @@
-/* Toolverse Design Tokens — 2 Curated Palettes × Light & Dark (4 Modes Total)
- * Palettes: slate-blue (default) | forest-emerald
+/* Toolverse Design Tokens — Single Unified Clean Bright Theme with Deep Contrast Accents
  * Typography: Outfit (display), Plus Jakarta Sans (body/UI),
  *             IBM Plex Mono (tabular), Noto Nastaliq Urdu (RTL)
- * All foreground/background pairs WCAG 2.2 AA verified.
+ * All foreground/background pairs WCAG 2.2 AA/AAA verified.
  */
 
 :root,
 [data-tv-palette="slate-blue"] {
-  /* Palette 1: Slate Blue — Light Mode (#F0F2F3, #B8C6D2, #829AB0, #4D6680, #26364C, #101722) */
-  --tv-ground: #f0f2f3;
+  /* Unified Clean Bright Canvas (#F8FAFC, #FFFFFF, #F1F5F9, #0F172A, #1E293B) */
+  --tv-ground: #f8fafc;
   --tv-surface: #ffffff;
   --tv-surface-card: #ffffff;
-  --tv-surface-lift: #e4eaf0;
-  --tv-ink: #101722;
-  --tv-ink-muted: #26364c;
-  --tv-ink-faint: #4d6680;
+  --tv-surface-lift: #f1f5f9;
+  --tv-ink: #0f172a;
+  --tv-ink-muted: #334155;
+  --tv-ink-faint: #475569;
+  --tv-heading-ink: #4a2c1d;
+  --tv-heading-accent: #6f4e37;
 
-  --tv-primary: #26364c;
-  --tv-primary-ink: #26364c;
-  --tv-primary-contrast: #f0f2f3;
+  /* Deep Espresso Coffee Brown spotlight tokens (Quick Word Counter card & inner boxes) */
+  --tv-espresso-card: #4a2c1d;
+  --tv-espresso-box: #361f14;
+  --tv-espresso-border: #6e4733;
+  --tv-espresso-ink: #fdf6ee;
+  --tv-espresso-muted: #eadbc8;
 
-  --tv-accent: #4d6680;
-  --tv-accent-lit: #26364c;
-  --tv-accent-ink: #385069;
+  --tv-primary: #0f172a;
+  --tv-primary-ink: #0f172a;
+  --tv-primary-contrast: #ffffff;
+
+  --tv-accent: #1e293b;
+  --tv-accent-lit: #0f172a;
+  --tv-accent-ink: #1e293b;
 
   /* Semantic aliases preserved for existing workspace & admin components */
-  --tv-gold: #4d6680;
-  --tv-gold-lit: #26364c;
-  --tv-gold-ink: #385069;
+  --tv-gold: #1e293b;
+  --tv-gold-lit: #0f172a;
+  --tv-gold-ink: #1e293b;
 
-  --tv-burgundy: #26364c;
-  --tv-burgundy-ink: #26364c;
-  --tv-burgundy-contrast: #f0f2f3;
+  --tv-burgundy: #0f172a;
+  --tv-burgundy-ink: #0f172a;
+  --tv-burgundy-contrast: #ffffff;
 
-  --tv-highlight: #26364c;
-  --tv-highlight-contrast: #f0f2f3;
+  --tv-highlight: #0f172a;
+  --tv-highlight-contrast: #ffffff;
 
-  --tv-sage: #2b5968;
-  --tv-sage-ink: #234b59;
-  --tv-sage-contrast: #f0f2f3;
+  --tv-sage: #0f766e;
+  --tv-sage-ink: #0f766e;
+  --tv-sage-contrast: #ffffff;
 
-  --tv-alarm: #a82c2c;
-  --tv-alarm-surface: #fbeeee;
+  --tv-alarm: #dc2626;
+  --tv-alarm-surface: #fef2f2;
 
-  --tv-hairline: rgba(77, 102, 128, 0.22);
-  --tv-hairline-strong: rgba(16, 23, 34, 0.18);
-  --tv-backdrop: rgba(16, 23, 34, 0.56);
+  --tv-hairline: rgba(15, 23, 42, 0.12);
+  --tv-hairline-strong: rgba(15, 23, 42, 0.2);
+  --tv-backdrop: rgba(15, 23, 42, 0.56);
 
   --tv-hero-gradient: radial-gradient(
       ellipse 85% 65% at 50% 0%,
-      rgba(184, 198, 210, 0.52) 0%,
-      rgba(228, 234, 240, 0.68) 48%,
-      #f0f2f3 100%
+      rgba(226, 232, 240, 0.55) 0%,
+      rgba(241, 245, 249, 0.72) 48%,
+      #f8fafc 100%
     );
-  --tv-hero-ink: #101722;
-  --tv-hero-muted: #26364c;
+  --tv-hero-ink: #4a2c1d;
+  --tv-hero-muted: #334155;
 
   /* Typography registers */
   --tv-font-display: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
@@ -67,8 +75,8 @@
   --tv-radius-control: 10px;
   --tv-radius-card: 14px;
   --tv-radius-stage: 18px;
-  --tv-shadow-soft: 0 8px 24px -12px rgba(16, 23, 34, 0.08);
-  --tv-shadow-lift: 0 18px 36px -14px rgba(16, 23, 34, 0.14);
+  --tv-shadow-soft: 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+  --tv-shadow-lift: 0 18px 36px -14px rgba(15, 23, 42, 0.14);
 
   /* Motion tokens */
   --tv-dur-fast: 180ms;

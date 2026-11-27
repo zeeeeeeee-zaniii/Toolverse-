@@ -523,7 +523,7 @@ export default function AdminApp() {
                       color: 'var(--tv-gold-ink)',
                     }}
                   >
-                    {progressSummary.coreToolsCount} Core + {progressSummary.categoriesProgress.find((c) => c.slug === 'length')?.published ?? 0} Length + {progressSummary.categoriesProgress.find((c) => c.slug === 'volume')?.published ?? 0} Volume + {progressSummary.categoriesProgress.find((c) => c.slug === 'data-transfer')?.published ?? 0} Data Transfer + {progressSummary.categoriesProgress.find((c) => c.slug === 'colour')?.published ?? 0} Colour + {progressSummary.categoriesProgress.find((c) => c.slug === 'angle')?.published ?? 0} Angle + {progressSummary.categoriesProgress.find((c) => c.slug === 'time')?.published ?? 0} Time + {progressSummary.categoriesProgress.find((c) => c.slug === 'pressure')?.published ?? 0} Pressure + {progressSummary.categoriesProgress.find((c) => c.slug === 'mass-weight')?.published ?? 0} Mass & Weight + {progressSummary.categoriesProgress.find((c) => c.slug === 'energy')?.published ?? 0} Energy + {progressSummary.categoriesProgress.find((c) => c.slug === 'data-storage')?.published ?? 0} Data Storage = {progressSummary.combinedActiveCount}
+                    {progressSummary.coreToolsCount} Core + {progressSummary.categoriesProgress.find((c) => c.slug === 'length')?.published ?? 0} Length + {progressSummary.categoriesProgress.find((c) => c.slug === 'volume')?.published ?? 0} Volume + {progressSummary.categoriesProgress.find((c) => c.slug === 'data-transfer')?.published ?? 0} Data Transfer + {progressSummary.categoriesProgress.find((c) => c.slug === 'colour')?.published ?? 0} Colour + {progressSummary.categoriesProgress.find((c) => c.slug === 'angle')?.published ?? 0} Angle + {progressSummary.categoriesProgress.find((c) => c.slug === 'time')?.published ?? 0} Time + {progressSummary.categoriesProgress.find((c) => c.slug === 'pressure')?.published ?? 0} Pressure + {progressSummary.categoriesProgress.find((c) => c.slug === 'mass-weight')?.published ?? 0} Mass & Weight + {progressSummary.categoriesProgress.find((c) => c.slug === 'energy')?.published ?? 0} Energy + {progressSummary.categoriesProgress.find((c) => c.slug === 'data-storage')?.published ?? 0} Data Storage + {progressSummary.categoriesProgress.find((c) => c.slug === 'speed')?.published ?? 0} Speed + {progressSummary.categoriesProgress.find((c) => c.slug === 'power')?.published ?? 0} Power + {progressSummary.categoriesProgress.find((c) => c.slug === 'area')?.published ?? 0} Area = {progressSummary.combinedActiveCount}
                   </span>
                 </div>
 
@@ -647,6 +647,39 @@ export default function AdminApp() {
                     </div>
                     <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
                       12 units × 11 ordered pairs
+                    </span>
+                  </div>
+                  <div className="tv-recess p-4 space-y-1">
+                    <span className="text-xs font-medium block" style={{ color: 'var(--tv-ink-faint)' }}>
+                      Speed Converters
+                    </span>
+                    <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'speed')?.published ?? 0} / 90
+                    </div>
+                    <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
+                      10 units × 9 ordered pairs
+                    </span>
+                  </div>
+                  <div className="tv-recess p-4 space-y-1">
+                    <span className="text-xs font-medium block" style={{ color: 'var(--tv-ink-faint)' }}>
+                      Power Converters
+                    </span>
+                    <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'power')?.published ?? 0} / 90
+                    </div>
+                    <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
+                      10 units × 9 ordered pairs
+                    </span>
+                  </div>
+                  <div className="tv-recess p-4 space-y-1">
+                    <span className="text-xs font-medium block" style={{ color: 'var(--tv-ink-faint)' }}>
+                      Area Converters
+                    </span>
+                    <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'area')?.published ?? 0} / 90
+                    </div>
+                    <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
+                      10 units × 9 ordered pairs
                     </span>
                   </div>
                   <div className="tv-recess p-4 space-y-1">

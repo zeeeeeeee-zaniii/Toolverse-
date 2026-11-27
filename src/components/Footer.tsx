@@ -1,38 +1,27 @@
 import React from 'react';
-import { Globe, Moon, Sun } from 'lucide-react';
+import { Globe } from 'lucide-react';
 import {
-  THEME_OPTIONS,
   UI_COPY,
   type Lang,
   type PageView,
-  type ThemeMode,
-  type ThemePalette,
 } from '../data/benchData';
 
 interface FooterProps {
   lang: Lang;
-  theme: ThemeMode;
-  palette: ThemePalette;
   onToggleLang: () => void;
-  onToggleTheme: () => void;
-  onSelectPalette: (nextPalette: ThemePalette) => void;
   onNavigate: (view: PageView, sectionId?: string) => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
   lang,
-  theme,
-  palette,
   onToggleLang,
-  onToggleTheme,
-  onSelectPalette,
   onNavigate,
 }) => {
   const t = UI_COPY[lang];
 
   return (
     <footer
-      className="mt-24 border-t"
+      className="mt-24 border-t relative z-10"
       style={{
         backgroundColor: 'var(--tv-surface)',
         borderColor: 'var(--tv-hairline)',
@@ -128,13 +117,13 @@ export const Footer: React.FC<FooterProps> = ({
 
           <div className="md:col-span-4 space-y-3">
             <div className="tv-smallcaps text-xs" style={{ color: 'var(--tv-gold-ink)' }}>
-              {lang === 'ur' ? 'ترجیحات اور تھیم' : 'Appearance & Language'}
+              {lang === 'ur' ? 'زبان' : 'Language'}
             </div>
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={onToggleLang}
-                className="tv-control min-h-[44px] px-3.5 border text-xs font-semibold inline-flex items-center gap-2 transition-colors"
+                className="tv-control min-h-[44px] px-3.5 border text-xs font-semibold inline-flex items-center gap-2 transition-colors hover:border-[var(--tv-accent)]"
                 style={{
                   borderColor: 'var(--tv-hairline)',
                   backgroundColor: 'var(--tv-surface-lift)',
@@ -144,52 +133,6 @@ export const Footer: React.FC<FooterProps> = ({
                 <Globe className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} strokeWidth={1.75} aria-hidden="true" />
                 <span>{t.otherLangName}</span>
               </button>
-              <button
-                type="button"
-                onClick={onToggleTheme}
-                className="tv-control min-h-[44px] px-3.5 border text-xs font-semibold inline-flex items-center gap-2 transition-colors"
-                style={{
-                  borderColor: 'var(--tv-hairline)',
-                  backgroundColor: 'var(--tv-surface-lift)',
-                  color: 'var(--tv-ink)',
-                }}
-              >
-                {theme === 'light' ? (
-                  <Moon className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} strokeWidth={1.75} aria-hidden="true" />
-                ) : (
-                  <Sun className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} strokeWidth={1.75} aria-hidden="true" />
-                )}
-                <span>{theme === 'light' ? t.themeDark : t.themeLight}</span>
-              </button>
-            </div>
-            <div className="flex flex-wrap gap-2 pt-1">
-              {THEME_OPTIONS.map((opt) => {
-                const active = opt.id === palette;
-                return (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    onClick={() => onSelectPalette(opt.id)}
-                    aria-pressed={active}
-                    className="tv-control min-h-[44px] px-3 border text-xs font-semibold inline-flex items-center gap-2 transition-colors"
-                    style={{
-                      backgroundColor: active ? 'var(--tv-primary)' : 'var(--tv-ground)',
-                      borderColor: active ? 'var(--tv-primary)' : 'var(--tv-hairline)',
-                      color: active ? 'var(--tv-primary-contrast)' : 'var(--tv-ink)',
-                    }}
-                  >
-                    <span
-                      className="w-3 h-3 rounded-full border"
-                      style={{
-                        backgroundColor: opt.swatches[2],
-                        borderColor: 'var(--tv-hairline-strong)',
-                      }}
-                      aria-hidden="true"
-                    />
-                    <span>{opt.name[lang]}</span>
-                  </button>
-                );
-              })}
             </div>
           </div>
         </div>

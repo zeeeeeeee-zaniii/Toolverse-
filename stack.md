@@ -22,8 +22,7 @@
 - **Engine Step 8 (`132` Mass & Weight Converters):** Pure 12-unit mass & weight table relative to Kilogram (`src/tools/unit-converter/massWeightUnits.ts`) and `src/tools/mass-weight/index.ts` auto-discovered on the existing Unit Converter template and rendered via shared `EngineToolShell` (`1,245` total live tools).
 - **Engine Step 9 (`132` Energy Converters):** Pure 12-unit energy table relative to Joule (`src/tools/unit-converter/energyUnits.ts`) and `src/tools/energy/index.ts` auto-discovered on the existing Unit Converter template and rendered via shared `EngineToolShell` (`1,377` total live tools).
 - **Engine Step 10 (`132` Data Storage Converters):** Pure 12-unit data storage table relative to Byte (`src/tools/unit-converter/dataStorageUnits.ts`, strict Decimal SI `1000ⁿ` vs Binary IEC `1024ⁿ` split) and `src/tools/data-storage/index.ts` rendered via shared `EngineToolShell` with Decimal/Binary system badge (`1,509` total live tools).
-
-
-
-
+- **Engine Step 11 (`90` Speed & Pace Converters):** Pure 10-unit speed/pace table relative to Meters per Second (`src/tools/unit-converter/speedUnits.ts`, 8 linear speed units + 2 reciprocal `paceNumerator` pace units via `convertUnitValue()` in `src/tools/unit-converter/lengthUnits.ts`) and `src/tools/speed/index.ts` rendered via shared `EngineToolShell` with Mach `343 m/s` and bilingual EN + اردو Pace convention notices (`1,599` total live tools).
+- **Engine Step 12 (`90` Power Converters):** Pure 10-unit power table relative to Watt (`src/tools/unit-converter/powerUnits.ts`) and `src/tools/power/index.ts` auto-discovered on the existing Unit Converter template and rendered via shared `EngineToolShell` with explicit Imperial (`745.699872 W`) vs Metric (`735.49875 W`) Horsepower distinction (`1,689` total live tools).
+- **Engine Step 13 (`90` Area Converters):** Pure 10-unit area table relative to Square Meter (`src/tools/unit-converter/areaUnits.ts`) and `src/tools/area/index.ts` auto-discovered on the existing Unit Converter template and rendered via shared `EngineToolShell` with exact squared imperial constants (`1,779` total live tools).
 

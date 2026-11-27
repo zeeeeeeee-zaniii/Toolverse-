@@ -164,7 +164,11 @@ export const ToolRelatedStrip: React.FC<ToolRelatedStripProps> = ({
               color: 'var(--tv-primary-contrast)',
             }}
           >
-            <span>{lang === 'ur' ? 'تمام 1,509 اوزار' : 'Homepage'}</span>
+            <span>
+              {lang === 'ur'
+                ? `تمام ${tools.filter((item) => item.status === 'live').length.toLocaleString('en-US')} اوزار`
+                : 'Homepage'}
+            </span>
           </button>
         </div>
       </div>

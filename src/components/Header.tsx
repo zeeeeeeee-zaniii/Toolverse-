@@ -6,15 +6,11 @@ import {
   Globe,
   LayoutGrid,
   Menu,
-  Moon,
-  Palette,
   Search,
-  Sun,
   X,
 } from 'lucide-react';
 import {
   PLANNED_LANGUAGES,
-  THEME_OPTIONS,
   TOOL_FILTER_CATEGORIES,
   UI_COPY,
   getToolFilterGroup,
@@ -22,8 +18,6 @@ import {
   type BenchToolItem,
   type Lang,
   type PageView,
-  type ThemeMode,
-  type ThemePalette,
   type ToolFilterGroup,
 } from '../data/benchData';
 import { benchMotionLoop } from '../lib/motionLoop';
@@ -31,13 +25,9 @@ import { ToolIconBadge } from './ToolIconBadge';
 
 interface HeaderProps {
   lang: Lang;
-  theme: ThemeMode;
-  palette: ThemePalette;
   view: PageView;
   tools: BenchToolItem[];
   onSetLang: (nextLang: Lang) => void;
-  onToggleTheme: () => void;
-  onSelectPalette: (nextPalette: ThemePalette) => void;
   onNavigate: (view: PageView, sectionId?: string) => void;
   onSelectCategory: (category: 'all' | ToolFilterGroup) => void;
   onOpenTool: (tool: BenchToolItem) => void;
@@ -65,17 +55,25 @@ const POPULAR_TOOLS_BY_GROUP: Record<ToolFilterGroup, string[]> = {
   'mass-weight': ['kilogram-to-pound-converter', 'pound-to-kilogram-converter'],
   energy: ['kilowatt-hour-to-joule-converter', 'joule-to-calorie-converter'],
   'data-storage': ['kilobyte-to-megabyte-converter', 'kibibyte-to-byte-converter'],
+  speed: [
+    'meters-per-second-to-kilometers-per-hour-converter',
+    'minutes-per-kilometer-to-kilometers-per-hour-converter',
+  ],
+  power: [
+    'watt-to-kilowatt-converter',
+    'horsepower-to-metric-horsepower-converter',
+  ],
+  area: [
+    'square-meter-to-square-foot-converter',
+    'acre-to-hectare-converter',
+  ],
 };
 
 export const Header: React.FC<HeaderProps> = ({
   lang,
-  theme,
-  palette,
   view,
   tools,
   onSetLang,
-  onToggleTheme,
-  onSelectPalette,
   onNavigate,
   onSelectCategory,
   onOpenTool,
@@ -87,7 +85,6 @@ export const Header: React.FC<HeaderProps> = ({
   const [categoriesOpen, setCategoriesOpen] = useState(false);
   const [activeCatId, setActiveCatId] = useState<ToolFilterGroup>('text');
   const [catSearchQuery, setCatSearchQuery] = useState('');
-  const [themeMenuOpen, setThemeMenuOpen] = useState(false);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
 
   const headerRef = useRef<HTMLElement | null>(null);
@@ -96,7 +93,6 @@ export const Header: React.FC<HeaderProps> = ({
   const t = UI_COPY[lang];
 
   const liveTools = useMemo(() => tools.filter((item) => item.status === 'live'), [tools]);
-  const activeThemeOption = THEME_OPTIONS.find((item) => item.id === palette) ?? THEME_OPTIONS[0];
   const fmt = useMemo(() => new Intl.NumberFormat(lang === 'ur' ? 'ur-PK' : 'en-US'), [lang]);
 
   const toolBySlugOrId = useMemo(() => {
@@ -160,7 +156,6 @@ export const Header: React.FC<HeaderProps> = ({
       if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
         setToolsMenuOpen(false);
         setCategoriesOpen(false);
-        setThemeMenuOpen(false);
         setLangMenuOpen(false);
       }
     };
@@ -168,7 +163,6 @@ export const Header: React.FC<HeaderProps> = ({
       if (e.key === 'Escape') {
         setToolsMenuOpen(false);
         setCategoriesOpen(false);
-        setThemeMenuOpen(false);
         setLangMenuOpen(false);
         setMobileOpen(false);
       }
@@ -184,7 +178,6 @@ export const Header: React.FC<HeaderProps> = ({
   const closeAllMenus = () => {
     setToolsMenuOpen(false);
     setCategoriesOpen(false);
-    setThemeMenuOpen(false);
     setLangMenuOpen(false);
     setMobileOpen(false);
     setCatSearchQuery('');
@@ -208,11 +201,11 @@ export const Header: React.FC<HeaderProps> = ({
       className="sticky top-0 z-40 border-b backdrop-blur-md"
       style={{
         backgroundColor: 'color-mix(in srgb, var(--tv-ground) 92%, transparent)',
-        borderColor: 'var(--tv-hairline)',
+        borderColor: 'rgba(110, 71, 51, 0.22)',
       }}
     >
       <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
-        {/* Zone 1: Brand Lockup */}
+        {/* Zone 1: Custom Crafted Coffee-Brown Logo & Wordmark */}
         <a
           href={`/${lang}/`}
           onClick={(e) => {
@@ -220,24 +213,42 @@ export const Header: React.FC<HeaderProps> = ({
             closeAllMenus();
             onNavigate('home');
           }}
-          className="inline-flex items-center gap-2 whitespace-nowrap min-w-0 shrink min-h-[44px]"
-          style={{ color: 'var(--tv-ink)' }}
+          className="group inline-flex items-center gap-2.5 whitespace-nowrap min-w-0 shrink min-h-[44px]"
+          style={{ color: 'var(--tv-heading-ink)' }}
         >
           <span
-            className="w-8 h-8 rounded-lg inline-flex items-center justify-center font-bold text-base shrink-0"
+            className="w-9 h-9 rounded-xl inline-flex items-center justify-center border shrink-0 tv-shortcut-chip"
             style={{
-              backgroundColor: 'var(--tv-primary)',
-              color: 'var(--tv-primary-contrast)',
-              fontFamily: 'var(--tv-font-display)',
+              backgroundColor: 'var(--tv-espresso-card)',
+              borderColor: 'var(--tv-espresso-border)',
+              color: 'var(--tv-espresso-ink)',
             }}
             dir="ltr"
             aria-hidden="true"
           >
-            T
+            <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none">
+              <rect
+                x="3.5"
+                y="3.5"
+                width="17"
+                height="17"
+                rx="4.5"
+                stroke="#eadbc8"
+                strokeOpacity="0.45"
+                strokeWidth="1.25"
+              />
+              <path
+                d="M7.5 8.5H16.5M12 8.5V16.5"
+                stroke="#fdf6ee"
+                strokeWidth="2.3"
+                strokeLinecap="round"
+              />
+              <circle cx="16.5" cy="15.5" r="1.4" fill="#eadbc8" />
+            </svg>
           </span>
           <span
-            className="text-base sm:text-lg font-bold tracking-tight"
-            style={{ fontFamily: 'var(--tv-font-display)', color: 'var(--tv-ink)' }}
+            className="text-lg sm:text-[1.2rem] font-bold tracking-tight transition-opacity group-hover:opacity-85"
+            style={{ fontFamily: 'var(--tv-font-display)', color: 'var(--tv-heading-ink)' }}
             dir="ltr"
           >
             {t.brand}
@@ -245,7 +256,7 @@ export const Header: React.FC<HeaderProps> = ({
         </a>
 
         {/* Zone 2: Primary Navigation (Tools Mega-Menu + Categories Browser + Word Counter) */}
-        <nav className="hidden md:flex items-center gap-3 lg:gap-4 text-sm font-semibold" aria-label="Primary">
+        <nav className="hidden md:flex items-center gap-2.5 lg:gap-3.5 text-sm font-semibold" aria-label="Primary">
           {/* Smallpdf-Style "Tools" Mega-Menu (Popular Tools Per Category) */}
           <div className="relative">
             <button
@@ -253,28 +264,27 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={() => {
                 setToolsMenuOpen((prev) => !prev);
                 setCategoriesOpen(false);
-                setThemeMenuOpen(false);
                 setLangMenuOpen(false);
               }}
               aria-expanded={toolsMenuOpen}
               aria-haspopup="true"
-              className="min-h-[40px] px-3 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 tv-control border transition-colors"
+              className="min-h-[40px] px-3.5 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 tv-control tv-shortcut-chip border"
               style={{
-                backgroundColor: toolsMenuOpen ? 'var(--tv-primary)' : 'var(--tv-surface)',
-                borderColor: toolsMenuOpen ? 'var(--tv-primary)' : 'var(--tv-hairline-strong)',
-                color: toolsMenuOpen ? 'var(--tv-primary-contrast)' : 'var(--tv-ink)',
+                backgroundColor: toolsMenuOpen ? 'var(--tv-espresso-box)' : 'var(--tv-espresso-card)',
+                borderColor: 'var(--tv-espresso-border)',
+                color: 'var(--tv-espresso-ink)',
               }}
             >
               <LayoutGrid
                 className="w-4 h-4 shrink-0"
-                style={{ color: toolsMenuOpen ? 'var(--tv-primary-contrast)' : 'var(--tv-accent-ink)' }}
+                style={{ color: 'var(--tv-espresso-muted)' }}
                 strokeWidth={2}
                 aria-hidden="true"
               />
               <span>{t.navHome}</span>
               <ChevronDown
                 className={`w-3.5 h-3.5 transition-transform ${toolsMenuOpen ? 'rotate-180' : ''}`}
-                style={{ color: toolsMenuOpen ? 'var(--tv-primary-contrast)' : 'var(--tv-ink-muted)' }}
+                style={{ color: 'var(--tv-espresso-muted)' }}
                 strokeWidth={2}
                 aria-hidden="true"
               />
@@ -372,22 +382,21 @@ export const Header: React.FC<HeaderProps> = ({
                   return next;
                 });
                 setToolsMenuOpen(false);
-                setThemeMenuOpen(false);
                 setLangMenuOpen(false);
               }}
               aria-expanded={categoriesOpen}
               aria-haspopup="true"
-              className="min-h-[40px] px-3 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 tv-control border transition-colors"
+              className="min-h-[40px] px-3.5 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 tv-control tv-shortcut-chip border"
               style={{
-                backgroundColor: categoriesOpen ? 'var(--tv-primary)' : 'var(--tv-surface)',
-                borderColor: categoriesOpen ? 'var(--tv-primary)' : 'var(--tv-hairline-strong)',
-                color: categoriesOpen ? 'var(--tv-primary-contrast)' : 'var(--tv-ink)',
+                backgroundColor: categoriesOpen ? 'var(--tv-espresso-box)' : 'var(--tv-espresso-card)',
+                borderColor: 'var(--tv-espresso-border)',
+                color: 'var(--tv-espresso-ink)',
               }}
             >
               <span>{t.navTasks}</span>
               <ChevronDown
                 className={`w-3.5 h-3.5 transition-transform ${categoriesOpen ? 'rotate-180' : ''}`}
-                style={{ color: categoriesOpen ? 'var(--tv-primary-contrast)' : 'var(--tv-accent-ink)' }}
+                style={{ color: 'var(--tv-espresso-muted)' }}
                 strokeWidth={2}
                 aria-hidden="true"
               />
@@ -573,17 +582,17 @@ export const Header: React.FC<HeaderProps> = ({
               e.preventDefault();
               handleLink('word-counter');
             }}
-            className="min-h-[40px] px-1 inline-flex items-center whitespace-nowrap shrink-0 border-b-2 transition-colors"
+            className="min-h-[40px] px-1.5 inline-flex items-center whitespace-nowrap shrink-0 border-b-2 transition-colors hover:opacity-80"
             style={{
-              color: view === 'word-counter' ? 'var(--tv-ink)' : 'var(--tv-ink-muted)',
-              borderColor: view === 'word-counter' ? 'var(--tv-accent)' : 'transparent',
+              color: view === 'word-counter' ? 'var(--tv-heading-ink)' : 'var(--tv-heading-accent)',
+              borderColor: view === 'word-counter' ? 'var(--tv-heading-ink)' : 'transparent',
             }}
           >
             {t.navCounter}
           </a>
         </nav>
 
-        {/* Zone 3: Search | Theme Popover | Light/Dark Toggle | Languages | Mobile Menu */}
+        {/* Zone 3: Search | Shortcuts | Languages | Mobile Menu (Deep Espresso Embossed Tiles) */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           {/* Search Trigger */}
           <button
@@ -593,21 +602,21 @@ export const Header: React.FC<HeaderProps> = ({
               onOpenSearch();
             }}
             aria-label={t.searchTriggerLabel}
-            className="tv-control inline-flex items-center justify-center gap-1.5 min-h-[40px] w-9 sm:w-auto sm:min-w-[40px] px-0 sm:px-2.5 lg:px-3 border text-xs font-semibold whitespace-nowrap shrink-0 transition-colors"
+            className="tv-control tv-shortcut-chip inline-flex items-center justify-center gap-1.5 min-h-[40px] w-10 sm:w-auto sm:min-w-[40px] px-0 sm:px-3 border text-xs font-semibold whitespace-nowrap shrink-0"
             style={{
-              backgroundColor: 'var(--tv-surface)',
-              borderColor: 'var(--tv-hairline)',
-              color: 'var(--tv-ink)',
+              backgroundColor: 'var(--tv-espresso-card)',
+              borderColor: 'var(--tv-espresso-border)',
+              color: 'var(--tv-espresso-ink)',
             }}
           >
-            <Search className="w-4 h-4 shrink-0" style={{ color: 'var(--tv-accent-ink)' }} strokeWidth={1.85} aria-hidden="true" />
+            <Search className="w-4 h-4 shrink-0" style={{ color: 'var(--tv-espresso-muted)' }} strokeWidth={2} aria-hidden="true" />
             <span className="hidden xl:inline">{t.searchTriggerLabel}</span>
             <kbd
               className="tv-mono hidden xl:inline-block px-1.5 py-0.5 text-[11px] rounded border"
               style={{
-                backgroundColor: 'var(--tv-surface-lift)',
-                borderColor: 'var(--tv-hairline)',
-                color: 'var(--tv-ink-muted)',
+                backgroundColor: 'var(--tv-espresso-box)',
+                borderColor: 'var(--tv-espresso-border)',
+                color: 'var(--tv-espresso-muted)',
               }}
               dir="ltr"
             >
@@ -624,183 +633,14 @@ export const Header: React.FC<HeaderProps> = ({
             }}
             aria-label={lang === 'ur' ? 'کی بورڈ شارٹ کٹس' : 'Keyboard Shortcuts'}
             title={lang === 'ur' ? 'کی بورڈ شارٹ کٹس (?)' : 'Keyboard Shortcuts (?)'}
-            className="tv-control inline-flex items-center justify-center min-h-[40px] w-9 min-w-[40px] border text-xs font-bold transition-colors hover:border-[var(--tv-accent)]"
+            className="tv-control tv-shortcut-chip inline-flex items-center justify-center min-h-[40px] w-10 min-w-[40px] border text-xs font-bold"
             style={{
-              backgroundColor: 'var(--tv-surface)',
-              borderColor: 'var(--tv-hairline)',
-              color: 'var(--tv-ink)',
+              backgroundColor: 'var(--tv-espresso-card)',
+              borderColor: 'var(--tv-espresso-border)',
+              color: 'var(--tv-espresso-ink)',
             }}
           >
             ?
-          </button>
-
-          {/* Compact Swatch Popover Theme Switcher (preserved strictly per §0) */}
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => {
-                setThemeMenuOpen((prev) => !prev);
-                setToolsMenuOpen(false);
-                setCategoriesOpen(false);
-                setLangMenuOpen(false);
-              }}
-              aria-expanded={themeMenuOpen}
-              aria-haspopup="true"
-              aria-label={t.switchThemeAria}
-              className="tv-control inline-flex items-center justify-center gap-2 min-h-[40px] w-9 sm:w-auto sm:min-w-[40px] px-0 sm:px-2.5 lg:px-3 border text-xs font-semibold whitespace-nowrap shrink-0 transition-colors"
-              style={{
-                backgroundColor: themeMenuOpen ? 'var(--tv-surface-lift)' : 'var(--tv-surface)',
-                borderColor: themeMenuOpen ? 'var(--tv-accent)' : 'var(--tv-hairline)',
-                color: 'var(--tv-ink)',
-              }}
-            >
-              <Palette className="w-4 h-4 shrink-0 sm:hidden" style={{ color: 'var(--tv-accent-ink)' }} strokeWidth={1.85} aria-hidden="true" />
-              <span
-                className="hidden sm:inline-flex items-center -space-x-1 shrink-0"
-                aria-hidden="true"
-              >
-                <span
-                  className="w-3 h-3 rounded-full border"
-                  style={{ backgroundColor: activeThemeOption.swatches[1], borderColor: 'var(--tv-hairline-strong)' }}
-                />
-                <span
-                  className="w-3 h-3 rounded-full border"
-                  style={{ backgroundColor: activeThemeOption.swatches[3], borderColor: 'var(--tv-hairline-strong)' }}
-                />
-              </span>
-              <span className="hidden lg:inline">{activeThemeOption.name[lang]}</span>
-              <ChevronDown
-                className={`hidden sm:inline w-3.5 h-3.5 transition-transform ${themeMenuOpen ? 'rotate-180' : ''}`}
-                style={{ color: 'var(--tv-ink-muted)' }}
-                strokeWidth={1.75}
-                aria-hidden="true"
-              />
-            </button>
-
-            {themeMenuOpen && (
-              <div
-                className="fixed inset-x-3 top-[68px] sm:inset-x-auto sm:absolute sm:end-0 sm:top-[calc(100%+10px)] sm:w-64 tv-stage p-3 z-50 border space-y-2.5"
-                style={{
-                  backgroundColor: 'var(--tv-surface)',
-                  borderColor: 'var(--tv-hairline-strong)',
-                  boxShadow: 'var(--tv-shadow-lift)',
-                }}
-                role="menu"
-                aria-label={t.themesLabel}
-              >
-                <div className="flex items-center justify-between gap-2 px-1">
-                  <span className="text-xs font-bold" style={{ color: 'var(--tv-ink)' }}>
-                    {lang === 'ur' ? 'تھیم اور موڈ' : 'Theme'}
-                  </span>
-                  <div
-                    className="inline-flex items-center p-0.5 rounded-lg border"
-                    style={{
-                      backgroundColor: 'var(--tv-ground)',
-                      borderColor: 'var(--tv-hairline)',
-                    }}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (theme !== 'light') onToggleTheme();
-                      }}
-                      aria-pressed={theme === 'light'}
-                      className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold transition-colors"
-                      style={{
-                        backgroundColor: theme === 'light' ? 'var(--tv-primary)' : 'transparent',
-                        color: theme === 'light' ? 'var(--tv-primary-contrast)' : 'var(--tv-ink-muted)',
-                      }}
-                    >
-                      <Sun className="w-3 h-3" strokeWidth={2} aria-hidden="true" />
-                      <span>{t.themeLight}</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (theme !== 'dark') onToggleTheme();
-                      }}
-                      aria-pressed={theme === 'dark'}
-                      className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold transition-colors"
-                      style={{
-                        backgroundColor: theme === 'dark' ? 'var(--tv-primary)' : 'transparent',
-                        color: theme === 'dark' ? 'var(--tv-primary-contrast)' : 'var(--tv-ink-muted)',
-                      }}
-                    >
-                      <Moon className="w-3 h-3" strokeWidth={2} aria-hidden="true" />
-                      <span>{t.themeDark}</span>
-                    </button>
-                  </div>
-                </div>
-
-                <div className="space-y-1.5">
-                  {THEME_OPTIONS.map((opt) => {
-                    const selected = opt.id === palette;
-                    return (
-                      <button
-                        key={opt.id}
-                        type="button"
-                        role="menuitemradio"
-                        aria-checked={selected}
-                        onClick={() => {
-                          onSelectPalette(opt.id);
-                          setThemeMenuOpen(false);
-                        }}
-                        className="tv-control w-full text-start p-2.5 border space-y-2 transition-colors hover:border-[var(--tv-accent)]"
-                        style={{
-                          backgroundColor: selected ? 'var(--tv-surface-lift)' : 'var(--tv-ground)',
-                          borderColor: selected ? 'var(--tv-accent)' : 'var(--tv-hairline)',
-                          color: 'var(--tv-ink)',
-                        }}
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-bold">{opt.name[lang]}</span>
-                          {selected && (
-                            <Check
-                              className="w-4 h-4 shrink-0"
-                              style={{ color: 'var(--tv-accent-ink)' }}
-                              strokeWidth={2.25}
-                              aria-hidden="true"
-                            />
-                          )}
-                        </div>
-                        <div className="grid grid-cols-6 gap-1 h-3 rounded overflow-hidden" aria-hidden="true">
-                          {opt.swatches.map((hex, i) => (
-                            <span
-                              key={i}
-                              className="h-full w-full rounded-[3px] border"
-                              style={{
-                                backgroundColor: hex,
-                                borderColor: 'rgba(128, 128, 128, 0.22)',
-                              }}
-                            />
-                          ))}
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* 1-Click Light / Dark Mode Toggle */}
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            aria-label={t.switchPolarityAria}
-            title={theme === 'light' ? t.themeDark : t.themeLight}
-            className="tv-control inline-flex items-center justify-center min-h-[40px] w-9 sm:w-auto sm:min-w-[40px] px-0 sm:px-2.5 border text-xs font-semibold whitespace-nowrap shrink-0 transition-colors"
-            style={{
-              backgroundColor: 'var(--tv-surface)',
-              borderColor: 'var(--tv-hairline)',
-              color: 'var(--tv-ink)',
-            }}
-          >
-            {theme === 'light' ? (
-              <Moon className="w-4 h-4 shrink-0" style={{ color: 'var(--tv-accent-ink)' }} strokeWidth={1.85} aria-hidden="true" />
-            ) : (
-              <Sun className="w-4 h-4 shrink-0" style={{ color: 'var(--tv-accent-ink)' }} strokeWidth={1.85} aria-hidden="true" />
-            )}
           </button>
 
           {/* Languages Menu */}
@@ -811,19 +651,18 @@ export const Header: React.FC<HeaderProps> = ({
                 setLangMenuOpen((prev) => !prev);
                 setToolsMenuOpen(false);
                 setCategoriesOpen(false);
-                setThemeMenuOpen(false);
               }}
               aria-expanded={langMenuOpen}
               aria-haspopup="true"
               aria-label={t.switchLangAria}
-              className="tv-control inline-flex items-center justify-center gap-1.5 min-h-[40px] w-9 sm:w-auto sm:min-w-[40px] px-0 sm:px-2.5 lg:px-3 border text-xs font-semibold whitespace-nowrap shrink-0 transition-colors"
+              className="tv-control tv-shortcut-chip inline-flex items-center justify-center gap-1.5 min-h-[40px] w-10 sm:w-auto sm:min-w-[40px] px-0 sm:px-3 border text-xs font-semibold whitespace-nowrap shrink-0"
               style={{
-                backgroundColor: langMenuOpen ? 'var(--tv-surface-lift)' : 'var(--tv-surface)',
-                borderColor: langMenuOpen ? 'var(--tv-accent)' : 'var(--tv-hairline)',
-                color: 'var(--tv-ink)',
+                backgroundColor: langMenuOpen ? 'var(--tv-espresso-box)' : 'var(--tv-espresso-card)',
+                borderColor: 'var(--tv-espresso-border)',
+                color: 'var(--tv-espresso-ink)',
               }}
             >
-              <Globe className="w-4 h-4 shrink-0" style={{ color: 'var(--tv-accent-ink)' }} strokeWidth={1.85} aria-hidden="true" />
+              <Globe className="w-4 h-4 shrink-0" style={{ color: 'var(--tv-espresso-muted)' }} strokeWidth={2} aria-hidden="true" />
               <span className="hidden sm:inline">{t.langName}</span>
             </button>
 
@@ -913,22 +752,21 @@ export const Header: React.FC<HeaderProps> = ({
               setMobileOpen((prev) => !prev);
               setToolsMenuOpen(false);
               setCategoriesOpen(false);
-              setThemeMenuOpen(false);
               setLangMenuOpen(false);
             }}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="tv-control md:hidden inline-flex items-center justify-center min-h-[40px] w-9 border shrink-0"
+            className="tv-control tv-shortcut-chip md:hidden inline-flex items-center justify-center min-h-[40px] w-10 border shrink-0"
             style={{
-              backgroundColor: 'var(--tv-surface)',
-              borderColor: 'var(--tv-hairline)',
-              color: 'var(--tv-ink)',
+              backgroundColor: mobileOpen ? 'var(--tv-espresso-box)' : 'var(--tv-espresso-card)',
+              borderColor: 'var(--tv-espresso-border)',
+              color: 'var(--tv-espresso-ink)',
             }}
           >
             {mobileOpen ? (
-              <X className="w-4 h-4" strokeWidth={1.85} aria-hidden="true" />
+              <X className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
             ) : (
-              <Menu className="w-4 h-4" strokeWidth={1.85} aria-hidden="true" />
+              <Menu className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
             )}
           </button>
         </div>
@@ -937,14 +775,14 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Thin Scroll Progress Bar directly under header */}
       <div
         className="h-[2.5px] w-full overflow-hidden"
-        style={{ backgroundColor: 'var(--tv-hairline)' }}
+        style={{ backgroundColor: 'rgba(110, 71, 51, 0.14)' }}
         aria-hidden="true"
       >
         <div
           ref={progressBarRef}
           className="h-full w-full"
           style={{
-            backgroundColor: 'var(--tv-accent)',
+            backgroundColor: 'var(--tv-heading-ink)',
             transformOrigin: lang === 'ur' ? 'right center' : 'left center',
             transform: 'scaleX(0)',
           }}

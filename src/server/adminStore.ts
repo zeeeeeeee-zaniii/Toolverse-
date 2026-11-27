@@ -186,6 +186,33 @@ const categories: AdminCategory[] = [
     sortOrder: 15,
     isActive: true,
   },
+  {
+    id: 'cat-speed',
+    slug: 'speed',
+    nameEn: 'Speed Converters',
+    nameUr: 'رفتار اور پیس کنورٹرز',
+    descriptionEn: 'Exact data-driven speed and reciprocal running pace converters across m/s, km/h, mph, ft/s, knots, Mach, speed of light, min/km, min/mile & cm/s.',
+    sortOrder: 16,
+    isActive: true,
+  },
+  {
+    id: 'cat-power',
+    slug: 'power',
+    nameEn: 'Power Converters',
+    nameUr: 'پاور (طاقت) کنورٹرز',
+    descriptionEn: 'Exact data-driven Watt, Kilowatt, Megawatt, Imperial Horsepower, Metric Horsepower (PS), BTU/h, cal/s, erg/s, ft·lb/s, and Ton of Refrigeration converters.',
+    sortOrder: 17,
+    isActive: true,
+  },
+  {
+    id: 'cat-area',
+    slug: 'area',
+    nameEn: 'Area Converters',
+    nameUr: 'رقبہ کنورٹرز',
+    descriptionEn: 'Exact data-driven Square Meter, Square Kilometer, Square Centimeter, Square Millimeter, Square Mile, Square Yard, Square Foot, Square Inch, Acre, and Hectare converters.',
+    sortOrder: 18,
+    isActive: true,
+  },
 ];
 
 function isEngineCategoryId(categoryId: string): boolean {
@@ -199,7 +226,10 @@ function isEngineCategoryId(categoryId: string): boolean {
     categoryId === 'cat-pressure' ||
     categoryId === 'cat-mass-weight' ||
     categoryId === 'cat-energy' ||
-    categoryId === 'cat-data-storage'
+    categoryId === 'cat-data-storage' ||
+    categoryId === 'cat-speed' ||
+    categoryId === 'cat-power' ||
+    categoryId === 'cat-area'
   );
 }
 
@@ -2058,7 +2088,13 @@ export async function registerEngineToolsIntoStore(): Promise<number> {
                         ? 'Energy Pairs'
                         : def.categorySlug === 'data-storage'
                           ? 'Data Storage Pairs'
-                          : 'Length Pairs',
+                          : def.categorySlug === 'speed'
+                            ? 'Speed Pairs'
+                            : def.categorySlug === 'power'
+                              ? 'Power Pairs'
+                              : def.categorySlug === 'area'
+                                ? 'Area Pairs'
+                                : 'Length Pairs',
       status: 'published',
       processingMode: 'browser',
       publishedAt: isoAtOffset(-1),
@@ -2141,6 +2177,9 @@ export function getAdminProgressSummary(): AdminProgressSummary {
     'cat-mass-weight': 132,
     'cat-energy': 132,
     'cat-data-storage': 132,
+    'cat-speed': 90,
+    'cat-power': 90,
+    'cat-area': 90,
   };
 
   const categoriesProgress: CategoryProgressItem[] = getCategories().map((cat) => {

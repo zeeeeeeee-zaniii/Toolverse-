@@ -167,7 +167,7 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
           <p className="tv-smallcaps text-xs" style={{ color: 'var(--tv-gold-ink)' }}>
             {lang === 'ur' ? 'ادارتی جائزہ' : 'Editorial review'}
           </p>
-          <h1 className="tv-display text-3xl sm:text-4xl" style={{ color: 'var(--tv-ink)' }}>
+          <h1 className="tv-display text-3xl sm:text-4xl" style={{ color: 'var(--tv-heading-ink)' }}>
             {toolTitle}
           </h1>
           <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
@@ -277,7 +277,7 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
                 </>
               )}
             </div>
-            <h1 className="tv-display text-3xl sm:text-4xl text-balance" style={{ color: 'var(--tv-ink)' }}>
+            <h1 className="tv-display text-3xl sm:text-4xl text-balance" style={{ color: 'var(--tv-heading-ink)' }}>
               {toolTitle}
             </h1>
             <p className="text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
@@ -530,7 +530,7 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
           </div>
 
           <div className="tv-card p-5 space-y-3">
-            <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
+            <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-heading-ink)' }}>
               {t.topWordsTitle}
             </h2>
             {metrics.topWords.length > 0 ? (
@@ -560,7 +560,7 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
         <div className="lg:col-span-7 space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="tv-card p-5 space-y-2">
-              <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
+              <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-heading-ink)' }}>
                 {t.limitsTitle}
               </h2>
               <p className="text-xs leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
@@ -568,7 +568,7 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
               </p>
             </div>
             <div className="tv-card p-5 space-y-2">
-              <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
+              <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-heading-ink)' }}>
                 {t.privacyBoxTitle}
               </h2>
               <p className="text-xs leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
@@ -624,7 +624,7 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
           <div className="tv-card p-5 space-y-3">
             <div className="flex items-center gap-2">
               <AlertTriangle className="w-4 h-4 shrink-0" style={{ color: 'var(--tv-alarm)' }} strokeWidth={1.75} aria-hidden="true" />
-              <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
+              <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-heading-ink)' }}>
                 {t.reportErrorTitle}
               </h2>
             </div>
