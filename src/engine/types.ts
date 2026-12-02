@@ -1,6 +1,6 @@
-import type { Lang, ToolFilterGroup } from '../data/benchData.ts';
+import type { Lang, LocalizedText, ToolFilterGroup } from '../data/benchData.ts';
 
-export type ToolLayoutKind = 'unit-converter' | 'color-converter' | 'standard-io';
+export type ToolLayoutKind = 'unit-converter' | 'color-converter' | 'format-converter' | 'standard-io';
 
 export type ValidationSuccess<T> = {
   success: true;
@@ -158,7 +158,7 @@ export const tv = {
 export interface SchemaFieldDescriptor {
   name: string;
   kind: 'number' | 'unit-select' | 'text';
-  label: Record<Lang, string>;
+  label: LocalizedText;
   defaultValue: string | number;
   unitTableId?: string;
 }
@@ -185,11 +185,11 @@ export type ToolResult<TOutput> =
     };
 
 export interface EngineToolMetadata {
-  title: Record<Lang, string>;
-  summary: Record<Lang, string>;
-  seoTitle: Record<Lang, string>;
-  seoDescription: Record<Lang, string>;
-  categoryName: Record<Lang, string>;
+  title: LocalizedText;
+  summary: LocalizedText;
+  seoTitle: LocalizedText;
+  seoDescription: LocalizedText;
+  categoryName: LocalizedText;
   keywords: string[];
   formats: string[];
   unitTableId?: string;

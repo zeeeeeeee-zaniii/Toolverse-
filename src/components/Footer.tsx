@@ -1,6 +1,7 @@
 import React from 'react';
 import { Globe } from 'lucide-react';
 import {
+  PLANNED_LANGUAGES,
   UI_COPY,
   type Lang,
   type PageView,
@@ -9,15 +10,18 @@ import {
 interface FooterProps {
   lang: Lang;
   onToggleLang: () => void;
+  onSetLang?: (nextLang: Lang) => void;
   onNavigate: (view: PageView, sectionId?: string) => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
   lang,
   onToggleLang,
+  onSetLang,
   onNavigate,
 }) => {
   const t = UI_COPY[lang];
+  const activeLanguages = PLANNED_LANGUAGES.filter((l) => l.status === 'live' || l.status === 'draft');
 
   return (
     <footer
@@ -117,22 +121,42 @@ export const Footer: React.FC<FooterProps> = ({
 
           <div className="md:col-span-4 space-y-3">
             <div className="tv-smallcaps text-xs" style={{ color: 'var(--tv-gold-ink)' }}>
-              {lang === 'ur' ? 'زبان' : 'Language'}
+              {t.langMenuSummary}
             </div>
             <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={onToggleLang}
-                className="tv-control min-h-[44px] px-3.5 border text-xs font-semibold inline-flex items-center gap-2 transition-colors hover:border-[var(--tv-accent)]"
-                style={{
-                  borderColor: 'var(--tv-hairline)',
-                  backgroundColor: 'var(--tv-surface-lift)',
-                  color: 'var(--tv-ink)',
-                }}
-              >
-                <Globe className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} strokeWidth={1.75} aria-hidden="true" />
-                <span>{t.otherLangName}</span>
-              </button>
+              {activeLanguages.map((item) => {
+                const isActive = lang === item.code;
+                return (
+                  <button
+                    key={item.code}
+                    type="button"
+                    onClick={() => {
+                      if (onSetLang) {
+                        onSetLang(item.code as Lang);
+                      } else {
+                        onToggleLang();
+                      }
+                    }}
+                    className="tv-control min-h-[40px] px-3 border text-xs font-semibold inline-flex items-center gap-1.5 transition-colors hover:border-[var(--tv-accent)]"
+                    style={{
+                      borderColor: isActive ? 'var(--tv-primary)' : 'var(--tv-hairline)',
+                      backgroundColor: isActive ? 'var(--tv-primary)' : 'var(--tv-surface-lift)',
+                      color: isActive ? 'var(--tv-primary-contrast)' : 'var(--tv-ink)',
+                    }}
+                  >
+                    <Globe
+                      className="w-3.5 h-3.5"
+                      style={{ color: isActive ? 'var(--tv-primary-contrast)' : 'var(--tv-gold-ink)' }}
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span dir={item.dir ?? 'ltr'}>{item.endonym}</span>
+                    {item.status === 'draft' && (
+                      <span className="text-[10px] opacity-85">({t.langDraftBadge})</span>
+                    )}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -142,11 +166,7 @@ export const Footer: React.FC<FooterProps> = ({
           style={{ borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink-muted)' }}
         >
           <span>{t.footerColophon}</span>
-          <span>
-            {lang === 'ur'
-              ? '30 زبانوں کا منصوبہ: انگریزی اور اردو فعال · باقی 28 زبانیں جلد'
-              : '30 languages planned: English & اردو live today · 28 marked Soon'}
-          </span>
+          <span>{t.footerLangStatus}</span>
         </div>
       </div>
     </footer>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr" data-tv-palette="slate-blue">
+<html lang="en" dir="ltr" data-tv-palette="omni-obsidian">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Nastaliq+Urdu:wght@400;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Nastaliq+Urdu:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap"
       rel="stylesheet"
     />
     <script>
@@ -80,27 +80,41 @@
         try {
           var root = document.documentElement;
           root.classList.remove('dark');
-          root.setAttribute('data-tv-palette', 'slate-blue');
+          root.setAttribute('data-tv-palette', 'omni-obsidian');
 
           var pathname = window.location.pathname || '/';
           var pathLang =
             pathname === '/ur' || pathname.indexOf('/ur/') === 0
               ? 'ur'
-              : pathname === '/en' || pathname.indexOf('/en/') === 0
-                ? 'en'
-                : null;
+              : pathname === '/hi' || pathname.indexOf('/hi/') === 0
+                ? 'hi'
+                : pathname === '/ar' || pathname.indexOf('/ar/') === 0
+                  ? 'ar'
+                  : pathname === '/en' || pathname.indexOf('/en/') === 0
+                    ? 'en'
+                    : null;
           var params = new URLSearchParams(window.location.search);
           var urlLang = params.get('lang');
           var savedLang = localStorage.getItem('tv-lang');
+          var validLangs = { en: true, ur: true, hi: true, ar: true };
           var lang = pathLang
             ? pathLang
-            : urlLang === 'ur' || urlLang === 'en'
+            : urlLang && validLangs[urlLang]
               ? urlLang
-              : savedLang === 'ur'
-                ? 'ur'
+              : savedLang && validLangs[savedLang]
+                ? savedLang
                 : 'en';
           root.lang = lang;
-          root.dir = lang === 'ur' ? 'rtl' : 'ltr';
+          root.dir = lang === 'ur' || lang === 'ar' ? 'rtl' : 'ltr';
+          if (lang === 'ar' || lang === 'hi') {
+            var robotsMeta = document.querySelector('meta[name="robots"]');
+            if (!robotsMeta) {
+              robotsMeta = document.createElement('meta');
+              robotsMeta.setAttribute('name', 'robots');
+              document.head.appendChild(robotsMeta);
+            }
+            robotsMeta.setAttribute('content', 'noindex, nofollow');
+          }
 
           if (
             'serviceWorker' in navigator &&

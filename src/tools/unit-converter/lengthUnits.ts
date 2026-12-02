@@ -1,28 +1,48 @@
 import type { Lang } from '../../data/benchData.ts';
 import { ANGLE_UNIT_TABLE } from './angleUnits.ts';
 import { AREA_UNIT_TABLE } from './areaUnits.ts';
+import { CURRENCY_UNIT_TABLE } from './currencyUnits.ts';
 import { DATA_STORAGE_UNIT_TABLE } from './dataStorageUnits.ts';
 import { DATA_TRANSFER_UNIT_TABLE } from './dataTransferUnits.ts';
+import { UNIT_CONVERSION_DENSITY_UNIT_TABLE } from './densityUnits.ts';
+import { UNIT_CONVERSION_FLOW_RATE_UNIT_TABLE } from './flowRateUnits.ts';
+import { ELECTRIC_CURRENT_UNIT_TABLE } from './electricCurrentUnits.ts';
 import { ENERGY_UNIT_TABLE } from './energyUnits.ts';
+import { UNIT_CONVERSION_FORCE_UNIT_TABLE } from './forceUnits.ts';
+import { UNIT_CONVERSION_FREQUENCY_UNIT_TABLE } from './frequencyUnits.ts';
+import { LUMINANCE_UNIT_TABLE } from './luminanceUnits.ts';
 import { MASS_WEIGHT_UNIT_TABLE } from './massWeightUnits.ts';
+import { PAPER_SIZE_UNIT_TABLE } from './paperSizeUnits.ts';
 import { POWER_UNIT_TABLE } from './powerUnits.ts';
 import { PRESSURE_UNIT_TABLE } from './pressureUnits.ts';
 import { SPEED_UNIT_TABLE } from './speedUnits.ts';
+import { UNIT_CONVERSION_TEMPERATURE_UNIT_TABLE } from './temperatureUnits.ts';
 import { TIME_UNIT_TABLE } from './timeUnits.ts';
+import { TIME_ZONE_UNIT_TABLE } from './timeZoneUnits.ts';
+import { TORQUE_UNIT_TABLE } from './torqueUnits.ts';
+import { UNIT_CONVERSION_TORQUE_UNIT_TABLE } from './unitConversionTorqueUnits.ts';
 import { VOLUME_UNIT_TABLE } from './volumeUnits.ts';
 
 export interface UnitTableEntry {
   id: string;
   slugPart: string;
   symbol: string;
-  name: Record<Lang, string>;
-  pluralName: Record<Lang, string>;
+  name: Record<'en' | 'ur', string> & Partial<Record<Lang, string>>;
+  pluralName: Record<'en' | 'ur', string> & Partial<Record<Lang, string>>;
   /** Exact multiplier converting 1 of this unit into the table's base unit (metre for length). */
   factorToBase: number;
-  /** Optional affine offset for temperature-style units. */
+  /** Optional affine offset for linear-offset units. */
   offset?: number;
+  /** Optional formula-mode transform converting value -> base unit (e.g., toCelsius). */
+  toBase?: (value: number) => number;
+  /** Optional formula-mode transform converting base unit -> value (e.g., fromCelsius). */
+  fromBase?: (baseValue: number) => number;
   /** Optional reciprocal numerator for pace units (base speed v = paceNumerator / value; pace = paceNumerator / v). */
   paceNumerator?: number;
+  /** Optional IANA time zone identifier for DST-aware time zone conversion tables. */
+  timeZone?: string;
+  /** Optional bilingual zone/DST convention notes. */
+  zoneNotes?: Record<'en' | 'ur', string> & Partial<Record<Lang, string>>;
   aliases: string[];
 }
 
@@ -30,7 +50,7 @@ export interface UnitTableDefinition {
   id: string;
   categorySlug: string;
   baseUnitId: string;
-  title: Record<Lang, string>;
+  title: Record<'en' | 'ur', string> & Partial<Record<Lang, string>>;
   units: readonly UnitTableEntry[];
 }
 
@@ -166,6 +186,7 @@ export const UNIT_TABLES: Record<string, UnitTableDefinition> = {
   'data-transfer': DATA_TRANSFER_UNIT_TABLE,
   angle: ANGLE_UNIT_TABLE,
   time: TIME_UNIT_TABLE,
+  'time-zone': TIME_ZONE_UNIT_TABLE,
   pressure: PRESSURE_UNIT_TABLE,
   'mass-weight': MASS_WEIGHT_UNIT_TABLE,
   energy: ENERGY_UNIT_TABLE,
@@ -173,13 +194,24 @@ export const UNIT_TABLES: Record<string, UnitTableDefinition> = {
   speed: SPEED_UNIT_TABLE,
   power: POWER_UNIT_TABLE,
   area: AREA_UNIT_TABLE,
+  torque: TORQUE_UNIT_TABLE,
+  'unit-conversion-torque': UNIT_CONVERSION_TORQUE_UNIT_TABLE,
+  luminance: LUMINANCE_UNIT_TABLE,
+  currency: CURRENCY_UNIT_TABLE,
+  'unit-conversion-paper-size': PAPER_SIZE_UNIT_TABLE,
+  'electric-current': ELECTRIC_CURRENT_UNIT_TABLE,
+  'unit-conversion-frequency': UNIT_CONVERSION_FREQUENCY_UNIT_TABLE,
+  'unit-conversion-temperature': UNIT_CONVERSION_TEMPERATURE_UNIT_TABLE,
+  'unit-conversion-force': UNIT_CONVERSION_FORCE_UNIT_TABLE,
+  'unit-conversion-density': UNIT_CONVERSION_DENSITY_UNIT_TABLE,
+  'unit-conversion-flow-rate': UNIT_CONVERSION_FLOW_RATE_UNIT_TABLE,
 };
 
-export function formatConvertedNumber(value: number): string {
+export function formatConvertedNumber(value: number, significantDigits = 13): string {
   if (!Number.isFinite(value)) return '0';
   if (Object.is(value, -0) || value === 0) return '0';
 
-  const cleaned = Number(value.toPrecision(13));
+  const cleaned = Number(value.toPrecision(significantDigits));
   const abs = Math.abs(cleaned);
   if ((abs > 0 && abs < 1e-6) || abs >= 1e12) {
     return cleaned.toExponential(6).replace(/(\.\d*?[1-9])0+e/, '$1e').replace(/\.0+e/, 'e');
@@ -192,6 +224,12 @@ export function convertUnitValue(
   from: UnitTableEntry,
   to: UnitTableEntry,
 ): number {
+  if (from.toBase && to.fromBase) {
+    if (from.id === to.id) return value;
+    if (!Number.isFinite(value)) return Number.NaN;
+    const baseValue = from.toBase(value);
+    return to.fromBase(baseValue);
+  }
   if (from.paceNumerator !== undefined || to.paceNumerator !== undefined) {
     if (from.id === to.id) return value;
     if (!Number.isFinite(value) || value <= 0) {

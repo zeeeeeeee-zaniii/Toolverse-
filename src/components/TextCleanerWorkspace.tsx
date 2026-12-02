@@ -9,7 +9,7 @@ import {
   FileText,
   Trash2,
 } from 'lucide-react';
-import { UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
+import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
 import { TrustGauge } from './TrustGauge';
 
 interface TextCleanerWorkspaceProps {
@@ -37,8 +37,8 @@ export const TextCleanerWorkspace: React.FC<TextCleanerWorkspaceProps> = ({
   const [stripPunctuation, setStripPunctuation] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const toolTitle = tool.title[lang] || (lang === 'ur' ? 'متن صاف کرنے والا اور اضافی فاصلے ہٹانے والا' : 'Text Cleaner & Whitespace Remover');
-  const toolSummary = tool.summary[lang] || tool.summary.en;
+  const toolTitle = loc(tool.title, lang) || (lang === 'ur' ? 'متن صاف کرنے والا اور اضافی فاصلے ہٹانے والا' : 'Text Cleaner & Whitespace Remover');
+  const toolSummary = loc(tool.summary, lang);
 
   const cleanedText = useMemo(() => {
     let s = text;
@@ -124,7 +124,7 @@ export const TextCleanerWorkspace: React.FC<TextCleanerWorkspaceProps> = ({
               }}
             >
               <ArrowLeft
-                className={`w-4 h-4 ${lang === 'ur' ? 'rotate-180' : ''}`}
+                className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''}`}
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
@@ -151,7 +151,7 @@ export const TextCleanerWorkspace: React.FC<TextCleanerWorkspaceProps> = ({
             }}
           >
             <ArrowLeft
-              className={`w-4 h-4 ${lang === 'ur' ? 'rotate-180' : ''}`}
+              className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''}`}
               style={{ color: 'var(--tv-gold-ink)' }}
               strokeWidth={1.5}
               aria-hidden="true"

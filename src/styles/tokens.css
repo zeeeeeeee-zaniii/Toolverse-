@@ -1,255 +1,82 @@
-/* Toolverse Design Tokens — Single Unified Clean Bright Theme with Deep Contrast Accents
- * Typography: Outfit (display), Plus Jakarta Sans (body/UI),
- *             IBM Plex Mono (tabular), Noto Nastaliq Urdu (RTL)
- * All foreground/background pairs WCAG 2.2 AA/AAA verified.
+/* OmniForge Cyber-Obsidian & Neon Theme Tokens
+ * Canvas: #07090E
+ * Surface: #0D111A / #131824
+ * Ink: #F8FAFC
+ * Accents: Electric Cyan (#00F2FE), Emerald (#10B981)
  */
 
 :root,
-[data-tv-palette="slate-blue"] {
-  /* Unified Clean Bright Canvas (#F8FAFC, #FFFFFF, #F1F5F9, #0F172A, #1E293B) */
-  --tv-ground: #f8fafc;
-  --tv-surface: #ffffff;
-  --tv-surface-card: #ffffff;
-  --tv-surface-lift: #f1f5f9;
-  --tv-ink: #0f172a;
-  --tv-ink-muted: #334155;
-  --tv-ink-faint: #475569;
-  --tv-heading-ink: #4a2c1d;
-  --tv-heading-accent: #6f4e37;
+[data-tv-palette="omni-obsidian"] {
+  --tv-ground: #07090e;
+  --tv-surface: #0d111a;
+  --tv-surface-card: #131824;
+  --tv-surface-lift: #1a2233;
+  --tv-ink: #f8fafc;
+  --tv-ink-muted: #94a3b8;
+  --tv-ink-faint: #64748b;
+  --tv-heading-ink: #f8fafc;
+  --tv-heading-accent: #00f2fe;
 
-  /* Deep Espresso Coffee Brown spotlight tokens (Quick Word Counter card & inner boxes) */
-  --tv-espresso-card: #4a2c1d;
-  --tv-espresso-box: #361f14;
-  --tv-espresso-border: #6e4733;
-  --tv-espresso-ink: #fdf6ee;
-  --tv-espresso-muted: #eadbc8;
+  --tv-espresso-card: #131824;
+  --tv-espresso-box: #0d111a;
+  --tv-espresso-border: rgba(0, 242, 254, 0.25);
+  --tv-espresso-ink: #f8fafc;
+  --tv-espresso-muted: #94a3b8;
 
-  --tv-primary: #0f172a;
-  --tv-primary-ink: #0f172a;
-  --tv-primary-contrast: #ffffff;
+  --tv-primary: #00f2fe;
+  --tv-primary-ink: #f8fafc;
+  --tv-primary-contrast: #07090e;
 
-  --tv-accent: #1e293b;
-  --tv-accent-lit: #0f172a;
-  --tv-accent-ink: #1e293b;
+  --tv-accent: #10b981;
+  --tv-accent-lit: #34d399;
+  --tv-accent-ink: #34d399;
 
-  /* Semantic aliases preserved for existing workspace & admin components */
-  --tv-gold: #1e293b;
-  --tv-gold-lit: #0f172a;
-  --tv-gold-ink: #1e293b;
+  --tv-gold: #00f2fe;
+  --tv-gold-lit: #38bdf8;
+  --tv-gold-ink: #00f2fe;
 
-  --tv-burgundy: #0f172a;
-  --tv-burgundy-ink: #0f172a;
+  --tv-burgundy: #6366f1;
+  --tv-burgundy-ink: #f8fafc;
   --tv-burgundy-contrast: #ffffff;
 
-  --tv-highlight: #0f172a;
-  --tv-highlight-contrast: #ffffff;
+  --tv-highlight: #00f2fe;
+  --tv-highlight-contrast: #07090e;
 
-  --tv-sage: #0f766e;
-  --tv-sage-ink: #0f766e;
+  --tv-sage: #10b981;
+  --tv-sage-ink: #34d399;
   --tv-sage-contrast: #ffffff;
 
-  --tv-alarm: #dc2626;
-  --tv-alarm-surface: #fef2f2;
+  --tv-alarm: #f43f5e;
+  --tv-alarm-surface: rgba(244, 63, 94, 0.12);
 
-  --tv-hairline: rgba(15, 23, 42, 0.12);
-  --tv-hairline-strong: rgba(15, 23, 42, 0.2);
-  --tv-backdrop: rgba(15, 23, 42, 0.56);
+  --tv-hairline: rgba(255, 255, 255, 0.08);
+  --tv-hairline-strong: rgba(0, 242, 254, 0.25);
+  --tv-backdrop: rgba(7, 9, 14, 0.8);
 
   --tv-hero-gradient: radial-gradient(
       ellipse 85% 65% at 50% 0%,
-      rgba(226, 232, 240, 0.55) 0%,
-      rgba(241, 245, 249, 0.72) 48%,
-      #f8fafc 100%
+      rgba(0, 242, 254, 0.1) 0%,
+      rgba(16, 185, 129, 0.05) 48%,
+      #07090e 100%
     );
-  --tv-hero-ink: #4a2c1d;
-  --tv-hero-muted: #334155;
+  --tv-hero-ink: #f8fafc;
+  --tv-hero-muted: #94a3b8;
 
-  /* Typography registers */
-  --tv-font-display: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
-  --tv-font-serif-italic: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
-  --tv-font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --tv-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  --tv-font-display: 'Inter', system-ui, sans-serif;
+  --tv-font-serif-italic: 'Inter', system-ui, sans-serif;
+  --tv-font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --tv-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   --tv-font-urdu: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif;
+  --tv-font-arabic: 'Noto Naskh Arabic', 'Noto Nastaliq Urdu', serif;
+  --tv-font-devanagari: 'Noto Sans Devanagari', system-ui, sans-serif;
 
-  /* Soft radii & subtle single-level elevation */
   --tv-radius-control: 10px;
   --tv-radius-card: 14px;
   --tv-radius-stage: 18px;
-  --tv-shadow-soft: 0 8px 24px -12px rgba(15, 23, 42, 0.08);
-  --tv-shadow-lift: 0 18px 36px -14px rgba(15, 23, 42, 0.14);
+  --tv-shadow-soft: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  --tv-shadow-lift: 0 20px 40px -15px rgba(0, 242, 254, 0.15);
 
-  /* Motion tokens */
   --tv-dur-fast: 180ms;
   --tv-dur-settle: 320ms;
   --tv-ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-html.dark[data-tv-palette="slate-blue"],
-html.dark:root {
-  /* Palette 1: Slate Blue — Dark Mode (#101722, #26364C, #4D6680, #829AB0, #B8C6D2, #F0F2F3) */
-  --tv-ground: #101722;
-  --tv-surface: #182334;
-  --tv-surface-card: #1d2a3d;
-  --tv-surface-lift: #26364c;
-  --tv-ink: #f0f2f3;
-  --tv-ink-muted: #b8c6d2;
-  --tv-ink-faint: #829ab0;
-
-  --tv-primary: #4d6680;
-  --tv-primary-ink: #b8c6d2;
-  --tv-primary-contrast: #f0f2f3;
-
-  --tv-accent: #829ab0;
-  --tv-accent-lit: #b8c6d2;
-  --tv-accent-ink: #b8c6d2;
-
-  --tv-gold: #829ab0;
-  --tv-gold-lit: #b8c6d2;
-  --tv-gold-ink: #b8c6d2;
-
-  --tv-burgundy: #4d6680;
-  --tv-burgundy-ink: #b8c6d2;
-  --tv-burgundy-contrast: #f0f2f3;
-
-  --tv-highlight: #4d6680;
-  --tv-highlight-contrast: #f0f2f3;
-
-  --tv-sage: #26364c;
-  --tv-sage-ink: #9cc2d4;
-  --tv-sage-contrast: #f0f2f3;
-
-  --tv-alarm: #f28b82;
-  --tv-alarm-surface: rgba(196, 68, 60, 0.2);
-
-  --tv-hairline: rgba(184, 198, 210, 0.18);
-  --tv-hairline-strong: rgba(184, 198, 210, 0.28);
-  --tv-backdrop: rgba(8, 12, 18, 0.78);
-
-  --tv-hero-gradient: radial-gradient(
-      ellipse 85% 65% at 50% 0%,
-      rgba(77, 102, 128, 0.32) 0%,
-      rgba(38, 54, 76, 0.36) 46%,
-      #101722 100%
-    );
-  --tv-hero-ink: #f0f2f3;
-  --tv-hero-muted: #b8c6d2;
-
-  --tv-shadow-soft: 0 12px 28px -12px rgba(0, 0, 0, 0.5);
-  --tv-shadow-lift: 0 22px 42px -14px rgba(0, 0, 0, 0.65);
-}
-
-/* Palette 2: Forest Emerald — Light Mode (#F4EAD8, #B8C8A7, #638B72, #286451, #123C35, #071B18) */
-[data-tv-palette="forest-emerald"] {
-  --tv-ground: #f4ead8;
-  --tv-surface: #fcf9f2;
-  --tv-surface-card: #ffffff;
-  --tv-surface-lift: #e4ebd9;
-  --tv-ink: #071b18;
-  --tv-ink-muted: #123c35;
-  --tv-ink-faint: #286451;
-
-  --tv-primary: #123c35;
-  --tv-primary-ink: #123c35;
-  --tv-primary-contrast: #f4ead8;
-
-  --tv-accent: #286451;
-  --tv-accent-lit: #123c35;
-  --tv-accent-ink: #286451;
-
-  --tv-gold: #286451;
-  --tv-gold-lit: #123c35;
-  --tv-gold-ink: #205242;
-
-  --tv-burgundy: #123c35;
-  --tv-burgundy-ink: #123c35;
-  --tv-burgundy-contrast: #f4ead8;
-
-  --tv-highlight: #286451;
-  --tv-highlight-contrast: #f4ead8;
-
-  --tv-sage: #286451;
-  --tv-sage-ink: #1d5141;
-  --tv-sage-contrast: #f4ead8;
-
-  --tv-alarm: #9e2d20;
-  --tv-alarm-surface: #fbeee9;
-
-  --tv-hairline: rgba(40, 100, 81, 0.22);
-  --tv-hairline-strong: rgba(7, 27, 24, 0.2);
-  --tv-backdrop: rgba(7, 27, 24, 0.56);
-
-  --tv-hero-gradient: radial-gradient(
-      ellipse 85% 65% at 50% 0%,
-      rgba(184, 200, 167, 0.52) 0%,
-      rgba(232, 232, 209, 0.65) 48%,
-      #f4ead8 100%
-    );
-  --tv-hero-ink: #071b18;
-  --tv-hero-muted: #123c35;
-
-  --tv-shadow-soft: 0 8px 24px -12px rgba(7, 27, 24, 0.08);
-  --tv-shadow-lift: 0 18px 36px -14px rgba(7, 27, 24, 0.14);
-}
-
-/* Palette 2: Forest Emerald — Dark Mode (#071B18, #123C35, #286451, #638B72, #B8C8A7, #F4EAD8) */
-html.dark[data-tv-palette="forest-emerald"] {
-  --tv-ground: #071b18;
-  --tv-surface: #0d2b26;
-  --tv-surface-card: #123c35;
-  --tv-surface-lift: #194d44;
-  --tv-ink: #f4ead8;
-  --tv-ink-muted: #b8c8a7;
-  --tv-ink-faint: #87a892;
-
-  --tv-primary: #286451;
-  --tv-primary-ink: #b8c8a7;
-  --tv-primary-contrast: #f4ead8;
-
-  --tv-accent: #638b72;
-  --tv-accent-lit: #b8c8a7;
-  --tv-accent-ink: #b8c8a7;
-
-  --tv-gold: #638b72;
-  --tv-gold-lit: #b8c8a7;
-  --tv-gold-ink: #b8c8a7;
-
-  --tv-burgundy: #286451;
-  --tv-burgundy-ink: #b8c8a7;
-  --tv-burgundy-contrast: #f4ead8;
-
-  --tv-highlight: #286451;
-  --tv-highlight-contrast: #f4ead8;
-
-  --tv-sage: #1c4e44;
-  --tv-sage-ink: #b8c8a7;
-  --tv-sage-contrast: #f4ead8;
-
-  --tv-alarm: #f28b7e;
-  --tv-alarm-surface: rgba(185, 55, 48, 0.22);
-
-  --tv-hairline: rgba(184, 200, 167, 0.2);
-  --tv-hairline-strong: rgba(244, 234, 216, 0.24);
-  --tv-backdrop: rgba(4, 15, 13, 0.8);
-
-  --tv-hero-gradient: radial-gradient(
-      ellipse 85% 65% at 50% 0%,
-      rgba(40, 100, 81, 0.38) 0%,
-      rgba(18, 60, 53, 0.44) 46%,
-      #071b18 100%
-    );
-  --tv-hero-ink: #f4ead8;
-  --tv-hero-muted: #b8c8a7;
-
-  --tv-shadow-soft: 0 12px 28px -12px rgba(0, 0, 0, 0.54);
-  --tv-shadow-lift: 0 22px 42px -14px rgba(0, 0, 0, 0.68);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :root,
-  [data-tv-palette="slate-blue"],
-  [data-tv-palette="forest-emerald"],
-  html.dark {
-    --tv-dur-fast: 0ms;
-    --tv-dur-settle: 0ms;
-  }
 }

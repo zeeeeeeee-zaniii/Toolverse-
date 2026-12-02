@@ -274,3 +274,204 @@ ToolVerse helps visitors find the right browser utility for their task quickly, 
    - Exact spot-checks: `1 ha = 10,000 m²`, `1 acre = 4046.8564224 m²`, `1 sq mile = 2,589,988.110336 m²`, `1 sq ft = 0.09290304 m²`.
    - Admin Progress updates to `1,689 + 90 = 1,779` live tools (`Area 90 / 90`, preserving all prior step totals).
 
+---
+
+## 21. Engine Step 14 — 90 Torque Converters on Existing Template & Shell (Asymmetric Batch)
+1. **Zero Theme Change & Zero UI Duplication:**
+   - Strictly preserves all existing themes/colors/layout, `1,779` existing tools, EN/UR RTL, `0 B` privacy, and `"Zainab Fatima"` ownership.
+   - Reuses `defineTool()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell` without creating a new engine or copying UI code.
+2. **Exact Torque Table (`13` named entries, `base = newton meter`):**
+   - `Newton Meter (1)`, `Kilonewton Meter (1000)`, `Millinewton Meter (0.001)`, `Dyne Centimeter (0.0000001)`, `Kilogram Force Meter (9.80665)`, `Kilogram Meter (9.80665)`, `Gram Centimeter (0.0000980665)`, `Kilogram Centimeter (0.0980665)`, `Foot Pound (1.3558179483314004)`, `Pound Foot (1.3558179483314004)`, `Inch Pound (0.1129848290276167)`, `Pound Inch (0.1129848290276167)`, `Ounce Inch (0.007061551814226044)`.
+3. **Asymmetric Batch Generation (`90` converters) + Admin Tracker:**
+   - **Full units (5):** Millinewton Meter, Kilogram Meter, Kilogram Centimeter, Inch Pound, Gram Centimeter (5 × 11 = 55 pairs).
+   - **Partial units (7):** Pound Inch, Pound Foot, Ounce Inch, Newton Meter, Kilonewton Meter, Foot Pound, Dyne Centimeter (7 × 5 = 35 pairs).
+   - Total = 55 + 35 = 90 converters at `/<locale>/torque/<from>-to-<to>-converter/` with EN + اردو labels and Roman Urdu search (`"newton meter to foot pound"`, `"torque badlo"`, `"foot pound to newton meter"`).
+   - Spot-checks: `1 kN·m = 1000 N·m`, `1 ft·lbf = 1.3558179483314004 N·m`, `1 kgf·m = 9.80665 N·m`, `1 in·lbf = 0.1129848290276167 N·m`.
+   - Admin Progress updates to `1,779 + 90 = 1,869` live tools (`Torque 90 / 90`, preserving all prior step totals).
+
+---
+
+## 22. Engine Step 15 — 56 Unit Conversion — Torque Converters on Existing Template & Shell
+1. **Zero Theme Change & Zero UI Duplication:**
+   - Strictly preserves all existing themes/colors/layout (OmniForge Cyber-Obsidian theme unchanged), `1,869` existing tools, EN/UR RTL, `0 B` privacy, and `"Zainab Fatima"` ownership.
+   - Reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell` without creating a new engine or copying UI code.
+2. **Exact 8-Unit Torque Table (`base = newton meter`):**
+   - `Newton Meter (1)`, `Kilonewton Meter (1000)`, `Kilogram Force Meter (9.80665)`, `Foot Pound (1.3558179483314004)`, `Pound Foot (1.3558179483314004)`, `Pound Inch (0.1129848290276167)`, `Ounce Inch (0.007061551814226044)`, `Dyne Centimeter (0.0000001)`.
+3. **Full Matrix Batch Generation (`56` converters) + Admin Tracker:**
+   - Generates all `8 × 7 = 56` ordered pairs at `/<locale>/unit-conversion-torque/<from>-to-<to>-converter/` with EN + اردو labels and Roman Urdu search (`"newton meter to foot pound"`, `"torque badlo"`, `"foot pound to newton meter"`).
+   - Exact spot-checks: `1 kN·m = 1000 N·m`, `1 ft·lbf = 1.3558179483314004 N·m`, `1 kgf·m = 9.80665 N·m`, `1 oz·in = 0.007061551814226044 N·m`.
+   - Admin Progress updates to `1,869 + 56 = 1,925` live tools (`Unit Conversion — Torque 56 / 56`, `Torque 90 / 90`, preserving all prior step totals).
+
+---
+
+## 23. Engine Step 16 — 78 Luminance Converters on Existing Template & Shell
+1. **Zero Theme Change & Zero UI Duplication:**
+   - Strictly preserves all existing themes/colors/layout (OmniForge Cyber-Obsidian theme unchanged), `1,925` existing tools, EN/UR RTL, `0 B` privacy, and `"Zainab Fatima"` ownership.
+   - Reuses `defineTool()`, `createUnitConverterTool()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell` without creating a new engine or copying UI code.
+2. **Exact 10-Unit Luminance Table (`base = candela per sq m`):**
+   - `Candela per sq m (1)`, `Nit (1)`, `Candela per sq cm (10000)`, `Candela per sq ft (10.763910416709722)`, `Stilb (10000)`, `Lambert (3183.098861837907)`, `Foot-lambert (3.4262590996353905)`, `Apostilb (0.3183098861837907)`, `Millilambert (3.183098861837907)`, `Microlambert (0.003183098861837907)`.
+3. **Exact 78-Pair Batch (12 Pairs Excluded) + Admin Tracker:**
+   - Generates `78` ordered pairs at `/<locale>/luminance/<from>-to-<to>-converter/` with EN + اردو labels and Roman Urdu search (`"candela per sq m to nit"`, `"luminance badlo"`, `"lambert to candela per sq m"`).
+   - Strictly omits the 12 excluded pairs (`Apostilb <-> Lambert`, `Apostilb <-> Nit`, `Apostilb <-> Stilb`, `Lambert <-> Nit`, `Lambert <-> Stilb`, `Nit <-> Stilb`).
+   - Exact spot-checks: `1 stilb = 10000 candela per sq m`, `1 lambert = 3183.098861837907 candela per sq m`, `1 foot-lambert = 3.4262590996353905 candela per sq m`, `1 candela per sq cm = 10000 candela per sq m`.
+   - Admin Progress updates to `1,925 + 78 = 2,003` live tools (`Luminance Conversion 78 / 78`, preserving all prior step totals).
+
+---
+
+## 24. Engine Step 17 — 76 Time Zone Converters on Existing Template & Shell
+1. **Zero Theme Change & Zero UI Duplication:**
+   - Strictly preserves all existing themes/colors/layout (OmniForge Cyber-Obsidian theme unchanged), `2,003` existing tools, EN/UR RTL, `0 B` privacy, and `"Zainab Fatima"` ownership.
+   - Reuses `defineTool()`, `createUnitConverterTool()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell` without creating a new engine or copying UI code.
+2. **Exact 20-City IANA Time Zone Table (`Intl.DateTimeFormat`, NEVER fixed offsets):**
+   - **4 Hubs:** `New York (America/New_York)`, `London (Europe/London)`, `Dubai (Asia/Dubai)`, `Karachi (Asia/Karachi)`.
+   - **16 Spokes:** `Paris (Europe/Paris)`, `Berlin (Europe/Berlin)`, `Lahore (Asia/Karachi)`, `Mumbai (Asia/Kolkata)`, `Delhi (Asia/Kolkata)`, `Dhaka (Asia/Dhaka)`, `Tokyo (Asia/Tokyo)`, `Sydney (Australia/Sydney)`, `Singapore (Asia/Singapore)`, `Toronto (America/Toronto)`, `Los Angeles (America/Los_Angeles)`, `Chicago (America/Chicago)`, `Moscow (Europe/Moscow)`, `Istanbul (Europe/Istanbul)`, `Cairo (Africa/Cairo)`, `Jakarta (Asia/Jakarta)`.
+   - Accepts a calendar date + time in the source city and renders converted target date + time plus DST-accurate UTC offsets for the chosen date using the browser's `Intl.DateTimeFormat`.
+3. **Exact 76-Pair Hub-and-Spoke Batch + Spot-Checks + Admin Tracker:**
+   - Strictly `16 × 4 = 64` spoke→hub + `4 × 3 = 12` hub→hub = `76` converters at `/<locale>/time-zone/<from>-to-<to>-time-converter/` with EN + اردو labels and English + Roman Urdu search (`"new york to london time"`, `"karachi to london time"`, `"lahore to dubai time"`, `"time badlo"`).
+   - Strictly omits hub→spoke and spoke→spoke pairs (e.g. `paris-to-berlin`, `tokyo-to-sydney`, `mumbai-to-delhi`, `new-york-to-tokyo`).
+   - Exact winter & summer DST spot-checks: `15 Jan 2026 12:00 Karachi → New York = 02:00` same day; `15 Jul 2026 12:00 Karachi → New York = 03:00` same day; `15 Jan 2026 12:00 Dubai → London = 08:00` same day; `15 Jul 2026 12:00 Dubai → London = 09:00` same day.
+   - Admin Progress updates to `2,003 + 76 = 2,079` live tools (`Time Zone Conversion 76 / 76`, preserving all prior step totals).
+
+---
+
+## 25. Engine Step 18 — 74 Currency Converters on Existing Template & Shell
+1. **Zero Theme Change & Zero UI Duplication:**
+   - Strictly preserves all existing themes/colors/layout (OmniForge Cyber-Obsidian theme unchanged), `2,079` existing tools, EN/UR RTL, `0 B` user amount privacy, and `"Zainab Fatima"` ownership.
+   - Reuses `defineTool()`, `createUnitConverterTool()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell` without creating a new engine or copying UI code.
+2. **20 Currencies & Live Exchange Rates (NEVER Fixed):**
+   - **2 Hubs:** `USD` (US Dollar), `PKR` (Pakistani Rupee).
+   - **18 Spokes:** `EUR`, `GBP`, `INR`, `AED`, `AUD`, `BDT`, `BRL`, `CAD`, `CHF`, `CNY`, `IDR`, `JPY`, `KRW`, `MXN`, `RUB`, `SAR`, `TRY`, `ZAR`.
+   - Fetches live rates server-side: primary via Gemini Search grounding (`process.env.GEMINI_API_KEY`, placeholder only in `.env.example`), fallback via `https://open.er-api.com/v6/latest/USD` (no key needed). Zero hardcoded rates anywhere in source code.
+   - Browser caches daily rate table once per day in `localStorage`; shows explicit **STALE / Offline cached** badge whenever offline or unrefreshed; provides **manual rate override** field; displays rate, source, and date/time; user-entered amounts never leave the browser.
+3. **Exact 74-Pair Hub-and-Spoke Batch + 5 Spot-Checks + Admin Tracker:**
+   - Strictly `USD ↔ each of 19 others` + `PKR ↔ each of 19 others` (`USD ↔ PKR` counted once) = `74` converters at `/<locale>/currency/<from>-to-<to>-converter/` with EN + اردو labels and English + Roman Urdu search (`"usd to pkr"`, `"dollar to rupee"`, `"pkr to usd"`, `"currency badlo"`).
+   - Strictly omits non-hub pairs (`eur-to-gbp-converter`, `inr-to-aed-converter`, etc.).
+   - Spot-checks: `USD -> PKR = amount × shown live rate`, `PKR -> USD = amount ÷ same live rate`, today's date displayed, manual override `280` yields exact `1 USD = 280 PKR`, offline/disconnected mode displays cached rate labeled **STALE**.
+   - Admin Progress updates to `2,079 + 74 = 2,153` live tools (`Currency Conversion 74 / 74`, preserving all prior step totals).
+
+---
+
+## 26. Engine Step 19 — 72 Unit Conversion — Paper Size Converters
+1. **Zero Theme Change & Zero UI Duplication:**
+   - Strictly preserves all existing themes/colors/layout (OmniForge Cyber-Obsidian theme unchanged), `2,153` existing tools, EN/UR RTL, `0 B` privacy, and `"Zainab Fatima"` ownership.
+   - Reuses `defineTool()`, `createUnitConverterTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell` without creating a new engine or copying UI code.
+2. **Exact 9-Size Definition-Area Table (`base = square metre`):**
+   - `A0 (1)`, `A1 (0.5)`, `A2 (0.25)`, `A3 (0.125)`, `A4 (0.0625)`, `A5 (0.03125)`, `Letter (0.06032246)`, `Legal (0.07677404)`, `Tabloid (0.12064492)`.
+   - Every tool page displays source & target dimensions in mm and inches (`A0 841 × 1189 mm / 33.1 × 46.8 in`, ..., `Tabloid 279.4 × 431.8 mm / 11 × 17 in`), noting that A-series factors use exact fractions of `1 m²` (never multiplied from rounded mm) and US sizes use exact inches (`1 in = 25.4 mm`).
+3. **Exact `9 × 8 = 72` Batch + 4 Spot-Checks + Admin Tracker:**
+   - Full matrix of all `72` ordered pairs at `/<locale>/unit-conversion-paper-size/<size>-paper-size-to-<size>-paper-size-converter/` with EN + اردو labels and English + Roman Urdu search (`"a4 to letter"`, `"a0 to a4"`, `"paper size badlo"`, `"legal to a4"`).
+   - Spot-checks: `1 A0 = 16 A4`; `1 Tabloid = 2 Letter`; `1 A4 = 2 A5`; `1 Legal = 1.2727272727272727 Letter`.
+   - Admin Progress updates to `2,153 + 72 = 2,225` live tools (`Unit Conversion — Paper Size 72 / 72`, preserving all 18 prior step totals).
+
+---
+
+## 27. Engine Step 20 — 70 Electric Current Conversion Tools
+1. **Zero Theme Change & Zero UI Duplication:**
+   - Strictly preserves all existing themes/colors/layout (OmniForge Cyber-Obsidian theme unchanged), `2,225` existing tools, EN/UR RTL, `0 B` privacy, and `"Zainab Fatima"` ownership.
+   - Reuses `defineTool()`, `createUnitConverterTool()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell` without creating a new engine or copying UI code.
+2. **Exact 10-Unit Table (`base = Ampere`):**
+   - `Ampere (1)`, `Milliampere (0.001)`, `Microampere (0.000001)`, `Nanoampere (0.000000001)`, `Kiloampere (1000)`, `Abampere (10)`, `Biot (10)`, `Statampere (0.00000000033356409519815205)`, `Franklin per Second (0.00000000033356409519815205)`, `Gilbert (0.795774715)`.
+   - `Biot = Abampere` and `Statampere = Franklin per Second` remain distinct unmerged unit entries; `Gilbert` pages explicitly label that Gilbert is strictly a magnetomotive-force unit listed at the conventional converter value `0.795774715 A`.
+3. **Strict Asymmetric 70-Pair Batch + 5 Spot-Checks + Admin Tracker:**
+   - `5` FULL units (`Statampere`, `Nanoampere`, `Gilbert`, `Franklin per Second`, `Biot`) × `9` = `45` pairs + `5` PARTIAL units (`Ampere`, `Milliampere`, `Microampere`, `Kiloampere`, `Abampere`) × `5` FULL units = `25` pairs = `70` pairs total (`0` pairs between two PARTIAL units).
+   - EN + اردو labels and English + Roman Urdu search (`"ampere to milliampere"`, `"biot to ampere"`, `"current badlo"`, `"kiloampere to ampere"`).
+   - Spot-checks: `1 Ampere = 1000 Milliampere`; `1 Ampere = 1000000000 Nanoampere`; `1 Kiloampere = 1000 Ampere`; `1 Biot = 1 Abampere = 10 Ampere`; `1 Ampere = 2997924580 Statampere`.
+   - Admin Progress updates to `2,225 + 70 = 2,295` live tools (`Electric Current Conversion 70 / 70`, preserving all 19 prior step totals).
+
+---
+
+## 28. Engine Step 21 — 90 Data Format Conversion Tools (`FormatConverterShell`)
+1. **Zero Theme Change & Existing Engine Reuse:**
+   - Strictly preserves all existing themes/colors/layout (OmniForge Cyber-Obsidian theme unchanged), `2,295` existing tools, EN/UR RTL, `0 B` privacy, and `"Zainab Fatima"` ownership.
+   - Reuses `defineTool()`, `tv`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and adds `FormatConverterShell` (`text/file input → parse → serialize → output + download`) via `layout: 'format-converter'`.
+2. **10 Formats (`10 × 9 = 90` Full Matrix) & Pinned Conventions:**
+   - `JSON`, `CSV`, `TSV`, `XML`, `YAML`, `TOML`, `SQL`, `HTML`, `MD`, `TXT`.
+   - XML root element `<root>`; SQL table `data` with `INSERT INTO data (col1, col2) VALUES ('v1', 'v2');`; CSV values stay strings in JSON output; YAML 2-space indent; JSON → HTML renders `<table>` (`<thead>` keys, `<tbody>` rows); TXT ↔ MD is text passthrough.
+   - Paste input + local `FileReader` upload + copy + Blob download (`0 B` uploaded); invalid input shows clear error without crashing.
+3. **5 Spot-Checks, Search & Admin Tracker:**
+   - Spot-checks: (1) `JSON → CSV`: `[{"name":"Zainab","city":"Karachi"}]` → `name,city\nZainab,Karachi`; (2) `CSV → JSON`: `name,city\nZainab,Karachi` → `[{"name":"Zainab","city":"Karachi"}]`; (3) `JSON → YAML`: `{"name":"Zainab","city":"Karachi"}` → `name: Zainab\ncity: Karachi`; (4) `JSON → SQL`: `[{"name":"Zainab","city":"Karachi"}]` → `INSERT INTO data (name, city) VALUES ('Zainab', 'Karachi');`; (5) `JSON → XML`: `{"name":"Zainab"}` → `<root><name>Zainab</name></root>`.
+   - EN + اردو labels and English + Roman Urdu search (`"json to csv"`, `"csv badlo"`, `"json se yaml"`, `"format badlo"`, `"xml to json"`).
+   - Admin Progress updates to `2,295 + 90 = 2,385` live tools (`Data Format Conversion 90 / 90`, preserving all 20 prior step totals).
+
+---
+
+## 29. Engine Step 22 — 56 Unit Conversion — Frequency Tools
+1. **Zero Theme Change & Zero UI Duplication:**
+   - Strictly preserves all existing themes/colors/layout (OmniForge Cyber-Obsidian theme unchanged), `2,385` existing tools, EN/UR RTL, `0 B` privacy, and `"Zainab Fatima"` ownership.
+   - Reuses `defineTool()`, `createUnitConverterTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell` without creating a new engine or copying UI code.
+2. **Exact 8-Unit Table (`base = Hertz`):**
+   - `Hertz (1)`, `Kilohertz (1000)`, `Megahertz (1000000)`, `Gigahertz (1000000000)`, `Terahertz (1000000000000)`, `RPM (0.016666666666666666)`, `Radians per Second (0.15915494309189535)`, `Degrees per Second (0.0027777777777777778)`.
+   - Explicitly labels `RPM` (`1/60 Hz`), `Radians per Second` (`1/(2π) Hz`, `1 Hz = 6.283185307179586 rad/s`), and `Degrees per Second` (`1/360 Hz`) as angular-frequency units on their pages (EN + اردو).
+3. **Full `8 × 7 = 56` Batch + 6 Spot-Checks + Admin Tracker:**
+   - Full matrix of all `56` ordered pairs under `/<locale>/unit-conversion-frequency/<from>-to-<to>-converter/` with EN + اردو labels and English + Roman Urdu search (`"hertz to kilohertz"`, `"rpm to hertz"`, `"frequency badlo"`, `"megahertz to gigahertz"`).
+   - Spot-checks: `1 Kilohertz = 1000 Hertz`; `60 RPM = 1 Hertz`; `1 Hertz = 6.283185307179586 Radians per Second`; `360 Degrees per Second = 1 Hertz`; `1 Megahertz = 1000000 Hertz`; `1 Terahertz = 1000 Gigahertz`.
+   - Admin Progress updates to `2,385 + 56 = 2,441` live tools (`Unit Conversion — Frequency 56 / 56`, preserving all 21 prior step totals).
+
+---
+
+## 30. Engine Step 23 — 56 Unit Conversion — Temperature Tools (Formula Mode)
+1. **Zero Theme Change & Existing Engine Reuse:**
+   - Strictly preserves all existing themes/colors/layout (OmniForge Cyber-Obsidian theme unchanged), `2,441` existing tools, EN/UR RTL, `0 B` privacy, and `"Zainab Fatima"` ownership.
+   - Reuses `defineTool()`, `createUnitConverterTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`, extending `UnitTableEntry` / `convertUnitValue()` with formula mode (`toCelsius()` and `fromCelsius()` functions).
+2. **Exact 8-Unit Temperature Table (`base = Celsius`):**
+   - `Celsius`, `Fahrenheit`, `Kelvin`, `Rankine`, `Reaumur`, `Delisle` (reversed scale: `100°C = 0°De`, `0°C = 150°De`), `Newton`, `Romer`.
+   - Every page renders its formula (never pure-factor shortcuts). Kelvin and Rankine pages explicitly state absolute zero (`−273.15°C = 0 K = 0°R`). Delisle pages explain the reversed scale direction.
+3. **Full `8 × 7 = 56` Batch + 6 Spot-Checks + Admin Tracker:**
+   - Full matrix of all `56` ordered pairs under `/<locale>/unit-conversion-temperature/<from>-to-<to>-converter/` with EN + اردو labels and English + Roman Urdu search (`"celsius to fahrenheit"`, `"temperature badlo"`, `"kelvin to celsius"`, `"fahrenheit to celsius"`).
+   - Spot-checks: `0°C = 32°F`; `100°C = 212°F`; `0°C = 273.15 K`; `-40°C = -40°F`; `100°C = 80°Ré`; `100°C = 0°De`.
+   - Admin Progress updates to `2,441 + 56 = 2,497` live tools (`Unit Conversion — Temperature 56 / 56`, preserving all 22 prior step totals).
+
+---
+
+## 31. Engine Step 24 — 56 Unit Conversion — Force Tools
+1. **Zero Theme Change & Existing Engine Reuse:**
+   - Strictly preserves all existing themes/colors/layout (OmniForge Cyber-Obsidian theme unchanged), `2,497` existing tools, EN/UR RTL, `0 B` privacy, and `"Zainab Fatima"` ownership.
+   - Reuses `defineTool()`, `createUnitConverterTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell` without rebuilding or copying code per tool.
+2. **Exact 8-Unit Force Table (`base = Newton`):**
+   - `Newton (1)`, `Kilonewton (1000)`, `Dyne (0.00001)`, `Pound Force (4.4482216152605)`, `Ounce Force (0.2780138509537812)`, `Poundal (0.138254954376)`, `Kilogram Force (9.80665)`, `Ton Force (9806.65)`.
+   - `Ton Force` is pinned to **metric tonne-force (1,000 kgf = 9,806.65 N)** and every Ton Force page explicitly says `"metric tonne-force (1,000 kgf)"`.
+   - Exact constants enforced (`Pound Force = 4.4482216152605`, `Ounce Force = Pound Force / 16`, `Poundal = 0.138254954376`, `1 N = 100,000 dyn`).
+3. **Full `8 × 7 = 56` Batch + 6 Spot-Checks + Admin Tracker:**
+   - Full matrix of all `56` ordered pairs under `/<locale>/unit-conversion-force/<from>-to-<to>-converter/` with EN + اردو labels and English + Roman Urdu search (`"newton to kilonewton"`, `"force badlo"`, `"pound force to newton"`, `"kilogram force to newton"`).
+   - Spot-checks: `1 Kilogram Force = 9.80665 Newton`; `1 Pound Force = 4.4482216152605 Newton`; `1 Newton = 100000 Dyne`; `1 Ton Force = 9806.65 Newton`; `1 Poundal = 0.138254954376 Newton`; `1 Kilonewton = 1000 Newton`.
+   - Admin Progress updates to `2,497 + 56 = 2,553` live tools (`Unit Conversion — Force 56 / 56`, preserving all 23 prior step totals).
+
+---
+
+## 32. Engine Step 25 — 56 Unit Conversion — Density Tools
+1. **Zero Theme Change & Existing Engine Reuse:**
+   - Strictly preserves all existing themes/colors/layout (OmniForge Cyber-Obsidian theme unchanged), `2,553` existing tools, EN/UR RTL, `0 B` privacy, and `"Zainab Fatima"` ownership.
+   - Reuses `defineTool()`, `createUnitConverterTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell` without rebuilding or copying code per tool.
+2. **Exact 8-Unit Density Table (`base = kg per Cubic Meter`):**
+   - `kg per Cubic Meter (1)`, `g per Cubic Centimeter (1000)`, `g per Liter (1)`, `kg per Liter (1000)`, `lb per Cubic Foot (16.01846337396014)`, `lb per Gallon (119.82642731689663)`, `oz per Cubic Inch (1729.9940443876953)`, `slug per Cubic Foot (515.3788183929714)`.
+   - `lb per Gallon` is pinned to the **US gallon (3.785411784 L)** and every `lb per Gallon` page explicitly says `"US gallon"`.
+   - `g per Liter` and `kg per Cubic Meter` remain distinct separate tools (`1 g/L = 1 kg/m³`).
+   - `slug per Cubic Foot` is labeled as the **imperial** mass-density unit (`1 slug = 14.5939029372 kg`).
+3. **Full `8 × 7 = 56` Batch + 6 Spot-Checks + Admin Tracker:**
+   - Full matrix of all `56` ordered pairs under `/<locale>/unit-conversion-density/<from>-to-<to>-converter/` with EN + اردو labels and English + Roman Urdu search (`"kg per cubic meter to g per cubic centimeter"`, `"density badlo"`, `"lb per gallon to kg per cubic meter"`, `"g per liter to kg per cubic meter"`).
+   - Spot-checks: `1 g per Cubic Centimeter = 1000 kg per Cubic Meter`; `1 kg per Liter = 1000 kg per Cubic Meter`; `1 g per Liter = 1 kg per Cubic Meter`; `1 lb per Cubic Foot = 16.01846337396014 kg per Cubic Meter`; `1 lb per Gallon = 119.82642731689663 kg per Cubic Meter`; `1 oz per Cubic Inch = 1729.9940443876953 kg per Cubic Meter`.
+   - Admin Progress updates to `2,553 + 56 = 2,609` live tools (`Unit Conversion — Density 56 / 56`, preserving all 24 prior step totals).
+
+---
+
+## 33. Engine Step 26 — 56 Unit Conversion — Flow Rate Tools
+1. **Exact 8-Unit Flow Rate Table (`base = Cubic Meters per Second`):**
+   - `Cubic Meters per Second (1)`, `Liters per Second (0.001)`, `Liters per Minute (0.000016666666666666667)`, `Milliliters per Second (0.000001)`, `Cubic Feet per Second (0.028316846592)`, `Cubic Feet per Minute (0.0004719474432)`, `Gallons per Minute (0.0000630901964, US gallon 3.785411784 L)`, `Barrels per Day (0.0000018401307283333331, oil barrel = 42 US gallons = 158.987294928 L)`.
+2. **Full `8 × 7 = 56` Batch:**
+   - Generates all `56` ordered pairs under `/<locale>/unit-conversion-flow-rate/<from>-to-<to>-converter/` with EN + اردو labels, bringing total live tools to `2,609 + 56 = 2,665`.
+
+---
+
+## 34. Language Step 1 — Hindi (`hi`, LTR) Draft Locale Scaffold, Homepage & Word Counter
+1. **Locale Scaffold (`hi`, `dir="ltr"`):** `/hi/` routes alongside `/en/` and `/ur/`, Devanagari font (`Noto Sans Devanagari`), ICU numbers via `Intl.NumberFormat('hi-IN')`, route/query-preserving switching, zero IP redirect.
+2. **Translated Scope:** Homepage UI, 31 category taxonomy labels, Hinglish + Devanagari search vocabulary, and `/hi/word-counter/`; untranslated pages display `"not yet translated — showing English"`, `Draft` machine-translation notice + report action, and `noindex, nofollow` (excluded from `hreflang` and `/sitemap.xml`).
+
+---
+
+## 35. Language Step 2 — Arabic (`ar`, Full RTL) Draft Locale Scaffold, Hindi Draft Parity & Word Counter
+1. **Locale Scaffold (`ar`, `dir="rtl"` + `hi` Selectable Draft):**
+   - `/ar/` routes alongside `/en/`, `/ur/`, and `/hi/`. `العربية` (`ar`) uses `lang="ar"`, `dir="rtl"`, CSS logical properties, mirrored directional icons via `isRtlLang(lang)`, bidi-isolated LTR inputs/numbers, `Noto Naskh Arabic` typography, and `Intl.NumberFormat('ar')`.
+   - Both `हिन्दी` (`hi`) and `العربية` (`ar`) are actively selectable with a Draft badge (`2 Live · 2 Draft · 26 Soon` summary).
+2. **Translated Scope & Honest Labelling:**
+   - Homepage UI, all 31 category taxonomy labels, Arabic + Arabizi + diacritic-insensitive search vocabulary (`"عد الكلمات"`, `"عدّ الكلمات"`, `"عداد الكلمات"`, `"adad al-kalimat"`, `"word counter arabic"`), and `/ar/word-counter/` (`10` words / `58` chars / `49` no-spaces / `1` sentence / `106 B` Arabic sample verified).
+   - Untranslated tools show `"not yet translated — showing English"`, retain original tool names (`§E9`), show localized `"Machine-translated — report an error"`, carry `<meta name="robots" content="noindex, nofollow" />`, and never appear in `hreflang` or `/sitemap.xml`.

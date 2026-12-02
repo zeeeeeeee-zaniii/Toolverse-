@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { benchMotionLoop } from '../lib/motionLoop';
-import type { Lang } from '../data/benchData';
+import { isRtlLang, type Lang } from '../data/benchData';
 
 interface TrustGaugeProps {
   lang: Lang;
@@ -80,16 +80,32 @@ export const TrustGauge: React.FC<TrustGaugeProps> = ({
     window.setTimeout(() => setStatusNote('settled'), 950);
   };
 
+  const rtl = isRtlLang(lang);
+
   const labelLead =
-    lang === 'ur' ? '0 بائٹس اپلوڈ' : '0 B Uploaded';
+    lang === 'ur'
+      ? '0 بائٹس اپلوڈ'
+      : lang === 'ar'
+        ? '0 بايت مرفوع'
+        : lang === 'hi'
+          ? '0 बाइट अपलोड'
+          : '0 B Uploaded';
   const labelTail =
     lang === 'ur'
       ? isOnline
         ? 'آف لائن تیار'
         : 'وائی فائی بند (آف لائن فعال)'
-      : isOnline
-        ? 'Offline Ready'
-        : 'Offline Mode Active';
+      : lang === 'ar'
+        ? isOnline
+          ? 'جاهز دون اتصال'
+          : 'وضع عدم الاتصال نشط'
+        : lang === 'hi'
+          ? isOnline
+            ? 'ऑफ़लाइन तैयार'
+            : 'ऑफ़लाइन मोड सक्रिय'
+          : isOnline
+            ? 'Offline Ready'
+            : 'Offline Mode Active';
   const labelText = `${labelLead} · ${labelTail}`;
 
   const subLead =
@@ -97,21 +113,43 @@ export const TrustGauge: React.FC<TrustGaugeProps> = ({
       ? statusNote === 'calibrating'
         ? 'جانچ جاری'
         : 'مقامی براؤزر میموری'
-      : statusNote === 'calibrating'
-        ? 'CHECKING'
-        : 'BROWSER MEMORY ONLY';
+      : lang === 'ar'
+        ? statusNote === 'calibrating'
+          ? 'جارٍ الفحص'
+          : 'ذاكرة المتصفح فقط'
+        : lang === 'hi'
+          ? statusNote === 'calibrating'
+            ? 'जाँच जारी'
+            : 'केवल ब्राउज़र मेमोरी'
+          : statusNote === 'calibrating'
+            ? 'CHECKING'
+            : 'BROWSER MEMORY ONLY';
   const subTail =
     lang === 'ur'
       ? statusNote === 'calibrating'
         ? '0 B پر مستحکم'
         : 'کوئی سرور نہیں'
-      : statusNote === 'calibrating'
-        ? 'SETTLING ON 0 B'
-        : 'NO UPLOAD';
+      : lang === 'ar'
+        ? statusNote === 'calibrating'
+          ? 'يستقر عند 0 B'
+          : 'لا رفع للخادم'
+        : lang === 'hi'
+          ? statusNote === 'calibrating'
+            ? '0 B पर स्थिर'
+            : 'कोई अपलोड नहीं'
+          : statusNote === 'calibrating'
+            ? 'SETTLING ON 0 B'
+            : 'NO UPLOAD';
   const subText = `${subLead} · ${subTail}`;
 
   const flickHint =
-    lang === 'ur' ? 'سوئی چیک کرنے کے لیے دبائیں' : 'Tap gauge to test needle';
+    lang === 'ur'
+      ? 'سوئی چیک کرنے کے لیے دبائیں'
+      : lang === 'ar'
+        ? 'اضغط لفحص المؤشر'
+        : lang === 'hi'
+          ? 'सुई जांचने के लिए टैप करें'
+          : 'Tap gauge to test needle';
 
   if (compact) {
     return (
@@ -172,7 +210,7 @@ export const TrustGauge: React.FC<TrustGaugeProps> = ({
           <div
             className="tv-mono text-xs font-medium tracking-wide flex flex-wrap items-center justify-center sm:justify-start gap-x-1.5 gap-y-0.5"
             style={{ color: 'var(--tv-ink)' }}
-            dir={lang === 'ur' ? 'rtl' : 'ltr'}
+            dir={rtl ? 'rtl' : 'ltr'}
           >
             <span className="whitespace-nowrap">{labelLead}</span>
             <span aria-hidden="true">·</span>
@@ -181,7 +219,7 @@ export const TrustGauge: React.FC<TrustGaugeProps> = ({
           <div
             className="tv-mono text-[11px] flex flex-wrap items-center justify-center sm:justify-start gap-x-1.5 gap-y-0.5"
             style={{ color: 'var(--tv-sage-ink)' }}
-            dir={lang === 'ur' ? 'rtl' : 'ltr'}
+            dir={rtl ? 'rtl' : 'ltr'}
           >
             <span className="whitespace-nowrap">{subLead}</span>
             <span aria-hidden="true">·</span>
@@ -292,7 +330,7 @@ export const TrustGauge: React.FC<TrustGaugeProps> = ({
         <div
           className="tv-mono text-base sm:text-lg font-medium flex flex-wrap items-center justify-center sm:justify-start gap-x-1.5 gap-y-0.5"
           style={{ color: 'var(--tv-ink)' }}
-          dir={lang === 'ur' ? 'rtl' : 'ltr'}
+          dir={rtl ? 'rtl' : 'ltr'}
         >
           <span className="whitespace-nowrap">{labelLead}</span>
           <span aria-hidden="true">·</span>
@@ -301,13 +339,17 @@ export const TrustGauge: React.FC<TrustGaugeProps> = ({
         <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
           {lang === 'ur'
             ? 'آپ کی تحریر اور فائلیں صرف براؤزر کے اندر پروسیس ہوتی ہیں۔'
-            : 'All text checks and local file reads execute strictly inside your browser.'}
+            : lang === 'ar'
+              ? 'تُنفَّذ جميع فحوصات النص وقراءات الملفات المحلية داخل متصفحك فقط.'
+              : lang === 'hi'
+                ? 'सभी टेक्स्ट जाँच और स्थानीय फ़ाइल रीड केवल आपके ब्राउज़र के भीतर चलते हैं।'
+                : 'All text checks and local file reads execute strictly inside your browser.'}
         </p>
         <div className="pt-0.5">
           <span
             className="tv-mono text-[11px] font-medium inline-flex flex-wrap items-center justify-center sm:justify-start gap-x-1.5 gap-y-0.5"
             style={{ color: 'var(--tv-sage-ink)' }}
-            dir={lang === 'ur' ? 'rtl' : 'ltr'}
+            dir={rtl ? 'rtl' : 'ltr'}
           >
             <span className="whitespace-nowrap">{subLead}</span>
             <span aria-hidden="true">·</span>

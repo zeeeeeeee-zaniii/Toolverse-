@@ -14,6 +14,8 @@ import {
   TOOL_FILTER_CATEGORIES,
   UI_COPY,
   getToolFilterGroup,
+  isRtlLang,
+  loc,
   searchTools,
   type BenchToolItem,
   type Lang,
@@ -67,6 +69,68 @@ const POPULAR_TOOLS_BY_GROUP: Record<ToolFilterGroup, string[]> = {
     'square-meter-to-square-foot-converter',
     'acre-to-hectare-converter',
   ],
+  torque: [
+    'millinewton-meter-to-newton-meter-converter',
+    'kilogram-meter-to-newton-meter-converter',
+  ],
+  'unit-conversion-torque': [
+    'newton-meter-to-foot-pound-converter',
+    'foot-pound-to-newton-meter-converter',
+  ],
+  luminance: [
+    'candela-per-sq-m-to-nit-converter',
+    'lambert-to-candela-per-sq-m-converter',
+  ],
+  'time-zone': [
+    'new-york-to-london-time-converter',
+    'karachi-to-dubai-time-converter',
+    'paris-to-karachi-time-converter',
+  ],
+  currency: [
+    'usd-to-pkr-converter',
+    'pkr-to-usd-converter',
+    'eur-to-pkr-converter',
+  ],
+  'unit-conversion-paper-size': [
+    'a0-paper-size-to-a4-paper-size-converter',
+    'a4-paper-size-to-letter-paper-size-converter',
+    'tabloid-paper-size-to-letter-paper-size-converter',
+  ],
+  'electric-current': [
+    'ampere-to-nanoampere-converter',
+    'biot-to-ampere-converter',
+    'ampere-to-statampere-converter',
+  ],
+  'data-format': [
+    'json-to-csv-converter',
+    'csv-to-json-converter',
+    'json-to-yaml-converter',
+  ],
+  'unit-conversion-frequency': [
+    'hertz-to-kilohertz-converter',
+    'rpm-to-hertz-converter',
+    'megahertz-to-gigahertz-converter',
+  ],
+  'unit-conversion-temperature': [
+    'celsius-to-fahrenheit-converter',
+    'fahrenheit-to-celsius-converter',
+    'celsius-to-kelvin-converter',
+  ],
+  'unit-conversion-force': [
+    'newton-to-kilonewton-converter',
+    'pound-force-to-newton-converter',
+    'kilogram-force-to-newton-converter',
+  ],
+  'unit-conversion-density': [
+    'kg-per-cubic-meter-to-g-per-cubic-centimeter-converter',
+    'lb-per-gallon-to-kg-per-cubic-meter-converter',
+    'g-per-liter-to-kg-per-cubic-meter-converter',
+  ],
+  'unit-conversion-flow-rate': [
+    'cubic-meters-per-second-to-liters-per-second-converter',
+    'liters-per-second-to-liters-per-minute-converter',
+    'gallons-per-minute-to-liters-per-minute-converter',
+  ],
 };
 
 export const Header: React.FC<HeaderProps> = ({
@@ -91,9 +155,16 @@ export const Header: React.FC<HeaderProps> = ({
   const progressBarRef = useRef<HTMLDivElement | null>(null);
   const scrollId = useId();
   const t = UI_COPY[lang];
+  const rtl = isRtlLang(lang);
 
   const liveTools = useMemo(() => tools.filter((item) => item.status === 'live'), [tools]);
-  const fmt = useMemo(() => new Intl.NumberFormat(lang === 'ur' ? 'ur-PK' : 'en-US'), [lang]);
+  const fmt = useMemo(
+    () =>
+      new Intl.NumberFormat(
+        lang === 'ur' ? 'ur-PK' : lang === 'hi' ? 'hi-IN' : lang === 'ar' ? 'ar' : 'en-US',
+      ),
+    [lang],
+  );
 
   const toolBySlugOrId = useMemo(() => {
     const map = new Map<string, BenchToolItem>();
@@ -304,10 +375,22 @@ export const Header: React.FC<HeaderProps> = ({
                   style={{ borderColor: 'var(--tv-hairline)' }}
                 >
                   <span className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--tv-accent-ink)' }}>
-                    {lang === 'ur' ? 'مقبول اوزار زمرے کے لحاظ سے' : 'Popular Tools by Category'}
+                    {lang === 'ur'
+                      ? 'مقبول اوزار زمرے کے لحاظ سے'
+                      : lang === 'hi'
+                        ? 'श्रेणी के अनुसार लोकप्रिय टूल'
+                        : lang === 'ar'
+                          ? 'الأدوات الشائعة حسب القسم'
+                          : 'Popular Tools by Category'}
                   </span>
                   <span className="tv-mono text-xs" style={{ color: 'var(--tv-sage-ink)' }}>
-                    {lang === 'ur' ? '0 B اپلوڈ · مکمل مفت' : '0 B Uploaded · Always Free'}
+                    {lang === 'ur'
+                      ? '0 B اپلوڈ · مکمل مفت'
+                      : lang === 'hi'
+                        ? '0 बाइट अपलोड · हमेशा मुफ़्त'
+                        : lang === 'ar'
+                          ? '0 بايت مرفوع · مجاني للأبد'
+                          : '0 B Uploaded · Always Free'}
                   </span>
                 </div>
 
@@ -318,7 +401,7 @@ export const Header: React.FC<HeaderProps> = ({
                         className="text-[11px] font-bold uppercase tracking-wider pb-1 border-b truncate"
                         style={{ color: 'var(--tv-primary-ink)', borderColor: 'var(--tv-hairline)' }}
                       >
-                        {cat.label[lang]}
+                        {loc(cat.label, lang)}
                       </div>
                       <ul className="space-y-1">
                         {popTools.map((tool) => {
@@ -338,7 +421,7 @@ export const Header: React.FC<HeaderProps> = ({
                                 style={{ color: 'var(--tv-ink)' }}
                               >
                                 <ToolIconBadge toolId={tool.id} size="xs" />
-                                <span className="truncate">{tool.title[lang]}</span>
+                                <span className="truncate">{loc(tool.title, lang)}</span>
                               </a>
                             </li>
                           );
@@ -355,10 +438,16 @@ export const Header: React.FC<HeaderProps> = ({
                             style={{ color: 'var(--tv-accent-ink)' }}
                           >
                             <span>
-                              {lang === 'ur' ? `تمام ${fmt.format(totalCount)} دیکھیں` : `View all`}
+                              {lang === 'ur'
+                                ? `تمام ${fmt.format(totalCount)} دیکھیں`
+                                : lang === 'hi'
+                                  ? `सभी ${fmt.format(totalCount)} देखें`
+                                  : lang === 'ar'
+                                    ? `عرض الكل (${fmt.format(totalCount)})`
+                                    : `View all`}
                             </span>
                             <ArrowRight
-                              className={`w-3 h-3 shrink-0 ${lang === 'ur' ? 'rotate-180' : ''}`}
+                              className={`w-3 h-3 shrink-0 ${rtl ? 'rotate-180' : ''}`}
                               aria-hidden="true"
                             />
                           </a>
@@ -440,7 +529,7 @@ export const Header: React.FC<HeaderProps> = ({
                           color: isSelected ? 'var(--tv-primary-contrast)' : 'var(--tv-ink)',
                         }}
                       >
-                        <span className="truncate">{cat.label[lang]}</span>
+                        <span className="truncate">{loc(cat.label, lang)}</span>
                         <span
                           className="tv-mono text-[11px] shrink-0"
                           style={{
@@ -463,7 +552,7 @@ export const Header: React.FC<HeaderProps> = ({
                   >
                     <div className="flex items-center gap-2 min-w-0">
                       <span className="text-sm font-bold truncate" style={{ color: 'var(--tv-ink)' }}>
-                        {activeCategoryMeta.label[lang]}
+                        {loc(activeCategoryMeta.label, lang)}
                       </span>
                       <span
                         className="tv-mono text-[11px] px-2 py-0.5 rounded border shrink-0"
@@ -491,7 +580,13 @@ export const Header: React.FC<HeaderProps> = ({
                         color: 'var(--tv-accent-ink)',
                       }}
                     >
-                      {lang === 'ur' ? 'مکمل زمرہ دیکھیں' : 'View category'}
+                      {lang === 'ur'
+                        ? 'مکمل زمرہ دیکھیں'
+                        : lang === 'hi'
+                          ? 'श्रेणी देखें'
+                          : lang === 'ar'
+                            ? 'عرض القسم'
+                            : 'View category'}
                     </button>
                   </div>
 
@@ -508,13 +603,17 @@ export const Header: React.FC<HeaderProps> = ({
                         onChange={(e) => setCatSearchQuery(e.target.value)}
                         placeholder={
                           lang === 'ur'
-                            ? `${activeCategoryMeta.label[lang]} میں تلاش کریں...`
-                            : `Filter ${activeCategoryMeta.label[lang].toLowerCase()}...`
+                            ? `${loc(activeCategoryMeta.label, lang)} میں تلاش کریں...`
+                            : lang === 'hi'
+                              ? `${loc(activeCategoryMeta.label, lang)} में खोजें...`
+                              : lang === 'ar'
+                                ? `ابحث في ${loc(activeCategoryMeta.label, lang)}...`
+                                : `Filter ${loc(activeCategoryMeta.label, lang).toLowerCase()}...`
                         }
                         aria-label={
                           lang === 'ur'
-                            ? `${activeCategoryMeta.label[lang]} میں تلاش کریں`
-                            : `Filter ${activeCategoryMeta.label[lang]}`
+                            ? `${loc(activeCategoryMeta.label, lang)} میں تلاش کریں`
+                            : `Filter ${loc(activeCategoryMeta.label, lang)}`
                         }
                         className="tv-control w-full min-h-[36px] ps-8 pe-3 border text-xs bg-transparent"
                         style={{
@@ -554,10 +653,10 @@ export const Header: React.FC<HeaderProps> = ({
                           >
                             <span className="flex items-center gap-2.5 min-w-0">
                               <ToolIconBadge toolId={tool.id} size="xs" />
-                              <span className="text-xs font-semibold truncate">{tool.title[lang]}</span>
+                              <span className="text-xs font-semibold truncate">{loc(tool.title, lang)}</span>
                             </span>
                             <ArrowRight
-                              className={`w-3.5 h-3.5 shrink-0 ${lang === 'ur' ? 'rotate-180' : ''}`}
+                              className={`w-3.5 h-3.5 shrink-0 ${rtl ? 'rotate-180' : ''}`}
                               style={{ color: 'var(--tv-accent-ink)' }}
                               strokeWidth={2}
                               aria-hidden="true"
@@ -567,7 +666,13 @@ export const Header: React.FC<HeaderProps> = ({
                       })
                     ) : (
                       <p className="text-xs py-6 text-center" style={{ color: 'var(--tv-ink-muted)' }}>
-                        {lang === 'ur' ? 'اس زمرے میں کوئی آلہ نہیں ملا۔' : 'No tools matched that filter.'}
+                        {lang === 'ur'
+                          ? 'اس زمرے میں کوئی آلہ نہیں ملا۔'
+                          : lang === 'hi'
+                            ? 'इस श्रेणी में कोई टूल नहीं मिला।'
+                            : lang === 'ar'
+                              ? 'لم يتم العثور على أدوات مطابقة في هذا القسم.'
+                              : 'No tools matched that filter.'}
                       </p>
                     )}
                   </div>
@@ -677,17 +782,18 @@ export const Header: React.FC<HeaderProps> = ({
               >
                 <div className="flex items-center justify-between px-1 pb-2 border-b" style={{ borderColor: 'var(--tv-hairline)' }}>
                   <span className="tv-smallcaps text-[11px]" style={{ color: 'var(--tv-accent-ink)' }}>
-                    {lang === 'ur' ? 'زبانیں (2 فعال · 28 جلد)' : 'Languages (2 Live · 28 Soon)'}
+                    {t.langMenuSummary}
                   </span>
                   <span className="tv-mono text-[11px]" style={{ color: 'var(--tv-ink-muted)' }}>
-                    30
+                    {fmt.format(30)}
                   </span>
                 </div>
 
-                {/* Live Languages (English & اردو) */}
+                {/* Live & Draft Languages (English, اردو, हिन्दी, العربية) */}
                 <div className="grid grid-cols-2 gap-2">
-                  {PLANNED_LANGUAGES.filter((l) => l.status === 'live').map((item) => {
+                  {PLANNED_LANGUAGES.filter((l) => l.status === 'live' || l.status === 'draft').map((item) => {
                     const active = lang === item.code;
+                    const isDraft = item.status === 'draft';
                     return (
                       <button
                         key={item.code}
@@ -703,8 +809,19 @@ export const Header: React.FC<HeaderProps> = ({
                           color: active ? 'var(--tv-primary-contrast)' : 'var(--tv-ink)',
                         }}
                       >
-                        <span className="text-xs font-bold" dir={item.dir ?? 'ltr'}>
+                        <span className="text-xs font-bold flex items-center gap-1.5" dir={item.dir ?? 'ltr'}>
                           {item.endonym}
+                          {isDraft && (
+                            <span
+                              className="text-[9px] font-semibold uppercase tracking-wider px-1 py-0.2 rounded"
+                              style={{
+                                backgroundColor: active ? 'rgba(255,255,255,0.2)' : 'var(--tv-surface-lift)',
+                                color: active ? 'var(--tv-primary-contrast)' : 'var(--tv-gold-ink)',
+                              }}
+                            >
+                              {t.langDraftBadge}
+                            </span>
+                          )}
                         </span>
                         {active && <Check className="w-3.5 h-3.5 shrink-0" strokeWidth={2.5} aria-hidden="true" />}
                       </button>
@@ -712,8 +829,8 @@ export const Header: React.FC<HeaderProps> = ({
                   })}
                 </div>
 
-                {/* Honest 28 Planned Languages ("Soon") */}
-                <div className="max-h-60 overflow-y-auto pe-1">
+                {/* Honest 26 Planned Languages ("Soon") */}
+                <div className="max-h-52 overflow-y-auto pe-1 mt-2">
                   <div className="grid grid-cols-2 gap-1.5">
                     {PLANNED_LANGUAGES.filter((l) => l.status === 'soon').map((item) => (
                       <div
@@ -783,7 +900,7 @@ export const Header: React.FC<HeaderProps> = ({
           className="h-full w-full"
           style={{
             backgroundColor: 'var(--tv-heading-ink)',
-            transformOrigin: lang === 'ur' ? 'right center' : 'left center',
+            transformOrigin: rtl ? 'right center' : 'left center',
             transform: 'scaleX(0)',
           }}
         />
@@ -835,7 +952,13 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Mobile Popular Picks */}
           <div className="space-y-1.5">
             <div className="text-[11px] font-bold uppercase tracking-wider" style={{ color: 'var(--tv-accent-ink)' }}>
-              {lang === 'ur' ? 'مقبول اوزار' : 'Popular Tools'}
+              {lang === 'ur'
+                ? 'مقبول اوزار'
+                : lang === 'hi'
+                  ? 'लोकप्रिय टूल'
+                  : lang === 'ar'
+                    ? 'الأدوات الشائعة'
+                    : 'Popular Tools'}
             </div>
             <div className="grid grid-cols-2 gap-1.5">
               {['pdf-merger', 'image-compressor', 'json-formatter', 'calculator'].map((id) => {
@@ -857,7 +980,7 @@ export const Header: React.FC<HeaderProps> = ({
                     }}
                   >
                     <ToolIconBadge toolId={tool.id} size="xs" />
-                    <span className="truncate">{tool.title[lang]}</span>
+                    <span className="truncate">{loc(tool.title, lang)}</span>
                   </button>
                 );
               })}
@@ -880,7 +1003,13 @@ export const Header: React.FC<HeaderProps> = ({
                 className="text-xs font-semibold underline"
                 style={{ color: 'var(--tv-accent-ink)' }}
               >
-                {lang === 'ur' ? 'زمرہ کھولیں' : 'View category'}
+                {lang === 'ur'
+                  ? 'زمرہ کھولیں'
+                  : lang === 'hi'
+                    ? 'श्रेणी देखें'
+                    : lang === 'ar'
+                      ? 'عرض القسم'
+                      : 'View category'}
               </button>
             </div>
 
@@ -902,7 +1031,7 @@ export const Header: React.FC<HeaderProps> = ({
                 const count = (categoryCounts[cat.id] ?? []).length;
                 return (
                   <option key={cat.id} value={cat.id}>
-                    {cat.label[lang]} ({fmt.format(count)})
+                    {loc(cat.label, lang)} ({fmt.format(count)})
                   </option>
                 );
               })}
@@ -921,8 +1050,12 @@ export const Header: React.FC<HeaderProps> = ({
                   onChange={(e) => setCatSearchQuery(e.target.value)}
                   placeholder={
                     lang === 'ur'
-                      ? `${activeCategoryMeta.label[lang]} میں تلاش کریں...`
-                      : `Filter ${activeCategoryMeta.label[lang].toLowerCase()}...`
+                      ? `${loc(activeCategoryMeta.label, lang)} میں تلاش کریں...`
+                      : lang === 'hi'
+                        ? `${loc(activeCategoryMeta.label, lang)} में खोजें...`
+                        : lang === 'ar'
+                          ? `ابحث في ${loc(activeCategoryMeta.label, lang)}...`
+                          : `Filter ${loc(activeCategoryMeta.label, lang).toLowerCase()}...`
                   }
                   className="tv-control w-full min-h-[38px] ps-8 pe-3 border text-xs bg-transparent"
                   style={{
@@ -957,10 +1090,10 @@ export const Header: React.FC<HeaderProps> = ({
                   >
                     <span className="flex items-center gap-2 min-w-0">
                       <ToolIconBadge toolId={tool.id} size="xs" />
-                      <span className="truncate">{tool.title[lang]}</span>
+                      <span className="truncate">{loc(tool.title, lang)}</span>
                     </span>
                     <ArrowRight
-                      className={`w-3.5 h-3.5 shrink-0 ${lang === 'ur' ? 'rotate-180' : ''}`}
+                      className={`w-3.5 h-3.5 shrink-0 ${rtl ? 'rotate-180' : ''}`}
                       style={{ color: 'var(--tv-accent-ink)' }}
                       strokeWidth={2}
                       aria-hidden="true"

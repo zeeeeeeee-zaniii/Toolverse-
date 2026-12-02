@@ -11,7 +11,7 @@ import {
   Upload,
 } from 'lucide-react';
 import { jsPDF } from 'jspdf';
-import { UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
+import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
 import { TrustGauge } from './TrustGauge';
 
 interface PdfSplitterWorkspaceProps {
@@ -39,8 +39,8 @@ export const PdfSplitterWorkspace: React.FC<PdfSplitterWorkspaceProps> = ({
   const [splitting, setSplitting] = useState<boolean>(false);
   const [splitUrl, setSplitUrl] = useState<string | null>(null);
 
-  const toolTitle = tool.title[lang] || (lang === 'ur' ? 'براؤزر پی ڈی ایف اسپلٹر' : 'Browser PDF Splitter');
-  const toolSummary = tool.summary[lang] || 'Split PDF pages locally in your browser with zero server uploads.';
+  const toolTitle = loc(tool.title, lang) || (lang === 'ur' ? 'براؤزر پی ڈی ایف اسپلٹر' : 'Browser PDF Splitter');
+  const toolSummary = loc(tool.summary, lang) || 'Split PDF pages locally in your browser with zero server uploads.';
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -105,7 +105,7 @@ export const PdfSplitterWorkspace: React.FC<PdfSplitterWorkspaceProps> = ({
             className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2"
             style={{ backgroundColor: 'var(--tv-surface)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}
           >
-            <ArrowLeft className={`w-4 h-4 ${lang === 'ur' ? 'rotate-180' : ''}`} style={{ color: 'var(--tv-gold-ink)' }} />
+            <ArrowLeft className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''}`} style={{ color: 'var(--tv-gold-ink)' }} />
             <span>{t.backToBench}</span>
           </button>
           <button

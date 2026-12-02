@@ -213,6 +213,123 @@ const categories: AdminCategory[] = [
     sortOrder: 18,
     isActive: true,
   },
+  {
+    id: 'cat-torque',
+    slug: 'torque',
+    nameEn: 'Torque Converters',
+    nameUr: 'ٹর্ক کنورٹرز',
+    descriptionEn: 'Exact data-driven Newton Meter, Kilonewton Meter, Millinewton Meter, Dyne Centimeter, Kilogram Meter, Gram Centimeter, Kilogram Centimeter, Foot Pound, Inch Pound, and Ounce Inch asymmetric converters.',
+    sortOrder: 19,
+    isActive: true,
+  },
+  {
+    id: 'cat-unit-conversion-torque',
+    slug: 'unit-conversion-torque',
+    nameEn: 'Unit Conversion — Torque',
+    nameUr: 'یونٹ تبدیلی — ٹرک',
+    descriptionEn: 'Exact data-driven full-matrix torque converters across Newton Meter, Kilonewton Meter, Kilogram Force Meter, Foot Pound, Pound Foot, Pound Inch, Ounce Inch, and Dyne Centimeter.',
+    sortOrder: 20,
+    isActive: true,
+  },
+  {
+    id: 'cat-luminance',
+    slug: 'luminance',
+    nameEn: 'Luminance Conversion',
+    nameUr: 'چمک (Luminance) کنورٹرز',
+    descriptionEn: 'Exact data-driven Candela per sq m, Nit, Candela per sq cm, Candela per sq ft, Stilb, Lambert, Foot-lambert, Apostilb, Millilambert, and Microlambert luminance converters.',
+    sortOrder: 21,
+    isActive: true,
+  },
+  {
+    id: 'cat-time-zone',
+    slug: 'time-zone',
+    nameEn: 'Time Zone Conversion',
+    nameUr: 'ٹائم زون کنورٹرز',
+    descriptionEn: 'DST-aware city time zone converters across 20 global cities (4 hubs and 16 spokes) using live browser time zone rules.',
+    sortOrder: 22,
+    isActive: true,
+  },
+  {
+    id: 'cat-currency',
+    slug: 'currency',
+    nameEn: 'Currency Conversion',
+    nameUr: 'کرنسی کنورٹرز',
+    descriptionEn: 'Live-rate USD & PKR hub currency converters across 20 world currencies with daily browser caching and manual rate override.',
+    sortOrder: 23,
+    isActive: true,
+  },
+  {
+    id: 'cat-unit-conversion-paper-size',
+    slug: 'unit-conversion-paper-size',
+    nameEn: 'Unit Conversion — Paper Size',
+    nameUr: 'یونٹ تبدیلی — کاغذ کا سائز',
+    descriptionEn: 'Exact definition-area paper size converters across A0, A1, A2, A3, A4, A5, Letter, Legal, and Tabloid with mm and inch dimensions.',
+    sortOrder: 24,
+    isActive: true,
+  },
+  {
+    id: 'cat-electric-current',
+    slug: 'electric-current',
+    nameEn: 'Electric Current Conversion',
+    nameUr: 'برقی رو (Electric Current) کنورٹرز',
+    descriptionEn: 'Exact 70 asymmetric electric current converters across Ampere, Milliampere, Microampere, Nanoampere, Kiloampere, Abampere, Biot, Statampere, Franklin per Second, and Gilbert.',
+    sortOrder: 25,
+    isActive: true,
+  },
+  {
+    id: 'cat-data-format',
+    slug: 'data-format',
+    nameEn: 'Data Format Conversion',
+    nameUr: 'ڈیٹا فارمیٹ کنورٹرز',
+    descriptionEn: 'Full 90 browser-only data format converters across JSON, CSV, TSV, XML, YAML, TOML, SQL, HTML, Markdown, and TXT with local FileReader upload and Blob download.',
+    sortOrder: 26,
+    isActive: true,
+  },
+  {
+    id: 'cat-unit-conversion-frequency',
+    slug: 'unit-conversion-frequency',
+    nameEn: 'Unit Conversion — Frequency',
+    nameUr: 'یونٹ تبدیلی — تعدد (Frequency)',
+    descriptionEn: 'Full 56 frequency and angular-frequency converters across Hertz, Kilohertz, Megahertz, Gigahertz, Terahertz, RPM, Radians per Second, and Degrees per Second.',
+    sortOrder: 27,
+    isActive: true,
+  },
+  {
+    id: 'cat-unit-conversion-temperature',
+    slug: 'unit-conversion-temperature',
+    nameEn: 'Unit Conversion — Temperature',
+    nameUr: 'یونٹ تبدیلی — درجہ حرارت (Temperature)',
+    descriptionEn: 'Full 56 formula-mode temperature converters across Celsius, Fahrenheit, Kelvin, Rankine, Réaumur, Delisle, Newton, and Rømer routed via Celsius.',
+    sortOrder: 28,
+    isActive: true,
+  },
+  {
+    id: 'cat-unit-conversion-force',
+    slug: 'unit-conversion-force',
+    nameEn: 'Unit Conversion — Force',
+    nameUr: 'یونٹ تبدیلی — قوت (Force)',
+    descriptionEn: 'Full 56 exact force converters across Newton, Kilonewton, Dyne, Pound Force, Ounce Force, Poundal, Kilogram Force, and metric Ton Force.',
+    sortOrder: 29,
+    isActive: true,
+  },
+  {
+    id: 'cat-unit-conversion-density',
+    slug: 'unit-conversion-density',
+    nameEn: 'Unit Conversion — Density',
+    nameUr: 'یونٹ تبدیلی — کثافت (Density)',
+    descriptionEn: 'Full 56 exact mass-density converters across kg/m³, g/cm³, g/L, kg/L, lb/ft³, lb/gal (US gallon), oz/in³, and imperial slug/ft³.',
+    sortOrder: 30,
+    isActive: true,
+  },
+  {
+    id: 'cat-unit-conversion-flow-rate',
+    slug: 'unit-conversion-flow-rate',
+    nameEn: 'Unit Conversion — Flow Rate',
+    nameUr: 'یونٹ تبدیلی — فلو ریٹ (Flow Rate)',
+    descriptionEn: 'Full 56 exact flow rate converters across cubic meters per second, liters per second, liters per minute, milliliters per second, cubic feet per second, cubic feet per minute, gallons per minute, and barrels per day.',
+    sortOrder: 31,
+    isActive: true,
+  },
 ];
 
 function isEngineCategoryId(categoryId: string): boolean {
@@ -229,7 +346,20 @@ function isEngineCategoryId(categoryId: string): boolean {
     categoryId === 'cat-data-storage' ||
     categoryId === 'cat-speed' ||
     categoryId === 'cat-power' ||
-    categoryId === 'cat-area'
+    categoryId === 'cat-area' ||
+    categoryId === 'cat-torque' ||
+    categoryId === 'cat-unit-conversion-torque' ||
+    categoryId === 'cat-luminance' ||
+    categoryId === 'cat-time-zone' ||
+    categoryId === 'cat-currency' ||
+    categoryId === 'cat-unit-conversion-paper-size' ||
+    categoryId === 'cat-electric-current' ||
+    categoryId === 'cat-data-format' ||
+    categoryId === 'cat-unit-conversion-frequency' ||
+    categoryId === 'cat-unit-conversion-temperature' ||
+    categoryId === 'cat-unit-conversion-force' ||
+    categoryId === 'cat-unit-conversion-density' ||
+    categoryId === 'cat-unit-conversion-flow-rate'
   );
 }
 
@@ -2094,7 +2224,31 @@ export async function registerEngineToolsIntoStore(): Promise<number> {
                               ? 'Power Pairs'
                               : def.categorySlug === 'area'
                                 ? 'Area Pairs'
-                                : 'Length Pairs',
+                                : def.categorySlug === 'torque'
+                                  ? 'Torque Pairs'
+                                  : def.categorySlug === 'unit-conversion-torque'
+                                    ? 'Unit Conversion — Torque Pairs'
+                                    : def.categorySlug === 'luminance'
+                                      ? 'Luminance Pairs'
+                                      : def.categorySlug === 'time-zone'
+                                        ? 'Time Zone Pairs'
+                                        : def.categorySlug === 'currency'
+                                          ? 'Currency Pairs'
+                                          : def.categorySlug === 'unit-conversion-paper-size'
+                                            ? 'Paper Size Pairs'
+                                            : def.categorySlug === 'electric-current'
+                                              ? 'Electric Current Pairs'
+                                              : def.categorySlug === 'data-format'
+                                                ? 'Data Format Pairs'
+                                                : def.categorySlug === 'unit-conversion-frequency'
+                                                  ? 'Frequency Pairs'
+                                                  : def.categorySlug === 'unit-conversion-temperature'
+                                                    ? 'Temperature Pairs'
+                                                    : def.categorySlug === 'unit-conversion-force'
+                                                      ? 'Force Pairs'
+                                                      : def.categorySlug === 'unit-conversion-density'
+                                                        ? 'Density Pairs'
+                                                        : 'Length Pairs',
       status: 'published',
       processingMode: 'browser',
       publishedAt: isoAtOffset(-1),
@@ -2103,7 +2257,13 @@ export async function registerEngineToolsIntoStore(): Promise<number> {
       accepts:
         def.categorySlug === 'colour'
           ? 'Colour notation or swatch code'
-          : 'Numeric value + source & target units',
+          : def.categorySlug === 'time-zone'
+            ? 'Date, local time & source/target cities'
+            : def.categorySlug === 'currency'
+              ? 'Amount, source & target currencies + live or manual rate'
+              : def.categorySlug === 'data-format'
+                ? 'Pasted text or local file (.json, .csv, .tsv, .xml, .yaml, .toml, .sql, .html, .md, .txt)'
+                : 'Numeric value + source & target units',
       produces: def.metadata.summary.en,
       fields: def.fields.map((f) => ({
         name: f.name,
@@ -2180,6 +2340,19 @@ export function getAdminProgressSummary(): AdminProgressSummary {
     'cat-speed': 90,
     'cat-power': 90,
     'cat-area': 90,
+    'cat-torque': 90,
+    'cat-unit-conversion-torque': 56,
+    'cat-luminance': 78,
+    'cat-time-zone': 76,
+    'cat-currency': 74,
+    'cat-unit-conversion-paper-size': 72,
+    'cat-electric-current': 70,
+    'cat-data-format': 90,
+    'cat-unit-conversion-frequency': 56,
+    'cat-unit-conversion-temperature': 56,
+    'cat-unit-conversion-force': 56,
+    'cat-unit-conversion-density': 56,
+    'cat-unit-conversion-flow-rate': 56,
   };
 
   const categoriesProgress: CategoryProgressItem[] = getCategories().map((cat) => {

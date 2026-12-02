@@ -523,7 +523,7 @@ export default function AdminApp() {
                       color: 'var(--tv-gold-ink)',
                     }}
                   >
-                    {progressSummary.coreToolsCount} Core + {progressSummary.categoriesProgress.find((c) => c.slug === 'length')?.published ?? 0} Length + {progressSummary.categoriesProgress.find((c) => c.slug === 'volume')?.published ?? 0} Volume + {progressSummary.categoriesProgress.find((c) => c.slug === 'data-transfer')?.published ?? 0} Data Transfer + {progressSummary.categoriesProgress.find((c) => c.slug === 'colour')?.published ?? 0} Colour + {progressSummary.categoriesProgress.find((c) => c.slug === 'angle')?.published ?? 0} Angle + {progressSummary.categoriesProgress.find((c) => c.slug === 'time')?.published ?? 0} Time + {progressSummary.categoriesProgress.find((c) => c.slug === 'pressure')?.published ?? 0} Pressure + {progressSummary.categoriesProgress.find((c) => c.slug === 'mass-weight')?.published ?? 0} Mass & Weight + {progressSummary.categoriesProgress.find((c) => c.slug === 'energy')?.published ?? 0} Energy + {progressSummary.categoriesProgress.find((c) => c.slug === 'data-storage')?.published ?? 0} Data Storage + {progressSummary.categoriesProgress.find((c) => c.slug === 'speed')?.published ?? 0} Speed + {progressSummary.categoriesProgress.find((c) => c.slug === 'power')?.published ?? 0} Power + {progressSummary.categoriesProgress.find((c) => c.slug === 'area')?.published ?? 0} Area = {progressSummary.combinedActiveCount}
+                    {progressSummary.coreToolsCount} Core + {progressSummary.categoriesProgress.find((c) => c.slug === 'length')?.published ?? 0} Length + {progressSummary.categoriesProgress.find((c) => c.slug === 'volume')?.published ?? 0} Volume + {progressSummary.categoriesProgress.find((c) => c.slug === 'data-transfer')?.published ?? 0} Data Transfer + {progressSummary.categoriesProgress.find((c) => c.slug === 'colour')?.published ?? 0} Colour + {progressSummary.categoriesProgress.find((c) => c.slug === 'angle')?.published ?? 0} Angle + {progressSummary.categoriesProgress.find((c) => c.slug === 'time')?.published ?? 0} Time + {progressSummary.categoriesProgress.find((c) => c.slug === 'pressure')?.published ?? 0} Pressure + {progressSummary.categoriesProgress.find((c) => c.slug === 'mass-weight')?.published ?? 0} Mass & Weight + {progressSummary.categoriesProgress.find((c) => c.slug === 'energy')?.published ?? 0} Energy + {progressSummary.categoriesProgress.find((c) => c.slug === 'data-storage')?.published ?? 0} Data Storage + {progressSummary.categoriesProgress.find((c) => c.slug === 'speed')?.published ?? 0} Speed + {progressSummary.categoriesProgress.find((c) => c.slug === 'power')?.published ?? 0} Power + {progressSummary.categoriesProgress.find((c) => c.slug === 'area')?.published ?? 0} Area + {progressSummary.categoriesProgress.find((c) => c.slug === 'torque')?.published ?? 0} Torque + {progressSummary.categoriesProgress.find((c) => c.slug === 'unit-conversion-torque')?.published ?? 0} Unit Conversion — Torque + {progressSummary.categoriesProgress.find((c) => c.slug === 'luminance')?.published ?? 0} Luminance + {progressSummary.categoriesProgress.find((c) => c.slug === 'time-zone')?.published ?? 0} Time Zone + {progressSummary.categoriesProgress.find((c) => c.slug === 'currency')?.published ?? 0} Currency + {progressSummary.categoriesProgress.find((c) => c.slug === 'unit-conversion-paper-size')?.published ?? 0} Paper Size + {progressSummary.categoriesProgress.find((c) => c.slug === 'electric-current')?.published ?? 0} Electric Current + {progressSummary.categoriesProgress.find((c) => c.slug === 'data-format')?.published ?? 0} Data Format + {progressSummary.categoriesProgress.find((c) => c.slug === 'unit-conversion-frequency')?.published ?? 0} Unit Conversion — Frequency + {progressSummary.categoriesProgress.find((c) => c.slug === 'unit-conversion-temperature')?.published ?? 0} Unit Conversion — Temperature + {progressSummary.categoriesProgress.find((c) => c.slug === 'unit-conversion-force')?.published ?? 0} Unit Conversion — Force + {progressSummary.categoriesProgress.find((c) => c.slug === 'unit-conversion-density')?.published ?? 0} Unit Conversion — Density + {progressSummary.categoriesProgress.find((c) => c.slug === 'unit-conversion-flow-rate')?.published ?? 0} Unit Conversion — Flow Rate = {progressSummary.combinedActiveCount}
                   </span>
                 </div>
 
@@ -680,6 +680,149 @@ export default function AdminApp() {
                     </div>
                     <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
                       10 units × 9 ordered pairs
+                    </span>
+                  </div>
+                  <div className="tv-recess p-4 space-y-1">
+                    <span className="text-xs font-medium block" style={{ color: 'var(--tv-ink-faint)' }}>
+                      Torque Converters
+                    </span>
+                    <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'torque')?.published ?? 0} / 90
+                    </div>
+                    <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
+                      5 full + 7 partial asymmetric pairs
+                    </span>
+                  </div>
+                  <div className="tv-recess p-4 space-y-1">
+                    <span className="text-xs font-medium block" style={{ color: 'var(--tv-ink-faint)' }}>
+                      Unit Conversion — Torque
+                    </span>
+                    <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'unit-conversion-torque')?.published ?? 0} / 56
+                    </div>
+                    <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
+                      8 units × 7 ordered pairs
+                    </span>
+                  </div>
+                  <div className="tv-recess p-4 space-y-1">
+                    <span className="text-xs font-medium block" style={{ color: 'var(--tv-ink-faint)' }}>
+                      Luminance Conversion
+                    </span>
+                    <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'luminance')?.published ?? 0} / 78
+                    </div>
+                    <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
+                      10 units · 78 CSV subset pairs
+                    </span>
+                  </div>
+                  <div className="tv-recess p-4 space-y-1">
+                    <span className="text-xs font-medium block" style={{ color: 'var(--tv-ink-faint)' }}>
+                      Time Zone Conversion
+                    </span>
+                    <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'time-zone')?.published ?? 0} / 76
+                    </div>
+                    <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
+                      16 spokes × 4 hubs + 4 × 3 hub pairs
+                    </span>
+                  </div>
+                  <div className="tv-recess p-4 space-y-1">
+                    <span className="text-xs font-medium block" style={{ color: 'var(--tv-ink-faint)' }}>
+                      Currency Conversion
+                    </span>
+                    <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'currency')?.published ?? 0} / 74
+                    </div>
+                    <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
+                      20 currencies · 74 USD & PKR hub pairs
+                    </span>
+                  </div>
+                  <div className="tv-recess p-4 space-y-1">
+                    <span className="text-xs font-medium block" style={{ color: 'var(--tv-ink-faint)' }}>
+                      Unit Conversion — Paper Size
+                    </span>
+                    <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'unit-conversion-paper-size')?.published ?? 0} / 72
+                    </div>
+                    <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
+                      9 sizes · A0–A5, Letter, Legal & Tabloid
+                    </span>
+                  </div>
+                  <div className="tv-recess p-4 space-y-1">
+                    <span className="text-xs font-medium block" style={{ color: 'var(--tv-ink-faint)' }}>
+                      Electric Current Conversion
+                    </span>
+                    <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'electric-current')?.published ?? 0} / 70
+                    </div>
+                    <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
+                      10 units · 45 full + 25 partial pairs
+                    </span>
+                  </div>
+                  <div className="tv-recess p-4 space-y-1">
+                    <span className="text-xs font-medium block" style={{ color: 'var(--tv-ink-faint)' }}>
+                      Data Format Conversion
+                    </span>
+                    <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'data-format')?.published ?? 0} / 90
+                    </div>
+                    <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
+                      10 formats × 9 ordered pairs
+                    </span>
+                  </div>
+                  <div className="tv-recess p-4 space-y-1">
+                    <span className="text-xs font-medium block" style={{ color: 'var(--tv-ink-faint)' }}>
+                      Unit Conversion — Frequency
+                    </span>
+                    <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'unit-conversion-frequency')?.published ?? 0} / 56
+                    </div>
+                    <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
+                      8 units × 7 ordered pairs
+                    </span>
+                  </div>
+                  <div className="tv-recess p-4 space-y-1">
+                    <span className="text-xs font-medium block" style={{ color: 'var(--tv-ink-faint)' }}>
+                      Unit Conversion — Temperature
+                    </span>
+                    <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'unit-conversion-temperature')?.published ?? 0} / 56
+                    </div>
+                    <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
+                      8 units × 7 formula-mode pairs
+                    </span>
+                  </div>
+                  <div className="tv-recess p-4 space-y-1">
+                    <span className="text-xs font-medium block" style={{ color: 'var(--tv-ink-faint)' }}>
+                      Unit Conversion — Force
+                    </span>
+                    <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'unit-conversion-force')?.published ?? 0} / 56
+                    </div>
+                    <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
+                      8 units × 7 ordered pairs
+                    </span>
+                  </div>
+                  <div className="tv-recess p-4 space-y-1">
+                    <span className="text-xs font-medium block" style={{ color: 'var(--tv-ink-faint)' }}>
+                      Unit Conversion — Density
+                    </span>
+                    <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'unit-conversion-density')?.published ?? 0} / 56
+                    </div>
+                    <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
+                      8 units × 7 ordered pairs
+                    </span>
+                  </div>
+                  <div className="tv-recess p-4 space-y-1">
+                    <span className="text-xs font-medium block" style={{ color: 'var(--tv-ink-faint)' }}>
+                      Unit Conversion — Flow Rate
+                    </span>
+                    <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'unit-conversion-flow-rate')?.published ?? 0} / 56
+                    </div>
+                    <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
+                      8 units × 7 ordered pairs
                     </span>
                   </div>
                   <div className="tv-recess p-4 space-y-1">

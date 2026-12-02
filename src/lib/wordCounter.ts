@@ -1,3 +1,5 @@
+import type { Lang } from '../data/benchData.ts';
+
 export interface TextMetrics {
   words: number;
   charactersWithSpaces: number;
@@ -53,12 +55,12 @@ export function analyzeText(
   const matchedWords = trimmed.length === 0 ? [] : trimmed.match(wordPattern) ?? [];
   const words = matchedWords.length;
 
-  // Sentence boundaries supporting Latin (.!?) and Urdu/Arabic (۔ ؟)
+  // Sentence boundaries supporting Latin (.!?), Urdu/Arabic (۔ ؟), and Devanagari (। ॥)
   const sentenceParts =
     trimmed.length === 0
       ? []
       : trimmed
-          .split(/[.!?۔؟\n]+/)
+          .split(/[.!?۔؟।॥\n]+/)
           .map((s) => s.trim())
           .filter((s) => /[\p{L}\p{M}\p{N}]/u.test(s));
   const sentences = sentenceParts.length;
@@ -94,13 +96,26 @@ export function analyzeText(
   };
 }
 
-export function formatDuration(seconds: number, lang: 'en' | 'ur'): string {
-  const fmt = new Intl.NumberFormat(lang === 'ur' ? 'ur-PK' : 'en-US');
+function getLocaleTag(lang: Lang): string {
+  if (lang === 'ur') return 'ur-PK';
+  if (lang === 'hi') return 'hi-IN';
+  if (lang === 'ar') return 'ar';
+  return 'en-US';
+}
+
+export function formatDuration(seconds: number, lang: Lang): string {
+  const fmt = new Intl.NumberFormat(getLocaleTag(lang));
   if (seconds === 0) {
-    return lang === 'ur' ? '0 سیکنڈ' : '0 sec';
+    if (lang === 'ur') return `${fmt.format(0)} سیکنڈ`;
+    if (lang === 'hi') return `${fmt.format(0)} सेकंड`;
+    if (lang === 'ar') return `${fmt.format(0)} ثانية`;
+    return '0 sec';
   }
   if (seconds < 60) {
-    return lang === 'ur' ? `${fmt.format(seconds)} سیکنڈ` : `${fmt.format(seconds)} sec`;
+    if (lang === 'ur') return `${fmt.format(seconds)} سیکنڈ`;
+    if (lang === 'hi') return `${fmt.format(seconds)} सेकंड`;
+    if (lang === 'ar') return `${fmt.format(seconds)} ثانية`;
+    return `${fmt.format(seconds)} sec`;
   }
   const mins = Math.floor(seconds / 60);
   const secs = seconds % 60;
@@ -109,13 +124,23 @@ export function formatDuration(seconds: number, lang: 'en' | 'ur'): string {
       ? `${fmt.format(mins)} منٹ`
       : `${fmt.format(mins)} منٹ ${fmt.format(secs)} سیکنڈ`;
   }
+  if (lang === 'hi') {
+    return secs === 0
+      ? `${fmt.format(mins)} मिनट`
+      : `${fmt.format(mins)} मिनट ${fmt.format(secs)} सेकंड`;
+  }
+  if (lang === 'ar') {
+    return secs === 0
+      ? `${fmt.format(mins)} دقيقة`
+      : `${fmt.format(mins)} دقيقة ${fmt.format(secs)} ثانية`;
+  }
   return secs === 0
     ? `${fmt.format(mins)} min`
     : `${fmt.format(mins)} min ${fmt.format(secs)} sec`;
 }
 
-export function formatBytes(bytes: number, lang: 'en' | 'ur'): string {
-  const fmt = new Intl.NumberFormat(lang === 'ur' ? 'ur-PK' : 'en-US', {
+export function formatBytes(bytes: number, lang: Lang): string {
+  const fmt = new Intl.NumberFormat(getLocaleTag(lang), {
     maximumFractionDigits: 1,
   });
   if (bytes < 1024) {

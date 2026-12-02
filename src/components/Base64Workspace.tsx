@@ -8,7 +8,7 @@ import {
   Repeat,
   Trash2,
 } from 'lucide-react';
-import { UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
+import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
 import { TrustGauge } from './TrustGauge';
 
 interface Base64WorkspaceProps {
@@ -33,8 +33,8 @@ export const Base64Workspace: React.FC<Base64WorkspaceProps> = ({
   const [input, setInput] = useState('');
   const [copied, setCopied] = useState(false);
 
-  const toolTitle = tool.title[lang] || (lang === 'ur' ? 'بیس 64 انکوڈر اور ڈिकोڈر' : 'Base64 Encoder & Decoder');
-  const toolSummary = tool.summary[lang] || 'Encode text to Base64 or decode Base64 strings locally in your browser with zero server uploads.';
+  const toolTitle = loc(tool.title, lang) || (lang === 'ur' ? 'بیس 64 انکوڈر اور ڈिकोڈر' : 'Base64 Encoder & Decoder');
+  const toolSummary = loc(tool.summary, lang) || 'Encode text to Base64 or decode Base64 strings locally in your browser with zero server uploads.';
 
   const output = useMemo(() => {
     if (!input) return { text: '', error: null };
@@ -107,7 +107,7 @@ export const Base64Workspace: React.FC<Base64WorkspaceProps> = ({
             className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2"
             style={{ backgroundColor: 'var(--tv-surface)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}
           >
-            <ArrowLeft className={`w-4 h-4 ${lang === 'ur' ? 'rotate-180' : ''}`} style={{ color: 'var(--tv-gold-ink)' }} />
+            <ArrowLeft className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''}`} style={{ color: 'var(--tv-gold-ink)' }} />
             <span>{t.backToBench}</span>
           </button>
           <button

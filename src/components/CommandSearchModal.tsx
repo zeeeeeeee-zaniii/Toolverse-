@@ -3,6 +3,8 @@ import { ArrowRight, Search, X } from 'lucide-react';
 import {
   POPULAR_SEARCH_CHIPS,
   UI_COPY,
+  isRtlLang,
+  loc,
   searchTools,
   type BenchToolItem,
   type Lang,
@@ -35,6 +37,10 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const requestInputId = useId();
   const t = UI_COPY[lang];
+  const rtl = isRtlLang(lang);
+  const fmt = new Intl.NumberFormat(
+    lang === 'ur' ? 'ur-PK' : lang === 'hi' ? 'hi-IN' : lang === 'ar' ? 'ar' : 'en-US',
+  );
 
   useEffect(() => {
     if (open) {
@@ -149,8 +155,12 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
               {matches.length > 24 && (
                 <p className="tv-mono text-xs px-1 m-0" style={{ color: 'var(--tv-gold-ink)' }}>
                   {lang === 'ur'
-                    ? `${matches.length} میں سے سرفہرست 24 نتائج دکھائے جا رہے ہیں`
-                    : `Showing top 24 of ${matches.length} matches — type more to narrow`}
+                    ? `${fmt.format(matches.length)} میں سے سرفہرست ${fmt.format(24)} نتائج دکھائے جا رہے ہیں`
+                    : lang === 'hi'
+                      ? `${fmt.format(matches.length)} में से शीर्ष ${fmt.format(24)} परिणाम`
+                      : lang === 'ar'
+                        ? `عرض أفضل ${fmt.format(24)} من أصل ${fmt.format(matches.length)} نتيجة`
+                        : `Showing top 24 of ${matches.length} matches — type more to narrow`}
                 </p>
               )}
               {matches.slice(0, 24).map((tool) => {
@@ -185,15 +195,15 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
                             {isLive ? t.statusLive : t.statusPlanned}
                           </span>
                           <span aria-hidden="true">·</span>
-                          <span>{tool.category[lang]}</span>
+                          <span>{loc(tool.category, lang)}</span>
                           <span aria-hidden="true">·</span>
-                          <span>{tool.processingLabel[lang]}</span>
+                          <span>{loc(tool.processingLabel, lang)}</span>
                         </div>
                         <div className="text-base font-semibold" style={{ color: 'var(--tv-ink)' }}>
-                          {tool.title[lang]}
+                          {loc(tool.title, lang)}
                         </div>
                         <p className="text-sm line-clamp-2" style={{ color: 'var(--tv-ink-muted)' }}>
-                          {tool.summary[lang]}
+                          {loc(tool.summary, lang)}
                         </p>
                         {tool.formats && tool.formats.length > 0 && (
                           <div className="tv-mono text-[11px]" style={{ color: 'var(--tv-sage-ink)' }} dir="ltr">
@@ -204,7 +214,7 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
                     </div>
                     {isLive && (
                       <ArrowRight
-                        className={`w-5 h-5 shrink-0 ${lang === 'ur' ? 'rotate-180' : ''}`}
+                        className={`w-5 h-5 shrink-0 ${rtl ? 'rotate-180' : ''}`}
                         style={{ color: 'var(--tv-gold-ink)' }}
                         strokeWidth={1.5}
                         aria-hidden="true"
@@ -244,7 +254,7 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
                   >
                     <span>{t.zeroResultsNearest}</span>
                     <ArrowRight
-                      className={`w-4 h-4 ${lang === 'ur' ? 'rotate-180' : ''}`}
+                      className={`w-4 h-4 ${rtl ? 'rotate-180' : ''}`}
                       strokeWidth={1.5}
                       aria-hidden="true"
                     />

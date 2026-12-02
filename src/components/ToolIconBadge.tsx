@@ -8,10 +8,12 @@ import {
   CalendarDays,
   CaseSensitive,
   Clock,
+  Coins,
   Combine,
   Compass,
   Droplets,
   Eraser,
+  FileCode2,
   FileDown,
   FileImage,
   FilePlus2,
@@ -28,9 +30,12 @@ import {
   Scaling,
   Scissors,
   SlidersHorizontal,
+  Sun,
+  Thermometer,
   Wind,
   Wrench,
   Zap,
+  Waves,
 } from 'lucide-react';
 import type { ToolFilterGroup } from '../data/benchData';
 
@@ -390,10 +395,165 @@ const UNIT_SHORT_CODES: Record<string, string> = {
   'square-inch': 'in²',
   acre: 'ac',
   hectare: 'ha',
+  // Torque
+  'newton-meter': 'N·m',
+  'kilonewton-meter': 'kN·m',
+  'millinewton-meter': 'mN·m',
+  'dyne-centimeter': 'dyn·cm',
+  'kilogram-meter': 'kgf·m',
+  'gram-centimeter': 'g·cm',
+  'kilogram-centimeter': 'kg·cm',
+  'pound-foot': 'lbf·ft',
+  'inch-pound': 'in·lbf',
+  'pound-inch': 'lbf·in',
+  'ounce-inch': 'oz·in',
+  'kilogram-force-meter': 'kgf·m',
+  // Luminance
+  'candela-per-sq-m': 'cd/m²',
+  nit: 'nt',
+  'candela-per-sq-cm': 'cd/cm²',
+  'candela-per-sq-ft': 'cd/ft²',
+  stilb: 'sb',
+  lambert: 'L',
+  'foot-lambert': 'fL',
+  apostilb: 'asb',
+  millilambert: 'mL',
+  microlambert: 'µL',
+  // Time Zone Cities
+  'new-york': 'NYC',
+  london: 'LON',
+  dubai: 'DXB',
+  karachi: 'KHI',
+  paris: 'PAR',
+  berlin: 'BER',
+  lahore: 'LHE',
+  mumbai: 'BOM',
+  delhi: 'DEL',
+  dhaka: 'DAC',
+  tokyo: 'TYO',
+  sydney: 'SYD',
+  singapore: 'SIN',
+  toronto: 'YYZ',
+  'los-angeles': 'LAX',
+  chicago: 'CHI',
+  moscow: 'MOW',
+  istanbul: 'IST',
+  cairo: 'CAI',
+  jakarta: 'JKT',
+  // Currencies
+  usd: 'USD',
+  pkr: 'PKR',
+  eur: 'EUR',
+  gbp: 'GBP',
+  inr: 'INR',
+  aed: 'AED',
+  aud: 'AUD',
+  bdt: 'BDT',
+  brl: 'BRL',
+  cad: 'CAD',
+  chf: 'CHF',
+  cny: 'CNY',
+  idr: 'IDR',
+  jpy: 'JPY',
+  krw: 'KRW',
+  mxn: 'MXN',
+  rub: 'RUB',
+  sar: 'SAR',
+  try: 'TRY',
+  zar: 'ZAR',
+  // Paper Sizes
+  'a0-paper-size': 'A0',
+  'a1-paper-size': 'A1',
+  'a2-paper-size': 'A2',
+  'a3-paper-size': 'A3',
+  'a4-paper-size': 'A4',
+  'a5-paper-size': 'A5',
+  'letter-paper-size': 'LTR',
+  'legal-paper-size': 'LGL',
+  'tabloid-paper-size': 'TBL',
+  // Electric Current
+  ampere: 'A',
+  milliampere: 'mA',
+  microampere: 'µA',
+  nanoampere: 'nA',
+  kiloampere: 'kA',
+  abampere: 'abA',
+  biot: 'Bi',
+  statampere: 'stA',
+  'franklin-per-second': 'Fr/s',
+  gilbert: 'Gi',
+  // Data Formats
+  json: 'JSON',
+  csv: 'CSV',
+  tsv: 'TSV',
+  xml: 'XML',
+  yaml: 'YAML',
+  toml: 'TOML',
+  sql: 'SQL',
+  html: 'HTML',
+  md: 'MD',
+  txt: 'TXT',
+  // Frequency
+  hertz: 'Hz',
+  kilohertz: 'kHz',
+  megahertz: 'MHz',
+  gigahertz: 'GHz',
+  terahertz: 'THz',
+  rpm: 'RPM',
+  'radians-per-second': 'rad/s',
+  'degrees-per-second': '°/s',
+  // Temperature
+  celsius: '°C',
+  fahrenheit: '°F',
+  kelvin: 'K',
+  rankine: '°R',
+  reaumur: '°Ré',
+  delisle: '°De',
+  newton: '°N',
+  romer: '°Rø',
+  // Force
+  kilonewton: 'kN',
+  dyne: 'dyn',
+  'pound-force': 'lbf',
+  'ounce-force': 'ozf',
+  poundal: 'pdl',
+  'kilogram-force': 'kgf',
+  'ton-force': 'tf',
+  // Density
+  'kg-per-cubic-meter': 'kg/m³',
+  'g-per-cubic-centimeter': 'g/cm³',
+  'g-per-liter': 'g/L',
+  'kg-per-liter': 'kg/L',
+  'lb-per-cubic-foot': 'lb/ft³',
+  'lb-per-gallon': 'lb/gal',
+  'oz-per-cubic-inch': 'oz/in³',
+  'slug-per-cubic-foot': 'slug/ft³',
 };
 
+const FORCE_BADGE_UNITS = new Set([
+  'newton',
+  'kilonewton',
+  'dyne',
+  'pound-force',
+  'ounce-force',
+  'poundal',
+  'kilogram-force',
+  'ton-force',
+]);
+
+const TEMPERATURE_BADGE_UNITS = new Set([
+  'celsius',
+  'fahrenheit',
+  'kelvin',
+  'rankine',
+  'reaumur',
+  'delisle',
+  'newton',
+  'romer',
+]);
+
 const UNIT_FAMILY_META: Record<
-  'length' | 'volume' | 'data-transfer' | 'colour' | 'angle' | 'time' | 'pressure' | 'mass-weight' | 'energy' | 'data-storage' | 'speed' | 'power' | 'area',
+  'length' | 'volume' | 'data-transfer' | 'colour' | 'angle' | 'time' | 'time-zone' | 'currency' | 'unit-conversion-paper-size' | 'electric-current' | 'data-format' | 'unit-conversion-frequency' | 'unit-conversion-temperature' | 'unit-conversion-force' | 'unit-conversion-density' | 'unit-conversion-flow-rate' | 'pressure' | 'mass-weight' | 'energy' | 'data-storage' | 'speed' | 'power' | 'area' | 'torque' | 'unit-conversion-torque' | 'luminance',
   { Icon: IconComponent; palettes: PastelPalette[] }
 > = {
   length: {
@@ -448,6 +608,58 @@ const UNIT_FAMILY_META: Record<
     Icon: Maximize2,
     palettes: [PASTEL_TONES.mint, PASTEL_TONES.sage, PASTEL_TONES.emerald],
   },
+  torque: {
+    Icon: Gauge,
+    palettes: [PASTEL_TONES.amber, PASTEL_TONES.ochre, PASTEL_TONES.peach],
+  },
+  'unit-conversion-torque': {
+    Icon: Gauge,
+    palettes: [PASTEL_TONES.ochre, PASTEL_TONES.amber, PASTEL_TONES.coral],
+  },
+  luminance: {
+    Icon: Sun,
+    palettes: [PASTEL_TONES.amber, PASTEL_TONES.peach, PASTEL_TONES.ochre],
+  },
+  'time-zone': {
+    Icon: Clock,
+    palettes: [PASTEL_TONES.indigo, PASTEL_TONES.cobalt, PASTEL_TONES.sky],
+  },
+  currency: {
+    Icon: Coins,
+    palettes: [PASTEL_TONES.emerald, PASTEL_TONES.mint, PASTEL_TONES.sage],
+  },
+  'unit-conversion-paper-size': {
+    Icon: FileText,
+    palettes: [PASTEL_TONES.slate, PASTEL_TONES.indigo, PASTEL_TONES.sky],
+  },
+  'electric-current': {
+    Icon: Zap,
+    palettes: [PASTEL_TONES.amber, PASTEL_TONES.ochre, PASTEL_TONES.coral],
+  },
+  'data-format': {
+    Icon: FileCode2,
+    palettes: [PASTEL_TONES.cobalt, PASTEL_TONES.indigo, PASTEL_TONES.teal],
+  },
+  'unit-conversion-frequency': {
+    Icon: Activity,
+    palettes: [PASTEL_TONES.aqua, PASTEL_TONES.sky, PASTEL_TONES.indigo],
+  },
+  'unit-conversion-temperature': {
+    Icon: Thermometer,
+    palettes: [PASTEL_TONES.coral, PASTEL_TONES.amber, PASTEL_TONES.rose],
+  },
+  'unit-conversion-force': {
+    Icon: Gauge,
+    palettes: [PASTEL_TONES.cobalt, PASTEL_TONES.coral, PASTEL_TONES.amber],
+  },
+  'unit-conversion-density': {
+    Icon: Droplets,
+    palettes: [PASTEL_TONES.teal, PASTEL_TONES.aqua, PASTEL_TONES.indigo],
+  },
+  'unit-conversion-flow-rate': {
+    Icon: Waves,
+    palettes: [PASTEL_TONES.sky, PASTEL_TONES.teal, PASTEL_TONES.cobalt],
+  },
 };
 
 const SLUG_TO_FAMILY: Record<string, keyof typeof UNIT_FAMILY_META> = {};
@@ -455,6 +667,19 @@ const FAMILY_GROUPS: Array<[keyof typeof UNIT_FAMILY_META, string[]]> = [
   ['speed', ['meters-per-second', 'kilometers-per-hour', 'miles-per-hour', 'feet-per-second', 'knots', 'mach', 'speed-of-light', 'minutes-per-kilometer', 'minutes-per-mile', 'centimeters-per-second']],
   ['power', ['watt', 'kilowatt', 'megawatt', 'horsepower', 'metric-horsepower', 'btu-per-hour', 'calorie-per-second', 'erg-per-second', 'foot-pound-per-second', 'ton-of-refrigeration']],
   ['area', ['square-meter', 'square-kilometer', 'square-centimeter', 'square-millimeter', 'square-mile', 'square-yard', 'square-foot', 'square-inch', 'acre', 'hectare']],
+  ['torque', ['newton-meter', 'kilonewton-meter', 'millinewton-meter', 'dyne-centimeter', 'kilogram-meter', 'gram-centimeter', 'kilogram-centimeter', 'foot-pound', 'pound-foot', 'inch-pound', 'pound-inch', 'ounce-inch']],
+  ['unit-conversion-torque', ['kilogram-force-meter']],
+  ['luminance', ['candela-per-sq-m', 'nit', 'candela-per-sq-cm', 'candela-per-sq-ft', 'stilb', 'lambert', 'foot-lambert', 'apostilb', 'millilambert', 'microlambert']],
+  ['time-zone', ['new-york', 'london', 'dubai', 'karachi', 'paris', 'berlin', 'lahore', 'mumbai', 'delhi', 'dhaka', 'tokyo', 'sydney', 'singapore', 'toronto', 'los-angeles', 'chicago', 'moscow', 'istanbul', 'cairo', 'jakarta']],
+  ['currency', ['usd', 'pkr', 'eur', 'gbp', 'inr', 'aed', 'aud', 'bdt', 'brl', 'cad', 'chf', 'cny', 'idr', 'jpy', 'krw', 'mxn', 'rub', 'sar', 'try', 'zar']],
+  ['unit-conversion-paper-size', ['a0-paper-size', 'a1-paper-size', 'a2-paper-size', 'a3-paper-size', 'a4-paper-size', 'a5-paper-size', 'letter-paper-size', 'legal-paper-size', 'tabloid-paper-size']],
+  ['electric-current', ['ampere', 'milliampere', 'microampere', 'nanoampere', 'kiloampere', 'abampere', 'biot', 'statampere', 'franklin-per-second', 'gilbert']],
+  ['data-format', ['json', 'csv', 'tsv', 'xml', 'yaml', 'toml', 'sql', 'html', 'md', 'txt']],
+  ['unit-conversion-frequency', ['hertz', 'kilohertz', 'megahertz', 'gigahertz', 'terahertz', 'rpm', 'radians-per-second', 'degrees-per-second']],
+  ['unit-conversion-temperature', ['celsius', 'fahrenheit', 'kelvin', 'rankine', 'reaumur', 'delisle', 'newton', 'romer']],
+  ['unit-conversion-force', ['kilonewton', 'dyne', 'pound-force', 'ounce-force', 'poundal', 'kilogram-force', 'ton-force']],
+  ['unit-conversion-density', ['kg-per-cubic-meter', 'g-per-cubic-centimeter', 'g-per-liter', 'kg-per-liter', 'lb-per-cubic-foot', 'lb-per-gallon', 'oz-per-cubic-inch', 'slug-per-cubic-foot']],
+  ['unit-conversion-flow-rate', ['cubic-meters-per-second', 'liters-per-second', 'liters-per-minute', 'milliliters-per-second', 'cubic-feet-per-second', 'cubic-feet-per-minute', 'gallons-per-minute', 'barrels-per-day']],
   ['length', ['millimeter', 'millimetre', 'centimeter', 'centimetre', 'meter', 'metre', 'kilometer', 'kilometre', 'inch', 'foot', 'yard', 'mile', 'nautical-mile', 'micrometer', 'micrometre', 'nanometer', 'nanometre', 'light-year']],
   ['volume', ['milliliter', 'liter', 'cubic-centimeter', 'cubic-meter', 'cubic-inch', 'cubic-foot', 'us-gallon', 'uk-gallon', 'us-fluid-ounce', 'cup', 'pint', 'quart', 'tablespoon', 'teaspoon']],
   ['data-transfer', ['bit-per-second', 'kbit-per-second', 'mbit-per-second', 'gbit-per-second', 'tbit-per-second', 'pbit-per-second', 'byte-per-second', 'kb-per-second', 'mb-per-second', 'gb-per-second', 'tb-per-second', 'pb-per-second', 'kibibit-per-second', 'mebibit-per-second']],
@@ -531,13 +756,19 @@ export const ToolIconBadge: React.FC<ToolIconBadgeProps> = ({
   }
 
   // Pair converters: category pastel tile + matching icon / unit pair
-  const pairMatch = /^(.+)-to-(.+)-converter$/.exec(toolId);
+  const pairMatch = /^(.+)-to-(.+?)(?:-time)?-converter$/.exec(toolId);
   if (pairMatch) {
     const fromSlug = pairMatch[1];
     const toSlug = pairMatch[2];
-    const fromCode = getShortUnitCode(fromSlug);
-    const toCode = getShortUnitCode(toSlug);
-    const familyKey = SLUG_TO_FAMILY[fromSlug] ?? 'length';
+    const isForcePair = FORCE_BADGE_UNITS.has(fromSlug) && FORCE_BADGE_UNITS.has(toSlug);
+    const isTempPair = TEMPERATURE_BADGE_UNITS.has(fromSlug) && TEMPERATURE_BADGE_UNITS.has(toSlug);
+    const fromCode = isForcePair && fromSlug === 'newton' ? 'N' : getShortUnitCode(fromSlug);
+    const toCode = isForcePair && toSlug === 'newton' ? 'N' : getShortUnitCode(toSlug);
+    const familyKey = isForcePair
+      ? 'unit-conversion-force'
+      : isTempPair
+        ? 'unit-conversion-temperature'
+        : SLUG_TO_FAMILY[fromSlug] ?? 'length';
     const familyMeta = UNIT_FAMILY_META[familyKey];
     const tone = familyMeta.palettes[hashString(toolId) % familyMeta.palettes.length];
     const FamilyIcon = familyMeta.Icon;
@@ -604,6 +835,19 @@ const CATEGORY_VISUAL_MAP: Record<ToolFilterGroup, { tone: PastelPalette; Icon: 
   speed: { tone: PASTEL_TONES.aqua, Icon: Wind },
   power: { tone: PASTEL_TONES.coral, Icon: Zap },
   area: { tone: PASTEL_TONES.mint, Icon: Maximize2 },
+  torque: { tone: PASTEL_TONES.amber, Icon: Gauge },
+  'unit-conversion-torque': { tone: PASTEL_TONES.ochre, Icon: Gauge },
+  luminance: { tone: PASTEL_TONES.amber, Icon: Sun },
+  'time-zone': { tone: PASTEL_TONES.indigo, Icon: Clock },
+  currency: { tone: PASTEL_TONES.emerald, Icon: Coins },
+  'unit-conversion-paper-size': { tone: PASTEL_TONES.slate, Icon: FileText },
+  'electric-current': { tone: PASTEL_TONES.amber, Icon: Zap },
+  'data-format': { tone: PASTEL_TONES.cobalt, Icon: FileCode2 },
+  'unit-conversion-frequency': { tone: PASTEL_TONES.aqua, Icon: Activity },
+  'unit-conversion-temperature': { tone: PASTEL_TONES.coral, Icon: Thermometer },
+  'unit-conversion-force': { tone: PASTEL_TONES.cobalt, Icon: Gauge },
+  'unit-conversion-density': { tone: PASTEL_TONES.teal, Icon: Droplets },
+  'unit-conversion-flow-rate': { tone: PASTEL_TONES.sky, Icon: Waves },
 };
 
 export const CategoryDefiningVisual: React.FC<{ categoryId: ToolFilterGroup }> = ({ categoryId }) => {
@@ -821,6 +1065,136 @@ export const CATEGORY_CARD_THEMES: Record<ToolFilterGroup, CategoryCardTheme> = 
     cardHoverBorder: '#15803D',
     cardHoverShadow: '0 8px 24px -4px rgba(21, 128, 61, 0.18)',
     accentBand: '#15803D',
+  },
+  torque: {
+    primary: '#B45309',
+    badgeBg: '#FEF3C7',
+    badgeInk: '#92400E',
+    badgeBorder: 'rgba(180, 83, 9, 0.28)',
+    cardBorder: 'rgba(180, 83, 9, 0.22)',
+    cardHoverBorder: '#B45309',
+    cardHoverShadow: '0 8px 24px -4px rgba(180, 83, 9, 0.18)',
+    accentBand: '#B45309',
+  },
+  'unit-conversion-torque': {
+    primary: '#C2410C',
+    badgeBg: '#FFEDD5',
+    badgeInk: '#9A3412',
+    badgeBorder: 'rgba(194, 65, 12, 0.28)',
+    cardBorder: 'rgba(194, 65, 12, 0.22)',
+    cardHoverBorder: '#C2410C',
+    cardHoverShadow: '0 8px 24px -4px rgba(194, 65, 12, 0.18)',
+    accentBand: '#C2410C',
+  },
+  luminance: {
+    primary: '#EAB308',
+    badgeBg: '#FEF9C3',
+    badgeInk: '#854D0E',
+    badgeBorder: 'rgba(234, 179, 8, 0.28)',
+    cardBorder: 'rgba(234, 179, 8, 0.22)',
+    cardHoverBorder: '#EAB308',
+    cardHoverShadow: '0 8px 24px -4px rgba(234, 179, 8, 0.18)',
+    accentBand: '#EAB308',
+  },
+  'time-zone': {
+    primary: '#4F46E5',
+    badgeBg: '#EEF2FF',
+    badgeInk: '#3730A3',
+    badgeBorder: 'rgba(79, 70, 229, 0.28)',
+    cardBorder: 'rgba(79, 70, 229, 0.22)',
+    cardHoverBorder: '#4F46E5',
+    cardHoverShadow: '0 8px 24px -4px rgba(79, 70, 229, 0.18)',
+    accentBand: '#4F46E5',
+  },
+  currency: {
+    primary: '#059669',
+    badgeBg: '#ECFDF5',
+    badgeInk: '#065F46',
+    badgeBorder: 'rgba(5, 150, 105, 0.28)',
+    cardBorder: 'rgba(5, 150, 105, 0.22)',
+    cardHoverBorder: '#059669',
+    cardHoverShadow: '0 8px 24px -4px rgba(5, 150, 105, 0.18)',
+    accentBand: '#059669',
+  },
+  'unit-conversion-paper-size': {
+    primary: '#475569',
+    badgeBg: '#F1F5F9',
+    badgeInk: '#1E293B',
+    badgeBorder: 'rgba(71, 85, 105, 0.28)',
+    cardBorder: 'rgba(71, 85, 105, 0.22)',
+    cardHoverBorder: '#475569',
+    cardHoverShadow: '0 8px 24px -4px rgba(71, 85, 105, 0.18)',
+    accentBand: '#475569',
+  },
+  'electric-current': {
+    primary: '#D97706',
+    badgeBg: '#FEF3C7',
+    badgeInk: '#92400E',
+    badgeBorder: 'rgba(217, 119, 6, 0.28)',
+    cardBorder: 'rgba(217, 119, 6, 0.22)',
+    cardHoverBorder: '#D97706',
+    cardHoverShadow: '0 8px 24px -4px rgba(217, 119, 6, 0.18)',
+    accentBand: '#D97706',
+  },
+  'data-format': {
+    primary: '#2563EB',
+    badgeBg: '#DBEAFE',
+    badgeInk: '#1E40AF',
+    badgeBorder: 'rgba(37, 99, 235, 0.28)',
+    cardBorder: 'rgba(37, 99, 235, 0.22)',
+    cardHoverBorder: '#2563EB',
+    cardHoverShadow: '0 8px 24px -4px rgba(37, 99, 235, 0.18)',
+    accentBand: '#2563EB',
+  },
+  'unit-conversion-frequency': {
+    primary: '#0891B2',
+    badgeBg: '#CFFAFE',
+    badgeInk: '#155E75',
+    badgeBorder: 'rgba(8, 145, 178, 0.28)',
+    cardBorder: 'rgba(8, 145, 178, 0.22)',
+    cardHoverBorder: '#0891B2',
+    cardHoverShadow: '0 8px 24px -4px rgba(8, 145, 178, 0.18)',
+    accentBand: '#0891B2',
+  },
+  'unit-conversion-temperature': {
+    primary: '#EA580C',
+    badgeBg: '#FFEDD5',
+    badgeInk: '#9A3412',
+    badgeBorder: 'rgba(234, 88, 12, 0.28)',
+    cardBorder: 'rgba(234, 88, 12, 0.22)',
+    cardHoverBorder: '#EA580C',
+    cardHoverShadow: '0 8px 24px -4px rgba(234, 88, 12, 0.18)',
+    accentBand: '#EA580C',
+  },
+  'unit-conversion-force': {
+    primary: '#1D4ED8',
+    badgeBg: '#DBEAFE',
+    badgeInk: '#1E3A8A',
+    badgeBorder: 'rgba(29, 78, 216, 0.28)',
+    cardBorder: 'rgba(29, 78, 216, 0.22)',
+    cardHoverBorder: '#1D4ED8',
+    cardHoverShadow: '0 8px 24px -4px rgba(29, 78, 216, 0.18)',
+    accentBand: '#1D4ED8',
+  },
+  'unit-conversion-density': {
+    primary: '#0F766E',
+    badgeBg: '#CCFBF1',
+    badgeInk: '#134E4A',
+    badgeBorder: 'rgba(15, 118, 110, 0.28)',
+    cardBorder: 'rgba(15, 118, 110, 0.22)',
+    cardHoverBorder: '#0F766E',
+    cardHoverShadow: '0 8px 24px -4px rgba(15, 118, 110, 0.18)',
+    accentBand: '#0F766E',
+  },
+  'unit-conversion-flow-rate': {
+    primary: '#0284C7',
+    badgeBg: '#E0F2FE',
+    badgeInk: '#0369A1',
+    badgeBorder: 'rgba(2, 132, 199, 0.28)',
+    cardBorder: 'rgba(2, 132, 199, 0.22)',
+    cardHoverBorder: '#0284C7',
+    cardHoverShadow: '0 8px 24px -4px rgba(2, 132, 199, 0.18)',
+    accentBand: '#0284C7',
   },
 };
 

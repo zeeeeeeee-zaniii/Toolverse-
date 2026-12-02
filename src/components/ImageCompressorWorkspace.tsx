@@ -10,7 +10,7 @@ import {
   Trash2,
   Upload,
 } from 'lucide-react';
-import { UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
+import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
 import { TrustGauge } from './TrustGauge';
 
 interface ImageCompressorWorkspaceProps {
@@ -40,8 +40,8 @@ export const ImageCompressorWorkspace: React.FC<ImageCompressorWorkspaceProps> =
   const [compressedSize, setCompressedSize] = useState<number>(0);
   const [processing, setProcessing] = useState<boolean>(false);
 
-  const toolTitle = tool.title[lang] || (lang === 'ur' ? 'براؤزر امیج کمپریسر' : 'Browser Image Compressor');
-  const toolSummary = tool.summary[lang] || 'Compress images locally in your browser with zero uploads.';
+  const toolTitle = loc(tool.title, lang) || (lang === 'ur' ? 'براؤزر امیج کمپریسر' : 'Browser Image Compressor');
+  const toolSummary = loc(tool.summary, lang) || 'Compress images locally in your browser with zero uploads.';
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -159,7 +159,7 @@ export const ImageCompressorWorkspace: React.FC<ImageCompressorWorkspaceProps> =
               }}
             >
               <ArrowLeft
-                className={`w-4 h-4 ${lang === 'ur' ? 'rotate-180' : ''}`}
+                className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''}`}
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
@@ -186,7 +186,7 @@ export const ImageCompressorWorkspace: React.FC<ImageCompressorWorkspaceProps> =
             }}
           >
             <ArrowLeft
-              className={`w-4 h-4 ${lang === 'ur' ? 'rotate-180' : ''}`}
+              className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''}`}
               style={{ color: 'var(--tv-gold-ink)' }}
               strokeWidth={1.5}
               aria-hidden="true"

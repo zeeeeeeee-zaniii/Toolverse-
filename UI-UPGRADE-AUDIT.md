@@ -136,4 +136,16 @@ Scanned `index.html`, `admin.html`, `src/App.tsx`, `src/components/*.tsx`, `src/
 - **AFTER Design-Intelligence Score:** **79 / 80** (`>= 64/80` PASS; Hierarchy `10/10`, Element Integration `10/10`, Contrast `10/10`, Motion `9/10`, Performance `10/10`, Never-Invisible `10/10`, Reduced Motion `10/10`, Aliveness `10/10`).
 - **AFTER Architecture-Leak Score (`G-FE-186`):** **0 leaks** (Veto gate PASS across B-1..B-8; `0` `"Zara"` matches).
 
+---
+
+## 8. 2026-12-02 Language Step 2 Audit (`DEC-043` — Arabic RTL Draft & Hindi Draft Parity)
+
+- **Scope:** Extended `Lang` support across all shared UI surfaces (`Header`, `Footer`, `HomepageBench`, `WordCounterWorkspace`, `CommandSearchModal`, `KeyboardShortcutsModal`, `TrustGauge`, `GoldCube3D`, `ScrollProgressBar`, `BackToTopRing`, `ToolFlowChrome`, `EngineToolShell`, `FormatConverterShell`, and all 16 core workspaces) using `isRtlLang(lang)` and safe `loc(..., lang)` English fallback, without altering any theme colors, layout proportions, or existing tool engines.
+- **BEFORE Language Step 2 Defects Resolved:**
+  1. `hi` (`हिन्दी`) lacked selectable parity with Draft badge in header/footer language selectors; updated summary to **`2 Live · 2 Draft · 26 Soon`** with both `hi` and `ar` selectable.
+  2. Direction-implying UI (`ScrollProgressBar` origin, `<ArrowLeft>` rotation in `EngineToolShell`, `FormatConverterShell`, and 16 core workspaces, `TrustGauge` `dir`) previously checked `lang === 'ur'` only; updated to `isRtlLang(lang)` (`ur || ar`).
+  3. Shared chrome components (`TrustGauge`, `KeyboardShortcutsModal`, `GoldCube3D`, `BackToTopRing`, `EngineToolShell`, `FormatConverterShell`, 16 workspaces) indexed `[lang]` directly on EN/UR records; replaced with safe `loc(..., lang)` + `Intl.NumberFormat` locale mapping (`ar`, `hi-IN`, `ur-PK`, `en-US`).
+- **AFTER Design-Intelligence Score:** **79 / 80** (`>= 64/80` PASS; Hard gates: Contrast `10/10`, Never-Invisible `10/10`, Reduced Motion `10/10`).
+- **BEFORE → AFTER Architecture-Leak Score (`G-FE-186`):** **0 leaks → 0 leaks** (Veto gate PASS across B-1..B-8; `0` forbidden strings).
+
 

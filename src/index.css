@@ -48,6 +48,19 @@ html[lang="ur"] body {
   letter-spacing: 0;
 }
 
+html[lang="ar"] body {
+  font-family: var(--tv-font-arabic);
+  font-size: 1.03rem;
+  line-height: 1.95;
+  letter-spacing: 0;
+}
+
+html[lang="hi"] body {
+  font-family: var(--tv-font-devanagari);
+  font-size: 1.02rem;
+  line-height: 1.75;
+}
+
 html[lang="en"] .tv-display {
   font-family: var(--tv-font-display);
   font-weight: 700;
@@ -66,6 +79,22 @@ html[lang="ur"] .tv-hero-title {
   text-transform: none;
 }
 
+html[lang="ar"] .tv-display,
+html[lang="ar"] .tv-hero-title {
+  font-family: var(--tv-font-arabic);
+  letter-spacing: 0;
+  line-height: 1.55;
+  text-transform: none;
+}
+
+html[lang="hi"] .tv-display,
+html[lang="hi"] .tv-hero-title {
+  font-family: var(--tv-font-devanagari);
+  letter-spacing: 0;
+  line-height: 1.4;
+  text-transform: none;
+}
+
 .tv-hero-italic {
   font-family: var(--tv-font-display);
   font-style: normal;
@@ -80,6 +109,20 @@ html[lang="ur"] .tv-hero-italic {
   letter-spacing: 0;
 }
 
+html[lang="ar"] .tv-hero-italic {
+  font-family: var(--tv-font-arabic);
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+html[lang="hi"] .tv-hero-italic {
+  font-family: var(--tv-font-devanagari);
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
 .tv-smallcaps {
   font-family: var(--tv-font-sans);
   font-weight: 600;
@@ -89,6 +132,20 @@ html[lang="ur"] .tv-hero-italic {
 
 html[lang="ur"] .tv-smallcaps {
   font-family: var(--tv-font-urdu);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html[lang="ar"] .tv-smallcaps {
+  font-family: var(--tv-font-arabic);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html[lang="hi"] .tv-smallcaps {
+  font-family: var(--tv-font-devanagari);
   font-weight: 600;
   letter-spacing: 0;
   text-transform: none;

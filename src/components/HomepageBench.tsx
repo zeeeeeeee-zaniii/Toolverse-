@@ -17,6 +17,8 @@ import {
   TOOL_FILTER_CATEGORIES,
   UI_COPY,
   getToolFilterGroup,
+  isRtlLang,
+  loc,
   searchTools,
   type BenchToolItem,
   type Lang,
@@ -50,6 +52,8 @@ interface HomepageBenchProps {
 const DEFAULT_PREVIEW: Record<Lang, string> = {
   en: 'Instant count in your browser, zero uploads.',
   ur: 'براؤزر میں فوری گنتی، صفر اپلوڈ۔',
+  hi: 'आपके ब्राउज़र में तुरंत गिनती, शून्य अपलोड।',
+  ar: 'عدّ فوري داخل متصفحك، دون رفع أي بيانات.',
 };
 
 const FEATURED_STRONG_IDS = [
@@ -78,6 +82,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
   onSaveRequest,
 }) => {
   const t = UI_COPY[lang];
+  const rtl = isRtlLang(lang);
 
   const [heroQuery, setHeroQuery] = useState('');
   const [placeholderIdx, setPlaceholderIdx] = useState(0);
@@ -115,7 +120,13 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
   }, [lang, previewEdited]);
 
   const previewMetrics = useMemo(() => analyzeText(previewText), [previewText]);
-  const fmt = useMemo(() => new Intl.NumberFormat(lang === 'ur' ? 'ur-PK' : 'en-US'), [lang]);
+  const fmt = useMemo(
+    () =>
+      new Intl.NumberFormat(
+        lang === 'ur' ? 'ur-PK' : lang === 'hi' ? 'hi-IN' : lang === 'ar' ? 'ar' : 'en-US',
+      ),
+    [lang],
+  );
 
   const searchMatches = useMemo(() => {
     if (!heroQuery.trim()) return [];
@@ -170,7 +181,47 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
         item.slug === 'kilowatt-to-btu-per-hour-converter' ||
         item.slug === 'square-meter-to-square-foot-converter' ||
         item.slug === 'acre-to-hectare-converter' ||
-        item.slug === 'square-mile-to-square-kilometer-converter',
+        item.slug === 'square-mile-to-square-kilometer-converter' ||
+        item.slug === 'millinewton-meter-to-newton-meter-converter' ||
+        item.slug === 'kilogram-meter-to-newton-meter-converter' ||
+        item.slug === 'inch-pound-to-newton-meter-converter' ||
+        item.slug === 'newton-meter-to-foot-pound-converter' ||
+        item.slug === 'foot-pound-to-newton-meter-converter' ||
+        item.slug === 'kilogram-force-meter-to-ounce-inch-converter' ||
+        item.slug === 'candela-per-sq-m-to-nit-converter' ||
+        item.slug === 'stilb-to-candela-per-sq-m-converter' ||
+        item.slug === 'lambert-to-candela-per-sq-m-converter' ||
+        item.slug === 'new-york-to-london-time-converter' ||
+        item.slug === 'karachi-to-dubai-time-converter' ||
+        item.slug === 'paris-to-karachi-time-converter' ||
+        item.slug === 'usd-to-pkr-converter' ||
+        item.slug === 'pkr-to-usd-converter' ||
+        item.slug === 'eur-to-pkr-converter' ||
+        item.slug === 'a0-paper-size-to-a4-paper-size-converter' ||
+        item.slug === 'a4-paper-size-to-letter-paper-size-converter' ||
+        item.slug === 'tabloid-paper-size-to-letter-paper-size-converter' ||
+        item.slug === 'ampere-to-nanoampere-converter' ||
+        item.slug === 'ampere-to-statampere-converter' ||
+        item.slug === 'biot-to-ampere-converter' ||
+        item.slug === 'json-to-csv-converter' ||
+        item.slug === 'csv-to-json-converter' ||
+        item.slug === 'json-to-yaml-converter' ||
+        item.slug === 'xml-to-json-converter' ||
+        item.slug === 'hertz-to-kilohertz-converter' ||
+        item.slug === 'rpm-to-hertz-converter' ||
+        item.slug === 'megahertz-to-gigahertz-converter' ||
+        item.slug === 'celsius-to-fahrenheit-converter' ||
+        item.slug === 'fahrenheit-to-celsius-converter' ||
+        item.slug === 'celsius-to-kelvin-converter' ||
+        item.slug === 'celsius-to-delisle-converter' ||
+        item.slug === 'newton-to-kilonewton-converter' ||
+        item.slug === 'pound-force-to-newton-converter' ||
+        item.slug === 'kilogram-force-to-newton-converter' ||
+        item.slug === 'ton-force-to-newton-converter' ||
+        item.slug === 'kg-per-cubic-meter-to-g-per-cubic-centimeter-converter' ||
+        item.slug === 'g-per-cubic-centimeter-to-kg-per-cubic-meter-converter' ||
+        item.slug === 'lb-per-gallon-to-kg-per-cubic-meter-converter' ||
+        item.slug === 'slug-per-cubic-foot-to-kg-per-cubic-meter-converter',
     );
     return [...core, ...featuredEngine];
   }, [liveTools]);
@@ -195,6 +246,19 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
       speed: [],
       power: [],
       area: [],
+      torque: [],
+      'unit-conversion-torque': [],
+      luminance: [],
+      'time-zone': [],
+      currency: [],
+      'unit-conversion-paper-size': [],
+      'electric-current': [],
+      'data-format': [],
+      'unit-conversion-frequency': [],
+      'unit-conversion-temperature': [],
+      'unit-conversion-force': [],
+      'unit-conversion-density': [],
+      'unit-conversion-flow-rate': [],
     };
     for (const item of liveTools) {
       grouped[getToolFilterGroup(item)].push(item);
@@ -381,15 +445,15 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                             <ToolIconBadge toolId={tool.id} size="sm" />
                             <div className="min-w-0">
                               <div className="text-sm font-bold truncate" style={{ color: 'var(--tv-ink)' }}>
-                                {tool.title[lang]}
+                                {loc(tool.title, lang)}
                               </div>
                               <div className="text-xs truncate" style={{ color: 'var(--tv-ink-muted)' }}>
-                                {tool.category[lang]} · {tool.processingLabel[lang]}
+                                {loc(tool.category, lang)} · {loc(tool.processingLabel, lang)}
                               </div>
                             </div>
                           </div>
                           <ArrowRight
-                            className={`w-4 h-4 shrink-0 ${lang === 'ur' ? 'rotate-180' : ''}`}
+                            className={`w-4 h-4 shrink-0 ${rtl ? 'rotate-180' : ''}`}
                             style={{ color: 'var(--tv-accent-ink)' }}
                             strokeWidth={2}
                             aria-hidden="true"
@@ -416,7 +480,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                           >
                             <span>{t.zeroResultsNearest}</span>
                             <ArrowRight
-                              className={`w-3.5 h-3.5 ${lang === 'ur' ? 'rotate-180' : ''}`}
+                              className={`w-3.5 h-3.5 ${rtl ? 'rotate-180' : ''}`}
                               strokeWidth={1.75}
                               aria-hidden="true"
                             />
@@ -489,10 +553,22 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--tv-accent-ink)' }}>
-                  {lang === 'ur' ? 'نمایاں خصوصی اوزار' : 'Featured Strong Tools'}
+                  {lang === 'ur'
+                    ? 'نمایاں خصوصی اوزار'
+                    : lang === 'hi'
+                      ? 'प्रमुख उपयोगी टूल'
+                      : lang === 'ar'
+                        ? 'أدوات رئيسية مميزة'
+                        : 'Featured Strong Tools'}
                 </span>
                 <span className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>
-                  {lang === 'ur' ? 'فوری آغاز کے لیے منتخب 6 اوزار' : '6 flagship utilities ready in one click'}
+                  {lang === 'ur'
+                    ? 'فوری آغاز کے لیے منتخب 6 اوزار'
+                    : lang === 'hi'
+                      ? 'एक क्लिक में तैयार 6 प्रमुख टूल'
+                      : lang === 'ar'
+                        ? '6 أدوات أساسية جاهزة بنقرة واحدة'
+                        : '6 flagship utilities ready in one click'}
                 </span>
               </div>
 
@@ -523,15 +599,15 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                         <div className="flex items-center gap-2.5 min-w-0">
                           <ToolIconBadge toolId={tool.id} size="sm" />
                           <h2 className="text-base font-bold truncate" style={{ color: 'var(--tv-heading-ink)' }}>
-                            {tool.title[lang]}
+                            {loc(tool.title, lang)}
                           </h2>
                         </div>
                         <p
                           className="text-sm leading-snug line-clamp-1"
                           style={{ color: 'var(--tv-ink-muted)' }}
-                          title={tool.summary[lang]}
+                          title={loc(tool.summary, lang)}
                         >
-                          {tool.summary[lang]}
+                          {loc(tool.summary, lang)}
                         </p>
                       </div>
 
@@ -546,12 +622,12 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                             color: cardTheme.badgeInk,
                           }}
                         >
-                          {groupMeta?.label[lang] ?? tool.category[lang]}
+                          {loc(groupMeta?.label, lang) || loc(tool.category, lang)}
                         </span>
                         <span className="inline-flex items-center gap-1 font-bold shrink-0" style={{ color: cardTheme.primary }}>
                           <span>{t.openToolCta}</span>
                           <ArrowRight
-                            className={`tv-tool-arrow w-3.5 h-3.5 ${lang === 'ur' ? 'rotate-180' : ''}`}
+                            className={`tv-tool-arrow w-3.5 h-3.5 ${rtl ? 'rotate-180' : ''}`}
                             strokeWidth={2.2}
                             aria-hidden="true"
                           />
@@ -587,10 +663,10 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                   borderColor: 'var(--tv-hairline)',
                   color: 'var(--tv-ink)',
                 }}
-                dir={lang === 'ur' ? 'rtl' : 'ltr'}
+                dir={rtl ? 'rtl' : 'ltr'}
               >
                 <ToolIconBadge toolId={tool.id} size="xs" />
-                <span className="whitespace-nowrap">{tool.title[lang]}</span>
+                <span className="whitespace-nowrap">{loc(tool.title, lang)}</span>
               </button>
             ))}
             {marqueeTools.map((tool) => (
@@ -606,10 +682,10 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                   borderColor: 'var(--tv-hairline)',
                   color: 'var(--tv-ink)',
                 }}
-                dir={lang === 'ur' ? 'rtl' : 'ltr'}
+                dir={rtl ? 'rtl' : 'ltr'}
               >
                 <ToolIconBadge toolId={tool.id} size="xs" />
-                <span className="whitespace-nowrap">{tool.title[lang]}</span>
+                <span className="whitespace-nowrap">{loc(tool.title, lang)}</span>
               </button>
             ))}
           </div>
@@ -623,7 +699,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
               style={{ borderColor: 'var(--tv-hairline)' }}
             >
               <span className="font-bold" style={{ color: 'var(--tv-ink)' }}>
-                {TOOL_FILTER_CATEGORIES.find((c) => c.id === selectedCategory)?.label[lang]}
+                {loc(TOOL_FILTER_CATEGORIES.find((c) => c.id === selectedCategory)?.label, lang)}
               </span>
               <button
                 type="button"
@@ -635,7 +711,13 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                   color: 'var(--tv-accent-ink)',
                 }}
               >
-                {lang === 'ur' ? 'تمام 15 زمرے دیکھیں' : 'Show all 15 categories'}
+                {lang === 'ur'
+                  ? `تمام ${fmt.format(TOOL_FILTER_CATEGORIES.length)} زمرے دیکھیں`
+                  : lang === 'hi'
+                    ? `सभी ${fmt.format(TOOL_FILTER_CATEGORIES.length)} श्रेणियाँ देखें`
+                    : lang === 'ar'
+                      ? `عرض جميع الأقسام (${fmt.format(TOOL_FILTER_CATEGORIES.length)})`
+                      : `Show all ${fmt.format(TOOL_FILTER_CATEGORIES.length)} categories`}
               </button>
             </div>
           )}
@@ -661,13 +743,19 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                     <CategoryDefiningVisual categoryId={cat.id} />
                     <div className="min-w-0 space-y-0.5">
                       <h2 className="tv-display text-xl sm:text-2xl m-0 truncate" style={{ color: 'var(--tv-heading-ink)' }}>
-                        {cat.label[lang]}
+                        {loc(cat.label, lang)}
                       </h2>
                       <p className="text-xs sm:text-sm m-0" style={{ color: 'var(--tv-ink-muted)' }}>
                         <span className="tv-mono font-semibold" style={{ color: cardTheme.primary }}>
                           {fmt.format(catTools.length)}
                         </span>{' '}
-                        {lang === 'ur' ? 'مقامی براؤزر اوزار' : 'local browser tools'}
+                        {lang === 'ur'
+                          ? 'مقامی براؤزر اوزار'
+                          : lang === 'hi'
+                            ? 'स्थानीय ब्राउज़र टूल'
+                            : lang === 'ar'
+                              ? 'أدوات متصفح محلية'
+                              : 'local browser tools'}
                       </p>
                     </div>
                   </div>
@@ -691,10 +779,18 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                       {isExpanded
                         ? lang === 'ur'
                           ? 'مختصر فہرست'
-                          : 'Show fewer'
+                          : lang === 'hi'
+                            ? 'कम दिखाएँ'
+                            : lang === 'ar'
+                              ? 'عرض أقل'
+                              : 'Show fewer'
                         : lang === 'ur'
                           ? `تمام ${fmt.format(catTools.length)} دیکھیں`
-                          : `View all ${fmt.format(catTools.length)}`}
+                          : lang === 'hi'
+                            ? `सभी ${fmt.format(catTools.length)} देखें`
+                            : lang === 'ar'
+                              ? `عرض الكل (${fmt.format(catTools.length)})`
+                              : `View all ${fmt.format(catTools.length)}`}
                     </button>
                   )}
                 </div>
@@ -703,6 +799,8 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                   {visibleTools.map((tool) => {
                     const isSaved = savedIds.includes(tool.id);
+                    const titleText = loc(tool.title, lang);
+                    const summaryText = loc(tool.summary, lang);
                     return (
                       <article
                         key={tool.id}
@@ -724,7 +822,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                               type="button"
                               onClick={() => onOpenTool(tool)}
                               className="inline-flex text-start focus-visible:outline-none"
-                              aria-label={tool.title[lang]}
+                              aria-label={titleText}
                             >
                               <ToolIconBadge toolId={tool.id} size="md" />
                             </button>
@@ -733,7 +831,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                               type="button"
                               onClick={() => onToggleSave(tool.id)}
                               aria-pressed={isSaved}
-                              aria-label={isSaved ? `${t.savedLabel}: ${tool.title[lang]}` : `${t.saveLabel}: ${tool.title[lang]}`}
+                              aria-label={isSaved ? `${t.savedLabel}: ${titleText}` : `${t.saveLabel}: ${titleText}`}
                               title={isSaved ? t.savedLabel : t.saveLabel}
                               className="tv-control min-h-[40px] min-w-[40px] inline-flex items-center justify-center border transition-colors shrink-0"
                               style={{
@@ -756,14 +854,14 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                             className="w-full text-start space-y-1.5 min-w-0 block"
                           >
                             <h3 className="text-base font-bold leading-snug line-clamp-2" style={{ color: 'var(--tv-heading-ink)' }}>
-                              {tool.title[lang]}
+                              {titleText}
                             </h3>
                             <p
                               className="text-sm leading-snug line-clamp-1"
                               style={{ color: 'var(--tv-ink-muted)' }}
-                              title={tool.summary[lang]}
+                              title={summaryText}
                             >
-                              {tool.summary[lang]}
+                              {summaryText}
                             </p>
                           </button>
                         </div>
@@ -779,7 +877,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                               color: cardTheme.badgeInk,
                             }}
                           >
-                            {cat.label[lang]}
+                            {loc(cat.label, lang)}
                           </span>
                           <button
                             type="button"
@@ -789,7 +887,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                           >
                             <span>{t.openToolCta}</span>
                             <ArrowRight
-                              className={`tv-tool-arrow w-3.5 h-3.5 ${lang === 'ur' ? 'rotate-180' : ''}`}
+                              className={`tv-tool-arrow w-3.5 h-3.5 ${rtl ? 'rotate-180' : ''}`}
                               strokeWidth={2.2}
                               aria-hidden="true"
                             />
@@ -890,7 +988,13 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                       0 B
                     </div>
                     <div className="text-[11px] leading-snug" style={{ color: 'var(--tv-espresso-muted)' }}>
-                      {lang === 'ur' ? 'اپلوڈ' : 'Uploaded'}
+                      {lang === 'ur'
+                        ? 'اپلوڈ'
+                        : lang === 'hi'
+                          ? 'अपलोड'
+                          : lang === 'ar'
+                            ? 'مرفوع'
+                            : 'Uploaded'}
                     </div>
                   </div>
                 </div>
@@ -908,7 +1012,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
               >
                 <span>{t.openFullInstrument}</span>
                 <ArrowRight
-                  className={`w-4 h-4 ${lang === 'ur' ? 'rotate-180' : ''}`}
+                  className={`w-4 h-4 ${rtl ? 'rotate-180' : ''}`}
                   strokeWidth={2}
                   aria-hidden="true"
                 />
@@ -986,10 +1090,10 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <ToolIconBadge toolId={item.id} size="xs" />
-                      <span className="text-xs font-bold truncate">{item.title[lang]}</span>
+                      <span className="text-xs font-bold truncate">{loc(item.title, lang)}</span>
                     </div>
                     <ArrowRight
-                      className={`w-4 h-4 shrink-0 ${lang === 'ur' ? 'rotate-180' : ''}`}
+                      className={`w-4 h-4 shrink-0 ${rtl ? 'rotate-180' : ''}`}
                       style={{ color: 'var(--tv-accent-ink)' }}
                       strokeWidth={1.75}
                       aria-hidden="true"

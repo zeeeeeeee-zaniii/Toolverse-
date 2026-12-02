@@ -38,12 +38,21 @@ export const BackToTopRing: React.FC<BackToTopRingProps> = ({ lang }) => {
 
   const dashOffset = CIRCUMFERENCE * (1 - Math.max(0, Math.min(1, progress)));
 
+  const backToTopLabel =
+    lang === 'ur'
+      ? 'اوپر واپس جائیں'
+      : lang === 'ar'
+        ? 'العودة إلى الأعلى'
+        : lang === 'hi'
+          ? 'ऊपर वापस जाएं'
+          : 'Back to top';
+
   return (
     <button
       type="button"
       onClick={scrollToTop}
-      aria-label={lang === 'ur' ? 'اوپر واپس جائیں' : 'Back to top'}
-      title={lang === 'ur' ? 'اوپر واپس جائیں' : 'Back to top'}
+      aria-label={backToTopLabel}
+      title={backToTopLabel}
       className={`fixed bottom-5 end-5 z-40 w-12 h-12 rounded-full flex items-center justify-center transition-all ${
         visible ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-3 pointer-events-none'
       }`}

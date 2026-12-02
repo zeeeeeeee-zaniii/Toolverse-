@@ -7,6 +7,7 @@ import { CaseConverterWorkspace } from './components/CaseConverterWorkspace';
 import { CommandSearchModal } from './components/CommandSearchModal';
 import { DateCalculatorWorkspace } from './components/DateCalculatorWorkspace';
 import { EngineToolShell } from './components/EngineToolShell';
+import { FormatConverterShell } from './components/FormatConverterShell';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HomepageBench } from './components/HomepageBench';
@@ -31,6 +32,8 @@ import {
   UI_COPY,
   buildBenchToolsFromManifest,
   getToolFilterGroup,
+  isRtlLang,
+  loc,
   type BenchToolItem,
   type Lang,
   type PageView,
@@ -88,9 +91,11 @@ function parseLocaleRouteFromLocation(): { lang: Lang; view: PageView; needsNorm
 
     if (clean === '/en') return { lang: 'en', view: 'home', needsNormalize: !pathname.endsWith('/') };
     if (clean === '/ur') return { lang: 'ur', view: 'home', needsNormalize: !pathname.endsWith('/') };
+    if (clean === '/hi') return { lang: 'hi', view: 'home', needsNormalize: !pathname.endsWith('/') };
+    if (clean === '/ar') return { lang: 'ar', view: 'home', needsNormalize: !pathname.endsWith('/') };
 
     // Match locale-prefixed engine routes: /<locale>/<category>/<tool-slug>/
-    const engineMatch = /^\/(en|ur)\/([a-z0-9-]+)\/([a-z0-9-]+)$/.exec(clean);
+    const engineMatch = /^\/(en|ur|hi|ar)\/([a-z0-9-]+)\/([a-z0-9-]+)$/.exec(clean);
     if (engineMatch) {
       const matchedTool = getEngineToolByRoute(engineMatch[2], engineMatch[3]);
       if (matchedTool) {
@@ -105,11 +110,17 @@ function parseLocaleRouteFromLocation(): { lang: Lang; view: PageView; needsNorm
     for (const viewName of ALL_VIEWS) {
       if (clean === `/en/${viewName}`) return { lang: 'en', view: viewName, needsNormalize: !pathname.endsWith('/') };
       if (clean === `/ur/${viewName}`) return { lang: 'ur', view: viewName, needsNormalize: !pathname.endsWith('/') };
+      if (clean === `/hi/${viewName}`) return { lang: 'hi', view: viewName, needsNormalize: !pathname.endsWith('/') };
+      if (clean === `/ar/${viewName}`) return { lang: 'ar', view: viewName, needsNormalize: !pathname.endsWith('/') };
     }
 
     const saved = window.localStorage.getItem(STORAGE_KEYS.lang);
     const resolvedLang: Lang =
-      qLang === 'ur' || qLang === 'en' ? qLang : saved === 'ur' ? 'ur' : 'en';
+      qLang === 'en' || qLang === 'ur' || qLang === 'hi' || qLang === 'ar'
+        ? qLang
+        : saved === 'ur' || saved === 'hi' || saved === 'ar' || saved === 'en'
+          ? (saved as Lang)
+          : 'en';
 
     let resolvedView: PageView = 'home';
     const bareEngineMatch = /^\/([a-z0-9-]+)\/([a-z0-9-]+)$/.exec(clean);
@@ -179,11 +190,17 @@ function readBannerDismissed(): boolean {
 function syncLocaleUrl(nextLang: Lang, nextView: PageView, replace = false) {
   try {
     const targetPath = buildLocalePath(nextLang, nextView);
+    const params = new URLSearchParams(window.location.search);
+    if (replace) {
+      params.delete('lang');
+    }
+    const qs = params.toString();
+    const search = qs ? `?${qs}` : '';
     const hash = window.location.hash || '';
-    const nextUrl = `${targetPath}${hash}`;
+    const nextUrl = `${targetPath}${search}${hash}`;
     if (replace) {
       window.history.replaceState({}, '', nextUrl);
-    } else if (window.location.pathname !== targetPath) {
+    } else if (`${window.location.pathname}${window.location.search}${window.location.hash}` !== nextUrl) {
       window.history.pushState({}, '', nextUrl);
     }
   } catch {
@@ -214,6 +231,10 @@ export default function App() {
   const [searchModalQuery, setSearchModalQuery] = useState('');
   const [shortcutsModalOpen, setShortcutsModalOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<'all' | ToolFilterGroup>('all');
+  const [draftReportOpen, setDraftReportOpen] = useState(false);
+  const [draftReportNote, setDraftReportNote] = useState('');
+  const [draftReportRef, setDraftReportRef] = useState<string | null>(null);
+  const [draftReportErr, setDraftReportErr] = useState<string | null>(null);
 
   const engineTools = useMemo(() => getAllEngineTools(), []);
   const engineBenchItems = useMemo(() => getEngineBenchItems(), []);
@@ -364,16 +385,28 @@ export default function App() {
   useEffect(() => {
     const root = window.document.documentElement;
     root.lang = lang;
-    root.dir = lang === 'ur' ? 'rtl' : 'ltr';
+    root.dir = isRtlLang(lang) ? 'rtl' : 'ltr';
     const t = UI_COPY[lang];
+
+    upsertHeadMeta(
+      'meta[name="robots"]',
+      () => {
+        const m = window.document.createElement('meta');
+        m.setAttribute('name', 'robots');
+        return m;
+      },
+      (el) => {
+        el.setAttribute('content', lang === 'ar' || lang === 'hi' ? 'noindex, nofollow' : 'index, follow');
+      }
+    );
 
     const activeTool =
       activeEngineBenchItem ?? catalogTools.find((item) => item.id === view);
     const pageTitle = activeTool
-      ? activeTool.seoTitle?.[lang] || `${activeTool.title[lang]} — ${t.brand}`
+      ? loc(activeTool.seoTitle, lang) || `${loc(activeTool.title, lang)} — ${t.brand}`
       : `${t.brand} — ${t.heroHeadline}`;
     const pageDesc = activeTool
-      ? activeTool.seoDescription?.[lang] || activeTool.summary[lang]
+      ? loc(activeTool.seoDescription, lang) || loc(activeTool.summary, lang)
       : t.heroSubhead;
 
     window.document.title = pageTitle;
@@ -646,7 +679,7 @@ export default function App() {
           color: 'var(--tv-ground)',
         }}
       >
-        {lang === 'ur' ? 'مرکزی مواد پر جائیں' : 'Skip to main content'}
+        {UI_COPY[lang].skipToContent}
       </a>
 
       <Header
@@ -669,6 +702,139 @@ export default function App() {
             onBackHome={() => handleNavigate('home')}
             onSelectCategory={handleSelectCategory}
           />
+        )}
+        {(lang === 'ar' || lang === 'hi') && (
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-4 space-y-2">
+            <div
+              className="tv-control px-4 py-2.5 border text-xs flex flex-wrap items-center justify-between gap-3"
+              style={{
+                backgroundColor: 'var(--tv-surface)',
+                borderColor: 'var(--tv-gold)',
+                color: 'var(--tv-ink)',
+              }}
+            >
+              <div className="flex flex-wrap items-center gap-2">
+                <span
+                  className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded"
+                  style={{
+                    backgroundColor: 'var(--tv-surface-lift)',
+                    color: 'var(--tv-gold-ink)',
+                  }}
+                >
+                  {UI_COPY[lang].langDraftBadge}
+                </span>
+                <span className="font-medium">
+                  {UI_COPY[lang].draftNotice}
+                </span>
+                <span style={{ color: 'var(--tv-ink-muted)' }} dir="ltr">
+                  (Machine-translated — report an error)
+                </span>
+              </div>
+              {view === 'word-counter' ? (
+                <a
+                  href="#report"
+                  className="underline font-bold shrink-0"
+                  style={{ color: 'var(--tv-accent-ink)' }}
+                >
+                  {UI_COPY[lang].draftReportLinkLabel}
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDraftReportOpen((prev) => !prev);
+                    setDraftReportRef(null);
+                    setDraftReportErr(null);
+                  }}
+                  className="underline font-bold shrink-0"
+                  style={{ color: 'var(--tv-accent-ink)' }}
+                >
+                  {UI_COPY[lang].draftReportLinkLabel}
+                </button>
+              )}
+            </div>
+
+            {draftReportOpen && view !== 'word-counter' && (
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  const cleaned = draftReportNote.trim();
+                  if (!cleaned) {
+                    setDraftReportErr(UI_COPY[lang].reportErrorEmpty);
+                    return;
+                  }
+                  const refCode = `TV-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+                  try {
+                    const existing = JSON.parse(window.localStorage.getItem('tv-error-reports') || '[]');
+                    existing.unshift({ ref: refCode, note: cleaned, view, lang, at: new Date().toISOString() });
+                    window.localStorage.setItem('tv-error-reports', JSON.stringify(existing.slice(0, 20)));
+                  } catch {
+                    // Ignore storage error
+                  }
+                  setDraftReportNote('');
+                  setDraftReportErr(null);
+                  setDraftReportRef(refCode);
+                }}
+                className="tv-card p-3.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 text-xs"
+              >
+                <input
+                  type="text"
+                  dir="auto"
+                  value={draftReportNote}
+                  onChange={(e) => {
+                    setDraftReportNote(e.target.value);
+                    if (draftReportErr) setDraftReportErr(null);
+                  }}
+                  placeholder={UI_COPY[lang].reportErrorPlaceholder}
+                  aria-label={UI_COPY[lang].reportErrorPrompt}
+                  className="tv-control flex-1 min-h-[40px] px-3 border bg-transparent"
+                  style={{ borderColor: 'var(--tv-hairline-strong)', color: 'var(--tv-ink)' }}
+                />
+                <button
+                  type="submit"
+                  className="tv-control min-h-[40px] px-4 border font-semibold shrink-0"
+                  style={{
+                    backgroundColor: 'var(--tv-alarm-surface)',
+                    borderColor: 'var(--tv-alarm)',
+                    color: 'var(--tv-ink)',
+                  }}
+                >
+                  {UI_COPY[lang].reportErrorSubmit}
+                </button>
+                {draftReportErr && (
+                  <span role="alert" style={{ color: 'var(--tv-alarm)' }}>
+                    {draftReportErr}
+                  </span>
+                )}
+                {draftReportRef && (
+                  <span role="status" style={{ color: 'var(--tv-sage-ink)' }}>
+                    {UI_COPY[lang].reportErrorThanks} <span className="tv-mono" dir="ltr">{draftReportRef}</span>
+                  </span>
+                )}
+              </form>
+            )}
+
+            {view !== 'home' && view !== 'word-counter' && (
+              <div
+                className="tv-control px-4 py-2 border text-xs flex flex-wrap items-center justify-between gap-2"
+                style={{
+                  backgroundColor: 'var(--tv-surface-lift)',
+                  borderColor: 'var(--tv-hairline-strong)',
+                  color: 'var(--tv-ink-muted)',
+                }}
+              >
+                <span>{UI_COPY[lang].notYetTranslatedNotice}</span>
+                <button
+                  type="button"
+                  onClick={() => handleSetLang('en')}
+                  className="underline font-semibold"
+                  style={{ color: 'var(--tv-accent-ink)' }}
+                >
+                  English
+                </button>
+              </div>
+            )}
+          </div>
         )}
         {view === 'word-counter' ? (
           <WordCounterWorkspace
@@ -824,20 +990,37 @@ export default function App() {
             onToggleSave={() => handleToggleSave('unit-converter')}
           />
         ) : activeEngineTool && activeEngineBenchItem ? (
-          <EngineToolShell
-            lang={lang}
-            toolDef={activeEngineTool}
-            benchTool={activeEngineBenchItem}
-            allEngineTools={engineTools}
-            isPublished={activeEngineBenchItem.status === 'live'}
-            isSaved={savedIds.includes(activeEngineBenchItem.id)}
-            onBackHome={() => handleNavigate('home')}
-            onBackCategory={() => handleSelectCategory(getToolFilterGroup(activeEngineBenchItem))}
-            onToggleSave={() => handleToggleSave(activeEngineBenchItem.id)}
-            onNavigateTool={(catSlug, slug) =>
-              handleNavigate(`${catSlug}/${slug}` as PageView)
-            }
-          />
+          activeEngineTool.layout === 'format-converter' ? (
+            <FormatConverterShell
+              lang={lang}
+              toolDef={activeEngineTool}
+              benchTool={activeEngineBenchItem}
+              allEngineTools={engineTools}
+              isPublished={activeEngineBenchItem.status === 'live'}
+              isSaved={savedIds.includes(activeEngineBenchItem.id)}
+              onBackHome={() => handleNavigate('home')}
+              onBackCategory={() => handleSelectCategory(getToolFilterGroup(activeEngineBenchItem))}
+              onToggleSave={() => handleToggleSave(activeEngineBenchItem.id)}
+              onNavigateTool={(catSlug, slug) =>
+                handleNavigate(`${catSlug}/${slug}` as PageView)
+              }
+            />
+          ) : (
+            <EngineToolShell
+              lang={lang}
+              toolDef={activeEngineTool}
+              benchTool={activeEngineBenchItem}
+              allEngineTools={engineTools}
+              isPublished={activeEngineBenchItem.status === 'live'}
+              isSaved={savedIds.includes(activeEngineBenchItem.id)}
+              onBackHome={() => handleNavigate('home')}
+              onBackCategory={() => handleSelectCategory(getToolFilterGroup(activeEngineBenchItem))}
+              onToggleSave={() => handleToggleSave(activeEngineBenchItem.id)}
+              onNavigateTool={(catSlug, slug) =>
+                handleNavigate(`${catSlug}/${slug}` as PageView)
+              }
+            />
+          )
         ) : (
           <HomepageBench
             lang={lang}
@@ -871,6 +1054,7 @@ export default function App() {
       <Footer
         lang={lang}
         onToggleLang={handleToggleLang}
+        onSetLang={handleSetLang}
         onNavigate={handleNavigate}
       />
 

@@ -10,7 +10,7 @@ import {
   RotateCcw,
   Trash2,
 } from 'lucide-react';
-import { UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
+import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
 import { TrustGauge } from './TrustGauge';
 
 interface CalculatorWorkspaceProps {
@@ -60,9 +60,9 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
   const [copiedPercent, setCopiedPercent] = useState(false);
 
   const toolTitle =
-    tool.title[lang] || (lang === 'ur' ? 'کیلکولیٹر اور فیصد حساب کار' : 'Calculator (Standard & Percentage)');
+    loc(tool.title, lang) || (lang === 'ur' ? 'کیلکولیٹر اور فیصد حساب کار' : 'Calculator (Standard & Percentage)');
   const toolSummary =
-    tool.summary[lang] ||
+    loc(tool.summary, lang) ||
     'Perform standard arithmetic and calculate percentages locally in your browser with zero server uploads.';
 
   // Standard Calculator Logic
@@ -234,7 +234,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
             className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2"
             style={{ backgroundColor: 'var(--tv-surface)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}
           >
-            <ArrowLeft className={`w-4 h-4 ${lang === 'ur' ? 'rotate-180' : ''}`} style={{ color: 'var(--tv-gold-ink)' }} />
+            <ArrowLeft className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''}`} style={{ color: 'var(--tv-gold-ink)' }} />
             <span>{t.backToBench}</span>
           </button>
           <button

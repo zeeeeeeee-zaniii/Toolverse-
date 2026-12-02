@@ -19,7 +19,7 @@ export type ColorFormatId =
 export interface ColorFormatMeta {
   id: ColorFormatId;
   slugPart: string;
-  label: Record<Lang, string>;
+  label: Record<'en' | 'ur', string> & Partial<Record<Lang, string>>;
   shortName: string;
   isApproximateSystem: boolean;
   example: string;

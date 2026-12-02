@@ -44,6 +44,7 @@ import {
   upsertCategory,
   upsertToolTranslation,
 } from './src/server/adminStore.ts';
+import { fetchLiveCurrencyRates } from './src/server/currencyRates.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -231,6 +232,20 @@ async function startServer(): Promise<void> {
   const app = express();
   app.disable('x-powered-by');
   app.use(express.json({ limit: '1mb' }));
+
+  // Live currency exchange rates endpoint (server-side Search grounding primary + open.er-api fallback)
+  app.get('/api/currency/rates', async (req: Request, res: Response) => {
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+    try {
+      const forceRefresh = req.query.refresh === '1' || req.query.refresh === 'true';
+      const snapshot = await fetchLiveCurrencyRates({ forceRefresh });
+      res.status(200).json(snapshot);
+    } catch {
+      res.status(503).json({
+        error: 'Live exchange rates are temporarily unavailable.',
+      });
+    }
+  });
 
   // Isolate cache & search indexing on all admin, preview, and API surfaces
   app.use(['/admin', '/admin/*', '/api/admin', '/api/admin/*', '/preview', '/preview/*'], setAdminNoCacheNoIndex);

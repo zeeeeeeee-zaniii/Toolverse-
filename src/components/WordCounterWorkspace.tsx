@@ -12,7 +12,14 @@ import {
   Trash2,
   Upload,
 } from 'lucide-react';
-import { SAMPLE_TEXTS, UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
+import {
+  SAMPLE_TEXTS,
+  UI_COPY,
+  isRtlLang,
+  loc,
+  type BenchToolItem,
+  type Lang,
+} from '../data/benchData';
 import { analyzeText, formatBytes, formatDuration } from '../lib/wordCounter';
 import { TrustGauge } from './TrustGauge';
 
@@ -38,6 +45,7 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
   onToggleSave,
 }) => {
   const t = UI_COPY[lang];
+  const rtl = isRtlLang(lang);
   const [text, setText] = useState('');
   const [wpm, setWpm] = useState(220);
   const [keepHyphenatedSingle, setKeepHyphenatedSingle] = useState(true);
@@ -56,9 +64,15 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
     [text, wpm, keepHyphenatedSingle]
   );
 
-  const fmt = useMemo(() => new Intl.NumberFormat(lang === 'ur' ? 'ur-PK' : 'en-US'), [lang]);
+  const fmt = useMemo(
+    () =>
+      new Intl.NumberFormat(
+        lang === 'ur' ? 'ur-PK' : lang === 'hi' ? 'hi-IN' : lang === 'ar' ? 'ar' : 'en-US',
+      ),
+    [lang],
+  );
 
-  const handleLoadSample = (sampleLang: 'en' | 'ur') => {
+  const handleLoadSample = (sampleLang: Lang) => {
     setText(SAMPLE_TEXTS[sampleLang]);
     setLoadedFileName(null);
     setFileError(null);
@@ -74,7 +88,11 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
       setFileError(
         lang === 'ur'
           ? 'فائل 10 MB سے بڑی ہے۔ براہِ کرم چھوٹی ٹیکسٹ فائل منتخب کریں۔'
-          : 'File exceeds 10 MB. Please select a smaller text file.'
+          : lang === 'hi'
+            ? 'फ़ाइल 10 MB से बड़ी है। कृपया छोटी टेक्स्ट फ़ाइल चुनें।'
+            : lang === 'ar'
+              ? 'يتجاوز حجم الملف 10 ميغابايت. يرجى اختيار ملف نصي أصغر.'
+              : 'File exceeds 10 MB. Please select a smaller text file.'
       );
       return;
     }
@@ -91,15 +109,19 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
       setFileError(
         lang === 'ur'
           ? 'فائل براؤزر میں نہیں پڑھی جا سکی۔ براہِ کرم .txt یا .md فائل منتخب کریں۔'
-          : 'Could not read that file locally. Please choose a plain .txt or .md file.'
+          : lang === 'hi'
+            ? 'फ़ाइल स्थानीय रूप से पढ़ी नहीं जा सकी। कृपया .txt या .md फ़ाइल चुनें।'
+            : lang === 'ar'
+              ? 'تعذر قراءة هذا الملف محلياً. يرجى اختيار ملف .txt أو .md نصي.'
+              : 'Could not read that file locally. Please choose a plain .txt or .md file.'
       );
     };
     reader.readAsText(file);
     e.target.value = '';
   };
 
-  const toolTitle = tool.title[lang] || t.toolTitle;
-  const toolSummary = tool.summary[lang] || t.toolJob;
+  const toolTitle = loc(tool.title, lang) || t.toolTitle;
+  const toolSummary = loc(tool.summary, lang) || t.toolJob;
 
   const buildSummaryText = () => {
     return [
@@ -186,7 +208,7 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
               }}
             >
               <ArrowLeft
-                className={`w-4 h-4 ${lang === 'ur' ? 'rotate-180' : ''}`}
+                className={`w-4 h-4 ${rtl ? 'rotate-180' : ''}`}
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
@@ -214,7 +236,7 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
             }}
           >
             <ArrowLeft
-              className={`w-4 h-4 ${lang === 'ur' ? 'rotate-180' : ''}`}
+              className={`w-4 h-4 ${rtl ? 'rotate-180' : ''}`}
               style={{ color: 'var(--tv-gold-ink)' }}
               strokeWidth={1.5}
               aria-hidden="true"
@@ -264,7 +286,13 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
                 ·
               </span>
               <span style={{ color: 'var(--tv-ink-muted)' }}>
-                {lang === 'ur' ? 'بغیر لاگ ان' : 'No login'}
+                {lang === 'ur'
+                  ? 'بغیر لاگ ان'
+                  : lang === 'hi'
+                    ? 'लॉगिन की आवश्यकता नहीं'
+                    : lang === 'ar'
+                      ? 'بدون تسجيل دخول'
+                      : 'No login'}
               </span>
               {tool.formats && tool.formats.length > 0 && (
                 <>
@@ -315,7 +343,7 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
               </button>
               <button
                 type="button"
-                onClick={() => handleLoadSample('ur')}
+                onClick={() => handleLoadSample(lang === 'hi' || lang === 'ar' ? lang : 'ur')}
                 className="tv-control min-h-[44px] px-3 border text-xs font-medium"
                 style={{
                   backgroundColor: 'var(--tv-surface-lift)',
@@ -620,7 +648,7 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
           </div>
         </div>
 
-        <div className="lg:col-span-5">
+        <div id="report" className="lg:col-span-5 scroll-mt-24">
           <div className="tv-card p-5 space-y-3">
             <div className="flex items-center gap-2">
               <AlertTriangle className="w-4 h-4 shrink-0" style={{ color: 'var(--tv-alarm)' }} strokeWidth={1.75} aria-hidden="true" />

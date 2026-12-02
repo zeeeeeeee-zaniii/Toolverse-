@@ -13,7 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { jsPDF } from 'jspdf';
-import { UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
+import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
 import { TrustGauge } from './TrustGauge';
 
 interface PdfMergerWorkspaceProps {
@@ -40,8 +40,8 @@ export const PdfMergerWorkspace: React.FC<PdfMergerWorkspaceProps> = ({
   const [mergedUrl, setMergedUrl] = useState<string | null>(null);
   const cancelRef = useRef<boolean>(false);
 
-  const toolTitle = tool.title[lang] || (lang === 'ur' ? 'پی ڈی ایف مرجر (ضم کرنے والا)' : 'Browser PDF Merger');
-  const toolSummary = tool.summary[lang] || 'Combine multiple PDF or document files into a single merged PDF locally with zero uploads.';
+  const toolTitle = loc(tool.title, lang) || (lang === 'ur' ? 'پی ڈی ایف مرجر (ضم کرنے والا)' : 'Browser PDF Merger');
+  const toolSummary = loc(tool.summary, lang) || 'Combine multiple PDF or document files into a single merged PDF locally with zero uploads.';
 
   const handleFilesSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selected = e.target.files;
@@ -168,7 +168,7 @@ export const PdfMergerWorkspace: React.FC<PdfMergerWorkspaceProps> = ({
             className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2"
             style={{ backgroundColor: 'var(--tv-surface)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}
           >
-            <ArrowLeft className={`w-4 h-4 ${lang === 'ur' ? 'rotate-180' : ''}`} style={{ color: 'var(--tv-gold-ink)' }} />
+            <ArrowLeft className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''}`} style={{ color: 'var(--tv-gold-ink)' }} />
             <span>{t.backToBench}</span>
           </button>
           <button

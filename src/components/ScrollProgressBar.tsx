@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useRef } from 'react';
 import { benchMotionLoop } from '../lib/motionLoop';
-import { Lang } from '../data/benchData';
+import { isRtlLang, Lang } from '../data/benchData';
 
 interface ScrollProgressBarProps {
   lang: Lang;
@@ -32,7 +32,7 @@ export const ScrollProgressBar: React.FC<ScrollProgressBarProps> = ({ lang }) =>
         className="h-full w-full"
         style={{
           background: 'linear-gradient(90deg, #3B82F6, var(--tv-primary), var(--tv-accent), #EC4899, #10B981)',
-          transformOrigin: lang === 'ur' ? 'right center' : 'left center',
+          transformOrigin: isRtlLang(lang) ? 'right center' : 'left center',
           transform: 'scaleX(0)',
           willChange: 'transform',
           boxShadow: '0 0 12px var(--tv-accent)',

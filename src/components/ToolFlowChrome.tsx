@@ -3,6 +3,8 @@ import { ArrowLeft, ArrowRight, ChevronRight, Home } from 'lucide-react';
 import {
   TOOL_FILTER_CATEGORIES,
   getToolFilterGroup,
+  isRtlLang,
+  loc,
   type BenchToolItem,
   type Lang,
   type ToolFilterGroup,
@@ -22,6 +24,7 @@ export const ToolBreadcrumbBar: React.FC<ToolBreadcrumbBarProps> = ({
   onBackHome,
   onSelectCategory,
 }) => {
+  const rtl = isRtlLang(lang);
   const categoryId = getToolFilterGroup(tool);
   const categoryMeta =
     TOOL_FILTER_CATEGORIES.find((cat) => cat.id === categoryId) ?? TOOL_FILTER_CATEGORIES[0];
@@ -35,7 +38,15 @@ export const ToolBreadcrumbBar: React.FC<ToolBreadcrumbBarProps> = ({
       }}
     >
       <nav
-        aria-label={lang === 'ur' ? 'بریڈکرمب نیویگیشن' : 'Breadcrumb'}
+        aria-label={
+          lang === 'ur'
+            ? 'بریڈکرمب نیویگیشن'
+            : lang === 'hi'
+              ? 'ब्रेडक्रंब नेविगेशन'
+              : lang === 'ar'
+                ? 'مسار التنقل'
+                : 'Breadcrumb'
+        }
         className="max-w-7xl mx-auto px-4 sm:px-6 min-h-[44px] py-2 flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs font-medium"
       >
         <a
@@ -48,11 +59,19 @@ export const ToolBreadcrumbBar: React.FC<ToolBreadcrumbBarProps> = ({
           style={{ color: 'var(--tv-ink-muted)' }}
         >
           <Home className="w-3.5 h-3.5 shrink-0" strokeWidth={1.9} aria-hidden="true" />
-          <span>{lang === 'ur' ? 'ہوم' : 'Home'}</span>
+          <span>
+            {lang === 'ur'
+              ? 'ہوم'
+              : lang === 'hi'
+                ? 'होम'
+                : lang === 'ar'
+                  ? 'الرئيسية'
+                  : 'Home'}
+          </span>
         </a>
 
         <ChevronRight
-          className={`w-3.5 h-3.5 shrink-0 ${lang === 'ur' ? 'rotate-180' : ''}`}
+          className={`w-3.5 h-3.5 shrink-0 ${rtl ? 'rotate-180' : ''}`}
           style={{ color: 'var(--tv-ink-faint)' }}
           aria-hidden="true"
         />
@@ -66,11 +85,11 @@ export const ToolBreadcrumbBar: React.FC<ToolBreadcrumbBarProps> = ({
           className="py-1 px-1.5 rounded hover:underline whitespace-nowrap"
           style={{ color: 'var(--tv-accent-ink)' }}
         >
-          {categoryMeta.label[lang]}
+          {loc(categoryMeta.label, lang)}
         </a>
 
         <ChevronRight
-          className={`w-3.5 h-3.5 shrink-0 ${lang === 'ur' ? 'rotate-180' : ''}`}
+          className={`w-3.5 h-3.5 shrink-0 ${rtl ? 'rotate-180' : ''}`}
           style={{ color: 'var(--tv-ink-faint)' }}
           aria-hidden="true"
         />
@@ -80,7 +99,7 @@ export const ToolBreadcrumbBar: React.FC<ToolBreadcrumbBarProps> = ({
           style={{ color: 'var(--tv-ink)' }}
           aria-current="page"
         >
-          {tool.title[lang]}
+          {loc(tool.title, lang)}
         </span>
       </nav>
     </div>
@@ -104,9 +123,11 @@ export const ToolRelatedStrip: React.FC<ToolRelatedStripProps> = ({
   onSelectCategory,
   onBackHome,
 }) => {
+  const rtl = isRtlLang(lang);
   const categoryId = getToolFilterGroup(currentTool);
   const categoryMeta =
     TOOL_FILTER_CATEGORIES.find((cat) => cat.id === categoryId) ?? TOOL_FILTER_CATEGORIES[0];
+  const categoryLabel = loc(categoryMeta.label, lang);
 
   const relatedTools = useMemo(() => {
     const live = tools.filter((item) => item.status === 'live' && item.id !== currentTool.id);
@@ -118,7 +139,15 @@ export const ToolRelatedStrip: React.FC<ToolRelatedStripProps> = ({
 
   return (
     <section
-      aria-label={lang === 'ur' ? 'متعلقہ اوزار' : 'Related tools'}
+      aria-label={
+        lang === 'ur'
+          ? 'متعلقہ اوزار'
+          : lang === 'hi'
+            ? 'संबंधित टूल'
+            : lang === 'ar'
+              ? 'أدوات ذات صلة'
+              : 'Related tools'
+      }
       className="max-w-7xl mx-auto px-4 sm:px-6 pb-16 pt-4 space-y-6"
     >
       <div
@@ -128,13 +157,21 @@ export const ToolRelatedStrip: React.FC<ToolRelatedStripProps> = ({
         <div className="space-y-1">
           <h2 className="tv-display text-xl sm:text-2xl m-0" style={{ color: 'var(--tv-ink)' }}>
             {lang === 'ur'
-              ? `${categoryMeta.label[lang]} میں متعلقہ اوزار`
-              : `Related in ${categoryMeta.label[lang]}`}
+              ? `${categoryLabel} میں متعلقہ اوزار`
+              : lang === 'hi'
+                ? `${categoryLabel} में संबंधित टूल`
+                : lang === 'ar'
+                  ? `أدوات ذات صلة في ${categoryLabel}`
+                  : `Related in ${categoryLabel}`}
           </h2>
           <p className="text-xs sm:text-sm m-0" style={{ color: 'var(--tv-ink-muted)' }}>
             {lang === 'ur'
               ? 'فوری طور پر کسی دوسرے براؤزر آلے پر جائیں یا واپس جائیں۔'
-              : 'Jump straight to another local utility or return to this category.'}
+              : lang === 'hi'
+                ? 'तुरंत किसी अन्य स्थानीय टूल पर जाएँ या इस श्रेणी पर लौटें।'
+                : lang === 'ar'
+                  ? 'انتقل مباشرة إلى أداة محلية أخرى أو عُد إلى هذا القسم.'
+                  : 'Jump straight to another local utility or return to this category.'}
           </p>
         </div>
 
@@ -149,9 +186,15 @@ export const ToolRelatedStrip: React.FC<ToolRelatedStripProps> = ({
               color: 'var(--tv-ink)',
             }}
           >
-            <ArrowLeft className={`w-3.5 h-3.5 ${lang === 'ur' ? 'rotate-180' : ''}`} aria-hidden="true" />
+            <ArrowLeft className={`w-3.5 h-3.5 ${rtl ? 'rotate-180' : ''}`} aria-hidden="true" />
             <span>
-              {lang === 'ur' ? `تمام ${categoryMeta.label[lang]}` : `All ${categoryMeta.label[lang]}`}
+              {lang === 'ur'
+                ? `تمام ${categoryLabel}`
+                : lang === 'hi'
+                  ? `सभी ${categoryLabel}`
+                  : lang === 'ar'
+                    ? `كل ${categoryLabel}`
+                    : `All ${categoryLabel}`}
             </span>
           </button>
           <button
@@ -166,8 +209,12 @@ export const ToolRelatedStrip: React.FC<ToolRelatedStripProps> = ({
           >
             <span>
               {lang === 'ur'
-                ? `تمام ${tools.filter((item) => item.status === 'live').length.toLocaleString('en-US')} اوزار`
-                : 'Homepage'}
+                ? `تمام ${tools.filter((item) => item.status === 'live').length.toLocaleString('ur-PK')} اوزار`
+                : lang === 'hi'
+                  ? 'होमपेज'
+                  : lang === 'ar'
+                    ? 'الصفحة الرئيسية'
+                    : 'Homepage'}
             </span>
           </button>
         </div>
@@ -192,15 +239,15 @@ export const ToolRelatedStrip: React.FC<ToolRelatedStripProps> = ({
                 <ToolIconBadge toolId={rel.id} size="md" />
                 <div className="min-w-0 space-y-0.5">
                   <div className="text-sm font-bold truncate" style={{ color: 'var(--tv-ink)' }}>
-                    {rel.title[lang]}
+                    {loc(rel.title, lang)}
                   </div>
                   <div className="text-xs truncate" style={{ color: 'var(--tv-ink-muted)' }}>
-                    {rel.summary[lang]}
+                    {loc(rel.summary, lang)}
                   </div>
                 </div>
               </div>
               <ArrowRight
-                className={`tv-tool-arrow w-4 h-4 shrink-0 ${lang === 'ur' ? 'rotate-180' : ''}`}
+                className={`tv-tool-arrow w-4 h-4 shrink-0 ${rtl ? 'rotate-180' : ''}`}
                 style={{ color: 'var(--tv-accent-ink)' }}
                 aria-hidden="true"
               />

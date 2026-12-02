@@ -9,7 +9,7 @@ import {
   FileText,
   Trash2,
 } from 'lucide-react';
-import { UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
+import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
 import { TrustGauge } from './TrustGauge';
 
 interface TextDiffCheckerWorkspaceProps {
@@ -34,8 +34,8 @@ export const TextDiffCheckerWorkspace: React.FC<TextDiffCheckerWorkspaceProps> =
   const [textB, setTextB] = useState('');
   const [copied, setCopied] = useState(false);
 
-  const toolTitle = tool.title[lang] || (lang === 'ur' ? 'متن کا موازنہ اور فرق جانچنے والا' : 'Side-by-Side Text Diff & Comparison');
-  const toolSummary = tool.summary[lang] || tool.summary.en;
+  const toolTitle = loc(tool.title, lang) || (lang === 'ur' ? 'متن کا موازنہ اور فرق جانچنے والا' : 'Side-by-Side Text Diff & Comparison');
+  const toolSummary = loc(tool.summary, lang);
 
   const diffLines = useMemo(() => {
     const linesA = textA.split('\n');
@@ -135,7 +135,7 @@ export const TextDiffCheckerWorkspace: React.FC<TextDiffCheckerWorkspaceProps> =
               }}
             >
               <ArrowLeft
-                className={`w-4 h-4 ${lang === 'ur' ? 'rotate-180' : ''}`}
+                className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''}`}
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
@@ -162,7 +162,7 @@ export const TextDiffCheckerWorkspace: React.FC<TextDiffCheckerWorkspaceProps> =
             }}
           >
             <ArrowLeft
-              className={`w-4 h-4 ${lang === 'ur' ? 'rotate-180' : ''}`}
+              className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''}`}
               style={{ color: 'var(--tv-gold-ink)' }}
               strokeWidth={1.5}
               aria-hidden="true"

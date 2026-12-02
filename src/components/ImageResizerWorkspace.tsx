@@ -9,7 +9,7 @@ import {
   Trash2,
   Upload,
 } from 'lucide-react';
-import { UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
+import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
 import { TrustGauge } from './TrustGauge';
 
 interface ImageResizerWorkspaceProps {
@@ -40,8 +40,8 @@ export const ImageResizerWorkspace: React.FC<ImageResizerWorkspaceProps> = ({
   const [resizedDataUrl, setResizedDataUrl] = useState<string | null>(null);
   const [processing, setProcessing] = useState<boolean>(false);
 
-  const toolTitle = tool.title[lang] || (lang === 'ur' ? 'براؤزر امیج ری سائزر' : 'Browser Image Resizer & Dimension Adjuster');
-  const toolSummary = tool.summary[lang] || 'Resize image dimensions locally in your browser with zero file uploads.';
+  const toolTitle = loc(tool.title, lang) || (lang === 'ur' ? 'براؤزر امیج ری سائزر' : 'Browser Image Resizer & Dimension Adjuster');
+  const toolSummary = loc(tool.summary, lang) || 'Resize image dimensions locally in your browser with zero file uploads.';
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -158,7 +158,7 @@ export const ImageResizerWorkspace: React.FC<ImageResizerWorkspaceProps> = ({
             className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2"
             style={{ backgroundColor: 'var(--tv-surface)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}
           >
-            <ArrowLeft className={`w-4 h-4 ${lang === 'ur' ? 'rotate-180' : ''}`} style={{ color: 'var(--tv-gold-ink)' }} />
+            <ArrowLeft className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''}`} style={{ color: 'var(--tv-gold-ink)' }} />
             <span>{t.backToBench}</span>
           </button>
           <button

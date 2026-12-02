@@ -26,6 +26,60 @@ export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
 
   if (!open) return null;
 
+  const titleText =
+    lang === 'ur'
+      ? 'کی بورڈ شارٹ کٹس'
+      : lang === 'ar'
+        ? 'اختصارات لوحة المفاتيح'
+        : lang === 'hi'
+          ? 'कीबोर्ड शॉर्टकट'
+          : 'Keyboard Shortcuts';
+
+  const closeLabel =
+    lang === 'ur'
+      ? 'بند کریں'
+      : lang === 'ar'
+        ? 'إغلاق'
+        : lang === 'hi'
+          ? 'बंद करें'
+          : 'Close modal';
+
+  const openSearchText =
+    lang === 'ur'
+      ? 'آلات تلاش کریں'
+      : lang === 'ar'
+        ? 'فتح البحث السريع'
+        : lang === 'hi'
+          ? 'त्वरित खोज खोलें'
+          : 'Open Command Search';
+
+  const quickFocusText =
+    lang === 'ur'
+      ? 'فوری تلاش شروع کریں'
+      : lang === 'ar'
+        ? 'التركيز على البحث'
+        : lang === 'hi'
+          ? 'खोज पर फ़ोकस करें'
+          : 'Quick Search Focus';
+
+  const helpText =
+    lang === 'ur'
+      ? 'شارٹ کٹس کھولیں'
+      : lang === 'ar'
+        ? 'عرض هذه المساعدة'
+        : lang === 'hi'
+          ? 'यह सहायता दिखाएं'
+          : 'Show This Help';
+
+  const escHintText =
+    lang === 'ur'
+      ? 'کسی بھی وقت بند کرنے کے لیے Esc دبائیں۔'
+      : lang === 'ar'
+        ? 'اضغط Esc للإغلاق في أي وقت.'
+        : lang === 'hi'
+          ? 'किसी भी समय बंद करने के लिए Esc दबाएं।'
+          : 'Press Esc to close at any time.';
+
   return (
     <div
       className="fixed inset-0 z-[99999] flex items-center justify-center p-4"
@@ -41,7 +95,7 @@ export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
-        aria-label={lang === 'ur' ? 'کی بورڈ شارٹ کٹس' : 'Keyboard Shortcuts'}
+        aria-label={titleText}
       >
         <div className="flex items-center justify-between pb-3 border-b" style={{ borderColor: 'var(--tv-hairline)' }}>
           <div className="flex items-center gap-2.5">
@@ -52,7 +106,7 @@ export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
               <HelpCircle className="w-4 h-4" strokeWidth={2} />
             </span>
             <h3 className="text-base font-bold" style={{ color: 'var(--tv-ink)' }}>
-              {lang === 'ur' ? 'کی بورڈ شارٹ کٹس' : 'Keyboard Shortcuts'}
+              {titleText}
             </h3>
           </div>
           <button
@@ -60,7 +114,7 @@ export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
             onClick={onClose}
             className="tv-control p-1.5 rounded-lg border transition-colors hover:bg-[var(--tv-surface-lift)]"
             style={{ borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink-muted)' }}
-            aria-label={lang === 'ur' ? 'بند کریں' : 'Close modal'}
+            aria-label={closeLabel}
           >
             <X className="w-4 h-4" strokeWidth={2} />
           </button>
@@ -74,10 +128,10 @@ export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
             <div className="flex items-center gap-2.5">
               <Search className="w-4 h-4" style={{ color: 'var(--tv-accent-ink)' }} strokeWidth={2} />
               <span className="font-semibold" style={{ color: 'var(--tv-ink)' }}>
-                {lang === 'ur' ? 'آلات تلاش کریں' : 'Open Command Search'}
+                {openSearchText}
               </span>
             </div>
-            <div className="flex items-center gap-1 font-mono text-xs">
+            <div className="flex items-center gap-1 font-mono text-xs" dir="ltr">
               <kbd className="px-2 py-1 rounded border shadow-sm" style={{ backgroundColor: 'var(--tv-surface)', borderColor: 'var(--tv-hairline)' }}>
                 Ctrl+K
               </kbd>
@@ -91,10 +145,10 @@ export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
             <div className="flex items-center gap-2.5">
               <Command className="w-4 h-4" style={{ color: 'var(--tv-accent-ink)' }} strokeWidth={2} />
               <span className="font-semibold" style={{ color: 'var(--tv-ink)' }}>
-                {lang === 'ur' ? 'فوری تلاش شروع کریں' : 'Quick Search Focus'}
+                {quickFocusText}
               </span>
             </div>
-            <kbd className="px-2.5 py-1 rounded border font-mono text-xs shadow-sm" style={{ backgroundColor: 'var(--tv-surface)', borderColor: 'var(--tv-hairline)' }}>
+            <kbd className="px-2.5 py-1 rounded border font-mono text-xs shadow-sm" style={{ backgroundColor: 'var(--tv-surface)', borderColor: 'var(--tv-hairline)' }} dir="ltr">
               /
             </kbd>
           </div>
@@ -106,17 +160,17 @@ export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
             <div className="flex items-center gap-2.5">
               <HelpCircle className="w-4 h-4" style={{ color: 'var(--tv-accent-ink)' }} strokeWidth={2} />
               <span className="font-semibold" style={{ color: 'var(--tv-ink)' }}>
-                {lang === 'ur' ? 'شارٹ کٹس کھولیں' : 'Show This Help'}
+                {helpText}
               </span>
             </div>
-            <kbd className="px-2.5 py-1 rounded border font-mono text-xs shadow-sm" style={{ backgroundColor: 'var(--tv-surface)', borderColor: 'var(--tv-hairline)' }}>
+            <kbd className="px-2.5 py-1 rounded border font-mono text-xs shadow-sm" style={{ backgroundColor: 'var(--tv-surface)', borderColor: 'var(--tv-hairline)' }} dir="ltr">
               ?
             </kbd>
           </div>
         </div>
 
         <div className="pt-2 text-xs text-center" style={{ color: 'var(--tv-ink-muted)' }}>
-          {lang === 'ur' ? 'کسی بھی وقت بند کرنے کے لیے Esc دبائیں۔' : 'Press Esc to close at any time.'}
+          {escHintText}
         </div>
       </div>
     </div>

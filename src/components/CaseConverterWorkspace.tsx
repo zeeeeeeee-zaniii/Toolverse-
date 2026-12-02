@@ -9,7 +9,7 @@ import {
   FileText,
   Trash2,
 } from 'lucide-react';
-import { UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
+import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
 import { TrustGauge } from './TrustGauge';
 
 interface CaseConverterWorkspaceProps {
@@ -33,8 +33,8 @@ export const CaseConverterWorkspace: React.FC<CaseConverterWorkspaceProps> = ({
   const [text, setText] = useState('');
   const [copied, setCopied] = useState(false);
 
-  const toolTitle = tool.title[lang] || (lang === 'ur' ? 'حروف کی ترتیب اور سلیگ کنورٹر' : 'Text Case Converter & Slug Formatter');
-  const toolSummary = tool.summary[lang] || tool.summary.en;
+  const toolTitle = loc(tool.title, lang) || (lang === 'ur' ? 'حروف کی ترتیب اور سلیگ کنورٹر' : 'Text Case Converter & Slug Formatter');
+  const toolSummary = loc(tool.summary, lang);
 
   const conversions = useMemo(() => {
     const s = text;
@@ -144,7 +144,7 @@ export const CaseConverterWorkspace: React.FC<CaseConverterWorkspaceProps> = ({
               }}
             >
               <ArrowLeft
-                className={`w-4 h-4 ${lang === 'ur' ? 'rotate-180' : ''}`}
+                className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''}`}
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
@@ -171,7 +171,7 @@ export const CaseConverterWorkspace: React.FC<CaseConverterWorkspaceProps> = ({
             }}
           >
             <ArrowLeft
-              className={`w-4 h-4 ${lang === 'ur' ? 'rotate-180' : ''}`}
+              className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''}`}
               style={{ color: 'var(--tv-gold-ink)' }}
               strokeWidth={1.5}
               aria-hidden="true"

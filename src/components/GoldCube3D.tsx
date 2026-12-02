@@ -36,7 +36,11 @@ export const GoldCube3D: React.FC<GoldCube3DProps> = ({ lang }) => {
       aria-label={
         lang === 'ur'
           ? 'صفر بائٹس اپلوڈ کی علامتی سنہری کیوب'
-          : '0 bytes uploaded calibration cube'
+          : lang === 'ar'
+            ? 'مكعب ذهبي رمزي للتحقق المحلي من 0 بايت مرفوع'
+            : lang === 'hi'
+              ? '0 बाइट अपलोड स्थानीय सत्यापन क्यूब'
+              : '0 bytes uploaded calibration cube'
       }
     >
       <div className="w-28 h-24 shrink-0 flex items-center justify-center" aria-hidden="true">
@@ -54,7 +58,13 @@ export const GoldCube3D: React.FC<GoldCube3DProps> = ({ lang }) => {
 
       <div className="space-y-1 min-w-0">
         <div className="tv-smallcaps text-xs" style={{ color: 'var(--tv-gold-ink)' }}>
-          {lang === 'ur' ? 'مقامی تصدیق · 0 B' : 'Local Seal · 0 B'}
+          {lang === 'ur'
+            ? 'مقامی تصدیق · 0 B'
+            : lang === 'ar'
+              ? 'توثيق محلي · 0 B'
+              : lang === 'hi'
+                ? 'स्थानीय सत्यापन · 0 B'
+                : 'Local Seal · 0 B'}
         </div>
         <div className="tv-mono text-sm font-medium" style={{ color: 'var(--tv-ink)' }} dir="ltr">
           0 B TX · IN-BROWSER
@@ -62,7 +72,11 @@ export const GoldCube3D: React.FC<GoldCube3DProps> = ({ lang }) => {
         <p className="text-xs leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
           {lang === 'ur'
             ? 'اسکرول کے ساتھ گھومتی سنہری کیوب صرف ابتدائی صفحے پر، آلات کے اندر مکمل سکون۔'
-            : 'Scroll-linked local seal on discovery; tool workspaces remain still.'}
+            : lang === 'ar'
+              ? 'المكعب الذهبي المرتبط بالتمرير يظهر في الصفحة الرئيسية فقط؛ وتبقى مساحات العمل هادئة.'
+              : lang === 'hi'
+                ? 'स्क्रॉल के साथ घूमने वाला सुनहरा क्यूब केवल मुख्य पृष्ठ पर; टूल कार्यक्षेत्र शांत रहते हैं।'
+                : 'Scroll-linked local seal on discovery; tool workspaces remain still.'}
         </p>
       </div>
     </div>

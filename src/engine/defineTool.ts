@@ -145,7 +145,9 @@ export async function runEngineTool<TInput, TOutput>(
     const friendlyMessage =
       err instanceof Error && err.message.includes('timed out')
         ? 'Calculation timed out after 5 seconds. Enter a smaller value.'
-        : 'Unable to calculate this conversion. Check your entry and try again.';
+        : tool.layout === 'format-converter' && err instanceof Error && err.message
+          ? err.message
+          : 'Unable to calculate this conversion. Check your entry and try again.';
     return {
       ok: false,
       status: 'Failure',

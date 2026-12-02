@@ -8,7 +8,7 @@ import {
   Fingerprint,
   RefreshCw,
 } from 'lucide-react';
-import { UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
+import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
 import { TrustGauge } from './TrustGauge';
 
 interface UuidGeneratorWorkspaceProps {
@@ -34,8 +34,8 @@ export const UuidGeneratorWorkspace: React.FC<UuidGeneratorWorkspaceProps> = ({
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
   const [copiedAll, setCopiedAll] = useState(false);
 
-  const toolTitle = tool.title[lang] || (lang === 'ur' ? 'UUID v4 جنریٹر' : 'UUID v4 Generator');
-  const toolSummary = tool.summary[lang] || 'Generate random UUID v4 identifiers locally in your browser with zero server calls.';
+  const toolTitle = loc(tool.title, lang) || (lang === 'ur' ? 'UUID v4 جنریٹر' : 'UUID v4 Generator');
+  const toolSummary = loc(tool.summary, lang) || 'Generate random UUID v4 identifiers locally in your browser with zero server calls.';
 
   function generateUv4(): string {
     if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
@@ -115,7 +115,7 @@ export const UuidGeneratorWorkspace: React.FC<UuidGeneratorWorkspaceProps> = ({
             className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2"
             style={{ backgroundColor: 'var(--tv-surface)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}
           >
-            <ArrowLeft className={`w-4 h-4 ${lang === 'ur' ? 'rotate-180' : ''}`} style={{ color: 'var(--tv-gold-ink)' }} />
+            <ArrowLeft className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''}`} style={{ color: 'var(--tv-gold-ink)' }} />
             <span>{t.backToBench}</span>
           </button>
           <button

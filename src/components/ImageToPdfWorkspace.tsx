@@ -11,7 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import { jsPDF } from 'jspdf';
-import { UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
+import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
 import { TrustGauge } from './TrustGauge';
 
 interface ImageToPdfWorkspaceProps {
@@ -36,8 +36,8 @@ export const ImageToPdfWorkspace: React.FC<ImageToPdfWorkspaceProps> = ({
   const [generating, setGenerating] = useState<boolean>(false);
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
 
-  const toolTitle = tool.title[lang] || (lang === 'ur' ? 'تصویر سے پی ڈی ایف کنورٹر' : 'Browser Image to PDF Converter');
-  const toolSummary = tool.summary[lang] || 'Convert JPG, PNG, or WebP images into a structured PDF document locally with zero uploads.';
+  const toolTitle = loc(tool.title, lang) || (lang === 'ur' ? 'تصویر سے پی ڈی ایف کنورٹر' : 'Browser Image to PDF Converter');
+  const toolSummary = loc(tool.summary, lang) || 'Convert JPG, PNG, or WebP images into a structured PDF document locally with zero uploads.';
 
   const handleImagesSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selected = e.target.files;
@@ -129,7 +129,7 @@ export const ImageToPdfWorkspace: React.FC<ImageToPdfWorkspaceProps> = ({
             className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2"
             style={{ backgroundColor: 'var(--tv-surface)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}
           >
-            <ArrowLeft className={`w-4 h-4 ${lang === 'ur' ? 'rotate-180' : ''}`} style={{ color: 'var(--tv-gold-ink)' }} />
+            <ArrowLeft className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''}`} style={{ color: 'var(--tv-gold-ink)' }} />
             <span>{t.backToBench}</span>
           </button>
           <button

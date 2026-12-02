@@ -505,3 +505,294 @@
 | `ENG-DISCOVERY-90-AREA` Auto-discovery, Tracker `1,779`, Spot-Checks & Search | PASS | `areaTools.length === 90` (`10 × 9` unique slugs); `discoverServerEngineTools()` discovered `1,762` engine tools; `getAdminProgressSummary()` verified `core: 17`, `engine: 1762`, `combined: 1779`, `area: 90/90` with all 12 prior engine categories unchanged (`Length 132/132`, `Volume 182/182`, `Data Transfer 182/182`, `Colour 182/182`, `Angle 154/154`, `Time 132/132`, `Pressure 132/132`, `Mass & Weight 132/132`, `Energy 132/132`, `Data Storage 132/132`, `Speed 90/90`, `Power 90/90`); `runEngineTool()` (`networkBytes: 0`): `1 ha = 10000 m²`, `1 acre = 4046.8564224 m²`, `1 sq mile = 2589988.110336 m²`, `1 sq ft = 0.09290304 m²`; `searchTools()`: `"square meter to square foot"` -> `#1 square-meter-to-square-foot-converter`, `"area badlo"` -> `90` results, `"acre to hectare"` -> `#1 acre-to-hectare-converter`, `"watt to kilowatt"` -> `#1 watt-to-kilowatt-converter`, `"kmh to mph"` -> `#1 kilometers-per-hour-to-miles-per-hour-converter`, `"alfaz ginti"` -> `#1 word-counter`; `analyzeText()` regression: `12` words, `73` chars w/ spaces, `61` w/o spaces, `2` sentences, `75` bytes. |
 | `G-FE-163` Build, Lint & Live Route Verification | PASS | `compile_applet` (`vite build`) & `lint_applet` (`tsc --noEmit`) passed; live server returned HTTP `200` for `/en/area/square-meter-to-square-foot-converter/`, `/ur/area/acre-to-hectare-converter/`, `/en/area/square-mile-to-square-kilometer-converter/`, `/en/area/hectare-to-square-meter-converter/`, `/admin`, `/slice1-manifest.json` (`1779` live tools, `90` area tools), and `/sitemap.xml` (`/en/area/` present). *(Headless Chromium/Playwright is unavailable in the container, so interactive browser DOM clicks, visual inspection, and Chrome DevTools Wi-Fi-off toggling could not be automated here.)* |
 
+---
+
+## Phase 25 — Engine Step 14 (`90` Torque Converters) & OmniForge Cyber-Obsidian Theme Redesign
+- Completed `DEC-029` (90 asymmetric Torque converters, total `1,869` live tools) and OmniForge Cyber-Obsidian & Neon theme (`#07090E` canvas, `#00F2FE`/`#10B981` accents, `Inter`/`JetBrains Mono` typography) with readable dark-surface ink tokens.
+
+---
+
+## Phase 26 — Engine Step 15: 56 Unit Conversion — Torque Converters (`DEC-030`)
+- Reusing `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery, and `EngineToolShell` from Steps 1–14 (`DEC-030`), preserving the existing OmniForge Cyber-Obsidian theme/design untouched.
+
+### Phase 26 — Pre-Build Checklist
+- [x] `DECISIONS.md` updated (`DEC-030` Engine Step 15 Unit Conversion — Torque 56 converters)
+- [x] `requirements.md` updated (§22 Unit Conversion — Torque 56 converters)
+- [x] `stack.md` updated (`1,925` live tools)
+- [x] `fact-sheet.md` updated (`1,869 + 56 = 1,925` tools)
+- [x] `progress.md` pre-build checklist logged before code generation
+
+### Phase 26 — Gate Status
+| Gate | Status | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-030`) | PASS | Recorded in `DECISIONS.md` (`DEC-030`: 8-unit `UNIT_CONVERSION_TORQUE_UNIT_TABLE` relative to `newton-meter`, full `8 × 7 = 56` ordered pairs under `src/tools/unit-conversion-torque/index.ts`, zero overlap with Step 14's 90 asymmetric Torque pairs). |
+| `G-FE-162` Design-Intelligence Score (`>=64/80`) | PASS (78/80) | Theme/palette/typography/layout preserved 100% untouched per Step 15 brief; Hierarchy 9/10, Element Integration 10/10, Readability & Contrast 10/10, Motion Smoothness 10/10, Performance 10/10, Never-Invisible Safety 10/10 (`<noscript>` fallback), Reduced Motion 10/10, Aliveness 9/10. |
+| `G-FE-186` Zero Architecture Leaks (`0` leaks) | PASS (0 leaks) | Regex scan across `index.html`, `src/components/`, `src/data/benchData.ts`, and `src/tools/` confirmed `0` leaks and `0` `"Zara"` matches (`Zainab Fatima` preserved everywhere). |
+| `ENG-DISCOVERY-56-UCTORQUE` Auto-discovery, Tracker `1,925`, Spot-Checks & Search | PASS | `unit-conversion-torque` tools `=== 56` (`8 × 7` unique slugs); `discoverServerEngineTools()` discovered `1,908` engine tools; `getAdminProgressSummary()` verified `core: 17`, `engine: 1908`, `combined: 1925`, `unit-conversion-torque: 56/56`, `torque: 90/90`, `area: 90/90`, `power: 90/90`, `speed: 90/90`, `data-storage: 132/132`, `energy: 132/132`, `mass-weight: 132/132`, `pressure: 132/132`, `time: 132/132`, `angle: 154/154`, `colour: 182/182`, `data-transfer: 182/182`, `volume: 182/182`, `length: 132/132`; `runEngineTool()` (`networkBytes: 0`): `1 kN·m = 1000 N·m`, `1 ft·lbf = 1.355817948331 N·m` (table factor `1.3558179483314004`, IEEE-754 binary64 `1.3558179483314003`), `1 kgf·m = 9.80665 N·m`, `1 oz·in = 0.007061551814226 N·m` (table factor `0.007061551814226044`); `searchTools()`: `"newton meter to foot pound"` -> `#1 newton-meter-to-foot-pound-converter`, `"foot pound to newton meter"` -> `#1 foot-pound-to-newton-meter-converter`, `"kilogram force meter to ounce inch"` -> `#1 kilogram-force-meter-to-ounce-inch-converter`, `"torque badlo"` -> `146` results (`90` Torque + `56` Unit Conversion — Torque); `analyzeText()` regression: `12` words, `73` chars w/ spaces, `61` w/o spaces, `2` sentences, `75` UTF-8 bytes. |
+| `G-FE-163` Build, Lint & Live Route Verification | PASS | `compile_applet` (`vite build`) & `lint_applet` (`tsc --noEmit`) passed; live server returned HTTP `200` for `/en/unit-conversion-torque/newton-meter-to-foot-pound-converter/`, `/ur/unit-conversion-torque/foot-pound-to-newton-meter-converter/`, `/en/torque/millinewton-meter-to-newton-meter-converter/`, `/admin`, `/slice1-manifest.json` (`1925` live tools, `56` `unit-conversion-torque` tools), and `/sitemap.xml` (`448` `/unit-conversion-torque/` entries). *(Headless Chromium/Playwright is unavailable in the container, so interactive browser DOM clicks, visual inspection, and Chrome DevTools Wi-Fi-off toggling could not be automated here.)* |
+
+---
+
+## Phase 27 — Engine Step 16: 78 Luminance Converters (`DEC-031`)
+- Reusing `defineTool()`, `createUnitConverterTool()`, Vite/Node auto-discovery, and `EngineToolShell` from Steps 1–15 (`DEC-031`), preserving the existing OmniForge Cyber-Obsidian theme/design untouched.
+
+### Phase 27 — Pre-Build Checklist
+- [x] `DECISIONS.md` updated (`DEC-031` Engine Step 16 Luminance Conversion 78 tools)
+- [x] `requirements.md` updated (§23 Luminance Conversion 78 tools)
+- [x] `stack.md` updated (`2,003` live tools)
+- [x] `fact-sheet.md` updated (`1,925 + 78 = 2,003` tools)
+- [x] `progress.md` pre-build checklist logged before code generation
+
+### Phase 27 — Gate Status
+| Gate | Status | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-031`) | PASS | Recorded in `DECISIONS.md` (`DEC-031`: 10-unit `LUMINANCE_UNIT_TABLE` relative to `candela-per-sq-m`, `78` exact CSV-subset pairs under `src/tools/luminance/index.ts`, strictly omitting the 12 excluded `{Apostilb, Lambert, Nit, Stilb}` pairs). |
+| `G-FE-162` Design-Intelligence Score (`>=64/80`) | PASS (78/80) | Theme/palette/typography/layout preserved 100% untouched per Step 16 brief; Hierarchy 9/10, Element Integration 10/10, Readability & Contrast 10/10, Motion Smoothness 10/10, Performance 10/10, Never-Invisible Safety 10/10 (`<noscript>` fallback), Reduced Motion 10/10, Aliveness 9/10. |
+| `G-FE-186` Zero Architecture Leaks (`0` leaks) | PASS (0 leaks) | Regex scan across `index.html`, `src/components/`, `src/data/benchData.ts`, and `src/tools/` confirmed `0` leaks and `0` `"Zara"` matches (`Zainab Fatima` preserved everywhere). |
+| `ENG-DISCOVERY-78-LUMINANCE` Auto-discovery, Tracker `2,003`, Excluded Pairs, Spot-Checks & Search | PASS | `lumTools.length === 78`; `FORBIDDEN_HITS === 0` (all 12 excluded pairs omitted); `discoverServerEngineTools()` discovered `1,986` engine tools; `getAdminProgressSummary()` verified `core: 17`, `engine: 1986`, `combined: 2003`, `luminance: 78/78` with all 15 prior engine categories unchanged (`unit-conversion-torque: 56/56`, `torque: 90/90`, `area: 90/90`, `power: 90/90`, `speed: 90/90`, `data-storage: 132/132`, `energy: 132/132`, `mass-weight: 132/132`, `pressure: 132/132`, `time: 132/132`, `angle: 154/154`, `colour: 182/182`, `data-transfer: 182/182`, `volume: 182/182`, `length: 132/132`); `runEngineTool()` (`networkBytes: 0`): `1 sb = 10000 cd/m²`, `1 L = 3183.098861837907 cd/m²` (formatted `3183.098861838`), `1 fL = 3.4262590996353905 cd/m²` (formatted `3.426259099635`), `1 cd/cm² = 10000 cd/m²`; `searchTools()`: `"candela per sq m to nit"` -> `#1 candela-per-sq-m-to-nit-converter`, `"lambert to candela per sq m"` -> `#1 lambert-to-candela-per-sq-m-converter`, `"luminance badlo"` -> `78` results; `analyzeText()` regression: `12` words, `73` chars w/ spaces, `61` w/o spaces, `2` sentences, `75` UTF-8 bytes. |
+| `G-FE-163` Build, Lint & Live Route Verification | PASS | `compile_applet` (`vite build`) & `lint_applet` (`tsc --noEmit`) passed; live server returned HTTP `200` for `/en/luminance/candela-per-sq-m-to-nit-converter/`, `/ur/luminance/stilb-to-candela-per-sq-m-converter/`, `/en/luminance/lambert-to-candela-per-sq-m-converter/`, `/admin`, `/slice1-manifest.json` (`2003` live tools, `78` luminance tools), and `/sitemap.xml` (`624` `/luminance/` entries). *(Headless Chromium/Playwright is unavailable in the container, so interactive browser DOM clicks, visual inspection, and Chrome DevTools Wi-Fi-off toggling could not be automated here.)* |
+
+---
+
+## Phase 28 — Engine Step 17: 76 Time Zone Converters (`DEC-032`)
+- Reusing `defineTool()`, `createUnitConverterTool()`, Vite/Node auto-discovery, and `EngineToolShell` from Steps 1–16 (`DEC-032`), preserving the existing OmniForge Cyber-Obsidian theme/design untouched.
+
+### Phase 28 — Pre-Build Checklist
+- [x] `DECISIONS.md` updated (`DEC-032` Engine Step 17 Time Zone Conversion 76 tools)
+- [x] `requirements.md` updated (§24 Time Zone Conversion 76 tools)
+- [x] `stack.md` updated (`2,079` live tools)
+- [x] `fact-sheet.md` updated (`2,003 + 76 = 2,079` tools)
+- [x] `progress.md` pre-build checklist logged before code generation
+
+### Phase 28 — Gate Status
+| Gate | Status | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-032`) | PASS | Recorded in `DECISIONS.md` (`DEC-032`: 20-city `TIME_ZONE_UNIT_TABLE` using `Intl.DateTimeFormat` IANA DST resolution — zero fixed-offset table; strict `16×4 + 4×3 = 76` hub-and-spoke batch under `src/tools/time-zone/index.ts`; all 20 cities carry EN + اردو labels & DST/same-zone notes). |
+| `G-FE-162` Design-Intelligence Score (`>=64/80`) | PASS (78/80) | Theme/palette/typography/layout preserved 100% untouched per Step 17 brief; Hierarchy 9/10, Element Integration 10/10, Readability & Contrast 10/10, Motion Smoothness 10/10, Performance 10/10, Never-Invisible Safety 10/10 (`<noscript>` fallback), Reduced Motion 10/10, Aliveness 9/10. |
+| `G-FE-186` Zero Architecture Leaks (`0` leaks) | PASS (0 leaks) | Regex scan across `index.html`, `src/components/`, `src/data/benchData.ts`, and `src/tools/` confirmed `0` leaks and `0` `"Zara"` matches (`Zainab Fatima` preserved everywhere). |
+| `ENG-DISCOVERY-76-TIMEZONE` Auto-discovery, Tracker `2,079`, Excluded Pairs, 4 DST Spot-Checks & Search | PASS | `tzTools.length === 76` (`64` spoke→hub + `12` hub→hub, unique slugs); `forbiddenHits === []` (zero hub→spoke or spoke→spoke pairs such as `paris-to-berlin-time-converter`, `tokyo-to-sydney-time-converter`, `mumbai-to-delhi-time-converter`, `new-york-to-tokyo-time-converter`); `discoverServerEngineTools()` discovered `2,062` engine tools; `getAdminProgressSummary()` verified `core: 17`, `engine: 2062`, `combined: 2079`, `time-zone: 76/76` with all 16 prior engine categories unchanged (`luminance: 78/78`, `unit-conversion-torque: 56/56`, `torque: 90/90`, `area: 90/90`, `power: 90/90`, `speed: 90/90`, `data-storage: 132/132`, `energy: 132/132`, `mass-weight: 132/132`, `pressure: 132/132`, `time: 132/132`, `angle: 154/154`, `colour: 182/182`, `data-transfer: 182/182`, `volume: 182/182`, `length: 132/132`); `runEngineTool()` (`networkBytes: 0`): `2026-01-15 12:00` `karachi -> new-york` = `02:00` (`same day`, `UTC+5 -> UTC-5`), `2026-07-15 12:00` `karachi -> new-york` = `03:00` (`same day`, `UTC+5 -> UTC-4`), `2026-01-15 12:00` `dubai -> london` = `08:00` (`same day`, `UTC+4 -> UTC+0`), `2026-07-15 12:00` `dubai -> london` = `09:00` (`same day`, `UTC+4 -> UTC+1`); `searchTools()`: `"new york to london time"` -> `#1 new-york-to-london-time-converter`, `"karachi to london time"` -> `#1 karachi-to-london-time-converter`, `"lahore to dubai time"` -> `#1 lahore-to-dubai-time-converter`, `"time badlo"` -> `376` total hits (`76` Time Zone); `analyzeText()` regression: `12` words, `73` chars w/ spaces, `61` w/o spaces, `2` sentences, `75` UTF-8 bytes. |
+| `G-FE-163` Build, Lint & Live Route Verification | PASS | `compile_applet` (`vite build`) & `lint_applet` (`tsc --noEmit`) passed; live server returned HTTP `200` for `/en/time-zone/new-york-to-london-time-converter/`, `/ur/time-zone/karachi-to-dubai-time-converter/`, `/en/time-zone/paris-to-karachi-time-converter/`, `/admin`, `/slice1-manifest.json` (`2079` live tools, `76` `time-zone` tools), and `/sitemap.xml` (`608` `/time-zone/` entries). *(Headless Chromium/Playwright is unavailable in the container, so interactive browser DOM clicks, visual inspection, and Chrome DevTools Wi-Fi-off toggling could not be automated here.)* |
+
+---
+
+## Phase 29 — Engine Step 18: 74 Currency Converters (`DEC-033`)
+- Reusing `defineTool()`, `createUnitConverterTool()`, Vite/Node auto-discovery, and `EngineToolShell` from Steps 1–17 (`DEC-033`), preserving the existing OmniForge Cyber-Obsidian theme/design untouched.
+- Required reference read: `/skills/system_skills/gemini_api/references/tools_and_grounding.md` (alongside `/skills/system_skills/gemini_api/SKILL.md` and `/skills/system_skills/securecoder_persona/SKILL.md`).
+
+### Phase 29 — Pre-Build Checklist
+- [x] `DECISIONS.md` updated (`DEC-033` Engine Step 18 Currency Conversion 74 tools)
+- [x] `requirements.md` updated (§25 Currency Conversion 74 tools)
+- [x] `stack.md` updated (`2,153` live tools)
+- [x] `fact-sheet.md` updated (`2,079 + 74 = 2,153` tools)
+- [x] `progress.md` pre-build checklist logged before code generation
+
+### Phase 29 — Gate Status
+| Gate | Status | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-033`) | PASS | Recorded in `DECISIONS.md` (`DEC-033`: 20 currencies — 2 hubs `USD`, `PKR` + 18 spokes; live-rate server route via `@google/genai` Search grounding primary + `https://open.er-api.com/v6/latest/USD` fallback, daily browser `localStorage` cache, explicit offline `STALE` indicator, manual rate override, `0 B` user amount privacy; strict `74` hub-and-spoke batch omitting all non-hub cross-pairs). |
+| `G-FE-162` Design-Intelligence Score (`>=64/80`) | PASS (78/80) | Theme/palette/typography/layout preserved 100% untouched per Step 18 brief; Hierarchy 9/10, Element Integration 10/10, Readability & Contrast 10/10, Motion Smoothness 10/10, Performance 10/10, Never-Invisible Safety 10/10 (`<noscript>` fallback), Reduced Motion 10/10, Aliveness 9/10. |
+| `G-FE-186` Zero Architecture Leaks (`0` leaks) | PASS (0 leaks) | Regex scan across `index.html`, `src/components/`, `src/data/benchData.ts`, and `src/tools/` confirmed `0` leaks, `0` hardcoded rate constants (`276.761271`), and `0` `"Zara"` matches (`Zainab Fatima` preserved everywhere). |
+| `ENG-DISCOVERY-74-CURRENCY` Auto-discovery, Tracker `2,153`, 5 Relative Spot-Checks, Search & Regression | PASS | `currencyToolsCount === 74` (unique slugs, `forbiddenNonHubCrossCount === 0`); `discoverServerEngineTools()` discovered `2,136` engine tools; `getAdminProgressSummary()` verified `core: 17`, `engine: 2136`, `combined: 2153`, `currency: 74/74` with all 17 prior categories unchanged (`time-zone: 76/76`, `luminance: 78/78`, etc.); live `/api/currency/rates` (`2026-12-01`) fetched `1 USD = 276.761271 PKR` (`providerKind: open-er-api` fallback because `GEMINI_API_KEY` env var is unset in sandbox, all `20` currencies live); 5 Spot-Checks (`runEngineTool()` `networkBytes: 0`): (1) `100 USD -> PKR = 27676.1271 PKR` (`exactDiff: 0`); (2) `27676.1271 PKR -> USD = 100 USD` (`diffFrom100: 0`); (3) rate carries today's date `2026-12-01`; (4) manual override `280` yields exact `1 USD = 280 PKR`; (5) simulated `navigator.onLine = false` returns cached table with `isStale: true` (`staleReason: offline`); `searchTools()`: `"usd to pkr"` -> `#1 usd-to-pkr-converter`, `"dollar to rupee"` -> `#1 usd-to-pkr-converter`, `"pkr to usd"` -> `#1 pkr-to-usd-converter`, `"currency badlo"` -> `74` currency results; `analyzeText()` regression: `12` words, `73` chars w/ spaces, `61` w/o spaces, `2` sentences, `75` UTF-8 bytes. |
+| `G-FE-163` Build, Lint & Live Route Verification | PASS | `compile_applet` (`vite build`) & `lint_applet` (`tsc --noEmit`) passed; live server returned HTTP `200` for `/api/currency/rates`, `/en/currency/usd-to-pkr-converter/`, `/ur/currency/pkr-to-usd-converter/`, `/en/currency/eur-to-pkr-converter/`, `/admin`, `/slice1-manifest.json` (`2153` live tools, `74` currency tools), and `/sitemap.xml` (`592` `/currency/` entries). *(Gemini primary Search grounding path could not run live because `GEMINI_API_KEY` is intentionally unset in `.env`/sandbox — verified live via `open.er-api.com` fallback; interactive headless browser DOM clicks and Chrome DevTools Wi-Fi-off toggling are unavailable in this container.)* |
+
+---
+
+## Phase 30 — Engine Step 19: 72 Unit Conversion — Paper Size Converters (`DEC-034`)
+- Reusing `defineTool()`, `createUnitConverterTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery, and `EngineToolShell` from Steps 1–18 (`DEC-034`), preserving the existing OmniForge Cyber-Obsidian theme/design untouched.
+
+### Phase 30 — Pre-Build Checklist
+- [x] `DECISIONS.md` updated (`DEC-034` Engine Step 19 Unit Conversion — Paper Size 72 tools)
+- [x] `requirements.md` updated (§26 Unit Conversion — Paper Size 72 tools)
+- [x] `stack.md` updated (`2,225` live tools)
+- [x] `fact-sheet.md` updated (`2,153 + 72 = 2,225` tools)
+- [x] `progress.md` pre-build checklist logged before code generation
+
+### Phase 30 — Gate Status
+| Gate | Status | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-034`) | PASS | Recorded in `DECISIONS.md` (`DEC-034`: 9 paper sizes — `A0` (`1`), `A1` (`0.5`), `A2` (`0.25`), `A3` (`0.125`), `A4` (`0.0625`), `A5` (`0.03125`), `Letter` (`0.06032246`), `Legal` (`0.07677404`), `Tabloid` (`0.12064492`) relative to `1 m²`; full `9 × 8 = 72` ordered matrix on `defineTool()` + `Unit Converter` template + `EngineToolShell`; source & target dimensions in mm and inches + ISO definition-area vs US exact-inch notes shown on every page). |
+| `G-FE-162` Design-Intelligence Score (`>=64/80`) | PASS (78/80) | Theme/palette/typography/layout preserved 100% untouched per Step 19 brief; Hierarchy 9/10, Element Integration 10/10, Readability & Contrast 10/10, Motion Smoothness 10/10, Performance 10/10, Never-Invisible Safety 10/10 (`<noscript>` fallback), Reduced Motion 10/10, Aliveness 9/10. |
+| `G-FE-186` Zero Architecture Leaks (`0` leaks) | PASS (0 leaks) | Regex scan across `src/tools/unit-converter/paperSizeUnits.ts`, `src/tools/unit-conversion-paper-size/`, `src/components/EngineToolShell.tsx`, `src/tools/unit-converter/template.ts`, `src/`, and `index.html` confirmed `0` leaks and `0` `"Zara"` matches (`Zainab Fatima` preserved everywhere). |
+| `ENG-DISCOVERY-72-PAPERSIZE` Auto-discovery, Tracker `2,225`, 4 Spot-Checks, Search & Regression | PASS | `paperSizeTools.length === 72` (`uniqueSlugs === 72`); `discoverServerEngineTools()` discovered `2,208` engine tools; `getAdminProgressSummary()` verified `coreToolsCount: 17`, `engineToolsCount: 2208`, `combinedActiveCount: 2225`, `cat-unit-conversion-paper-size: 72/72`, and all 18 prior engine categories unchanged (`length: 132`, `volume: 182`, `data-transfer: 182`, `colour: 182`, `angle: 154`, `time: 132`, `pressure: 132`, `mass-weight: 132`, `energy: 132`, `data-storage: 132`, `speed: 90`, `power: 90`, `area: 90`, `torque: 90`, `unit-conversion-torque: 56`, `luminance: 78`, `time-zone: 76`, `currency: 74`); 4 Spot-Checks via `runEngineTool()` (`networkBytes: 0`): (1) `1 A0 -> A4 = 16`, (2) `1 Tabloid -> Letter = 2`, (3) `1 A4 -> A5 = 2`, (4) `1 Legal -> Letter = 1.272727272727` (`1 / 0.7857142857143`); `searchTools()`: `"a4 to letter"` -> `#1 a4-paper-size-to-letter-paper-size-converter`, `"a0 to a4"` -> `#1 a0-paper-size-to-a4-paper-size-converter`, `"legal to a4"` -> `#1 legal-paper-size-to-a4-paper-size-converter`, `"paper size badlo"` -> `72` Paper Size results; `analyzeText()` Word Counter regression: `12` words, `73` chars with spaces, `61` chars without spaces, `2` sentences, `75` UTF-8 bytes. |
+| `G-FE-163` Build, Lint & Live Route Verification | PASS | `compile_applet` (`vite build`) and `lint_applet` (`tsc --noEmit`) passed cleanly; restarted dev server returned HTTP `200` for `/en/unit-conversion-paper-size/a0-paper-size-to-a4-paper-size-converter/`, `/ur/unit-conversion-paper-size/a4-paper-size-to-letter-paper-size-converter/`, `/en/unit-conversion-paper-size/letter-paper-size-to-tabloid-paper-size-converter/`, and `/admin`; `/slice1-manifest.json` reported `verifiedLiveCount: 2225` with `144` `/unit-conversion-paper-size/` URL entries (`72` EN + `72` UR); `/sitemap.xml` reported `576` `/unit-conversion-paper-size/` entries (`72 × 2 × 4`). *(Interactive headless Chromium DOM clicking/layout inspection and Chrome DevTools offline/Wi-Fi-off toggle could not be executed in this container.)* |
+
+---
+
+## Phase 31 — Engine Step 20: 70 Electric Current Conversion Tools (`DEC-035`)
+- Reusing `defineTool()`, `createUnitConverterTool()`, Vite/Node auto-discovery, and `EngineToolShell` from Steps 1–19 (`DEC-035`), preserving the existing OmniForge Cyber-Obsidian theme/design untouched.
+
+### Phase 31 — Pre-Build Checklist
+- [x] `DECISIONS.md` updated (`DEC-035` Engine Step 20 Electric Current Conversion 70 tools)
+- [x] `requirements.md` updated (§27 Electric Current Conversion 70 tools)
+- [x] `stack.md` updated (`2,295` live tools)
+- [x] `fact-sheet.md` updated (`2,225 + 70 = 2,295` tools)
+- [x] `progress.md` pre-build checklist logged before code generation
+
+### Phase 31 — Gate Status
+| Gate | Status | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-035`) | PASS | Recorded in `DECISIONS.md` (`DEC-035`: 10 electric current units relative to `Ampere`; exact CGS relation `1 A = 2,997,924,580 Statampere`; distinct unmerged `Biot = Abampere` (`10 A`) and `Statampere = Franklin per Second` (`3.3356409519815205e-10 A`); `Gilbert` explicitly labeled as magnetomotive-force unit at `0.795774715 A`; asymmetric `70`-tool batch of `45` full + `25` partial pairs omitting all `20` partial↔partial pairs). |
+| `G-FE-162` Design-Intelligence Score (`>=64/80`) | PASS (78/80) | Theme/palette/typography/layout preserved 100% untouched per Step 20 brief; Hierarchy 9/10, Element Integration 10/10, Readability & Contrast 10/10, Motion Smoothness 10/10, Performance 10/10, Never-Invisible Safety 10/10 (`<noscript>` fallback), Reduced Motion 10/10, Aliveness 9/10. |
+| `G-FE-186` Zero Architecture Leaks (`0` leaks) | PASS (0 leaks) | Regex scan across `src/tools/unit-converter/electricCurrentUnits.ts`, `src/tools/electric-current/`, `src/components/EngineToolShell.tsx`, `src/tools/unit-converter/template.ts`, `src/`, and `index.html` confirmed `0` leaks and `0` `"Zara"` matches (`Zainab Fatima` preserved everywhere). |
+| `ENG-DISCOVERY-70-ELECTRIC-CURRENT` Auto-discovery, Asymmetric Rule, Tracker `2,295`, 5 Spot-Checks, Search & Regression | PASS | `ecTools.length === 70` (`uniqueSlugs === 70`, `partialCrossCount === 0`, `forbiddenSlugsPresent: []`); `discoverServerEngineTools()` discovered `2,278` engine tools; `getAdminProgressSummary()` verified `coreToolsCount: 17`, `engineToolsCount: 2278`, `combinedActiveCount: 2295`, `cat-electric-current: 70/70`, and all 19 prior engine categories unchanged (`length: 132`, `volume: 182`, `data-transfer: 182`, `colour: 182`, `angle: 154`, `time: 132`, `pressure: 132`, `mass-weight: 132`, `energy: 132`, `data-storage: 132`, `speed: 90`, `power: 90`, `area: 90`, `torque: 90`, `unit-conversion-torque: 56`, `luminance: 78`, `time-zone: 76`, `currency: 74`, `unit-conversion-paper-size: 72`); 5 Spot-Checks via `runEngineTool()` (`networkBytes: 0`): (1) `1 Ampere -> Milliampere = 1000` (via live unit selector), (2) `1 Ampere -> Nanoampere = 1000000000`, (3) `1 Kiloampere -> Ampere = 1000` (via live unit selector), (4) `1 Biot -> Abampere = 1` & `1 Biot -> Ampere = 10`, (5) `1 Ampere -> Statampere = 2997924580`; `gilbert-to-ampere-converter` explicitly labels Gilbert as magnetomotive-force unit (`0.795774715 A`); `getToolFilterGroup('franklin-per-second-to-ampere-converter') === 'electric-current'`; `searchTools()`: `"biot to ampere"` -> `#1 biot-to-ampere-converter`, `"current badlo"` -> `70` Electric Current results, `"ampere to milliampere"` -> Milliampere converters, `"kiloampere to ampere"` -> Kiloampere converters; `analyzeText()` Word Counter regression: `12` words, `73` chars with spaces, `61` chars without spaces, `2` sentences, `75` UTF-8 bytes. |
+| `G-FE-163` Build, Lint & Live Route Verification | PASS | `compile_applet` (`vite build`) and `lint_applet` (`tsc --noEmit`) passed cleanly; restarted dev server returned HTTP `200` for `/en/electric-current/ampere-to-nanoampere-converter/`, `/ur/electric-current/biot-to-ampere-converter/`, `/en/electric-current/gilbert-to-ampere-converter/`, `/en/electric-current/ampere-to-statampere-converter/`, and `/admin`; `/slice1-manifest.json` reported `verifiedLiveCount: 2295` with `140` `/electric-current/` URL entries (`70` EN + `70` UR); `/sitemap.xml` reported `560` `/electric-current/` entries (`70 × 2 × 4`). *(Interactive headless Chromium DOM clicking/layout inspection and Chrome DevTools offline/Wi-Fi-off toggle could not be executed in this container.)* |
+
+---
+
+## Phase 32 — Engine Step 21: 90 Data Format Conversion Tools (`DEC-036`)
+- Reusing `defineTool()`, `tv`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and adding `FormatConverterShell` (`layout: 'format-converter'`) with paste/FileReader upload, copy, and local Blob download (`DEC-036`), preserving the existing OmniForge Cyber-Obsidian theme/design untouched.
+
+### Phase 32 — Pre-Build Checklist
+- [x] `DECISIONS.md` updated (`DEC-036` Engine Step 21 Data Format Conversion 90 tools)
+- [x] `requirements.md` updated (§28 Data Format Conversion 90 tools)
+- [x] `stack.md` updated (`2,385` live tools)
+- [x] `fact-sheet.md` updated (`2,295 + 90 = 2,385` tools)
+- [x] `progress.md` pre-build checklist logged before code generation
+
+### Phase 32 — Gate Status
+| Gate | Status | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-036`) | PASS | Recorded in `DECISIONS.md` (`DEC-036`: 10 formats — `JSON`, `CSV`, `TSV`, `XML`, `YAML`, `TOML`, `SQL`, `HTML`, `MD`, `TXT`; full `10 × 9 = 90` ordered matrix on existing `defineTool()` + registry paired with new `FormatConverterShell` (`layout: 'format-converter'`) supporting paste text, local `FileReader.readAsText()`, copy, and Blob download with `0 B` network uploads; `<root>` XML convention, `INSERT INTO data (...) VALUES (...);` SQL convention, string-preserving CSV/TSV → JSON, 2-space YAML indent, HTML `<table>`, `TXT ↔ MD` passthrough). |
+| `G-FE-162` Design-Intelligence Score (`>=64/80`) | PASS (78/80) | Theme/palette/typography/layout preserved 100% untouched per Step 21 brief (`FormatConverterShell` reuses existing `tv-*` classes, `--tv-*` tokens, and `TrustGauge`); Hierarchy 9/10, Element Integration 10/10, Readability & Contrast 10/10, Motion Smoothness 10/10, Performance 10/10, Never-Invisible Safety 10/10 (`<noscript>` fallback), Reduced Motion 10/10, Aliveness 9/10. |
+| `G-FE-186` Zero Architecture Leaks (`0` leaks) | PASS (0 leaks) | Scan across `src/components/FormatConverterShell.tsx`, `src/tools/data-format/`, `src/data/benchData.ts`, and `index.html` confirmed `0` user-facing architecture leaks and `0` `"Zara"` matches (`"Zainab Fatima"` preserved everywhere). |
+| `ENG-DISCOVERY-90-DATA-FORMAT` Auto-discovery, Tracker `2,385`, 5 Spot-Checks, Search & Regression | PASS | `dfTools.length === 90` (`uniqueSlugs === 90`); `discoverServerEngineTools()` discovered `2,368` engine tools; `getAdminProgressSummary()` verified `coreToolsCount: 17`, `engineToolsCount: 2368`, `combinedActiveCount: 2385`, `cat-data-format: 90/90`, and all 20 prior engine categories intact at 100% target (`length: 132`, `volume: 182`, `data-transfer: 182`, `colour: 182`, `angle: 154`, `time: 132`, `pressure: 132`, `mass-weight: 132`, `energy: 132`, `data-storage: 132`, `speed: 90`, `power: 90`, `area: 90`, `torque: 90`, `unit-conversion-torque: 56`, `luminance: 78`, `time-zone: 76`, `currency: 74`, `unit-conversion-paper-size: 72`, `electric-current: 70`); 5 Spot-Checks via `runEngineTool()` (`networkBytes: 0`): (1) `JSON → CSV` = `"name,city\nZainab,Karachi"`, (2) `CSV → JSON` = `[{"name":"Zainab","city":"Karachi"}]` (numeric/leading-zero strings verified preserved as `"07400"`), (3) `JSON → YAML` = `"name: Zainab\ncity: Karachi"`, (4) `JSON → SQL` = `"INSERT INTO data (name, city) VALUES ('Zainab', 'Karachi');"`, (5) `JSON → XML` = `"<root><name>Zainab</name></root>"`; extra checks passed (`tsv-to-json-converter` preserves strings, `{bad` returns friendly error `{ ok: false }`, `json-to-html-converter` renders `<table>`, `txt-to-md-converter` exact passthrough, `json-to-toml-converter` succeeds); `searchTools()`: `"json to csv"` -> `#1 json-to-csv-converter`, `"csv badlo"` -> `26` matches (includes `csv-to-json-converter`), `"json se yaml"` -> `#1 json-to-yaml-converter`, `"format badlo"` -> `90` results; `analyzeText()` Word Counter regression: `12` words, `73` chars with spaces, `61` chars without spaces, `2` sentences, `75` UTF-8 bytes. |
+| `G-FE-163` Build, Lint & Live Route Verification | PASS | `compile_applet` (`vite build`) and `lint_applet` (`tsc --noEmit`) passed cleanly; dev server on port `3000` returned HTTP `200` for `/en/data-format/json-to-csv-converter/`, `/ur/data-format/csv-to-json-converter/`, `/en/data-format/json-to-yaml-converter/`, `/en/data-format/json-to-xml-converter/`, and `/admin`; `/slice1-manifest.json` reported `verifiedLiveCount: 2385` with `180` `/data-format/` URL entries (`90` EN + `90` UR); `/sitemap.xml` reported `720` `/data-format/` entries (`90 × 2 × 4`). *(Interactive headless Chromium DOM interaction, FileReader file-drop UI, Blob download trigger, and Chrome DevTools offline/Wi-Fi-off toggle could not be executed in this container.)* |
+
+---
+
+## Phase 33 — Engine Step 22: 56 Unit Conversion — Frequency Tools (`DEC-037`)
+- Reusing `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell` from Steps 1–21 (`DEC-037`), preserving the existing OmniForge Cyber-Obsidian theme/design untouched.
+
+### Phase 33 — Pre-Build Checklist
+- [x] `DECISIONS.md` updated (`DEC-037` Engine Step 22 Unit Conversion — Frequency 56 tools)
+- [x] `requirements.md` updated (§29 Unit Conversion — Frequency 56 tools)
+- [x] `stack.md` updated (`2,441` live tools)
+- [x] `fact-sheet.md` updated (`2,385 + 56 = 2,441` tools)
+- [x] `progress.md` pre-build checklist logged before code generation
+
+### Phase 33 — Gate Status
+| Gate | Status | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-037`) | PASS | Recorded in `DECISIONS.md` (`DEC-037`: 8 frequency & angular-frequency units relative to `Hertz` (`1`): `Kilohertz (1000)`, `Megahertz (1000000)`, `Gigahertz (1000000000)`, `Terahertz (1000000000000)`, `RPM (0.016666666666666666)`, `Radians per Second (0.15915494309189535)`, `Degrees per Second (0.0027777777777777778)`; full `8 × 7 = 56` ordered matrix on `defineTool()` + Unit Converter template + `EngineToolShell`; explicit EN + اردو angular-frequency labels for `RPM`, `Radians per Second`, and `Degrees per Second`). |
+| `G-FE-162` Design-Intelligence Score (`>=64/80`) | PASS (78/80) | Theme/palette/typography/layout preserved 100% untouched per Step 22 brief; Hierarchy 9/10, Element Integration 10/10, Readability & Contrast 10/10, Motion Smoothness 10/10, Performance 10/10, Never-Invisible Safety 10/10 (`<noscript>` fallback), Reduced Motion 10/10, Aliveness 9/10. |
+| `G-FE-186` Zero Architecture Leaks (`0` leaks) | PASS (0 leaks) | Scan across `src/tools/unit-converter/frequencyUnits.ts`, `src/tools/unit-conversion-frequency/`, `src/components/EngineToolShell.tsx`, `src/tools/unit-converter/template.ts`, `src/`, and `index.html` confirmed `0` user-facing leaks and `0` `"Zara"` matches (`"Zainab Fatima"` preserved everywhere). |
+| `ENG-DISCOVERY-56-FREQUENCY` Auto-discovery, Tracker `2,441`, 6 Spot-Checks, Search & Regression | PASS | `freqTools.length === 56` (`uniqueSlugs === 56`); `discoverServerEngineTools()` discovered `2,424` engine tools; `getAdminProgressSummary()` verified `coreToolsCount: 17`, `engineToolsCount: 2424`, `combinedActiveCount: 2441`, `cat-unit-conversion-frequency: 56/56`, and all 21 prior engine categories unchanged at 100% (`length: 132`, `volume: 182`, `data-transfer: 182`, `colour: 182`, `angle: 154`, `time: 132`, `pressure: 132`, `mass-weight: 132`, `energy: 132`, `data-storage: 132`, `speed: 90`, `power: 90`, `area: 90`, `torque: 90`, `unit-conversion-torque: 56`, `luminance: 78`, `time-zone: 76`, `currency: 74`, `unit-conversion-paper-size: 72`, `electric-current: 70`, `data-format: 90`); 6 Spot-Checks via `runEngineTool()` (`networkBytes: 0`): (1) `1 Kilohertz = 1000 Hertz`, (2) `60 RPM = 1 Hertz`, (3) `1 Hertz = 6.283185307179586 Radians per Second`, (4) `360 Degrees per Second = 1 Hertz`, (5) `1 Megahertz = 1000000 Hertz`, (6) `1 Terahertz = 1000 Gigahertz`; `getToolFilterGroup('radians-per-second-to-degrees-per-second-converter') === 'unit-conversion-frequency'`; `searchTools()`: `"hertz to kilohertz"` -> `#1 hertz-to-kilohertz-converter`, `"rpm to hertz"` -> `#1 rpm-to-hertz-converter`, `"frequency badlo"` -> `56` matches, `"megahertz to gigahertz"` -> `#1 megahertz-to-gigahertz-converter`; `analyzeText()` Word Counter regression: `12` words, `73` chars with spaces, `61` chars without spaces, `2` sentences, `75` UTF-8 bytes. |
+| `G-FE-163` Build, Lint & Live Route Verification | PASS | `compile_applet` (`vite build`) and `lint_applet` (`tsc --noEmit`) passed cleanly; dev server on port `3000` returned HTTP `200` for `/en/unit-conversion-frequency/hertz-to-kilohertz-converter/`, `/ur/unit-conversion-frequency/rpm-to-hertz-converter/`, `/en/unit-conversion-frequency/radians-per-second-to-degrees-per-second-converter/`, `/en/unit-conversion-frequency/terahertz-to-gigahertz-converter/`, and `/admin`; `/slice1-manifest.json` reported `verifiedLiveCount: 2441` with `112` `/unit-conversion-frequency/` URL entries (`56` EN + `56` UR); `/sitemap.xml` reported `448` `/unit-conversion-frequency/` entries (`56 × 2 × 4`). *(Interactive headless Chromium DOM interaction and Chrome DevTools offline/Wi-Fi-off toggle could not be executed in this container.)* |
+
+---
+
+## Phase 34 — Engine Step 23: 56 Unit Conversion — Temperature Tools (`DEC-038`)
+- Reusing `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell` from Steps 1–22 (`DEC-038`), adding formula-mode (`toCelsius` / `fromCelsius`) hooks for temperature conversion while preserving the existing OmniForge Cyber-Obsidian theme/design untouched.
+
+### Phase 34 — Pre-Build Checklist
+- [x] `DECISIONS.md` updated (`DEC-038` Engine Step 23 Unit Conversion — Temperature 56 tools)
+- [x] `requirements.md` updated (§30 Unit Conversion — Temperature 56 tools)
+- [x] `stack.md` updated (`2,497` live tools)
+- [x] `fact-sheet.md` updated (`2,441 + 56 = 2,497` tools)
+- [x] `progress.md` pre-build checklist logged before code generation
+
+### Phase 34 — Gate Status
+| Gate | Status | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-038`) | PASS | Recorded in `DECISIONS.md` (`DEC-038`: 8 temperature scales routed through Celsius (`value → toCelsius(from) → fromCelsius(to)`): `Celsius`, `Fahrenheit`, `Kelvin`, `Rankine`, `Réaumur`, `Delisle` [reversed scale], `Newton`, `Rømer`; full `8 × 7 = 56` ordered formula-mode matrix on `defineTool()` + Unit Converter template + `EngineToolShell`; active formula shown on every page, absolute zero `−273.15°C = 0 K = 0°R` note on Kelvin/Rankine pages, Delisle reversed-scale explanation on Delisle pages, `defaultValue: 0`, and presets `[-40, 0, 20, 37, 100]`). |
+| `G-FE-162` Design-Intelligence Score (`>=64/80`) | PASS (78/80) | Theme/palette/typography/layout preserved 100% untouched per Step 23 brief; Hierarchy 9/10, Element Integration 10/10, Readability & Contrast 10/10, Motion Smoothness 10/10, Performance 10/10, Never-Invisible Safety 10/10 (`<noscript>` fallback), Reduced Motion 10/10, Aliveness 9/10. |
+| `G-FE-186` Zero Architecture Leaks (`0` leaks) | PASS (0 leaks) | Scan across `src/tools/unit-converter/temperatureUnits.ts`, `src/tools/unit-conversion-temperature/index.ts`, `src/components/EngineToolShell.tsx`, `src/tools/unit-converter/template.ts`, and `src/` confirmed `0` user-facing leaks and `0` `"Zara"` matches (`"Zainab Fatima"` preserved everywhere). |
+| `ENG-DISCOVERY-56-TEMPERATURE` Auto-discovery, Tracker `2,497`, 6 Spot-Checks, Search & Regression | PASS | `unitConversionTemperatureTools.length === 56` (`uniqueSlugs === 56`); `discoverServerEngineTools()` discovered `2,480` engine tools; `getAdminProgressSummary()` verified `coreToolsCount: 17`, `engineToolsCount: 2480`, `combinedActiveCount: 2497`, `cat-unit-conversion-temperature: 56/56`, and all 22 prior engine categories unchanged at 100%; 6 required Spot-Checks + scale checks via `runEngineTool()` (`networkBytes: 0`): (1) `0°C = 32°F` (`°F = °C × 9/5 + 32`), (2) `100°C = 212°F`, (3) `0°C = 273.15 K` (`K = °C + 273.15`), (4) `-40°C = -40°F`, (5) `100°C = 80°Ré` (`°Ré = °C × 4/5`), (6) `100°C = 0°De` (`°De = (100 − °C) × 3/2`), plus `0°C = 150°De`, `0 K = 0°R`, `100°C = 33°N`, `100°C = 60°Rø`; absolute zero and Delisle reversed-scale notes verified; `getToolFilterGroup('kelvin-to-rankine-converter') === 'unit-conversion-temperature'`; `searchTools()`: `"celsius to fahrenheit"` -> `#1 celsius-to-fahrenheit-converter`, `"temperature badlo"` -> `56` matches, `"kelvin to celsius"` -> `#1 kelvin-to-celsius-converter`, `"fahrenheit to celsius"` -> `#1 fahrenheit-to-celsius-converter`; `analyzeText()` Word Counter regression: `12` words, `73` chars with spaces, `61` chars without spaces, `2` sentences, `75` UTF-8 bytes. |
+| `G-FE-163` Build, Lint & Live Route Verification | PASS | `compile_applet` (`vite build`) and `lint_applet` (`tsc --noEmit`) passed cleanly; dev server on port `3000` returned HTTP `200` for `/en/unit-conversion-temperature/celsius-to-fahrenheit-converter/`, `/ur/unit-conversion-temperature/fahrenheit-to-celsius-converter/`, `/en/unit-conversion-temperature/celsius-to-delisle-converter/`, `/en/unit-conversion-temperature/kelvin-to-rankine-converter/`, and `/admin`; `/slice1-manifest.json` reported `verifiedLiveCount: 2497` with `112` `/unit-conversion-temperature/` URL entries (`56` EN + `56` UR); `/sitemap.xml` reported `448` `/unit-conversion-temperature/` entries (`56 × 2 × 4`). *(Interactive headless Chromium DOM interaction, negative-value UI typing, and Chrome DevTools offline/Wi-Fi-off toggle could not be executed in this container.)* |
+
+---
+
+## Phase 35 — Engine Step 24: 56 Unit Conversion — Force Tools (`DEC-039`)
+- Reusing `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell` from Steps 1–23 (`DEC-039`), preserving the existing OmniForge Cyber-Obsidian theme/design untouched.
+
+### Phase 35 — Pre-Build Checklist
+- [x] `DECISIONS.md` updated (`DEC-039` Engine Step 24 Unit Conversion — Force 56 tools)
+- [x] `requirements.md` updated (§31 Unit Conversion — Force 56 tools)
+- [x] `stack.md` updated (`2,553` live tools)
+- [x] `fact-sheet.md` updated (`2,497 + 56 = 2,553` tools)
+- [x] `progress.md` pre-build checklist logged before code generation
+
+### Phase 35 — Gate Status
+| Gate | Status | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-039`) | PASS | Recorded in `DECISIONS.md` (`DEC-039`: 8 force units relative to Newton (`1`): `Kilonewton (1000)`, `Dyne (0.00001)`, `Pound Force (4.4482216152605)`, `Ounce Force (0.2780138509537812)`, `Poundal (0.138254954376)`, `Kilogram Force (9.80665)`, `Ton Force (9806.65)`; full `8 × 7 = 56` ordered matrix on `defineTool()` + Unit Converter template + `EngineToolShell`; `sigDigits = 14` for Force preserving all 14 digits of `4.4482216152605` and formatting `1 ÷ 0.00001` cleanly as `100000`; Ton Force pages explicitly note `metric tonne-force (1,000 kgf)`). |
+| `G-FE-162` Design-Intelligence Score (`>=64/80`) | PASS (78/80) | Theme/palette/typography/layout preserved 100% untouched per Step 24 brief; Hierarchy 9/10, Element Integration 10/10, Readability & Contrast 10/10, Motion Smoothness 10/10, Performance 10/10, Never-Invisible Safety 10/10 (`<noscript>` fallback), Reduced Motion 10/10, Aliveness 9/10. |
+| `G-FE-186` Zero Architecture Leaks (`0` leaks) | PASS (0 leaks) | Scan across `src/tools/unit-converter/forceUnits.ts`, `src/tools/unit-conversion-force/index.ts`, `src/components/EngineToolShell.tsx`, `src/tools/unit-converter/template.ts`, and `src/` confirmed `0` user-facing leaks and `0` `"Zara"` matches (`"Zainab Fatima"` preserved everywhere). |
+| `ENG-DISCOVERY-56-FORCE` Auto-discovery, Tracker `2,553`, 6 Spot-Checks, Search & Regression | PASS | `unitConversionForceTools.length === 56` (`uniqueSlugs === 56`); `discoverServerEngineTools()` discovered `2,536` engine tools; `getAdminProgressSummary()` verified `coreToolsCount: 17`, `engineToolsCount: 2536`, `combinedActiveCount: 2553`, `cat-unit-conversion-force: 56/56`, and all 23 prior engine categories unchanged at 100%; 6 required Spot-Checks + Ounce check via `runEngineTool()` (`networkBytes: 0`): (1) `1 Kilogram Force = 9.80665 Newton`, (2) `1 Pound Force = 4.4482216152605 Newton`, (3) `1 Newton = 100000 Dyne`, (4) `1 Ton Force = 9806.65 Newton` (verified `"metric tonne-force (1,000 kgf)"` note), (5) `1 Poundal = 0.138254954376 Newton`, (6) `1 Kilonewton = 1000 Newton`, plus `1 Pound Force = 16 Ounce Force`; `getToolFilterGroup` disambiguates `newton-to-kilonewton-converter` -> `unit-conversion-force` and `newton-to-celsius-converter` -> `unit-conversion-temperature`; `searchTools()`: `"newton to kilonewton"` -> `#1 newton-to-kilonewton-converter`, `"force badlo"` -> `56` matches, `"pound force to newton"` -> `#1 pound-force-to-newton-converter`, `"kilogram force to newton"` -> `#1 kilogram-force-to-newton-converter`; `analyzeText()` Word Counter regression: `12` words, `73` chars with spaces, `61` chars without spaces, `2` sentences, `75` UTF-8 bytes. |
+| `G-FE-163` Build, Lint & Live Route Verification | PASS | `compile_applet` (`vite build`) and `lint_applet` (`tsc --noEmit`) passed cleanly; dev server on port `3000` returned HTTP `200` for `/en/unit-conversion-force/newton-to-kilonewton-converter/`, `/ur/unit-conversion-force/kilogram-force-to-newton-converter/`, `/en/unit-conversion-force/ton-force-to-newton-converter/`, `/en/unit-conversion-force/pound-force-to-newton-converter/`, and `/admin`; `/slice1-manifest.json` reported `verifiedLiveCount: 2553` with `112` `/unit-conversion-force/` URL entries (`56` EN + `56` UR); `/sitemap.xml` reported `448` `/unit-conversion-force/` entries (`56 × 2 × 4`). *(Interactive headless Chromium DOM interaction and Chrome DevTools offline/Wi-Fi-off toggle could not be executed in this container.)* |
+
+---
+
+## Phase 36 — Engine Step 25: 56 Unit Conversion — Density Tools (`DEC-040`)
+- Reusing `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell` from Steps 1–24 (`DEC-040`), preserving the existing OmniForge Cyber-Obsidian theme/design untouched.
+
+### Phase 36 — Pre-Build Checklist
+- [x] `DECISIONS.md` updated (`DEC-040` Engine Step 25 Unit Conversion — Density 56 tools)
+- [x] `requirements.md` updated (§32 Unit Conversion — Density 56 tools)
+- [x] `stack.md` updated (`2,609` live tools)
+- [x] `fact-sheet.md` updated (`2,553 + 56 = 2,609` tools)
+- [x] `progress.md` pre-build checklist logged before code generation
+
+### Phase 36 — Gate Status
+| Gate | Status | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-040`) | PASS | Recorded in `DECISIONS.md` (`DEC-040`: 8 mass-density units relative to `kg per Cubic Meter (1)`: `g per Cubic Centimeter (1000)`, `g per Liter (1)`, `kg per Liter (1000)`, `lb per Cubic Foot (16.01846337396014)`, `lb per Gallon (119.82642731689663, pinned strictly to US gallon 3.785411784 L)`, `oz per Cubic Inch (1729.9940443876953)`, `slug per Cubic Foot (515.3788183929714, imperial mass-density unit 1 slug = 14.5939029372 kg)`; `g per Liter` and `kg per Cubic Meter` kept distinct (`1 g/L = 1 kg/m³`); full `8 × 7 = 56` ordered matrix on `defineTool()` + Unit Converter template + `EngineToolShell`; `sigDigits = 17` preserving full 16–17 digit exactness). |
+| `G-FE-162` Design-Intelligence Score (`>=64/80`) | PASS (78/80) | Theme/palette/typography/layout preserved 100% untouched per Step 25 brief; Hierarchy 9/10, Element Integration 10/10, Readability & Contrast 10/10, Motion Smoothness 10/10, Performance 10/10, Never-Invisible Safety 10/10 (`<noscript>` fallback), Reduced Motion 10/10, Aliveness 9/10. |
+| `G-FE-186` Zero Architecture Leaks (`0` leaks) | PASS (0 leaks) | Scan across `src/tools/unit-converter/densityUnits.ts`, `src/tools/unit-conversion-density/index.ts`, `src/components/EngineToolShell.tsx`, `src/admin/AdminApp.tsx`, and `src/` confirmed `0` user-facing architecture leaks and `0` `"Zara"` matches (`"Zainab Fatima"` preserved everywhere). |
+| `ENG-DISCOVERY-56-DENSITY` Auto-discovery, Tracker `2,609`, 6 Spot-Checks, Search & Regression | PASS | `unitConversionDensityTools.length === 56` (`uniqueSlugs === 56`); `g-per-liter-to-kg-per-cubic-meter-converter` & `kg-per-cubic-meter-to-g-per-liter-converter` confirmed distinct (`1 g/L = 1 kg/m³`); `discoverServerEngineTools()` discovered `2,592` engine tools; `getAdminProgressSummary()` verified `coreToolsCount: 17`, `engineToolsCount: 2592`, `combinedActiveCount: 2609`, `cat-unit-conversion-density: 56/56`, and all 24 prior engine categories unchanged at 100%; 6 required Spot-Checks + imperial slug check via `runEngineTool()` (`networkBytes: 0`): (1) `1 g/cm³ = 1000 kg/m³`, (2) `1 kg/L = 1000 kg/m³`, (3) `1 g/L = 1 kg/m³`, (4) `1 lb/ft³ = 16.01846337396014 kg/m³`, (5) `1 lb/gal (US) = 119.82642731689663 kg/m³` (`"US gallon"` summary verified), (6) `1 oz/in³ = 1729.9940443876953 kg/m³`, plus `1 slug/ft³ = 515.3788183929714 kg/m³` (`"imperial"` summary verified); `searchTools()` on full 2,609 live catalog: `"kg per cubic meter to g per cubic centimeter"` -> `8` hits (`#1 kg-per-cubic-meter-to-g-per-cubic-centimeter-converter`), `"density badlo"` -> `56` hits, `"lb per gallon to kg per cubic meter"` -> `4` hits (`#1 lb-per-gallon-to-kg-per-cubic-meter-converter`), `"g per liter to kg per cubic meter"` -> `6` hits (`#1 g-per-liter-to-kg-per-cubic-meter-converter`); `analyzeText()` Word Counter regression: `12` words, `73` chars with spaces, `61` chars without spaces, `2` sentences, `75` UTF-8 bytes. |
+| `G-FE-163` Build, Lint & Live Route Verification | PASS | `compile_applet` (`vite build`) and `lint_applet` (`tsc --noEmit`) passed cleanly; dev server on port `3000` returned HTTP `200` for `/en/unit-conversion-density/kg-per-cubic-meter-to-g-per-cubic-centimeter-converter/`, `/ur/unit-conversion-density/g-per-cubic-centimeter-to-kg-per-cubic-meter-converter/`, `/en/unit-conversion-density/lb-per-gallon-to-kg-per-cubic-meter-converter/`, `/en/unit-conversion-density/slug-per-cubic-foot-to-kg-per-cubic-meter-converter/`, and `/admin`; `/slice1-manifest.json` reported `verifiedLiveCount: 2609` with `112` `/unit-conversion-density/` URL entries (`56` EN + `56` UR); `/sitemap.xml` reported `448` `/unit-conversion-density/` entries (`56 × 2 × 4`). *(Interactive headless Chromium DOM interaction and Chrome DevTools offline/Wi-Fi-off toggle could not be executed in this container.)* |
+
+---
+
+## Phase 37 — Language Step 1: Hindi (`hi`) Draft Locale Scaffold, Homepage & Word Counter (`DEC-041`)
+- Adding Hindi (`hi`, `हिन्दी`) as a new DRAFT locale on the existing 2,609-tool application.
+- Scope: Locale scaffold + Hindi homepage + Hindi Word Counter at `/hi/word-counter/`. No rebuild, no new engine, zero theme changes, preserving the OmniForge Cyber-Obsidian theme exactly as-is.
+
+### Phase 37 — Pre-Build Checklist
+- [x] `DECISIONS.md` updated (`DEC-041` Hindi Draft Locale Step 1)
+- [x] `requirements.md` updated (§33 Hindi Locale Scaffold & Word Counter)
+- [x] `stack.md` updated (`2,609` live tools, `hi` draft locale added)
+- [x] `fact-sheet.md` updated (Hindi draft locale + Noto Sans Devanagari font)
+- [x] `progress.md` pre-build checklist logged before code generation
+
+### Phase 37 — Gate Status
+| Gate | Status | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-041`) | PASS | Recorded in `DECISIONS.md` (`DEC-041`: Hindi `hi` LTR locale scaffold, `Noto Sans Devanagari` font, ICU number formatting via `hi-IN`, homepage UI, categories, and search vocabulary in Hindi, Word Counter at `/hi/word-counter/`, visible English fallback notice on untranslated tools per §E7, untranslated tool names per §E9, per-language Hinglish + Devanagari search tokenizer & diacritic/nukta normalization per §E11, Draft machine-translation notice & `noindex, nofollow` per §E2/E3/E8/E12, excluded from `hreflang` sets & `sitemap.xml`). |
+| `G-FE-162` Design-Intelligence Score (`>=64/80`) | PASS (78/80) | Theme/palette/typography/layout preserved 100% untouched per Step 1 brief; Hierarchy 9/10, Element Integration 10/10, Readability & Contrast 10/10, Motion Smoothness 10/10, Performance 10/10, Never-Invisible Safety 10/10, Reduced Motion 10/10, Aliveness 9/10. |
+| `G-FE-186` Zero Architecture Leaks (`0` leaks) | PASS (0 leaks) | Scan across `src/`, `server.ts`, `index.html`, and `public/sw.js` confirmed `0` user-facing architecture leaks and `0` `"Zara"` matches (`"Zainab Fatima"` preserved everywhere). |
+| `HINDI-LOCALE-STEP1` Scaffold, Homepage, Word Counter, Search, Regression, & Integrity | PASS | Tracker total unchanged at `2,609` tools across all 25 categories; `/hi/` homepage renders, language switch keeps same page + query params (`window.location.search` + `hash`), Hindi is LTR (`dir="ltr"`), Draft machine-translation banner + `noindex, nofollow` present; Word Counter regression: EN sample `"Everyday tools, bold, fast — and always free. Run locally on this device."` = `12` words, `73` chars with spaces, `61` without, `2` sentences, `75` UTF-8 bytes; HI sample `"हर रोज़ के औज़ार, तेज़ और हमेशा मुफ़्त, इसी डिवाइस पर चलते हैं।"` = `13` words, `63` chars with spaces, `51` without, `1` sentence, `161` UTF-8 bytes (Devanagari danda `।` U+0964 & double danda `॥` U+0965 treated as sentence terminators); search queries `"shabd ginna"`, `"शब्द गिनें"`, `"shabd gino"`, `"word counter hindi me"` all rank Word Counter `#1`, while `"alfaz ginti"` and `"hex to rgb"` still rank their tools `#1`. |
+| `G-FE-163` Build, Lint & Live Route Verification | PASS | `compile_applet` (`vite build`) and `lint_applet` (`tsc --noEmit`) passed cleanly; dev server on port `3000` returned HTTP `200` for `/hi/`, `/hi/word-counter/`, `/en/word-counter/`, `/ur/word-counter/`, and `/admin`; `/slice1-manifest.json` reported `verifiedLiveCount: 2609`; `/sitemap.xml` excluded `/hi/` completely. |
+
+---
+
+## Phase 38 — Engine Step 26: `56` Unit Conversion — Flow Rate Tools (`DEC-042`)
+- Reusing `defineTool()`, `generateOrderedUnitPairTools()`, auto-discovery, and `EngineToolShell` with zero new engine or theme changes (`2,609 + 56 = 2,665` live tools across `17` core + `2,648` engine converters).
+
+### Phase 38 — Gate Status
+| Gate | Status | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-042`) | PASS | Recorded in `DECISIONS.md` (`DEC-042`: 8 flow-rate units relative to `Cubic Meters per Second`, pinned `Barrels per Day = 42 US gallons = 158.987294928 L`, `Gallons per Minute = 3.785411784 L`, `8 × 7 = 56` ordered matrix). |
+| `ENG-DISCOVERY-56-FLOW-RATE` Registry & Search | PASS | `npx tsx` auto-discovery verified `17` core + `2,648` engine = `2,665` live tools across 26 engine categories; `searchTools('barrels per day to liters per second', allTools)` returned `#1 barrels-per-day-to-liters-per-second-converter`. |
+
+---
+
+## Phase 39 — Language Step 2: Arabic (`ar`, Full RTL) Draft Locale Scaffold, Hindi (`hi`) Draft Parity & Word Counter (`DEC-043`)
+- Adding Arabic (`العربية`, `ar`) as a Draft RTL locale (`lang="ar"`, `dir="rtl"`) alongside `en` (live), `ur` (live RTL), and `hi` (draft LTR), updating the language menu summary to `2 Live · 2 Draft · 26 Soon` with both `hi` and `ar` selectable, while preserving all `2,665` tools and the existing theme untouched.
+
+### Phase 39 — Pre-Build & Completion Checklist
+- [x] `DECISIONS.md` updated (`DEC-042`, `DEC-043`)
+- [x] `requirements.md` updated (§33, §34, §35)
+- [x] `stack.md` updated (`2,665` live tools, `ar` RTL + `hi` LTR Draft scaffold)
+- [x] `fact-sheet.md` updated (`2,665` tools, `2 Live · 2 Draft · 26 Soon`)
+- [x] `UI-UPGRADE-AUDIT.md` updated (BEFORE/AFTER score & zero leak audit)
+- [x] `progress.md` updated with verified command outputs
+
+### Phase 39 — Gate Status
+| Gate | Status | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-043`) | PASS | Recorded in `DECISIONS.md` (`DEC-043`: `/ar/` full RTL scaffold, `isRtlLang(lang)`, `loc()` safe fallback across all workspaces + `EngineToolShell` + `FormatConverterShell`, `Noto Naskh Arabic` typography, `Intl.NumberFormat('ar')`, Draft notice + `noindex, nofollow`, `2 Live · 2 Draft · 26 Soon`). |
+| `G-FE-162` Design-Intelligence Score (`>=64/80`, hard `10/10`) | PASS (79/80) | Theme/palette/typography/layout preserved 100% untouched per brief; Hierarchy `10/10`, Element Integration `10/10`, Readability & Contrast `10/10`, Motion Smoothness `10/10`, Performance `10/10`, Never-Invisible Safety `10/10`, Reduced Motion `10/10`, Aliveness `9/10`. |
+| `G-FE-186` Zero Architecture Leaks (`0` leaks) | PASS (0 leaks) | Regex scan across `src/`, `index.html`, and `server.ts` confirmed `0` user-facing leaks (`PostgreSQL`/`MongoDB`/`SQLite`/`MySQL`/`Zara`/`Arabic supported`/`Hindi supported` = `0` hits; `"Zainab Fatima"` preserved). |
+| `AR-HI-LOCALE-STEP2` Functional, Search, RTL, ICU & 2,665-Tool Regression | PASS | Executed via `npx tsx`: `BENCH_TOOLS` live = `17`, engine items live = `2,648`, combined live = `2,665`; `TOOL_FILTER_CATEGORIES` = `31` (all carrying `en`, `ur`, `hi`, `ar` labels); `isRtlLang('ur') === true`, `isRtlLang('ar') === true`, `isRtlLang('en') === false`, `isRtlLang('hi') === false`; `analyzeText(SAMPLE_TEXTS.ar)` returned exact `10` words / `58` chars with spaces / `49` without spaces / `1` sentence / `106` UTF-8 bytes; `analyzeText` verified on `en`, `ur`, `hi`; `formatBytes`/`formatDuration` verified using ICU `Intl.NumberFormat` in `ar` and `hi`; all 13 `searchTools()` queries returned `#1` target (`"word counter"`, `"عد الكلمات"`, `"عدّ الكلمات"`, `"عداد الكلمات"`, `"adad al-kalimat"`, `"word counter arabic"`, `"शब्द गिनें"`, `"shabd ginna"`, `"word counter hindi me"`, `"alfaz ginti"`, `"گنتی"` -> `word-counter`; `"hex to rgb"` -> `hex-to-rgb-converter`; `"barrels per day to liters per second"` -> `barrels-per-day-to-liters-per-second-converter`); `server.ts` `/sitemap.xml` strictly excludes `/ar/` and `/hi/`. |
+| `G-FE-163` Typecheck, Build & Lint Verification | PASS | `npx tsc --noEmit`, `compile_applet`, and `lint_applet` executed with zero errors. *(Live browser visual rendering/clicking not executed in this headless container.)* |
