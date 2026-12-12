@@ -95,3 +95,4 @@
 - **Engine Step 78 (`75` Generators/Design/Text Tools):** existing mega template/standard-io shell, pure functions + Web Crypto, no new dependency (`4,118` total live tools, `30` locales).
 - **Engine Step 79 (`75` Audio/Video/Health/Education/Security/Marketing/Creator Tools):** existing generic-file/standard-io shells, pure functions + Web Crypto + WAV synthesis, no new dependency (`4,193` total live tools, `30` locales).
 - **Engine Step 80 (`75` Construction/Automotive/Music Calculators):** existing mega template/standard-io shell, pure functions, no new dependency (`4,268` total live tools, `30` locales).
+- **Engine Step 81 (`75` Photography/E-commerce/Science Calculators):** existing mega template/standard-io shell, pure functions, no new dependency (`4,343` total live tools, `30` locales).

@@ -771,6 +771,21 @@ const categories: AdminCategory[] = [
     nameEn: 'Music Calculators', nameUr: 'موسیقی کیلکولیٹر (Music Calculators)',
     descriptionEn: '25 music calculators: BPM, BPM to milliseconds, milliseconds to BPM, tempo converter, note frequency, chord finder, scale finder, interval, transposition, capo, delay time, reverb time RT60, audio latency, sample rate, bit depth, audio file size, concert pitch, cents/semitones, frequency to note, note to frequency, chord progression generator, setlist, gig pay, royalty.',
     sortOrder: 90, isActive: true,
+  }, {
+    id: 'cat-photography-calculators', slug: 'photography-calculators',
+    nameEn: 'Photography Calculators', nameUr: 'فوٹوگرافی کیلکولیٹر (Photography Calculators)',
+    descriptionEn: '25 photography calculators: depth of field, exposure EV, aperture, shutter speed, ISO, hyperfocal distance, field of view, crop factor, equivalent focal length, print size, megapixels, image resolution, aspect ratio, rule of thirds, sunrise/sunset golden hour, blue hour, light meter, flash guide number, studio lighting, portrait distance, macro magnification, extension tube, filter factor, ND filter. Assumptions stated.',
+    sortOrder: 91, isActive: true,
+  }, {
+    id: 'cat-ecommerce-calculators', slug: 'ecommerce-calculators',
+    nameEn: 'E-commerce Calculators', nameUr: 'ای کامرس کیلکولیٹر (E-commerce Calculators)',
+    descriptionEn: '25 e-commerce calculators: shipping cost, volumetric weight, profit margin, Amazon FBA, eBay, Etsy, Shopify, PayPal, Stripe and Square fees with editable percentages, dropshipping profit, product pricing, reorder point, safety stock, EOQ, lead time, return rate, refund, chargeback, marketplace/listing/final-value/referral/storage/fulfillment fees.',
+    sortOrder: 92, isActive: true,
+  }, {
+    id: 'cat-science-calculators', slug: 'science-calculators',
+    nameEn: 'Science Calculators', nameUr: 'سائنس کیلکولیٹر (Science Calculators)',
+    descriptionEn: '25 science calculators: gas law, viscosity, surface tension, refractive index, specific gravity, API gravity, Baumé, Brix, Plato, ABV, proof, osmolarity, osmolality, tonicity, buffer, cell culture, PCR, primer Tm, DNA/RNA/protein concentration, enzyme activity, microbial/population/logistic growth.',
+    sortOrder: 93, isActive: true,
   },
 ];
 
@@ -860,7 +875,10 @@ function isEngineCategoryId(categoryId: string): boolean {
     categoryId === 'cat-audio-video-utilities' ||
     categoryId === 'cat-construction-calculators' ||
     categoryId === 'cat-automotive-calculators' ||
-    categoryId === 'cat-music-calculators'
+    categoryId === 'cat-music-calculators' ||
+    categoryId === 'cat-photography-calculators' ||
+    categoryId === 'cat-ecommerce-calculators' ||
+    categoryId === 'cat-science-calculators'
   );
 }
 
@@ -2878,6 +2896,12 @@ export async function registerEngineToolsIntoStore(): Promise<number> {
                                                                               ? 'Automotive Calculators'
                                                                             : def.categorySlug === 'music-calculators'
                                                                               ? 'Music Calculators'
+                                                                            : def.categorySlug === 'photography-calculators'
+                                                                              ? 'Photography Calculators'
+                                                                            : def.categorySlug === 'ecommerce-calculators'
+                                                                              ? 'E-commerce Calculators'
+                                                                            : def.categorySlug === 'science-calculators'
+                                                                              ? 'Science Calculators'
                                                                               : 'Length Pairs',
       status: 'published',
       processingMode: 'browser',
@@ -2893,7 +2917,7 @@ export async function registerEngineToolsIntoStore(): Promise<number> {
               ? 'Amount, source & target currencies + live or manual rate'
               : def.categorySlug === 'data-format'
                 ? 'Pasted text or local file (.json, .csv, .tsv, .xml, .yaml, .toml, .sql, .html, .md, .txt)'
-                : def.categorySlug === 'text-utilities' || def.categorySlug === 'developer-utilities' || def.categorySlug === 'generators' || def.categorySlug === 'design-utilities' || def.categorySlug === 'finance-calculators' || def.categorySlug === 'everyday-calculators' || def.categorySlug === 'geometry-calculators' || def.categorySlug === 'statistics-calculators' || def.categorySlug === 'physics-calculators' || def.categorySlug === 'engineering-calculators' || def.categorySlug === 'chemistry-calculators' || def.categorySlug === 'business-calculators' || def.categorySlug === 'electrical-calculators' || def.categorySlug === 'cooking-calculators' || def.categorySlug === 'sports-calculators' || def.categorySlug === 'pdf-utilities' || def.categorySlug === 'image-utilities' || def.categorySlug === 'file-utilities' || def.categorySlug === 'creator-utilities' || def.categorySlug === 'seo-marketing-utilities' || def.categorySlug === 'everyday-education-utilities' || def.categorySlug === 'audio-video-utilities' || def.categorySlug === 'construction-calculators' || def.categorySlug === 'automotive-calculators' || def.categorySlug === 'music-calculators'
+                : def.categorySlug === 'text-utilities' || def.categorySlug === 'developer-utilities' || def.categorySlug === 'generators' || def.categorySlug === 'design-utilities' || def.categorySlug === 'finance-calculators' || def.categorySlug === 'everyday-calculators' || def.categorySlug === 'geometry-calculators' || def.categorySlug === 'statistics-calculators' || def.categorySlug === 'physics-calculators' || def.categorySlug === 'engineering-calculators' || def.categorySlug === 'chemistry-calculators' || def.categorySlug === 'business-calculators' || def.categorySlug === 'electrical-calculators' || def.categorySlug === 'cooking-calculators' || def.categorySlug === 'sports-calculators' || def.categorySlug === 'pdf-utilities' || def.categorySlug === 'image-utilities' || def.categorySlug === 'file-utilities' || def.categorySlug === 'creator-utilities' || def.categorySlug === 'seo-marketing-utilities' || def.categorySlug === 'everyday-education-utilities' || def.categorySlug === 'audio-video-utilities' || def.categorySlug === 'construction-calculators' || def.categorySlug === 'automotive-calculators' || def.categorySlug === 'music-calculators' || def.categorySlug === 'photography-calculators' || def.categorySlug === 'ecommerce-calculators' || def.categorySlug === 'science-calculators'
                   ? 'Local file or options (processed in browser, 0 bytes uploaded)'
                   : def.categorySlug === 'calculator-math'
                     ? 'Numeric or text values for the exact formula'
@@ -3046,6 +3070,9 @@ export function getAdminProgressSummary(): AdminProgressSummary {
     'cat-construction-calculators': 25,
     'cat-automotive-calculators': 25,
     'cat-music-calculators': 25,
+    'cat-photography-calculators': 25,
+    'cat-ecommerce-calculators': 25,
+    'cat-science-calculators': 25,
   };
 
   const categoriesProgress: CategoryProgressItem[] = getCategories().map((cat) => {

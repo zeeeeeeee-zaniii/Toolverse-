@@ -1797,3 +1797,14 @@
 | `ENG-80` Discovery, Spot-Checks, Search & Regressions | PASS | Vite SSR discovery `4,251` engine, unique slugs; `17 + 4,251 = 4,268`; construction 25, automotive 25, music 25. CSV parity 75/75 exact browser slugs. All 75 run via runEngineTool on defaults, networkBytes=0, 0 fails. Spot exact: cement 3,168 kg/63.36 bags, bricks 525, steel 106.535 kg, stairs 18 risers of 166.667 mm, fuel economy 12.5 km/L = 8 L/100 km, tire diameter 631.9 mm, braking 20.232 m, EV range 337.5 km, BPM→ms 500/375, A4=440 Hz, C major chord/scale, chord progression C→G→Am→F, RT60 0.644 s. Search #1 cement/sement/bricks/house building cost/fuel economy/petrol average/car payment/bpm/chord finder/delay time; regressions alfaz ginti, hex to rgb, password generator, pdf compressor, image cropper, cricket run rate intact. |
 | `G-FE-186` Zero Architecture Leaks | PASS (0 leaks) | Scan new files: 0 nickname-as-owner/PostgreSQL/MongoDB/SQLite/MySQL; "Zainab Fatima" preserved. |
 | `G-FE-163` Typecheck, Build & Lint | PASS | Lint exit 0, build exit 0 (main ~2,331 kB, gzip ~669 kB; no new dependency; pre-existing >500 kB warning only). Live browser DOM/Wi-Fi-off not executed. |
+
+## Phase 95 — Engine Step 81: 75 Photography/E-commerce/Science Calculators (`DEC-099`)
+- Photography, E-commerce and Science new categories 25 each; tracker `4,343`, locales `30`, no new dependency (lightweight), design unchanged. Implemented locally; not committed, pushed, or deployed in this run.
+
+### Phase 95 — Gate Checks
+| Gate | Result | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-099`) | PASS | 75 mega tools (see DEC-099). |
+| `ENG-81` Discovery, Spot-Checks, Search & Regressions | PASS | Vite SSR discovery `4,326` engine, unique slugs; `17 + 4,326 = 4,343`; photography 25, e-commerce 25, science 25. CSV parity 75/75 exact slugs (TV-T-7507–7531, TV-T-7435–7459, TV-T-7565–7589). All 75 run via runEngineTool on defaults, networkBytes=0, 0 fails. Spot exact: hyperfocal 24mm f/8 = 2.518226 m, EV f/8 1/125 = 12.965784, volumetric 40×30×20/5000 = 4.8 kg, margin 30%/markup 42.857143%, EOQ 895 units, gas law 1.000626 atm, primer Tm Wallace 60 °C, DNA 250 µg/mL, API gravity 34.970588 °API. Search #1 depth of field/nd filter/golden hour/shipping cost/volumetric weight/profit margin/gas law/primer/dna concentration; regressions alfaz ginti, hex to rgb, password generator, pdf compressor, image cropper, cricket run rate intact. |
+| `G-FE-186` Zero Architecture Leaks | PASS (0 leaks) | Scan new files: 0 nickname-as-owner/PostgreSQL/MongoDB/SQLite/MySQL; "Zainab Fatima" preserved. |
+| `G-FE-163` Typecheck, Build & Lint | PASS | Lint exit 0, build exit 0 (main ~2,379 kB, gzip ~684 kB; no new dependency; pre-existing >500 kB warning only). Live browser DOM/Wi-Fi-off not executed. |

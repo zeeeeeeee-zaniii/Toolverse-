@@ -102,7 +102,10 @@ export type ToolFilterGroup =
   | 'audio-video-utilities'
   | 'construction-calculators'
   | 'automotive-calculators'
-  | 'music-calculators';
+  | 'music-calculators'
+  | 'photography-calculators'
+  | 'ecommerce-calculators'
+  | 'science-calculators';
 export type CorePageView =
   | 'home'
   | 'word-counter'
@@ -959,6 +962,36 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
       hi: '25 संगीत कैलकुलेटर: BPM, नोट आवृत्ति, कॉर्ड और स्केल, अंतराल, कैपो, डिले समय, रॉयल्टी — 0 बाइट अपलोड',
       ar: '25 حاسبة موسيقى: BPM وتردد النغمة والوتر والمقياس والفاصل والكابو ووقت التأخير والعوائد — صفر بايت مرفوع',
       bn: '25টি সংগীত ক্যালকুলেটর: BPM, নোট ফ্রিকোয়েন্সি, কর্ড ও স্কেল, ইন্টারভাল, ক্যাপো, ডিলে সময়, রয়্যালটি — 0 বাইট আপলোড',
+    },
+  }, {
+    id: 'photography-calculators',
+    label: { en: 'Photography Calculators', ur: 'فوٹوگرافی کیلکولیٹر (Photography Calculators)', hi: 'Photography Calculators', ar: 'Photography Calculators', bn: 'Photography Calculators' },
+    shortDesc: {
+      en: '25 photography calculators: depth of field, exposure EV, aperture, shutter speed, ISO, hyperfocal, field of view, crop factor, print size, megapixels, aspect ratio, rule of thirds, golden/blue hour, light meter, flash guide number, macro. Browser-only.',
+      ur: '25 فوٹوگرافی کیلکولیٹر: ڈیپتھ آف فیلڈ، ایکسپوژر، اپرچر، شٹر سپیڈ، ISO، گولڈن آور، فلیش — صفر بائٹس اپلوڈ',
+      hi: '25 photography calculators: depth of field, exposure EV, aperture, shutter speed, ISO, hyperfocal, field of view, crop factor, print size, megapixels, aspect ratio, rule of thirds, golden/blue hour, light meter, flash guide number, macro. Browser-only.',
+      ar: '25 photography calculators: depth of field, exposure EV, aperture, shutter speed, ISO, hyperfocal, field of view, crop factor, print size, megapixels, aspect ratio, rule of thirds, golden/blue hour, light meter, flash guide number, macro. Browser-only.',
+      bn: '25 photography calculators: depth of field, exposure EV, aperture, shutter speed, ISO, hyperfocal, field of view, crop factor, print size, megapixels, aspect ratio, rule of thirds, golden/blue hour, light meter, flash guide number, macro. Browser-only.',
+    },
+  }, {
+    id: 'ecommerce-calculators',
+    label: { en: 'E-commerce Calculators', ur: 'ای کامرس کیلکولیٹر (E-commerce Calculators)', hi: 'E-commerce Calculators', ar: 'E-commerce Calculators', bn: 'E-commerce Calculators' },
+    shortDesc: {
+      en: '25 e-commerce calculators: shipping cost, volumetric weight, profit margin, Amazon FBA/eBay/Etsy/Shopify/PayPal/Stripe/Square fees (editable %), dropshipping profit, pricing, reorder point, safety stock, EOQ, returns, refunds, chargebacks. Browser-only.',
+      ur: '25 ای کامرس کیلکولیٹر: شپنگ خرچ، والیومیٹرک وزن، منافع مارجن، مارکیٹ پلیس فیس، ری آرڈر پوائنٹ — صفر بائٹس اپلوڈ',
+      hi: '25 e-commerce calculators: shipping cost, volumetric weight, profit margin, Amazon FBA/eBay/Etsy/Shopify/PayPal/Stripe/Square fees (editable %), dropshipping profit, pricing, reorder point, safety stock, EOQ, returns, refunds, chargebacks. Browser-only.',
+      ar: '25 e-commerce calculators: shipping cost, volumetric weight, profit margin, Amazon FBA/eBay/Etsy/Shopify/PayPal/Stripe/Square fees (editable %), dropshipping profit, pricing, reorder point, safety stock, EOQ, returns, refunds, chargebacks. Browser-only.',
+      bn: '25 e-commerce calculators: shipping cost, volumetric weight, profit margin, Amazon FBA/eBay/Etsy/Shopify/PayPal/Stripe/Square fees (editable %), dropshipping profit, pricing, reorder point, safety stock, EOQ, returns, refunds, chargebacks. Browser-only.',
+    },
+  }, {
+    id: 'science-calculators',
+    label: { en: 'Science Calculators', ur: 'سائنس کیلکولیٹر (Science Calculators)', hi: 'Science Calculators', ar: 'Science Calculators', bn: 'Science Calculators' },
+    shortDesc: {
+      en: '25 science calculators: gas law, viscosity, surface tension, refractive index, specific/API gravity, Baumé, Brix, Plato, ABV, proof, osmolarity, buffer, cell culture, PCR, primer Tm, DNA/RNA/protein concentration, enzyme activity, growth. Browser-only.',
+      ur: '25 سائنس کیلکولیٹر: گیس لا، وسکوسٹی، ریفریکٹو انڈیکس، بفر، PCR، DNA ارتکاز، نمو — صفر بائٹس اپلوڈ',
+      hi: '25 science calculators: gas law, viscosity, surface tension, refractive index, specific/API gravity, Baumé, Brix, Plato, ABV, proof, osmolarity, buffer, cell culture, PCR, primer Tm, DNA/RNA/protein concentration, enzyme activity, growth. Browser-only.',
+      ar: '25 science calculators: gas law, viscosity, surface tension, refractive index, specific/API gravity, Baumé, Brix, Plato, ABV, proof, osmolarity, buffer, cell culture, PCR, primer Tm, DNA/RNA/protein concentration, enzyme activity, growth. Browser-only.',
+      bn: '25 science calculators: gas law, viscosity, surface tension, refractive index, specific/API gravity, Baumé, Brix, Plato, ABV, proof, osmolarity, buffer, cell culture, PCR, primer Tm, DNA/RNA/protein concentration, enzyme activity, growth. Browser-only.',
     },
   }, {
     id: 'generators',
@@ -1861,6 +1894,9 @@ export function getToolFilterGroup(
   if (catSlug === 'construction-calculators') return 'construction-calculators';
   if (catSlug === 'automotive-calculators') return 'automotive-calculators';
   if (catSlug === 'music-calculators') return 'music-calculators';
+  if (catSlug === 'photography-calculators') return 'photography-calculators';
+  if (catSlug === 'science-calculators') return 'science-calculators';
+  if (catSlug === 'ecommerce-calculators') return 'ecommerce-calculators';
   if (catSlug === 'pressure') return 'pressure';
   if (catSlug === 'mass-weight') return 'mass-weight';
   if (catSlug === 'energy') return 'energy';

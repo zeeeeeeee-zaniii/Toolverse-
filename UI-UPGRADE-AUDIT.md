@@ -439,3 +439,6 @@ Existing theme/classes/shells preserved; new Audio & Video section in mega-first
 
 ## §63 — Engine Step 80: 75 Construction/Automotive/Music Calculators (DEC-098)
 Existing theme/classes/standard-io shell preserved; new Construction/Automotive/Music sections in mega-first order after Sports Calculators; same cards/icons/tokens (existing Wrench/Gauge/Sparkles). No UI/UX design change. Gate 79/80 carried, leak 0.
+
+## §64 — Engine Step 81: 75 Photography/E-commerce/Science Calculators (DEC-099)
+Existing theme/classes/standard-io shell preserved; new Photography/E-commerce/Science sections in mega-first order after Music Calculators; same cards/icons/tokens (existing Sparkles/Coins/FlaskConical). No UI/UX design change. Gate 79/80 carried, leak 0.

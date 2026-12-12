@@ -1252,6 +1252,9 @@ const CATEGORY_VISUAL_MAP: Record<ToolFilterGroup, { tone: PastelPalette; Icon: 
   'construction-calculators': { tone: PASTEL_TONES.amber, Icon: Wrench },
   'automotive-calculators': { tone: PASTEL_TONES.cobalt, Icon: Gauge },
   'music-calculators': { tone: PASTEL_TONES.plum, Icon: Sparkles },
+  'photography-calculators': { tone: PASTEL_TONES.plum, Icon: Sparkles },
+  'ecommerce-calculators': { tone: PASTEL_TONES.amber, Icon: Coins },
+  'science-calculators': { tone: PASTEL_TONES.cobalt, Icon: FlaskConical },
 };
 
 export const CategoryDefiningVisual: React.FC<{ categoryId: ToolFilterGroup }> = ({ categoryId }) => {
@@ -2094,6 +2097,21 @@ export const CATEGORY_CARD_THEMES: Record<ToolFilterGroup, CategoryCardTheme> = 
     primary: '#7C3AED', badgeBg: '#EDE9FE', badgeInk: '#4C1D95',
     badgeBorder: 'rgba(124,58,237,0.28)', cardBorder: 'rgba(124,58,237,0.22)',
     cardHoverBorder: '#6D28D9', cardHoverShadow: 'rgba(124,58,237,0.18)', accentBand: '#7C3AED',
+  },
+  'photography-calculators': {
+    primary: '#7C3AED', badgeBg: '#EDE9FE', badgeInk: '#4C1D95',
+    badgeBorder: 'rgba(124,58,237,0.28)', cardBorder: 'rgba(124,58,237,0.22)',
+    cardHoverBorder: '#6D28D9', cardHoverShadow: 'rgba(124,58,237,0.18)', accentBand: '#7C3AED',
+  },
+  'ecommerce-calculators': {
+    primary: '#B45309', badgeBg: '#FEF3C7', badgeInk: '#78350F',
+    badgeBorder: 'rgba(180,83,9,0.28)', cardBorder: 'rgba(180,83,9,0.22)',
+    cardHoverBorder: '#92400E', cardHoverShadow: 'rgba(180,83,9,0.18)', accentBand: '#B45309',
+  },
+  'science-calculators': {
+    primary: '#1D4ED8', badgeBg: '#DBEAFE', badgeInk: '#1E3A8A',
+    badgeBorder: 'rgba(29,78,216,0.28)', cardBorder: 'rgba(29,78,216,0.22)',
+    cardHoverBorder: '#1E40AF', cardHoverShadow: 'rgba(29,78,216,0.18)', accentBand: '#1D4ED8',
   },
 };
 

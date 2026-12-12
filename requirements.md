@@ -1062,3 +1062,7 @@ ToolVerse helps visitors find the right browser utility for their task quickly, 
 ## §90 — Engine Step 80: 75 Construction/Automotive/Music Calculators (DEC-098)
 1. **Tools:** Construction, Automotive and Music new categories 25 each; exact CSV slugs, browser-only, EN+UR + Roman Urdu keywords, existing standard-io shell/classes, homepage mega-first, no UI/UX design change. Assumptions (densities, dry-volume factors, friction, emission factors, A4=440) stated in-tool; zero-to-sixty labelled rough estimate.
 2. **Scale:** Tracker `4,268` (`17` core + `4,251` engine); locales `30`. No new dependency (lightweight for SEO); main chunk ~2,331 kB (gzip ~669 kB).
+
+## §91 — Engine Step 81: 75 Photography/E-commerce/Science Calculators (DEC-099)
+1. **Tools:** Photography, E-commerce and Science new categories 25 each; exact CSV slugs, browser-only, EN+UR + Roman Urdu keywords, existing standard-io shell/classes, homepage mega-first, no UI/UX design change. Solar times labelled approximate; marketplace fee percentages are editable examples with check-current-fees note; tonicity labelled educational, not medical advice.
+2. **Scale:** Tracker `4,343` (`17` core + `4,326` engine); locales `30`. No new dependency (lightweight for SEO); main chunk ~2,379 kB (gzip ~684 kB).

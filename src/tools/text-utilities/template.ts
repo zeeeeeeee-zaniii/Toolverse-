@@ -206,6 +206,30 @@ export const MUSIC_CALCULATORS_CATEGORY = {
   bn: 'সংগীত ক্যালকুলেটর (Music Calculators)',
 };
 
+export const PHOTOGRAPHY_CALCULATORS_CATEGORY = {
+  en: 'Photography Calculators',
+  ur: 'فوٹوگرافی کیلکولیٹر (Photography Calculators)',
+  hi: 'फोटोग्राफी कैलकुलेटर (Photography Calculators)',
+  ar: 'حاسبات التصوير',
+  bn: 'ফটোগ্রাফি ক্যালকুলেটর (Photography Calculators)',
+};
+
+export const ECOMMERCE_CALCULATORS_CATEGORY = {
+  en: 'E-commerce Calculators',
+  ur: 'ای کامرس کیلکولیٹر (E-commerce Calculators)',
+  hi: 'ई-कॉमर्स कैलकुलेटर (E-commerce Calculators)',
+  ar: 'حاسبات التجارة الإلكترونية',
+  bn: 'ই-কমার্স ক্যালকুলেটর (E-commerce Calculators)',
+};
+
+export const SCIENCE_CALCULATORS_CATEGORY = {
+  en: 'Science Calculators',
+  ur: 'سائنس کیلکولیٹر (Science Calculators)',
+  hi: 'विज्ञान कैलकुलेटर (Science Calculators)',
+  ar: 'حاسبات العلوم',
+  bn: 'বিজ্ঞান ক্যালকুলেটর (Science Calculators)',
+};
+
 export function createTextTool(
   spec: TextToolSpec,
   category: MegaCategory = {

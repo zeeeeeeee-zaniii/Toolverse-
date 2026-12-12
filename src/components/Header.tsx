@@ -401,6 +401,21 @@ const POPULAR_TOOLS_BY_GROUP: Record<ToolFilterGroup, string[]> = {
     'chord-finder-calculator',
     'delay-time-calculator',
   ],
+  'photography-calculators': [
+    'depth-of-field-calculator',
+    'nd-filter-calculator',
+    'sunset-golden-hour-calculator',
+  ],
+  'ecommerce-calculators': [
+    'shipping-cost-calculator',
+    'volumetric-weight-calculator',
+    'profit-margin-calculator',
+  ],
+  'science-calculators': [
+    'gas-law-calculator',
+    'primer-calculator',
+    'dna-concentration-calculator',
+  ],
 };
 
 export const Header: React.FC<HeaderProps> = ({
