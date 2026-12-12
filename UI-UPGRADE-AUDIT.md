@@ -361,3 +361,8 @@ Scanned `index.html`, `admin.html`, `src/App.tsx`, `src/components/*.tsx`, `src/
 - **Scope:** Added **25** exact-formula Math Calculators (Calculator family batch 1) via new generic calculator template on existing `standard-io` `EngineToolShell` layout (formatted result + formula + working + copy, existing `tv-*` classes only; no existing tool used standard-io, so no existing UI changed), localized category entry, icon tiles, header & bench integration, and Admin Progress tracking (`3,269 + 25 = 3,294`), preserving all prior tools, `5` languages (`2 Live · 3 Draft · 25 Soon`), search, `0 B` privacy, and existing theme untouched. Implemented in the local codebase clone; not committed, pushed, or deployed in this run.
 - **AFTER Design-Intelligence Score:** **79 / 80** (carried from the identical template pattern; no live browser visual check in this run.)
 - **BEFORE → AFTER Architecture-Leak Score (`G-FE-186`):** **0 leaks → 0 leaks**.
+
+## 44. 2026-12-12 Engine Step 61 Audit (`DEC-079` — 25 More Math Calculators)
+- **Scope:** Added **25** exact-formula Math Calculators (batch 2) on the existing calculator template/`standard-io` layout; Math Calculators category target/description updated `25 → 50`; Admin Progress tracking (`3,294 + 25 = 3,319`), preserving all prior tools, `5` languages (`2 Live · 3 Draft · 25 Soon`), search, `0 B` privacy, and existing theme untouched. Implemented in the local codebase clone; not committed, pushed, or deployed in this run.
+- **AFTER Design-Intelligence Score:** **79 / 80** (carried from the identical template pattern; no live browser visual check in this run.)
+- **BEFORE → AFTER Architecture-Leak Score (`G-FE-186`):** **0 leaks → 0 leaks**.

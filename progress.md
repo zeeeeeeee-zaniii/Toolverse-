@@ -1509,3 +1509,22 @@
 | `G-FE-186` Zero Architecture Leaks | PASS (0 leaks) | Regex scan across `src/`, `index.html`, `admin.html`, `server.ts`: `0` matches for nickname-as-owner/PostgreSQL/MongoDB/SQLite/MySQL; `"Zainab Fatima"` preserved. |
 | `CALC-MATH-25` CSV Parity, Spot-Checks, Search, Tracker & Regressions | PASS | Discovery `3,277` engine unique slugs; admin `17 + 3,277 = 3,294`, `calculator-math 25/25` target 25, priors untouched; CSV parity `25/25`; 28 spot-checks exact via `runEngineTool` (`networkBytes=0`) incl. 45/60=75%, 20!=2432902008176640000, 360=2^3×3^2×5, quadratic roots 3/2 and complex ±i, F20=6765, -17 mod 5=3; 4 validation errors friendly; search #1: "percentage calculator", "feesad calculator", "square root calculator", "jazar calculator", "quadratic equation solver", "fibonacci calculator"; regressions "alfaz ginti" -> `word-counter`, "hex to rgb", "cup to fluid ounce" intact. Word Counter core untouched by this change. |
 | `G-FE-163` Typecheck, Build & Lint | PASS | Baseline lint exit `0` (3,269 verified: 17+3,252); after: lint exit `0`, build exit `0` (pre-existing chunk >500 kB warning only). Live browser DOM/Wi-Fi-off not executed in this run. |
+
+## Phase 75 — Engine Step 61: `25` More Math Calculators — Calculator Family Batch 2 (`DEC-079`)
+- Same generic calculator template + `standard-io` `EngineToolShell` layout as Step 60; no UI/UX/theme change. `3,294 + 25 = 3,319` total (`17` core + `3,302` engine, `60` engine categories, Math Calculators `50 / 50`), `5` locales (`2 Live · 3 Draft · 25 Soon`), `0 B` privacy preserved. Real exact-formula tools only from the verified CSV list (TV-T-7024, 7037–7045, 7047, 7051–7052, 7063–7065, 7069–7074, 7083–7085) — no fake/filler tools; duplicate CSV slugs (logarithm-base, root) not re-skinned. Implemented locally; not committed, pushed, or deployed in this run.
+
+### Phase 75 — Pre-Build Checklist
+- [x] `DECISIONS.md` updated (`DEC-079`)
+- [x] `requirements.md` updated (§71)
+- [x] `stack.md` updated (`3,319` live tools, calculator batch 2)
+- [x] `fact-sheet.md` updated (`3,319` total live tools across 60 engine categories)
+- [x] `progress.md` pre-build checklist logged
+
+### Phase 75 — Gate Status
+| Gate | Status | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-079`) | PASS | 25 exact-formula Math Calculators: Cubic Solver, Trigonometry/Inverse/Hyperbolic, Complex Numbers, Binary/Hex/Octal, Roman Numerals, Number to Words, Sequence Generator, Pascal/Binomial, Congruence, Diophantine, Continued Fraction, Growth/Decay/Half-Life/Doubling/Rule of 72, Significant Figures, Dice/Coin/Lottery probability. EN+UR, Roman Urdu search, friendly validation errors. |
+| `G-FE-162` Design-Intelligence Score | PASS (79/80) | Existing theme/classes preserved; score carried from identical template pattern, no live browser visual check in this run. |
+| `G-FE-186` Zero Architecture Leaks | PASS (0 leaks) | Regex scan across `src/`, `index.html`, `admin.html`, `server.ts`: `0` matches for nickname-as-owner/PostgreSQL/MongoDB/SQLite/MySQL; `"Zainab Fatima"` preserved. |
+| `CALC-MATH-50` CSV Parity, Spot-Checks, Search, Tracker & Regressions | PASS | Discovery `3,302` engine unique slugs; admin `17 + 3,302 = 3,319`, `calculator-math 50/50` target 50, priors untouched; CSV parity batch 2 `25/25`; 30 spot-checks exact via `runEngineTool` (`networkBytes=0`) incl. cubic roots 3/2/1 and complex pair for x³=8, sin30°=0.5, tan90° undefined, arcsin0.5=30°, (3+2i)(1−4i)=11−10i, 42=101010₂, 2026=MMXXVI, Pascal row 6, 355/113=[3;7,16], half-life 100→12.5, 2d6 total 7 = 6/36, coin 5/10 = 24.609375%, lottery 6/49 = 1 in 13,983,816; validation errors friendly; search #1: "trigonometry calculator", "sin cos tan nikalo", "binary calculator", "roman numerals calculator", "dice probability calculator", "half life calculator", "cubic equation solver"; regressions "percentage calculator"/"feesad calculator", "alfaz ginti" -> `word-counter`, "hex to rgb", "cup to fluid ounce" intact. Word Counter core untouched by this change. |
+| `G-FE-163` Typecheck, Build & Lint | PASS | Baseline lint exit `0` (3,294 verified: 17+3,277, DEC-078); after: lint exit `0`, build exit `0` (pre-existing chunk >500 kB warning only). Live browser DOM/Wi-Fi-off not executed in this run. |

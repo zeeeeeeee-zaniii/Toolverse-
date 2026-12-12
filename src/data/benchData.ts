@@ -829,11 +829,11 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'calculator-math',
     label: { en: 'Math Calculators', ur: 'ریاضی کیلکولیٹر (Math Calculators)', hi: 'गणित कैलकुलेटर (Math Calculators)', ar: 'حاسبات الرياضيات', bn: 'গণিত ক্যালকুলেটর (Math Calculators)' },
     shortDesc: {
-      en: '25 exact-formula math calculators: percentage, roots, logarithms, factorial, GCD/LCM, primes, equations, sequences and more',
-      ur: '25 درست فارمولے والے ریاضی کیلکولیٹر: فیصد، جذر، لوگارتم، فیکٹوریل، GCD/LCM، مفرد اعداد، مساوات اور سلسلے',
-      hi: '25 सटीक-सूत्र गणित कैलकुलेटर: प्रतिशत, मूल, लघुगणक, भाज्य, GCD/LCM, अभाज्य, समीकरण और अनुक्रम',
-      ar: '25 حاسبة رياضيات بصيغ دقيقة: النسبة المئوية والجذور واللوغاريتمات والمضروب والمعادلات والمتتاليات',
-      bn: '25টি সঠিক-সূত্রের গণিত ক্যালকুলেটর: শতাংশ, মূল, লগারিদম, ফ্যাক্টোরিয়াল, GCD/LCM, মৌলিক সংখ্যা, সমীকরণ ও ধারা',
+      en: '50 exact-formula math calculators: percentage, roots, logarithms, factorial, GCD/LCM, primes, equations, sequences and more',
+      ur: '50 درست فارمولے والے ریاضی کیلکولیٹر: فیصد، جذر، لوگارتم، فیکٹوریل، GCD/LCM، مفرد اعداد، مساوات اور سلسلے',
+      hi: '50 सटीक-सूत्र गणित कैलकुलेटर: प्रतिशत, मूल, लघुगणक, भाज्य, GCD/LCM, अभाज्य, समीकरण और अनुक्रम',
+      ar: '50 حاسبة رياضيات بصيغ دقيقة: النسبة المئوية والجذور واللوغاريتمات والمضروب والمعادلات والمتتاليات',
+      bn: '50টি সঠিক-সূত্রের গণিত ক্যালকুলেটর: শতাংশ, মূল, লগারিদম, ফ্যাক্টোরিয়াল, GCD/LCM, মৌলিক সংখ্যা, সমীকরণ ও ধারা',
     },
   },
 ];

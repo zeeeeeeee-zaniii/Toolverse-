@@ -967,3 +967,13 @@ ToolVerse helps visitors find the right browser utility for their task quickly, 
    - EN + UR titles/labels; Roman Urdu keywords (e.g. "feesad calculator", "jazar calculator"); HI/AR/BN draft pattern preserved.
    - Spot-checks exact: 45/60 = 75%; 2^10 = 1024; log10(1000) = 3; √144 = 12; 20! = 2432902008176640000; GCD(48,36) = 12; LCM(12,18) = 36; 360 = 2^3 × 3^2 × 5; x²-5x+6 roots 3, 2; F20 = 6765; -17 mod 5 = 3.
    - Admin Progress updates to `3,269 + 25 = 3,294` (`Math Calculators 25 / 25`, priors untouched).
+
+## 71. Engine Step 61 — 25 More Math Calculators (Calculator Family Batch 2)
+1. **Preservation & Existing Engine Reuse:**
+   - Preserves ALL existing `3,294` tools, `5` locales (`2 Live · 3 Draft · 25 Soon`), admin, search, existing theme, `0 B` privacy, FREE/browser-only/no-login/mobile-first policy, and `"Zainab Fatima"` ownership untouched. No UI/UX change.
+   - Same calculator template as §70. Real functional tools only, from the verified 10,000-tool CSV list — no fake/filler tools, no duplicate-slug re-skins.
+2. **Tools & Formulas (25):** Cubic solver (depressed cubic, Cardano/trigonometric, complex pair when discriminant > 0); Trigonometry in degrees (tan undefined at 90°+180°k); Inverse Trigonometry in degrees (domain −1..1); Hyperbolic sinh/cosh/tanh; Complex add/subtract/multiply/divide; Decimal → Binary/Hex/Octal; Roman Numerals 1–3999; Number to Words to trillions; Arithmetic Sequence Generator; Pascal row exact BigInt; Binomial Expansion coefficients + value; Congruence a ≡ b (mod m); Diophantine ax+by=c with general solution / no-solution; Continued Fraction; Exponential Growth `P(1+r)^t` / Decay `P(1−r)^t`; Half-Life `P(1/2)^(t/T)`; Doubling Time `ln2/ln(1+r)`; Rule of 72 `72/rate` with exact comparison; Significant Figures rounding; Dice Probability exact count; Coin Flip `C(n,k)/2ⁿ`; Lottery Odds `1 in C(n,k)`. Invalid inputs return friendly errors.
+3. **Search, Locales & Spot-Checks:**
+   - EN + UR titles/labels; Roman Urdu keywords (e.g. "sin cos tan nikalo", "binary me badlo"); HI/AR/BN draft pattern preserved.
+   - Spot-checks exact: x³−6x²+11x−6 roots 3, 2, 1; sin30° = 0.5; arcsin(0.5) = 30°; (3+2i)(1−4i) = 11−10i; 42 = 101010₂; 255 = FF₁₆; 2026 = MMXXVI; Pascal row 6 = 1,6,15,20,15,6,1; 355/113 = [3; 7, 16]; half-life 100 → 12.5 after 3 half-lives; dice total 7 with 2d6 = 6/36; coin 5 heads in 10 = 24.609375%; lottery 6/49 = 1 in 13,983,816.
+   - Admin Progress updates to `3,294 + 25 = 3,319` (`Math Calculators 50 / 50`, priors untouched).
