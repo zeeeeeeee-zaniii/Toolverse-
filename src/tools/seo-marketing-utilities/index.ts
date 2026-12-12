@@ -1,4 +1,5 @@
 import { tools as batch2Tools } from './batch2.ts';
+import { marketingMega } from '../mega-depth/specs2.ts';
 import { createTextTool, SEO_MARKETING_UTILITIES_CATEGORY, type TextToolSpec } from '../text-utilities/template.ts';
 
 // Step 72 mega expansion — 25 SEO & Marketing tools from verified CSV.
@@ -312,5 +313,8 @@ const specs: TextToolSpec[] = [
 export const tools = [...specs.map((spec) => createTextTool(spec, {
   slug: 'seo-marketing-utilities', categoryId: 'cat-seo-marketing-utilities',
   filterGroup: 'seo-marketing-utilities', categoryName: SEO_MARKETING_UTILITIES_CATEGORY,
-})), ...batch2Tools];
+})), ...batch2Tools, ...marketingMega.map((spec) => createTextTool(spec, {
+  slug: 'seo-marketing-utilities', categoryId: 'cat-seo-marketing-utilities',
+  filterGroup: 'seo-marketing-utilities', categoryName: SEO_MARKETING_UTILITIES_CATEGORY,
+}))];
 export default tools;
