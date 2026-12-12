@@ -99,3 +99,4 @@
 - **Engine Step 82 (`75` Calculator Depth Tools):** shared pure-function specs imported by existing calculator categories, no new dependency (`4,418` total live tools, `30` locales).
 - **Engine Step 83 (`78` Specialised/Date-Time/Education Calculators):** shared pure-function specs (`specs2.ts`) imported by existing categories, no new dependency (`4,496` total live tools, `30` locales).
 - **Engine Step 84 (`75` Calculator Depth Tools):** shared pure-function specs (`specs3.ts`) imported by existing categories, no new dependency (`4,571` total live tools, `30` locales).
+- **Engine Step 85 (`75` Mega Tools Only):** shared pure-function specs (`src/tools/mega-depth/specs.ts`) imported by existing mega categories, no new dependency (`4,646` total live tools, `30` locales).

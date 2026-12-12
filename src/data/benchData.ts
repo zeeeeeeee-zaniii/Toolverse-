@@ -867,7 +867,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'text-utilities',
     label: { en: 'Text Utilities', ur: 'متن کے اوزار (Text Utilities)', hi: 'पाठ उपकरण (Text Utilities)', ar: 'أدوات النصوص', bn: 'পাঠ্য সরঞ্জাম (Text Utilities)' },
     shortDesc: {
-      en: '97 mega text tools: duplicate lines, formatters, Morse, ciphers (Bifid/Trifid/Hill/Enigma), glitch/unicode, letter generators and more — 0 bytes uploaded',
+      en: '104 mega text tools: duplicate lines, formatters, Morse, ciphers (Bifid/Trifid/Hill/Enigma), glitch/unicode, letter generators and more — 0 bytes uploaded',
       ur: '73 بڑے متن اوزار: دہری لائنیں ختم، لائنیں ترتیب، تلاش و تبدیلی، فارمیٹر، مورس، سلگ، موٹا/ترچھا متن — صفر بائٹس اپلوڈ',
       hi: '73 बड़े पाठ उपकरण: डुप्लिकेट लाइन हटाएँ, लाइन क्रमबद्ध करें, खोजें-बदलें, फ़ॉर्मैटर, मोर्स, स्लग, बोल्ड/इटैलिक पाठ — 0 बाइट अपलोड',
       ar: '73 أداة نصوص كبرى: إزالة الأسطر المكررة، ترتيب الأسطر، البحث والاستبدال، المنسقات، مورس، النص العريض والمائل — صفر بايت مرفوع',
@@ -877,7 +877,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'developer-utilities',
     label: { en: 'Developer Utilities', ur: 'ڈویلپر اوزار (Developer Utilities)', hi: 'डेवलपर उपकरण (Developer Utilities)', ar: 'أدوات المطورين', bn: 'ডেভেলপার সরঞ্জাম (Developer Utilities)' },
     shortDesc: {
-      en: '91 mega developer tools: JSON/YAML/TOML/CSV/SQL tools, regex tester, SHA hashes, ULID/Nano ID, cron explainer, timestamps — 0 bytes uploaded',
+      en: '114 mega developer tools: JSON/YAML/TOML/CSV/SQL tools, regex tester, SHA hashes, ULID/Nano ID, cron explainer, timestamps — 0 bytes uploaded',
       ur: '54 بڑے ڈویلپر اوزار: جے سن/یامل/ٹومل/سی ایس وی/ایس کیو ایل، ریجیکس، ہیش، کرون، ٹائم اسٹیمپ — صفر بائٹس اپلوڈ',
       hi: '54 बड़े डेवलपर उपकरण: JSON/YAML/TOML/CSV/SQL, regex, हैश, cron, टाइमस्टैम्प — 0 बाइट अपलोड',
       ar: '54 أداة مطورين كبرى: JSON/YAML/TOML/CSV/SQL وregex والتجزئة وcron والطوابع الزمنية — صفر بايت مرفوع',
@@ -887,7 +887,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'file-utilities',
     label: { en: 'File Tools', ur: 'فائل ٹولز (File Tools)', hi: 'फ़ाइल उपकरण (File Tools)', ar: 'أدوات الملفات', bn: 'ফাইল সরঞ্জাম (File Tools)' },
     shortDesc: {
-      en: '38 mega file tools: ZIP creator/extractor, Excel to CSV, file renamer/splitter/joiner, Base64/hex/binary, viewers, resume builder — 0 bytes uploaded',
+      en: '53 mega file tools: ZIP creator/extractor, Excel to CSV, file renamer/splitter/joiner, Base64/hex/binary, viewers, resume builder — 0 bytes uploaded',
       ur: '38 بڑے فائل ٹولز: زپ بنانا/کھولنا، ایکسل سے سی ایس وی، نام بدلنا، فائل توڑنا/جوڑنا، ویور اور ریزیومے — صفر بائٹس اپلوڈ',
       hi: '38 बड़े फ़ाइल उपकरण: ZIP बनाना/खोलना, Excel से CSV, नाम बदलना, फ़ाइल तोड़ना/जोड़ना, व्यूअर और रिज़्यूमे — 0 बाइट अपलोड',
       ar: '38 أداة ملفات كبرى: إنشاء وفك ZIP، Excel إلى CSV، إعادة التسمية، التقسيم والدمج، العارضات والسيرة الذاتية — صفر بايت مرفوع',
@@ -897,7 +897,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'creator-utilities',
     label: { en: 'Creator & Social Tools', ur: 'کریئیٹر اور سوشل ٹولز (Creator & Social Tools)', hi: 'Creator & Social Tools', ar: 'Creator & Social Tools', bn: 'Creator & Social Tools' },
     shortDesc: {
-      en: '35 creator tools: bio, Instagram/TikTok captions, YouTube title/description/tags, engagement rate, comment/giveaway pickers, grid planner, LinkedIn/Facebook/X formatters, viral hooks, CTA, emoji keyboard. Browser-only, 0 bytes uploaded.',
+      en: '47 creator tools: bio, Instagram/TikTok captions, YouTube title/description/tags, engagement rate, comment/giveaway pickers, grid planner, LinkedIn/Facebook/X formatters, viral hooks, CTA, emoji keyboard. Browser-only, 0 bytes uploaded.',
       ur: '25 کریئیٹر ٹولز: بائیو، کیپشن، یوٹیوب ٹائٹل/ٹیگز، قرعہ، گرڈ پلانر، وائرل ہک — صفر بائٹس اپلوڈ',
       hi: '25 क्रिएटर उपकरण: बायो, कैप्शन, YouTube शीर्षक/टैग, विजेता चयन, ग्रिड प्लानर, वायरल हुक — 0 बाइट अपलोड',
       ar: '25 أداة صانعي محتوى: السيرة والتعليقات وعناوين يوتيوب واختيار الفائزين والخطافات — صفر بايت مرفوع',
@@ -927,7 +927,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'audio-video-utilities',
     label: { en: 'Audio & Video Tools', ur: 'آڈیو اور ویڈیو ٹولز (Audio & Video Tools)', hi: 'Audio & Video Tools', ar: 'Audio & Video Tools', bn: 'Audio & Video Tools' },
     shortDesc: {
-      en: '25 audio/video tools: WAV cutter/joiner/volume/looper, tone/noise/rain/ocean/lullaby generators, piano, guitar tuner, beat maker, subtitle converter, video bitrate/size/duration. Browser-only, 0 bytes uploaded.',
+      en: '31 audio/video tools: WAV cutter/joiner/volume/looper, tone/noise/rain/ocean/lullaby generators, piano, guitar tuner, beat maker, subtitle converter, video bitrate/size/duration. Browser-only, 0 bytes uploaded.',
       ur: '25 آڈیو/ویڈیو ٹولز: آڈیو کاٹنا/جوڑنا، ٹون اور شور جنریٹر، پیانو، گٹار ٹیونر، سب ٹائٹل کنورٹر — صفر بائٹس اپلوڈ',
       hi: '25 ऑडियो/वीडियो उपकरण: ऑडियो काटना/जोड़ना, टोन और शोर जनरेटर, पियानो, गिटार ट्यूनर, सबटाइटल कनवर्टर — 0 बाइट अपलोड',
       ar: '25 أداة صوت وفيديو: قص ودمج الصوت ومولدات النغمات والضوضاء والبيانو وضبط الغيتار ومحول الترجمات — صفر بايت مرفوع',
@@ -1007,7 +1007,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'design-utilities',
     label: { en: 'Design & Colour Tools', ur: 'ڈیزائن اور رنگ اوزار (Design & Colour Tools)', hi: 'डिज़ाइन और रंग उपकरण (Design & Colour Tools)', ar: 'أدوات التصميم والألوان', bn: 'ডিজাইন ও রঙের সরঞ্জাম (Design & Colour Tools)' },
     shortDesc: {
-      en: '50 mega design tools: colour, palette, gradient, logo/business-card/thumbnail/chart/diagram/mind-map makers, CSS generators — 0 bytes uploaded',
+      en: '62 mega design tools: colour, palette, gradient, logo/business-card/thumbnail/chart/diagram/mind-map makers, CSS generators — 0 bytes uploaded',
       ur: '25 بڑے ڈیزائن اوزار: رنگ چننا، پیليٹ، گریڈینٹ، کنٹراسٹ، شیڈو، بٹن اور سی ایس ایس جنریٹر — صفر بائٹس اپلوڈ',
       hi: '25 बड़े डिज़ाइन उपकरण: कलर पिकर, पैलेट, ग्रेडिएंट, कंट्रास्ट, शैडो, बटन और CSS जनरेटर — 0 बाइट अपलोड',
       ar: '25 أداة تصميم كبرى: منتقي الألوان واللوحة والتدرج والتباين والظل والأزرار ومولدات CSS — صفر بايت مرفوع',

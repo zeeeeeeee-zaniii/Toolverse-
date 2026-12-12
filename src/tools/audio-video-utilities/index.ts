@@ -1,3 +1,4 @@
+import { audioMega } from '../mega-depth/specs.ts';
 import { createFileTool, AUDIO_VIDEO_UTILITIES_CATEGORY, type FileToolSpec } from '../file-utilities/template.ts';
 import { formatBytes } from '../../lib/pdfBytes.ts';
 
@@ -204,5 +205,5 @@ const specs: FileToolSpec[] = [
       return { formattedResult: `Duration ≈ ${Math.floor(sec / 3600)}h ${Math.floor(sec % 3600 / 60)}m ${r(sec % 60)}s`, detailText: 'Decimal MB/Mbps maths' }; }, { noFile: true }),
 ];
 
-export const tools = specs.map((spec) => createFileTool(spec));
+export const tools = [...specs, ...audioMega].map((spec) => createFileTool(spec));
 export default tools;

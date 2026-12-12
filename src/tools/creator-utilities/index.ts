@@ -1,3 +1,4 @@
+import { creatorMega } from '../mega-depth/specs.ts';
 import { tools as batch2Tools } from './batch2.ts';
 import { createTextTool, CREATOR_UTILITIES_CATEGORY, type TextToolSpec } from '../text-utilities/template.ts';
 
@@ -324,5 +325,8 @@ const specs: TextToolSpec[] = [
 export const tools = [...specs.map((spec) => createTextTool(spec, {
   slug: 'creator-utilities', categoryId: 'cat-creator-utilities',
   filterGroup: 'creator-utilities', categoryName: CREATOR_UTILITIES_CATEGORY,
-})), ...batch2Tools];
+})), ...batch2Tools, ...creatorMega.map((spec) => createTextTool(spec, {
+  slug: 'creator-utilities', categoryId: 'cat-creator-utilities',
+  filterGroup: 'creator-utilities', categoryName: CREATOR_UTILITIES_CATEGORY,
+}))];
 export default tools;

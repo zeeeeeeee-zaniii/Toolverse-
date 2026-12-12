@@ -1078,3 +1078,7 @@ ToolVerse helps visitors find the right browser utility for their task quickly, 
 ## §94 — Engine Step 84: 75 Calculator Depth Tools (DEC-102)
 1. **Tools:** Finance +25 → 100, Physics +15 → 50, Statistics +15 → 46, Chemistry +10 → 38, Engineering +10 → 39; exact CSV slugs, browser-only, EN+UR + Roman Urdu keywords, existing standard-io shell/classes, homepage mega-first, no UI/UX design change. VAT/GST rates user-entered with verify note; weld/rivet/key-size results labelled estimates.
 2. **Scale:** Tracker `4,571` (`17` core + `4,554` engine); locales `30`. No new dependency (lightweight for SEO); main chunk ~2,492 kB (gzip ~721 kB).
+
+## §95 — Engine Step 85: 75 Mega Tools Only (DEC-103)
+1. **Tools:** Developer +23 → 114, Design +12 → 62, Creator +12 → 47, File +15 → 53, Audio/Video +6 → 31, Text +7 → 104; exact CSV slugs, browser-only, EN+UR + Roman Urdu keywords, existing shells/classes, homepage mega-first, no UI/UX design change. Owner redirect: calculators stopped, none added. Barcode/ISBN/ISSN check digits real; DOI formatting only with registration note; sounds synthesised, stated.
+2. **Scale:** Tracker `4,646` (`17` core + `4,629` engine); locales `30`. No new dependency (lightweight for SEO); main chunk ~2,534 kB (gzip ~737 kB).

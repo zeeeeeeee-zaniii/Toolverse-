@@ -1,3 +1,4 @@
+import { fileMega } from '../mega-depth/specs.ts';
 import { bytesToBase64, base64ToBytes, formatBytes } from '../../lib/pdfBytes.ts';
 import { zipStore } from '../../lib/imageTools.ts';
 import { markdownToHtml } from '../developer-utilities/batch3.ts';
@@ -314,5 +315,5 @@ const specs: FileToolSpec[] = [
     { noFile: true }),
 ];
 
-export const tools = specs.map(createFileTool);
+export const tools = [...specs, ...fileMega].map(createFileTool);
 export default tools;

@@ -1,3 +1,4 @@
+import { developerMega } from '../mega-depth/specs.ts';
 import { dump as dumpYaml, load as parseYaml } from 'js-yaml';
 import { parse as parseToml, stringify as stringifyToml } from 'smol-toml';
 import {
@@ -705,7 +706,7 @@ const specs: TextToolSpec[] = [
   },
 ];
 
-export const tools = [...specs, ...specsBatch2, ...specsBatch3].map((spec) =>
+export const tools = [...specs, ...specsBatch2, ...specsBatch3, ...developerMega].map((spec) =>
   createTextTool(spec, {
     slug: 'developer-utilities',
     categoryId: 'cat-developer-utilities',
