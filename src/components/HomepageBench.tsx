@@ -57,14 +57,30 @@ const DEFAULT_PREVIEW: Record<Lang, string> = {
   bn: 'আপনার ব্রাউজারেই তাৎক্ষণিক গণনা, কোনো আপলোড নেই।',
 };
 
+// Mega tools first (owner direction 2026-12-12): featured showcase leads with
+// tools people must visit the site for; converters stay in their sections below.
 const FEATURED_STRONG_IDS = [
   'pdf-merger',
   'image-compressor',
+  'remove-duplicate-lines',
+  'password-generator',
+  'bold-text-generator',
   'json-formatter',
-  'unit-converter',
-  'hex-to-rgb-converter',
-  'calculator',
 ] as const;
+
+// Category sections: mega families first, converter families after.
+// Same sections/cards/styles — only the order changes.
+const MEGA_FIRST_CATEGORY_ORDER: ToolFilterGroup[] = [
+  'pdf',
+  'image',
+  'text',
+  'text-utilities',
+  'developer',
+  'developer-utilities',
+  'generators',
+  'everyday',
+  'calculator-math',
+];
 
 export const HomepageBench: React.FC<HomepageBenchProps> = ({
   lang,
@@ -153,84 +169,29 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
 
   const marqueeTools = useMemo(() => {
     const core = liveTools.filter((item) => !item.isEngineTool);
-    const featuredEngine = liveTools.filter(
-      (item) =>
-        item.slug === 'kilometer-to-mile-converter' ||
-        item.slug === 'meter-to-foot-converter' ||
-        item.slug === 'inch-to-centimeter-converter' ||
-        item.slug === 'centimeter-to-meter-converter' ||
-        item.slug === 'mile-to-kilometer-converter' ||
-        item.slug === 'liter-to-milliliter-converter' ||
-        item.slug === 'us-gallon-to-liter-converter' ||
-        item.slug === 'cup-to-tablespoon-converter' ||
-        item.slug === 'cubic-meter-to-liter-converter' ||
-        item.slug === 'mbit-per-second-to-kbit-per-second-converter' ||
-        item.slug === 'mb-per-second-to-mbit-per-second-converter' ||
-        item.slug === 'gbit-per-second-to-mbit-per-second-converter' ||
-        item.slug === 'hex-to-rgb-converter' ||
-        item.slug === 'rgb-to-hsl-converter' ||
-        item.slug === 'rgb-to-cmyk-converter' ||
-        item.slug === 'bar-to-psi-converter' ||
-        item.slug === 'atmosphere-to-pascal-converter' ||
-        item.slug === 'psi-to-pascal-converter' ||
-        item.slug === 'kilogram-to-pound-converter' ||
-        item.slug === 'pound-to-kilogram-converter' ||
-        item.slug === 'stone-to-pound-converter' ||
-        item.slug === 'kilowatt-hour-to-joule-converter' ||
-        item.slug === 'joule-to-calorie-converter' ||
-        item.slug === 'therm-to-btu-converter' ||
-        item.slug === 'kilobyte-to-megabyte-converter' ||
-        item.slug === 'kibibyte-to-byte-converter' ||
-        item.slug === 'gigabyte-to-megabyte-converter' ||
-        item.slug === 'meters-per-second-to-kilometers-per-hour-converter' ||
-        item.slug === 'miles-per-hour-to-knots-converter' ||
-        item.slug === 'minutes-per-kilometer-to-kilometers-per-hour-converter' ||
-        item.slug === 'watt-to-kilowatt-converter' ||
-        item.slug === 'horsepower-to-watt-converter' ||
-        item.slug === 'kilowatt-to-btu-per-hour-converter' ||
-        item.slug === 'square-meter-to-square-foot-converter' ||
-        item.slug === 'acre-to-hectare-converter' ||
-        item.slug === 'square-mile-to-square-kilometer-converter' ||
-        item.slug === 'millinewton-meter-to-newton-meter-converter' ||
-        item.slug === 'kilogram-meter-to-newton-meter-converter' ||
-        item.slug === 'inch-pound-to-newton-meter-converter' ||
-        item.slug === 'newton-meter-to-foot-pound-converter' ||
-        item.slug === 'foot-pound-to-newton-meter-converter' ||
-        item.slug === 'kilogram-force-meter-to-ounce-inch-converter' ||
-        item.slug === 'candela-per-sq-m-to-nit-converter' ||
-        item.slug === 'stilb-to-candela-per-sq-m-converter' ||
-        item.slug === 'lambert-to-candela-per-sq-m-converter' ||
-        item.slug === 'new-york-to-london-time-converter' ||
-        item.slug === 'karachi-to-dubai-time-converter' ||
-        item.slug === 'paris-to-karachi-time-converter' ||
-        item.slug === 'usd-to-pkr-converter' ||
-        item.slug === 'pkr-to-usd-converter' ||
-        item.slug === 'eur-to-pkr-converter' ||
-        item.slug === 'a0-paper-size-to-a4-paper-size-converter' ||
-        item.slug === 'a4-paper-size-to-letter-paper-size-converter' ||
-        item.slug === 'tabloid-paper-size-to-letter-paper-size-converter' ||
-        item.slug === 'ampere-to-nanoampere-converter' ||
-        item.slug === 'ampere-to-statampere-converter' ||
-        item.slug === 'biot-to-ampere-converter' ||
-        item.slug === 'json-to-csv-converter' ||
-        item.slug === 'csv-to-json-converter' ||
-        item.slug === 'json-to-yaml-converter' ||
-        item.slug === 'xml-to-json-converter' ||
-        item.slug === 'hertz-to-kilohertz-converter' ||
-        item.slug === 'rpm-to-hertz-converter' ||
-        item.slug === 'megahertz-to-gigahertz-converter' ||
-        item.slug === 'celsius-to-fahrenheit-converter' ||
-        item.slug === 'fahrenheit-to-celsius-converter' ||
-        item.slug === 'celsius-to-kelvin-converter' ||
-        item.slug === 'celsius-to-delisle-converter' ||
-        item.slug === 'newton-to-kilonewton-converter' ||
-        item.slug === 'pound-force-to-newton-converter' ||
-        item.slug === 'kilogram-force-to-newton-converter' ||
-        item.slug === 'ton-force-to-newton-converter' ||
-        item.slug === 'kg-per-cubic-meter-to-g-per-cubic-centimeter-converter' ||
-        item.slug === 'g-per-cubic-centimeter-to-kg-per-cubic-meter-converter' ||
-        item.slug === 'lb-per-gallon-to-kg-per-cubic-meter-converter' ||
-        item.slug === 'slug-per-cubic-foot-to-kg-per-cubic-meter-converter',
+    const featuredEngine = liveTools.filter((item) =>
+      [
+        'remove-duplicate-lines',
+        'bold-text-generator',
+        'password-generator',
+        'find-and-replace',
+        'sort-lines-alphabetically',
+        'slug-generator',
+        'json-beautifier',
+        'regex-tester',
+        'sha-256-generator',
+        'random-picker',
+        'instagram-username-generator',
+        'business-name-generator',
+        'morse-code-encoder',
+        'lorem-ipsum-generator',
+        'word-frequency-counter',
+        'dice-roller',
+        'coin-flip',
+        'xml-formatter',
+        'sql-formatter',
+        'emoji-remover',
+      ].includes(item.slug),
     );
     return [...core, ...featuredEngine];
   }, [liveTools]);
@@ -302,14 +263,23 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
       'unit-conversion-power-density': [],
       'unit-conversion-cooking-volume': [],
       'calculator-math': [],
+      'text-utilities': [],
+      'developer-utilities': [],
+      'generators': [],
     };
     for (const item of liveTools) {
       grouped[getToolFilterGroup(item)].push(item);
     }
-    return TOOL_FILTER_CATEGORIES.map((cat) => ({
-      cat,
-      tools: grouped[cat.id] ?? [],
-    }));
+    const rank = (id: ToolFilterGroup) => {
+      const idx = MEGA_FIRST_CATEGORY_ORDER.indexOf(id);
+      return idx === -1 ? MEGA_FIRST_CATEGORY_ORDER.length : idx;
+    };
+    return [...TOOL_FILTER_CATEGORIES]
+      .sort((a, b) => rank(a.id) - rank(b.id))
+      .map((cat) => ({
+        cat,
+        tools: grouped[cat.id] ?? [],
+      }));
   }, [liveTools]);
 
   const primaryWordCounter = useMemo(

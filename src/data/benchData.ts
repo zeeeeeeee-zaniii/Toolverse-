@@ -77,7 +77,10 @@ export type ToolFilterGroup =
   | 'unit-conversion-cholesterol'
   | 'unit-conversion-power-density'
   | 'unit-conversion-cooking-volume'
-  | 'calculator-math';
+  | 'calculator-math'
+  | 'text-utilities'
+  | 'developer-utilities'
+  | 'generators';
 export type CorePageView =
   | 'home'
   | 'word-counter'
@@ -835,6 +838,36 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
       ar: '74 حاسبة رياضيات بصيغ دقيقة: النسبة المئوية والجذور واللوغاريتمات والمضروب والمعادلات والمتتاليات',
       bn: '74টি সঠিক-সূত্রের গণিত ক্যালকুলেটর: শতাংশ, মূল, লগারিদম, ফ্যাক্টোরিয়াল, GCD/LCM, মৌলিক সংখ্যা, সমীকরণ ও ধারা',
     },
+  }, {
+    id: 'text-utilities',
+    label: { en: 'Text Utilities', ur: 'متن کے اوزار (Text Utilities)', hi: 'पाठ उपकरण (Text Utilities)', ar: 'أدوات النصوص', bn: 'পাঠ্য সরঞ্জাম (Text Utilities)' },
+    shortDesc: {
+      en: '48 mega text tools: remove duplicate lines, sort lines, find & replace, formatters, Morse, slug, bold/italic text and more — 0 bytes uploaded',
+      ur: '48 بڑے متن اوزار: دہری لائنیں ختم، لائنیں ترتیب، تلاش و تبدیلی، فارمیٹر، مورس، سلگ، موٹا/ترچھا متن — صفر بائٹس اپلوڈ',
+      hi: '24 बड़े पाठ उपकरण: डुप्लिकेट लाइन हटाएँ, लाइन क्रमबद्ध करें, खोजें-बदलें, फ़ॉर्मैटर, मोर्स, स्लग, बोल्ड/इटैलिक पाठ — 0 बाइट अपलोड',
+      ar: '24 أداة نصوص كبرى: إزالة الأسطر المكررة، ترتيب الأسطر، البحث والاستبدال، المنسقات، مورس، النص العريض والمائل — صفر بايت مرفوع',
+      bn: '48টি বড় পাঠ্য সরঞ্জাম: ডুপ্লিকেট লাইন সরান, লাইন সাজান, খুঁজুন-বদলান, ফরম্যাটার, মোর্স, স্লাগ, বোল্ড/ইটালিক পাঠ্য — 0 বাইট আপলোড',
+    },
+  }, {
+    id: 'developer-utilities',
+    label: { en: 'Developer Utilities', ur: 'ڈویلپر اوزار (Developer Utilities)', hi: 'डेवलपर उपकरण (Developer Utilities)', ar: 'أدوات المطورين', bn: 'ডেভেলপার সরঞ্জাম (Developer Utilities)' },
+    shortDesc: {
+      en: '29 mega developer tools: JSON/YAML/TOML/CSV/SQL tools, regex tester, SHA hashes, ULID/Nano ID, cron explainer, timestamps — 0 bytes uploaded',
+      ur: '29 بڑے ڈویلپر اوزار: جے سن/یامل/ٹومل/سی ایس وی/ایس کیو ایل، ریجیکس، ہیش، کرون، ٹائم اسٹیمپ — صفر بائٹس اپلوڈ',
+      hi: '29 बड़े डेवलपर उपकरण: JSON/YAML/TOML/CSV/SQL, regex, हैश, cron, टाइमस्टैम्प — 0 बाइट अपलोड',
+      ar: '29 أداة مطورين كبرى: JSON/YAML/TOML/CSV/SQL وregex والتجزئة وcron والطوابع الزمنية — صفر بايت مرفوع',
+      bn: '29টি বড় ডেভেলপার সরঞ্জাম: JSON/YAML/TOML/CSV/SQL, regex, হ্যাশ, cron, টাইমস্ট্যাম্প — 0 বাইট আপলোড',
+    },
+  }, {
+    id: 'generators',
+    label: { en: 'Generators', ur: 'جنریٹرز (Generators)', hi: 'जनरेटर (Generators)', ar: 'المولدات', bn: 'জেনারেটর (Generators)' },
+    shortDesc: {
+      en: '23 mega generators: password, PIN, passphrase, random picker, dice, coin flip, lottery, usernames, business names, slogans',
+      ur: '23 بڑے جنریٹر: پاس ورڈ، پن، پاس فریز، قرعہ، پاسا، سکہ، لاٹری، صارف نام، کاروباری نام، نعرے',
+      hi: '23 बड़े जनरेटर: पासवर्ड, पिन, पासफ़्रेज़, रैंडम पिकर, पासा, सिक्का, लॉटरी, यूज़रनेम, व्यवसाय नाम, स्लोगन',
+      ar: '23 مولدًا كبيرًا: كلمات المرور وPIN وعبارة المرور والاختيار العشوائي والنرد والعملة واليانصيب وأسماء المستخدمين والأعمال والشعارات',
+      bn: '23টি বড় জেনারেটর: পাসওয়ার্ড, পিন, পাসফ্রেজ, র‍্যান্ডম পিকার, পাশা, কয়েন, লটারি, ইউজারনেম, ব্যবসার নাম, স্লোগান',
+    },
   },
 ];
 
@@ -1556,6 +1589,9 @@ export function getToolFilterGroup(
   if (catSlug === 'unit-conversion-cholesterol') return 'unit-conversion-cholesterol';
   if (catSlug === 'unit-conversion-blood-glucose') return 'unit-conversion-blood-glucose';
   if (catSlug === 'calculator-math') return 'calculator-math';
+  if (catSlug === 'text-utilities') return 'text-utilities';
+  if (catSlug === 'developer-utilities') return 'developer-utilities';
+  if (catSlug === 'generators') return 'generators';
   if (catSlug === 'pressure') return 'pressure';
   if (catSlug === 'mass-weight') return 'mass-weight';
   if (catSlug === 'energy') return 'energy';
@@ -2605,7 +2641,7 @@ export const POPULAR_SEARCH_CHIPS: Record<Lang, Array<{ label: string; query: st
   en: [
     { label: 'Word counter', query: 'word' },
     { label: 'Reading time', query: 'reading time' },
-    { label: 'Hex to RGB', query: 'hex to rgb' },
+    { label: 'Password generator', query: 'password generator' },
     { label: 'PDF merger', query: 'pdf' },
   ],
   ur: [
@@ -2617,19 +2653,19 @@ export const POPULAR_SEARCH_CHIPS: Record<Lang, Array<{ label: string; query: st
   hi: [
     { label: 'शब्द गिनें', query: 'शब्द गिनें' },
     { label: 'shabd ginna', query: 'shabd ginna' },
-    { label: 'Hex to RGB', query: 'hex to rgb' },
+    { label: 'Password generator', query: 'password generator' },
     { label: 'PDF मर्ज', query: 'pdf' },
   ],
   ar: [
     { label: 'عد الكلمات', query: 'عد الكلمات' },
     { label: 'عداد الكلمات', query: 'عداد الكلمات' },
     { label: 'adad al-kalimat', query: 'adad al-kalimat' },
-    { label: 'Hex to RGB', query: 'hex to rgb' },
+    { label: 'Password generator', query: 'password generator' },
   ],
   bn: [
     { label: 'শব্দ গণনা', query: 'শব্দ গণনা' },
     { label: 'shobdo gonona', query: 'shobdo gonona' },
-    { label: 'Hex to RGB', query: 'hex to rgb' },
+    { label: 'Password generator', query: 'password generator' },
     { label: 'PDF মার্জ', query: 'pdf' },
   ],
 };

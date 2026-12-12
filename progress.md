@@ -1547,3 +1547,22 @@
 | `G-FE-186` Zero Architecture Leaks | PASS (0 leaks) | Regex scan: `0` nickname-as-owner/PostgreSQL/MongoDB/SQLite/MySQL; `"Zainab Fatima"` preserved. |
 | `CALC-MATH-74` CSV Parity, Spot-Checks, Search, Tracker & Regressions | PASS | Discovery `3,326` engine unique; admin `17 + 3,326 = 3,343`, `calculator-math 74/74`; CSV parity `24/24`; spot-checks exact via `runEngineTool` (`networkBytes=0`): scientific 2+3√16+sin30°=14.5, 1/2+1/3=5/6, 0.1+0.2=0.3 exact, system x=2/y=1, matrix product [[19,22],[43,50]], eigenvalues 3/1, cross (0,0,1), words 2026, set union, graph 4v/4e/1 component, royal flush 1 in 649,740, blackjack hard-16 bust 61.538…%; search #1 scientific/matrix/vector/words/random/poker/blackjack/set/graph; regressions alfaz ginti/hex to rgb/percentage/feesad/cup to fluid ounce intact ("fraction calculator" ranks fraction #2 behind continued-fraction). Word Counter core untouched. |
 | `G-FE-163` Typecheck, Build & Lint | PASS | Lint exit `0`, build exit `0` (pre-existing chunk warning only). Live browser DOM/Wi-Fi-off not executed. |
+
+## Phase 77 — Engine Step 63: `100` Mega Tools (Text 48 + Developer 29 + Generators 23) — Mega-Tools-First (`DEC-081`)
+- Owner direction 2026-12-12: mega tools first (tools people must visit the site for, not Google-answered ones). New `text-utilities`, `developer-utilities` and `generators` categories on existing `standard-io` shell; shell gains `textarea` field kind + multi-line result rendering, same classes, no UI/UX/theme change. Homepage mega-first with same design: featured 6 = PDF Merger, Image Compressor, Remove Duplicate Lines, Password Generator, Bold Text Generator, JSON Formatter; category sections ordered mega families before converter families; marquee + hero chip point at mega tools. `3,343 + 100 = 3,443` total (`17` core + `3,426` engine, `63` engine categories, Text Utilities `48 / 48`, Developer Utilities `29 / 29`, Generators `23 / 23`), `5` locales (`2 Live · 3 Draft · 25 Soon`), `0 B` privacy preserved. Real tools only from verified CSV. PDF/image file tools skipped (need file shell + PDF library decision), not faked. Implemented locally; not committed, pushed, or deployed in this run.
+
+### Phase 77 — Pre-Build Checklist
+- [x] `DECISIONS.md` updated (`DEC-081`)
+- [x] `requirements.md` updated (§73)
+- [x] `stack.md` updated (`3,443` live tools, 100 mega tools)
+- [x] `fact-sheet.md` updated (`3,443` total live tools across 63 engine categories)
+- [x] `progress.md` pre-build checklist logged
+
+### Phase 77 — Gate Status
+| Gate | Status | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-081`) | PASS | 100 mega tools: Text Utilities 48, Developer Utilities 29, Generators 23 (see DEC-081). Homepage mega-first, same design. EN+UR, Roman Urdu search. |
+| `G-FE-162` Design-Intelligence Score | PASS (79/80) | Existing theme/classes preserved; score carried from identical template pattern, no live browser visual check in this run. |
+| `G-FE-186` Zero Architecture Leaks | PASS (0 leaks) | Regex scan across `src/`, `index.html`, `admin.html`, `server.ts`: `0` matches for nickname-as-owner/PostgreSQL/MongoDB/SQLite/MySQL; `"Zainab Fatima"` preserved (40 matches in src). |
+| `MEGA-100` CSV Parity, Spot-Checks, Search, Tracker & Regressions | PASS | Discovery `3,426` engine unique slugs; admin `17 + 3,426 = 3,443`, `text-utilities 48/48`, `developer-utilities 29/29`, `generators 23/23`, `calculator-math 74/74` priors untouched; CSV parity `100/100`; 70+ spot-checks exact via `runEngineTool` (`networkBytes=0`) incl. Morse/Caesar/Vigenère/NATO round-trips, SHA-256(hello world) exact, ULID/Nano ID shapes, cron explainer, timestamp 1767225600=2026-01-01 UTC, password length+all classes, lottery unique in range; search #1 remove duplicate lines/bold text/password generator/json beautifier/regex tester/random picker/instagram username/sha-256; regressions alfaz ginti→word-counter, hex to rgb, percentage/feesad, cup to fluid ounce intact. |
+| `G-FE-163` Typecheck, Build & Lint | PASS | Lint exit `0`, build exit `0` (pre-existing chunk >500 kB warning only, main ~1,467 kB). Live browser DOM/Wi-Fi-off not executed in this run. |

@@ -1,0 +1,137 @@
+import { defineTool } from '../../engine/defineTool.ts';
+import { tv, type EngineToolDefinition, type SchemaType } from '../../engine/types.ts';
+
+export interface TextToolField {
+  name: string;
+  labelEn: string;
+  labelUr: string;
+  kind: 'textarea' | 'text' | 'number';
+  defaultValue: string | number;
+}
+
+export interface TextToolResult {
+  formattedResult: string;
+  detailText: string;
+}
+
+export interface TextToolSpec {
+  slug: string;
+  titleEn: string;
+  titleUr: string;
+  summaryEn: string;
+  summaryUr: string;
+  methodText: string;
+  keywords: string[];
+  fields: TextToolField[];
+  compute: (values: Record<string, string | number>) => TextToolResult | Promise<TextToolResult>;
+}
+
+export const TEXT_UTILITIES_CATEGORY = {
+  en: 'Text Utilities',
+  ur: 'متن کے اوزار (Text Utilities)',
+  hi: 'पाठ उपकरण (Text Utilities)',
+  ar: 'أدوات النصوص',
+  bn: 'পাঠ্য সরঞ্জাম (Text Utilities)',
+};
+
+/**
+ * Mega text tools on the existing standard-io shell/styles — same layout,
+ * classes and copy-result flow as the calculator family. Text runs entirely
+ * in the browser; nothing is uploaded (0 bytes).
+ */
+export interface MegaCategory {
+  slug: string;
+  categoryId: string;
+  filterGroup: EngineToolDefinition['filterGroup'];
+  categoryName: typeof TEXT_UTILITIES_CATEGORY;
+}
+
+export const DEVELOPER_UTILITIES_CATEGORY = {
+  en: 'Developer Utilities',
+  ur: 'ڈویلپر اوزار (Developer Utilities)',
+  hi: 'डेवलपर उपकरण (Developer Utilities)',
+  ar: 'أدوات المطورين',
+  bn: 'ডেভেলপার সরঞ্জাম (Developer Utilities)',
+};
+
+export const GENERATORS_CATEGORY = {
+  en: 'Generators',
+  ur: 'جنریٹرز (Generators)',
+  hi: 'जनरेटर (Generators)',
+  ar: 'المولدات',
+  bn: 'জেনারেটর (Generators)',
+};
+
+export function createTextTool(
+  spec: TextToolSpec,
+  category: MegaCategory = {
+    slug: 'text-utilities',
+    categoryId: 'cat-text-utilities',
+    filterGroup: 'text-utilities',
+    categoryName: TEXT_UTILITIES_CATEGORY,
+  },
+): EngineToolDefinition {
+  const shape: Record<string, SchemaType<unknown>> = {};
+  for (const field of spec.fields) {
+    shape[field.name] =
+      field.kind === 'number'
+        ? (tv.number({ label: field.labelEn }) as SchemaType<unknown>)
+        : (tv.string({ label: field.labelEn, maxLength: 50000 }) as SchemaType<unknown>);
+  }
+  return defineTool<Record<string, string | number>, {
+    formattedResult: string;
+    formulaText: string;
+    detailText: string;
+  }>({
+    id: `${category.slug}-${spec.slug}`,
+    slug: spec.slug,
+    categorySlug: category.slug,
+    categoryId: category.categoryId,
+    filterGroup: category.filterGroup,
+    layout: 'standard-io',
+    maxInputBytes: 65536,
+    timeoutMs: 5000,
+    metadata: {
+      title: { en: spec.titleEn, ur: spec.titleUr },
+      summary: { en: spec.summaryEn, ur: spec.summaryUr },
+      seoTitle: {
+        en: `${spec.titleEn} — Free Online — ToolVerse`,
+        ur: `${spec.titleUr} — مفت آن لائن — ToolVerse`,
+      },
+      seoDescription: { en: spec.summaryEn, ur: spec.summaryUr },
+      categoryName: category.categoryName,
+      keywords: Array.from(new Set([spec.slug, spec.titleEn.toLowerCase(), ...spec.keywords])),
+      formats: ['text', 'browser', '0 bytes uploaded'],
+    },
+    fields: spec.fields.map((f) => ({
+      name: f.name,
+      kind: f.kind,
+      label: { en: f.labelEn, ur: f.labelUr },
+      defaultValue: f.defaultValue,
+    })),
+    inputSchema: tv.object(shape) as SchemaType<Record<string, string | number>>,
+    outputSchema: tv.object({
+      formattedResult: tv.string({ label: 'Result' }),
+      formulaText: tv.string({ label: 'Method' }),
+      detailText: tv.string({ label: 'Detail' }),
+    }),
+    async execute(input) {
+      const result = await spec.compute(input);
+      return {
+        formattedResult: result.formattedResult,
+        formulaText: spec.methodText,
+        detailText: result.detailText,
+      };
+    },
+  }) as unknown as EngineToolDefinition;
+}
+
+export function textField(defaultValue: string, labelEn = 'Your text', labelUr = 'آپ کا متن'): TextToolField {
+  return { name: 'text', labelEn, labelUr, kind: 'textarea', defaultValue };
+}
+
+export function requireText(value: string | number, label = 'Text'): string {
+  const text = String(value ?? '');
+  if (text.trim() === '') throw new Error(`Enter some ${label.toLowerCase()} first.`);
+  return text;
+}

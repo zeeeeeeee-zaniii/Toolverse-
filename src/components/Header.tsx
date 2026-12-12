@@ -286,6 +286,21 @@ const POPULAR_TOOLS_BY_GROUP: Record<ToolFilterGroup, string[]> = {
     'square-root-calculator',
     'quadratic-equation-solver',
   ],
+  'text-utilities': [
+    'remove-duplicate-lines',
+    'bold-text-generator',
+    'find-and-replace',
+  ],
+  'developer-utilities': [
+    'json-beautifier',
+    'regex-tester',
+    'sha-256-generator',
+  ],
+  'generators': [
+    'password-generator',
+    'random-picker',
+    'instagram-username-generator',
+  ],
 };
 
 export const Header: React.FC<HeaderProps> = ({

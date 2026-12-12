@@ -603,6 +603,30 @@ const categories: AdminCategory[] = [
     descriptionEn: '74 exact-formula math calculators: percentage, roots, equations, sequences, trigonometry, matrices, vectors, fractions, scientific expressions, sets, graphs, probability and more.',
     sortOrder: 65,
     isActive: true,
+  }, {
+    id: 'cat-text-utilities',
+    slug: 'text-utilities',
+    nameEn: 'Text Utilities',
+    nameUr: 'متن کے اوزار (Text Utilities)',
+    descriptionEn: '48 mega text tools: duplicate-line removal, line sorting/shuffling, find & replace, XML/HTML/CSS/SQL formatters, Morse code, slug, URL/HTML-entity coding, bold/italic/small-caps/strikethrough text, word frequency, emoji removal and Lorem Ipsum. Browser-only, 0 bytes uploaded.',
+    sortOrder: 66,
+    isActive: true,
+  }, {
+    id: 'cat-developer-utilities',
+    slug: 'developer-utilities',
+    nameEn: 'Developer Utilities',
+    nameUr: 'ڈویلپر اوزار (Developer Utilities)',
+    descriptionEn: '29 mega developer tools: JSON minifier/beautifier/validator, XML validator, YAML/TOML/CSV formatters, SQL minifier, regex tester, Unicode/ASCII converters, SHA-1/256/512, ULID, Nano ID, random string/token, cron explainer, timestamp converters, HTTP/MIME lookup, Markdown table converters, HTML<->text. Browser-only, 0 bytes uploaded.',
+    sortOrder: 67,
+    isActive: true,
+  }, {
+    id: 'cat-generators',
+    slug: 'generators',
+    nameEn: 'Generators',
+    nameUr: 'جنریٹرز (Generators)',
+    descriptionEn: '23 mega generators: password, memorable password, PIN, passphrase, random colour/letter/yes-no/picker, dice roller, coin flip, lottery, bingo, magic 8 ball, Instagram/TikTok/gaming usernames, business/brand/blog/domain names, wedding hashtags, slogans, taglines. Crypto randomness, browser-only.',
+    sortOrder: 68,
+    isActive: true,
   },
 ];
 
@@ -667,7 +691,10 @@ function isEngineCategoryId(categoryId: string): boolean {
     categoryId === 'cat-unit-conversion-cholesterol' ||
     categoryId === 'cat-unit-conversion-power-density' ||
     categoryId === 'cat-unit-conversion-cooking-volume' ||
-    categoryId === 'cat-calculator-math'
+    categoryId === 'cat-calculator-math' ||
+    categoryId === 'cat-text-utilities' ||
+    categoryId === 'cat-developer-utilities' ||
+    categoryId === 'cat-generators'
   );
 }
 
@@ -2635,6 +2662,12 @@ export async function registerEngineToolsIntoStore(): Promise<number> {
                                                                                       ? 'Cooking Volume Pairs'
                                                                                     : def.categorySlug === 'calculator-math'
                                                                                       ? 'Math Calculators'
+                                                                                    : def.categorySlug === 'text-utilities'
+                                                                                      ? 'Text Utilities'
+                                                                                    : def.categorySlug === 'developer-utilities'
+                                                                                      ? 'Developer Utilities'
+                                                                                    : def.categorySlug === 'generators'
+                                                                                      ? 'Generators'
                                                                               : 'Length Pairs',
       status: 'published',
       processingMode: 'browser',
@@ -2650,7 +2683,11 @@ export async function registerEngineToolsIntoStore(): Promise<number> {
               ? 'Amount, source & target currencies + live or manual rate'
               : def.categorySlug === 'data-format'
                 ? 'Pasted text or local file (.json, .csv, .tsv, .xml, .yaml, .toml, .sql, .html, .md, .txt)'
-                : 'Numeric value + source & target units',
+                : def.categorySlug === 'text-utilities' || def.categorySlug === 'developer-utilities' || def.categorySlug === 'generators'
+                  ? 'Pasted text or options (processed in browser, 0 bytes uploaded)'
+                  : def.categorySlug === 'calculator-math'
+                    ? 'Numeric or text values for the exact formula'
+                    : 'Numeric value + source & target units',
       produces: def.metadata.summary.en,
       fields: def.fields.map((f) => ({
         name: f.name,
@@ -2774,6 +2811,9 @@ export function getAdminProgressSummary(): AdminProgressSummary {
     'cat-unit-conversion-power-density': 2,
     'cat-unit-conversion-cooking-volume': 14,
     'cat-calculator-math': 74,
+    'cat-text-utilities': 48,
+    'cat-developer-utilities': 29,
+    'cat-generators': 23,
   };
 
   const categoriesProgress: CategoryProgressItem[] = getCategories().map((cat) => {

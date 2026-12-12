@@ -183,6 +183,92 @@ export const StrongToolVisual: React.FC<StrongToolVisualProps> = ({ toolId }) =>
     );
   }
 
+  if (toolId === 'remove-duplicate-lines') {
+    return (
+      <div
+        className="w-full h-24 rounded-lg border px-4 flex items-center justify-center gap-3 overflow-hidden"
+        style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}
+        aria-hidden="true"
+      >
+        <div className="space-y-1.5" dir="ltr">
+          {['apple', 'banana', 'apple'].map((word, i) => (
+            <div
+              key={i}
+              className="tv-mono text-[11px] px-2 py-0.5 rounded border"
+              style={{
+                backgroundColor: 'var(--tv-surface)',
+                borderColor: 'var(--tv-hairline-strong)',
+                color: i === 2 ? 'var(--tv-ink-muted)' : 'var(--tv-ink)',
+                textDecoration: i === 2 ? 'line-through' : 'none',
+                opacity: i === 2 ? 0.55 : 1,
+              }}
+            >
+              {word}
+            </div>
+          ))}
+        </div>
+        <span className="tv-mono text-xs font-bold" style={{ color: 'var(--tv-ink-muted)' }}>→</span>
+        <div className="space-y-1.5" dir="ltr">
+          {['apple', 'banana'].map((word) => (
+            <div
+              key={word}
+              className="tv-mono text-[11px] px-2 py-0.5 rounded border font-bold"
+              style={{
+                backgroundColor: 'var(--tv-primary)',
+                borderColor: 'var(--tv-primary)',
+                color: 'var(--tv-primary-contrast)',
+              }}
+            >
+              {word}
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (toolId === 'password-generator') {
+    return (
+      <div
+        className="w-full h-24 rounded-lg border px-4 flex items-center justify-center gap-3 overflow-hidden"
+        style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}
+        aria-hidden="true"
+      >
+        <div
+          className="rounded-md border px-3 py-2.5 flex items-center gap-2"
+          style={{ backgroundColor: 'var(--tv-surface)', borderColor: 'var(--tv-hairline-strong)' }}
+          dir="ltr"
+        >
+          <span className="tv-mono text-sm tracking-[0.2em]" style={{ color: 'var(--tv-ink)' }}>
+            ••••••••
+          </span>
+          <span
+            className="tv-mono text-[10px] font-bold px-1.5 py-0.5 rounded"
+            style={{ backgroundColor: 'var(--tv-primary)', color: 'var(--tv-primary-contrast)' }}
+          >
+            A a 1 !
+          </span>
+        </div>
+      </div>
+    );
+  }
+
+  if (toolId === 'bold-text-generator') {
+    return (
+      <div
+        className="w-full h-24 rounded-lg border px-4 flex items-center justify-center gap-3 overflow-hidden"
+        style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}
+        aria-hidden="true"
+      >
+        <span className="text-lg" style={{ color: 'var(--tv-ink-muted)' }} dir="ltr">Hello</span>
+        <span className="tv-mono text-xs font-bold" style={{ color: 'var(--tv-ink-muted)' }}>→</span>
+        <span className="text-lg font-bold" style={{ color: 'var(--tv-primary-ink)' }} dir="ltr">
+          {'\u{1D407}\u{1D41E}\u{1D425}\u{1D425}\u{1D428}'}
+        </span>
+      </div>
+    );
+  }
+
   // calculator
   return (
     <div

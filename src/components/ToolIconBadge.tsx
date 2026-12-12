@@ -36,6 +36,7 @@ import {
   Scaling,
   Scissors,
   SlidersHorizontal,
+  Sparkles,
   Sun,
   Thermometer,
   Type,
@@ -1223,6 +1224,9 @@ const CATEGORY_VISUAL_MAP: Record<ToolFilterGroup, { tone: PastelPalette; Icon: 
   'unit-conversion-power-density': { tone: PASTEL_TONES.ochre, Icon: Zap },
   'unit-conversion-cooking-volume': { tone: PASTEL_TONES.teal, Icon: Scale },
   'calculator-math': { tone: PASTEL_TONES.indigo, Icon: Calculator },
+  'text-utilities': { tone: PASTEL_TONES.plum, Icon: Type },
+  'developer-utilities': { tone: PASTEL_TONES.cobalt, Icon: Braces },
+  'generators': { tone: PASTEL_TONES.amber, Icon: Sparkles },
 };
 
 export const CategoryDefiningVisual: React.FC<{ categoryId: ToolFilterGroup }> = ({ categoryId }) => {
@@ -1896,6 +1900,36 @@ export const CATEGORY_CARD_THEMES: Record<ToolFilterGroup, CategoryCardTheme> = 
     cardHoverBorder: '#4338CA',
     cardHoverShadow: 'rgba(79,70,229,0.18)',
     accentBand: '#4F46E5',
+  },
+  'text-utilities': {
+    primary: '#7C3AED',
+    badgeBg: '#EDE9FE',
+    badgeInk: '#5B21B6',
+    badgeBorder: 'rgba(124,58,237,0.28)',
+    cardBorder: 'rgba(124,58,237,0.22)',
+    cardHoverBorder: '#6D28D9',
+    cardHoverShadow: 'rgba(124,58,237,0.18)',
+    accentBand: '#7C3AED',
+  },
+  'developer-utilities': {
+    primary: '#0369A1',
+    badgeBg: '#E0F2FE',
+    badgeInk: '#075985',
+    badgeBorder: 'rgba(3,105,161,0.28)',
+    cardBorder: 'rgba(3,105,161,0.22)',
+    cardHoverBorder: '#0284C7',
+    cardHoverShadow: 'rgba(3,105,161,0.18)',
+    accentBand: '#0369A1',
+  },
+  'generators': {
+    primary: '#B45309',
+    badgeBg: '#FEF3C7',
+    badgeInk: '#92400E',
+    badgeBorder: 'rgba(180,83,9,0.28)',
+    cardBorder: 'rgba(180,83,9,0.22)',
+    cardHoverBorder: '#D97706',
+    cardHoverShadow: 'rgba(180,83,9,0.18)',
+    accentBand: '#B45309',
   },
 };
 

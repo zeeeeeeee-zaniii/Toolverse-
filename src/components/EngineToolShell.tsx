@@ -2150,6 +2150,21 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                 <label className="block text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
                   {loc(field.label, lang)}
                 </label>
+                {field.kind === 'textarea' ? (
+                  <textarea
+                    rows={6}
+                    value={genericFields[field.name] ?? ''}
+                    onChange={(e) =>
+                      setGenericFields((prev) => ({ ...prev, [field.name]: e.target.value }))
+                    }
+                    className="tv-control w-full min-h-[44px] px-3.5 py-2.5 border text-sm bg-transparent"
+                    style={{
+                      backgroundColor: 'var(--tv-ground)',
+                      borderColor: 'var(--tv-hairline-strong)',
+                      color: 'var(--tv-ink)',
+                    }}
+                  />
+                ) : (
                 <input
                   type={field.kind === 'number' ? 'number' : 'text'}
                   value={genericFields[field.name] ?? ''}
@@ -2163,6 +2178,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                     color: 'var(--tv-ink)',
                   }}
                 />
+                )}
               </div>
             ))}
           </div>
@@ -2175,7 +2191,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                       <p className="tv-smallcaps text-xs m-0" style={{ color: 'var(--tv-gold-ink)' }}>
                         {lang === 'ur' ? 'نتیجہ' : 'Result'}
                       </p>
-                      <div className="tv-mono text-xl sm:text-3xl font-bold break-words" style={{ color: 'var(--tv-ink)' }} dir="ltr">
+                      <div className="tv-mono text-xl sm:text-3xl font-bold break-words whitespace-pre-wrap" style={{ color: 'var(--tv-ink)' }} dir="ltr">
                         {genericOutput.formattedResult}
                       </div>
                       {genericOutput.detailText ? (

@@ -157,7 +157,7 @@ export const tv = {
 
 export interface SchemaFieldDescriptor {
   name: string;
-  kind: 'number' | 'unit-select' | 'text';
+  kind: 'number' | 'unit-select' | 'text' | 'textarea';
   label: LocalizedText;
   defaultValue: string | number;
   unitTableId?: string;
