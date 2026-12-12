@@ -103,3 +103,4 @@
 - **Engine Step 86 (`75` Mega File Tools Only):** shared pure-function specs (`src/tools/mega-depth/specs2.ts`) imported by existing mega categories, CompressionStream for gzip, no new dependency (`4,721` total live tools, `30` locales).
 - **Engine Step 87 (`79` Mega File Tools Only):** shared pure-function specs (`src/tools/mega-depth/specs3.ts`) imported by existing mega categories, WebCrypto/CompressionStream/existing pdf.js+jsPDF, no new dependency (`4,800` total live tools, `30` locales).
 - **Engine Step 88 (`43` Mega File Tools Only):** shared pure-function specs (`src/tools/mega-depth/specs4.ts`) imported by existing mega categories, existing pdf.js/jsPDF/js-yaml/smol-toml, no new dependency (`4,843` total live tools, `30` locales).
+- **Engine Step 89 (`54` Research Browser Tools):** shared specs (`src/tools/mega-depth/specs5.ts`), qrcode/jsqr/lamejs dynamic-import lazy chunks only (`4,897` total live tools, `30` locales).

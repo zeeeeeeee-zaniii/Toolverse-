@@ -4,6 +4,7 @@ import { specsBatch3 } from './batch3.ts';
 import { specsBatch4 } from './batch4.ts';
 import { letterMega } from '../mega-depth/specs.ts';
 import { textMega3 } from '../mega-depth/specs3.ts';
+import { textResearch } from '../mega-depth/specs5.ts';
 
 // Auto-discovered by src/tools/registry.ts (Vite glob) and src/server/toolDiscovery.ts
 // Step 63 — Mega tools first (owner direction, 2026-12-12): tools people must visit the
@@ -641,5 +642,5 @@ const specs: TextToolSpec[] = [
   },
 ];
 
-export const tools = [...specs, ...specsBatch2, ...specsBatch3, ...specsBatch4, ...letterMega, ...textMega3].map((spec) => createTextTool(spec));
+export const tools = [...specs, ...specsBatch2, ...specsBatch3, ...specsBatch4, ...letterMega, ...textMega3, ...textResearch].map((spec) => createTextTool(spec));
 export default tools;

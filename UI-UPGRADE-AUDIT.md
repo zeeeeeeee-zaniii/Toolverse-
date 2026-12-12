@@ -463,3 +463,6 @@ Existing theme/classes/shells preserved; tools sit in existing developer/file/au
 
 ## §71 — Engine Step 88: 43 Mega File Tools Only (DEC-106)
 Existing theme/classes/shells preserved; tools sit in existing developer/file/everyday-education/design homepage sections (mega-first unchanged); same cards/icons/tokens. No UI/UX design change. Gate 79/80 carried, leak 0.
+
+## §72 — Engine Step 89: 54 Research High-Demand Browser Tools (DEC-107)
+- No UI/UX design change: existing standard-io/generic-file/image-file/pdf-file shells, classes, icons and card tokens reused; homepage mega-first order unchanged. Gate 79/80 carried from identical template pattern, no live browser visual check.
