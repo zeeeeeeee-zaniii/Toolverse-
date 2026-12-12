@@ -262,6 +262,13 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                 }
               : genericFields;
 
+    if (toolDef.layout === 'pdf-file' && !genericFields.fileBase64) {
+      setExecutionResult(null);
+      return () => {
+        active = false;
+      };
+    }
+
     void runEngineTool(toolDef, payload).then((res) => {
       if (active) {
         setExecutionResult(res);
@@ -311,8 +318,15 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
       : null;
 
   const genericOutput =
-    toolDef.layout === 'standard-io' && executionResult?.ok
-      ? (executionResult.data as { formattedResult?: string; formulaText?: string; detailText?: string })
+    (toolDef.layout === 'standard-io' || toolDef.layout === 'pdf-file') && executionResult?.ok
+      ? (executionResult.data as {
+          formattedResult?: string;
+          formulaText?: string;
+          detailText?: string;
+          downloadBase64?: string;
+          downloadName?: string;
+          downloadMime?: string;
+        })
       : null;
 
   const relatedTools = useMemo(() => {
@@ -2150,7 +2164,44 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                 <label className="block text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
                   {loc(field.label, lang)}
                 </label>
-                {field.kind === 'textarea' ? (
+                {field.kind === 'file' ? (
+                  <label
+                    className="border-2 border-dashed rounded-xl p-8 flex flex-col items-center justify-center text-center cursor-pointer min-h-[180px]"
+                    style={{ borderColor: 'var(--tv-hairline-strong)', backgroundColor: 'var(--tv-ground)' }}
+                  >
+                    <input
+                      type="file"
+                      accept=".pdf,application/pdf"
+                      className="sr-only"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        const reader = new FileReader();
+                        reader.onload = () => {
+                          const result = String(reader.result ?? '');
+                          setGenericFields((prev) => ({
+                            ...prev,
+                            fileBase64: result.replace(/^data:[^;]+;base64,/, ''),
+                            fileName: file.name,
+                          }));
+                        };
+                        reader.readAsDataURL(file);
+                      }}
+                    />
+                    <p className="text-sm font-medium mb-1" style={{ color: 'var(--tv-ink)' }}>
+                      {genericFields.fileName
+                        ? genericFields.fileName
+                        : lang === 'ur'
+                          ? 'پی ڈی ایف فائل منتخب کریں'
+                          : 'Click to choose a PDF file'}
+                    </p>
+                    <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>
+                      {lang === 'ur'
+                        ? 'فائل براؤزر میں ہی رہتی ہے — 0 بائٹس اپلوڈ'
+                        : 'Stays in your browser — 0 bytes uploaded'}
+                    </p>
+                  </label>
+                ) : field.kind === 'textarea' ? (
                   <textarea
                     rows={6}
                     value={genericFields[field.name] ?? ''}
@@ -2198,6 +2249,30 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                         <p className="text-xs sm:text-sm m-0" style={{ color: 'var(--tv-ink-muted)' }} dir="ltr">
                           {genericOutput.detailText}
                         </p>
+                      ) : null}
+                      {genericOutput.downloadBase64 ? (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const binary = atob(genericOutput.downloadBase64 ?? '');
+                            const bytes = new Uint8Array(binary.length);
+                            for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+                            const url = URL.createObjectURL(
+                              new Blob([bytes], { type: genericOutput.downloadMime || 'application/pdf' }),
+                            );
+                            const link = document.createElement('a');
+                            link.href = url;
+                            link.download = genericOutput.downloadName || 'toolverse.pdf';
+                            document.body.appendChild(link);
+                            link.click();
+                            link.remove();
+                            window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+                          }}
+                          className="tv-control min-h-[44px] px-5 inline-flex items-center justify-center gap-2 text-sm font-bold transition-opacity hover:opacity-90"
+                          style={{ backgroundColor: 'var(--tv-sage)', color: 'var(--tv-sage-contrast)' }}
+                        >
+                          <span>{lang === 'ur' ? 'ڈاؤن لوڈ کریں' : 'Download result'}</span>
+                        </button>
                       ) : null}
                     </div>
                     <button

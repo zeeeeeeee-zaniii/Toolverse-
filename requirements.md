@@ -1013,3 +1013,8 @@ ToolVerse helps visitors find the right browser utility for their task quickly, 
 1. **Reuse Policy:** Existing engine/`standard-io` shell/classes and mega template only; three new categories wired into bench/homepage mega-first order/header/icons/admin with existing tokens; no UI/UX/theme/locale change; prior tools, languages, search and `0 B` privacy preserved.
 2. **Tools (75):** Electrical 25 (energy/breaker/load/generator/UPS/battery/solar/inverter/transformer/motor/resistor code/LED/PCB/antenna/dBm/impedance/resonance/RC filter; safety disclaimer). Cooking 25 (baker %/pizza dough/hydration/coffee/brine/turkey/egg/pasta/rice/syrup/tempering/jam/fermentation/yeast/oven temp/cups-to-grams pins). Sports 25 (rowing/golf/cricket/football/ERA/Elo/marathon/triathlon/MET calories/Wilks/Sinclair/FTP/TSS/CTL/ATL/CSS/VDOT/climbing/surfboard). Exact CSV slugs, EN+UR, Roman Urdu search.
 3. **Scale:** Tracker `3,743 + 75 = 3,818` (`17` core + `3,801` engine, 75 engine categories). Education generator/finder, tax-slab, file/server tools deferred, not faked.
+
+## §79 — Engine Step 69: Real PDF Suite (DEC-087)
+1. **Core fix:** PDF Merger/Splitter/PDF-to-Image real (actual pages, pdf.js rendering); no count inflation.
+2. **Tools:** 19 exact-CSV PDF tools (compressor honest sizes, rotator, watermark, unlocker owner-restrictions only, page deleter/extractor/reorderer, signature typed-visual, form filler, highlighter, annotator, metadata editor/viewer, page numbers, header, footer, size checker, page counter, PDF to ZIP). Locker/redactor/grayscale skipped, not faked.
+3. **Scale:** Tracker `3,818 + 19 = 3,837` (`17` core + `3,820` engine, 76 engine categories). Browser-only, 0 bytes uploaded, 30 MB limit.

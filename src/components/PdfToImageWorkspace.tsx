@@ -34,49 +34,79 @@ export const PdfToImageWorkspace: React.FC<PdfToImageWorkspaceProps> = ({
   const [fileName, setFileName] = useState<string>('');
   const [converting, setConverting] = useState<boolean>(false);
   const [imageResultUrl, setImageResultUrl] = useState<string | null>(null);
+  const [fileBytes, setFileBytes] = useState<Uint8Array | null>(null);
+  const [pageCount, setPageCount] = useState<number>(0);
+  const [error, setError] = useState<string>('');
+  const [isZip, setIsZip] = useState<boolean>(false);
 
   const toolTitle = loc(tool.title, lang) || (lang === 'ur' ? 'پی ڈی ایف سے تصویر کنورٹر' : 'Browser PDF to Image Converter');
   const toolSummary = loc(tool.summary, lang) || 'Convert PDF pages into high-resolution PNG or JPG images locally in your browser.';
 
-  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    setFileName(file.name);
+    setError('');
     setImageResultUrl(null);
+    try {
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      const doc = await (await import('../lib/pdfTools')).loadPdf(bytes);
+      setFileBytes(bytes);
+      setPageCount(doc.getPageCount());
+      setFileName(file.name);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not open this PDF.');
+    }
   };
 
-  const handleConvert = () => {
-    if (!fileName) return;
+  const handleConvert = async () => {
+    if (!fileBytes) return;
     setConverting(true);
-    window.setTimeout(() => {
-      // Render a clean local representation canvas as preview
-      const canvas = document.createElement('canvas');
-      canvas.width = 800;
-      canvas.height = 1100;
-      const ctx = canvas.getContext('2d');
-      if (ctx) {
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, 800, 1100);
-        ctx.fillStyle = '#111827';
-        ctx.font = 'bold 24px sans-serif';
-        ctx.fillText(`PDF Page Render: ${fileName}`, 60, 80);
-        ctx.font = '16px sans-serif';
-        ctx.fillStyle = '#4b5563';
-        ctx.fillText('Converted 100% locally in browser memory (0 bytes uploaded).', 60, 130);
-        ctx.strokeStyle = '#e5e7eb';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(40, 40, 720, 1020);
+    setError('');
+    try {
+      const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs');
+      if (!pdfjs.GlobalWorkerOptions.workerSrc) {
+        const worker = await import('pdfjs-dist/build/pdf.worker.min.mjs?url');
+        pdfjs.GlobalWorkerOptions.workerSrc = worker.default;
       }
-      setImageResultUrl(canvas.toDataURL('image/png'));
+      const pdf = await pdfjs.getDocument({ data: fileBytes.slice() }).promise;
+      const images: Array<{ name: string; bytes: Uint8Array }> = [];
+      let firstUrl = '';
+      for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+        const page = await pdf.getPage(pageNumber);
+        const viewport = page.getViewport({ scale: 2 });
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.ceil(viewport.width);
+        canvas.height = Math.ceil(viewport.height);
+        const ctx = canvas.getContext('2d');
+        if (!ctx) throw new Error('Canvas is not available in this browser.');
+        await page.render({ canvas, canvasContext: ctx, viewport }).promise;
+        const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
+        if (!blob) throw new Error('Could not create the PNG image.');
+        const bytes = new Uint8Array(await blob.arrayBuffer());
+        images.push({ name: `page-${pageNumber}.png`, bytes });
+        if (pageNumber === 1) firstUrl = URL.createObjectURL(blob);
+      }
+      if (images.length > 1) {
+        const zip = (await import('../lib/pdfTools')).zipStore(images);
+        setIsZip(true);
+        setImageResultUrl(URL.createObjectURL(new Blob([zip as BlobPart], { type: 'application/zip' })));
+        void firstUrl;
+      } else {
+        setIsZip(false);
+        setImageResultUrl(firstUrl);
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not render this PDF.');
+    } finally {
       setConverting(false);
-    }, 600);
+    }
   };
 
   const handleDownload = () => {
     if (!imageResultUrl) return;
     const link = document.createElement('a');
     link.href = imageResultUrl;
-    link.download = `page-${fileName.replace(/\.[^/.]+$/, '')}.png`;
+    link.download = isZip ? `pages-${fileName.replace(/\.[^/.]+$/, '')}.zip` : `page-${fileName.replace(/\.[^/.]+$/, '')}.png`;
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -175,9 +205,13 @@ export const PdfToImageWorkspace: React.FC<PdfToImageWorkspaceProps> = ({
               </div>
             ) : imageResultUrl ? (
               <div className="space-y-3 w-full">
-                <div className="max-h-[180px] overflow-hidden rounded border inline-block" style={{ borderColor: 'var(--tv-hairline)' }}>
-                  <img src={imageResultUrl} alt="PDF page preview" className="max-h-[160px] object-contain mx-auto" />
-                </div>
+                {!isZip ? (
+                  <div className="max-h-[180px] overflow-hidden rounded border inline-block" style={{ borderColor: 'var(--tv-hairline)' }}>
+                    <img src={imageResultUrl} alt="PDF page preview" className="max-h-[160px] object-contain mx-auto" />
+                  </div>
+                ) : (
+                  <p className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{pageCount} pages rendered as PNG images</p>
+                )}
                 <button
                   type="button"
                   onClick={handleDownload}
@@ -185,12 +219,13 @@ export const PdfToImageWorkspace: React.FC<PdfToImageWorkspaceProps> = ({
                   style={{ backgroundColor: 'var(--tv-sage)', color: 'var(--tv-sage-contrast)' }}
                 >
                   <Download className="w-4 h-4" />
-                  <span>{lang === 'ur' ? 'تصویر ڈاؤن لوڈ کریں (PNG)' : 'Download Image (PNG)'}</span>
+                  <span>{isZip ? 'Download ZIP of PNG pages' : lang === 'ur' ? 'تصویر ڈاؤن لوڈ کریں (PNG)' : 'Download Image (PNG)'}</span>
                 </button>
               </div>
             ) : (
               <div className="space-y-2">
-                <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>{!fileName ? (lang === 'ur' ? 'کنورٹ کرنے کے لیے پی ڈی ایف منتخب کریں' : 'Select a PDF to convert') : 'Ready to convert'}</p>
+                {error ? <p className="text-xs" style={{ color: 'var(--tv-alarm)' }}>{error}</p> : null}
+                <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>{!fileName ? (lang === 'ur' ? 'کنورٹ کرنے کے لیے پی ڈی ایف منتخب کریں' : 'Select a PDF to convert') : `Ready — ${pageCount} page(s) will render as PNG`}</p>
                 {fileName && (
                   <button
                     type="button"

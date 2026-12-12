@@ -1,6 +1,6 @@
 import type { Lang, LocalizedText, ToolFilterGroup } from '../data/benchData.ts';
 
-export type ToolLayoutKind = 'unit-converter' | 'color-converter' | 'format-converter' | 'standard-io';
+export type ToolLayoutKind = 'unit-converter' | 'color-converter' | 'format-converter' | 'standard-io' | 'pdf-file';
 
 export type ValidationSuccess<T> = {
   success: true;
@@ -157,7 +157,7 @@ export const tv = {
 
 export interface SchemaFieldDescriptor {
   name: string;
-  kind: 'number' | 'unit-select' | 'text' | 'textarea';
+  kind: 'number' | 'unit-select' | 'text' | 'textarea' | 'file';
   label: LocalizedText;
   defaultValue: string | number;
   unitTableId?: string;

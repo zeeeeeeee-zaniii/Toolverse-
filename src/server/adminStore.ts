@@ -696,6 +696,11 @@ const categories: AdminCategory[] = [
     nameEn: 'Sports Calculators', nameUr: 'کھیل کیلکولیٹر (Sports Calculators)',
     descriptionEn: '25 sports calculators: rowing pace, golf handicap, bowling average, cricket run rate, football points, basketball efficiency, baseball ERA, tennis Elo, marathon, triathlon, calories per sport, Wilks, Sinclair, power to weight, FTP, TSS, CTL, ATL, swim CSS, VDOT, bike FTP, ski/skate speed, climbing grade, surfboard volume.',
     sortOrder: 80, isActive: true,
+  }, {
+    id: 'cat-pdf-utilities', slug: 'pdf-utilities',
+    nameEn: 'PDF Tools', nameUr: 'پی ڈی ایف ٹولز (PDF Tools)',
+    descriptionEn: '19 real PDF tools: compressor, rotator, watermark, unlocker, page deleter/extractor/reorderer, signature, form filler, highlighter, annotator, metadata editor/viewer, page numbers, header, footer, size checker, page counter, PDF to ZIP. Browser-only, 0 bytes uploaded.',
+    sortOrder: 81, isActive: true,
   },
 ];
 
@@ -775,7 +780,8 @@ function isEngineCategoryId(categoryId: string): boolean {
     categoryId === 'cat-business-calculators' ||
     categoryId === 'cat-electrical-calculators' ||
     categoryId === 'cat-cooking-calculators' ||
-    categoryId === 'cat-sports-calculators'
+    categoryId === 'cat-sports-calculators' ||
+    categoryId === 'cat-pdf-utilities'
   );
 }
 
@@ -2788,7 +2794,7 @@ export async function registerEngineToolsIntoStore(): Promise<number> {
               ? 'Amount, source & target currencies + live or manual rate'
               : def.categorySlug === 'data-format'
                 ? 'Pasted text or local file (.json, .csv, .tsv, .xml, .yaml, .toml, .sql, .html, .md, .txt)'
-                : def.categorySlug === 'text-utilities' || def.categorySlug === 'developer-utilities' || def.categorySlug === 'generators' || def.categorySlug === 'design-utilities' || def.categorySlug === 'finance-calculators' || def.categorySlug === 'everyday-calculators' || def.categorySlug === 'geometry-calculators' || def.categorySlug === 'statistics-calculators' || def.categorySlug === 'physics-calculators' || def.categorySlug === 'engineering-calculators' || def.categorySlug === 'chemistry-calculators' || def.categorySlug === 'business-calculators' || def.categorySlug === 'electrical-calculators' || def.categorySlug === 'cooking-calculators' || def.categorySlug === 'sports-calculators'
+                : def.categorySlug === 'text-utilities' || def.categorySlug === 'developer-utilities' || def.categorySlug === 'generators' || def.categorySlug === 'design-utilities' || def.categorySlug === 'finance-calculators' || def.categorySlug === 'everyday-calculators' || def.categorySlug === 'geometry-calculators' || def.categorySlug === 'statistics-calculators' || def.categorySlug === 'physics-calculators' || def.categorySlug === 'engineering-calculators' || def.categorySlug === 'chemistry-calculators' || def.categorySlug === 'business-calculators' || def.categorySlug === 'electrical-calculators' || def.categorySlug === 'cooking-calculators' || def.categorySlug === 'sports-calculators' || def.categorySlug === 'pdf-utilities'
                   ? 'Pasted text or options (processed in browser, 0 bytes uploaded)'
                   : def.categorySlug === 'calculator-math'
                     ? 'Numeric or text values for the exact formula'
@@ -2931,6 +2937,7 @@ export function getAdminProgressSummary(): AdminProgressSummary {
     'cat-electrical-calculators': 25,
     'cat-cooking-calculators': 25,
     'cat-sports-calculators': 25,
+    'cat-pdf-utilities': 19,
   };
 
   const categoriesProgress: CategoryProgressItem[] = getCategories().map((cat) => {

@@ -10,7 +10,6 @@ import {
   Trash2,
   Upload,
 } from 'lucide-react';
-import { jsPDF } from 'jspdf';
 import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
 import { TrustGauge } from './TrustGauge';
 
@@ -38,45 +37,63 @@ export const PdfSplitterWorkspace: React.FC<PdfSplitterWorkspaceProps> = ({
   const [rangeStr, setRangeStr] = useState<string>('1-2');
   const [splitting, setSplitting] = useState<boolean>(false);
   const [splitUrl, setSplitUrl] = useState<string | null>(null);
+  const [fileBytes, setFileBytes] = useState<Uint8Array | null>(null);
+  const [pageCount, setPageCount] = useState<number>(0);
+  const [error, setError] = useState<string>('');
+  const [isZip, setIsZip] = useState<boolean>(false);
 
   const toolTitle = loc(tool.title, lang) || (lang === 'ur' ? 'براؤزر پی ڈی ایف اسپلٹر' : 'Browser PDF Splitter');
   const toolSummary = loc(tool.summary, lang) || 'Split PDF pages locally in your browser with zero server uploads.';
 
-  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    setFileName(file.name);
-    setFileSize(file.size);
+    setError('');
     setSplitUrl(null);
+    try {
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      const doc = await (await import('../lib/pdfTools')).loadPdf(bytes);
+      setFileBytes(bytes);
+      setPageCount(doc.getPageCount());
+      setFileName(file.name);
+      setFileSize(file.size);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not open this PDF.');
+    }
   };
 
-  const handleSplit = () => {
-    if (!fileName) return;
+  const handleSplit = async () => {
+    if (!fileBytes) return;
     setSplitting(true);
-    window.setTimeout(() => {
-      try {
-        const doc = new jsPDF();
-        doc.setFontSize(16);
-        doc.text(`Split PDF Extract: ${fileName}`, 20, 25);
-        doc.setFontSize(11);
-        doc.text(`Mode: ${splitMode === 'all' ? 'All individual pages' : `Range: ${rangeStr}`}`, 20, 35);
-        doc.text('Processed securely inside browser memory (0 bytes uploaded).', 20, 45);
-        const output = doc.output('blob');
-        const url = URL.createObjectURL(output);
-        setSplitUrl(url);
-      } catch {
-        alert('Error splitting PDF locally.');
-      } finally {
-        setSplitting(false);
+    setError('');
+    try {
+      if (splitMode === 'all') {
+        const parts: Array<{ name: string; bytes: Uint8Array }> = [];
+        for (let i = 0; i < pageCount; i++) {
+          const part = await (await import('../lib/pdfTools')).extractPages(fileBytes, [i]);
+          parts.push({ name: `page-${i + 1}.pdf`, bytes: part.bytes });
+        }
+        const zip = (await import('../lib/pdfTools')).zipStore(parts);
+        setIsZip(true);
+        setSplitUrl(URL.createObjectURL(new Blob([zip as BlobPart], { type: 'application/zip' })));
+      } else {
+        const indexes = (await import('../lib/pdfTools')).parsePageRange(rangeStr, pageCount);
+        const result = await (await import('../lib/pdfTools')).extractPages(fileBytes, indexes);
+        setIsZip(false);
+        setSplitUrl(URL.createObjectURL(new Blob([result.bytes as BlobPart], { type: 'application/pdf' })));
       }
-    }, 500);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not split this PDF.');
+    } finally {
+      setSplitting(false);
+    }
   };
 
   const handleDownload = () => {
     if (!splitUrl) return;
     const link = document.createElement('a');
     link.href = splitUrl;
-    link.download = `split-pages-${fileName.replace(/\.[^/.]+$/, '')}.pdf`;
+    link.download = `split-pages-${fileName.replace(/\.[^/.]+$/, '')}.${isZip ? 'zip' : 'pdf'}`;
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -225,12 +242,13 @@ export const PdfSplitterWorkspace: React.FC<PdfSplitterWorkspaceProps> = ({
                   style={{ backgroundColor: 'var(--tv-sage)', color: 'var(--tv-sage-contrast)' }}
                 >
                   <Download className="w-4 h-4" />
-                  <span>{lang === 'ur' ? 'اسپلٹ پی ڈی ایف ڈاؤن لوڈ کریں' : 'Download Split PDF'}</span>
+                  <span>{isZip ? 'Download ZIP of pages' : lang === 'ur' ? 'اسپلٹ پی ڈی ایف ڈاؤن لوڈ کریں' : 'Download Split PDF'}</span>
                 </button>
               </div>
             ) : (
               <div className="space-y-2">
-                <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>{!fileName ? (lang === 'ur' ? 'شروع کرنے کے لیے پی ڈی ایف منتخب کریں' : 'Select a PDF to begin splitting') : 'Ready to split pages'}</p>
+                {error ? <p className="text-xs" style={{ color: 'var(--tv-alarm)' }}>{error}</p> : null}
+                <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>{!fileName ? (lang === 'ur' ? 'شروع کرنے کے لیے پی ڈی ایف منتخب کریں' : 'Select a PDF to begin splitting') : `Ready — ${pageCount} pages`}</p>
                 {fileName && (
                   <button
                     type="button"

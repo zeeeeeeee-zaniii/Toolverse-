@@ -12,7 +12,6 @@ import {
   Upload,
   X,
 } from 'lucide-react';
-import { jsPDF } from 'jspdf';
 import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
 import { TrustGauge } from './TrustGauge';
 
@@ -34,7 +33,9 @@ export const PdfMergerWorkspace: React.FC<PdfMergerWorkspaceProps> = ({
   onToggleSave,
 }) => {
   const t = UI_COPY[lang];
-  const [files, setFiles] = useState<Array<{ name: string; size: number; content: string }>>([]);
+  const [files, setFiles] = useState<Array<{ name: string; size: number; bytes: Uint8Array }>>([]);
+  const [mergedPages, setMergedPages] = useState<number>(0);
+  const [error, setError] = useState<string>('');
   const [merging, setMerging] = useState<boolean>(false);
   const [progress, setProgress] = useState<number>(0);
   const [mergedUrl, setMergedUrl] = useState<string | null>(null);
@@ -43,25 +44,16 @@ export const PdfMergerWorkspace: React.FC<PdfMergerWorkspaceProps> = ({
   const toolTitle = loc(tool.title, lang) || (lang === 'ur' ? 'پی ڈی ایف مرجر (ضم کرنے والا)' : 'Browser PDF Merger');
   const toolSummary = loc(tool.summary, lang) || 'Combine multiple PDF or document files into a single merged PDF locally with zero uploads.';
 
-  const handleFilesSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFilesSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const selected = e.target.files;
     if (!selected || selected.length === 0) return;
-
-    const newFiles: Array<{ name: string; size: number; content: string }> = [];
-    Array.from(selected).forEach((file) => {
-      const reader = new FileReader();
-      reader.onload = (evt) => {
-        newFiles.push({
-          name: file.name,
-          size: file.size,
-          content: (evt.target?.result as string) || `Document: ${file.name}`,
-        });
-        if (newFiles.length === selected.length) {
-          setFiles((prev) => [...prev, ...newFiles]);
-        }
-      };
-      reader.readAsDataURL(file);
-    });
+    setError('');
+    const newFiles: Array<{ name: string; size: number; bytes: Uint8Array }> = [];
+    for (const file of Array.from(selected)) {
+      newFiles.push({ name: file.name, size: file.size, bytes: new Uint8Array(await file.arrayBuffer()) });
+    }
+    setFiles((prev) => [...prev, ...newFiles]);
+    setMergedUrl(null);
   };
 
   const handleRemoveFile = (index: number) => {
@@ -75,49 +67,24 @@ export const PdfMergerWorkspace: React.FC<PdfMergerWorkspaceProps> = ({
     setProgress(0);
   };
 
-  const handleStartMerge = () => {
+  const handleStartMerge = async () => {
     if (files.length === 0) return;
     setMerging(true);
-    setProgress(10);
+    setProgress(30);
+    setError('');
     cancelRef.current = false;
-
-    const timer1 = window.setTimeout(() => {
-      if (cancelRef.current) {
-        setMerging(false);
-        return;
-      }
-      setProgress(50);
-      const timer2 = window.setTimeout(() => {
-        if (cancelRef.current) {
-          setMerging(false);
-          return;
-        }
-        setProgress(90);
-
-        try {
-          const doc = new jsPDF();
-          files.forEach((f, idx) => {
-            if (idx > 0) doc.addPage();
-            doc.setFontSize(16);
-            doc.text(`Merged Document Part ${idx + 1}: ${f.name}`, 20, 25);
-            doc.setFontSize(11);
-            doc.text(`Local File Size: ${(f.size / 1024).toFixed(1)} KB`, 20, 35);
-            doc.text(`Processed securely in browser memory (0 bytes uploaded).`, 20, 45);
-          });
-          const output = doc.output('blob');
-          const url = URL.createObjectURL(output);
-          setMergedUrl(url);
-          setProgress(100);
-        } catch {
-          alert('Error generating merged PDF locally.');
-        } finally {
-          setMerging(false);
-        }
-      }, 500);
-      return () => clearTimeout(timer2);
-    }, 400);
-
-    return () => clearTimeout(timer1);
+    try {
+      const result = await (await import('../lib/pdfTools')).mergePdfs(files.map((f) => f.bytes));
+      if (cancelRef.current) return;
+      setProgress(90);
+      setMergedPages(result.pages);
+      setMergedUrl(URL.createObjectURL(new Blob([result.bytes as BlobPart], { type: 'application/pdf' })));
+      setProgress(100);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not merge these PDFs.');
+    } finally {
+      setMerging(false);
+    }
   };
 
   const handleCancelMerge = () => {
@@ -209,12 +176,12 @@ export const PdfMergerWorkspace: React.FC<PdfMergerWorkspaceProps> = ({
           </div>
 
           <label className="border-2 border-dashed rounded-xl p-8 flex flex-col items-center justify-center text-center cursor-pointer min-h-[220px]" style={{ borderColor: 'var(--tv-hairline-strong)', backgroundColor: 'var(--tv-ground)' }}>
-            <input type="file" multiple accept=".pdf,.txt,.doc,.docx" onChange={handleFilesSelect} className="sr-only" />
+            <input type="file" multiple accept=".pdf,application/pdf" onChange={handleFilesSelect} className="sr-only" />
             <div className="w-12 h-12 rounded-full flex items-center justify-center mb-3" style={{ backgroundColor: 'var(--tv-surface-lift)', color: 'var(--tv-gold-ink)' }}>
               <Upload className="w-6 h-6" />
             </div>
             <p className="text-sm font-medium mb-1" style={{ color: 'var(--tv-ink)' }}>{lang === 'ur' ? 'مزید فائلیں شامل کرنے کے لیے کلک کریں' : 'Click to add files to merge'}</p>
-            <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>PDF, TXT, DOC — 100% browser-side</p>
+            <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>PDF — 100% browser-side, 0 bytes uploaded</p>
           </label>
 
           {files.length > 0 && (
@@ -256,7 +223,7 @@ export const PdfMergerWorkspace: React.FC<PdfMergerWorkspaceProps> = ({
               <div className="space-y-3">
                 <Layers className="w-10 h-10 mx-auto" style={{ color: 'var(--tv-sage-ink)' }} />
                 <p className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{lang === 'ur' ? 'مرج شدہ پی ڈی ایف تیار ہے!' : 'Merged PDF is ready!'}</p>
-                <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>Total size: {formatBytes(totalSize)}</p>
+                <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>{mergedPages} pages merged · input {formatBytes(totalSize)}</p>
                 <button
                   type="button"
                   onClick={handleDownload}
@@ -269,6 +236,7 @@ export const PdfMergerWorkspace: React.FC<PdfMergerWorkspaceProps> = ({
               </div>
             ) : (
               <div className="space-y-2">
+                {error ? <p className="text-xs" style={{ color: 'var(--tv-alarm)' }}>{error}</p> : null}
                 <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>{files.length === 0 ? (lang === 'ur' ? 'مرج کے لیے فائلیں منتخب کریں' : 'Select files to begin merging') : `${files.length} files queued (${formatBytes(totalSize)})`}</p>
                 {files.length > 0 && (
                   <button
