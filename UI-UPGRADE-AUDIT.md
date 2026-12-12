@@ -442,3 +442,6 @@ Existing theme/classes/standard-io shell preserved; new Construction/Automotive/
 
 ## §64 — Engine Step 81: 75 Photography/E-commerce/Science Calculators (DEC-099)
 Existing theme/classes/standard-io shell preserved; new Photography/E-commerce/Science sections in mega-first order after Music Calculators; same cards/icons/tokens (existing Sparkles/Coins/FlaskConical). No UI/UX design change. Gate 79/80 carried, leak 0.
+
+## §65 — Engine Step 82: 75 Calculator Depth Tools (DEC-100)
+Existing theme/classes/standard-io shell preserved; tools sit in existing calculator homepage sections (mega-first unchanged); same cards/icons/tokens. No UI/UX design change. Gate 79/80 carried, leak 0.

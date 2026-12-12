@@ -1808,3 +1808,14 @@
 | `ENG-81` Discovery, Spot-Checks, Search & Regressions | PASS | Vite SSR discovery `4,326` engine, unique slugs; `17 + 4,326 = 4,343`; photography 25, e-commerce 25, science 25. CSV parity 75/75 exact slugs (TV-T-7507–7531, TV-T-7435–7459, TV-T-7565–7589). All 75 run via runEngineTool on defaults, networkBytes=0, 0 fails. Spot exact: hyperfocal 24mm f/8 = 2.518226 m, EV f/8 1/125 = 12.965784, volumetric 40×30×20/5000 = 4.8 kg, margin 30%/markup 42.857143%, EOQ 895 units, gas law 1.000626 atm, primer Tm Wallace 60 °C, DNA 250 µg/mL, API gravity 34.970588 °API. Search #1 depth of field/nd filter/golden hour/shipping cost/volumetric weight/profit margin/gas law/primer/dna concentration; regressions alfaz ginti, hex to rgb, password generator, pdf compressor, image cropper, cricket run rate intact. |
 | `G-FE-186` Zero Architecture Leaks | PASS (0 leaks) | Scan new files: 0 nickname-as-owner/PostgreSQL/MongoDB/SQLite/MySQL; "Zainab Fatima" preserved. |
 | `G-FE-163` Typecheck, Build & Lint | PASS | Lint exit 0, build exit 0 (main ~2,379 kB, gzip ~684 kB; no new dependency; pre-existing >500 kB warning only). Live browser DOM/Wi-Fi-off not executed. |
+
+## Phase 96 — Engine Step 82: 75 Calculator Depth Tools (`DEC-100`)
+- Finance 45, geometry 37, everyday/health 37, physics 35, statistics 31, engineering 29, chemistry 28, sports/cooking/business/electrical 27 each; tracker `4,418`, locales `30`, no new dependency (lightweight), design unchanged. Implemented locally; not committed, pushed, or deployed in this run.
+
+### Phase 96 — Gate Checks
+| Gate | Result | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-100`) | PASS | 75 calculator tools (see DEC-100). |
+| `ENG-82` Discovery, Spot-Checks, Search & Regressions | PASS | Vite SSR discovery `4,401` engine, unique slugs; `17 + 4,401 = 4,418`; category counts as above. CSV parity 75/75 exact slugs. All 75 run via runEngineTool on defaults, networkBytes=0, 0 fails. Spot exact: simple interest 30,000/total 130,000, discount sale 4,000/save 1,000, square area 81, 1RM 101.333333 kg, Bayes 16.666667%, glucose molar mass 180.156 g/mol, amplifier gain 20× = 26.0206 dB / 12.5 W. Search #1 simple interest/discount/area of square/body fat/one rep max/orbital velocity/bayes/rebar/molar mass/race predictor/cake pan/csat/amplifier; regressions alfaz ginti, hex to rgb, password generator, pdf compressor, image cropper, cricket run rate intact. |
+| `G-FE-186` Zero Architecture Leaks | PASS (0 leaks) | Scan new files: 0 nickname-as-owner/PostgreSQL/MongoDB/SQLite/MySQL; "Zainab Fatima" preserved. |
+| `G-FE-163` Typecheck, Build & Lint | PASS | Lint exit 0, build exit 0 (main ~2,412 kB, gzip ~695 kB; no new dependency; pre-existing >500 kB warning only). Live browser DOM/Wi-Fi-off not executed. |

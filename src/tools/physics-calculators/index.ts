@@ -1,4 +1,5 @@
 import { createTextTool, PHYSICS_CALCULATORS_CATEGORY, type TextToolSpec } from '../text-utilities/template.ts';
+import { physicsDepth } from '../calculator-depth/specs.ts';
 
 // Step 66 mega expansion — 25 Physics calculators from verified CSV.
 // SI units stated; constants pinned; browser-only (0 bytes uploaded).
@@ -136,7 +137,7 @@ const specs: TextToolSpec[] = [
         'Thin-lens sign convention: positive image distance = real image on far side'); }, '1/f = 1/dₒ + 1/dᵢ'),
 ];
 
-export const tools = specs.map((spec) => createTextTool(spec, {
+export const tools = [...specs, ...physicsDepth].map((spec) => createTextTool(spec, {
   slug: 'physics-calculators', categoryId: 'cat-physics-calculators',
   filterGroup: 'physics-calculators', categoryName: PHYSICS_CALCULATORS_CATEGORY,
 }));

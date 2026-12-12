@@ -1017,7 +1017,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'finance-calculators',
     label: { en: 'Finance Calculators', ur: 'مالی کیلکولیٹر (Finance Calculators)', hi: 'वित्त कैलकुलेटर (Finance Calculators)', ar: 'حاسبات المالية', bn: 'অর্থ ক্যালকুলেটর (Finance Calculators)' },
     shortDesc: {
-      en: '25 finance calculators: EMI, loan, mortgage, SIP, FD, retirement, salary, break-even, ROI, NPV and IRR with stated assumptions',
+      en: '45 finance calculators: EMI, loan, mortgage, SIP, FD, retirement, salary, break-even, ROI, NPV and IRR with stated assumptions',
       ur: '25 مالی کیلکولیٹر: قسط، قرض، رہن، بچت، ریٹائرمنٹ، تنخواہ اور سرمایہ کاری — مفروضے واضح لکھے ہیں',
       hi: '25 वित्त कैलकुलेटर: EMI, ऋण, बंधक, SIP, FD, सेवानिवृत्ति, वेतन, ROI, NPV और IRR — मान्यताएँ स्पष्ट',
       ar: '25 حاسبة مالية: القسط والقرض والرهن والادخار والتقاعد والراتب والعائد — مع ذكر الافتراضات',
@@ -1027,7 +1027,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'everyday-calculators',
     label: { en: 'Everyday & Health Calculators', ur: 'روزمرہ اور صحت کیلکولیٹر (Everyday & Health Calculators)', hi: 'रोज़मर्रा और स्वास्थ्य कैलकुलेटर (Everyday & Health Calculators)', ar: 'حاسبات يومية وصحية', bn: 'প্রতিদিনের ও স্বাস্থ্য ক্যালকুলেটর (Everyday & Health Calculators)' },
     shortDesc: {
-      en: '25 everyday calculators: age, GPA, attendance, paint, tiles, fuel and electricity bill, BMI, BMR, TDEE, sleep cycles',
+      en: '37 everyday calculators: age, GPA, attendance, paint, tiles, fuel and electricity bill, BMI, BMR, TDEE, sleep cycles',
       ur: '25 روزمرہ کیلکولیٹر: عمر، جی پی اے، حاضری، پینٹ، ٹائل، ایندھن، بجلی بل، بی ایم آئی اور نیند',
       hi: '25 रोज़मर्रा कैलकुलेटर: आयु, GPA, उपस्थिति, पेंट, टाइल, ईंधन, बिजली बिल, BMI और नींद',
       ar: '25 حاسبة يومية: العمر والمعدل والحضور والدهان والبلاط والوقود وفاتورة الكهرباء ومؤشر كتلة الجسم والنوم',
@@ -1037,7 +1037,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'geometry-calculators',
     label: { en: 'Geometry Calculators', ur: 'جیومیٹری کیلکولیٹر (Geometry Calculators)', hi: 'ज्यामिति कैलकुलेटर (Geometry Calculators)', ar: 'حاسبات الهندسة', bn: 'জ্যামিতি ক্যালকুলেটর (Geometry Calculators)' },
     shortDesc: {
-      en: '25 geometry calculators: area, volume, distance, midpoint, slope, arc, chord and regular polygons',
+      en: '37 geometry calculators: area, volume, distance, midpoint, slope, arc, chord and regular polygons',
       ur: '25 جیومیٹری کیلکولیٹر: رقبہ، حجم، فاصلہ اور ڈھلوان',
       hi: '25 ज्यामिति कैलकुलेटर: क्षेत्रफल, आयतन, दूरी, ढलान',
       ar: '25 حاسبة هندسة: المساحة والحجم والمسافة والميل',
@@ -1047,7 +1047,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'statistics-calculators',
     label: { en: 'Statistics Calculators', ur: 'شماریات کیلکولیٹر (Statistics Calculators)', hi: 'सांख्यिकी कैलकुलेटर (Statistics Calculators)', ar: 'حاسبات الإحصاء', bn: 'পরিসংখ্যান ক্যালকুলেটর (Statistics Calculators)' },
     shortDesc: {
-      en: '25 statistics calculators: mean, median, variance, standard deviation, quartiles, correlation, regression, probability distributions',
+      en: '31 statistics calculators: mean, median, variance, standard deviation, quartiles, correlation, regression, probability distributions',
       ur: '25 شماریات کیلکولیٹر: اوسط، وسطانیہ، انحراف اور احتمال',
       hi: '25 सांख्यिकी कैलकुलेटर: माध्य, माध्यिका, विचलन, संभावना',
       ar: '25 حاسبة إحصاء: المتوسط والوسيط والانحراف والاحتمال',
@@ -1057,7 +1057,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'physics-calculators',
     label: { en: 'Physics Calculators', ur: 'طبیعیات کیلکولیٹر (Physics Calculators)', hi: 'भौतिकी कैलकुलेटर (Physics Calculators)', ar: 'حاسبات الفيزياء', bn: 'পদার্থবিজ্ঞান ক্যালকুলেটর (Physics Calculators)' },
     shortDesc: {
-      en: '25 physics calculators: velocity, force, energy, momentum, gravity, projectile, pendulum, Doppler, ideal gas, photon, lens',
+      en: '35 physics calculators: velocity, force, energy, momentum, gravity, projectile, pendulum, Doppler, ideal gas, photon, lens',
       ur: '25 طبیعیات کیلکولیٹر: رفتار، قوت، توانائی اور کشش ثقل',
       hi: '25 भौतिकी कैलकुलेटर: वेग, बल, ऊर्जा, गुरुत्व',
       ar: '25 حاسبة فيزياء: السرعة والقوة والطاقة والجاذبية',
@@ -1067,7 +1067,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'engineering-calculators',
     label: { en: 'Engineering Calculators', ur: 'انجینئرنگ کیلکولیٹر (Engineering Calculators)', hi: 'इंजीनियरिंग कैलकुलेटर (Engineering Calculators)', ar: 'حاسبات الهندسة التطبيقية', bn: 'ইঞ্জিনিয়ারিং ক্যালকুলেটর (Engineering Calculators)' },
     shortDesc: {
-      en: '25 engineering calculators: beam deflection, gear ratio, bolt torque, bearing life, spring rate, voltage drop, pipe flow, pump power, stress, buckling, concrete mix, steel weight',
+      en: '29 engineering calculators: beam deflection, gear ratio, bolt torque, bearing life, spring rate, voltage drop, pipe flow, pump power, stress, buckling, concrete mix, steel weight',
       ur: '25 انجینئرنگ کیلکولیٹر: بیم، گیئر، بولٹ ٹارک، کنکریٹ اور اسٹیل وزن',
       hi: '25 इंजीनियरिंग कैलकुलेटर: बीम, गियर, बोल्ट टॉर्क, कंक्रीट, स्टील वजन',
       ar: '25 حاسبة هندسية: انحراف العوارض والتروس وعزم البراغي والخرسانة',
@@ -1077,7 +1077,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'chemistry-calculators',
     label: { en: 'Chemistry Calculators', ur: 'کیمسٹری کیلکولیٹر (Chemistry Calculators)', hi: 'रसायन कैलकुलेटर (Chemistry Calculators)', ar: 'حاسبات الكيمياء', bn: 'রসায়ন ক্যালকুলেটর (Chemistry Calculators)' },
     shortDesc: {
-      en: '25 chemistry calculators: molarity, dilution, pH, pOH, percent yield, titration, buffer pH, equilibrium, enthalpy, Gibbs energy, moles, gas volume, Arrhenius, Faraday law',
+      en: '28 chemistry calculators: molarity, dilution, pH, pOH, percent yield, titration, buffer pH, equilibrium, enthalpy, Gibbs energy, moles, gas volume, Arrhenius, Faraday law',
       ur: '25 کیمسٹری کیلکولیٹر: مولیریٹی، pH، ٹائٹریشن، مول اور گیس حجم',
       hi: '25 रसायन कैलकुलेटर: मोलरता, pH, अनुमापन, मोल, गैस आयतन',
       ar: '25 حاسبة كيمياء: المولارية والأس الهيدروجيني والمعايرة والمولات',
@@ -1087,7 +1087,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'business-calculators',
     label: { en: 'Business Calculators', ur: 'کاروباری کیلکولیٹر (Business Calculators)', hi: 'व्यवसाय कैलकुलेटर (Business Calculators)', ar: 'حاسبات الأعمال', bn: 'ব্যবসা ক্যালকুলেটর (Business Calculators)' },
     shortDesc: {
-      en: '25 business calculators: profit, pricing, invoice, budget, runway, burn rate, CAC, LTV, churn, MRR, ARR, conversion rate, CTR, CPC, CPM, ROAS, AOV, retention, market share, valuation, equity',
+      en: '27 business calculators: profit, pricing, invoice, budget, runway, burn rate, CAC, LTV, churn, MRR, ARR, conversion rate, CTR, CPC, CPM, ROAS, AOV, retention, market share, valuation, equity',
       ur: '25 کاروباری کیلکولیٹر: منافع، قیمت، انوائس، بجٹ، CAC، LTV اور ROAS',
       hi: '25 व्यवसाय कैलकुलेटर: लाभ, मूल्य, चालान, बजट, CAC, LTV, ROAS',
       ar: '25 حاسبة أعمال: الربح والتسعير والفواتير والميزانية والعائد على الإعلان',
@@ -1097,7 +1097,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'electrical-calculators',
     label: { en: 'Electrical Calculators', ur: 'بجلی کیلکولیٹر (Electrical Calculators)', hi: 'विद्युत कैलकुलेटर (Electrical Calculators)', ar: 'حاسبات الكهرباء', bn: 'বৈদ্যুতিক ক্যালকুলেটর (Electrical Calculators)' },
     shortDesc: {
-      en: '25 electrical calculators: energy consumption, breaker, load, generator, UPS, battery, solar panel, inverter, transformer, motor, LED resistor, antenna, dBm, impedance, resonance, RC filter',
+      en: '27 electrical calculators: energy consumption, breaker, load, generator, UPS, battery, solar panel, inverter, transformer, motor, LED resistor, antenna, dBm, impedance, resonance, RC filter',
       ur: '25 بجلی کیلکولیٹر: توانائی، بریکر، لوڈ، جنریٹر، UPS، سولر اور انورٹر',
       hi: '25 विद्युत कैलकुलेटर: ऊर्जा, ब्रेकर, लोड, जनरेटर, UPS, सोलर, इन्वर्टर',
       ar: '25 حاسبة كهرباء: الطاقة والقاطع والحمل والمولد والطاقة الشمسية',
@@ -1107,7 +1107,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'cooking-calculators',
     label: { en: 'Cooking Calculators', ur: 'کھانا پکانے کیلکولیٹر (Cooking Calculators)', hi: 'खाना पकाने कैलकुलेटर (Cooking Calculators)', ar: 'حاسبات الطبخ', bn: 'রান্নার ক্যালকুলেটর (Cooking Calculators)' },
     shortDesc: {
-      en: '25 cooking calculators: baker percentage, pizza dough, hydration, coffee ratio, cold brew, brine, turkey time, egg timer, pasta/rice water, syrup, tempering, jam, fermentation salt, yeast, oven temperature, cups to grams',
+      en: '27 cooking calculators: baker percentage, pizza dough, hydration, coffee ratio, cold brew, brine, turkey time, egg timer, pasta/rice water, syrup, tempering, jam, fermentation salt, yeast, oven temperature, cups to grams',
       ur: '25 کھانا پکانے کیلکولیٹر: پیزا آٹا، کافی، چاول پانی، خمیر اور کپ سے گرام',
       hi: '25 खाना पकाने कैलकुलेटर: पिज़्ज़ा आटा, कॉफ़ी, चावल पानी, यीस्ट, कप से ग्राम',
       ar: '25 حاسبة طبخ: عجينة البيتزا والقهوة والأرز والخميرة والأكواب إلى غرام',
@@ -1117,7 +1117,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'sports-calculators',
     label: { en: 'Sports Calculators', ur: 'کھیل کیلکولیٹر (Sports Calculators)', hi: 'खेल कैलकुलेटर (Sports Calculators)', ar: 'حاسبات الرياضة', bn: 'খেলাধুলার ক্যালকুলেটর (Sports Calculators)' },
     shortDesc: {
-      en: '25 sports calculators: rowing pace, golf handicap, cricket run rate, football points, baseball ERA, Elo rating, marathon, triathlon, calories, Wilks, Sinclair, FTP, TSS, CTL, ATL, swim CSS, VDOT, surfboard volume',
+      en: '27 sports calculators: rowing pace, golf handicap, cricket run rate, football points, baseball ERA, Elo rating, marathon, triathlon, calories, Wilks, Sinclair, FTP, TSS, CTL, ATL, swim CSS, VDOT, surfboard volume',
       ur: '25 کھیل کیلکولیٹر: کرکٹ رن ریٹ، میراتھن، FTP، کیلوریز اور VDOT',
       hi: '25 खेल कैलकुलेटर: क्रिकेट रन रेट, मैराथन, FTP, कैलोरी, VDOT',
       ar: '25 حاسبة رياضة: معدل الكريكيت والماراثون والسعرات وFTP',

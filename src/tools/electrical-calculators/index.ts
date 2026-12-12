@@ -1,4 +1,5 @@
 import { createTextTool, ELECTRICAL_CALCULATORS_CATEGORY, type TextToolSpec } from '../text-utilities/template.ts';
+import { electricalDepth } from '../calculator-depth/specs.ts';
 // Step 68 mega — 25 Electrical calculators, exact CSV TV-T-7538–7562, browser-only.
 type Compute = TextToolSpec['compute']; type Field = TextToolSpec['fields'][number];
 function mk(slug:string,titleEn:string,summaryEn:string,keywords:string[],fields:Field[],compute:Compute,methodText:string):TextToolSpec{
@@ -36,5 +37,5 @@ const specs:TextToolSpec[]=[
  mk('resonance-calculator','Resonance Calculator','LC resonant frequency.',['resonance calculator','lc resonant frequency'],[f('mh','Inductance (mH)',10),f('uf','Capacitance (µF)',1)],({mh,uf})=>{const fr=1/(2*Math.PI*Math.sqrt(pos(mh,'Inductance')*1e-3*pos(uf,'Capacitance')*1e-6));return out(`Resonant frequency = ${r(fr)} Hz (${r(fr/1000)} kHz)`,'At resonance XL = XC.');},'f = 1/(2π√LC)'),
  mk('filter-calculator','RC Filter Calculator','RC low-pass/high-pass cutoff frequency.',['rc filter calculator','cutoff frequency'],[f('ohms','Resistance (Ω)',1000),f('uf','Capacitance (µF)',0.1)],({ohms,uf})=>{const fc=1/(2*Math.PI*pos(ohms,'Resistance')*pos(uf,'Capacitance')*1e-6);return out(`Cutoff frequency fc = ${r(fc)} Hz\nTime constant τ = ${r(pos(ohms,'Resistance')*pos(uf,'Capacitance')*1e-6*1000)} ms`,'At fc output is −3 dB (70.7%).');},'fc = 1/(2πRC)'),
 ];
-export const tools=specs.map(spec=>createTextTool(spec,{slug:'electrical-calculators',categoryId:'cat-electrical-calculators',filterGroup:'electrical-calculators',categoryName:ELECTRICAL_CALCULATORS_CATEGORY}));
+export const tools=[...specs, ...electricalDepth].map(spec=>createTextTool(spec,{slug:'electrical-calculators',categoryId:'cat-electrical-calculators',filterGroup:'electrical-calculators',categoryName:ELECTRICAL_CALCULATORS_CATEGORY}));
 export default tools;
