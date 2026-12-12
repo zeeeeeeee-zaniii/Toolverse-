@@ -1,4 +1,5 @@
 import { tools as batch2Tools } from './batch2.ts';
+import { educationDepth } from '../calculator-depth/specs2.ts';
 import { createTextTool, EVERYDAY_EDUCATION_UTILITIES_CATEGORY, type TextToolSpec } from '../text-utilities/template.ts';
 
 // Step 72 mega expansion — 25 Everyday & Education tools from verified CSV
@@ -406,5 +407,8 @@ const specs: TextToolSpec[] = [
 export const tools = [...specs.map((spec) => createTextTool(spec, {
   slug: 'everyday-education-utilities', categoryId: 'cat-everyday-education-utilities',
   filterGroup: 'everyday-education-utilities', categoryName: EVERYDAY_EDUCATION_UTILITIES_CATEGORY,
-})), ...batch2Tools];
+})), ...batch2Tools, ...educationDepth.map((spec) => createTextTool(spec, {
+  slug: 'everyday-education-utilities', categoryId: 'cat-everyday-education-utilities',
+  filterGroup: 'everyday-education-utilities', categoryName: EVERYDAY_EDUCATION_UTILITIES_CATEGORY,
+}))];
 export default tools;

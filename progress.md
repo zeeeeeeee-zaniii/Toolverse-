@@ -1819,3 +1819,14 @@
 | `ENG-82` Discovery, Spot-Checks, Search & Regressions | PASS | Vite SSR discovery `4,401` engine, unique slugs; `17 + 4,401 = 4,418`; category counts as above. CSV parity 75/75 exact slugs. All 75 run via runEngineTool on defaults, networkBytes=0, 0 fails. Spot exact: simple interest 30,000/total 130,000, discount sale 4,000/save 1,000, square area 81, 1RM 101.333333 kg, Bayes 16.666667%, glucose molar mass 180.156 g/mol, amplifier gain 20× = 26.0206 dB / 12.5 W. Search #1 simple interest/discount/area of square/body fat/one rep max/orbital velocity/bayes/rebar/molar mass/race predictor/cake pan/csat/amplifier; regressions alfaz ginti, hex to rgb, password generator, pdf compressor, image cropper, cricket run rate intact. |
 | `G-FE-186` Zero Architecture Leaks | PASS (0 leaks) | Scan new files: 0 nickname-as-owner/PostgreSQL/MongoDB/SQLite/MySQL; "Zainab Fatima" preserved. |
 | `G-FE-163` Typecheck, Build & Lint | PASS | Lint exit 0, build exit 0 (main ~2,412 kB, gzip ~695 kB; no new dependency; pre-existing >500 kB warning only). Live browser DOM/Wi-Fi-off not executed. |
+
+## Phase 97 — Engine Step 83: 78 Specialised/Date-Time/Education Calculators (`DEC-101`)
+- Finance/specialised 75, everyday/date-time 65, everyday-education 70; tracker `4,496`, locales `30`, no new dependency (lightweight), design unchanged. Implemented locally; not committed, pushed, or deployed in this run.
+
+### Phase 97 — Gate Checks
+| Gate | Result | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-101`) | PASS | 78 calculator tools (see DEC-101). |
+| `ENG-83` Discovery, Spot-Checks, Search & Regressions | PASS | Vite SSR discovery `4,479` engine, unique slugs; `17 + 4,479 = 4,496`; finance 75, everyday 65, everyday-education 70. CSV parity 78/78 exact slugs. All 78 run via runEngineTool on defaults, 0 fails. Spot exact: cap rate 6%, rental gross 4.8%/net 4.2%, freight chargeable 80 kg, customs total 678,500, kWh 270, born Thursday 2000-06-15, working days Dec 2026 = 23, leap 2028, CGPA 3.506122, report card 419/500 = 83.8% A. Search #1 cap rate/days until eid/eid kitne din baqi/cgpa/sunrise; regressions alfaz ginti, hex to rgb, password generator, pdf compressor, image cropper, cricket run rate, simple interest intact. |
+| `G-FE-186` Zero Architecture Leaks | PASS (0 leaks) | Scan new files: 0 nickname-as-owner/PostgreSQL/MongoDB/SQLite/MySQL; "Zainab Fatima" preserved. |
+| `G-FE-163` Typecheck, Build & Lint | PASS | Lint exit 0, build exit 0 (main ~2,452 kB, gzip ~709 kB; no new dependency; pre-existing >500 kB warning only). Live browser DOM/Wi-Fi-off not executed. |

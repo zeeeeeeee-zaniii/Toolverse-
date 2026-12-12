@@ -917,7 +917,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'everyday-education-utilities',
     label: { en: 'Everyday & Education Tools', ur: 'روزمرہ اور تعلیمی ٹولز (Everyday & Education Tools)', hi: 'Everyday & Education Tools', ar: 'Everyday & Education Tools', bn: 'Everyday & Education Tools' },
     shortDesc: {
-      en: '50 everyday/education/health tools: Pomodoro schedule, countdowns, world clock, work hours, bill/tip splitter, recipe scaler, meal/grocery/packing planners, invoice/receipt, Secret Santa, privacy/terms/cookie drafts, GDPR checklist, TOTP, JWT generator, quiz/flashcards, citations, study planner. Browser-only.',
+      en: '70 everyday/education/health tools: CGPA, study plan, timetable, seating/group/team makers, report card, Pomodoro, Pomodoro schedule, countdowns, world clock, work hours, bill/tip splitter, recipe scaler, meal/grocery/packing planners, invoice/receipt, Secret Santa, privacy/terms/cookie drafts, GDPR checklist, TOTP, JWT generator, quiz/flashcards, citations, study planner. Browser-only.',
       ur: '25 روزمرہ/تعلیمی ٹولز: پومودورو، کاؤنٹ ڈاؤن، بل تقسیم، رسید، پرائیویسی ڈرافٹ، کوئز، اسٹڈی پلانر — صفر بائٹس اپلوڈ',
       hi: '25 रोज़मर्रा/शिक्षा उपकरण: पोमोडोरो, काउंटडाउन, बिल विभाजन, रसीद, गोपनीयता ड्राफ़्ट, क्विज़, अध्ययन योजना — 0 बाइट अपलोड',
       ar: '25 أداة يومية وتعليمية: بومودورو والعد التنازلي وتقسيم الفواتير والإيصالات والاختبارات وخطة الدراسة — صفر بايت مرفوع',
@@ -1017,7 +1017,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'finance-calculators',
     label: { en: 'Finance Calculators', ur: 'مالی کیلکولیٹر (Finance Calculators)', hi: 'वित्त कैलकुलेटर (Finance Calculators)', ar: 'حاسبات المالية', bn: 'অর্থ ক্যালকুলেটর (Finance Calculators)' },
     shortDesc: {
-      en: '45 finance calculators: EMI, loan, mortgage, SIP, FD, retirement, salary, break-even, ROI, NPV and IRR with stated assumptions',
+      en: '75 finance/specialised calculators: real estate, rental yield, freight, customs, wedding budget, EMI, loan, mortgage, SIP, EMI, loan, mortgage, SIP, FD, retirement, salary, break-even, ROI, NPV and IRR with stated assumptions',
       ur: '25 مالی کیلکولیٹر: قسط، قرض، رہن، بچت، ریٹائرمنٹ، تنخواہ اور سرمایہ کاری — مفروضے واضح لکھے ہیں',
       hi: '25 वित्त कैलकुलेटर: EMI, ऋण, बंधक, SIP, FD, सेवानिवृत्ति, वेतन, ROI, NPV और IRR — मान्यताएँ स्पष्ट',
       ar: '25 حاسبة مالية: القسط والقرض والرهن والادخار والتقاعد والراتب والعائد — مع ذكر الافتراضات',
@@ -1027,7 +1027,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'everyday-calculators',
     label: { en: 'Everyday & Health Calculators', ur: 'روزمرہ اور صحت کیلکولیٹر (Everyday & Health Calculators)', hi: 'रोज़मर्रा और स्वास्थ्य कैलकुलेटर (Everyday & Health Calculators)', ar: 'حاسبات يومية وصحية', bn: 'প্রতিদিনের ও স্বাস্থ্য ক্যালকুলেটর (Everyday & Health Calculators)' },
     shortDesc: {
-      en: '37 everyday calculators: age, GPA, attendance, paint, tiles, fuel and electricity bill, BMI, BMR, TDEE, sleep cycles',
+      en: '65 everyday/date-time calculators: days until Eid/Ramadan/exam, sunrise/sunset, moon phase, age, GPA, age, GPA, attendance, paint, tiles, fuel and electricity bill, BMI, BMR, TDEE, sleep cycles',
       ur: '25 روزمرہ کیلکولیٹر: عمر، جی پی اے، حاضری، پینٹ، ٹائل، ایندھن، بجلی بل، بی ایم آئی اور نیند',
       hi: '25 रोज़मर्रा कैलकुलेटर: आयु, GPA, उपस्थिति, पेंट, टाइल, ईंधन, बिजली बिल, BMI और नींद',
       ar: '25 حاسبة يومية: العمر والمعدل والحضور والدهان والبلاط والوقود وفاتورة الكهرباء ومؤشر كتلة الجسم والنوم',

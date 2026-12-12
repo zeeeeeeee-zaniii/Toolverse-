@@ -1251,7 +1251,7 @@ export default function AdminApp() {
                       {progressSummary.categoriesProgress.find((c) => c.slug === 'finance-calculators')?.published ?? 0} / 45
                     </div>
                     <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
-                      25 finance calculators · assumptions stated
+                      75 finance/specialised calculators · assumptions stated
                     </span>
                   </div>
 <div className="tv-recess p-4 space-y-1">
@@ -1262,7 +1262,7 @@ export default function AdminApp() {
                       {progressSummary.categoriesProgress.find((c) => c.slug === 'everyday-calculators')?.published ?? 0} / 37
                     </div>
                     <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
-                      25 everyday calculators · health estimates labelled
+                      65 everyday/date-time calculators · health estimates labelled
                     </span>
                   </div>
 <div className="tv-recess p-4 space-y-1">
@@ -1427,7 +1427,7 @@ export default function AdminApp() {
                       {progressSummary.categoriesProgress.find((c) => c.slug === 'everyday-education-utilities')?.published ?? 0} / 50
                     </div>
                     <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
-                      50 everyday/education/health tools · browser-only
+                      70 everyday/education/health tools · browser-only
                     </span>
                   </div>
 <div className="tv-recess p-4 space-y-1">

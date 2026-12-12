@@ -665,7 +665,7 @@ const categories: AdminCategory[] = [
     slug: 'finance-calculators',
     nameEn: 'Finance Calculators',
     nameUr: 'مالی کیلکولیٹر (Finance Calculators)',
-    descriptionEn: '25 finance calculators: EMI, loan, mortgage, compound interest, SIP, FD, RD, retirement, savings goal, credit-card/debt payoff, loan comparison, refinance, down payment, salary, take-home pay, overtime, freelance rate, break-even, ROI, CAGR, NPV, IRR, inflation, gratuity. Assumptions stated in every result.',
+    descriptionEn: '75 finance/specialised calculators: real estate, rental, freight, customs, wedding, EMI, loan, EMI, loan, mortgage, compound interest, SIP, FD, RD, retirement, savings goal, credit-card/debt payoff, loan comparison, refinance, down payment, salary, take-home pay, overtime, freelance rate, break-even, ROI, CAGR, NPV, IRR, inflation, gratuity. Assumptions stated in every result.',
     sortOrder: 70,
     isActive: true,
   }, {
@@ -673,7 +673,7 @@ const categories: AdminCategory[] = [
     slug: 'everyday-calculators',
     nameEn: 'Everyday & Health Calculators',
     nameUr: 'روزمرہ اور صحت کیلکولیٹر (Everyday & Health Calculators)',
-    descriptionEn: '25 everyday calculators: age, date difference, business days, grade/GPA/final grade, attendance, reading/typing speed, paint, tiles, flooring, fuel cost, electricity bill estimate, data usage, BMI, BMR, TDEE, macros, water intake, heart-rate zones, sleep cycles, pregnancy due date, Pythagorean theorem, concrete volume. Health results are estimates with disclaimers.',
+    descriptionEn: '65 everyday/date-time calculators: Eid/Ramadan/exam countdowns, sunrise/sunset, moon phase, age, age, date difference, business days, grade/GPA/final grade, attendance, reading/typing speed, paint, tiles, flooring, fuel cost, electricity bill estimate, data usage, BMI, BMR, TDEE, macros, water intake, heart-rate zones, sleep cycles, pregnancy due date, Pythagorean theorem, concrete volume. Health results are estimates with disclaimers.',
     sortOrder: 71,
     isActive: true,
   }, {
@@ -749,7 +749,7 @@ const categories: AdminCategory[] = [
   }, {
     id: 'cat-everyday-education-utilities', slug: 'everyday-education-utilities',
     nameEn: 'Everyday & Education Tools', nameUr: 'روزمرہ اور تعلیمی ٹولز (Everyday & Education Tools)',
-    descriptionEn: '50 everyday/education/health tools: Pomodoro schedule, countdowns, world clock, work hours, bill/tip splitter, recipe scaler, meal/grocery/packing planners, invoice/receipt, Secret Santa, privacy/terms/cookie drafts, GDPR checklist, TOTP, JWT generator, quiz/flashcards, citations, study planner. Browser-only.',
+    descriptionEn: '70 everyday/education/health tools: CGPA, study plan, timetable, report card, Pomodoro, Pomodoro schedule, countdowns, world clock, work hours, bill/tip splitter, recipe scaler, meal/grocery/packing planners, invoice/receipt, Secret Santa, privacy/terms/cookie drafts, GDPR checklist, TOTP, JWT generator, quiz/flashcards, citations, study planner. Browser-only.',
     sortOrder: 86, isActive: true,
   }, {
     id: 'cat-audio-video-utilities', slug: 'audio-video-utilities',
@@ -3049,8 +3049,8 @@ export function getAdminProgressSummary(): AdminProgressSummary {
     'cat-developer-utilities': 91,
     'cat-generators': 74,
     'cat-design-utilities': 50,
-    'cat-finance-calculators': 45,
-    'cat-everyday-calculators': 37,
+    'cat-finance-calculators': 75,
+    'cat-everyday-calculators': 65,
     'cat-geometry-calculators': 37,
     'cat-statistics-calculators': 31,
     'cat-physics-calculators': 35,
@@ -3065,7 +3065,7 @@ export function getAdminProgressSummary(): AdminProgressSummary {
     'cat-file-utilities': 38,
     'cat-creator-utilities': 35,
     'cat-seo-marketing-utilities': 40,
-    'cat-everyday-education-utilities': 50,
+    'cat-everyday-education-utilities': 70,
     'cat-audio-video-utilities': 25,
     'cat-construction-calculators': 25,
     'cat-automotive-calculators': 25,

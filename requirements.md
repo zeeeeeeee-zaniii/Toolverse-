@@ -1070,3 +1070,7 @@ ToolVerse helps visitors find the right browser utility for their task quickly, 
 ## §92 — Engine Step 82: 75 Calculator Depth Tools (DEC-100)
 1. **Tools:** Finance +20 → 45, Geometry +12 → 37, Everyday & Health +12 → 37, Physics +10 → 35, Statistics +6 → 31, Engineering +4 → 29, Chemistry +3 → 28, Sports/Cooking/Business/Electrical +2 → 27 each; exact CSV slugs, browser-only, EN+UR + Roman Urdu keywords, existing standard-io shell/classes, homepage mega-first, no UI/UX design change. Health/finance estimates labelled with formulas and assumptions.
 2. **Scale:** Tracker `4,418` (`17` core + `4,401` engine); locales `30`. No new dependency (lightweight for SEO); main chunk ~2,412 kB (gzip ~695 kB).
+
+## §93 — Engine Step 83: 78 Specialised/Date-Time/Education Calculators (DEC-101)
+1. **Tools:** Finance/Specialised +30 → 75, Everyday/Date-Time +28 → 65, Everyday & Education +20 → 70; exact CSV slugs, browser-only, EN+UR + Roman Urdu keywords, existing standard-io shell/classes, homepage mega-first, no UI/UX design change. Islamic-calendar and solar/moon results labelled estimates; customs/insurance use user-entered rates with verify note.
+2. **Scale:** Tracker `4,496` (`17` core + `4,479` engine); locales `30`. No new dependency (lightweight for SEO); main chunk ~2,452 kB (gzip ~709 kB).
