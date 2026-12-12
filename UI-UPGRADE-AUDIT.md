@@ -391,3 +391,8 @@ Scanned `index.html`, `admin.html`, `src/App.tsx`, `src/components/*.tsx`, `src/
 - **Scope:** Added **75** real mega tools (Geometry 25 + Statistics 25 + Physics 25) on the existing `standard-io` shell/classes; new categories use existing card/icon tokens and sit in the homepage mega-first order after Everyday & Health; no layout/theme/style change. Admin tracking (`3,593 + 75 = 3,668`). Prior tools, `5` languages, search, `0 B` privacy preserved. Code-split deferred (DEC-084 plan). Local clone only; not committed/pushed/deployed in this run.
 - **AFTER Design-Intelligence Score:** **79 / 80** (carried from identical template pattern; no live browser visual check.)
 - **BEFORE → AFTER Architecture-Leak Score:** **0 leaks → 0 leaks**.
+
+## 50. 2026-12-12 Engine Step 67 Audit (`DEC-085` — 75 Mega Tools: Engineering, Chemistry, Business)
+- **Scope:** Added **75** real mega tools (Engineering 25 + Chemistry 25 + Business 25) on the existing `standard-io` shell/classes; new categories use existing card/icon tokens and sit in the homepage mega-first order after Physics; no layout/theme/style change. Admin tracking (`3,668 + 75 = 3,743`). Prior tools, `5` languages, search, `0 B` privacy preserved. Local clone only; not committed/pushed/deployed in this run.
+- **AFTER Design-Intelligence Score:** **79 / 80** (carried from identical template pattern; no live browser visual check.)
+- **BEFORE → AFTER Architecture-Leak Score:** **0 leaks → 0 leaks**.

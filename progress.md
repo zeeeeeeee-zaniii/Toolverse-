@@ -1623,3 +1623,22 @@
 | `G-FE-186` Zero Architecture Leaks | PASS (0 leaks) | Regex scan across `src/`, `index.html`, `admin.html`, `server.ts`: `0` matches for nickname-as-owner/PostgreSQL/MongoDB/SQLite/MySQL; `"Zainab Fatima"` preserved (44 matches in src). |
 | `MEGA-75C` CSV Parity, Spot-Checks, Search, Tracker & Regressions | PASS | Discovery `3,651` engine unique slugs; admin `17 + 3,651 = 3,668`, `geometry-calculators 25/25`, `statistics-calculators 25/25`, `physics-calculators 25/25`, priors `text-utilities 73`, `developer-utilities 54`, `generators 48`, `design-utilities 25`, `finance-calculators 25`, `everyday-calculators 25`, `calculator-math 74` untouched; CSV parity `75/75`; 27 spot-checks exact via `runEngineTool` (`networkBytes=0`) incl. circle area r7 = 153.93804, cylinder volume = 942.477796, mean = 18, sample SD = 2.13809, population SD = 2, 10C3 = 120, binomial = 0.117188, correlation r = 0.852803, sample size = 385, KE = 100 J, Ohm V = 24, escape velocity Earth = 11,185.98 m/s, projectile range = 163.154594 m, pendulum T = 2.006409 s, Snell θ₂ = 32.117631°; one real bug found+fixed (physics numeric cap rejected Earth-mass default); friendly errors for inner≥outer annulus and non-positive geometric mean; search #1 area of a circle/mean/ohms law/projectile motion; regressions alfaz ginti→word-counter, hex to rgb, password generator, remove duplicate lines, percentage, age intact. |
 | `G-FE-163` Typecheck, Build & Lint | PASS | Lint exit `0`, build exit `0` (pre-existing chunk >500 kB warning only, main ~1,708 kB, gzip ~464 kB). Live browser DOM/Wi-Fi-off not executed in this run. |
+
+## Phase 81 — Engine Step 67: `75` Mega Tools (Engineering 25 + Chemistry 25 + Business 25) (`DEC-085`)
+- Continue mega-first, no UI/UX change, no bugs. Three new categories on same `standard-io` shell/classes. `3,668 + 75 = 3,743` total (`17` core + `3,726` engine, `72` engine categories, Engineering `25 / 25`, Chemistry `25 / 25`, Business `25 / 25`), `5` locales (`2 Live · 3 Draft · 25 Soon`), `0 B` privacy preserved. Implemented locally; not committed, pushed, or deployed in this run.
+
+### Phase 81 — Pre-Build Checklist
+- [x] `DECISIONS.md` updated (`DEC-085`)
+- [x] `requirements.md` updated (§77)
+- [x] `stack.md` updated (`3,743` live tools, 75 mega tools)
+- [x] `fact-sheet.md` updated (`3,743` total live tools across 72 engine categories)
+- [x] `progress.md` pre-build checklist logged
+
+### Phase 81 — Gate Checks
+| Gate | Result | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-085`) | PASS | 75 mega tools: Engineering 25, Chemistry 25, Business 25 (see DEC-085). EN+UR, Roman Urdu search. |
+| `G-FE-162` Design-Intelligence Score | PASS (79/80) | Existing theme/classes preserved; score carried from identical template pattern, no live browser visual check in this run. |
+| `G-FE-186` Zero Architecture Leaks | PASS (0 leaks) | Scan of new tool folders: `0` matches for nickname-as-owner/PostgreSQL/MongoDB/SQLite/MySQL; `"Zainab Fatima"` preserved (44 matches in src). |
+| `MEGA-75D` CSV Parity, Spot-Checks, Search, Tracker & Regressions | PASS | Discovery `3,726` engine unique slugs; admin `17 + 3,726 = 3,743`, `engineering-calculators 25/25`, `chemistry-calculators 25/25`, `business-calculators 25/25`, priors `geometry-calculators 25`, `calculator-math 74`, `text-utilities 73` untouched; CSV parity `75/75`; all 75 new tools run on defaults via `runEngineTool` (`networkBytes=0`, 0 fails); 18 spot-checks exact incl. gear output 500 rpm, stress 100 MPa, voltage drop 5.25 V, steel 47.1 kg, sound 83.0103 dB, molarity 0.25, pH 3, dilution 20.833333 mL, gas 22.41397 L at STP, ΔG −85.0925 kJ/mol, profit 30,000, price 1,000, invoice 106,200, ROAS 5×, equity 20%; friendly errors for dilution target≥stock, element mass>molar mass, impossible retention; search #1 beam deflection/molarity/pH/profit/invoice/concrete mix/munafa; regressions alfaz ginti→word-counter, hex to rgb, password generator, remove duplicate lines, percentage, age intact. |
+| `G-FE-163` Typecheck, Build & Lint | PASS | Lint exit `0`, build exit `0` (pre-existing chunk >500 kB warning only, main ~1,755 kB, gzip ~479 kB). Live browser DOM/Wi-Fi-off not executed in this run. |

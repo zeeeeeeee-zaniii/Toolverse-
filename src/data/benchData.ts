@@ -86,7 +86,10 @@ export type ToolFilterGroup =
   | 'everyday-calculators'
   | 'geometry-calculators'
   | 'statistics-calculators'
-  | 'physics-calculators';
+  | 'physics-calculators'
+  | 'engineering-calculators'
+  | 'chemistry-calculators'
+  | 'business-calculators';
 export type CorePageView =
   | 'home'
   | 'word-counter'
@@ -934,6 +937,36 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
       ar: '25 حاسبة فيزياء: السرعة والقوة والطاقة والجاذبية',
       bn: '25টি পদার্থবিজ্ঞান ক্যালকুলেটর: বেগ, বল, শক্তি, অভিকর্ষ',
     },
+  }, {
+    id: 'engineering-calculators',
+    label: { en: 'Engineering Calculators', ur: 'انجینئرنگ کیلکولیٹر (Engineering Calculators)', hi: 'इंजीनियरिंग कैलकुलेटर (Engineering Calculators)', ar: 'حاسبات الهندسة التطبيقية', bn: 'ইঞ্জিনিয়ারিং ক্যালকুলেটর (Engineering Calculators)' },
+    shortDesc: {
+      en: '25 engineering calculators: beam deflection, gear ratio, bolt torque, bearing life, spring rate, voltage drop, pipe flow, pump power, stress, buckling, concrete mix, steel weight',
+      ur: '25 انجینئرنگ کیلکولیٹر: بیم، گیئر، بولٹ ٹارک، کنکریٹ اور اسٹیل وزن',
+      hi: '25 इंजीनियरिंग कैलकुलेटर: बीम, गियर, बोल्ट टॉर्क, कंक्रीट, स्टील वजन',
+      ar: '25 حاسبة هندسية: انحراف العوارض والتروس وعزم البراغي والخرسانة',
+      bn: '25টি ইঞ্জিনিয়ারিং ক্যালকুলেটর: বিম, গিয়ার, বোল্ট টর্ক, কংক্রিট, স্টিল ওজন',
+    },
+  }, {
+    id: 'chemistry-calculators',
+    label: { en: 'Chemistry Calculators', ur: 'کیمسٹری کیلکولیٹر (Chemistry Calculators)', hi: 'रसायन कैलकुलेटर (Chemistry Calculators)', ar: 'حاسبات الكيمياء', bn: 'রসায়ন ক্যালকুলেটর (Chemistry Calculators)' },
+    shortDesc: {
+      en: '25 chemistry calculators: molarity, dilution, pH, pOH, percent yield, titration, buffer pH, equilibrium, enthalpy, Gibbs energy, moles, gas volume, Arrhenius, Faraday law',
+      ur: '25 کیمسٹری کیلکولیٹر: مولیریٹی، pH، ٹائٹریشن، مول اور گیس حجم',
+      hi: '25 रसायन कैलकुलेटर: मोलरता, pH, अनुमापन, मोल, गैस आयतन',
+      ar: '25 حاسبة كيمياء: المولارية والأس الهيدروجيني والمعايرة والمولات',
+      bn: '25টি রসায়ন ক্যালকুলেটর: মোলারিটি, pH, টাইট্রেশন, মোল, গ্যাস আয়তন',
+    },
+  }, {
+    id: 'business-calculators',
+    label: { en: 'Business Calculators', ur: 'کاروباری کیلکولیٹر (Business Calculators)', hi: 'व्यवसाय कैलकुलेटर (Business Calculators)', ar: 'حاسبات الأعمال', bn: 'ব্যবসা ক্যালকুলেটর (Business Calculators)' },
+    shortDesc: {
+      en: '25 business calculators: profit, pricing, invoice, budget, runway, burn rate, CAC, LTV, churn, MRR, ARR, conversion rate, CTR, CPC, CPM, ROAS, AOV, retention, market share, valuation, equity',
+      ur: '25 کاروباری کیلکولیٹر: منافع، قیمت، انوائس، بجٹ، CAC، LTV اور ROAS',
+      hi: '25 व्यवसाय कैलकुलेटर: लाभ, मूल्य, चालान, बजट, CAC, LTV, ROAS',
+      ar: '25 حاسبة أعمال: الربح والتسعير والفواتير والميزانية والعائد على الإعلان',
+      bn: '25টি ব্যবসা ক্যালকুলেটর: লাভ, মূল্য, চালান, বাজেট, CAC, LTV, ROAS',
+    },
   },
 ];
 
@@ -1664,6 +1697,9 @@ export function getToolFilterGroup(
   if (catSlug === 'geometry-calculators') return 'geometry-calculators';
   if (catSlug === 'statistics-calculators') return 'statistics-calculators';
   if (catSlug === 'physics-calculators') return 'physics-calculators';
+  if (catSlug === 'engineering-calculators') return 'engineering-calculators';
+  if (catSlug === 'chemistry-calculators') return 'chemistry-calculators';
+  if (catSlug === 'business-calculators') return 'business-calculators';
   if (catSlug === 'pressure') return 'pressure';
   if (catSlug === 'mass-weight') return 'mass-weight';
   if (catSlug === 'energy') return 'energy';

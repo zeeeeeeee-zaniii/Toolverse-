@@ -331,6 +331,21 @@ const POPULAR_TOOLS_BY_GROUP: Record<ToolFilterGroup, string[]> = {
     'projectile-motion-calculator',
     'kinetic-energy-calculator',
   ],
+  'engineering-calculators': [
+    'beam-deflection-calculator',
+    'gear-ratio-calculator',
+    'concrete-mix-calculator',
+  ],
+  'chemistry-calculators': [
+    'molarity-calculator',
+    'ph-calculator',
+    'dilution-calculator',
+  ],
+  'business-calculators': [
+    'profit-calculator',
+    'invoice-calculator',
+    'roas-calculator',
+  ],
 };
 
 export const Header: React.FC<HeaderProps> = ({

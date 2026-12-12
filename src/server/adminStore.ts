@@ -666,6 +666,21 @@ const categories: AdminCategory[] = [
     nameEn: 'Physics Calculators', nameUr: 'طبیعیات کیلکولیٹر (Physics Calculators)',
     descriptionEn: '25 physics calculators: velocity, acceleration, force, kinetic/potential energy, momentum, work, power, pressure, density, Ohm law, capacitance, gravity, escape velocity, centripetal force, projectile, free fall, friction, pendulum, Doppler, ideal gas, buoyancy, photon energy, Snell law, lens equation. SI units, constants pinned.',
     sortOrder: 74, isActive: true,
+  }, {
+    id: 'cat-engineering-calculators', slug: 'engineering-calculators',
+    nameEn: 'Engineering Calculators', nameUr: 'انجینئرنگ کیلکولیٹر (Engineering Calculators)',
+    descriptionEn: '25 engineering calculators: beam deflection, gear ratio, bolt torque, bearing life, spring rate, voltage drop, pipe flow, pump power, stress, strain, Young modulus, section modulus, buckling, belt/pulley, hydraulics, duct sizing, lighting, sound level, shaft diameter, cantilever/simply supported beams, concrete mix, steel weight, cubic yard. Estimates with assumptions stated.',
+    sortOrder: 75, isActive: true,
+  }, {
+    id: 'cat-chemistry-calculators', slug: 'chemistry-calculators',
+    nameEn: 'Chemistry Calculators', nameUr: 'کیمسٹری کیلکولیٹر (Chemistry Calculators)',
+    descriptionEn: '25 chemistry calculators: molarity, dilution, pH, pOH, percent yield, concentration, titration, buffer pH, equilibrium constant, enthalpy, entropy, Gibbs energy, moles, atoms/grams conversions, percent composition, gas volume, partial pressure, mass/volume percent, mole fraction, molality, Arrhenius, Faraday law. Constants pinned.',
+    sortOrder: 76, isActive: true,
+  }, {
+    id: 'cat-business-calculators', slug: 'business-calculators',
+    nameEn: 'Business Calculators', nameUr: 'کاروباری کیلکولیٹر (Business Calculators)',
+    descriptionEn: '25 business calculators: profit, revenue, pricing, invoice, budget, runway, burn rate, CAC, LTV, churn, MRR, ARR, conversion rate, CTR, CPC, CPM, ROAS, AOV, retention, market share, growth rate, payback, valuation, equity, quote. Currency-agnostic.',
+    sortOrder: 77, isActive: true,
   },
 ];
 
@@ -739,7 +754,10 @@ function isEngineCategoryId(categoryId: string): boolean {
     categoryId === 'cat-everyday-calculators' ||
     categoryId === 'cat-geometry-calculators' ||
     categoryId === 'cat-statistics-calculators' ||
-    categoryId === 'cat-physics-calculators'
+    categoryId === 'cat-physics-calculators' ||
+    categoryId === 'cat-engineering-calculators' ||
+    categoryId === 'cat-chemistry-calculators' ||
+    categoryId === 'cat-business-calculators'
   );
 }
 
@@ -2725,6 +2743,12 @@ export async function registerEngineToolsIntoStore(): Promise<number> {
                                                                                       ? 'Statistics Calculators'
                                                                                     : def.categorySlug === 'physics-calculators'
                                                                                       ? 'Physics Calculators'
+                                                                                    : def.categorySlug === 'engineering-calculators'
+                                                                                      ? 'Engineering Calculators'
+                                                                                    : def.categorySlug === 'chemistry-calculators'
+                                                                                      ? 'Chemistry Calculators'
+                                                                                    : def.categorySlug === 'business-calculators'
+                                                                                      ? 'Business Calculators'
                                                                               : 'Length Pairs',
       status: 'published',
       processingMode: 'browser',
@@ -2740,7 +2764,7 @@ export async function registerEngineToolsIntoStore(): Promise<number> {
               ? 'Amount, source & target currencies + live or manual rate'
               : def.categorySlug === 'data-format'
                 ? 'Pasted text or local file (.json, .csv, .tsv, .xml, .yaml, .toml, .sql, .html, .md, .txt)'
-                : def.categorySlug === 'text-utilities' || def.categorySlug === 'developer-utilities' || def.categorySlug === 'generators' || def.categorySlug === 'design-utilities' || def.categorySlug === 'finance-calculators' || def.categorySlug === 'everyday-calculators' || def.categorySlug === 'geometry-calculators' || def.categorySlug === 'statistics-calculators' || def.categorySlug === 'physics-calculators'
+                : def.categorySlug === 'text-utilities' || def.categorySlug === 'developer-utilities' || def.categorySlug === 'generators' || def.categorySlug === 'design-utilities' || def.categorySlug === 'finance-calculators' || def.categorySlug === 'everyday-calculators' || def.categorySlug === 'geometry-calculators' || def.categorySlug === 'statistics-calculators' || def.categorySlug === 'physics-calculators' || def.categorySlug === 'engineering-calculators' || def.categorySlug === 'chemistry-calculators' || def.categorySlug === 'business-calculators'
                   ? 'Pasted text or options (processed in browser, 0 bytes uploaded)'
                   : def.categorySlug === 'calculator-math'
                     ? 'Numeric or text values for the exact formula'
@@ -2877,6 +2901,9 @@ export function getAdminProgressSummary(): AdminProgressSummary {
     'cat-geometry-calculators': 25,
     'cat-statistics-calculators': 25,
     'cat-physics-calculators': 25,
+    'cat-engineering-calculators': 25,
+    'cat-chemistry-calculators': 25,
+    'cat-business-calculators': 25,
   };
 
   const categoriesProgress: CategoryProgressItem[] = getCategories().map((cat) => {
