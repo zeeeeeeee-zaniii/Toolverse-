@@ -448,3 +448,6 @@ Existing theme/classes/standard-io shell preserved; tools sit in existing calcul
 
 ## §66 — Engine Step 83: 78 Specialised/Date-Time/Education Calculators (DEC-101)
 Existing theme/classes/standard-io shell preserved; tools sit in existing finance/everyday/education homepage sections (mega-first unchanged); same cards/icons/tokens. No UI/UX design change. Gate 79/80 carried, leak 0.
+
+## §67 — Engine Step 84: 75 Calculator Depth Tools (DEC-102)
+Existing theme/classes/standard-io shell preserved; tools sit in existing finance/physics/statistics/chemistry/engineering homepage sections (mega-first unchanged); same cards/icons/tokens. No UI/UX design change. Gate 79/80 carried, leak 0.

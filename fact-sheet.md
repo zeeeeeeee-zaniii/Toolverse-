@@ -55,3 +55,4 @@
 - **Engine Step 81 (`75` Photography/E-commerce/Science Calculators):** photography 25, e-commerce 25, science 25 incl. depth of field/golden hour/ND filter, shipping/volumetric weight/marketplace fees/EOQ, gas law/primer Tm/DNA concentration (`4,343` total live tools, `30` locales).
 - **Engine Step 82 (`75` Calculator Depth Tools):** finance 45, geometry/everyday-health 37, physics 35, statistics 31, engineering 29, chemistry 28, sports/cooking/business/electrical 27 (`4,418` total live tools, `30` locales).
 - **Engine Step 83 (`78` Specialised/Date-Time/Education Calculators):** finance/specialised 75, everyday/date-time 65, everyday-education 70 (`4,496` total live tools, `30` locales).
+- **Engine Step 84 (`75` Calculator Depth Tools):** finance 100, physics 50, statistics 46, chemistry 38, engineering 39 (`4,571` total live tools, `30` locales).

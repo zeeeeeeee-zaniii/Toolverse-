@@ -1017,7 +1017,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'finance-calculators',
     label: { en: 'Finance Calculators', ur: 'مالی کیلکولیٹر (Finance Calculators)', hi: 'वित्त कैलकुलेटर (Finance Calculators)', ar: 'حاسبات المالية', bn: 'অর্থ ক্যালকুলেটর (Finance Calculators)' },
     shortDesc: {
-      en: '75 finance/specialised calculators: real estate, rental yield, freight, customs, wedding budget, EMI, loan, mortgage, SIP, EMI, loan, mortgage, SIP, FD, retirement, salary, break-even, ROI, NPV and IRR with stated assumptions',
+      en: '100 finance/specialised calculators incl. VAT/GST, markup/margin, profit, ratios, ROA/ROE, P/E, EPS, market cap: real estate, rental yield, freight, customs, wedding budget, EMI, loan, mortgage, SIP, EMI, loan, mortgage, SIP, FD, retirement, salary, break-even, ROI, NPV and IRR with stated assumptions',
       ur: '25 مالی کیلکولیٹر: قسط، قرض، رہن، بچت، ریٹائرمنٹ، تنخواہ اور سرمایہ کاری — مفروضے واضح لکھے ہیں',
       hi: '25 वित्त कैलकुलेटर: EMI, ऋण, बंधक, SIP, FD, सेवानिवृत्ति, वेतन, ROI, NPV और IRR — मान्यताएँ स्पष्ट',
       ar: '25 حاسبة مالية: القسط والقرض والرهن والادخار والتقاعد والراتب والعائد — مع ذكر الافتراضات',
@@ -1047,7 +1047,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'statistics-calculators',
     label: { en: 'Statistics Calculators', ur: 'شماریات کیلکولیٹر (Statistics Calculators)', hi: 'सांख्यिकी कैलकुलेटर (Statistics Calculators)', ar: 'حاسبات الإحصاء', bn: 'পরিসংখ্যান ক্যালকুলেটর (Statistics Calculators)' },
     shortDesc: {
-      en: '31 statistics calculators: mean, median, variance, standard deviation, quartiles, correlation, regression, probability distributions',
+      en: '46 statistics calculators incl. skewness, kurtosis, covariance, moving average, R², outliers, histogram, distributions: mean, median, variance, standard deviation, quartiles, correlation, regression, probability distributions',
       ur: '25 شماریات کیلکولیٹر: اوسط، وسطانیہ، انحراف اور احتمال',
       hi: '25 सांख्यिकी कैलकुलेटर: माध्य, माध्यिका, विचलन, संभावना',
       ar: '25 حاسبة إحصاء: المتوسط والوسيط والانحراف والاحتمال',
@@ -1057,7 +1057,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'physics-calculators',
     label: { en: 'Physics Calculators', ur: 'طبیعیات کیلکولیٹر (Physics Calculators)', hi: 'भौतिकी कैलकुलेटर (Physics Calculators)', ar: 'حاسبات الفيزياء', bn: 'পদার্থবিজ্ঞান ক্যালকুলেটর (Physics Calculators)' },
     shortDesc: {
-      en: '35 physics calculators: velocity, force, energy, momentum, gravity, projectile, pendulum, Doppler, ideal gas, photon, lens',
+      en: '50 physics calculators incl. angular motion, collisions, SHM, decibel, gas laws, Bernoulli: velocity, force, energy, momentum, gravity, projectile, pendulum, Doppler, ideal gas, photon, lens',
       ur: '25 طبیعیات کیلکولیٹر: رفتار، قوت، توانائی اور کشش ثقل',
       hi: '25 भौतिकी कैलकुलेटर: वेग, बल, ऊर्जा, गुरुत्व',
       ar: '25 حاسبة فيزياء: السرعة والقوة والطاقة والجاذبية',
@@ -1067,7 +1067,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'engineering-calculators',
     label: { en: 'Engineering Calculators', ur: 'انجینئرنگ کیلکولیٹر (Engineering Calculators)', hi: 'इंजीनियरिंग कैलकुलेटर (Engineering Calculators)', ar: 'حاسبات الهندسة التطبيقية', bn: 'ইঞ্জিনিয়ারিং ক্যালকুলেটর (Engineering Calculators)' },
     shortDesc: {
-      en: '29 engineering calculators: beam deflection, gear ratio, bolt torque, bearing life, spring rate, voltage drop, pipe flow, pump power, stress, buckling, concrete mix, steel weight',
+      en: '39 engineering calculators incl. beam stress, wire gauge, fit, vibration, weld/rivet, buckling, pipe/plate weight: beam deflection, gear ratio, bolt torque, bearing life, spring rate, voltage drop, pipe flow, pump power, stress, buckling, concrete mix, steel weight',
       ur: '25 انجینئرنگ کیلکولیٹر: بیم، گیئر، بولٹ ٹارک، کنکریٹ اور اسٹیل وزن',
       hi: '25 इंजीनियरिंग कैलकुलेटर: बीम, गियर, बोल्ट टॉर्क, कंक्रीट, स्टील वजन',
       ar: '25 حاسبة هندسية: انحراف العوارض والتروس وعزم البراغي والخرسانة',
@@ -1077,7 +1077,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'chemistry-calculators',
     label: { en: 'Chemistry Calculators', ur: 'کیمسٹری کیلکولیٹر (Chemistry Calculators)', hi: 'रसायन कैलकुलेटर (Chemistry Calculators)', ar: 'حاسبات الكيمياء', bn: 'রসায়ন ক্যালকুলেটর (Chemistry Calculators)' },
     shortDesc: {
-      en: '28 chemistry calculators: molarity, dilution, pH, pOH, percent yield, titration, buffer pH, equilibrium, enthalpy, Gibbs energy, moles, gas volume, Arrhenius, Faraday law',
+      en: '38 chemistry calculators incl. empirical/molecular formula, stoichiometry, limiting reactant, dilution, colligative properties, Ka: molarity, dilution, pH, pOH, percent yield, titration, buffer pH, equilibrium, enthalpy, Gibbs energy, moles, gas volume, Arrhenius, Faraday law',
       ur: '25 کیمسٹری کیلکولیٹر: مولیریٹی، pH، ٹائٹریشن، مول اور گیس حجم',
       hi: '25 रसायन कैलकुलेटर: मोलरता, pH, अनुमापन, मोल, गैस आयतन',
       ar: '25 حاسبة كيمياء: المولارية والأس الهيدروجيني والمعايرة والمولات',

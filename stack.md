@@ -98,3 +98,4 @@
 - **Engine Step 81 (`75` Photography/E-commerce/Science Calculators):** existing mega template/standard-io shell, pure functions, no new dependency (`4,343` total live tools, `30` locales).
 - **Engine Step 82 (`75` Calculator Depth Tools):** shared pure-function specs imported by existing calculator categories, no new dependency (`4,418` total live tools, `30` locales).
 - **Engine Step 83 (`78` Specialised/Date-Time/Education Calculators):** shared pure-function specs (`specs2.ts`) imported by existing categories, no new dependency (`4,496` total live tools, `30` locales).
+- **Engine Step 84 (`75` Calculator Depth Tools):** shared pure-function specs (`specs3.ts`) imported by existing categories, no new dependency (`4,571` total live tools, `30` locales).

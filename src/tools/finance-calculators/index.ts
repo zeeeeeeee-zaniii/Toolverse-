@@ -1,6 +1,7 @@
 import { createTextTool, FINANCE_CALCULATORS_CATEGORY, type TextToolSpec } from '../text-utilities/template.ts';
 import { financeDepth } from '../calculator-depth/specs.ts';
 import { specialisedDepth } from '../calculator-depth/specs2.ts';
+import { financeDepth3 } from '../calculator-depth/specs3.ts';
 
 // Step 65 mega expansion — 25 Finance Calculators from the verified CSV
 // (TV-T-6817–6819, 6824–6827, 6831, 6836, 6838, 6843–6847, 6850–6853,
@@ -433,7 +434,7 @@ const specs: TextToolSpec[] = [
     'Gratuity = (monthly salary / 30) × days per year × years'),
 ];
 
-export const tools = [...specs, ...financeDepth, ...specialisedDepth].map((spec) => createTextTool(spec, {
+export const tools = [...specs, ...financeDepth, ...specialisedDepth, ...financeDepth3].map((spec) => createTextTool(spec, {
   slug: 'finance-calculators',
   categoryId: 'cat-finance-calculators',
   filterGroup: 'finance-calculators',

@@ -1074,3 +1074,7 @@ ToolVerse helps visitors find the right browser utility for their task quickly, 
 ## §93 — Engine Step 83: 78 Specialised/Date-Time/Education Calculators (DEC-101)
 1. **Tools:** Finance/Specialised +30 → 75, Everyday/Date-Time +28 → 65, Everyday & Education +20 → 70; exact CSV slugs, browser-only, EN+UR + Roman Urdu keywords, existing standard-io shell/classes, homepage mega-first, no UI/UX design change. Islamic-calendar and solar/moon results labelled estimates; customs/insurance use user-entered rates with verify note.
 2. **Scale:** Tracker `4,496` (`17` core + `4,479` engine); locales `30`. No new dependency (lightweight for SEO); main chunk ~2,452 kB (gzip ~709 kB).
+
+## §94 — Engine Step 84: 75 Calculator Depth Tools (DEC-102)
+1. **Tools:** Finance +25 → 100, Physics +15 → 50, Statistics +15 → 46, Chemistry +10 → 38, Engineering +10 → 39; exact CSV slugs, browser-only, EN+UR + Roman Urdu keywords, existing standard-io shell/classes, homepage mega-first, no UI/UX design change. VAT/GST rates user-entered with verify note; weld/rivet/key-size results labelled estimates.
+2. **Scale:** Tracker `4,571` (`17` core + `4,554` engine); locales `30`. No new dependency (lightweight for SEO); main chunk ~2,492 kB (gzip ~721 kB).

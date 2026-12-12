@@ -1,5 +1,6 @@
 import { createTextTool, STATISTICS_CALCULATORS_CATEGORY, type TextToolSpec } from '../text-utilities/template.ts';
 import { statisticsDepth } from '../calculator-depth/specs.ts';
+import { statisticsDepth3 } from '../calculator-depth/specs3.ts';
 
 // Step 66 mega expansion — 25 Statistics calculators from verified CSV.
 // Exact formulas; population vs sample stated; browser-only.
@@ -209,7 +210,7 @@ const specs: TextToolSpec[] = [
         'Box-plot summary, linear interpolation quartiles'); }, 'Min, Q1, median, Q3, max'),
 ];
 
-export const tools = [...specs, ...statisticsDepth].map((spec) => createTextTool(spec, {
+export const tools = [...specs, ...statisticsDepth, ...statisticsDepth3].map((spec) => createTextTool(spec, {
   slug: 'statistics-calculators', categoryId: 'cat-statistics-calculators',
   filterGroup: 'statistics-calculators', categoryName: STATISTICS_CALCULATORS_CATEGORY,
 }));
