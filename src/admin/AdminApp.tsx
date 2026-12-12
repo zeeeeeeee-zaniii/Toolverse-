@@ -1193,10 +1193,10 @@ export default function AdminApp() {
                       Math Calculators
                     </span>
                     <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
-                      {progressSummary.categoriesProgress.find((c) => c.slug === 'calculator-math')?.published ?? 0} / 50
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'calculator-math')?.published ?? 0} / 74
                     </div>
                     <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
-                      50 exact-formula calculators
+                      74 exact-formula calculators
                     </span>
                   </div>
 <div className="tv-recess p-4 space-y-1">

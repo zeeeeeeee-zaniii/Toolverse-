@@ -1,9 +1,11 @@
 import {
   createCalculatorTool,
+  createMixedCalculatorTool,
   fmt,
   requireInteger,
   type CalculatorSpec,
 } from './template.ts';
+import { specsBatch3Mixed, specsBatch3Numeric } from './batch3.ts';
 
 // Auto-discovered by src/tools/registry.ts (Vite glob) and src/server/toolDiscovery.ts
 // Calculator family, Math Calculators batches 1–2 — 50 exact-formula tools from the
@@ -1216,4 +1218,7 @@ const specsBatch2: CalculatorSpec[] = [
 ];
 
 
-export const tools = [...specs, ...specsBatch2].map(createCalculatorTool);
+export const tools = [
+  ...[...specs, ...specsBatch2, ...specsBatch3Numeric].map(createCalculatorTool),
+  ...specsBatch3Mixed.map(createMixedCalculatorTool),
+];

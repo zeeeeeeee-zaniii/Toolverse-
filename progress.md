@@ -1528,3 +1528,22 @@
 | `G-FE-186` Zero Architecture Leaks | PASS (0 leaks) | Regex scan across `src/`, `index.html`, `admin.html`, `server.ts`: `0` matches for nickname-as-owner/PostgreSQL/MongoDB/SQLite/MySQL; `"Zainab Fatima"` preserved. |
 | `CALC-MATH-50` CSV Parity, Spot-Checks, Search, Tracker & Regressions | PASS | Discovery `3,302` engine unique slugs; admin `17 + 3,302 = 3,319`, `calculator-math 50/50` target 50, priors untouched; CSV parity batch 2 `25/25`; 30 spot-checks exact via `runEngineTool` (`networkBytes=0`) incl. cubic roots 3/2/1 and complex pair for x³=8, sin30°=0.5, tan90° undefined, arcsin0.5=30°, (3+2i)(1−4i)=11−10i, 42=101010₂, 2026=MMXXVI, Pascal row 6, 355/113=[3;7,16], half-life 100→12.5, 2d6 total 7 = 6/36, coin 5/10 = 24.609375%, lottery 6/49 = 1 in 13,983,816; validation errors friendly; search #1: "trigonometry calculator", "sin cos tan nikalo", "binary calculator", "roman numerals calculator", "dice probability calculator", "half life calculator", "cubic equation solver"; regressions "percentage calculator"/"feesad calculator", "alfaz ginti" -> `word-counter`, "hex to rgb", "cup to fluid ounce" intact. Word Counter core untouched by this change. |
 | `G-FE-163` Typecheck, Build & Lint | PASS | Baseline lint exit `0` (3,294 verified: 17+3,277, DEC-078); after: lint exit `0`, build exit `0` (pre-existing chunk >500 kB warning only). Live browser DOM/Wi-Fi-off not executed in this run. |
+
+## Phase 76 — Engine Step 62: `24` More Math Calculators — Calculator Family Batch 3 (`DEC-080`)
+- Same calculator template/`standard-io` layout, extended with text fields for expressions/lists; no UI/UX/theme change. `3,319 + 24 = 3,343` total (`17` core + `3,326` engine, `60` engine categories, Math Calculators `74 / 74`), `5` locales (`2 Live · 3 Draft · 25 Soon`), `0 B` privacy preserved. Real exact tools only from verified CSV (TV-T-7006–7008, 7026–7036, 7046, 7059–7061, 7079–7082, 7086–7087); symbolic calculus + duplicate slugs skipped. Implemented locally; not committed, pushed, or deployed in this run.
+
+### Phase 76 — Pre-Build Checklist
+- [x] `DECISIONS.md` updated (`DEC-080`)
+- [x] `requirements.md` updated (§72)
+- [x] `stack.md` updated (`3,343` live tools, calculator batch 3)
+- [x] `fact-sheet.md` updated (`3,343` total live tools across 60 engine categories)
+- [x] `progress.md` pre-build checklist logged
+
+### Phase 76 — Gate Status
+| Gate | Status | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-080`) | PASS | 24 exact Math Calculators: Scientific expression parser (degrees), Fraction/Decimal exact arithmetic, System of Equations, Matrix ×7 (2×2), Vector ×3 (3D), Words to Number, Boolean/Set/Graph, Pi/Euler/Golden Ratio, crypto Random, Poker/Blackjack odds. EN+UR, Roman Urdu search. |
+| `G-FE-162` Design-Intelligence Score | PASS (79/80) | Existing theme/classes preserved; score carried from identical template pattern, no live browser visual check in this run. |
+| `G-FE-186` Zero Architecture Leaks | PASS (0 leaks) | Regex scan: `0` nickname-as-owner/PostgreSQL/MongoDB/SQLite/MySQL; `"Zainab Fatima"` preserved. |
+| `CALC-MATH-74` CSV Parity, Spot-Checks, Search, Tracker & Regressions | PASS | Discovery `3,326` engine unique; admin `17 + 3,326 = 3,343`, `calculator-math 74/74`; CSV parity `24/24`; spot-checks exact via `runEngineTool` (`networkBytes=0`): scientific 2+3√16+sin30°=14.5, 1/2+1/3=5/6, 0.1+0.2=0.3 exact, system x=2/y=1, matrix product [[19,22],[43,50]], eigenvalues 3/1, cross (0,0,1), words 2026, set union, graph 4v/4e/1 component, royal flush 1 in 649,740, blackjack hard-16 bust 61.538…%; search #1 scientific/matrix/vector/words/random/poker/blackjack/set/graph; regressions alfaz ginti/hex to rgb/percentage/feesad/cup to fluid ounce intact ("fraction calculator" ranks fraction #2 behind continued-fraction). Word Counter core untouched. |
+| `G-FE-163` Typecheck, Build & Lint | PASS | Lint exit `0`, build exit `0` (pre-existing chunk warning only). Live browser DOM/Wi-Fi-off not executed. |

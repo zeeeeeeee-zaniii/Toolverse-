@@ -600,7 +600,7 @@ const categories: AdminCategory[] = [
     slug: 'calculator-math',
     nameEn: 'Math Calculators',
     nameUr: 'ریاضی کیلکولیٹر (Math Calculators)',
-    descriptionEn: '50 exact-formula math calculators: percentage, roots, logarithms, factorial, GCD/LCM, primes, equations, sequences, trigonometry, complex numbers, bases, Roman numerals, growth/decay, probability and more.',
+    descriptionEn: '74 exact-formula math calculators: percentage, roots, equations, sequences, trigonometry, matrices, vectors, fractions, scientific expressions, sets, graphs, probability and more.',
     sortOrder: 65,
     isActive: true,
   },
@@ -2773,7 +2773,7 @@ export function getAdminProgressSummary(): AdminProgressSummary {
     'cat-unit-conversion-cholesterol': 2,
     'cat-unit-conversion-power-density': 2,
     'cat-unit-conversion-cooking-volume': 14,
-    'cat-calculator-math': 50,
+    'cat-calculator-math': 74,
   };
 
   const categoriesProgress: CategoryProgressItem[] = getCategories().map((cat) => {
