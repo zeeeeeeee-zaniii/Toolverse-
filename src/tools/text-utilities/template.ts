@@ -62,6 +62,30 @@ export const GENERATORS_CATEGORY = {
   bn: 'জেনারেটর (Generators)',
 };
 
+export const DESIGN_UTILITIES_CATEGORY = {
+  en: 'Design & Colour Tools',
+  ur: 'ڈیزائن اور رنگ اوزار (Design & Colour Tools)',
+  hi: 'डिज़ाइन और रंग उपकरण (Design & Colour Tools)',
+  ar: 'أدوات التصميم والألوان',
+  bn: 'ডিজাইন ও রঙের সরঞ্জাম (Design & Colour Tools)',
+};
+
+export const FINANCE_CALCULATORS_CATEGORY = {
+  en: 'Finance Calculators',
+  ur: 'مالی کیلکولیٹر (Finance Calculators)',
+  hi: 'वित्त कैलकुलेटर (Finance Calculators)',
+  ar: 'حاسبات المالية',
+  bn: 'অর্থ ক্যালকুলেটর (Finance Calculators)',
+};
+
+export const EVERYDAY_CALCULATORS_CATEGORY = {
+  en: 'Everyday & Health Calculators',
+  ur: 'روزمرہ اور صحت کیلکولیٹر (Everyday & Health Calculators)',
+  hi: 'रोज़मर्रा और स्वास्थ्य कैलकुलेटर (Everyday & Health Calculators)',
+  ar: 'حاسبات يومية وصحية',
+  bn: 'প্রতিদিনের ও স্বাস্থ্য ক্যালকুলেটর (Everyday & Health Calculators)',
+};
+
 export function createTextTool(
   spec: TextToolSpec,
   category: MegaCategory = {

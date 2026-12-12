@@ -80,7 +80,10 @@ export type ToolFilterGroup =
   | 'calculator-math'
   | 'text-utilities'
   | 'developer-utilities'
-  | 'generators';
+  | 'generators'
+  | 'design-utilities'
+  | 'finance-calculators'
+  | 'everyday-calculators';
 export type CorePageView =
   | 'home'
   | 'word-counter'
@@ -868,6 +871,36 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
       ar: '48 مولدًا كبيرًا: كلمات المرور وPIN وعبارة المرور والاختيار العشوائي والنرد والعملة واليانصيب وأسماء المستخدمين والأعمال والشعارات',
       bn: '48টি বড় জেনারেটর: পাসওয়ার্ড, পিন, পাসফ্রেজ, র‍্যান্ডম পিকার, পাশা, কয়েন, লটারি, ইউজারনেম, ব্যবসার নাম, স্লোগান',
     },
+  }, {
+    id: 'design-utilities',
+    label: { en: 'Design & Colour Tools', ur: 'ڈیزائن اور رنگ اوزار (Design & Colour Tools)', hi: 'डिज़ाइन और रंग उपकरण (Design & Colour Tools)', ar: 'أدوات التصميم والألوان', bn: 'ডিজাইন ও রঙের সরঞ্জাম (Design & Colour Tools)' },
+    shortDesc: {
+      en: '25 mega design tools: colour picker, palette, gradient, contrast checker, box shadow, button maker, CSS generators — 0 bytes uploaded',
+      ur: '25 بڑے ڈیزائن اوزار: رنگ چننا، پیليٹ، گریڈینٹ، کنٹراسٹ، شیڈو، بٹن اور سی ایس ایس جنریٹر — صفر بائٹس اپلوڈ',
+      hi: '25 बड़े डिज़ाइन उपकरण: कलर पिकर, पैलेट, ग्रेडिएंट, कंट्रास्ट, शैडो, बटन और CSS जनरेटर — 0 बाइट अपलोड',
+      ar: '25 أداة تصميم كبرى: منتقي الألوان واللوحة والتدرج والتباين والظل والأزرار ومولدات CSS — صفر بايت مرفوع',
+      bn: '25টি বড় ডিজাইন সরঞ্জাম: কালার পিকার, প্যালেট, গ্রেডিয়েন্ট, কন্ট্রাস্ট, শ্যাডো, বাটন ও CSS জেনারেটর — 0 বাইট আপলোড',
+    },
+  }, {
+    id: 'finance-calculators',
+    label: { en: 'Finance Calculators', ur: 'مالی کیلکولیٹر (Finance Calculators)', hi: 'वित्त कैलकुलेटर (Finance Calculators)', ar: 'حاسبات المالية', bn: 'অর্থ ক্যালকুলেটর (Finance Calculators)' },
+    shortDesc: {
+      en: '25 finance calculators: EMI, loan, mortgage, SIP, FD, retirement, salary, break-even, ROI, NPV and IRR with stated assumptions',
+      ur: '25 مالی کیلکولیٹر: قسط، قرض، رہن، بچت، ریٹائرمنٹ، تنخواہ اور سرمایہ کاری — مفروضے واضح لکھے ہیں',
+      hi: '25 वित्त कैलकुलेटर: EMI, ऋण, बंधक, SIP, FD, सेवानिवृत्ति, वेतन, ROI, NPV और IRR — मान्यताएँ स्पष्ट',
+      ar: '25 حاسبة مالية: القسط والقرض والرهن والادخار والتقاعد والراتب والعائد — مع ذكر الافتراضات',
+      bn: '25টি অর্থ ক্যালকুলেটর: EMI, ঋণ, বন্ধক, SIP, FD, অবসর, বেতন, ROI, NPV ও IRR — অনুমান স্পষ্ট',
+    },
+  }, {
+    id: 'everyday-calculators',
+    label: { en: 'Everyday & Health Calculators', ur: 'روزمرہ اور صحت کیلکولیٹر (Everyday & Health Calculators)', hi: 'रोज़मर्रा और स्वास्थ्य कैलकुलेटर (Everyday & Health Calculators)', ar: 'حاسبات يومية وصحية', bn: 'প্রতিদিনের ও স্বাস্থ্য ক্যালকুলেটর (Everyday & Health Calculators)' },
+    shortDesc: {
+      en: '25 everyday calculators: age, GPA, attendance, paint, tiles, fuel and electricity bill, BMI, BMR, TDEE, sleep cycles',
+      ur: '25 روزمرہ کیلکولیٹر: عمر، جی پی اے، حاضری، پینٹ، ٹائل، ایندھن، بجلی بل، بی ایم آئی اور نیند',
+      hi: '25 रोज़मर्रा कैलकुलेटर: आयु, GPA, उपस्थिति, पेंट, टाइल, ईंधन, बिजली बिल, BMI और नींद',
+      ar: '25 حاسبة يومية: العمر والمعدل والحضور والدهان والبلاط والوقود وفاتورة الكهرباء ومؤشر كتلة الجسم والنوم',
+      bn: '25টি প্রতিদিনের ক্যালকুলেটর: বয়স, GPA, উপস্থিতি, পেইন্ট, টাইল, জ্বালানি, বিদ্যুৎ বিল, BMI ও ঘুম',
+    },
   },
 ];
 
@@ -1592,6 +1625,9 @@ export function getToolFilterGroup(
   if (catSlug === 'text-utilities') return 'text-utilities';
   if (catSlug === 'developer-utilities') return 'developer-utilities';
   if (catSlug === 'generators') return 'generators';
+  if (catSlug === 'design-utilities') return 'design-utilities';
+  if (catSlug === 'finance-calculators') return 'finance-calculators';
+  if (catSlug === 'everyday-calculators') return 'everyday-calculators';
   if (catSlug === 'pressure') return 'pressure';
   if (catSlug === 'mass-weight') return 'mass-weight';
   if (catSlug === 'energy') return 'energy';
@@ -4666,6 +4702,9 @@ export function searchTools(query: string, catalog: BenchToolItem[] = BENCH_TOOL
     }
 
     let score = 0;
+    if (enTitle === q || tool.slug === q.replace(/\s+/g, '-')) {
+      score += 200;
+    }
     if (
       enTitle.includes(q) ||
       urTitle.includes(q) ||

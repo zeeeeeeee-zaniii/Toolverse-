@@ -1227,6 +1227,9 @@ const CATEGORY_VISUAL_MAP: Record<ToolFilterGroup, { tone: PastelPalette; Icon: 
   'text-utilities': { tone: PASTEL_TONES.plum, Icon: Type },
   'developer-utilities': { tone: PASTEL_TONES.cobalt, Icon: Braces },
   'generators': { tone: PASTEL_TONES.amber, Icon: Sparkles },
+  'design-utilities': { tone: PASTEL_TONES.plum, Icon: Palette },
+  'finance-calculators': { tone: PASTEL_TONES.teal, Icon: Coins },
+  'everyday-calculators': { tone: PASTEL_TONES.coral, Icon: Activity },
 };
 
 export const CategoryDefiningVisual: React.FC<{ categoryId: ToolFilterGroup }> = ({ categoryId }) => {
@@ -1930,6 +1933,36 @@ export const CATEGORY_CARD_THEMES: Record<ToolFilterGroup, CategoryCardTheme> = 
     cardHoverBorder: '#D97706',
     cardHoverShadow: 'rgba(180,83,9,0.18)',
     accentBand: '#B45309',
+  },
+  'design-utilities': {
+    primary: '#BE185D',
+    badgeBg: '#FCE7F3',
+    badgeInk: '#831843',
+    badgeBorder: 'rgba(190,24,93,0.28)',
+    cardBorder: 'rgba(190,24,93,0.22)',
+    cardHoverBorder: '#9D174D',
+    cardHoverShadow: 'rgba(190,24,93,0.18)',
+    accentBand: '#BE185D',
+  },
+  'finance-calculators': {
+    primary: '#0F766E',
+    badgeBg: '#CCFBF1',
+    badgeInk: '#134E4A',
+    badgeBorder: 'rgba(15,118,110,0.28)',
+    cardBorder: 'rgba(15,118,110,0.22)',
+    cardHoverBorder: '#115E59',
+    cardHoverShadow: 'rgba(15,118,110,0.18)',
+    accentBand: '#0F766E',
+  },
+  'everyday-calculators': {
+    primary: '#C2410C',
+    badgeBg: '#FFEDD5',
+    badgeInk: '#7C2D12',
+    badgeBorder: 'rgba(194,65,12,0.28)',
+    cardBorder: 'rgba(194,65,12,0.22)',
+    cardHoverBorder: '#9A3412',
+    cardHoverShadow: 'rgba(194,65,12,0.18)',
+    accentBand: '#C2410C',
   },
 };
 

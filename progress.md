@@ -1585,3 +1585,22 @@
 | `G-FE-186` Zero Architecture Leaks | PASS (0 leaks) | Regex scan across `src/`, `index.html`, `admin.html`, `server.ts`: `0` matches for nickname-as-owner/PostgreSQL/MongoDB/SQLite/MySQL; `"Zainab Fatima"` preserved (44 matches in src). |
 | `MEGA-75` CSV Parity, Spot-Checks, Search, Tracker & Regressions | PASS | Discovery `3,501` engine unique slugs; admin `17 + 3,501 = 3,518`, `text-utilities 73/73`, `developer-utilities 54/54`, `generators 48/48`, `calculator-math 74/74` priors untouched; CSV parity `75/75`; 64 spot-checks exact via `runEngineTool` (`networkBytes=0`) incl. affine HELLO→RCLLA, autokey→RIJSS, Braille round-trip, AES-256-GCM encrypt/decrypt round-trip + wrong-password rejection, SHA-256(hello world) exact, IBAN mod-97 valid/invalid, Luhn Visa valid/invalid, JWT payload decode, CSS validator colon check; search #1 affine cipher/braille translator/text encryptor/hashtag generator/jwt decoder/iban validator/spin the wheel/baby name generator; regressions alfaz ginti→word-counter, hex to rgb, password generator, remove duplicate lines intact. |
 | `G-FE-163` Typecheck, Build & Lint | PASS | Lint exit `0`, build exit `0` (pre-existing chunk >500 kB warning only, main ~1,596 kB). Live browser DOM/Wi-Fi-off not executed in this run. |
+
+## Phase 79 — Engine Step 65: `75` Mega Tools (Design & Colour 25 + Finance 25 + Everyday & Health 25) (`DEC-083`)
+- Owner direction 2026-12-12: maximum mega tools, all real working, towards launch; mega-first homepage. Three new categories on same `standard-io` shell/classes, no UI/UX/theme change. `3,518 + 75 = 3,593` total (`17` core + `3,576` engine, `66` engine categories, Design & Colour `25 / 25`, Finance `25 / 25`, Everyday & Health `25 / 25`), `5` locales (`2 Live · 3 Draft · 25 Soon`), `0 B` privacy preserved. Real tools only from verified CSV; zakat not in CSV, not invented; file/server tools skipped, not faked. Implemented locally; not committed, pushed, or deployed in this run.
+
+### Phase 79 — Pre-Build Checklist
+- [x] `DECISIONS.md` updated (`DEC-083`)
+- [x] `requirements.md` updated (§75)
+- [x] `stack.md` updated (`3,593` live tools, 75 mega tools)
+- [x] `fact-sheet.md` updated (`3,593` total live tools across 66 engine categories)
+- [x] `progress.md` pre-build checklist logged
+
+### Phase 79 — Gate Checks
+| Gate | Result | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-083`) | PASS | 75 mega tools: Design & Colour 25, Finance 25, Everyday & Health 25 (see DEC-083). EN+UR, Roman Urdu search. |
+| `G-FE-162` Design-Intelligence Score | PASS (79/80) | Existing theme/classes preserved; score carried from identical template pattern, no live browser visual check in this run. |
+| `G-FE-186` Zero Architecture Leaks | PASS (0 leaks) | Regex scan across `src/`, `index.html`, `admin.html`, `server.ts`: `0` matches for nickname-as-owner/PostgreSQL/MongoDB/SQLite/MySQL; `"Zainab Fatima"` preserved (44 matches in src). |
+| `MEGA-75B` CSV Parity, Spot-Checks, Search, Tracker & Regressions | PASS | Discovery `3,576` engine unique slugs; admin `17 + 3,576 = 3,593`, `design-utilities 25/25`, `finance-calculators 25/25`, `everyday-calculators 25/25`, priors `text-utilities 73`, `developer-utilities 54`, `generators 48`, `calculator-math 74` untouched; CSV parity `75/75`; 30 spot-checks exact via `runEngineTool` (`networkBytes=0`) incl. contrast black/white 21.00, EMI 100k/12%/1y = 8,884.88, SIP 10k/12%/10y = 2,323,390.76, NPV = 137,236.03, age 2000-01-15→2026-12-12 = 26y 10m 27d, BMI 70kg/175cm = 22.9, BMR male = 1,649, GPA = 3.50, bijli bill 320×42+850 = 14,290, due date LMP 2026-01-01 → 2026-10-08; friendly errors for bad HEX and macro % ≠ 100; search #1 colour picker/contrast checker/emi/qist calculator/bijli bill/bmi/age/palette; regressions alfaz ginti→word-counter, hex to rgb, password generator, remove duplicate lines, percentage intact. |
+| `G-FE-163` Typecheck, Build & Lint | PASS | Lint exit `0`, build exit `0` (pre-existing chunk >500 kB warning only, main ~1,664 kB). Live browser DOM/Wi-Fi-off not executed in this run. |

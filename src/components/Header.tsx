@@ -301,6 +301,21 @@ const POPULAR_TOOLS_BY_GROUP: Record<ToolFilterGroup, string[]> = {
     'random-picker',
     'instagram-username-generator',
   ],
+  'design-utilities': [
+    'colour-picker',
+    'palette-generator',
+    'contrast-checker',
+  ],
+  'finance-calculators': [
+    'emi-calculator',
+    'loan-calculator',
+    'sip-calculator',
+  ],
+  'everyday-calculators': [
+    'age-calculator',
+    'bmi-calculator',
+    'electricity-bill-calculator',
+  ],
 };
 
 export const Header: React.FC<HeaderProps> = ({

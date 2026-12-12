@@ -627,6 +627,30 @@ const categories: AdminCategory[] = [
     descriptionEn: '48 mega generators: password, memorable password, PIN, passphrase, random colour/letter/yes-no/picker, dice roller, coin flip, lottery, bingo, magic 8 ball, Instagram/TikTok/gaming usernames, business/brand/blog/domain names, wedding hashtags, slogans, taglines. Crypto randomness, browser-only.',
     sortOrder: 68,
     isActive: true,
+  }, {
+    id: 'cat-design-utilities',
+    slug: 'design-utilities',
+    nameEn: 'Design & Colour Tools',
+    nameUr: 'ڈیزائن اور رنگ اوزار (Design & Colour Tools)',
+    descriptionEn: '25 mega design tools: colour picker, gradient/palette generators, WCAG contrast checker, box-shadow/border-radius/button/gradient-text CSS makers, placeholder SVG, favicon tags, colour-blindness simulator, clip-path/grid/flexbox/animation CSS, SVG icons, patterns, blob/wave, glass/neumorphism, loader and scrollbar CSS, colour-name finder. Browser-only, 0 bytes uploaded.',
+    sortOrder: 69,
+    isActive: true,
+  }, {
+    id: 'cat-finance-calculators',
+    slug: 'finance-calculators',
+    nameEn: 'Finance Calculators',
+    nameUr: 'مالی کیلکولیٹر (Finance Calculators)',
+    descriptionEn: '25 finance calculators: EMI, loan, mortgage, compound interest, SIP, FD, RD, retirement, savings goal, credit-card/debt payoff, loan comparison, refinance, down payment, salary, take-home pay, overtime, freelance rate, break-even, ROI, CAGR, NPV, IRR, inflation, gratuity. Assumptions stated in every result.',
+    sortOrder: 70,
+    isActive: true,
+  }, {
+    id: 'cat-everyday-calculators',
+    slug: 'everyday-calculators',
+    nameEn: 'Everyday & Health Calculators',
+    nameUr: 'روزمرہ اور صحت کیلکولیٹر (Everyday & Health Calculators)',
+    descriptionEn: '25 everyday calculators: age, date difference, business days, grade/GPA/final grade, attendance, reading/typing speed, paint, tiles, flooring, fuel cost, electricity bill estimate, data usage, BMI, BMR, TDEE, macros, water intake, heart-rate zones, sleep cycles, pregnancy due date, Pythagorean theorem, concrete volume. Health results are estimates with disclaimers.',
+    sortOrder: 71,
+    isActive: true,
   },
 ];
 
@@ -694,7 +718,10 @@ function isEngineCategoryId(categoryId: string): boolean {
     categoryId === 'cat-calculator-math' ||
     categoryId === 'cat-text-utilities' ||
     categoryId === 'cat-developer-utilities' ||
-    categoryId === 'cat-generators'
+    categoryId === 'cat-generators' ||
+    categoryId === 'cat-design-utilities' ||
+    categoryId === 'cat-finance-calculators' ||
+    categoryId === 'cat-everyday-calculators'
   );
 }
 
@@ -2668,6 +2695,12 @@ export async function registerEngineToolsIntoStore(): Promise<number> {
                                                                                       ? 'Developer Utilities'
                                                                                     : def.categorySlug === 'generators'
                                                                                       ? 'Generators'
+                                                                                    : def.categorySlug === 'design-utilities'
+                                                                                      ? 'Design & Colour Tools'
+                                                                                    : def.categorySlug === 'finance-calculators'
+                                                                                      ? 'Finance Calculators'
+                                                                                    : def.categorySlug === 'everyday-calculators'
+                                                                                      ? 'Everyday & Health Calculators'
                                                                               : 'Length Pairs',
       status: 'published',
       processingMode: 'browser',
@@ -2683,7 +2716,7 @@ export async function registerEngineToolsIntoStore(): Promise<number> {
               ? 'Amount, source & target currencies + live or manual rate'
               : def.categorySlug === 'data-format'
                 ? 'Pasted text or local file (.json, .csv, .tsv, .xml, .yaml, .toml, .sql, .html, .md, .txt)'
-                : def.categorySlug === 'text-utilities' || def.categorySlug === 'developer-utilities' || def.categorySlug === 'generators'
+                : def.categorySlug === 'text-utilities' || def.categorySlug === 'developer-utilities' || def.categorySlug === 'generators' || def.categorySlug === 'design-utilities' || def.categorySlug === 'finance-calculators' || def.categorySlug === 'everyday-calculators'
                   ? 'Pasted text or options (processed in browser, 0 bytes uploaded)'
                   : def.categorySlug === 'calculator-math'
                     ? 'Numeric or text values for the exact formula'
@@ -2814,6 +2847,9 @@ export function getAdminProgressSummary(): AdminProgressSummary {
     'cat-text-utilities': 73,
     'cat-developer-utilities': 54,
     'cat-generators': 48,
+    'cat-design-utilities': 25,
+    'cat-finance-calculators': 25,
+    'cat-everyday-calculators': 25,
   };
 
   const categoriesProgress: CategoryProgressItem[] = getCategories().map((cat) => {
