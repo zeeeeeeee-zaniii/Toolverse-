@@ -1098,3 +1098,7 @@ ToolVerse helps visitors find the right browser utility for their task quickly, 
 ## §99 — Engine Step 89: 54 Research High-Demand Browser Tools (DEC-107)
 1. **Scope:** Research list browser 67 mein se 54 real browser tools; 13 skipped not faked (InPage mapping, HEIC/OCR/background-remover/upscaler/enhancer, MP4→MP3, video GIF/compressor/trimmer, MOV/MKV/WebM→MP4 — heavy codec/AI lightweight ke khilaf). Partial tools (PDF editor, PDF↔Word/Excel/PowerPoint) limits tool ke andar stated. Pakistan tools rates/formulas assumptions stated, editable, official claim nahi.
 2. **Scale:** Tracker `4,897` (`17` core + `4,880` engine); locales `30`. Heavy libs qrcode/jsqr/lamejs lazy chunks; main chunk ~2,773 kB (gzip ~824 kB).
+
+## §100 — Engine Step 90: 38 Traffic-Cluster International Tools (DEC-108)
+1. **Scope:** Traffic clusters pehle, international audience dhyan mein. Audit first — Step 89 Pakistan cluster tools already existed, duplicates nahi banaye; sirf missing international variants: passport/visa photo presets (US/UK/EU/Schengen/India/UAE/China/Canada/Australia/Pakistan), compress image 20/50/100/200KB pages, QR variants (WiFi/vCard/WhatsApp/URL/email/SMS/phone/location), generic income tax/electricity bill/gold/land area, GPA/grade/SAT-ACT student tools, prayer any city, Qibla, Hijri both directions. Presets/formulas stated, official claim nahi.
+2. **Scale:** Tracker `4,935` (`17` core + `4,918` engine); locales `30`. No new dependency; main chunk ~2,794 kB (gzip ~832 kB).

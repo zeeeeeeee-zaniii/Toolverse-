@@ -61,3 +61,4 @@
 - **Engine Step 87 (`79` Mega File Tools Only):** developer 159, file 85, audio/video 45, image 58, design 63, SEO/marketing 59, generators 90, everyday-education 92, text 105, creator 49; zero calculators per owner order (`4,800` total live tools, `30` locales).
 - **Engine Step 88 (`43` Mega File Tools Only):** developer 183, file 96, everyday-education 99, design 64; zero calculators per owner order, strict worth-it mega exhausted (`4,843` total live tools, `30` locales).
 - **Engine Step 89 (`54` Research Browser Tools):** text 119, everyday-education 107, finance 111, image 65, pdf 24, file 100, audio/video 50; 13 of 67 skipped not faked (heavy codec/AI vs lightweight) (`4,897` total live tools, `30` locales).
+- **Engine Step 90 (`38` Traffic-Cluster International Tools):** image 79, file 108, finance 116, text 130; audit-first, Step 89 cluster duplicates avoided (`4,935` total live tools, `30` locales).

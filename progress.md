@@ -1896,3 +1896,14 @@
 | `ENG-89` Discovery & Spot-Checks | PASS with caveats | Vite SSR discovery `4,880` engine, unique slugs; `17 + 4,880 = 4,897`. Spot exact: salary tax Rs 150,000/mo → tax Rs 6,000/mo; MDCAT aggregate 85.2%; zakat Rs 46,250; 10 marla = 0.5 kanal; QR generator SVG + QR scanner decoded exact URL; PDF→Word/Excel/PPT partial files; Word/Excel/PPT→PDF; WAV→MP3 16.9 KB then MP3 cut 0–1s. Canvas JPEG tools (exact-KB, form resizers, PNG/WebP→JPG) and MP3→WAV need browser canvas/decoder — honest error in Node, same pattern as existing WebP tool. |
 | `G-FE-187` Zero Architecture Leaks | PASS (0 leaks) | Scan new file: 0 nickname-as-owner/PostgreSQL/MongoDB/SQLite/MySQL; "Zainab Fatima" preserved. |
 | `G-FE-164` Typecheck, Build & Lint | PASS | Lint exit 0, build exit 0 (main ~2,773 kB gzip ~824 kB; jsQR/lamejs/qrcode lazy chunks; pre-existing >500 kB warning only). Live browser DOM/Wi-Fi-off not executed. |
+
+## Phase 104 — Engine Step 90: 38 Traffic-Cluster International Tools (`DEC-108`)
+- Image 79, file 108, finance 116, text 130; tracker `4,935`, locales `30`, design unchanged. Audit first: Step 89 cluster tools already existed, only missing international variants added. Implemented locally; not committed, pushed, or deployed in this run.
+
+### Phase 104 — Gate Checks
+| Gate | Result | Evidence |
+|---|---|---|
+| `G-FE-162` Decision Record (`DEC-108`) | PASS | 38 traffic-cluster international tools (see DEC-108). |
+| `ENG-90` Discovery & Spot-Checks | PASS with caveats | Discovery `4,918` engine, unique slugs; `17 + 4,918 = 4,935`; text 130, finance 116, image 79, file 108; all 38 new slugs discovered. Spot exact: 88% = GPA 3.3 B+; CGPA 8.5/10 = 80.75%; UK 68% = 2:1; SAT 1300 ≈ ACT 27; ACT 28 ≈ SAT 1310; Qibla Lahore 260.31° West; 1 Ramadan 1447 = 2026-02-18; 2026-12-13 = Rajab 4, 1448 AH; WiFi/vCard/WhatsApp/URL/email/SMS/phone/location QR payloads generated as SVG. Search #1: us passport photo, wifi qr, gpa converter, qibla direction, compress image to 50kb, sat to act, prayer times dubai; regressions hex to rgb, password generator, pdf compressor, zakat calculator, qr code generator intact. Canvas JPEG photo/KB tools need browser canvas — honest error in Node, same pattern as existing exact-KB tool. |
+| `G-FE-187` Zero Architecture Leaks | PASS (0 leaks) | Scan new file: 0 nickname-as-owner/PostgreSQL/MongoDB/SQLite/MySQL; "Zainab Fatima" preserved. |
+| `G-FE-164` Typecheck, Build & Lint | PASS | Lint exit 0, build exit 0 (main ~2,794 kB gzip ~832 kB; no new dependency; pre-existing >500 kB warning only). Live browser DOM/Wi-Fi-off not executed. |
