@@ -281,6 +281,11 @@ const POPULAR_TOOLS_BY_GROUP: Record<ToolFilterGroup, string[]> = {
     'fluid-ounce-to-cup-converter',
     'tablespoon-to-fluid-ounce-converter',
   ],
+  'calculator-math': [
+    'percentage-calculator',
+    'square-root-calculator',
+    'quadratic-equation-solver',
+  ],
 };
 
 export const Header: React.FC<HeaderProps> = ({

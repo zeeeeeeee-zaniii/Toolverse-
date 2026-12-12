@@ -301,6 +301,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
       'unit-conversion-cholesterol': [],
       'unit-conversion-power-density': [],
       'unit-conversion-cooking-volume': [],
+      'calculator-math': [],
     };
     for (const item of liveTools) {
       grouped[getToolFilterGroup(item)].push(item);

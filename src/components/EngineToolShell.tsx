@@ -310,6 +310,11 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
       ? (executionResult.data as ColorConversionOutput)
       : null;
 
+  const genericOutput =
+    toolDef.layout === 'standard-io' && executionResult?.ok
+      ? (executionResult.data as { formattedResult?: string; formulaText?: string; detailText?: string })
+      : null;
+
   const relatedTools = useMemo(() => {
     if (
       (toolDef.layout !== 'unit-converter' && toolDef.layout !== 'color-converter') ||
@@ -385,7 +390,9 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
           ? `${inputValue} ${unitOutput.fromSymbol} = ${unitOutput.formattedResult} ${unitOutput.toSymbol}`
           : colorOutput
             ? colorOutput.formattedResult
-            : '';
+            : genericOutput?.formattedResult
+              ? genericOutput.formattedResult
+              : '';
     if (!summaryText) return;
     try {
       await navigator.clipboard.writeText(summaryText);
@@ -2160,13 +2167,55 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
             ))}
           </div>
           {executionResult && (
-            <div className="tv-recess p-4 border text-sm" style={{ borderColor: 'var(--tv-hairline)' }}>
-              {executionResult.ok ? (
+            <div className="tv-recess p-4 sm:p-5 border space-y-3" style={{ borderColor: 'var(--tv-hairline)' }}>
+              {executionResult.ok && genericOutput?.formattedResult ? (
+                <>
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="space-y-1 min-w-0">
+                      <p className="tv-smallcaps text-xs m-0" style={{ color: 'var(--tv-gold-ink)' }}>
+                        {lang === 'ur' ? 'نتیجہ' : 'Result'}
+                      </p>
+                      <div className="tv-mono text-xl sm:text-3xl font-bold break-words" style={{ color: 'var(--tv-ink)' }} dir="ltr">
+                        {genericOutput.formattedResult}
+                      </div>
+                      {genericOutput.detailText ? (
+                        <p className="text-xs sm:text-sm m-0" style={{ color: 'var(--tv-ink-muted)' }} dir="ltr">
+                          {genericOutput.detailText}
+                        </p>
+                      ) : null}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleCopy}
+                      className="tv-control min-h-[44px] px-5 inline-flex items-center justify-center gap-2 text-sm font-bold shrink-0 transition-opacity hover:opacity-90"
+                      style={{ backgroundColor: 'var(--tv-burgundy)', color: 'var(--tv-burgundy-contrast)' }}
+                    >
+                      {copied ? (
+                        <Check className="w-4 h-4 shrink-0" strokeWidth={2} aria-hidden="true" />
+                      ) : (
+                        <Copy className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                      )}
+                      <span>{copied ? t.copiedSummary : lang === 'ur' ? 'نتیجہ کاپی کریں' : 'Copy result'}</span>
+                    </button>
+                  </div>
+                  <div className="pt-3 border-t flex flex-wrap items-center justify-between gap-3 text-xs" style={{ borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink-muted)' }}>
+                    <span className="font-medium" dir="ltr">{genericOutput.formulaText}</span>
+                    <div className="flex items-center gap-3 tv-mono" dir="ltr" style={{ color: 'var(--tv-sage-ink)' }}>
+                      <span className="inline-flex items-center gap-1">
+                        <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                        {executionResult.meta.durationMs} ms
+                      </span>
+                      <span>·</span>
+                      <span>0 B network</span>
+                    </div>
+                  </div>
+                </>
+              ) : executionResult.ok ? (
                 <pre className="tv-mono text-xs overflow-x-auto m-0" dir="ltr">
                   {JSON.stringify(executionResult.data, null, 2)}
                 </pre>
               ) : (
-                <p className="m-0" style={{ color: 'var(--tv-alarm)' }}>{executionResult.error}</p>
+                <p className="m-0 text-sm" style={{ color: 'var(--tv-alarm)' }}>{executionResult.error}</p>
               )}
             </div>
           )}

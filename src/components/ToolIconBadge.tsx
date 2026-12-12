@@ -1084,6 +1084,18 @@ export const ToolIconBadge: React.FC<ToolIconBadgeProps> = ({
     );
   }
 
+  if (/(?:-calculator|-checker|-solver)$/.test(toolId)) {
+    return (
+      <span
+        className={`tv-tool-logo tv-pastel-tile ${boxClass} inline-flex items-center justify-center shrink-0 border ${className}`}
+        style={tileStyleVars(PASTEL_TONES.indigo)}
+        aria-hidden="true"
+      >
+        <Calculator className={iconClass} strokeWidth={2} />
+      </span>
+    );
+  }
+
   // Pair converters: category pastel tile + matching icon / unit pair
   const pairMatch = /^(.+)-to-(.+?)(?:-time)?-converter$/.exec(toolId);
   if (pairMatch) {
@@ -1210,6 +1222,7 @@ const CATEGORY_VISUAL_MAP: Record<ToolFilterGroup, { tone: PastelPalette; Icon: 
   'unit-conversion-cholesterol': { tone: PASTEL_TONES.amber, Icon: FlaskConical },
   'unit-conversion-power-density': { tone: PASTEL_TONES.ochre, Icon: Zap },
   'unit-conversion-cooking-volume': { tone: PASTEL_TONES.teal, Icon: Scale },
+  'calculator-math': { tone: PASTEL_TONES.indigo, Icon: Calculator },
 };
 
 export const CategoryDefiningVisual: React.FC<{ categoryId: ToolFilterGroup }> = ({ categoryId }) => {
@@ -1873,6 +1886,16 @@ export const CATEGORY_CARD_THEMES: Record<ToolFilterGroup, CategoryCardTheme> = 
     cardHoverBorder: '#0F766E',
     cardHoverShadow: 'rgba(15,118,110,0.18)',
     accentBand: '#0F766E',
+  },
+  'calculator-math': {
+    primary: '#4F46E5',
+    badgeBg: '#E0E7FF',
+    badgeInk: '#3730A3',
+    badgeBorder: 'rgba(79,70,229,0.28)',
+    cardBorder: 'rgba(79,70,229,0.22)',
+    cardHoverBorder: '#4338CA',
+    cardHoverShadow: 'rgba(79,70,229,0.18)',
+    accentBand: '#4F46E5',
   },
 };
 

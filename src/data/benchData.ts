@@ -76,7 +76,8 @@ export type ToolFilterGroup =
   | 'unit-conversion-blood-glucose'
   | 'unit-conversion-cholesterol'
   | 'unit-conversion-power-density'
-  | 'unit-conversion-cooking-volume';
+  | 'unit-conversion-cooking-volume'
+  | 'calculator-math';
 export type CorePageView =
   | 'home'
   | 'word-counter'
@@ -824,6 +825,16 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
       ar: 'جميع محولات حجم الطهي الـ 14 عبر Cup, Tablespoon, Teaspoon, Milliliter, Fluid Ounce, Liter, Pint, Quart',
       bn: 'Cup, Tablespoon, Teaspoon, Milliliter, Fluid Ounce, Liter, Pint, Quart-এর সব 14টি রান্নার আয়তন (Cooking Volume) রূপান্তরকারী',
     },
+  }, {
+    id: 'calculator-math',
+    label: { en: 'Math Calculators', ur: 'ریاضی کیلکولیٹر (Math Calculators)', hi: 'गणित कैलकुलेटर (Math Calculators)', ar: 'حاسبات الرياضيات', bn: 'গণিত ক্যালকুলেটর (Math Calculators)' },
+    shortDesc: {
+      en: '25 exact-formula math calculators: percentage, roots, logarithms, factorial, GCD/LCM, primes, equations, sequences and more',
+      ur: '25 درست فارمولے والے ریاضی کیلکولیٹر: فیصد، جذر، لوگارتم، فیکٹوریل، GCD/LCM، مفرد اعداد، مساوات اور سلسلے',
+      hi: '25 सटीक-सूत्र गणित कैलकुलेटर: प्रतिशत, मूल, लघुगणक, भाज्य, GCD/LCM, अभाज्य, समीकरण और अनुक्रम',
+      ar: '25 حاسبة رياضيات بصيغ دقيقة: النسبة المئوية والجذور واللوغاريتمات والمضروب والمعادلات والمتتاليات',
+      bn: '25টি সঠিক-সূত্রের গণিত ক্যালকুলেটর: শতাংশ, মূল, লগারিদম, ফ্যাক্টোরিয়াল, GCD/LCM, মৌলিক সংখ্যা, সমীকরণ ও ধারা',
+    },
   },
 ];
 
@@ -1544,6 +1555,7 @@ export function getToolFilterGroup(
   if (catSlug === 'unit-conversion-power-density') return 'unit-conversion-power-density';
   if (catSlug === 'unit-conversion-cholesterol') return 'unit-conversion-cholesterol';
   if (catSlug === 'unit-conversion-blood-glucose') return 'unit-conversion-blood-glucose';
+  if (catSlug === 'calculator-math') return 'calculator-math';
   if (catSlug === 'pressure') return 'pressure';
   if (catSlug === 'mass-weight') return 'mass-weight';
   if (catSlug === 'energy') return 'energy';

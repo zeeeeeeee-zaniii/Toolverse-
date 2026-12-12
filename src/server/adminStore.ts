@@ -595,6 +595,14 @@ const categories: AdminCategory[] = [
     descriptionEn: 'Full 14 exact cooking volume converters across Cup, Tablespoon, Teaspoon, Milliliter, Fluid Ounce, Liter, Pint, Quart.',
     sortOrder: 64,
     isActive: true,
+  }, {
+    id: 'cat-calculator-math',
+    slug: 'calculator-math',
+    nameEn: 'Math Calculators',
+    nameUr: 'ریاضی کیلکولیٹر (Math Calculators)',
+    descriptionEn: '25 exact-formula math calculators: percentage, exponent, logarithm, roots, factorial, GCD/LCM, primes, quadratic/linear equations, sequences, Fibonacci, modular arithmetic, rounding, absolute value and reciprocal.',
+    sortOrder: 65,
+    isActive: true,
   },
 ];
 
@@ -658,7 +666,8 @@ function isEngineCategoryId(categoryId: string): boolean {
     categoryId === 'cat-unit-conversion-blood-glucose' ||
     categoryId === 'cat-unit-conversion-cholesterol' ||
     categoryId === 'cat-unit-conversion-power-density' ||
-    categoryId === 'cat-unit-conversion-cooking-volume'
+    categoryId === 'cat-unit-conversion-cooking-volume' ||
+    categoryId === 'cat-calculator-math'
   );
 }
 
@@ -2624,6 +2633,8 @@ export async function registerEngineToolsIntoStore(): Promise<number> {
                                                                                       ? 'Power Density Pairs'
                                                                                     : def.categorySlug === 'unit-conversion-cooking-volume'
                                                                                       ? 'Cooking Volume Pairs'
+                                                                                    : def.categorySlug === 'calculator-math'
+                                                                                      ? 'Math Calculators'
                                                                               : 'Length Pairs',
       status: 'published',
       processingMode: 'browser',
@@ -2762,6 +2773,7 @@ export function getAdminProgressSummary(): AdminProgressSummary {
     'cat-unit-conversion-cholesterol': 2,
     'cat-unit-conversion-power-density': 2,
     'cat-unit-conversion-cooking-volume': 14,
+    'cat-calculator-math': 25,
   };
 
   const categoriesProgress: CategoryProgressItem[] = getCategories().map((cat) => {

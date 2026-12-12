@@ -957,3 +957,13 @@ ToolVerse helps visitors find the right browser utility for their task quickly, 
    - Search: "cup to fluid ounce" -> `cup-to-fluid-ounce-converter`; "tablespoon to fluid ounce" -> `tablespoon-to-fluid-ounce-converter`; "cooking volume badlo" -> `cup-to-fluid-ounce-converter`; "cc to liter" still -> `cubic-centimeter-to-liter-converter`; `"alfaz ginti"` and `"hex to rgb"` remain `#1` for their tools.
    - Spot-checks: `1 Cup = 8 Fluid Ounce`; `1 Fluid Ounce = 2 Tablespoon`; `3 Teaspoon = 0.5 Fluid Ounce`; `1 Fluid Ounce = 29.5735295625 Milliliter`; `1 Liter = 33.814022701843 Fluid Ounce`; `32 Fluid Ounce = 1 Quart`.
    - Admin Progress updates to `3,255 + 14 = 3,269` (`Unit Conversion — Cooking Volume 14 / 14`, preserving every prior category count untouched).
+
+## 70. Engine Step 60 — 25 Math Calculators (Calculator Family Batch 1)
+1. **Preservation & Existing Engine Reuse:**
+   - Preserves ALL existing `3,269` tools, `5` locales (`2 Live · 3 Draft · 25 Soon`), admin, search, existing theme, `0 B` privacy, FREE/browser-only/no-login/mobile-first policy, and `"Zainab Fatima"` ownership untouched. No UI/UX change to existing tools.
+   - New calculator template `src/tools/calculator-math/template.ts` on `defineTool()` + `standard-io` `EngineToolShell` layout (formatted result, formula, working, copy). Real functional tools only, from the verified 10,000-tool CSV list — no fake/filler tools.
+2. **Tools & Formulas (25):** Percentage `(part/whole)×100`; Percentage Increase/Decrease; Reverse Percentage `value/(pct/100)`; Exponent `base^exp`; Logarithm `ln(v)/ln(base)`; Square/Cube/Nth Root; Factorial exact BigInt 0–1000; GCD (Euclidean); LCM `|ab|/GCD`; Prime Checker; Prime Factorisation with powers; Quadratic `(-b±√(b²-4ac))/2a` incl. complex roots; Linear `x=-b/a`; Arithmetic/Geometric Sequence nth term + sum; Fibonacci exact BigInt 0–1000; Modular Arithmetic non-negative remainder; Natural Logarithm; Antilog `10^x`; Rounding half away from zero; Absolute Value; Reciprocal `1/x`. Invalid inputs (zero whole/base/modulus, negative even root, non-integer factorial, etc.) return friendly errors.
+3. **Search, Locales & Spot-Checks:**
+   - EN + UR titles/labels; Roman Urdu keywords (e.g. "feesad calculator", "jazar calculator"); HI/AR/BN draft pattern preserved.
+   - Spot-checks exact: 45/60 = 75%; 2^10 = 1024; log10(1000) = 3; √144 = 12; 20! = 2432902008176640000; GCD(48,36) = 12; LCM(12,18) = 36; 360 = 2^3 × 3^2 × 5; x²-5x+6 roots 3, 2; F20 = 6765; -17 mod 5 = 3.
+   - Admin Progress updates to `3,269 + 25 = 3,294` (`Math Calculators 25 / 25`, priors untouched).
