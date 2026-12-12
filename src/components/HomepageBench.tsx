@@ -55,6 +55,11 @@ const DEFAULT_PREVIEW: Record<Lang, string> = {
   hi: 'आपके ब्राउज़र में तुरंत गिनती, शून्य अपलोड।',
   ar: 'عدّ فوري داخل متصفحك، دون رفع أي بيانات.',
   bn: 'আপনার ব্রাউজারেই তাৎক্ষণিক গণনা, কোনো আপলোড নেই।',
+  es: 'Conteo instantáneo en tu navegador, sin subidas.',
+  fr: 'Comptage instantané dans votre navigateur, sans envoi.',
+  pt: 'Contagem instantânea no navegador, sem envios.',
+  id: 'Hitung instan di browser, tanpa unggahan.',
+  ru: 'Мгновенный подсчёт в браузере, без загрузки.',
 };
 
 // Mega tools first (owner direction 2026-12-12): featured showcase leads with

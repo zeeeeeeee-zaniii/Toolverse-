@@ -67,15 +67,7 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
   const fmt = useMemo(
     () =>
       new Intl.NumberFormat(
-        lang === 'ur'
-          ? 'ur-PK'
-          : lang === 'hi'
-            ? 'hi-IN'
-            : lang === 'ar'
-              ? 'ar'
-              : lang === 'bn'
-                ? 'bn-BD'
-                : 'en-US',
+        ({ ur: 'ur-PK', hi: 'hi-IN', ar: 'ar', bn: 'bn-BD', es: 'es', fr: 'fr', pt: 'pt', id: 'id', ru: 'ru', en: 'en-US' } as Record<Lang, string>)[lang],
       ),
     [lang],
   );
@@ -363,7 +355,7 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
               </button>
               <button
                 type="button"
-                onClick={() => handleLoadSample(lang === 'hi' || lang === 'ar' || lang === 'bn' ? lang : 'ur')}
+                onClick={() => handleLoadSample(lang === 'en' ? 'ur' : lang)}
                 className="tv-control min-h-[44px] px-3 border text-xs font-medium"
                 style={{
                   backgroundColor: 'var(--tv-surface-lift)',

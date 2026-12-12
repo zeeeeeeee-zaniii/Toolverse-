@@ -1709,3 +1709,14 @@
 | `G-FE-186` Zero Architecture Leaks | PASS (0 leaks) | Scan of new folders: `0` matches for nickname-as-owner/PostgreSQL/MongoDB/SQLite/MySQL; `"Zainab Fatima"` preserved. |
 | `CREATOR-75` Fixture Tests, CSV Parity, Search, Tracker & Regressions | PASS | All 75 new tools run via `runEngineTool` on defaults (`networkBytes=0`, 75/75); exact engagement 5.5%/6.875%, bill split 1,237.5, X count 60/280, TOTP cross-checked against Python RFC 6238, sitemap 2 URLs, alt missing 1, invoice total 18,000; friendly errors for bad TOTP secret and winners>entrants. CSV parity `75/75` browser rows. Discovery (Vite SSR) `4,026` engine unique slugs; admin `17 + 4,026 = 4,043`, new categories `25/25` each, priors intact. Search #1 instagram caption generator/caption banao/giveaway picker/sitemap checker/bill splitter/pomodoro timer/study planner/privacy policy generator; regressions alfaz ginti, hex to rgb, password generator, remove duplicate lines, pdf compressor, image cropper, zip creator intact. |
 | `G-FE-163` Typecheck, Build & Lint | PASS | Lint exit `0`, build exit `0` (main ~1,986 kB, gzip ~558 kB; no new dependency; pre-existing >500 kB chunk warning only). Live browser DOM/Wi-Fi-off not executed in this run. |
+
+## Phase 87 — Step 73: Five Draft Languages ES/FR/PT/ID/RU (`DEC-091`)
+- Spanish/French/Portuguese/Indonesian/Russian Draft LTR locales (homepage + Word Counter, draft banner, noindex, selectable menu), counts `2 Live · 8 Draft · 20 Soon`, tracker unchanged `4,043`, no new dependency/font (lightweight), design unchanged. Implemented locally; not committed, pushed, or deployed in this run.
+
+### Phase 87 — Gate Checks
+| Gate | Result | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-091`) | PASS | Five draft languages (see DEC-091). |
+| `LANG-5` Samples, Search, Menu & Regressions | PASS | Menu counts live:2 draft:8 soon:20 total 30. Samples exact es 6/47/42/1/48, fr 7/52/46/1/52, pt 6/48/43/1/50, id 6/38/33/1/38, ru 6/54/49/1/101 (words/chars/no-space/sentences/bytes). Search #1 contador de palabras/compteur de mots/contar palavras/penghitung kata/счётчик слов → word-counter; alfaz ginti regression intact. |
+| `G-FE-186` Zero Architecture Leaks | PASS (0 leaks) | Scan changed files: 0 nickname-as-owner/PostgreSQL/MongoDB/SQLite/MySQL; "Zainab Fatima" preserved. |
+| `G-FE-163` Typecheck, Build & Lint | PASS | Lint exit 0, build exit 0 (main ~2,018 kB, gzip ~568 kB; no new dependency/font; pre-existing >500 kB warning only). Live browser DOM/Wi-Fi-off not executed. |

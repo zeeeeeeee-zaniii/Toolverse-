@@ -35,6 +35,8 @@ import {
   isRtlLang,
   loc,
   type BenchToolItem,
+  DRAFT_LANGS,
+  SUPPORTED_LANGS,
   type Lang,
   type PageView,
   type Slice1PublicManifest,
@@ -89,14 +91,11 @@ function parseLocaleRouteFromLocation(): { lang: Lang; view: PageView; needsNorm
     const qLang = params.get('lang');
     const qTool = params.get('tool');
 
-    if (clean === '/en') return { lang: 'en', view: 'home', needsNormalize: !pathname.endsWith('/') };
-    if (clean === '/ur') return { lang: 'ur', view: 'home', needsNormalize: !pathname.endsWith('/') };
-    if (clean === '/hi') return { lang: 'hi', view: 'home', needsNormalize: !pathname.endsWith('/') };
-    if (clean === '/ar') return { lang: 'ar', view: 'home', needsNormalize: !pathname.endsWith('/') };
-    if (clean === '/bn') return { lang: 'bn', view: 'home', needsNormalize: !pathname.endsWith('/') };
+    const homeLang = SUPPORTED_LANGS.find((l) => clean === `/${l}`);
+    if (homeLang) return { lang: homeLang, view: 'home', needsNormalize: !pathname.endsWith('/') };
 
     // Match locale-prefixed engine routes: /<locale>/<category>/<tool-slug>/
-    const engineMatch = /^\/(en|ur|hi|ar|bn)\/([a-z0-9-]+)\/([a-z0-9-]+)$/.exec(clean);
+    const engineMatch = /^\/(en|ur|hi|ar|bn|es|fr|pt|id|ru)\/([a-z0-9-]+)\/([a-z0-9-]+)$/.exec(clean);
     if (engineMatch) {
       const matchedTool = getEngineToolByRoute(engineMatch[2], engineMatch[3]);
       if (matchedTool) {
@@ -109,18 +108,15 @@ function parseLocaleRouteFromLocation(): { lang: Lang; view: PageView; needsNorm
     }
 
     for (const viewName of ALL_VIEWS) {
-      if (clean === `/en/${viewName}`) return { lang: 'en', view: viewName, needsNormalize: !pathname.endsWith('/') };
-      if (clean === `/ur/${viewName}`) return { lang: 'ur', view: viewName, needsNormalize: !pathname.endsWith('/') };
-      if (clean === `/hi/${viewName}`) return { lang: 'hi', view: viewName, needsNormalize: !pathname.endsWith('/') };
-      if (clean === `/ar/${viewName}`) return { lang: 'ar', view: viewName, needsNormalize: !pathname.endsWith('/') };
-      if (clean === `/bn/${viewName}`) return { lang: 'bn', view: viewName, needsNormalize: !pathname.endsWith('/') };
+      const viewLang = SUPPORTED_LANGS.find((l) => clean === `/${l}/${viewName}`);
+      if (viewLang) return { lang: viewLang, view: viewName, needsNormalize: !pathname.endsWith('/') };
     }
 
     const saved = window.localStorage.getItem(STORAGE_KEYS.lang);
     const resolvedLang: Lang =
-      qLang === 'en' || qLang === 'ur' || qLang === 'hi' || qLang === 'ar' || qLang === 'bn'
-        ? qLang
-        : saved === 'ur' || saved === 'hi' || saved === 'ar' || saved === 'bn' || saved === 'en'
+      qLang && SUPPORTED_LANGS.includes(qLang as Lang)
+        ? (qLang as Lang)
+        : saved && SUPPORTED_LANGS.includes(saved as Lang)
           ? (saved as Lang)
           : 'en';
 
@@ -400,7 +396,7 @@ export default function App() {
       (el) => {
         el.setAttribute(
           'content',
-          lang === 'ar' || lang === 'hi' || lang === 'bn' ? 'noindex, nofollow' : 'index, follow',
+          DRAFT_LANGS.includes(lang) ? 'noindex, nofollow' : 'index, follow',
         );
       }
     );
@@ -708,7 +704,7 @@ export default function App() {
             onSelectCategory={handleSelectCategory}
           />
         )}
-        {(lang === 'ar' || lang === 'hi' || lang === 'bn') && (
+        {DRAFT_LANGS.includes(lang) && (
           <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-4 space-y-2">
             <div
               className="tv-control px-4 py-2.5 border text-xs flex flex-wrap items-center justify-between gap-3"

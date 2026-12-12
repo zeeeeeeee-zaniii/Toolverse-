@@ -415,3 +415,6 @@ Existing theme/classes/shell preserved; File Tools section after Developer Utili
 
 ## §55 — Engine Step 72: 75 Creator/SEO/Everyday Mega Tools (DEC-090)
 Existing theme/classes/shell preserved; three new sections after File Tools in mega-first homepage order; existing icon/card tokens reused. No UI/UX design change.
+
+## §56 — Step 73: Five Draft Languages ES/FR/PT/ID/RU (DEC-091)
+Existing theme/classes/shell preserved; draft banner/menu pattern reused exactly; homepage mega-first unchanged. No UI/UX design change. Gate 79/80 carried, leak 0.

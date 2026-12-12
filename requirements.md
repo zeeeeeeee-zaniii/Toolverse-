@@ -1030,3 +1030,7 @@ ToolVerse helps visitors find the right browser utility for their task quickly, 
 ## §82 — Engine Step 72: 75 Creator/SEO/Everyday Mega Tools (DEC-090)
 1. **Tools:** Creator & Social 25 (bio/captions/YouTube/engagement/pickers/grid/formatters/hooks), SEO & Marketing 25 (pasted-HTML/XML checkers, OG/Twitter previews, schema generators, ad copy, keyword/content ideas, SWOT, persona), Everyday & Education 25 (Pomodoro schedule, countdowns, world clock, splitters, planners, invoice/receipt, policy drafts, GDPR checklist, TOTP, JWT generator, quiz/flashcards, citations, study planner). Exact CSV browser slugs; live-fetch/server checkers and live-clock widgets skipped, not faked; limits stated in-tool.
 2. **Scale:** Tracker `3,968 + 75 = 4,043` (`17` core + `4,026` engine, 81 engine categories). Browser-only, 0 bytes uploaded, no new dependency; main chunk ~1,986 kB (gzip ~558 kB).
+
+## §83 — Step 73: Five Draft Languages ES/FR/PT/ID/RU (DEC-091)
+1. **Locales:** Spanish, French, Portuguese, Indonesian, Russian as labelled Draft LTR (homepage + Word Counter, machine-translated banner, noindex/nofollow, selectable menu, English fallback + not-yet-translated notice elsewhere). Counts `2 Live · 8 Draft · 20 Soon`.
+2. **Scale:** Tracker unchanged `4,043`; locales `10`. No new dependency/font (lightweight for SEO); main chunk ~2,018 kB (gzip ~568 kB).

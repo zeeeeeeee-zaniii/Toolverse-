@@ -87,3 +87,4 @@
 - **Engine Step 70 (`56` Image Tools):** pure raster engine + browser canvas; `image-utilities` 56 in existing Image section, `image-file` layout on existing shell (`3,893` total live tools).
 - **Engine Step 71 (`75` Developer + File Tools):** developer batch3 + new `file-utilities` category, `generic-file` layout on existing shell (`3,968` total live tools).
 - **Engine Step 72 (`75` Creator/SEO/Everyday Tools):** three new categories on existing mega template/standard-io shell, pure functions + Web Crypto, no new dependency (`4,043` total live tools).
+- **Step 73 (`5` Draft Languages):** ES/FR/PT/ID/RU draft locales on existing shell, system sans font, no new dependency (`4,043` total live tools, `10` locales).
