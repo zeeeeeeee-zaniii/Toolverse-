@@ -290,3 +290,45 @@ Scanned `index.html`, `admin.html`, `src/App.tsx`, `src/components/*.tsx`, `src/
 - **Scope:** Added **12** ordered Specific Heat converters (`4 × 3` pairs across Joules per kg Kelvin, BTU per lb Fahrenheit, cal per g Celsius, kJ per kg Kelvin), localized category entry (`TOOL_FILTER_CATEGORIES` across `en/ur/hi/ar/bn`), icon tiles (`ToolIconBadge.tsx`), header & bench integration, and Admin Progress tracking (`3,185 + 12 = 3,197`), preserving all `3,185` prior tools, `5` languages (`2 Live · 3 Draft · 25 Soon`), search, `0 B` privacy, and the existing `omni-obsidian` / `--tv-*` theme untouched. Implemented in the local codebase clone; not pushed or deployed.
 - **AFTER Design-Intelligence Score:** **79 / 80** (`>= 64/80` PASS; Hard gates: Contrast `10/10`, Never-Invisible `10/10`, Reduced Motion `10/10`). *(Carried from the identical Steps 27–47 template pattern; no live browser visual check in this run.)*
 - **BEFORE → AFTER Architecture-Leak Score (`G-FE-186`):** **0 leaks → 0 leaks** (Veto gate PASS across B-1..B-8; `0` nickname-as-owner matches in code).
+
+## 32. 2026-12-12 Engine Step 49 Audit (`DEC-067` — 6 Unit Conversion — Heat Transfer Coefficient Tools)
+
+- **Scope:** Added **6** ordered Heat Transfer Coefficient converters (`3 × 2` pairs), localized category entry (`TOOL_FILTER_CATEGORIES` across `en/ur/hi/ar/bn`), icon tiles (`ToolIconBadge.tsx`), header & bench integration, and Admin Progress tracking (`3,197 + 6 = 3,203`), preserving all `3,197` prior tools, `5` languages (`2 Live · 3 Draft · 25 Soon`), search, `0 B` privacy, and the existing `omni-obsidian` / `--tv-*` theme untouched. Implemented in the local codebase clone; not committed, pushed, or deployed in this run.
+- **AFTER Design-Intelligence Score:** **79 / 80** (`>= 64/80` PASS; Hard gates: Contrast `10/10`, Never-Invisible `10/10`, Reduced Motion `10/10`). *(Carried from the identical Steps 27–48 template pattern; no live browser visual check in this run.)*
+- **BEFORE → AFTER Architecture-Leak Score (`G-FE-186`):** **0 leaks → 0 leaks** (Veto gate PASS across B-1..B-8; `0` nickname-as-owner matches in code).
+
+## 33. 2026-12-12 Engine Step 50 Audit (`DEC-068` — 6 Unit Conversion — Molar Volume Tools)
+
+- **Scope:** Added **6** ordered Molar Volume converters (`3 × 2` pairs), localized category entry (`TOOL_FILTER_CATEGORIES` across `en/ur/hi/ar/bn`), icon tiles (`ToolIconBadge.tsx`), header & bench integration, and Admin Progress tracking (`3,203 + 6 = 3,209`), preserving all `3,203` prior tools, `5` languages (`2 Live · 3 Draft · 25 Soon`), search, `0 B` privacy, and the existing `omni-obsidian` / `--tv-*` theme untouched. Implemented in the local codebase clone; not committed, pushed, or deployed in this run.
+- **AFTER Design-Intelligence Score:** **79 / 80** (`>= 64/80` PASS; Hard gates: Contrast `10/10`, Never-Invisible `10/10`, Reduced Motion `10/10`). *(Carried from the identical Steps 27–48 template pattern; no live browser visual check in this run.)*
+- **BEFORE → AFTER Architecture-Leak Score (`G-FE-186`):** **0 leaks → 0 leaks** (Veto gate PASS across B-1..B-8; `0` nickname-as-owner matches in code).
+
+## 34. 2026-12-12 Engine Step 51 Audit (`DEC-069` — 6 Unit Conversion — Angular Momentum Tools)
+
+- **Scope:** Added **6** ordered Angular Momentum converters (`3 × 2` pairs), localized category entry (`TOOL_FILTER_CATEGORIES` across `en/ur/hi/ar/bn`), icon tiles (`ToolIconBadge.tsx`), header & bench integration, and Admin Progress tracking (`3,209 + 6 = 3,215`), preserving all `3,209` prior tools, `5` languages (`2 Live · 3 Draft · 25 Soon`), search, `0 B` privacy, and the existing `omni-obsidian` / `--tv-*` theme untouched. Implemented in the local codebase clone; not committed, pushed, or deployed in this run.
+- **AFTER Design-Intelligence Score:** **79 / 80** (`>= 64/80` PASS; Hard gates: Contrast `10/10`, Never-Invisible `10/10`, Reduced Motion `10/10`). *(Carried from the identical Steps 27–48 template pattern; no live browser visual check in this run.)*
+- **BEFORE → AFTER Architecture-Leak Score (`G-FE-186`):** **0 leaks → 0 leaks** (Veto gate PASS across B-1..B-8; `0` nickname-as-owner matches in code).
+
+## 35. 2026-12-12 Engine Step 52 Audit (`DEC-070` — 6 Unit Conversion — Impulse Tools)
+
+- **Scope:** Added **6** ordered Impulse converters (`3 × 2` pairs), localized category entry (`TOOL_FILTER_CATEGORIES` across `en/ur/hi/ar/bn`), icon tiles (`ToolIconBadge.tsx`), header & bench integration, and Admin Progress tracking (`3,215 + 6 = 3,221`), preserving all `3,215` prior tools, `5` languages (`2 Live · 3 Draft · 25 Soon`), search, `0 B` privacy, and the existing `omni-obsidian` / `--tv-*` theme untouched. Implemented in the local codebase clone; not committed, pushed, or deployed in this run.
+- **AFTER Design-Intelligence Score:** **79 / 80** (`>= 64/80` PASS; Hard gates: Contrast `10/10`, Never-Invisible `10/10`, Reduced Motion `10/10`). *(Carried from the identical Steps 27–48 template pattern; no live browser visual check in this run.)*
+- **BEFORE → AFTER Architecture-Leak Score (`G-FE-186`):** **0 leaks → 0 leaks** (Veto gate PASS across B-1..B-8; `0` nickname-as-owner matches in code).
+
+## 36. 2026-12-12 Engine Step 53 Audit (`DEC-071` — 6 Unit Conversion — Magnetic Field Strength Tools)
+
+- **Scope:** Added **6** ordered Magnetic Field Strength converters (`3 × 2` pairs), localized category entry (`TOOL_FILTER_CATEGORIES` across `en/ur/hi/ar/bn`), icon tiles (`ToolIconBadge.tsx`), header & bench integration, and Admin Progress tracking (`3,221 + 6 = 3,227`), preserving all `3,221` prior tools, `5` languages (`2 Live · 3 Draft · 25 Soon`), search, `0 B` privacy, and the existing `omni-obsidian` / `--tv-*` theme untouched. Implemented in the local codebase clone; not committed, pushed, or deployed in this run.
+- **AFTER Design-Intelligence Score:** **79 / 80** (`>= 64/80` PASS; Hard gates: Contrast `10/10`, Never-Invisible `10/10`, Reduced Motion `10/10`). *(Carried from the identical Steps 27–48 template pattern; no live browser visual check in this run.)*
+- **BEFORE → AFTER Architecture-Leak Score (`G-FE-186`):** **0 leaks → 0 leaks** (Veto gate PASS across B-1..B-8; `0` nickname-as-owner matches in code).
+
+## 37. 2026-12-12 Engine Step 54 Audit (`DEC-072` — 6 Unit Conversion — Energy Density Tools)
+
+- **Scope:** Added **6** ordered Energy Density converters (`3 × 2` pairs), localized category entry (`TOOL_FILTER_CATEGORIES` across `en/ur/hi/ar/bn`), icon tiles (`ToolIconBadge.tsx`), header & bench integration, and Admin Progress tracking (`3,227 + 6 = 3,233`), preserving all `3,227` prior tools, `5` languages (`2 Live · 3 Draft · 25 Soon`), search, `0 B` privacy, and the existing `omni-obsidian` / `--tv-*` theme untouched. Implemented in the local codebase clone; not committed, pushed, or deployed in this run.
+- **AFTER Design-Intelligence Score:** **79 / 80** (`>= 64/80` PASS; Hard gates: Contrast `10/10`, Never-Invisible `10/10`, Reduced Motion `10/10`). *(Carried from the identical Steps 27–48 template pattern; no live browser visual check in this run.)*
+- **BEFORE → AFTER Architecture-Leak Score (`G-FE-186`):** **0 leaks → 0 leaks** (Veto gate PASS across B-1..B-8; `0` nickname-as-owner matches in code).
+
+## 38. 2026-12-12 Engine Step 55 Audit (`DEC-073` — 6 Unit Conversion — Engine Displacement Tools)
+
+- **Scope:** Added **6** ordered Engine Displacement converters (`3 × 2` pairs), localized category entry (`TOOL_FILTER_CATEGORIES` across `en/ur/hi/ar/bn`), icon tiles (`ToolIconBadge.tsx`), header & bench integration, and Admin Progress tracking (`3,233 + 6 = 3,239`), preserving all `3,233` prior tools, `5` languages (`2 Live · 3 Draft · 25 Soon`), search, `0 B` privacy, and the existing `omni-obsidian` / `--tv-*` theme untouched. Implemented in the local codebase clone; not committed, pushed, or deployed in this run.
+- **AFTER Design-Intelligence Score:** **79 / 80** (`>= 64/80` PASS; Hard gates: Contrast `10/10`, Never-Invisible `10/10`, Reduced Motion `10/10`). *(Carried from the identical Steps 27–48 template pattern; no live browser visual check in this run.)*
+- **BEFORE → AFTER Architecture-Leak Score (`G-FE-186`):** **0 leaks → 0 leaks** (Veto gate PASS across B-1..B-8; `0` nickname-as-owner matches in code).

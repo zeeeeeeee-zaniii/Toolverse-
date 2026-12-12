@@ -424,7 +424,14 @@ export function createUnitConverterTool(options: UnitPairToolOptions): EngineToo
             table.id === 'unit-conversion-surface-tension' ||
             table.id === 'unit-conversion-specific-volume' ||
             table.id === 'unit-conversion-moment-of-inertia' ||
-            table.id === 'unit-conversion-specific-heat'
+            table.id === 'unit-conversion-specific-heat' ||
+            table.id === 'unit-conversion-heat-transfer-coefficient' ||
+            table.id === 'unit-conversion-molar-volume' ||
+            table.id === 'unit-conversion-angular-momentum' ||
+            table.id === 'unit-conversion-impulse' ||
+            table.id === 'unit-conversion-magnetic-field-strength' ||
+            table.id === 'unit-conversion-energy-density' ||
+            table.id === 'unit-conversion-engine-displacement'
           ? 15
           : table.id === 'unit-conversion-force'
             ? 14
@@ -860,6 +867,20 @@ export function createUnitConverterTool(options: UnitPairToolOptions): EngineToo
                                                                         ? 'unit-conversion-moment-of-inertia'
                                                                       : table.id === 'unit-conversion-specific-heat'
                                                                         ? 'unit-conversion-specific-heat'
+                                                                      : table.id === 'unit-conversion-heat-transfer-coefficient'
+                                                                        ? 'unit-conversion-heat-transfer-coefficient'
+                                                                      : table.id === 'unit-conversion-molar-volume'
+                                                                        ? 'unit-conversion-molar-volume'
+                                                                      : table.id === 'unit-conversion-angular-momentum'
+                                                                        ? 'unit-conversion-angular-momentum'
+                                                                      : table.id === 'unit-conversion-impulse'
+                                                                        ? 'unit-conversion-impulse'
+                                                                      : table.id === 'unit-conversion-magnetic-field-strength'
+                                                                        ? 'unit-conversion-magnetic-field-strength'
+                                                                      : table.id === 'unit-conversion-energy-density'
+                                                                        ? 'unit-conversion-energy-density'
+                                                                      : table.id === 'unit-conversion-engine-displacement'
+                                                                        ? 'unit-conversion-engine-displacement'
                                                                       : 'everyday',
     layout: 'unit-converter',
     maxInputBytes: 8192,

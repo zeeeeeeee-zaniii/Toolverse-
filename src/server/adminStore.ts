@@ -507,6 +507,62 @@ const categories: AdminCategory[] = [
     descriptionEn: 'Full 12 exact specific heat converters across Joules per kg Kelvin, BTU per lb Fahrenheit, cal per g Celsius, kJ per kg Kelvin.',
     sortOrder: 53,
     isActive: true,
+  },  {
+    id: 'cat-unit-conversion-heat-transfer-coefficient',
+    slug: 'unit-conversion-heat-transfer-coefficient',
+    nameEn: 'Unit Conversion — Heat Transfer Coefficient',
+    nameUr: 'یونٹ تبدیلی — حرارت منتقلی گتانک (Heat Transfer Coefficient)',
+    descriptionEn: 'Full 6 exact heat transfer coefficient converters across Watts per sq Meter Kelvin, BTU per Hour sq Foot Fahrenheit, cal per Second sq cm Celsius.',
+    sortOrder: 54,
+    isActive: true,
+  },  {
+    id: 'cat-unit-conversion-molar-volume',
+    slug: 'unit-conversion-molar-volume',
+    nameEn: 'Unit Conversion — Molar Volume',
+    nameUr: 'یونٹ تبدیلی — مولر حجم (Molar Volume)',
+    descriptionEn: 'Full 6 exact molar volume converters across Cubic Meters per Mole, Liters per Mole, Cubic Feet per Mole.',
+    sortOrder: 55,
+    isActive: true,
+  },  {
+    id: 'cat-unit-conversion-angular-momentum',
+    slug: 'unit-conversion-angular-momentum',
+    nameEn: 'Unit Conversion — Angular Momentum',
+    nameUr: 'یونٹ تبدیلی — زاویائی مومینٹم (Angular Momentum)',
+    descriptionEn: 'Full 6 exact angular momentum converters across kg sq Meter per Second, Joule Second, Erg Second.',
+    sortOrder: 56,
+    isActive: true,
+  },  {
+    id: 'cat-unit-conversion-impulse',
+    slug: 'unit-conversion-impulse',
+    nameEn: 'Unit Conversion — Impulse',
+    nameUr: 'یونٹ تبدیلی — امپلس (Impulse)',
+    descriptionEn: 'Full 6 exact impulse converters across Newton Second, Pound Second, Dyne Second.',
+    sortOrder: 57,
+    isActive: true,
+  },  {
+    id: 'cat-unit-conversion-magnetic-field-strength',
+    slug: 'unit-conversion-magnetic-field-strength',
+    nameEn: 'Unit Conversion — Magnetic Field Strength',
+    nameUr: 'یونٹ تبدیلی — مقناطیسی میدان کی طاقت (Magnetic Field Strength)',
+    descriptionEn: 'Full 6 exact magnetic field strength converters across Ampere per Meter, Oersted, Gilbert per cm.',
+    sortOrder: 58,
+    isActive: true,
+  },  {
+    id: 'cat-unit-conversion-energy-density',
+    slug: 'unit-conversion-energy-density',
+    nameEn: 'Unit Conversion — Energy Density',
+    nameUr: 'یونٹ تبدیلی — توانائی کثافت (Energy Density)',
+    descriptionEn: 'Full 6 exact energy density converters across Joules per Liter, BTU per Gallon, kWh per Liter.',
+    sortOrder: 59,
+    isActive: true,
+  },  {
+    id: 'cat-unit-conversion-engine-displacement',
+    slug: 'unit-conversion-engine-displacement',
+    nameEn: 'Unit Conversion — Engine Displacement',
+    nameUr: 'یونٹ تبدیلی — انجن ڈسپلیسمنٹ (Engine Displacement)',
+    descriptionEn: 'Full 6 exact engine displacement converters across Cubic Centimeters Displacement, Cubic Inches Displacement, Liters Displacement.',
+    sortOrder: 60,
+    isActive: true,
   },
 ];
 
@@ -559,7 +615,14 @@ function isEngineCategoryId(categoryId: string): boolean {
     categoryId === 'cat-unit-conversion-surface-tension' ||
     categoryId === 'cat-unit-conversion-specific-volume' ||
     categoryId === 'cat-unit-conversion-moment-of-inertia' ||
-    categoryId === 'cat-unit-conversion-specific-heat'
+    categoryId === 'cat-unit-conversion-specific-heat' ||
+    categoryId === 'cat-unit-conversion-heat-transfer-coefficient' ||
+    categoryId === 'cat-unit-conversion-molar-volume' ||
+    categoryId === 'cat-unit-conversion-angular-momentum' ||
+    categoryId === 'cat-unit-conversion-impulse' ||
+    categoryId === 'cat-unit-conversion-magnetic-field-strength' ||
+    categoryId === 'cat-unit-conversion-energy-density' ||
+    categoryId === 'cat-unit-conversion-engine-displacement'
   );
 }
 
@@ -2503,6 +2566,20 @@ export async function registerEngineToolsIntoStore(): Promise<number> {
                                                                                       ? 'Moment of Inertia Pairs'
                                                                                     : def.categorySlug === 'unit-conversion-specific-heat'
                                                                                       ? 'Specific Heat Pairs'
+                                                                                    : def.categorySlug === 'unit-conversion-heat-transfer-coefficient'
+                                                                                      ? 'Heat Transfer Coefficient Pairs'
+                                                                                    : def.categorySlug === 'unit-conversion-molar-volume'
+                                                                                      ? 'Molar Volume Pairs'
+                                                                                    : def.categorySlug === 'unit-conversion-angular-momentum'
+                                                                                      ? 'Angular Momentum Pairs'
+                                                                                    : def.categorySlug === 'unit-conversion-impulse'
+                                                                                      ? 'Impulse Pairs'
+                                                                                    : def.categorySlug === 'unit-conversion-magnetic-field-strength'
+                                                                                      ? 'Magnetic Field Strength Pairs'
+                                                                                    : def.categorySlug === 'unit-conversion-energy-density'
+                                                                                      ? 'Energy Density Pairs'
+                                                                                    : def.categorySlug === 'unit-conversion-engine-displacement'
+                                                                                      ? 'Engine Displacement Pairs'
                                                                               : 'Length Pairs',
       status: 'published',
       processingMode: 'browser',
@@ -2630,6 +2707,13 @@ export function getAdminProgressSummary(): AdminProgressSummary {
     'cat-unit-conversion-specific-volume': 12,
     'cat-unit-conversion-moment-of-inertia': 12,
     'cat-unit-conversion-specific-heat': 12,
+    'cat-unit-conversion-heat-transfer-coefficient': 6,
+    'cat-unit-conversion-molar-volume': 6,
+    'cat-unit-conversion-angular-momentum': 6,
+    'cat-unit-conversion-impulse': 6,
+    'cat-unit-conversion-magnetic-field-strength': 6,
+    'cat-unit-conversion-energy-density': 6,
+    'cat-unit-conversion-engine-displacement': 6,
   };
 
   const categoriesProgress: CategoryProgressItem[] = getCategories().map((cat) => {

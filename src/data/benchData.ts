@@ -65,7 +65,14 @@ export type ToolFilterGroup =
   | 'unit-conversion-surface-tension'
   | 'unit-conversion-specific-volume'
   | 'unit-conversion-moment-of-inertia'
-  | 'unit-conversion-specific-heat';
+  | 'unit-conversion-specific-heat'
+  | 'unit-conversion-heat-transfer-coefficient'
+  | 'unit-conversion-molar-volume'
+  | 'unit-conversion-angular-momentum'
+  | 'unit-conversion-impulse'
+  | 'unit-conversion-magnetic-field-strength'
+  | 'unit-conversion-energy-density'
+  | 'unit-conversion-engine-displacement';
 export type CorePageView =
   | 'home'
   | 'word-counter'
@@ -704,6 +711,76 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
       ar: 'جميع محولات الحرارة النوعية الـ 12 عبر Joules per kg Kelvin, BTU per lb Fahrenheit, cal per g Celsius, kJ per kg Kelvin',
       bn: 'Joules per kg Kelvin, BTU per lb Fahrenheit, cal per g Celsius, kJ per kg Kelvin-এর সব 12টি আপেক্ষিক তাপ রূপান্তরকারী',
     },
+  }, {
+    id: 'unit-conversion-heat-transfer-coefficient',
+    label: { en: 'Unit Conversion — Heat Transfer Coefficient', ur: 'یونٹ تبدیلی — حرارت منتقلی گتانک (Heat Transfer Coefficient)', hi: 'यूनिट रूपांतरण — ऊष्मा स्थानांतरण गुणांक (Heat Transfer Coefficient)', ar: 'تحويل الوحدات — معامل انتقال الحرارة', bn: 'একক রূপান্তর — তাপ স্থানান্তর সহগ (Heat Transfer Coefficient)' },
+    shortDesc: {
+      en: 'All 6 exact heat transfer coefficient converters across Watts per sq Meter Kelvin, BTU per Hour sq Foot Fahrenheit, cal per Second sq cm Celsius',
+      ur: 'Watts per sq Meter Kelvin, BTU per Hour sq Foot Fahrenheit, cal per Second sq cm Celsius کی تمام 6 درست تبدیلیاں',
+      hi: 'Watts per sq Meter Kelvin, BTU per Hour sq Foot Fahrenheit, cal per Second sq cm Celsius के सभी 6 ऊष्मा स्थानांतरण गुणांक कन्वर्टर',
+      ar: 'جميع محولات معامل انتقال الحرارة الـ 6 عبر Watts per sq Meter Kelvin, BTU per Hour sq Foot Fahrenheit, cal per Second sq cm Celsius',
+      bn: 'Watts per sq Meter Kelvin, BTU per Hour sq Foot Fahrenheit, cal per Second sq cm Celsius-এর সব 6টি তাপ স্থানান্তর সহগ রূপান্তরকারী',
+    },
+  }, {
+    id: 'unit-conversion-molar-volume',
+    label: { en: 'Unit Conversion — Molar Volume', ur: 'یونٹ تبدیلی — مولر حجم (Molar Volume)', hi: 'यूनिट रूपांतरण — मोलर आयतन (Molar Volume)', ar: 'تحويل الوحدات — الحجم المولي', bn: 'একক রূপান্তর — মোলার আয়তন (Molar Volume)' },
+    shortDesc: {
+      en: 'All 6 exact molar volume converters across Cubic Meters per Mole, Liters per Mole, Cubic Feet per Mole',
+      ur: 'Cubic Meters per Mole, Liters per Mole, Cubic Feet per Mole کی تمام 6 درست تبدیلیاں',
+      hi: 'Cubic Meters per Mole, Liters per Mole, Cubic Feet per Mole के सभी 6 मोलर आयतन कन्वर्टर',
+      ar: 'جميع محولات الحجم المولي الـ 6 عبر Cubic Meters per Mole, Liters per Mole, Cubic Feet per Mole',
+      bn: 'Cubic Meters per Mole, Liters per Mole, Cubic Feet per Mole-এর সব 6টি মোলার আয়তন রূপান্তরকারী',
+    },
+  }, {
+    id: 'unit-conversion-angular-momentum',
+    label: { en: 'Unit Conversion — Angular Momentum', ur: 'یونٹ تبدیلی — زاویائی مومینٹم (Angular Momentum)', hi: 'यूनिट रूपांतरण — कोणीय संवेग (Angular Momentum)', ar: 'تحويل الوحدات — الزخم الزاوي', bn: 'একক রূপান্তর — কৌণিক ভরবেগ (Angular Momentum)' },
+    shortDesc: {
+      en: 'All 6 exact angular momentum converters across kg sq Meter per Second, Joule Second, Erg Second',
+      ur: 'kg sq Meter per Second, Joule Second, Erg Second کی تمام 6 درست تبدیلیاں',
+      hi: 'kg sq Meter per Second, Joule Second, Erg Second के सभी 6 कोणीय संवेग कन्वर्टर',
+      ar: 'جميع محولات الزخم الزاوي الـ 6 عبر kg sq Meter per Second, Joule Second, Erg Second',
+      bn: 'kg sq Meter per Second, Joule Second, Erg Second-এর সব 6টি কৌণিক ভরবেগ রূপান্তরকারী',
+    },
+  }, {
+    id: 'unit-conversion-impulse',
+    label: { en: 'Unit Conversion — Impulse', ur: 'یونٹ تبدیلی — امپلس (Impulse)', hi: 'यूनिट रूपांतरण — आवेग (Impulse)', ar: 'تحويل الوحدات — الدفع', bn: 'একক রূপান্তর — ঘাত (Impulse)' },
+    shortDesc: {
+      en: 'All 6 exact impulse converters across Newton Second, Pound Second, Dyne Second',
+      ur: 'Newton Second, Pound Second, Dyne Second کی تمام 6 درست تبدیلیاں',
+      hi: 'Newton Second, Pound Second, Dyne Second के सभी 6 आवेग कन्वर्टर',
+      ar: 'جميع محولات الدفع الـ 6 عبر Newton Second, Pound Second, Dyne Second',
+      bn: 'Newton Second, Pound Second, Dyne Second-এর সব 6টি ঘাত রূপান্তরকারী',
+    },
+  }, {
+    id: 'unit-conversion-magnetic-field-strength',
+    label: { en: 'Unit Conversion — Magnetic Field Strength', ur: 'یونٹ تبدیلی — مقناطیسی میدان کی طاقت (Magnetic Field Strength)', hi: 'यूनिट रूपांतरण — चुंबकीय क्षेत्र सामर्थ्य (Magnetic Field Strength)', ar: 'تحويل الوحدات — شدة المجال المغناطيسي', bn: 'একক রূপান্তর — চৌম্বক ক্ষেত্রের শক্তি (Magnetic Field Strength)' },
+    shortDesc: {
+      en: 'All 6 exact magnetic field strength converters across Ampere per Meter, Oersted, Gilbert per cm',
+      ur: 'Ampere per Meter, Oersted, Gilbert per cm کی تمام 6 درست تبدیلیاں',
+      hi: 'Ampere per Meter, Oersted, Gilbert per cm के सभी 6 चुंबकीय क्षेत्र सामर्थ्य कन्वर्टर',
+      ar: 'جميع محولات شدة المجال المغناطيسي الـ 6 عبر Ampere per Meter, Oersted, Gilbert per cm',
+      bn: 'Ampere per Meter, Oersted, Gilbert per cm-এর সব 6টি চৌম্বক ক্ষেত্রের শক্তি রূপান্তরকারী',
+    },
+  }, {
+    id: 'unit-conversion-energy-density',
+    label: { en: 'Unit Conversion — Energy Density', ur: 'یونٹ تبدیلی — توانائی کثافت (Energy Density)', hi: 'यूनिट रूपांतरण — ऊर्जा घनत्व (Energy Density)', ar: 'تحويل الوحدات — كثافة الطاقة', bn: 'একক রূপান্তর — শক্তির ঘনত্ব (Energy Density)' },
+    shortDesc: {
+      en: 'All 6 exact energy density converters across Joules per Liter, BTU per Gallon, kWh per Liter',
+      ur: 'Joules per Liter, BTU per Gallon, kWh per Liter کی تمام 6 درست تبدیلیاں',
+      hi: 'Joules per Liter, BTU per Gallon, kWh per Liter के सभी 6 ऊर्जा घनत्व कन्वर्टर',
+      ar: 'جميع محولات كثافة الطاقة الـ 6 عبر Joules per Liter, BTU per Gallon, kWh per Liter',
+      bn: 'Joules per Liter, BTU per Gallon, kWh per Liter-এর সব 6টি শক্তির ঘনত্ব রূপান্তরকারী',
+    },
+  }, {
+    id: 'unit-conversion-engine-displacement',
+    label: { en: 'Unit Conversion — Engine Displacement', ur: 'یونٹ تبدیلی — انجن ڈسپلیسمنٹ (Engine Displacement)', hi: 'यूनिट रूपांतरण — इंजन विस्थापन (Engine Displacement)', ar: 'تحويل الوحدات — إزاحة المحرك', bn: 'একক রূপান্তর — ইঞ্জিন ডিসপ্লেসমেন্ট (Engine Displacement)' },
+    shortDesc: {
+      en: 'All 6 exact engine displacement converters across Cubic Centimeters Displacement, Cubic Inches Displacement, Liters Displacement',
+      ur: 'Cubic Centimeters Displacement, Cubic Inches Displacement, Liters Displacement کی تمام 6 درست تبدیلیاں',
+      hi: 'Cubic Centimeters Displacement, Cubic Inches Displacement, Liters Displacement के सभी 6 इंजन विस्थापन कन्वर्टर',
+      ar: 'جميع محولات إزاحة المحرك الـ 6 عبر Cubic Centimeters Displacement, Cubic Inches Displacement, Liters Displacement',
+      bn: 'Cubic Centimeters Displacement, Cubic Inches Displacement, Liters Displacement-এর সব 6টি ইঞ্জিন ডিসপ্লেসমেন্ট রূপান্তরকারী',
+    },
   },
 ];
 
@@ -1299,6 +1376,48 @@ const SPECIFIC_HEAT_SLUG_PARTS = new Set([
   'kj-per-kg-kelvin',
 ]);
 
+const HEAT_TRANSFER_COEFFICIENT_SLUG_PARTS = new Set([
+  'watts-per-sq-meter-kelvin',
+  'btu-per-hour-sq-foot-fahrenheit',
+  'cal-per-second-sq-cm-celsius',
+]);
+
+const MOLAR_VOLUME_SLUG_PARTS = new Set([
+  'cubic-meters-per-mole',
+  'liters-per-mole',
+  'cubic-feet-per-mole',
+]);
+
+const ANGULAR_MOMENTUM_SLUG_PARTS = new Set([
+  'kg-sq-meter-per-second',
+  'joule-second',
+  'erg-second',
+]);
+
+const IMPULSE_SLUG_PARTS = new Set([
+  'newton-second',
+  'pound-second',
+  'dyne-second',
+]);
+
+const MAGNETIC_FIELD_STRENGTH_SLUG_PARTS = new Set([
+  'ampere-per-meter',
+  'oersted',
+  'gilbert-per-cm',
+]);
+
+const ENERGY_DENSITY_SLUG_PARTS = new Set([
+  'joules-per-liter',
+  'btu-per-gallon',
+  'kwh-per-liter',
+]);
+
+const ENGINE_DISPLACEMENT_SLUG_PARTS = new Set([
+  'cubic-centimeters-displacement',
+  'cubic-inches-displacement',
+  'liters-displacement',
+]);
+
 export function getToolFilterGroup(
   toolOrId: string | { id: string; categorySlug?: string },
 ): ToolFilterGroup {
@@ -1343,6 +1462,13 @@ export function getToolFilterGroup(
   if (catSlug === 'unit-conversion-specific-volume') return 'unit-conversion-specific-volume';
   if (catSlug === 'unit-conversion-moment-of-inertia') return 'unit-conversion-moment-of-inertia';
   if (catSlug === 'unit-conversion-specific-heat') return 'unit-conversion-specific-heat';
+  if (catSlug === 'unit-conversion-heat-transfer-coefficient') return 'unit-conversion-heat-transfer-coefficient';
+  if (catSlug === 'unit-conversion-molar-volume') return 'unit-conversion-molar-volume';
+  if (catSlug === 'unit-conversion-angular-momentum') return 'unit-conversion-angular-momentum';
+  if (catSlug === 'unit-conversion-impulse') return 'unit-conversion-impulse';
+  if (catSlug === 'unit-conversion-magnetic-field-strength') return 'unit-conversion-magnetic-field-strength';
+  if (catSlug === 'unit-conversion-energy-density') return 'unit-conversion-energy-density';
+  if (catSlug === 'unit-conversion-engine-displacement') return 'unit-conversion-engine-displacement';
   if (catSlug === 'pressure') return 'pressure';
   if (catSlug === 'mass-weight') return 'mass-weight';
   if (catSlug === 'energy') return 'energy';
@@ -1506,6 +1632,27 @@ export function getToolFilterGroup(
     }
     if (SPECIFIC_HEAT_SLUG_PARTS.has(fromPart) && SPECIFIC_HEAT_SLUG_PARTS.has(toPart)) {
       return 'unit-conversion-specific-heat';
+    }
+    if (HEAT_TRANSFER_COEFFICIENT_SLUG_PARTS.has(fromPart) && HEAT_TRANSFER_COEFFICIENT_SLUG_PARTS.has(toPart)) {
+      return 'unit-conversion-heat-transfer-coefficient';
+    }
+    if (MOLAR_VOLUME_SLUG_PARTS.has(fromPart) && MOLAR_VOLUME_SLUG_PARTS.has(toPart)) {
+      return 'unit-conversion-molar-volume';
+    }
+    if (ANGULAR_MOMENTUM_SLUG_PARTS.has(fromPart) && ANGULAR_MOMENTUM_SLUG_PARTS.has(toPart)) {
+      return 'unit-conversion-angular-momentum';
+    }
+    if (IMPULSE_SLUG_PARTS.has(fromPart) && IMPULSE_SLUG_PARTS.has(toPart)) {
+      return 'unit-conversion-impulse';
+    }
+    if (MAGNETIC_FIELD_STRENGTH_SLUG_PARTS.has(fromPart) && MAGNETIC_FIELD_STRENGTH_SLUG_PARTS.has(toPart)) {
+      return 'unit-conversion-magnetic-field-strength';
+    }
+    if (ENERGY_DENSITY_SLUG_PARTS.has(fromPart) && ENERGY_DENSITY_SLUG_PARTS.has(toPart)) {
+      return 'unit-conversion-energy-density';
+    }
+    if (ENGINE_DISPLACEMENT_SLUG_PARTS.has(fromPart) && ENGINE_DISPLACEMENT_SLUG_PARTS.has(toPart)) {
+      return 'unit-conversion-engine-displacement';
     }
     if (toolId.includes('-per-second-')) {
       return 'data-transfer';
@@ -4245,6 +4392,28 @@ const UNIT_QUERY_CANONICAL: Record<string, string> = {
   'btu-per-lb-fahrenheit': 'btu-per-lb-fahrenheit',
   'cal-per-g-celsius': 'cal-per-g-celsius',
   'kj-per-kg-kelvin': 'kj-per-kg-kelvin',
+  'watts-per-sq-meter-kelvin': 'watts-per-sq-meter-kelvin',
+  'btu-per-hour-sq-foot-fahrenheit': 'btu-per-hour-sq-foot-fahrenheit',
+  'cal-per-second-sq-cm-celsius': 'cal-per-second-sq-cm-celsius',
+  'cubic-meters-per-mole': 'cubic-meters-per-mole',
+  'liters-per-mole': 'liters-per-mole',
+  'cubic-feet-per-mole': 'cubic-feet-per-mole',
+  'kg-sq-meter-per-second': 'kg-sq-meter-per-second',
+  'joule-second': 'joule-second',
+  'erg-second': 'erg-second',
+  'newton-second': 'newton-second',
+  'pound-second': 'pound-second',
+  'dyne-second': 'dyne-second',
+  'ampere-per-meter': 'ampere-per-meter',
+  'oersted': 'oersted',
+  'gilbert-per-cm': 'gilbert-per-cm',
+  'oersteds': 'oersted',
+  'joules-per-liter': 'joules-per-liter',
+  'btu-per-gallon': 'btu-per-gallon',
+  'kwh-per-liter': 'kwh-per-liter',
+  'cubic-centimeters-displacement': 'cubic-centimeters-displacement',
+  'cubic-inches-displacement': 'cubic-inches-displacement',
+  'liters-displacement': 'liters-displacement',
 };
 
 function canonicalizeUnitPhrase(phrase: string): string {

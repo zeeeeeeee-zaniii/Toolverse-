@@ -814,3 +814,94 @@ ToolVerse helps visitors find the right browser utility for their task quickly, 
    - Search finds Specific Heat queries (e.g. `"joules per kg kelvin to btu per lb fahrenheit"`, `"specific heat badlo"`) while `"alfaz ginti"` and `"volt to millivolt"` remain `#1`.
    - Spot-checks: `1 BTU per lb Fahrenheit = 4186.8 Joules per kg Kelvin`; `1 cal per g Celsius = 4184 Joules per kg Kelvin`; `4186.8 Joules per kg Kelvin = 4.1868 kJ per kg Kelvin`; `1 kJ per kg Kelvin = 1000 Joules per kg Kelvin`; `1 cal per g Celsius = 0.999331231489443 BTU per lb Fahrenheit`.
    - Admin Progress updates to `3,185 + 12 = 3,197` (`Unit Conversion — Specific Heat 12 / 12`, preserving every prior category count untouched).
+
+## 59. Engine Step 49 — 6 Unit Conversion — Heat Transfer Coefficient Tools
+1. **Preservation & Existing Engine Reuse:**
+   - Preserves ALL existing `3,197` tools, `5` locales (`EN`/`UR` live, `HI`/`AR`/`BN` draft selectable — `2 Live · 3 Draft · 25 Soon`), admin, search, existing theme, `0 B` privacy, FREE/browser-only/no-login/mobile-first policy, and `"Zainab Fatima"` ownership untouched.
+   - Reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`. Real functional tools only, from the verified 10,000-tool CSV list (TV-T-6241–TV-T-6246) — no fake/filler tools.
+2. **Exact 3-Unit Heat Transfer Coefficient Table (`3 × 2 = 6` ordered pairs; `base = Watts per sq Meter Kelvin`):**
+   - `Watts per sq Meter Kelvin` (`W/(m²·K)`, `1`), `BTU per Hour sq Foot Fahrenheit` (`BTU/(h·ft²·°F)`, `5.678263341113488`), `cal per Second sq cm Celsius` (`cal/(s·cm²·°C)`, `41868`). BTU = BTU(IT) (1055.05585262 J exactly); cal = International Table calorie cal_IT (4.1868 J exactly — pinned, distinct from thermochemical cal_th 4.184 J); 1 ft = 0.3048 m exactly (1 sq ft = 0.09290304 sq m); °F interval = 5/9 K, °C interval = 1 K. Hence 1 BTU/(h·ft²·°F) = 1055.05585262/3600/0.09290304/(5/9) = 5.678263341113488 W/(m²·K) and 1 cal/(s·cm²·°C) = 4.1868/0.0001 = 41868 W/(m²·K) exactly.
+   - Only full unit phrases canonicalize to Heat Transfer Coefficient.
+3. **Search, Locales & Spot-Checks:**
+   - EN + UR pages like all other engine tools; `HI`/`AR`/`BN` preserve existing fallback notice.
+   - Search finds Heat Transfer Coefficient queries (`"watts per sq meter kelvin to btu per hour sq foot fahrenheit"` -> `watts-per-sq-meter-kelvin-to-btu-per-hour-sq-foot-fahrenheit-converter`; `"heat transfer coefficient badlo"` and `"heat transfer badlo"` -> same #1) while `"alfaz ginti"`, `"hex to rgb"`, and `"specific heat badlo"` remain `#1` for their tools.
+   - Spot-checks: `1 BTU per Hour sq Foot Fahrenheit = 5.67826334111349 Watts per sq Meter Kelvin`; `1 cal per Second sq cm Celsius = 41868 Watts per sq Meter Kelvin`; `5.678263341113488 Watts per sq Meter Kelvin = 1 BTU per Hour sq Foot Fahrenheit`.
+   - Admin Progress updates to `3,197 + 6 = 3,203` (`Unit Conversion — Heat Transfer Coefficient 6 / 6`, preserving every prior category count untouched).
+
+## 60. Engine Step 50 — 6 Unit Conversion — Molar Volume Tools
+1. **Preservation & Existing Engine Reuse:**
+   - Preserves ALL existing `3,203` tools, `5` locales (`EN`/`UR` live, `HI`/`AR`/`BN` draft selectable — `2 Live · 3 Draft · 25 Soon`), admin, search, existing theme, `0 B` privacy, FREE/browser-only/no-login/mobile-first policy, and `"Zainab Fatima"` ownership untouched.
+   - Reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`. Real functional tools only, from the verified 10,000-tool CSV list (TV-T-6259–TV-T-6264) — no fake/filler tools.
+2. **Exact 3-Unit Molar Volume Table (`3 × 2 = 6` ordered pairs; `base = Cubic Meters per Mole`):**
+   - `Cubic Meters per Mole` (`m³/mol`, `1`), `Liters per Mole` (`L/mol`, `0.001`), `Cubic Feet per Mole` (`ft³/mol`, `0.028316846592`). 1 L = 0.001 cubic meters exactly; 1 ft = 0.3048 m exactly, so 1 cubic foot = 0.028316846592 cubic meters exactly.
+   - Only full unit phrases (… per Mole) canonicalize to Molar Volume — bare mole/mol stays with Molar Amount and bare liter/cubic units stay with Volume.
+3. **Search, Locales & Spot-Checks:**
+   - EN + UR pages like all other engine tools; `HI`/`AR`/`BN` preserve existing fallback notice.
+   - Search finds Molar Volume queries (`"cubic meters per mole to liters per mole"` -> `cubic-meters-per-mole-to-liters-per-mole-converter`; `"molar volume badlo"` -> same #1) while `"alfaz ginti"`, `"hex to rgb"`, and `"specific heat badlo"` remain `#1` for their tools.
+   - Spot-checks: `1 Cubic Meters per Mole = 1000 Liters per Mole`; `1 Cubic Feet per Mole = 28.316846592 Liters per Mole`; `28.316846592 Liters per Mole = 1 Cubic Feet per Mole`.
+   - Admin Progress updates to `3,203 + 6 = 3,209` (`Unit Conversion — Molar Volume 6 / 6`, preserving every prior category count untouched).
+
+## 61. Engine Step 51 — 6 Unit Conversion — Angular Momentum Tools
+1. **Preservation & Existing Engine Reuse:**
+   - Preserves ALL existing `3,209` tools, `5` locales (`EN`/`UR` live, `HI`/`AR`/`BN` draft selectable — `2 Live · 3 Draft · 25 Soon`), admin, search, existing theme, `0 B` privacy, FREE/browser-only/no-login/mobile-first policy, and `"Zainab Fatima"` ownership untouched.
+   - Reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`. Real functional tools only, from the verified 10,000-tool CSV list (TV-T-6337–TV-T-6342) — no fake/filler tools.
+2. **Exact 3-Unit Angular Momentum Table (`3 × 2 = 6` ordered pairs; `base = kg sq Meter per Second`):**
+   - `kg sq Meter per Second` (`kg·m²/s`, `1`), `Joule Second` (`J·s`, `1`), `Erg Second` (`erg·s`, `0.0000001`). 1 Joule Second = 1 kg sq Meter per Second exactly (identity, kept as its own unit); 1 Erg Second = 0.0000001 Joule Second exactly (1 erg = 10^-7 J).
+   - Only full unit phrases canonicalize to Angular Momentum — bare joule/erg stay with Energy.
+3. **Search, Locales & Spot-Checks:**
+   - EN + UR pages like all other engine tools; `HI`/`AR`/`BN` preserve existing fallback notice.
+   - Search finds Angular Momentum queries (`"kg sq meter per second to joule second"` -> `kg-sq-meter-per-second-to-joule-second-converter`; `"angular momentum badlo"` -> same #1) while `"alfaz ginti"`, `"hex to rgb"`, and `"specific heat badlo"` remain `#1` for their tools.
+   - Spot-checks: `1 kg sq Meter per Second = 1 Joule Second`; `1 kg sq Meter per Second = 10000000 Erg Second`; `10000000 Erg Second = 1 Joule Second`.
+   - Admin Progress updates to `3,209 + 6 = 3,215` (`Unit Conversion — Angular Momentum 6 / 6`, preserving every prior category count untouched).
+
+## 62. Engine Step 52 — 6 Unit Conversion — Impulse Tools
+1. **Preservation & Existing Engine Reuse:**
+   - Preserves ALL existing `3,215` tools, `5` locales (`EN`/`UR` live, `HI`/`AR`/`BN` draft selectable — `2 Live · 3 Draft · 25 Soon`), admin, search, existing theme, `0 B` privacy, FREE/browser-only/no-login/mobile-first policy, and `"Zainab Fatima"` ownership untouched.
+   - Reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`. Real functional tools only, from the verified 10,000-tool CSV list (TV-T-6343–TV-T-6348) — no fake/filler tools.
+2. **Exact 3-Unit Impulse Table (`3 × 2 = 6` ordered pairs; `base = Newton Second`):**
+   - `Newton Second` (`N·s`, `1`), `Pound Second` (`lbf·s`, `4.4482216152605`), `Dyne Second` (`dyn·s`, `0.00001`). Pound = pound-force second (lbf·s, pinned: 1 lbf = 4.4482216152605 N exactly, so 1 Pound Second = 4.4482216152605 Newton Second); 1 Dyne Second = 0.00001 Newton Second exactly (1 dyn = 10^-5 N).
+   - Only full unit phrases (… Second) canonicalize to Impulse — bare newton/dyne stay with Force and bare pound stays with Mass & Weight.
+3. **Search, Locales & Spot-Checks:**
+   - EN + UR pages like all other engine tools; `HI`/`AR`/`BN` preserve existing fallback notice.
+   - Search finds Impulse queries (`"newton second to pound second"` -> `newton-second-to-pound-second-converter`; `"impulse badlo"` -> same #1) while `"alfaz ginti"`, `"hex to rgb"`, and `"specific heat badlo"` remain `#1` for their tools.
+   - Spot-checks: `1 Pound Second = 4.4482216152605 Newton Second`; `1 Newton Second = 100000 Dyne Second`; `100000 Dyne Second = 0.224808943099711 Pound Second`.
+   - Admin Progress updates to `3,215 + 6 = 3,221` (`Unit Conversion — Impulse 6 / 6`, preserving every prior category count untouched).
+
+## 63. Engine Step 53 — 6 Unit Conversion — Magnetic Field Strength Tools
+1. **Preservation & Existing Engine Reuse:**
+   - Preserves ALL existing `3,221` tools, `5` locales (`EN`/`UR` live, `HI`/`AR`/`BN` draft selectable — `2 Live · 3 Draft · 25 Soon`), admin, search, existing theme, `0 B` privacy, FREE/browser-only/no-login/mobile-first policy, and `"Zainab Fatima"` ownership untouched.
+   - Reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`. Real functional tools only, from the verified 10,000-tool CSV list (TV-T-6361–TV-T-6366) — no fake/filler tools.
+2. **Exact 3-Unit Magnetic Field Strength Table (`3 × 2 = 6` ordered pairs; `base = Ampere per Meter`):**
+   - `Ampere per Meter` (`A/m`, `1`), `Oersted` (`Oe`, `79.57747154594767`), `Gilbert per cm` (`Gi/cm`, `79.57747154594767`). 1 Oersted = 1000/(4π) Ampere per Meter = 79.57747154594767 A/m; 1 Gilbert per cm = 1000/(4π) Ampere per Meter as well (same factor, identity with Oersted — kept as its own unit).
+   - Only full unit phrases canonicalize to Magnetic Field Strength — bare ampere stays with Electric Current and bare gilbert/gi stay with the existing Electric Current Gilbert entry.
+3. **Search, Locales & Spot-Checks:**
+   - EN + UR pages like all other engine tools; `HI`/`AR`/`BN` preserve existing fallback notice.
+   - Search finds Magnetic Field Strength queries (`"ampere per meter to oersted"` -> `ampere-per-meter-to-oersted-converter`; `"magnetic field strength badlo"` and `"magnetic field badlo"` -> same #1; `"gilbert to ampere"` still -> `gilbert-to-ampere-converter`) while `"alfaz ginti"`, `"hex to rgb"`, and `"specific heat badlo"` remain `#1` for their tools.
+   - Spot-checks: `1 Oersted = 79.5774715459477 Ampere per Meter`; `1 Gilbert per cm = 1 Oersted`; `79.57747154594767 Ampere per Meter = 1 Oersted`.
+   - Admin Progress updates to `3,221 + 6 = 3,227` (`Unit Conversion — Magnetic Field Strength 6 / 6`, preserving every prior category count untouched).
+
+## 64. Engine Step 54 — 6 Unit Conversion — Energy Density Tools
+1. **Preservation & Existing Engine Reuse:**
+   - Preserves ALL existing `3,227` tools, `5` locales (`EN`/`UR` live, `HI`/`AR`/`BN` draft selectable — `2 Live · 3 Draft · 25 Soon`), admin, search, existing theme, `0 B` privacy, FREE/browser-only/no-login/mobile-first policy, and `"Zainab Fatima"` ownership untouched.
+   - Reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`. Real functional tools only, from the verified 10,000-tool CSV list (TV-T-6389–TV-T-6394) — no fake/filler tools.
+2. **Exact 3-Unit Energy Density Table (`3 × 2 = 6` ordered pairs; `base = Joules per Liter`):**
+   - `Joules per Liter` (`J/L`, `1`), `BTU per Gallon` (`BTU/gal`, `278.71626993910156`), `kWh per Liter` (`kWh/L`, `3600000`). BTU = BTU(IT) (1055.05585262 J exactly) and Gallon = US gallon (3.785411784 L exactly), both pinned; hence 1 BTU per Gallon = 1055.05585262/3.785411784 = 278.71626993910156 Joules per Liter. 1 kWh = 3600000 J exactly, so 1 kWh per Liter = 3600000 Joules per Liter.
+   - Only full unit phrases canonicalize to Energy Density — bare kwh stays with Energy (kilowatt-hour) and bare gallon stays with Volume.
+3. **Search, Locales & Spot-Checks:**
+   - EN + UR pages like all other engine tools; `HI`/`AR`/`BN` preserve existing fallback notice.
+   - Search finds Energy Density queries (`"joules per liter to btu per gallon"` -> `joules-per-liter-to-btu-per-gallon-converter`; `"energy density badlo"` -> same #1; `"kwh to joule"` still -> `kilowatt-hour-to-joule-converter`, `"gallon to liter"` still -> `us-gallon-to-liter-converter`) while `"alfaz ginti"`, `"hex to rgb"`, and `"specific heat badlo"` remain `#1` for their tools.
+   - Spot-checks: `1 BTU per Gallon = 278.716269939102 Joules per Liter`; `1 kWh per Liter = 3600000 Joules per Liter`; `278.71626993910156 Joules per Liter = 1 BTU per Gallon`.
+   - Admin Progress updates to `3,227 + 6 = 3,233` (`Unit Conversion — Energy Density 6 / 6`, preserving every prior category count untouched).
+
+## 65. Engine Step 55 — 6 Unit Conversion — Engine Displacement Tools
+1. **Preservation & Existing Engine Reuse:**
+   - Preserves ALL existing `3,233` tools, `5` locales (`EN`/`UR` live, `HI`/`AR`/`BN` draft selectable — `2 Live · 3 Draft · 25 Soon`), admin, search, existing theme, `0 B` privacy, FREE/browser-only/no-login/mobile-first policy, and `"Zainab Fatima"` ownership untouched.
+   - Reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`. Real functional tools only, from the verified 10,000-tool CSV list (TV-T-6531–TV-T-6536) — no fake/filler tools.
+2. **Exact 3-Unit Engine Displacement Table (`3 × 2 = 6` ordered pairs; `base = Liters Displacement`):**
+   - `Cubic Centimeters Displacement` (`cc`, `0.001`), `Cubic Inches Displacement` (`in³`, `0.016387064`), `Liters Displacement` (`L`, `1`). Base = Liters Displacement: 1 Cubic Centimeter Displacement = 0.001 Liters Displacement exactly; 1 Cubic Inch Displacement = 0.016387064 Liters Displacement exactly (1 in = 2.54 cm exactly).
+   - Only full … Displacement phrases canonicalize to Engine Displacement — bare cc stays with Volume (cubic-centimeter) and bare liter/cubic units stay with Volume.
+3. **Search, Locales & Spot-Checks:**
+   - EN + UR pages like all other engine tools; `HI`/`AR`/`BN` preserve existing fallback notice.
+   - Search finds Engine Displacement queries (`"cubic centimeters displacement to liters displacement"` -> `cubic-centimeters-displacement-to-liters-displacement-converter`; `"engine displacement badlo"` and `"engine cc badlo"` -> `cubic-centimeters-displacement-to-cubic-inches-displacement-converter` #1; `"cc to liter"` still -> `cubic-centimeter-to-liter-converter`) while `"alfaz ginti"`, `"hex to rgb"`, and `"specific heat badlo"` remain `#1` for their tools.
+   - Spot-checks: `1000 Cubic Centimeters Displacement = 1 Liters Displacement`; `1 Cubic Inches Displacement = 16.387064 Cubic Centimeters Displacement`; `1 Liters Displacement = 61.0237440947323 Cubic Inches Displacement`.
+   - Admin Progress updates to `3,233 + 6 = 3,239` (`Unit Conversion — Engine Displacement 6 / 6`, preserving every prior category count untouched).

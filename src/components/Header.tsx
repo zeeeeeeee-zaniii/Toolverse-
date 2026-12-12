@@ -228,6 +228,41 @@ const POPULAR_TOOLS_BY_GROUP: Record<ToolFilterGroup, string[]> = {
     'joules-per-kg-kelvin-to-cal-per-g-celsius-converter',
     'btu-per-lb-fahrenheit-to-joules-per-kg-kelvin-converter',
   ],
+  'unit-conversion-heat-transfer-coefficient': [
+    'watts-per-sq-meter-kelvin-to-btu-per-hour-sq-foot-fahrenheit-converter',
+    'watts-per-sq-meter-kelvin-to-cal-per-second-sq-cm-celsius-converter',
+    'btu-per-hour-sq-foot-fahrenheit-to-watts-per-sq-meter-kelvin-converter',
+  ],
+  'unit-conversion-molar-volume': [
+    'cubic-meters-per-mole-to-liters-per-mole-converter',
+    'cubic-meters-per-mole-to-cubic-feet-per-mole-converter',
+    'liters-per-mole-to-cubic-meters-per-mole-converter',
+  ],
+  'unit-conversion-angular-momentum': [
+    'kg-sq-meter-per-second-to-joule-second-converter',
+    'kg-sq-meter-per-second-to-erg-second-converter',
+    'joule-second-to-kg-sq-meter-per-second-converter',
+  ],
+  'unit-conversion-impulse': [
+    'newton-second-to-pound-second-converter',
+    'newton-second-to-dyne-second-converter',
+    'pound-second-to-newton-second-converter',
+  ],
+  'unit-conversion-magnetic-field-strength': [
+    'ampere-per-meter-to-oersted-converter',
+    'ampere-per-meter-to-gilbert-per-cm-converter',
+    'oersted-to-ampere-per-meter-converter',
+  ],
+  'unit-conversion-energy-density': [
+    'joules-per-liter-to-btu-per-gallon-converter',
+    'joules-per-liter-to-kwh-per-liter-converter',
+    'btu-per-gallon-to-joules-per-liter-converter',
+  ],
+  'unit-conversion-engine-displacement': [
+    'cubic-centimeters-displacement-to-cubic-inches-displacement-converter',
+    'cubic-centimeters-displacement-to-liters-displacement-converter',
+    'cubic-inches-displacement-to-cubic-centimeters-displacement-converter',
+  ],
 };
 
 export const Header: React.FC<HeaderProps> = ({

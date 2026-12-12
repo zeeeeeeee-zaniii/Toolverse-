@@ -41,6 +41,13 @@ import { UNIT_CONVERSION_SURFACE_TENSION_UNIT_TABLE } from './surfaceTensionUnit
 import { UNIT_CONVERSION_SPECIFIC_VOLUME_UNIT_TABLE } from './specificVolumeUnits.ts';
 import { UNIT_CONVERSION_MOMENT_OF_INERTIA_UNIT_TABLE } from './momentOfInertiaUnits.ts';
 import { UNIT_CONVERSION_SPECIFIC_HEAT_UNIT_TABLE } from './specificHeatUnits.ts';
+import { UNIT_CONVERSION_HEAT_TRANSFER_COEFFICIENT_UNIT_TABLE } from './heatTransferCoefficientUnits.ts';
+import { UNIT_CONVERSION_MOLAR_VOLUME_UNIT_TABLE } from './molarVolumeUnits.ts';
+import { UNIT_CONVERSION_ANGULAR_MOMENTUM_UNIT_TABLE } from './angularMomentumUnits.ts';
+import { UNIT_CONVERSION_IMPULSE_UNIT_TABLE } from './impulseUnits.ts';
+import { UNIT_CONVERSION_MAGNETIC_FIELD_STRENGTH_UNIT_TABLE } from './magneticFieldStrengthUnits.ts';
+import { UNIT_CONVERSION_ENERGY_DENSITY_UNIT_TABLE } from './energyDensityUnits.ts';
+import { UNIT_CONVERSION_ENGINE_DISPLACEMENT_UNIT_TABLE } from './engineDisplacementUnits.ts';
 import { UNIT_CONVERSION_SCREEN_SIZE_UNIT_TABLE } from './screenSizeUnits.ts';
 import { UNIT_CONVERSION_TORQUE_UNIT_TABLE } from './unitConversionTorqueUnits.ts';
 import { VOLUME_UNIT_TABLE } from './volumeUnits.ts';
@@ -249,6 +256,13 @@ export const UNIT_TABLES: Record<string, UnitTableDefinition> = {
   'unit-conversion-specific-volume': UNIT_CONVERSION_SPECIFIC_VOLUME_UNIT_TABLE,
   'unit-conversion-moment-of-inertia': UNIT_CONVERSION_MOMENT_OF_INERTIA_UNIT_TABLE,
   'unit-conversion-specific-heat': UNIT_CONVERSION_SPECIFIC_HEAT_UNIT_TABLE,
+  'unit-conversion-heat-transfer-coefficient': UNIT_CONVERSION_HEAT_TRANSFER_COEFFICIENT_UNIT_TABLE,
+  'unit-conversion-molar-volume': UNIT_CONVERSION_MOLAR_VOLUME_UNIT_TABLE,
+  'unit-conversion-angular-momentum': UNIT_CONVERSION_ANGULAR_MOMENTUM_UNIT_TABLE,
+  'unit-conversion-impulse': UNIT_CONVERSION_IMPULSE_UNIT_TABLE,
+  'unit-conversion-magnetic-field-strength': UNIT_CONVERSION_MAGNETIC_FIELD_STRENGTH_UNIT_TABLE,
+  'unit-conversion-energy-density': UNIT_CONVERSION_ENERGY_DENSITY_UNIT_TABLE,
+  'unit-conversion-engine-displacement': UNIT_CONVERSION_ENGINE_DISPLACEMENT_UNIT_TABLE,
 };
 
 export function formatConvertedNumber(value: number, significantDigits = 13): string {

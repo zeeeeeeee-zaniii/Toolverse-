@@ -290,6 +290,13 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
       'unit-conversion-specific-volume': [],
       'unit-conversion-moment-of-inertia': [],
       'unit-conversion-specific-heat': [],
+      'unit-conversion-heat-transfer-coefficient': [],
+      'unit-conversion-molar-volume': [],
+      'unit-conversion-angular-momentum': [],
+      'unit-conversion-impulse': [],
+      'unit-conversion-magnetic-field-strength': [],
+      'unit-conversion-energy-density': [],
+      'unit-conversion-engine-displacement': [],
     };
     for (const item of liveTools) {
       grouped[getToolFilterGroup(item)].push(item);
