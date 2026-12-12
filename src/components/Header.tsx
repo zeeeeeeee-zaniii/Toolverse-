@@ -301,6 +301,21 @@ const POPULAR_TOOLS_BY_GROUP: Record<ToolFilterGroup, string[]> = {
     'zip-extractor',
     'excel-to-csv-converter',
   ],
+  'creator-utilities': [
+    'instagram-caption-generator',
+    'giveaway-picker',
+    'youtube-title-generator',
+  ],
+  'seo-marketing-utilities': [
+    'sitemap-checker',
+    'product-schema-generator',
+    'ad-copy-generator',
+  ],
+  'everyday-education-utilities': [
+    'bill-splitter',
+    'pomodoro-timer',
+    'study-planner',
+  ],
   'generators': [
     'password-generator',
     'random-picker',

@@ -711,6 +711,21 @@ const categories: AdminCategory[] = [
     nameEn: 'File Tools', nameUr: 'فائل ٹولز (File Tools)',
     descriptionEn: '38 real file tools: ZIP creator/extractor, Excel to CSV, CSV to Excel, file size/type checker, renamer, splitter, joiner, file to Base64/hex/binary and back, comparison tools, format identifier, extension changer/finder, MIME finder, preview and text/CSV/JSON/XML/log/Markdown viewers, Markdown editor, resume/CV/cover letter/quote/contract builders, barcode generator. Browser-only, 0 bytes uploaded.',
     sortOrder: 83, isActive: true,
+  }, {
+    id: 'cat-creator-utilities', slug: 'creator-utilities',
+    nameEn: 'Creator & Social Tools', nameUr: 'کریئیٹر اور سوشل ٹولز (Creator & Social Tools)',
+    descriptionEn: '25 creator tools: bio, Instagram/TikTok captions, YouTube title/description/tags, engagement rate, comment/giveaway pickers, grid planner, LinkedIn/Facebook/X formatters, viral hooks, CTA, emoji keyboard. Browser-only, 0 bytes uploaded.',
+    sortOrder: 84, isActive: true,
+  }, {
+    id: 'cat-seo-marketing-utilities', slug: 'seo-marketing-utilities',
+    nameEn: 'SEO & Marketing Tools', nameUr: 'ایس ای او اور مارکیٹنگ ٹولز (SEO & Marketing Tools)',
+    descriptionEn: '25 SEO/marketing tools: sitemap/canonical/alt/internal-link/anchor/lazy-load checkers on pasted HTML, OG/Twitter previews, review/product/event schema, ad copy, Google/Facebook ads, subject lines, keyword and content ideas, SWOT, persona. Browser-only.',
+    sortOrder: 85, isActive: true,
+  }, {
+    id: 'cat-everyday-education-utilities', slug: 'everyday-education-utilities',
+    nameEn: 'Everyday & Education Tools', nameUr: 'روزمرہ اور تعلیمی ٹولز (Everyday & Education Tools)',
+    descriptionEn: '25 everyday/education tools: Pomodoro schedule, countdowns, world clock, work hours, bill/tip splitter, recipe scaler, meal/grocery/packing planners, invoice/receipt, Secret Santa, privacy/terms/cookie drafts, GDPR checklist, TOTP, JWT generator, quiz/flashcards, citations, study planner. Browser-only.',
+    sortOrder: 86, isActive: true,
   },
 ];
 
@@ -793,7 +808,10 @@ function isEngineCategoryId(categoryId: string): boolean {
     categoryId === 'cat-sports-calculators' ||
     categoryId === 'cat-pdf-utilities' ||
     categoryId === 'cat-image-utilities' ||
-    categoryId === 'cat-file-utilities'
+    categoryId === 'cat-file-utilities' ||
+    categoryId === 'cat-creator-utilities' ||
+    categoryId === 'cat-seo-marketing-utilities' ||
+    categoryId === 'cat-everyday-education-utilities'
   );
 }
 
@@ -2797,6 +2815,12 @@ export async function registerEngineToolsIntoStore(): Promise<number> {
                                                                                       ? 'Image Tools'
                                                                             : def.categorySlug === 'file-utilities'
                                                                               ? 'File Tools'
+                                                                            : def.categorySlug === 'creator-utilities'
+                                                                              ? 'Creator & Social Tools'
+                                                                            : def.categorySlug === 'seo-marketing-utilities'
+                                                                              ? 'SEO & Marketing Tools'
+                                                                            : def.categorySlug === 'everyday-education-utilities'
+                                                                              ? 'Everyday & Education Tools'
                                                                               : 'Length Pairs',
       status: 'published',
       processingMode: 'browser',
@@ -2812,7 +2836,7 @@ export async function registerEngineToolsIntoStore(): Promise<number> {
               ? 'Amount, source & target currencies + live or manual rate'
               : def.categorySlug === 'data-format'
                 ? 'Pasted text or local file (.json, .csv, .tsv, .xml, .yaml, .toml, .sql, .html, .md, .txt)'
-                : def.categorySlug === 'text-utilities' || def.categorySlug === 'developer-utilities' || def.categorySlug === 'generators' || def.categorySlug === 'design-utilities' || def.categorySlug === 'finance-calculators' || def.categorySlug === 'everyday-calculators' || def.categorySlug === 'geometry-calculators' || def.categorySlug === 'statistics-calculators' || def.categorySlug === 'physics-calculators' || def.categorySlug === 'engineering-calculators' || def.categorySlug === 'chemistry-calculators' || def.categorySlug === 'business-calculators' || def.categorySlug === 'electrical-calculators' || def.categorySlug === 'cooking-calculators' || def.categorySlug === 'sports-calculators' || def.categorySlug === 'pdf-utilities' || def.categorySlug === 'image-utilities' || def.categorySlug === 'file-utilities'
+                : def.categorySlug === 'text-utilities' || def.categorySlug === 'developer-utilities' || def.categorySlug === 'generators' || def.categorySlug === 'design-utilities' || def.categorySlug === 'finance-calculators' || def.categorySlug === 'everyday-calculators' || def.categorySlug === 'geometry-calculators' || def.categorySlug === 'statistics-calculators' || def.categorySlug === 'physics-calculators' || def.categorySlug === 'engineering-calculators' || def.categorySlug === 'chemistry-calculators' || def.categorySlug === 'business-calculators' || def.categorySlug === 'electrical-calculators' || def.categorySlug === 'cooking-calculators' || def.categorySlug === 'sports-calculators' || def.categorySlug === 'pdf-utilities' || def.categorySlug === 'image-utilities' || def.categorySlug === 'file-utilities' || def.categorySlug === 'creator-utilities' || def.categorySlug === 'seo-marketing-utilities' || def.categorySlug === 'everyday-education-utilities'
                   ? 'Local file or options (processed in browser, 0 bytes uploaded)'
                   : def.categorySlug === 'calculator-math'
                     ? 'Numeric or text values for the exact formula'
@@ -2958,6 +2982,9 @@ export function getAdminProgressSummary(): AdminProgressSummary {
     'cat-pdf-utilities': 19,
     'cat-image-utilities': 56,
     'cat-file-utilities': 38,
+    'cat-creator-utilities': 25,
+    'cat-seo-marketing-utilities': 25,
+    'cat-everyday-education-utilities': 25,
   };
 
   const categoriesProgress: CategoryProgressItem[] = getCategories().map((cat) => {

@@ -93,7 +93,10 @@ export type ToolFilterGroup =
   | 'electrical-calculators'
   | 'cooking-calculators'
   | 'sports-calculators'
-  | 'file-utilities';
+  | 'file-utilities'
+  | 'creator-utilities'
+  | 'seo-marketing-utilities'
+  | 'everyday-education-utilities';
 export type CorePageView =
   | 'home'
   | 'word-counter'
@@ -880,6 +883,36 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
       hi: '38 बड़े फ़ाइल उपकरण: ZIP बनाना/खोलना, Excel से CSV, नाम बदलना, फ़ाइल तोड़ना/जोड़ना, व्यूअर और रिज़्यूमे — 0 बाइट अपलोड',
       ar: '38 أداة ملفات كبرى: إنشاء وفك ZIP، Excel إلى CSV، إعادة التسمية، التقسيم والدمج، العارضات والسيرة الذاتية — صفر بايت مرفوع',
       bn: '38টি বড় ফাইল সরঞ্জাম: ZIP তৈরি/খোলা, Excel থেকে CSV, নাম বদল, ফাইল ভাগ/যোগ, ভিউয়ার ও রিজিউমে — 0 বাইট আপলোড',
+    },
+  }, {
+    id: 'creator-utilities',
+    label: { en: 'Creator & Social Tools', ur: 'کریئیٹر اور سوشل ٹولز (Creator & Social Tools)', hi: 'Creator & Social Tools', ar: 'Creator & Social Tools', bn: 'Creator & Social Tools' },
+    shortDesc: {
+      en: '25 creator tools: bio, Instagram/TikTok captions, YouTube title/description/tags, engagement rate, comment/giveaway pickers, grid planner, LinkedIn/Facebook/X formatters, viral hooks, CTA, emoji keyboard. Browser-only, 0 bytes uploaded.',
+      ur: '25 کریئیٹر ٹولز: بائیو، کیپشن، یوٹیوب ٹائٹل/ٹیگز، قرعہ، گرڈ پلانر، وائرل ہک — صفر بائٹس اپلوڈ',
+      hi: '25 क्रिएटर उपकरण: बायो, कैप्शन, YouTube शीर्षक/टैग, विजेता चयन, ग्रिड प्लानर, वायरल हुक — 0 बाइट अपलोड',
+      ar: '25 أداة صانعي محتوى: السيرة والتعليقات وعناوين يوتيوب واختيار الفائزين والخطافات — صفر بايت مرفوع',
+      bn: '25টি ক্রিয়েটর সরঞ্জাম: বায়ো, ক্যাপশন, YouTube শিরোনাম/ট্যাগ, বিজয়ী বাছাই, গ্রিড প্ল্যানার, ভাইরাল হুক — 0 বাইট আপলোড',
+    },
+  }, {
+    id: 'seo-marketing-utilities',
+    label: { en: 'SEO & Marketing Tools', ur: 'ایس ای او اور مارکیٹنگ ٹولز (SEO & Marketing Tools)', hi: 'SEO & Marketing Tools', ar: 'SEO & Marketing Tools', bn: 'SEO & Marketing Tools' },
+    shortDesc: {
+      en: '25 SEO/marketing tools: sitemap/canonical/alt/internal-link/anchor/lazy-load checkers on pasted HTML, OG/Twitter previews, review/product/event schema, ad copy, Google/Facebook ads, subject lines, keyword and content ideas, SWOT, persona. Browser-only.',
+      ur: '25 ایس ای او/مارکیٹنگ ٹولز: سائٹ میپ/کینونیکل/الٹ چیکر، اسکیما، اشتہار کاپی، کی ورڈ آئیڈیاز — صفر بائٹس اپلوڈ',
+      hi: '25 SEO/मार्केटिंग उपकरण: साइटमैप/कैनोनिकल/ऑल्ट चेकर, स्कीमा, विज्ञापन कॉपी, कीवर्ड विचार — 0 बाइट अपलोड',
+      ar: '25 أداة SEO وتسويق: فاحصات خريطة الموقع والروابط، المخططات، نصوص الإعلانات وأفكار الكلمات — صفر بايت مرفوع',
+      bn: '25টি SEO/মার্কেটিং সরঞ্জাম: সাইটম্যাপ/ক্যানোনিকাল/অল্ট চেকার, স্কিমা, বিজ্ঞাপন কপি, কীওয়ার্ড ধারণা — 0 বাইট আপলোড',
+    },
+  }, {
+    id: 'everyday-education-utilities',
+    label: { en: 'Everyday & Education Tools', ur: 'روزمرہ اور تعلیمی ٹولز (Everyday & Education Tools)', hi: 'Everyday & Education Tools', ar: 'Everyday & Education Tools', bn: 'Everyday & Education Tools' },
+    shortDesc: {
+      en: '25 everyday/education tools: Pomodoro schedule, countdowns, world clock, work hours, bill/tip splitter, recipe scaler, meal/grocery/packing planners, invoice/receipt, Secret Santa, privacy/terms/cookie drafts, GDPR checklist, TOTP, JWT generator, quiz/flashcards, citations, study planner. Browser-only.',
+      ur: '25 روزمرہ/تعلیمی ٹولز: پومودورو، کاؤنٹ ڈاؤن، بل تقسیم، رسید، پرائیویسی ڈرافٹ، کوئز، اسٹڈی پلانر — صفر بائٹس اپلوڈ',
+      hi: '25 रोज़मर्रा/शिक्षा उपकरण: पोमोडोरो, काउंटडाउन, बिल विभाजन, रसीद, गोपनीयता ड्राफ़्ट, क्विज़, अध्ययन योजना — 0 बाइट अपलोड',
+      ar: '25 أداة يومية وتعليمية: بومودورو والعد التنازلي وتقسيم الفواتير والإيصالات والاختبارات وخطة الدراسة — صفر بايت مرفوع',
+      bn: '25টি প্রতিদিনের/শিক্ষা সরঞ্জাম: পোমোডোরো, কাউন্টডাউন, বিল ভাগ, রসিদ, গোপনীয়তা খসড়া, কুইজ, অধ্যয়ন পরিকল্পনা — 0 বাইট আপলোড',
     },
   }, {
     id: 'generators',
@@ -1750,6 +1783,9 @@ export function getToolFilterGroup(
   if (catSlug === 'pdf-utilities') return 'pdf';
   if (catSlug === 'image-utilities') return 'image';
   if (catSlug === 'file-utilities') return 'file-utilities';
+  if (catSlug === 'creator-utilities') return 'creator-utilities';
+  if (catSlug === 'seo-marketing-utilities') return 'seo-marketing-utilities';
+  if (catSlug === 'everyday-education-utilities') return 'everyday-education-utilities';
   if (catSlug === 'pressure') return 'pressure';
   if (catSlug === 'mass-weight') return 'mass-weight';
   if (catSlug === 'energy') return 'energy';

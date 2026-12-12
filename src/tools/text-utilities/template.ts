@@ -158,6 +158,30 @@ export const SPORTS_CALCULATORS_CATEGORY = {
   bn: 'খেলাধুলার ক্যালকুলেটর (Sports Calculators)',
 };
 
+export const CREATOR_UTILITIES_CATEGORY = {
+  en: 'Creator & Social Tools',
+  ur: 'کریئیٹر اور سوشل ٹولز (Creator & Social Tools)',
+  hi: 'क्रिएटर और सोशल उपकरण (Creator & Social Tools)',
+  ar: 'أدوات صانعي المحتوى والتواصل الاجتماعي',
+  bn: 'ক্রিয়েটর ও সোশ্যাল সরঞ্জাম (Creator & Social Tools)',
+};
+
+export const SEO_MARKETING_UTILITIES_CATEGORY = {
+  en: 'SEO & Marketing Tools',
+  ur: 'ایس ای او اور مارکیٹنگ ٹولز (SEO & Marketing Tools)',
+  hi: 'SEO और मार्केटिंग उपकरण (SEO & Marketing Tools)',
+  ar: 'أدوات تحسين البحث والتسويق',
+  bn: 'SEO ও মার্কেটিং সরঞ্জাম (SEO & Marketing Tools)',
+};
+
+export const EVERYDAY_EDUCATION_UTILITIES_CATEGORY = {
+  en: 'Everyday & Education Tools',
+  ur: 'روزمرہ اور تعلیمی ٹولز (Everyday & Education Tools)',
+  hi: 'रोज़मर्रा और शिक्षा उपकरण (Everyday & Education Tools)',
+  ar: 'أدوات يومية وتعليمية',
+  bn: 'প্রতিদিনের ও শিক্ষা সরঞ্জাম (Everyday & Education Tools)',
+};
+
 export function createTextTool(
   spec: TextToolSpec,
   category: MegaCategory = {

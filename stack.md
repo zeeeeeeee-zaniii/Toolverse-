@@ -86,3 +86,4 @@
 - **Engine Step 69 (`19` PDF Tools + core fix):** `pdf-lib` + `pdfjs-dist` lazy-loaded; `pdf-utilities` 19 on existing shell with `pdf-file` layout; core Merger/Splitter/PDF-to-Image real (`3,837` total live tools).
 - **Engine Step 70 (`56` Image Tools):** pure raster engine + browser canvas; `image-utilities` 56 in existing Image section, `image-file` layout on existing shell (`3,893` total live tools).
 - **Engine Step 71 (`75` Developer + File Tools):** developer batch3 + new `file-utilities` category, `generic-file` layout on existing shell (`3,968` total live tools).
+- **Engine Step 72 (`75` Creator/SEO/Everyday Tools):** three new categories on existing mega template/standard-io shell, pure functions + Web Crypto, no new dependency (`4,043` total live tools).
