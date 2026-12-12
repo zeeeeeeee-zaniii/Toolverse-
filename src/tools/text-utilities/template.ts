@@ -134,6 +134,30 @@ export const BUSINESS_CALCULATORS_CATEGORY = {
   bn: 'ব্যবসা ক্যালকুলেটর (Business Calculators)',
 };
 
+export const ELECTRICAL_CALCULATORS_CATEGORY = {
+  en: 'Electrical Calculators',
+  ur: 'بجلی کیلکولیٹر (Electrical Calculators)',
+  hi: 'विद्युत कैलकुलेटर (Electrical Calculators)',
+  ar: 'حاسبات الكهرباء',
+  bn: 'বৈদ্যুতিক ক্যালকুলেটর (Electrical Calculators)',
+};
+
+export const COOKING_CALCULATORS_CATEGORY = {
+  en: 'Cooking Calculators',
+  ur: 'کھانا پکانے کیلکولیٹر (Cooking Calculators)',
+  hi: 'खाना पकाने कैलकुलेटर (Cooking Calculators)',
+  ar: 'حاسبات الطبخ',
+  bn: 'রান্নার ক্যালকুলেটর (Cooking Calculators)',
+};
+
+export const SPORTS_CALCULATORS_CATEGORY = {
+  en: 'Sports Calculators',
+  ur: 'کھیل کیلکولیٹر (Sports Calculators)',
+  hi: 'खेल कैलकुलेटर (Sports Calculators)',
+  ar: 'حاسبات الرياضة',
+  bn: 'খেলাধুলার ক্যালকুলেটর (Sports Calculators)',
+};
+
 export function createTextTool(
   spec: TextToolSpec,
   category: MegaCategory = {

@@ -681,6 +681,21 @@ const categories: AdminCategory[] = [
     nameEn: 'Business Calculators', nameUr: 'کاروباری کیلکولیٹر (Business Calculators)',
     descriptionEn: '25 business calculators: profit, revenue, pricing, invoice, budget, runway, burn rate, CAC, LTV, churn, MRR, ARR, conversion rate, CTR, CPC, CPM, ROAS, AOV, retention, market share, growth rate, payback, valuation, equity, quote. Currency-agnostic.',
     sortOrder: 77, isActive: true,
+  }, {
+    id: 'cat-electrical-calculators', slug: 'electrical-calculators',
+    nameEn: 'Electrical Calculators', nameUr: 'بجلی کیلکولیٹر (Electrical Calculators)',
+    descriptionEn: '25 electrical calculators: energy consumption, circuit breaker, load, generator/UPS/battery sizing, solar panel, inverter, transformer, motor, capacitor, inductor, resistor colour code, LED resistor, PCB trace width, antenna length, dBm/watts, decibel, gain, attenuation, impedance, reactance, resonance, RC filter. Estimates; follow local code.',
+    sortOrder: 78, isActive: true,
+  }, {
+    id: 'cat-cooking-calculators', slug: 'cooking-calculators',
+    nameEn: 'Cooking Calculators', nameUr: 'کھانا پکانے کیلکولیٹر (Cooking Calculators)',
+    descriptionEn: '25 cooking calculators: baker percentage, pizza dough, bread hydration, coffee ratio, cold brew, brine, turkey cooking time, egg timer, pasta/rice water, sugar syrup, chocolate tempering, ice cream, jam, pickling brine, fermentation salt, sourdough starter, yeast converter, oven temperature, flour/sugar/butter/honey/milk/water cups to grams with pins stated.',
+    sortOrder: 79, isActive: true,
+  }, {
+    id: 'cat-sports-calculators', slug: 'sports-calculators',
+    nameEn: 'Sports Calculators', nameUr: 'کھیل کیلکولیٹر (Sports Calculators)',
+    descriptionEn: '25 sports calculators: rowing pace, golf handicap, bowling average, cricket run rate, football points, basketball efficiency, baseball ERA, tennis Elo, marathon, triathlon, calories per sport, Wilks, Sinclair, power to weight, FTP, TSS, CTL, ATL, swim CSS, VDOT, bike FTP, ski/skate speed, climbing grade, surfboard volume.',
+    sortOrder: 80, isActive: true,
   },
 ];
 
@@ -757,7 +772,10 @@ function isEngineCategoryId(categoryId: string): boolean {
     categoryId === 'cat-physics-calculators' ||
     categoryId === 'cat-engineering-calculators' ||
     categoryId === 'cat-chemistry-calculators' ||
-    categoryId === 'cat-business-calculators'
+    categoryId === 'cat-business-calculators' ||
+    categoryId === 'cat-electrical-calculators' ||
+    categoryId === 'cat-cooking-calculators' ||
+    categoryId === 'cat-sports-calculators'
   );
 }
 
@@ -2749,6 +2767,12 @@ export async function registerEngineToolsIntoStore(): Promise<number> {
                                                                                       ? 'Chemistry Calculators'
                                                                                     : def.categorySlug === 'business-calculators'
                                                                                       ? 'Business Calculators'
+                                                                                    : def.categorySlug === 'electrical-calculators'
+                                                                                      ? 'Electrical Calculators'
+                                                                                    : def.categorySlug === 'cooking-calculators'
+                                                                                      ? 'Cooking Calculators'
+                                                                                    : def.categorySlug === 'sports-calculators'
+                                                                                      ? 'Sports Calculators'
                                                                               : 'Length Pairs',
       status: 'published',
       processingMode: 'browser',
@@ -2764,7 +2788,7 @@ export async function registerEngineToolsIntoStore(): Promise<number> {
               ? 'Amount, source & target currencies + live or manual rate'
               : def.categorySlug === 'data-format'
                 ? 'Pasted text or local file (.json, .csv, .tsv, .xml, .yaml, .toml, .sql, .html, .md, .txt)'
-                : def.categorySlug === 'text-utilities' || def.categorySlug === 'developer-utilities' || def.categorySlug === 'generators' || def.categorySlug === 'design-utilities' || def.categorySlug === 'finance-calculators' || def.categorySlug === 'everyday-calculators' || def.categorySlug === 'geometry-calculators' || def.categorySlug === 'statistics-calculators' || def.categorySlug === 'physics-calculators' || def.categorySlug === 'engineering-calculators' || def.categorySlug === 'chemistry-calculators' || def.categorySlug === 'business-calculators'
+                : def.categorySlug === 'text-utilities' || def.categorySlug === 'developer-utilities' || def.categorySlug === 'generators' || def.categorySlug === 'design-utilities' || def.categorySlug === 'finance-calculators' || def.categorySlug === 'everyday-calculators' || def.categorySlug === 'geometry-calculators' || def.categorySlug === 'statistics-calculators' || def.categorySlug === 'physics-calculators' || def.categorySlug === 'engineering-calculators' || def.categorySlug === 'chemistry-calculators' || def.categorySlug === 'business-calculators' || def.categorySlug === 'electrical-calculators' || def.categorySlug === 'cooking-calculators' || def.categorySlug === 'sports-calculators'
                   ? 'Pasted text or options (processed in browser, 0 bytes uploaded)'
                   : def.categorySlug === 'calculator-math'
                     ? 'Numeric or text values for the exact formula'
@@ -2904,6 +2928,9 @@ export function getAdminProgressSummary(): AdminProgressSummary {
     'cat-engineering-calculators': 25,
     'cat-chemistry-calculators': 25,
     'cat-business-calculators': 25,
+    'cat-electrical-calculators': 25,
+    'cat-cooking-calculators': 25,
+    'cat-sports-calculators': 25,
   };
 
   const categoriesProgress: CategoryProgressItem[] = getCategories().map((cat) => {

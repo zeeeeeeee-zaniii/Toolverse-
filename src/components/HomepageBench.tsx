@@ -87,6 +87,9 @@ const MEGA_FIRST_CATEGORY_ORDER: ToolFilterGroup[] = [
   'engineering-calculators',
   'chemistry-calculators',
   'business-calculators',
+  'electrical-calculators',
+  'cooking-calculators',
+  'sports-calculators',
   'everyday',
   'calculator-math',
 ];
@@ -284,6 +287,9 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
       'engineering-calculators': [],
       'chemistry-calculators': [],
       'business-calculators': [],
+      'electrical-calculators': [],
+      'cooking-calculators': [],
+      'sports-calculators': [],
     };
     for (const item of liveTools) {
       grouped[getToolFilterGroup(item)].push(item);

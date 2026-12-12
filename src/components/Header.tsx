@@ -346,6 +346,21 @@ const POPULAR_TOOLS_BY_GROUP: Record<ToolFilterGroup, string[]> = {
     'invoice-calculator',
     'roas-calculator',
   ],
+  'electrical-calculators': [
+    'solar-panel-calculator',
+    'ups-sizing-calculator',
+    'energy-consumption-calculator',
+  ],
+  'cooking-calculators': [
+    'pizza-dough-calculator',
+    'coffee-ratio-calculator',
+    'rice-water-calculator',
+  ],
+  'sports-calculators': [
+    'cricket-run-rate-calculator',
+    'marathon-time-calculator',
+    'ftp-calculator',
+  ],
 };
 
 export const Header: React.FC<HeaderProps> = ({

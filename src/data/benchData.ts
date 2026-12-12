@@ -89,7 +89,10 @@ export type ToolFilterGroup =
   | 'physics-calculators'
   | 'engineering-calculators'
   | 'chemistry-calculators'
-  | 'business-calculators';
+  | 'business-calculators'
+  | 'electrical-calculators'
+  | 'cooking-calculators'
+  | 'sports-calculators';
 export type CorePageView =
   | 'home'
   | 'word-counter'
@@ -967,6 +970,36 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
       ar: '25 حاسبة أعمال: الربح والتسعير والفواتير والميزانية والعائد على الإعلان',
       bn: '25টি ব্যবসা ক্যালকুলেটর: লাভ, মূল্য, চালান, বাজেট, CAC, LTV, ROAS',
     },
+  }, {
+    id: 'electrical-calculators',
+    label: { en: 'Electrical Calculators', ur: 'بجلی کیلکولیٹر (Electrical Calculators)', hi: 'विद्युत कैलकुलेटर (Electrical Calculators)', ar: 'حاسبات الكهرباء', bn: 'বৈদ্যুতিক ক্যালকুলেটর (Electrical Calculators)' },
+    shortDesc: {
+      en: '25 electrical calculators: energy consumption, breaker, load, generator, UPS, battery, solar panel, inverter, transformer, motor, LED resistor, antenna, dBm, impedance, resonance, RC filter',
+      ur: '25 بجلی کیلکولیٹر: توانائی، بریکر، لوڈ، جنریٹر، UPS، سولر اور انورٹر',
+      hi: '25 विद्युत कैलकुलेटर: ऊर्जा, ब्रेकर, लोड, जनरेटर, UPS, सोलर, इन्वर्टर',
+      ar: '25 حاسبة كهرباء: الطاقة والقاطع والحمل والمولد والطاقة الشمسية',
+      bn: '25টি বৈদ্যুতিক ক্যালকুলেটর: শক্তি, ব্রেকার, লোড, জেনারেটর, UPS, সোলার',
+    },
+  }, {
+    id: 'cooking-calculators',
+    label: { en: 'Cooking Calculators', ur: 'کھانا پکانے کیلکولیٹر (Cooking Calculators)', hi: 'खाना पकाने कैलकुलेटर (Cooking Calculators)', ar: 'حاسبات الطبخ', bn: 'রান্নার ক্যালকুলেটর (Cooking Calculators)' },
+    shortDesc: {
+      en: '25 cooking calculators: baker percentage, pizza dough, hydration, coffee ratio, cold brew, brine, turkey time, egg timer, pasta/rice water, syrup, tempering, jam, fermentation salt, yeast, oven temperature, cups to grams',
+      ur: '25 کھانا پکانے کیلکولیٹر: پیزا آٹا، کافی، چاول پانی، خمیر اور کپ سے گرام',
+      hi: '25 खाना पकाने कैलकुलेटर: पिज़्ज़ा आटा, कॉफ़ी, चावल पानी, यीस्ट, कप से ग्राम',
+      ar: '25 حاسبة طبخ: عجينة البيتزا والقهوة والأرز والخميرة والأكواب إلى غرام',
+      bn: '25টি রান্নার ক্যালকুলেটর: পিৎজা ময়দা, কফি, চালের পানি, ইস্ট, কাপ থেকে গ্রাম',
+    },
+  }, {
+    id: 'sports-calculators',
+    label: { en: 'Sports Calculators', ur: 'کھیل کیلکولیٹر (Sports Calculators)', hi: 'खेल कैलकुलेटर (Sports Calculators)', ar: 'حاسبات الرياضة', bn: 'খেলাধুলার ক্যালকুলেটর (Sports Calculators)' },
+    shortDesc: {
+      en: '25 sports calculators: rowing pace, golf handicap, cricket run rate, football points, baseball ERA, Elo rating, marathon, triathlon, calories, Wilks, Sinclair, FTP, TSS, CTL, ATL, swim CSS, VDOT, surfboard volume',
+      ur: '25 کھیل کیلکولیٹر: کرکٹ رن ریٹ، میراتھن، FTP، کیلوریز اور VDOT',
+      hi: '25 खेल कैलकुलेटर: क्रिकेट रन रेट, मैराथन, FTP, कैलोरी, VDOT',
+      ar: '25 حاسبة رياضة: معدل الكريكيت والماراثون والسعرات وFTP',
+      bn: '25টি খেলাধুলার ক্যালকুলেটর: ক্রিকেট রান রেট, ম্যারাথন, FTP, ক্যালোরি, VDOT',
+    },
   },
 ];
 
@@ -1700,6 +1733,9 @@ export function getToolFilterGroup(
   if (catSlug === 'engineering-calculators') return 'engineering-calculators';
   if (catSlug === 'chemistry-calculators') return 'chemistry-calculators';
   if (catSlug === 'business-calculators') return 'business-calculators';
+  if (catSlug === 'electrical-calculators') return 'electrical-calculators';
+  if (catSlug === 'cooking-calculators') return 'cooking-calculators';
+  if (catSlug === 'sports-calculators') return 'sports-calculators';
   if (catSlug === 'pressure') return 'pressure';
   if (catSlug === 'mass-weight') return 'mass-weight';
   if (catSlug === 'energy') return 'energy';
