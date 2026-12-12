@@ -1753,3 +1753,14 @@
 | `LANG-5` Samples, Search, Menu & Regressions | PASS | Menu counts live:2 draft:23 soon:5 total 30; supported 25, draft langs 23, pa/ps/sd RTL true, ms/it LTR. Samples exact pa 7/31/25/1/56, ps 6/28/23/1/50, sd 7/30/24/1/53, ms 6/41/36/1/41, it 6/47/42/1/47 (words/chars/no-space/sentences/bytes). Search #1 لفظ گنتی/د کلمو شمېر/لفظ ڳڻپ/pengira perkataan/contaparole → word-counter; alfaz ginti + hesabu maneno regressions intact. |
 | `G-FE-186` Zero Architecture Leaks | PASS (0 leaks) | Scan changed files: 0 nickname-as-owner/PostgreSQL/MongoDB/SQLite/MySQL; "Zainab Fatima" preserved. |
 | `G-FE-163` Typecheck, Build & Lint | PASS | Lint exit 0, build exit 0 (main ~2,120 kB, gzip ~602 kB; no new dependency/font; pre-existing >500 kB warning only). Live browser DOM/Wi-Fi-off not executed. |
+
+## Phase 91 — Step 77: Final Five Draft Languages NL/PL/UK/TA/TE (`DEC-095`)
+- Dutch/Polish/Ukrainian/Tamil/Telugu Draft LTR locales (homepage + Word Counter, draft banner, noindex, selectable menu), counts `2 Live · 28 Draft · 0 Soon` (all 30 planned languages now selectable), tracker unchanged `4,043`, no new dependency/font (lightweight), design unchanged. Implemented locally; not committed, pushed, or deployed in this run.
+
+### Phase 91 — Gate Checks
+| Gate | Result | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-095`) | PASS | Final five draft languages (see DEC-095). |
+| `LANG-5` Samples, Search, Menu & Regressions | PASS | Menu counts live:2 draft:28 soon:0 total 30; supported 30, draft langs 28, all five LTR. Samples exact nl 6/40/35/1/40, pl 6/46/41/1/47, uk 6/50/45/1/93, ta 6/51/46/1/139, te 6/48/43/1/130 (words/chars/no-space/sentences/bytes). Search #1 woordenteller/licznik słów/лічильник слів/சொல் எண்ணிக்கை/పదాల లెక్క → word-counter; alfaz ginti + contaparole regressions intact. |
+| `G-FE-186` Zero Architecture Leaks | PASS (0 leaks) | Scan changed files: 0 nickname-as-owner/PostgreSQL/MongoDB/SQLite/MySQL; "Zainab Fatima" preserved. |
+| `G-FE-163` Typecheck, Build & Lint | PASS | Lint exit 0, build exit 0 (main ~2,166 kB, gzip ~614 kB; no new dependency/font; pre-existing >500 kB warning only). Live browser DOM/Wi-Fi-off not executed. |

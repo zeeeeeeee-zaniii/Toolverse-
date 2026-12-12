@@ -427,3 +427,6 @@ Existing theme/classes/shell preserved; draft banner/menu pattern reused exactly
 
 ## §59 — Step 76: Five Draft Languages PA/PS/SD/MS/IT (DEC-094)
 Existing theme/classes/shell preserved; draft banner/menu pattern reused exactly, pa/ps/sd RTL via isRtlLang; homepage mega-first unchanged. No UI/UX design change. Gate 79/80 carried, leak 0.
+
+## §60 — Step 77: Final Five Draft Languages NL/PL/UK/TA/TE (DEC-095)
+Existing theme/classes/shell preserved; draft banner/menu pattern reused exactly, all five LTR; homepage mega-first unchanged. No UI/UX design change. Gate 79/80 carried, leak 0.

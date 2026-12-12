@@ -1046,3 +1046,7 @@ ToolVerse helps visitors find the right browser utility for their task quickly, 
 ## §86 — Step 76: Five Draft Languages PA/PS/SD/MS/IT (DEC-094)
 1. **Locales:** Punjabi (Shahmukhi, RTL), Pashto (RTL), Sindhi (RTL), Malay, Italian as labelled Draft (homepage + Word Counter, machine-translated banner, noindex/nofollow, selectable menu, English fallback + not-yet-translated notice elsewhere). Counts `2 Live · 23 Draft · 5 Soon`.
 2. **Scale:** Tracker unchanged `4,043`; locales `25`. No new dependency/font (lightweight for SEO); main chunk ~2,120 kB (gzip ~602 kB).
+
+## §87 — Step 77: Final Five Draft Languages NL/PL/UK/TA/TE (DEC-095)
+1. **Locales:** Dutch, Polish, Ukrainian, Tamil, Telugu as labelled Draft (homepage + Word Counter, machine-translated banner, noindex/nofollow, selectable menu, English fallback + not-yet-translated notice elsewhere). Counts `2 Live · 28 Draft · 0 Soon` — all 30 planned languages selectable.
+2. **Scale:** Tracker unchanged `4,043`; locales `30`. No new dependency/font (lightweight for SEO); main chunk ~2,166 kB (gzip ~614 kB).

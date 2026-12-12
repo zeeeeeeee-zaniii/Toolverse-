@@ -59,6 +59,11 @@ const locales: AdminLocale[] = [
   { code: 'sd', endonym: 'سنڌي', direction: 'rtl', supportLevel: 'C', wave: 6, isActive: true },
   { code: 'ms', endonym: 'Bahasa Melayu', direction: 'ltr', supportLevel: 'C', wave: 6, isActive: true },
   { code: 'it', endonym: 'Italiano', direction: 'ltr', supportLevel: 'C', wave: 6, isActive: true },
+  { code: 'nl', endonym: 'Nederlands', direction: 'ltr', supportLevel: 'C', wave: 7, isActive: true },
+  { code: 'pl', endonym: 'Polski', direction: 'ltr', supportLevel: 'C', wave: 7, isActive: true },
+  { code: 'uk', endonym: 'Українська', direction: 'ltr', supportLevel: 'C', wave: 7, isActive: true },
+  { code: 'ta', endonym: 'தமிழ்', direction: 'ltr', supportLevel: 'C', wave: 7, isActive: true },
+  { code: 'te', endonym: 'తెలుగు', direction: 'ltr', supportLevel: 'C', wave: 7, isActive: true },
 ];
 
 const categories: AdminCategory[] = [

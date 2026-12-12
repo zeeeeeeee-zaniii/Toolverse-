@@ -958,3 +958,12 @@
 - **Samples exact:** pa 7 words/31 chars/25 no-space/1 sentence/56 bytes; ps 6/28/23/1/50; sd 7/30/24/1/53; ms 6/41/36/1/41; it 6/47/42/1/47.
 - **Lightweight:** No new dependency/font; draft UI copy is overrides over English base. Main chunk ~2,120 kB (gzip ~602 kB), up ~33 kB from ~2,087 kB; pre-existing >500 kB warning only. Code-split plan DEC-084 remains.
 - **Scale:** Tracker unchanged `4,043` (`17` core + `4,026` engine); locales `25` (`2 Live · 23 Draft · 5 Soon`). Owner "Zainab Fatima". Architecture leak score `0`. Gate 79/80 carried from identical template pattern, no live browser visual check.
+
+## DEC-095 — Step 77: Final Five Draft Languages NL/PL/UK/TA/TE (2026-12-12)
+- **Approved by Owner / Admin:** Zainab Fatima
+- **Direction:** Rukna nahi, plan ke according; no fake/demo, sab working, lightweight for SEO; no UI/UX design change.
+- **Locales:** Dutch (`nl`), Polish (`pl`), Ukrainian (`uk`), Tamil (`ta`), Telugu (`te`) — all LTR, final five from Soon list — added as labelled Draft locales following existing draft pattern: selectable in language menu, draft banner "Machine-translated — report an error", `noindex, nofollow`, not in hreflang/sitemap, homepage + Word Counter translated (106 UI strings each), other tools honestly show not-yet-translated notice with English fallback. Menu/footer counts `2 Live · 28 Draft · 0 Soon` (30 total; Soon list now empty — all 30 planned languages selectable). Routes `/nl/`, `/pl/`, `/uk/`, `/ta/`, `/te/` + `/<lang>/word-counter/` and engine routes parse via SUPPORTED_LANGS/DRAFT_LANGS. Existing system font fallback — no new font/dependency (lightweight).
+- **Search:** Local word-counter keywords added (woordenteller, licznik słów, лічильник слів, சொல் எண்ணிக்கை, పదాల లెక్క); each ranks Word Counter #1; alfaz ginti and contaparole regressions intact.
+- **Samples exact:** nl 6 words/40 chars/35 no-space/1 sentence/40 bytes; pl 6/46/41/1/47; uk 6/50/45/1/93; ta 6/51/46/1/139; te 6/48/43/1/130.
+- **Lightweight:** No new dependency/font; draft UI copy is overrides over English base. Main chunk ~2,166 kB (gzip ~614 kB), up ~46 kB from ~2,120 kB; pre-existing >500 kB warning only. Code-split plan DEC-084 remains.
+- **Scale:** Tracker unchanged `4,043` (`17` core + `4,026` engine); locales `30` (`2 Live · 28 Draft · 0 Soon`). Owner "Zainab Fatima". Architecture leak score `0`. Gate 79/80 carried from identical template pattern, no live browser visual check.

@@ -75,6 +75,11 @@ const DEFAULT_PREVIEW: Record<Lang, string> = {
   sd: 'برائوزر ۾ فوراً ڳڻپ، اپلوڊ ناهي.',
   ms: 'Kira segera dalam pelayar, tanpa muat naik.',
   it: 'Conta subito nel browser, senza caricamenti.',
+  nl: 'Tel direct in je browser, zonder uploads.',
+  pl: 'Licz od razu w przeglądarce, bez wysyłania.',
+  uk: 'Рахуйте одразу в браузері, без завантажень.',
+  ta: 'உலாவியில் உடனே எண்ணுங்கள், பதிவேற்றம் இல்லை.',
+  te: 'బ్రౌజర్‌లో వెంటనే లెక్కించండి, అప్‌లోడ్ లేదు.',
 };
 
 // Mega tools first (owner direction 2026-12-12): featured showcase leads with
