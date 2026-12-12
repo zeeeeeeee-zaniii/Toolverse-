@@ -92,7 +92,8 @@ export type ToolFilterGroup =
   | 'business-calculators'
   | 'electrical-calculators'
   | 'cooking-calculators'
-  | 'sports-calculators';
+  | 'sports-calculators'
+  | 'file-utilities';
 export type CorePageView =
   | 'home'
   | 'word-counter'
@@ -864,11 +865,21 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'developer-utilities',
     label: { en: 'Developer Utilities', ur: 'ڈویلپر اوزار (Developer Utilities)', hi: 'डेवलपर उपकरण (Developer Utilities)', ar: 'أدوات المطورين', bn: 'ডেভেলপার সরঞ্জাম (Developer Utilities)' },
     shortDesc: {
-      en: '54 mega developer tools: JSON/YAML/TOML/CSV/SQL tools, regex tester, SHA hashes, ULID/Nano ID, cron explainer, timestamps — 0 bytes uploaded',
+      en: '91 mega developer tools: JSON/YAML/TOML/CSV/SQL tools, regex tester, SHA hashes, ULID/Nano ID, cron explainer, timestamps — 0 bytes uploaded',
       ur: '54 بڑے ڈویلپر اوزار: جے سن/یامل/ٹومل/سی ایس وی/ایس کیو ایل، ریجیکس، ہیش، کرون، ٹائم اسٹیمپ — صفر بائٹس اپلوڈ',
       hi: '54 बड़े डेवलपर उपकरण: JSON/YAML/TOML/CSV/SQL, regex, हैश, cron, टाइमस्टैम्प — 0 बाइट अपलोड',
       ar: '54 أداة مطورين كبرى: JSON/YAML/TOML/CSV/SQL وregex والتجزئة وcron والطوابع الزمنية — صفر بايت مرفوع',
       bn: '54টি বড় ডেভেলপার সরঞ্জাম: JSON/YAML/TOML/CSV/SQL, regex, হ্যাশ, cron, টাইমস্ট্যাম্প — 0 বাইট আপলোড',
+    },
+  }, {
+    id: 'file-utilities',
+    label: { en: 'File Tools', ur: 'فائل ٹولز (File Tools)', hi: 'फ़ाइल उपकरण (File Tools)', ar: 'أدوات الملفات', bn: 'ফাইল সরঞ্জাম (File Tools)' },
+    shortDesc: {
+      en: '38 mega file tools: ZIP creator/extractor, Excel to CSV, file renamer/splitter/joiner, Base64/hex/binary, viewers, resume builder — 0 bytes uploaded',
+      ur: '38 بڑے فائل ٹولز: زپ بنانا/کھولنا، ایکسل سے سی ایس وی، نام بدلنا، فائل توڑنا/جوڑنا، ویور اور ریزیومے — صفر بائٹس اپلوڈ',
+      hi: '38 बड़े फ़ाइल उपकरण: ZIP बनाना/खोलना, Excel से CSV, नाम बदलना, फ़ाइल तोड़ना/जोड़ना, व्यूअर और रिज़्यूमे — 0 बाइट अपलोड',
+      ar: '38 أداة ملفات كبرى: إنشاء وفك ZIP، Excel إلى CSV، إعادة التسمية، التقسيم والدمج، العارضات والسيرة الذاتية — صفر بايت مرفوع',
+      bn: '38টি বড় ফাইল সরঞ্জাম: ZIP তৈরি/খোলা, Excel থেকে CSV, নাম বদল, ফাইল ভাগ/যোগ, ভিউয়ার ও রিজিউমে — 0 বাইট আপলোড',
     },
   }, {
     id: 'generators',
@@ -1738,6 +1749,7 @@ export function getToolFilterGroup(
   if (catSlug === 'sports-calculators') return 'sports-calculators';
   if (catSlug === 'pdf-utilities') return 'pdf';
   if (catSlug === 'image-utilities') return 'image';
+  if (catSlug === 'file-utilities') return 'file-utilities';
   if (catSlug === 'pressure') return 'pressure';
   if (catSlug === 'mass-weight') return 'mass-weight';
   if (catSlug === 'energy') return 'energy';

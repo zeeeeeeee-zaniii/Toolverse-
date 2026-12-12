@@ -1244,6 +1244,7 @@ const CATEGORY_VISUAL_MAP: Record<ToolFilterGroup, { tone: PastelPalette; Icon: 
   'electrical-calculators': { tone: PASTEL_TONES.amber, Icon: CircuitBoard },
   'cooking-calculators': { tone: PASTEL_TONES.teal, Icon: Thermometer },
   'sports-calculators': { tone: PASTEL_TONES.cobalt, Icon: Activity },
+  'file-utilities': { tone: PASTEL_TONES.teal, Icon: FileDown },
 };
 
 export const CategoryDefiningVisual: React.FC<{ categoryId: ToolFilterGroup }> = ({ categoryId }) => {
@@ -1929,6 +1930,16 @@ export const CATEGORY_CARD_THEMES: Record<ToolFilterGroup, CategoryCardTheme> = 
     accentBand: '#7C3AED',
   },
   'developer-utilities': {
+    primary: '#0369A1',
+    badgeBg: '#E0F2FE',
+    badgeInk: '#075985',
+    badgeBorder: 'rgba(3,105,161,0.28)',
+    cardBorder: 'rgba(3,105,161,0.22)',
+    cardHoverBorder: '#0284C7',
+    cardHoverShadow: 'rgba(3,105,161,0.18)',
+    accentBand: '#0369A1',
+  },
+  'file-utilities': {
     primary: '#0369A1',
     badgeBg: '#E0F2FE',
     badgeInk: '#075985',

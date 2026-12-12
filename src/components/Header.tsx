@@ -296,6 +296,11 @@ const POPULAR_TOOLS_BY_GROUP: Record<ToolFilterGroup, string[]> = {
     'regex-tester',
     'sha-256-generator',
   ],
+  'file-utilities': [
+    'zip-creator',
+    'zip-extractor',
+    'excel-to-csv-converter',
+  ],
   'generators': [
     'password-generator',
     'random-picker',
