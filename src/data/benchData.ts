@@ -53,7 +53,9 @@ export type ToolFilterGroup =
   | 'unit-conversion-mass-flow-rate'
   | 'unit-conversion-electric-voltage'
   | 'unit-conversion-molar-amount'
-  | 'unit-conversion-radiation-dose';
+  | 'unit-conversion-radiation-dose'
+  | 'unit-conversion-typography'
+  | 'unit-conversion-fuel-economy';
 export type CorePageView =
   | 'home'
   | 'word-counter'
@@ -567,6 +569,28 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
       bn: 'গ্রে, মিলিগ্রে, সিভার্ট, মিলিসিভার্ট, র‍্যাড ও রেমের সব ৩০টি বিকিরণ মাত্রা রূপান্তরকারী',
     },
   },
+  {
+    id: 'unit-conversion-typography',
+    label: { en: 'Unit Conversion — Typography', ur: 'یونٹ تبدیلی — ٹائپوگرافی (Typography)', hi: 'यूनिट रूपांतरण — टाइपोग्राफी (Typography)', ar: 'تحويل الوحدات — الطباعة', bn: 'একক রূপান্তর — টাইপোগ্রাফি (Typography)' },
+    shortDesc: {
+      en: 'All 30 exact typography converters across Point, Pixel, Pica, Em, Rem & Percent',
+      ur: 'پوائنٹ، پکسل، پائیکا، ایم، ریم اور فیصد کی تمام 30 درست تبدیلیاں',
+      hi: 'पॉइंट, पिक्सेल, पिका, एम, रेम और प्रतिशत के सभी 30 टाइपोग्राफी कन्वर्टर',
+      ar: 'جميع محولات الطباعة الـ 30 عبر النقطة والبكسل والبايكا والإم والريم والنسبة المئوية',
+      bn: 'পয়েন্ট, পিক্সেল, পাইকা, এম, রেম ও শতাংশের সব ৩০টি টাইপোগ্রাফি রূপান্তরকারী',
+    },
+  },
+  {
+    id: 'unit-conversion-fuel-economy',
+    label: { en: 'Unit Conversion — Fuel Economy', ur: 'یونٹ تبدیلی — ایندھن اوسط (Fuel Economy)', hi: 'यूनिट रूपांतरण — ईंधन अर्थव्यवस्था (Fuel Economy)', ar: 'تحويل الوحدات — اقتصاد الوقود', bn: 'একক রূপান্তর — জ্বালানি সাশ্রয় (Fuel Economy)' },
+    shortDesc: {
+      en: 'All 30 exact fuel economy converters across mpg US, mpg UK, km/L, L/100km, mi/L & gal/100mi',
+      ur: 'mpg امریکہ، mpg برطانیہ، km/L، L/100km، mi/L اور gal/100mi کی تمام 30 درست تبدیلیاں',
+      hi: 'mpg US, mpg UK, km/L, L/100km, mi/L और gal/100mi के सभी 30 ईंधन अर्थव्यवस्था कन्वर्टर',
+      ar: 'جميع محولات اقتصاد الوقود الـ 30 عبر mpg الأمريكي والبريطاني وkm/L وL/100km وmi/L وgal/100mi',
+      bn: 'mpg US, mpg UK, km/L, L/100km, mi/L ও gal/100mi-এর সব ৩০টি জ্বালানি সাশ্রয় রূপান্তরকারী',
+    },
+  },
 ];
 
 export interface PlannedLanguageItem {
@@ -1068,6 +1092,24 @@ const RADIATION_DOSE_SLUG_PARTS = new Set([
   'rem',
 ]);
 
+const TYPOGRAPHY_SLUG_PARTS = new Set([
+  'point',
+  'pixel',
+  'pica',
+  'em',
+  'rem',
+  'percent',
+]);
+
+const FUEL_ECONOMY_SLUG_PARTS = new Set([
+  'miles-per-gallon-us',
+  'miles-per-gallon-uk',
+  'kilometers-per-liter',
+  'liters-per-100-km',
+  'miles-per-liter',
+  'gallons-per-100-miles',
+]);
+
 export function getToolFilterGroup(
   toolOrId: string | { id: string; categorySlug?: string },
 ): ToolFilterGroup {
@@ -1100,6 +1142,8 @@ export function getToolFilterGroup(
   if (catSlug === 'unit-conversion-electric-voltage') return 'unit-conversion-electric-voltage';
   if (catSlug === 'unit-conversion-molar-amount') return 'unit-conversion-molar-amount';
   if (catSlug === 'unit-conversion-radiation-dose') return 'unit-conversion-radiation-dose';
+  if (catSlug === 'unit-conversion-typography') return 'unit-conversion-typography';
+  if (catSlug === 'unit-conversion-fuel-economy') return 'unit-conversion-fuel-economy';
   if (catSlug === 'pressure') return 'pressure';
   if (catSlug === 'mass-weight') return 'mass-weight';
   if (catSlug === 'energy') return 'energy';
@@ -1227,6 +1271,12 @@ export function getToolFilterGroup(
     }
     if (RADIATION_DOSE_SLUG_PARTS.has(fromPart) && RADIATION_DOSE_SLUG_PARTS.has(toPart)) {
       return 'unit-conversion-radiation-dose';
+    }
+    if (TYPOGRAPHY_SLUG_PARTS.has(fromPart) && TYPOGRAPHY_SLUG_PARTS.has(toPart)) {
+      return 'unit-conversion-typography';
+    }
+    if (FUEL_ECONOMY_SLUG_PARTS.has(fromPart) && FUEL_ECONOMY_SLUG_PARTS.has(toPart)) {
+      return 'unit-conversion-fuel-economy';
     }
     if (toolId.includes('-per-second-')) {
       return 'data-transfer';
@@ -3695,20 +3745,20 @@ const UNIT_QUERY_CANONICAL: Record<string, string> = {
   'oz-per-cubic-inch': 'oz-per-cubic-inch',
   'slug/ft3': 'slug-per-cubic-foot',
   'slug-per-cubic-foot': 'slug-per-cubic-foot',
-  px: 'pixels-screen-size',
-  pixel: 'pixels-screen-size',
-  pixels: 'pixels-screen-size',
+  px: 'pixel',
+  pixel: 'pixel',
+  pixels: 'pixel',
   'pixels-screen-size': 'pixels-screen-size',
-  point: 'points-screen-size',
-  points: 'points-screen-size',
+  point: 'point',
+  points: 'point',
   'points-screen-size': 'points-screen-size',
-  pc: 'picas-screen-size',
-  pica: 'picas-screen-size',
-  picas: 'picas-screen-size',
+  pc: 'pica',
+  pica: 'pica',
+  picas: 'pica',
   'picas-screen-size': 'picas-screen-size',
-  em: 'em-screen-size',
+  em: 'em',
   'em-screen-size': 'em-screen-size',
-  rem: 'rem-screen-size',
+  rem: 'rem',
   'rem-screen-size': 'rem-screen-size',
   'inches-screen-size': 'inches-screen-size',
   'inch-screen-size': 'inches-screen-size',
@@ -3886,6 +3936,23 @@ const UNIT_QUERY_CANONICAL: Record<string, string> = {
   millisieverts: 'millisievert',
   msv: 'millisievert',
   rems: 'rem',
+  ems: 'em',
+  percent: 'percent',
+  percentage: 'percent',
+  'miles-per-gallon-us': 'miles-per-gallon-us',
+  'mpg-us': 'miles-per-gallon-us',
+  mpg: 'miles-per-gallon-us',
+  'miles-per-gallon-uk': 'miles-per-gallon-uk',
+  'mpg-uk': 'miles-per-gallon-uk',
+  'kilometers-per-liter': 'kilometers-per-liter',
+  'kilometres-per-litre': 'kilometers-per-liter',
+  'km-per-liter': 'kilometers-per-liter',
+  kmpl: 'kilometers-per-liter',
+  'liters-per-100-km': 'liters-per-100-km',
+  'litres-per-100-km': 'liters-per-100-km',
+  'miles-per-liter': 'miles-per-liter',
+  'miles-per-litre': 'miles-per-liter',
+  'gallons-per-100-miles': 'gallons-per-100-miles',
 };
 
 function canonicalizeUnitPhrase(phrase: string): string {

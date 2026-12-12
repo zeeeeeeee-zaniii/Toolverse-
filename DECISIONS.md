@@ -629,3 +629,29 @@
   - `Rem` (`rem`, `0.01` — `1 Sievert = 100 Rem` exactly)
 - **Scope Note:** Gray/Rad measure absorbed dose and Sievert/Rem measure equivalent dose — every absorbed ↔ equivalent page shows: "Assumes quality factor 1 — for other radiation types the equivalent dose differs. Not medical advice."
 - **Scale & Locale Parity:** EN + UR pages follow existing engine tools; HI/AR/BN keep the existing English fallback notice (`loc(..., lang)`). Tracker total updates to `2,947 + 30 = 2,977` (`17` core + `2,960` engine tools across `36` engine categories). Owner is `"Zainab Fatima"` everywhere. Architecture leak score is `0`.
+
+## DEC-055 — Engine Step 37: 30 Unit Conversion — Typography Tools on Existing Engine & Template (2026-12-12)
+- **Approved by Owner / Admin:** Zainab Fatima
+- **Reuse Policy:** Zero rebuild, zero new engine architecture, and zero theme/locale changes (`2,977` prior tools, `5` languages `2 Live · 3 Draft · 25 Soon`, admin, search, `0 B` privacy, and existing `omni-obsidian` / `--tv-*` theme preserved untouched) — reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`. Every tool is a real, functional converter from the verified 10,000-tool CSV list — no placeholder/filler tools.
+- **6-Unit Typography Table (`6 × 5 = 30` ordered pairs; base = `Pixel` `1 px`):**
+  - `Point` (`pt`, `1.3333333333333333` — `1 Point = 4/3 Pixel`)
+  - `Pixel` (`px`, `1`)
+  - `Pica` (`pc`, `16` — `1 Pica = 12 Point`)
+  - `Em` (`em`, `16`)
+  - `Rem` (`rem`, `16`)
+  - `Percent` (`%`, `0.16` — `100 Percent = 16 Pixel`)
+- **Scope Note:** Standard CSS reference assumptions (`1 Em = 1 Rem = 16 Pixel`); every Em/Rem/Percent page shows: "Assumes a 16px base font size — if your base differs, scale the result." Bare `px`/`pixel`/`point`/`pica`/`em`/`rem` search canonicals now resolve to Typography; explicit `… screen size` queries still resolve to Screen Size.
+- **Scale & Locale Parity:** EN + UR pages follow existing engine tools; HI/AR/BN keep the existing English fallback notice (`loc(..., lang)`). Tracker total updates to `2,977 + 30 = 3,007` (`17` core + `2,990` engine tools across `37` engine categories). Owner is `"Zainab Fatima"` everywhere. Architecture leak score is `0`.
+
+## DEC-056 — Engine Step 38: 30 Unit Conversion — Fuel Economy Tools on Existing Engine & Template (2026-12-12)
+- **Approved by Owner / Admin:** Zainab Fatima
+- **Reuse Policy:** Zero rebuild, zero new engine architecture, and zero theme/locale changes (`3,007` prior tools, `5` languages `2 Live · 3 Draft · 25 Soon`, admin, search, `0 B` privacy, and existing `omni-obsidian` / `--tv-*` theme preserved untouched) — reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`. Every tool is a real, functional converter from the verified 10,000-tool CSV list — no placeholder/filler tools.
+- **6-Unit Fuel Economy Table (`6 × 5 = 30` ordered pairs; routed via `Kilometers per Liter` — reciprocal, NEVER a plain factor table):**
+  - `Miles per Gallon US` (`mpg (US)`, `× 0.425143707430272` to km/L)
+  - `Miles per Gallon UK` (`mpg (UK)`, `× 0.3540061899346471` to km/L)
+  - `Kilometers per Liter` (`km/L`, base)
+  - `Liters per 100 km` (`L/100km`, `100 ÷ value` to km/L)
+  - `Miles per Liter` (`mi/L`, `× 1.609344` to km/L)
+  - `Gallons per 100 Miles` (`gal/100mi`, `42.5143707430272 ÷ value` to km/L, US gallons)
+- **Scope Note:** US gallon = 3.785411784 L exactly, UK gallon = 4.54609 L exactly, mile = 1.609344 km exactly. Zero/negative input is rejected with a friendly error — never Infinity/NaN. Summaries/formulas state the reciprocal via-km/L route instead of a misleading linear "1 = …" factor.
+- **Scale & Locale Parity:** EN + UR pages follow existing engine tools; HI/AR/BN keep the existing English fallback notice (`loc(..., lang)`). Tracker total updates to `3,007 + 30 = 3,037` (`17` core + `3,020` engine tools across `38` engine categories). Owner is `"Zainab Fatima"` everywhere. Architecture leak score is `0`.

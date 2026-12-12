@@ -181,6 +181,16 @@ const POPULAR_TOOLS_BY_GROUP: Record<ToolFilterGroup, string[]> = {
     'sievert-to-rem-converter',
     'millisievert-to-rem-converter',
   ],
+  'unit-conversion-typography': [
+    'pixel-to-rem-converter',
+    'point-to-pixel-converter',
+    'pixel-to-em-converter',
+  ],
+  'unit-conversion-fuel-economy': [
+    'kilometers-per-liter-to-miles-per-gallon-us-converter',
+    'liters-per-100-km-to-kilometers-per-liter-converter',
+    'miles-per-gallon-us-to-liters-per-100-km-converter',
+  ],
 };
 
 export const Header: React.FC<HeaderProps> = ({

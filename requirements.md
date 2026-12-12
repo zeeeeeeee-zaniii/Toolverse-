@@ -634,3 +634,33 @@ ToolVerse helps visitors find the right browser utility for their task quickly, 
    - Search finds Radiation Dose queries (e.g. `"gray to rad"`, `"radiation dose badlo"`, `"millisievert to rem"`) while `"alfaz ginti"` and `"mole to millimole"` remain `#1`.
    - Spot-checks: `1 Gray = 1000 Milligray`; `1 Gray = 100 Rad`; `1 Sievert = 100 Rem`; `250 Millisievert = 0.25 Sievert`; `5 Rad = 0.05 Gray`; `2 Rem = 20 Millisievert`.
    - Admin Progress updates to `2,947 + 30 = 2,977` (`Unit Conversion — Radiation Dose 30 / 30`, preserving every prior category count untouched).
+
+---
+
+## 47. Engine Step 37 — 30 Unit Conversion — Typography Tools
+1. **Preservation & Existing Engine Reuse:**
+   - Preserves ALL existing `2,977` tools, `5` locales (`EN`/`UR` live, `HI`/`AR`/`BN` draft selectable — `2 Live · 3 Draft · 25 Soon`), admin, search, existing theme, `0 B` privacy, FREE/browser-only/no-login/mobile-first policy, and `"Zainab Fatima"` ownership untouched.
+   - Reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`. Real functional tools only, from the verified 10,000-tool CSV list — no fake/filler tools.
+2. **Exact 6-Unit Typography Table (`6 × 5 = 30` ordered pairs; `base = Pixel`):**
+   - `Point` (`pt`, `4/3`), `Pixel` (`px`, `1`), `Pica` (`pc`, `16`), `Em` (`em`, `16`), `Rem` (`rem`, `16`), `Percent` (`%`, `0.16`).
+   - Em/Rem/Percent pages show the 16px base-font-size assumption note.
+3. **Search, Locales & Spot-Checks:**
+   - EN + UR pages like all other engine tools; `HI`/`AR`/`BN` preserve existing fallback notice.
+   - Search finds Typography queries (e.g. `"px to rem"`, `"font size badlo"`, `"point to pixel"`) while `"alfaz ginti"`, `"gray to rad"` and explicit screen-size queries remain `#1`.
+   - Spot-checks: `12 Point = 16 Pixel`; `1 Pica = 12 Point`; `1.5 Em = 24 Pixel`; `24 Pixel = 1.5 Rem`; `100 Percent = 1 Em`; `0.75 Rem = 9 Point`.
+   - Admin Progress updates to `2,977 + 30 = 3,007` (`Unit Conversion — Typography 30 / 30`, preserving every prior category count untouched).
+
+---
+
+## 48. Engine Step 38 — 30 Unit Conversion — Fuel Economy Tools
+1. **Preservation & Existing Engine Reuse:**
+   - Preserves ALL existing `3,007` tools, `5` locales (`EN`/`UR` live, `HI`/`AR`/`BN` draft selectable — `2 Live · 3 Draft · 25 Soon`), admin, search, existing theme, `0 B` privacy, FREE/browser-only/no-login/mobile-first policy, and `"Zainab Fatima"` ownership untouched.
+   - Reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`. Real functional tools only, from the verified 10,000-tool CSV list — no fake/filler tools.
+2. **Exact 6-Unit Fuel Economy Table (`6 × 5 = 30` ordered pairs; reciprocal via `Kilometers per Liter`):**
+   - `Miles per Gallon US`, `Miles per Gallon UK`, `Kilometers per Liter`, `Liters per 100 km`, `Miles per Liter`, `Gallons per 100 Miles` with the exact constants in DEC-056.
+   - Zero/negative input rejected; never Infinity/NaN.
+3. **Search, Locales & Spot-Checks:**
+   - EN + UR pages like all other engine tools; `HI`/`AR`/`BN` preserve existing fallback notice.
+   - Search finds Fuel Economy queries (e.g. `"km per liter to mpg"`, `"fuel average badlo"`, `"liters per 100 km to km per liter"`) while `"alfaz ginti"`, `"px to rem"` and `"gray to rad"` remain `#1`.
+   - Spot-checks: `30 mpg US = 7.840486111111111 L/100km`; `40 mpg UK = 14.160247597385885 km/L`; `15 km/L = 6.666666666666667 L/100km`; `8 L/100km = 29.401822916666667 mpg US`; `25 mpg US = 4 gal/100mi`; `12 km/L = 7.456454306848007 mi/L`.
+   - Admin Progress updates to `3,007 + 30 = 3,037` (`Unit Conversion — Fuel Economy 30 / 30`, preserving every prior category count untouched).

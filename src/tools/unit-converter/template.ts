@@ -412,7 +412,9 @@ export function createUnitConverterTool(options: UnitPairToolOptions): EngineToo
             table.id === 'unit-conversion-mass-flow-rate' ||
             table.id === 'unit-conversion-electric-voltage' ||
             table.id === 'unit-conversion-molar-amount' ||
-            table.id === 'unit-conversion-radiation-dose'
+            table.id === 'unit-conversion-radiation-dose' ||
+            table.id === 'unit-conversion-typography' ||
+            table.id === 'unit-conversion-fuel-economy'
           ? 15
           : table.id === 'unit-conversion-force'
             ? 14
@@ -700,6 +702,25 @@ export function createUnitConverterTool(options: UnitPairToolOptions): EngineToo
     ? ' نوٹ: گرے/ریڈ جذب شدہ خوراک اور سیورٹ/ریم مساوی خوراک ناپتے ہیں۔ کوالٹی فیکٹر 1 فرض کیا گیا ہے — دیگر تابکاری اقسام کے لیے مساوی خوراک مختلف ہوتی ہے۔ یہ طبی مشورہ نہیں ہے۔'
     : '';
 
+  const isTypography = table.id === 'unit-conversion-typography';
+  const relativeFontIds = new Set(['em', 'rem', 'percent']);
+  const typographyNoteEn =
+    isTypography && (relativeFontIds.has(fromUnit.id) || relativeFontIds.has(toUnit.id))
+      ? ' Assumes a 16px base font size — if your base differs, scale the result.'
+      : '';
+  const typographyNoteUr =
+    isTypography && (relativeFontIds.has(fromUnit.id) || relativeFontIds.has(toUnit.id))
+      ? ' نوٹ: بنیادی فونٹ سائز 16px فرض کیا گیا ہے — اگر آپ کا بنیادی سائز مختلف ہے تو نتیجہ اسی تناسب سے بدل لیں۔'
+      : '';
+
+  const isFuelEconomy = table.id === 'unit-conversion-fuel-economy';
+  const fuelNoteEn = isFuelEconomy
+    ? ' Converted via Kilometers per Liter (reciprocal formula for consumption units). US gallon = 3.785411784 L, UK gallon = 4.54609 L.'
+    : '';
+  const fuelNoteUr = isFuelEconomy
+    ? ' نوٹ: تبدیلی کلومیٹر فی لیٹر کے ذریعے ہوتی ہے (کھپت والی اکائیوں کے لیے الٹا فارمولا)۔'
+    : '';
+
   const titleEn = isPaperSize
     ? `${fromUnit.name.en} Paper Size to ${toUnit.name.en} Paper Size Converter`
     : `${fromUnit.name.en} to ${toUnit.name.en} Converter`;
@@ -707,18 +728,20 @@ export function createUnitConverterTool(options: UnitPairToolOptions): EngineToo
     ? `${fromUnit.name.ur} سے ${toUnit.name.ur} کاغذ سائز کنورٹر`
     : `${fromUnit.name.ur} سے ${toUnit.name.ur} کنورٹر`;
 
-  const summaryEn = hasPace
+  const summaryEn = isFuelEconomy
+    ? `Convert ${fromUnit.pluralName.en.toLowerCase()} (${fromUnit.symbol}) to ${toUnit.pluralName.en.toLowerCase()} (${toUnit.symbol}) in your browser with the exact reciprocal formula via Kilometers per Liter.${fuelNoteEn}`
+    : hasPace
     ? `Convert ${fromUnit.pluralName.en.toLowerCase()} (${fromUnit.symbol}) to ${toUnit.pluralName.en.toLowerCase()} (${toUnit.symbol}) in your browser — at 1 ${fromUnit.symbol} = ${oneForward} ${toUnit.symbol}.${paceNoteEn}${machNoteEn}`
     : isPaperSize
       ? `Convert ${fromUnit.name.en} to ${toUnit.name.en} paper area in your browser (1 ${fromUnit.symbol} = ${oneForward} ${toUnit.symbol}).${paperDimEn}`
       : isTemperature && tempFormulaPair
         ? `Convert ${fromUnit.name.en} (${fromUnit.symbol}) to ${toUnit.name.en} (${toUnit.symbol}) in your browser using formula mode (${tempFormulaPair.forwardFormula}).${tempNoteEn}`
-        : `Convert ${fromUnit.pluralName.en.toLowerCase()} (${fromUnit.symbol}) to ${toUnit.pluralName.en.toLowerCase()} (${toUnit.symbol}) in your browser with exact factors — 1 ${fromUnit.symbol} = ${oneForward} ${toUnit.symbol}.${machNoteEn}${hpNoteEn}${electricNoteEn}${freqNoteEn}${forceNoteEn}${densityNoteEn}${flowRateNoteEn}${screenSizeNoteEn}${viscosityNoteEn}${chargeNoteEn}${magneticFluxNoteEn}${radiationNoteEn}`;
+        : `Convert ${fromUnit.pluralName.en.toLowerCase()} (${fromUnit.symbol}) to ${toUnit.pluralName.en.toLowerCase()} (${toUnit.symbol}) in your browser with exact factors — 1 ${fromUnit.symbol} = ${oneForward} ${toUnit.symbol}.${machNoteEn}${hpNoteEn}${electricNoteEn}${freqNoteEn}${forceNoteEn}${densityNoteEn}${flowRateNoteEn}${screenSizeNoteEn}${viscosityNoteEn}${chargeNoteEn}${magneticFluxNoteEn}${radiationNoteEn}${typographyNoteEn}${fuelNoteEn}`;
   const summaryUr = isPaperSize
     ? `${fromUnit.name.ur} (${fromUnit.symbol}) کو ${toUnit.name.ur} (${toUnit.symbol}) کے رقبے میں تبدیل کریں (1 ${fromUnit.symbol} = ${oneForward} ${toUnit.symbol})۔${paperDimUr}`
     : isTemperature && tempFormulaPair
       ? `${fromUnit.name.ur} (${fromUnit.symbol}) کو ${toUnit.name.ur} (${toUnit.symbol}) میں درست فارمولے (${tempFormulaPair.forwardFormula}) کے ساتھ براہِ راست براؤزر میں تبدیل کریں۔${tempNoteUr}`
-      : `${fromUnit.name.ur} (${fromUnit.symbol}) کو ${toUnit.name.ur} (${toUnit.symbol}) میں درست حساب کے ساتھ براہِ راست براؤزر میں تبدیل کریں۔${paceNoteUr}${machNoteUr}${hpNoteUr}${electricNoteUr}${freqNoteUr}${forceNoteUr}${densityNoteUr}${flowRateNoteUr}${screenSizeNoteUr}${viscosityNoteUr}${chargeNoteUr}${magneticFluxNoteUr}${radiationNoteUr}`;
+      : `${fromUnit.name.ur} (${fromUnit.symbol}) کو ${toUnit.name.ur} (${toUnit.symbol}) میں درست حساب کے ساتھ براہِ راست براؤزر میں تبدیل کریں۔${paceNoteUr}${machNoteUr}${hpNoteUr}${electricNoteUr}${freqNoteUr}${forceNoteUr}${densityNoteUr}${flowRateNoteUr}${screenSizeNoteUr}${viscosityNoteUr}${chargeNoteUr}${magneticFluxNoteUr}${radiationNoteUr}${typographyNoteUr}${fuelNoteUr}`;
 
   const combinedKeywords = Array.from(
     new Set([
@@ -803,6 +826,10 @@ export function createUnitConverterTool(options: UnitPairToolOptions): EngineToo
                                                                     ? 'unit-conversion-molar-amount'
                                                                     : table.id === 'unit-conversion-radiation-dose'
                                                                       ? 'unit-conversion-radiation-dose'
+                                                                      : table.id === 'unit-conversion-typography'
+                                                                        ? 'unit-conversion-typography'
+                                                                      : table.id === 'unit-conversion-fuel-economy'
+                                                                        ? 'unit-conversion-fuel-economy'
                                                                       : 'everyday',
     layout: 'unit-converter',
     maxInputBytes: 8192,
@@ -871,6 +898,9 @@ export function createUnitConverterTool(options: UnitPairToolOptions): EngineToo
         throw new Error('Pace conversions require a positive value greater than 0.');
       }
 
+      if (isFuelEconomy && (!Number.isFinite(input.value) || input.value <= 0)) {
+        throw new Error('Fuel economy conversions require a positive value greater than 0.');
+      }
       const raw = convertUnitValue(input.value, activeFrom, activeTo);
       if (!Number.isFinite(raw)) {
         throw new Error('Unable to compute conversion for the supplied value.');
@@ -883,7 +913,10 @@ export function createUnitConverterTool(options: UnitPairToolOptions): EngineToo
       let formulaText = `1 ${activeFrom.symbol} = ${unitFactorForward} ${activeTo.symbol}`;
       let inverseFormulaText = `1 ${activeTo.symbol} = ${unitFactorInverse} ${activeFrom.symbol}`;
 
-      if (isTemperature) {
+      if (isFuelEconomy && activeFrom.id !== activeTo.id) {
+        formulaText = `${activeFrom.symbol} → km/L → ${activeTo.symbol} (reciprocal formula)`;
+        inverseFormulaText = `${activeTo.symbol} → km/L → ${activeFrom.symbol} (reciprocal formula)`;
+      } else if (isTemperature) {
         const pairFormulas = getTemperatureFormulaPair(
           activeFrom as TemperatureUnitEntry,
           activeTo as TemperatureUnitEntry,

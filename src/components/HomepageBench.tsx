@@ -278,6 +278,8 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
       'unit-conversion-electric-voltage': [],
       'unit-conversion-molar-amount': [],
       'unit-conversion-radiation-dose': [],
+      'unit-conversion-typography': [],
+      'unit-conversion-fuel-economy': [],
     };
     for (const item of liveTools) {
       grouped[getToolFilterGroup(item)].push(item);

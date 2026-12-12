@@ -417,6 +417,22 @@ const categories: AdminCategory[] = [
     descriptionEn: 'Full 30 exact radiation dose converters across Gray, Milligray, Sievert, Millisievert, Rad, and Rem.',
     sortOrder: 41,
     isActive: true,
+  },  {
+    id: 'cat-unit-conversion-typography',
+    slug: 'unit-conversion-typography',
+    nameEn: 'Unit Conversion — Typography',
+    nameUr: 'یونٹ تبدیلی — ٹائپوگرافی (Typography)',
+    descriptionEn: 'Full 30 exact typography converters across Point, Pixel, Pica, Em, Rem, and Percent.',
+    sortOrder: 42,
+    isActive: true,
+  },  {
+    id: 'cat-unit-conversion-fuel-economy',
+    slug: 'unit-conversion-fuel-economy',
+    nameEn: 'Unit Conversion — Fuel Economy',
+    nameUr: 'یونٹ تبدیلی — ایندھن اوسط (Fuel Economy)',
+    descriptionEn: 'Full 30 exact fuel economy converters across Miles per Gallon US, Miles per Gallon UK, Kilometers per Liter, Liters per 100 km, Miles per Liter, and Gallons per 100 Miles.',
+    sortOrder: 43,
+    isActive: true,
   },
 ];
 
@@ -457,7 +473,9 @@ function isEngineCategoryId(categoryId: string): boolean {
     categoryId === 'cat-unit-conversion-mass-flow-rate' ||
     categoryId === 'cat-unit-conversion-electric-voltage' ||
     categoryId === 'cat-unit-conversion-molar-amount' ||
-    categoryId === 'cat-unit-conversion-radiation-dose'
+    categoryId === 'cat-unit-conversion-radiation-dose' ||
+    categoryId === 'cat-unit-conversion-typography' ||
+    categoryId === 'cat-unit-conversion-fuel-economy'
   );
 }
 
@@ -2377,6 +2395,10 @@ export async function registerEngineToolsIntoStore(): Promise<number> {
                                                                             ? 'Molar Amount Pairs'
                                                                             : def.categorySlug === 'unit-conversion-radiation-dose'
                                                                               ? 'Radiation Dose Pairs'
+                                                                              : def.categorySlug === 'unit-conversion-typography'
+                                                                                ? 'Typography Pairs'
+                                                                                : def.categorySlug === 'unit-conversion-fuel-economy'
+                                                                                  ? 'Fuel Economy Pairs'
                                                                               : 'Length Pairs',
       status: 'published',
       processingMode: 'browser',
@@ -2492,6 +2514,8 @@ export function getAdminProgressSummary(): AdminProgressSummary {
     'cat-unit-conversion-electric-voltage': 30,
     'cat-unit-conversion-molar-amount': 30,
     'cat-unit-conversion-radiation-dose': 30,
+    'cat-unit-conversion-typography': 30,
+    'cat-unit-conversion-fuel-economy': 30,
   };
 
   const categoriesProgress: CategoryProgressItem[] = getCategories().map((cat) => {
