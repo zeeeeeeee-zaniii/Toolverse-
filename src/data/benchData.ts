@@ -867,7 +867,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'text-utilities',
     label: { en: 'Text Utilities', ur: 'متن کے اوزار (Text Utilities)', hi: 'पाठ उपकरण (Text Utilities)', ar: 'أدوات النصوص', bn: 'পাঠ্য সরঞ্জাম (Text Utilities)' },
     shortDesc: {
-      en: '104 mega text tools: duplicate lines, formatters, Morse, ciphers (Bifid/Trifid/Hill/Enigma), glitch/unicode, letter generators and more — 0 bytes uploaded',
+      en: '105 mega text tools: duplicate lines, formatters, Morse, ciphers (Bifid/Trifid/Hill/Enigma), glitch/unicode, letter generators and more — 0 bytes uploaded',
       ur: '73 بڑے متن اوزار: دہری لائنیں ختم، لائنیں ترتیب، تلاش و تبدیلی، فارمیٹر، مورس، سلگ، موٹا/ترچھا متن — صفر بائٹس اپلوڈ',
       hi: '73 बड़े पाठ उपकरण: डुप्लिकेट लाइन हटाएँ, लाइन क्रमबद्ध करें, खोजें-बदलें, फ़ॉर्मैटर, मोर्स, स्लग, बोल्ड/इटैलिक पाठ — 0 बाइट अपलोड',
       ar: '73 أداة نصوص كبرى: إزالة الأسطر المكررة، ترتيب الأسطر، البحث والاستبدال، المنسقات، مورس، النص العريض والمائل — صفر بايت مرفوع',
@@ -877,7 +877,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'developer-utilities',
     label: { en: 'Developer Utilities', ur: 'ڈویلپر اوزار (Developer Utilities)', hi: 'डेवलपर उपकरण (Developer Utilities)', ar: 'أدوات المطورين', bn: 'ডেভেলপার সরঞ্জাম (Developer Utilities)' },
     shortDesc: {
-      en: '129 mega developer tools: JSON/YAML/TOML/CSV/SQL tools, regex tester, SHA hashes, ULID/Nano ID, cron explainer, timestamps — 0 bytes uploaded',
+      en: '159 mega developer tools: JSON/YAML/TOML/CSV/SQL tools, regex tester, SHA hashes, ULID/Nano ID, cron explainer, timestamps — 0 bytes uploaded',
       ur: '54 بڑے ڈویلپر اوزار: جے سن/یامل/ٹومل/سی ایس وی/ایس کیو ایل، ریجیکس، ہیش، کرون، ٹائم اسٹیمپ — صفر بائٹس اپلوڈ',
       hi: '54 बड़े डेवलपर उपकरण: JSON/YAML/TOML/CSV/SQL, regex, हैश, cron, टाइमस्टैम्प — 0 बाइट अपलोड',
       ar: '54 أداة مطورين كبرى: JSON/YAML/TOML/CSV/SQL وregex والتجزئة وcron والطوابع الزمنية — صفر بايت مرفوع',
@@ -887,7 +887,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'file-utilities',
     label: { en: 'File Tools', ur: 'فائل ٹولز (File Tools)', hi: 'फ़ाइल उपकरण (File Tools)', ar: 'أدوات الملفات', bn: 'ফাইল সরঞ্জাম (File Tools)' },
     shortDesc: {
-      en: '68 mega file tools: ZIP creator/extractor, Excel to CSV, file renamer/splitter/joiner, Base64/hex/binary, viewers, resume builder — 0 bytes uploaded',
+      en: '85 mega file tools: ZIP creator/extractor, Excel to CSV, file renamer/splitter/joiner, Base64/hex/binary, viewers, resume builder — 0 bytes uploaded',
       ur: '38 بڑے فائل ٹولز: زپ بنانا/کھولنا، ایکسل سے سی ایس وی، نام بدلنا، فائل توڑنا/جوڑنا، ویور اور ریزیومے — صفر بائٹس اپلوڈ',
       hi: '38 बड़े फ़ाइल उपकरण: ZIP बनाना/खोलना, Excel से CSV, नाम बदलना, फ़ाइल तोड़ना/जोड़ना, व्यूअर और रिज़्यूमे — 0 बाइट अपलोड',
       ar: '38 أداة ملفات كبرى: إنشاء وفك ZIP، Excel إلى CSV، إعادة التسمية، التقسيم والدمج، العارضات والسيرة الذاتية — صفر بايت مرفوع',
@@ -897,7 +897,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'creator-utilities',
     label: { en: 'Creator & Social Tools', ur: 'کریئیٹر اور سوشل ٹولز (Creator & Social Tools)', hi: 'Creator & Social Tools', ar: 'Creator & Social Tools', bn: 'Creator & Social Tools' },
     shortDesc: {
-      en: '47 creator tools: bio, Instagram/TikTok captions, YouTube title/description/tags, engagement rate, comment/giveaway pickers, grid planner, LinkedIn/Facebook/X formatters, viral hooks, CTA, emoji keyboard. Browser-only, 0 bytes uploaded.',
+      en: '49 creator tools: bio, Instagram/TikTok captions, YouTube title/description/tags, engagement rate, comment/giveaway pickers, grid planner, LinkedIn/Facebook/X formatters, viral hooks, CTA, emoji keyboard. Browser-only, 0 bytes uploaded.',
       ur: '25 کریئیٹر ٹولز: بائیو، کیپشن، یوٹیوب ٹائٹل/ٹیگز، قرعہ، گرڈ پلانر، وائرل ہک — صفر بائٹس اپلوڈ',
       hi: '25 क्रिएटर उपकरण: बायो, कैप्शन, YouTube शीर्षक/टैग, विजेता चयन, ग्रिड प्लानर, वायरल हुक — 0 बाइट अपलोड',
       ar: '25 أداة صانعي محتوى: السيرة والتعليقات وعناوين يوتيوب واختيار الفائزين والخطافات — صفر بايت مرفوع',
@@ -907,7 +907,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'seo-marketing-utilities',
     label: { en: 'SEO & Marketing Tools', ur: 'ایس ای او اور مارکیٹنگ ٹولز (SEO & Marketing Tools)', hi: 'SEO & Marketing Tools', ar: 'SEO & Marketing Tools', bn: 'SEO & Marketing Tools' },
     shortDesc: {
-      en: '55 SEO/marketing/security tools: sitemap/canonical/alt/internal-link/anchor/lazy-load checkers on pasted HTML, OG/Twitter previews, review/product/event schema, ad copy, Google/Facebook ads, subject lines, keyword and content ideas, SWOT, persona. Browser-only.',
+      en: '59 SEO/marketing/security tools: sitemap/canonical/alt/internal-link/anchor/lazy-load checkers on pasted HTML, OG/Twitter previews, review/product/event schema, ad copy, Google/Facebook ads, subject lines, keyword and content ideas, SWOT, persona. Browser-only.',
       ur: '25 ایس ای او/مارکیٹنگ ٹولز: سائٹ میپ/کینونیکل/الٹ چیکر، اسکیما، اشتہار کاپی، کی ورڈ آئیڈیاز — صفر بائٹس اپلوڈ',
       hi: '25 SEO/मार्केटिंग उपकरण: साइटमैप/कैनोनिकल/ऑल्ट चेकर, स्कीमा, विज्ञापन कॉपी, कीवर्ड विचार — 0 बाइट अपलोड',
       ar: '25 أداة SEO وتسويق: فاحصات خريطة الموقع والروابط، المخططات، نصوص الإعلانات وأفكار الكلمات — صفر بايت مرفوع',
@@ -917,7 +917,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'everyday-education-utilities',
     label: { en: 'Everyday & Education Tools', ur: 'روزمرہ اور تعلیمی ٹولز (Everyday & Education Tools)', hi: 'Everyday & Education Tools', ar: 'Everyday & Education Tools', bn: 'Everyday & Education Tools' },
     shortDesc: {
-      en: '80 everyday/education/health tools: CGPA, study plan, timetable, seating/group/team makers, report card, Pomodoro, Pomodoro schedule, countdowns, world clock, work hours, bill/tip splitter, recipe scaler, meal/grocery/packing planners, invoice/receipt, Secret Santa, privacy/terms/cookie drafts, GDPR checklist, TOTP, JWT generator, quiz/flashcards, citations, study planner. Browser-only.',
+      en: '92 everyday/education/health tools: CGPA, study plan, timetable, seating/group/team makers, report card, Pomodoro, Pomodoro schedule, countdowns, world clock, work hours, bill/tip splitter, recipe scaler, meal/grocery/packing planners, invoice/receipt, Secret Santa, privacy/terms/cookie drafts, GDPR checklist, TOTP, JWT generator, quiz/flashcards, citations, study planner. Browser-only.',
       ur: '25 روزمرہ/تعلیمی ٹولز: پومودورو، کاؤنٹ ڈاؤن، بل تقسیم، رسید، پرائیویسی ڈرافٹ، کوئز، اسٹڈی پلانر — صفر بائٹس اپلوڈ',
       hi: '25 रोज़मर्रा/शिक्षा उपकरण: पोमोडोरो, काउंटडाउन, बिल विभाजन, रसीद, गोपनीयता ड्राफ़्ट, क्विज़, अध्ययन योजना — 0 बाइट अपलोड',
       ar: '25 أداة يومية وتعليمية: بومودورو والعد التنازلي وتقسيم الفواتير والإيصالات والاختبارات وخطة الدراسة — صفر بايت مرفوع',
@@ -927,7 +927,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'audio-video-utilities',
     label: { en: 'Audio & Video Tools', ur: 'آڈیو اور ویڈیو ٹولز (Audio & Video Tools)', hi: 'Audio & Video Tools', ar: 'Audio & Video Tools', bn: 'Audio & Video Tools' },
     shortDesc: {
-      en: '41 audio/video tools: WAV cutter/joiner/volume/looper, tone/noise/rain/ocean/lullaby generators, piano, guitar tuner, beat maker, subtitle converter, video bitrate/size/duration. Browser-only, 0 bytes uploaded.',
+      en: '45 audio/video tools: WAV cutter/joiner/volume/looper, tone/noise/rain/ocean/lullaby generators, piano, guitar tuner, beat maker, subtitle converter, video bitrate/size/duration. Browser-only, 0 bytes uploaded.',
       ur: '25 آڈیو/ویڈیو ٹولز: آڈیو کاٹنا/جوڑنا، ٹون اور شور جنریٹر، پیانو، گٹار ٹیونر، سب ٹائٹل کنورٹر — صفر بائٹس اپلوڈ',
       hi: '25 ऑडियो/वीडियो उपकरण: ऑडियो काटना/जोड़ना, टोन और शोर जनरेटर, पियानो, गिटार ट्यूनर, सबटाइटल कनवर्टर — 0 बाइट अपलोड',
       ar: '25 أداة صوت وفيديو: قص ودمج الصوت ومولدات النغمات والضوضاء والبيانو وضبط الغيتار ومحول الترجمات — صفر بايت مرفوع',
@@ -997,7 +997,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'generators',
     label: { en: 'Generators', ur: 'جنریٹرز (Generators)', hi: 'जनरेटर (Generators)', ar: 'المولدات', bn: 'জেনারেটর (Generators)' },
     shortDesc: {
-      en: '84 mega generators: password, picker, dice, usernames, business/product/app/cafe/salon/gym names, quotes, pitches, poems',
+      en: '90 mega generators: password, picker, dice, usernames, business/product/app/cafe/salon/gym names, quotes, pitches, poems',
       ur: '48 بڑے جنریٹر: پاس ورڈ، پن، پاس فریز، قرعہ، پاسا، سکہ، لاٹری، صارف نام، کاروباری نام، نعرے',
       hi: '48 बड़े जनरेटर: पासवर्ड, पिन, पासफ़्रेज़, रैंडम पिकर, पासा, सिक्का, लॉटरी, यूज़रनेम, व्यवसाय नाम, स्लोगन',
       ar: '48 مولدًا كبيرًا: كلمات المرور وPIN وعبارة المرور والاختيار العشوائي والنرد والعملة واليانصيب وأسماء المستخدمين والأعمال والشعارات',
@@ -1007,7 +1007,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'design-utilities',
     label: { en: 'Design & Colour Tools', ur: 'ڈیزائن اور رنگ اوزار (Design & Colour Tools)', hi: 'डिज़ाइन और रंग उपकरण (Design & Colour Tools)', ar: 'أدوات التصميم والألوان', bn: 'ডিজাইন ও রঙের সরঞ্জাম (Design & Colour Tools)' },
     shortDesc: {
-      en: '62 mega design tools: colour, palette, gradient, logo/business-card/thumbnail/chart/diagram/mind-map makers, CSS generators — 0 bytes uploaded',
+      en: '63 mega design tools: colour, palette, gradient, logo/business-card/thumbnail/chart/diagram/mind-map makers, CSS generators — 0 bytes uploaded',
       ur: '25 بڑے ڈیزائن اوزار: رنگ چننا، پیليٹ، گریڈینٹ، کنٹراسٹ، شیڈو، بٹن اور سی ایس ایس جنریٹر — صفر بائٹس اپلوڈ',
       hi: '25 बड़े डिज़ाइन उपकरण: कलर पिकर, पैलेट, ग्रेडिएंट, कंट्रास्ट, शैडो, बटन और CSS जनरेटर — 0 बाइट अपलोड',
       ar: '25 أداة تصميم كبرى: منتقي الألوان واللوحة والتدرج والتباين والظل والأزرار ومولدات CSS — صفر بايت مرفوع',

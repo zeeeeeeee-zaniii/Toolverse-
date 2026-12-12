@@ -1204,7 +1204,7 @@ export default function AdminApp() {
                       Text Utilities
                     </span>
                     <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
-                      {progressSummary.categoriesProgress.find((c) => c.slug === 'text-utilities')?.published ?? 0} / 104
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'text-utilities')?.published ?? 0} / 105
                     </div>
                     <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
                       73 mega text tools · 0 bytes uploaded
@@ -1215,10 +1215,10 @@ export default function AdminApp() {
                       Developer Utilities
                     </span>
                     <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
-                      {progressSummary.categoriesProgress.find((c) => c.slug === 'developer-utilities')?.published ?? 0} / 129
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'developer-utilities')?.published ?? 0} / 159
                     </div>
                     <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
-                      129 mega developer tools · 0 bytes uploaded
+                      159 mega developer tools · 0 bytes uploaded
                     </span>
                   </div>
 <div className="tv-recess p-4 space-y-1">
@@ -1226,10 +1226,10 @@ export default function AdminApp() {
                       Generators
                     </span>
                     <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
-                      {progressSummary.categoriesProgress.find((c) => c.slug === 'generators')?.published ?? 0} / 84
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'generators')?.published ?? 0} / 90
                     </div>
                     <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
-                      84 mega generators · crypto-random
+                      90 mega generators · crypto-random
                     </span>
                   </div>
 <div className="tv-recess p-4 space-y-1">
@@ -1237,7 +1237,7 @@ export default function AdminApp() {
                       Design &amp; Colour Tools
                     </span>
                     <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
-                      {progressSummary.categoriesProgress.find((c) => c.slug === 'design-utilities')?.published ?? 0} / 62
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'design-utilities')?.published ?? 0} / 63
                     </div>
                     <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
                       25 mega design tools · 0 bytes uploaded
@@ -1380,7 +1380,7 @@ export default function AdminApp() {
                       Image Tools
                     </span>
                     <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
-                      {progressSummary.categoriesProgress.find((c) => c.slug === 'image-utilities')?.published ?? 0} / 56
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'image-utilities')?.published ?? 0} / 58
                     </div>
                     <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
                       56 real image tools · browser-only
@@ -1391,7 +1391,7 @@ export default function AdminApp() {
                       File Tools
                     </span>
                     <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
-                      {progressSummary.categoriesProgress.find((c) => c.slug === 'file-utilities')?.published ?? 0} / 68
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'file-utilities')?.published ?? 0} / 85
                     </div>
                     <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
                       38 real file tools · browser-only
@@ -1402,7 +1402,7 @@ export default function AdminApp() {
                       Creator & Social Tools
                     </span>
                     <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
-                      {progressSummary.categoriesProgress.find((c) => c.slug === 'creator-utilities')?.published ?? 0} / 47
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'creator-utilities')?.published ?? 0} / 49
                     </div>
                     <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
                       47 creator tools · browser-only
@@ -1413,7 +1413,7 @@ export default function AdminApp() {
                       SEO & Marketing Tools
                     </span>
                     <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
-                      {progressSummary.categoriesProgress.find((c) => c.slug === 'seo-marketing-utilities')?.published ?? 0} / 55
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'seo-marketing-utilities')?.published ?? 0} / 59
                     </div>
                     <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
                       40 SEO/marketing/security tools · browser-only
@@ -1424,10 +1424,10 @@ export default function AdminApp() {
                       Everyday & Education Tools
                     </span>
                     <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
-                      {progressSummary.categoriesProgress.find((c) => c.slug === 'everyday-education-utilities')?.published ?? 0} / 80
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'everyday-education-utilities')?.published ?? 0} / 92
                     </div>
                     <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
-                      80 everyday/education/health tools · browser-only
+                      92 everyday/education/health tools · browser-only
                     </span>
                   </div>
 <div className="tv-recess p-4 space-y-1">
@@ -1435,10 +1435,10 @@ export default function AdminApp() {
                       Audio & Video Tools
                     </span>
                     <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
-                      {progressSummary.categoriesProgress.find((c) => c.slug === 'audio-video-utilities')?.published ?? 0} / 41
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'audio-video-utilities')?.published ?? 0} / 45
                     </div>
                     <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
-                      41 audio/video tools · browser-only
+                      45 audio/video tools · browser-only
                     </span>
                   </div>
 <div className="tv-recess p-4 space-y-1">

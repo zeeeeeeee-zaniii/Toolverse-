@@ -1086,3 +1086,7 @@ ToolVerse helps visitors find the right browser utility for their task quickly, 
 ## §96 — Engine Step 86: 75 Mega File Tools Only (DEC-104)
 1. **Tools:** Developer +15 → 129, File +15 → 68, Audio/Video +10 → 41, SEO & Marketing +15 → 55, Generators +10 → 84, Everyday & Education +10 → 80; exact CSV slugs, browser-only, EN+UR + Roman Urdu keywords, existing shells/classes, homepage mega-first, no UI/UX design change. Owner order: sirf mega file tools — zero calculators added. TAR/gzip/subtitle/RTF processing real; fake addresses labelled test data; OpenAPI check structural.
 2. **Scale:** Tracker `4,721` (`17` core + `4,704` engine); locales `30`. No new dependency (lightweight for SEO); main chunk ~2,598 kB (gzip ~762 kB).
+
+## §97 — Engine Step 87: 79 Mega File Tools Only (DEC-105)
+1. **Tools:** Developer +30 → 159, File +17 → 85, Audio/Video +4 → 45, Image +2 → 58, Design +1 → 63, SEO & Marketing +4 → 59, Generators +6 → 90, Everyday & Education +12 → 92, Text +1 → 105, Creator +2 → 49; exact CSV slugs, browser-only, EN+UR + Roman Urdu keywords, existing shells/classes, homepage mega-first, no UI/UX design change. Owner order: sirf mega file tools — zero calculators added. Binary JSON formats, archive conversions, PDF text extraction/generation, MP4 box parsing and SSH key generation are real.
+2. **Scale:** Tracker `4,800` (`17` core + `4,783` engine); locales `30`. No new dependency (lightweight for SEO); main chunk ~2,672 kB (gzip ~788 kB).

@@ -8,6 +8,7 @@ import {
 import { specsBatch2 } from './batch2.ts';
 import { specsBatch3 } from './batch3.ts';
 import { generatorMega2 } from '../mega-depth/specs2.ts';
+import { generatorMega3 } from '../mega-depth/specs3.ts';
 
 // Step 63 mega expansion — 23 Generators from the verified CSV
 // (TV-T-7953–7956, 7958–7960, 7990–7994, 7997, 7999–8001, 8004–8005,
@@ -545,7 +546,7 @@ const specs: TextToolSpec[] = [
   },
 ];
 
-export const tools = [...specs, ...specsBatch2, ...specsBatch3, ...generatorMega2].map((spec) =>
+export const tools = [...specs, ...specsBatch2, ...specsBatch3, ...generatorMega2, ...generatorMega3].map((spec) =>
   createTextTool(spec, {
     slug: 'generators',
     categoryId: 'cat-generators',

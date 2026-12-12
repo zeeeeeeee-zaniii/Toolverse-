@@ -1,4 +1,5 @@
 import { designMega } from '../mega-depth/specs.ts';
+import { designMega3 } from '../mega-depth/specs3.ts';
 import { createTextTool, DESIGN_UTILITIES_CATEGORY, type TextToolSpec } from '../text-utilities/template.ts';
 import { specsBatch2 } from './batch2.ts';
 
@@ -481,7 +482,7 @@ const specs: TextToolSpec[] = [
     }, 'Nearest by RGB distance among common CSS colour names'),
 ];
 
-export const tools = [...specs, ...specsBatch2, ...designMega].map((spec) => createTextTool(spec, {
+export const tools = [...specs, ...specsBatch2, ...designMega, ...designMega3].map((spec) => createTextTool(spec, {
   slug: 'design-utilities',
   categoryId: 'cat-design-utilities',
   filterGroup: 'design-utilities',
