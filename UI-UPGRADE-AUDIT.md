@@ -436,3 +436,6 @@ Existing theme/classes/standard-io shell preserved; new tools in existing Genera
 
 ## §62 — Engine Step 79: 75 Audio/Video/Health/Education/Security/Marketing/Creator Mega Tools (DEC-097)
 Existing theme/classes/shells preserved; new Audio & Video section in mega-first order after Everyday & Education, other tools in existing sections; same cards/icons/tokens. No UI/UX design change. Gate 79/80 carried, leak 0.
+
+## §63 — Engine Step 80: 75 Construction/Automotive/Music Calculators (DEC-098)
+Existing theme/classes/standard-io shell preserved; new Construction/Automotive/Music sections in mega-first order after Sports Calculators; same cards/icons/tokens (existing Wrench/Gauge/Sparkles). No UI/UX design change. Gate 79/80 carried, leak 0.

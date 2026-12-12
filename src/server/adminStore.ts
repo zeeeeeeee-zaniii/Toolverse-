@@ -756,6 +756,21 @@ const categories: AdminCategory[] = [
     nameEn: 'Audio & Video Tools', nameUr: 'آڈیو اور ویڈیو ٹولز (Audio & Video Tools)',
     descriptionEn: '25 audio/video tools: WAV cutter/joiner/volume booster/looper, metadata/format checkers, bitrate/duration calculators, tone/frequency/noise/rain/ocean/lullaby/sleep generators, piano, guitar tuner, beat maker, drum machine, subtitle converter, video bitrate/size/duration calculators. Browser-only, 0 bytes uploaded.',
     sortOrder: 87, isActive: true,
+  }, {
+    id: 'cat-construction-calculators', slug: 'construction-calculators',
+    nameEn: 'Construction Calculators', nameUr: 'تعمیراتی کیلکولیٹر (Construction Calculators)',
+    descriptionEn: '25 construction calculators: cement, aggregate, bricks, blocks, steel, rebar, excavation, backfill, asphalt, paving, stairs, insulation, plaster, grout, adhesive, screws, nails, pipe, cable, septic tank, driveway, patio, house building cost, swimming pool cost, solar panel cost. Assumptions stated.',
+    sortOrder: 88, isActive: true,
+  }, {
+    id: 'cat-automotive-calculators', slug: 'automotive-calculators',
+    nameEn: 'Automotive Calculators', nameUr: 'گاڑی کیلکولیٹر (Automotive Calculators)',
+    descriptionEn: '25 automotive calculators: fuel economy, mpg, liters per 100 km, trip cost, tire size, engine displacement, horsepower, zero to sixty estimate, braking/stopping distance, towing capacity, payload, oil change interval, battery, EV range/charging time/cost, depreciation, lease, emissions, rpm, wheel size, affordability, car payment, total cost of ownership.',
+    sortOrder: 89, isActive: true,
+  }, {
+    id: 'cat-music-calculators', slug: 'music-calculators',
+    nameEn: 'Music Calculators', nameUr: 'موسیقی کیلکولیٹر (Music Calculators)',
+    descriptionEn: '25 music calculators: BPM, BPM to milliseconds, milliseconds to BPM, tempo converter, note frequency, chord finder, scale finder, interval, transposition, capo, delay time, reverb time RT60, audio latency, sample rate, bit depth, audio file size, concert pitch, cents/semitones, frequency to note, note to frequency, chord progression generator, setlist, gig pay, royalty.',
+    sortOrder: 90, isActive: true,
   },
 ];
 
@@ -842,7 +857,10 @@ function isEngineCategoryId(categoryId: string): boolean {
     categoryId === 'cat-creator-utilities' ||
     categoryId === 'cat-seo-marketing-utilities' ||
     categoryId === 'cat-everyday-education-utilities' ||
-    categoryId === 'cat-audio-video-utilities'
+    categoryId === 'cat-audio-video-utilities' ||
+    categoryId === 'cat-construction-calculators' ||
+    categoryId === 'cat-automotive-calculators' ||
+    categoryId === 'cat-music-calculators'
   );
 }
 
@@ -2850,8 +2868,16 @@ export async function registerEngineToolsIntoStore(): Promise<number> {
                                                                               ? 'Creator & Social Tools'
                                                                             : def.categorySlug === 'seo-marketing-utilities'
                                                                               ? 'SEO & Marketing Tools'
-                                                                            : def.categorySlug === 'everyday-education-utilities' || def.categorySlug === 'audio-video-utilities'
+                                                                            : def.categorySlug === 'everyday-education-utilities'
                                                                               ? 'Everyday & Education Tools'
+                                                                            : def.categorySlug === 'audio-video-utilities'
+                                                                              ? 'Audio & Video Tools'
+                                                                            : def.categorySlug === 'construction-calculators'
+                                                                              ? 'Construction Calculators'
+                                                                            : def.categorySlug === 'automotive-calculators'
+                                                                              ? 'Automotive Calculators'
+                                                                            : def.categorySlug === 'music-calculators'
+                                                                              ? 'Music Calculators'
                                                                               : 'Length Pairs',
       status: 'published',
       processingMode: 'browser',
@@ -2867,7 +2893,7 @@ export async function registerEngineToolsIntoStore(): Promise<number> {
               ? 'Amount, source & target currencies + live or manual rate'
               : def.categorySlug === 'data-format'
                 ? 'Pasted text or local file (.json, .csv, .tsv, .xml, .yaml, .toml, .sql, .html, .md, .txt)'
-                : def.categorySlug === 'text-utilities' || def.categorySlug === 'developer-utilities' || def.categorySlug === 'generators' || def.categorySlug === 'design-utilities' || def.categorySlug === 'finance-calculators' || def.categorySlug === 'everyday-calculators' || def.categorySlug === 'geometry-calculators' || def.categorySlug === 'statistics-calculators' || def.categorySlug === 'physics-calculators' || def.categorySlug === 'engineering-calculators' || def.categorySlug === 'chemistry-calculators' || def.categorySlug === 'business-calculators' || def.categorySlug === 'electrical-calculators' || def.categorySlug === 'cooking-calculators' || def.categorySlug === 'sports-calculators' || def.categorySlug === 'pdf-utilities' || def.categorySlug === 'image-utilities' || def.categorySlug === 'file-utilities' || def.categorySlug === 'creator-utilities' || def.categorySlug === 'seo-marketing-utilities' || def.categorySlug === 'everyday-education-utilities' || def.categorySlug === 'audio-video-utilities'
+                : def.categorySlug === 'text-utilities' || def.categorySlug === 'developer-utilities' || def.categorySlug === 'generators' || def.categorySlug === 'design-utilities' || def.categorySlug === 'finance-calculators' || def.categorySlug === 'everyday-calculators' || def.categorySlug === 'geometry-calculators' || def.categorySlug === 'statistics-calculators' || def.categorySlug === 'physics-calculators' || def.categorySlug === 'engineering-calculators' || def.categorySlug === 'chemistry-calculators' || def.categorySlug === 'business-calculators' || def.categorySlug === 'electrical-calculators' || def.categorySlug === 'cooking-calculators' || def.categorySlug === 'sports-calculators' || def.categorySlug === 'pdf-utilities' || def.categorySlug === 'image-utilities' || def.categorySlug === 'file-utilities' || def.categorySlug === 'creator-utilities' || def.categorySlug === 'seo-marketing-utilities' || def.categorySlug === 'everyday-education-utilities' || def.categorySlug === 'audio-video-utilities' || def.categorySlug === 'construction-calculators' || def.categorySlug === 'automotive-calculators' || def.categorySlug === 'music-calculators'
                   ? 'Local file or options (processed in browser, 0 bytes uploaded)'
                   : def.categorySlug === 'calculator-math'
                     ? 'Numeric or text values for the exact formula'
@@ -3017,6 +3043,9 @@ export function getAdminProgressSummary(): AdminProgressSummary {
     'cat-seo-marketing-utilities': 40,
     'cat-everyday-education-utilities': 50,
     'cat-audio-video-utilities': 25,
+    'cat-construction-calculators': 25,
+    'cat-automotive-calculators': 25,
+    'cat-music-calculators': 25,
   };
 
   const categoriesProgress: CategoryProgressItem[] = getCategories().map((cat) => {

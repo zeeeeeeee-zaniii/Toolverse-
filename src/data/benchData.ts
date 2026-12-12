@@ -99,7 +99,10 @@ export type ToolFilterGroup =
   | 'creator-utilities'
   | 'seo-marketing-utilities'
   | 'everyday-education-utilities'
-  | 'audio-video-utilities';
+  | 'audio-video-utilities'
+  | 'construction-calculators'
+  | 'automotive-calculators'
+  | 'music-calculators';
 export type CorePageView =
   | 'home'
   | 'word-counter'
@@ -926,6 +929,36 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
       hi: '25 ऑडियो/वीडियो उपकरण: ऑडियो काटना/जोड़ना, टोन और शोर जनरेटर, पियानो, गिटार ट्यूनर, सबटाइटल कनवर्टर — 0 बाइट अपलोड',
       ar: '25 أداة صوت وفيديو: قص ودمج الصوت ومولدات النغمات والضوضاء والبيانو وضبط الغيتار ومحول الترجمات — صفر بايت مرفوع',
       bn: '25টি অডিও/ভিডিও সরঞ্জাম: অডিও কাটা/যোগ, টোন ও নয়েজ জেনারেটর, পিয়ানো, গিটার টিউনার, সাবটাইটেল কনভার্টার — 0 বাইট আপলোড',
+    },
+  }, {
+    id: 'construction-calculators',
+    label: { en: 'Construction Calculators', ur: 'تعمیراتی کیلکولیٹر (Construction Calculators)', hi: 'Construction Calculators', ar: 'Construction Calculators', bn: 'Construction Calculators' },
+    shortDesc: {
+      en: '25 construction calculators: cement, aggregate, bricks, blocks, steel, rebar, excavation, asphalt, stairs, insulation, plaster, grout, septic tank, driveway, patio, house/pool/solar cost. Assumptions stated. Browser-only.',
+      ur: '25 تعمیراتی کیلکولیٹر: سیمنٹ، بجری، اینٹ، سریا، کھدائی، سیڑھی، پلستر، گھر اور سولر لاگت — صفر بائٹس اپلوڈ',
+      hi: '25 निर्माण कैलकुलेटर: सीमेंट, ईंट, स्टील, खुदाई, सीढ़ी, प्लास्टर, घर और सोलर लागत — 0 बाइट अपलोड',
+      ar: '25 حاسبة بناء: الأسمنت والطوب والفولاذ والحفر والسلالم والجص وتكلفة المنزل والطاقة الشمسية — صفر بايت مرفوع',
+      bn: '25টি নির্মাণ ক্যালকুলেটর: সিমেন্ট, ইট, স্টিল, খনন, সিঁড়ি, প্লাস্টার, বাড়ি ও সোলার খরচ — 0 বাইট আপলোড',
+    },
+  }, {
+    id: 'automotive-calculators',
+    label: { en: 'Automotive Calculators', ur: 'گاڑی کیلکولیٹر (Automotive Calculators)', hi: 'Automotive Calculators', ar: 'Automotive Calculators', bn: 'Automotive Calculators' },
+    shortDesc: {
+      en: '25 automotive calculators: fuel economy, mpg, trip cost, tire size, engine cc, horsepower, braking/stopping distance, towing, payload, EV range/charging, depreciation, lease, emissions, car payment. Browser-only.',
+      ur: '25 گاڑی کیلکولیٹر: پیٹرول ایوریج، سفر خرچ، ٹائر سائز، انجن سی سی، بریک فاصلہ، EV رینج، گاڑی قسط — صفر بائٹس اپلوڈ',
+      hi: '25 ऑटोमोटिव कैलकुलेटर: ईंधन औसत, यात्रा लागत, टायर आकार, इंजन cc, ब्रेक दूरी, EV रेंज, कार किस्त — 0 बाइट अपलोड',
+      ar: '25 حاسبة سيارات: استهلاك الوقود وتكلفة الرحلة وحجم الإطار وسعة المحرك ومسافة الفرملة ومدى السيارة الكهربائية وقسط السيارة — صفر بايت مرفوع',
+      bn: '25টি অটোমোটিভ ক্যালকুলেটর: জ্বালানি গড়, ভ্রমণ খরচ, টায়ার আকার, ইঞ্জিন cc, ব্রেক দূরত্ব, EV রেঞ্জ, গাড়ির কিস্তি — 0 বাইট আপলোড',
+    },
+  }, {
+    id: 'music-calculators',
+    label: { en: 'Music Calculators', ur: 'موسیقی کیلکولیٹر (Music Calculators)', hi: 'Music Calculators', ar: 'Music Calculators', bn: 'Music Calculators' },
+    shortDesc: {
+      en: '25 music calculators: BPM, BPM to ms, tempo, note frequency, chord/scale finder, interval, transposition, capo, delay/reverb time, latency, sample rate, bit depth, concert pitch, cents, chord progressions, royalties. Browser-only.',
+      ur: '25 موسیقی کیلکولیٹر: BPM، نوٹ فریکوئنسی، کورڈ اور اسکیل، انٹرول، کیپو، ڈیلے ٹائم، رائلٹی — صفر بائٹس اپلوڈ',
+      hi: '25 संगीत कैलकुलेटर: BPM, नोट आवृत्ति, कॉर्ड और स्केल, अंतराल, कैपो, डिले समय, रॉयल्टी — 0 बाइट अपलोड',
+      ar: '25 حاسبة موسيقى: BPM وتردد النغمة والوتر والمقياس والفاصل والكابو ووقت التأخير والعوائد — صفر بايت مرفوع',
+      bn: '25টি সংগীত ক্যালকুলেটর: BPM, নোট ফ্রিকোয়েন্সি, কর্ড ও স্কেল, ইন্টারভাল, ক্যাপো, ডিলে সময়, রয়্যালটি — 0 বাইট আপলোড',
     },
   }, {
     id: 'generators',
@@ -1825,6 +1858,9 @@ export function getToolFilterGroup(
   if (catSlug === 'seo-marketing-utilities') return 'seo-marketing-utilities';
   if (catSlug === 'everyday-education-utilities') return 'everyday-education-utilities';
   if (catSlug === 'audio-video-utilities') return 'audio-video-utilities';
+  if (catSlug === 'construction-calculators') return 'construction-calculators';
+  if (catSlug === 'automotive-calculators') return 'automotive-calculators';
+  if (catSlug === 'music-calculators') return 'music-calculators';
   if (catSlug === 'pressure') return 'pressure';
   if (catSlug === 'mass-weight') return 'mass-weight';
   if (catSlug === 'energy') return 'energy';

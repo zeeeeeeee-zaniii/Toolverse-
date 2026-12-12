@@ -182,6 +182,30 @@ export const EVERYDAY_EDUCATION_UTILITIES_CATEGORY = {
   bn: 'প্রতিদিনের ও শিক্ষা সরঞ্জাম (Everyday & Education Tools)',
 };
 
+export const CONSTRUCTION_CALCULATORS_CATEGORY = {
+  en: 'Construction Calculators',
+  ur: 'تعمیراتی کیلکولیٹر (Construction Calculators)',
+  hi: 'निर्माण कैलकुलेटर (Construction Calculators)',
+  ar: 'حاسبات البناء',
+  bn: 'নির্মাণ ক্যালকুলেটর (Construction Calculators)',
+};
+
+export const AUTOMOTIVE_CALCULATORS_CATEGORY = {
+  en: 'Automotive Calculators',
+  ur: 'گاڑی کیلکولیٹر (Automotive Calculators)',
+  hi: 'ऑटोमोटिव कैलकुलेटर (Automotive Calculators)',
+  ar: 'حاسبات السيارات',
+  bn: 'অটোমোটিভ ক্যালকুলেটর (Automotive Calculators)',
+};
+
+export const MUSIC_CALCULATORS_CATEGORY = {
+  en: 'Music Calculators',
+  ur: 'موسیقی کیلکولیٹر (Music Calculators)',
+  hi: 'संगीत कैलकुलेटर (Music Calculators)',
+  ar: 'حاسبات الموسيقى',
+  bn: 'সংগীত ক্যালকুলেটর (Music Calculators)',
+};
+
 export function createTextTool(
   spec: TextToolSpec,
   category: MegaCategory = {

@@ -1058,3 +1058,7 @@ ToolVerse helps visitors find the right browser utility for their task quickly, 
 ## §89 — Engine Step 79: 75 Audio/Video/Health/Education/Security/Marketing/Creator Mega Tools (DEC-097)
 1. **Tools:** Audio & Video new category 25, Everyday & Education +25 → 50, SEO & Marketing +15 → 40, Creator +10 → 35; exact CSV slugs, browser-only, EN+UR + Roman Urdu keywords, existing generic-file/standard-io shells/classes, homepage mega-first, no UI/UX design change. Health tools state not-medical-advice; synthesised sounds stated not recordings; pattern generators stated.
 2. **Scale:** Tracker `4,193` (`17` core + `4,176` engine); locales `30`. No new dependency (lightweight for SEO); main chunk ~2,277 kB (gzip ~652 kB).
+
+## §90 — Engine Step 80: 75 Construction/Automotive/Music Calculators (DEC-098)
+1. **Tools:** Construction, Automotive and Music new categories 25 each; exact CSV slugs, browser-only, EN+UR + Roman Urdu keywords, existing standard-io shell/classes, homepage mega-first, no UI/UX design change. Assumptions (densities, dry-volume factors, friction, emission factors, A4=440) stated in-tool; zero-to-sixty labelled rough estimate.
+2. **Scale:** Tracker `4,268` (`17` core + `4,251` engine); locales `30`. No new dependency (lightweight for SEO); main chunk ~2,331 kB (gzip ~669 kB).

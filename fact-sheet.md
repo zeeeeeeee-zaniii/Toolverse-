@@ -51,3 +51,4 @@
 - **Step 77 (`5` Draft Languages):** Dutch/Polish/Ukrainian/Tamil/Telugu draft homepage + Word Counter, `2 Live · 28 Draft · 0 Soon` (`4,043` total live tools, all 30 planned languages selectable).
 - **Engine Step 78 (`75` Generators/Design/Text Tools):** generators 74, design 50, text 97 incl. real ciphers and SVG/CSS makers (`4,118` total live tools, `30` locales).
 - **Engine Step 79 (`75` Audio/Video/Health/Education/Security/Marketing/Creator Tools):** audio-video 25, everyday-education 50, seo-marketing 40, creator 35 incl. real WAV processing and AES-GCM (`4,193` total live tools, `30` locales).
+- **Engine Step 80 (`75` Construction/Automotive/Music Calculators):** construction 25, automotive 25, music 25 incl. cement/bricks/steel, fuel economy/EV/car payment, BPM/chord/scale/delay (`4,268` total live tools, `30` locales).
