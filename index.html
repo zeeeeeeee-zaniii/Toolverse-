@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Nastaliq+Urdu:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Nastaliq+Urdu:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap"
       rel="stylesheet"
     />
     <script>
@@ -90,13 +90,15 @@
                 ? 'hi'
                 : pathname === '/ar' || pathname.indexOf('/ar/') === 0
                   ? 'ar'
-                  : pathname === '/en' || pathname.indexOf('/en/') === 0
-                    ? 'en'
-                    : null;
+                  : pathname === '/bn' || pathname.indexOf('/bn/') === 0
+                    ? 'bn'
+                    : pathname === '/en' || pathname.indexOf('/en/') === 0
+                      ? 'en'
+                      : null;
           var params = new URLSearchParams(window.location.search);
           var urlLang = params.get('lang');
           var savedLang = localStorage.getItem('tv-lang');
-          var validLangs = { en: true, ur: true, hi: true, ar: true };
+          var validLangs = { en: true, ur: true, hi: true, ar: true, bn: true };
           var lang = pathLang
             ? pathLang
             : urlLang && validLangs[urlLang]
@@ -106,7 +108,7 @@
                 : 'en';
           root.lang = lang;
           root.dir = lang === 'ur' || lang === 'ar' ? 'rtl' : 'ltr';
-          if (lang === 'ar' || lang === 'hi') {
+          if (lang === 'ar' || lang === 'hi' || lang === 'bn') {
             var robotsMeta = document.querySelector('meta[name="robots"]');
             if (!robotsMeta) {
               robotsMeta = document.createElement('meta');

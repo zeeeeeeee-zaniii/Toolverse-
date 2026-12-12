@@ -406,9 +406,13 @@ export function createUnitConverterTool(options: UnitPairToolOptions): EngineToo
       ? 17
       : table.id === 'unit-conversion-frequency'
         ? 16
-        : table.id === 'unit-conversion-force'
-          ? 14
-          : 13;
+        : table.id === 'unit-conversion-dynamic-viscosity' ||
+            table.id === 'unit-conversion-electric-charge' ||
+            table.id === 'unit-conversion-magnetic-flux'
+          ? 15
+          : table.id === 'unit-conversion-force'
+            ? 14
+            : 13;
 
   const oneForward = formatConvertedNumber(convertUnitValue(1, fromUnit, toUnit), sigDigits);
   const oneInverse = formatConvertedNumber(convertUnitValue(1, toUnit, fromUnit), sigDigits);
@@ -592,6 +596,92 @@ export function createUnitConverterTool(options: UnitPairToolOptions): EngineToo
     .filter(Boolean)
     .join('');
 
+  const isScreenSize = table.id === 'unit-conversion-screen-size';
+  const screenSizeNoteEn = isScreenSize
+    ? ' Stated assumptions: 96 DPI and 16px root font size (1 in = 2.54 cm = 96 px = 72 pt = 6 picas = 6 em = 6 rem). Note: px, em, and rem are relative CSS/typographic units, not physical screen size.'
+    : '';
+  const screenSizeNoteUr = isScreenSize
+    ? ' طے شدہ مفروضات: 96 DPI اور 16px root font size (1 in = 2.54 cm = 96 px = 72 pt = 6 picas = 6 em = 6 rem)۔ نوٹ: px، em اور rem اضافی (relative) سی ایس ایس/ٹائپوگرافک اکائیاں ہیں، اصل جسمانی اسکرین سائز نہیں۔'
+    : '';
+
+  const isDynamicViscosity = table.id === 'unit-conversion-dynamic-viscosity';
+  const hasMpasCp =
+    isDynamicViscosity &&
+    (fromUnit.id === 'millipascal-second' ||
+      toUnit.id === 'millipascal-second' ||
+      fromUnit.id === 'centipoise' ||
+      toUnit.id === 'centipoise');
+  const hasImperialViscosity =
+    isDynamicViscosity &&
+    (fromUnit.id === 'pound-per-foot-second' ||
+      toUnit.id === 'pound-per-foot-second' ||
+      fromUnit.id === 'poundal-second-per-sq-ft' ||
+      toUnit.id === 'poundal-second-per-sq-ft');
+  const viscosityNoteEn = [
+    hasMpasCp
+      ? ' Note: 1 mPa·s equals 1 cP (0.001 Pa·s) exactly — kept as separate converters.'
+      : '',
+    hasImperialViscosity
+      ? ' Exact factors: 1 lb/(ft·s) = 0.45359237 / 0.3048 = 1.4881639435695538 Pa·s; 1 pdl·s/ft² = 0.138254954376 N·s / 0.09290304 m² = 1.4881639435695538 Pa·s (physically identical to lb/(ft·s) since 1 pdl = 1 lb·ft/s²).'
+      : '',
+  ]
+    .filter(Boolean)
+    .join('');
+  const viscosityNoteUr = [
+    hasMpasCp
+      ? ' نوٹ: 1 mPa·s اور 1 cP عددی طور پر برابر ہیں (0.001 Pa·s)، اور دونوں الگ الگ کنورٹر کے طور پر موجود ہیں۔'
+      : '',
+    hasImperialViscosity
+      ? ' قطعی عوامل: 1 lb/(ft·s) = 1.4881639435695538 Pa·s اور 1 pdl·s/ft² = 0.138254954376 / 0.09290304 = 1.4881639435695538 Pa·s (دونوں طبعی طور پر برابر ہیں)۔'
+      : '',
+  ]
+    .filter(Boolean)
+    .join('');
+
+  const isElectricCharge = table.id === 'unit-conversion-electric-charge';
+  const hasFranklin =
+    isElectricCharge && (fromUnit.id === 'franklin' || toUnit.id === 'franklin');
+  const chargeNoteEn = hasFranklin
+    ? ' Note: Franklin (Fr, CGS-ESU statcoulomb) equals 1 / 2,997,924,580 C = 3.33564095198152e-10 C (1 C = 2,997,924,580 Fr).'
+    : '';
+  const chargeNoteUr = hasFranklin
+    ? ' نوٹ: فرینکلن (Fr / statcoulomb) = 1 / 2,997,924,580 کولمب = 3.33564095198152e-10 C ہے۔'
+    : '';
+
+  const isMagneticFlux = table.id === 'unit-conversion-magnetic-flux';
+  const hasCgsFlux =
+    isMagneticFlux &&
+    (fromUnit.id === 'maxwell' ||
+      toUnit.id === 'maxwell' ||
+      fromUnit.id === 'gauss-sq-cm' ||
+      toUnit.id === 'gauss-sq-cm');
+  const hasSiFluxAlias =
+    isMagneticFlux &&
+    (fromUnit.id === 'volt-second' ||
+      toUnit.id === 'volt-second' ||
+      fromUnit.id === 'tesla-sq-meter' ||
+      toUnit.id === 'tesla-sq-meter');
+  const magneticFluxNoteEn = [
+    hasCgsFlux
+      ? ' Exact relation: 1 Wb = 10⁸ Mx = 10⁸ G·cm² (1 Maxwell = 1 G·cm² = 10⁻⁸ Wb; kept as separate converters).'
+      : '',
+    hasSiFluxAlias
+      ? ' Exact SI identity: 1 Wb = 1 V·s = 1 T·m² (kept as separate converters).'
+      : '',
+  ]
+    .filter(Boolean)
+    .join('');
+  const magneticFluxNoteUr = [
+    hasCgsFlux
+      ? ' قطعی نسبت: 1 Wb = 10⁸ Mx = 10⁸ G·cm² (1 میکسویل = 1 G·cm² = 10⁻⁸ ویبر، اور دونوں الگ الگ کنورٹر کے طور پر موجود ہیں)۔'
+      : '',
+    hasSiFluxAlias
+      ? ' قطعی SI مساوات: 1 Wb = 1 V·s = 1 T·m² (الگ الگ کنورٹر کے طور پر موجود ہیں)۔'
+      : '',
+  ]
+    .filter(Boolean)
+    .join('');
+
   const titleEn = isPaperSize
     ? `${fromUnit.name.en} Paper Size to ${toUnit.name.en} Paper Size Converter`
     : `${fromUnit.name.en} to ${toUnit.name.en} Converter`;
@@ -605,12 +695,12 @@ export function createUnitConverterTool(options: UnitPairToolOptions): EngineToo
       ? `Convert ${fromUnit.name.en} to ${toUnit.name.en} paper area in your browser (1 ${fromUnit.symbol} = ${oneForward} ${toUnit.symbol}).${paperDimEn}`
       : isTemperature && tempFormulaPair
         ? `Convert ${fromUnit.name.en} (${fromUnit.symbol}) to ${toUnit.name.en} (${toUnit.symbol}) in your browser using formula mode (${tempFormulaPair.forwardFormula}).${tempNoteEn}`
-        : `Convert ${fromUnit.pluralName.en.toLowerCase()} (${fromUnit.symbol}) to ${toUnit.pluralName.en.toLowerCase()} (${toUnit.symbol}) in your browser with exact factors — 1 ${fromUnit.symbol} = ${oneForward} ${toUnit.symbol}.${machNoteEn}${hpNoteEn}${electricNoteEn}${freqNoteEn}${forceNoteEn}${densityNoteEn}${flowRateNoteEn}`;
+        : `Convert ${fromUnit.pluralName.en.toLowerCase()} (${fromUnit.symbol}) to ${toUnit.pluralName.en.toLowerCase()} (${toUnit.symbol}) in your browser with exact factors — 1 ${fromUnit.symbol} = ${oneForward} ${toUnit.symbol}.${machNoteEn}${hpNoteEn}${electricNoteEn}${freqNoteEn}${forceNoteEn}${densityNoteEn}${flowRateNoteEn}${screenSizeNoteEn}${viscosityNoteEn}${chargeNoteEn}${magneticFluxNoteEn}`;
   const summaryUr = isPaperSize
     ? `${fromUnit.name.ur} (${fromUnit.symbol}) کو ${toUnit.name.ur} (${toUnit.symbol}) کے رقبے میں تبدیل کریں (1 ${fromUnit.symbol} = ${oneForward} ${toUnit.symbol})۔${paperDimUr}`
     : isTemperature && tempFormulaPair
       ? `${fromUnit.name.ur} (${fromUnit.symbol}) کو ${toUnit.name.ur} (${toUnit.symbol}) میں درست فارمولے (${tempFormulaPair.forwardFormula}) کے ساتھ براہِ راست براؤزر میں تبدیل کریں۔${tempNoteUr}`
-      : `${fromUnit.name.ur} (${fromUnit.symbol}) کو ${toUnit.name.ur} (${toUnit.symbol}) میں درست حساب کے ساتھ براہِ راست براؤزر میں تبدیل کریں۔${paceNoteUr}${machNoteUr}${hpNoteUr}${electricNoteUr}${freqNoteUr}${forceNoteUr}${densityNoteUr}${flowRateNoteUr}`;
+      : `${fromUnit.name.ur} (${fromUnit.symbol}) کو ${toUnit.name.ur} (${toUnit.symbol}) میں درست حساب کے ساتھ براہِ راست براؤزر میں تبدیل کریں۔${paceNoteUr}${machNoteUr}${hpNoteUr}${electricNoteUr}${freqNoteUr}${forceNoteUr}${densityNoteUr}${flowRateNoteUr}${screenSizeNoteUr}${viscosityNoteUr}${chargeNoteUr}${magneticFluxNoteUr}`;
 
   const combinedKeywords = Array.from(
     new Set([
@@ -673,7 +763,21 @@ export function createUnitConverterTool(options: UnitPairToolOptions): EngineToo
                                               ? 'unit-conversion-force'
                                               : table.id === 'unit-conversion-density'
                                                 ? 'unit-conversion-density'
-                                                : 'everyday',
+                                                : table.id === 'unit-conversion-flow-rate'
+                                                  ? 'unit-conversion-flow-rate'
+                                                  : table.id === 'unit-conversion-screen-size'
+                                                    ? 'unit-conversion-screen-size'
+                                                    : table.id === 'unit-conversion-acceleration'
+                                                      ? 'unit-conversion-acceleration'
+                                                      : table.id === 'unit-conversion-capacitance'
+                                                        ? 'unit-conversion-capacitance'
+                                                        : table.id === 'unit-conversion-dynamic-viscosity'
+                                                          ? 'unit-conversion-dynamic-viscosity'
+                                                          : table.id === 'unit-conversion-electric-charge'
+                                                            ? 'unit-conversion-electric-charge'
+                                                            : table.id === 'unit-conversion-magnetic-flux'
+                                                              ? 'unit-conversion-magnetic-flux'
+                                                              : 'everyday',
     layout: 'unit-converter',
     maxInputBytes: 8192,
     timeoutMs: 5000,

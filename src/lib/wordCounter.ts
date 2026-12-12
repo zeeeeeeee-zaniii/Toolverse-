@@ -100,6 +100,7 @@ function getLocaleTag(lang: Lang): string {
   if (lang === 'ur') return 'ur-PK';
   if (lang === 'hi') return 'hi-IN';
   if (lang === 'ar') return 'ar';
+  if (lang === 'bn') return 'bn-BD';
   return 'en-US';
 }
 
@@ -109,12 +110,14 @@ export function formatDuration(seconds: number, lang: Lang): string {
     if (lang === 'ur') return `${fmt.format(0)} سیکنڈ`;
     if (lang === 'hi') return `${fmt.format(0)} सेकंड`;
     if (lang === 'ar') return `${fmt.format(0)} ثانية`;
+    if (lang === 'bn') return `${fmt.format(0)} সেকেন্ড`;
     return '0 sec';
   }
   if (seconds < 60) {
     if (lang === 'ur') return `${fmt.format(seconds)} سیکنڈ`;
     if (lang === 'hi') return `${fmt.format(seconds)} सेकंड`;
     if (lang === 'ar') return `${fmt.format(seconds)} ثانية`;
+    if (lang === 'bn') return `${fmt.format(seconds)} সেকেন্ড`;
     return `${fmt.format(seconds)} sec`;
   }
   const mins = Math.floor(seconds / 60);
@@ -133,6 +136,11 @@ export function formatDuration(seconds: number, lang: Lang): string {
     return secs === 0
       ? `${fmt.format(mins)} دقيقة`
       : `${fmt.format(mins)} دقيقة ${fmt.format(secs)} ثانية`;
+  }
+  if (lang === 'bn') {
+    return secs === 0
+      ? `${fmt.format(mins)} মিনিট`
+      : `${fmt.format(mins)} মিনিট ${fmt.format(secs)} সেকেন্ড`;
   }
   return secs === 0
     ? `${fmt.format(mins)} min`

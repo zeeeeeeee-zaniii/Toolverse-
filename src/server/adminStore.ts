@@ -38,7 +38,7 @@ const locales: AdminLocale[] = [
   { code: 'ur', endonym: 'اردو', direction: 'rtl', supportLevel: 'A', wave: 1, isActive: true },
   { code: 'ar', endonym: 'العربية', direction: 'rtl', supportLevel: 'B', wave: 2, isActive: true },
   { code: 'hi', endonym: 'हिन्दी', direction: 'ltr', supportLevel: 'B', wave: 2, isActive: true },
-  { code: 'bn', endonym: 'বাংলা', direction: 'ltr', supportLevel: 'C', wave: 2, isActive: true },
+  { code: 'bn', endonym: 'বাংলা', direction: 'ltr', supportLevel: 'B', wave: 2, isActive: true },
 ];
 
 const categories: AdminCategory[] = [
@@ -330,6 +330,60 @@ const categories: AdminCategory[] = [
     sortOrder: 31,
     isActive: true,
   },
+  {
+    id: 'cat-unit-conversion-screen-size',
+    slug: 'unit-conversion-screen-size',
+    nameEn: 'Unit Conversion — Screen Size',
+    nameUr: 'یونٹ تبدیلی — اسکرین سائز (Screen Size)',
+    descriptionEn: 'Full 42 screen size and CSS/typographic converters across Inches, Centimeters, Pixels, Points, Picas, Em, and Rem (stated 96 DPI and 16px root font size; relative units noted).',
+    sortOrder: 32,
+    isActive: true,
+  },
+  {
+    id: 'cat-unit-conversion-acceleration',
+    slug: 'unit-conversion-acceleration',
+    nameEn: 'Unit Conversion — Acceleration',
+    nameUr: 'یونٹ تبدیلی — اسراع (Acceleration)',
+    descriptionEn: 'Full 30 exact acceleration converters across Meters per Second Squared, Feet per Second Squared, g-force, Gal, Kilometers per Hour per Second, and Miles per Hour per Second.',
+    sortOrder: 33,
+    isActive: true,
+  },
+  {
+    id: 'cat-unit-conversion-capacitance',
+    slug: 'unit-conversion-capacitance',
+    nameEn: 'Unit Conversion — Capacitance',
+    nameUr: 'یونٹ تبدیلی — گنجائشِ برقی (Capacitance)',
+    descriptionEn: 'Full 30 exact capacitance converters across Farad, Millifarad, Microfarad, Nanofarad, Picofarad, and Abfarad.',
+    sortOrder: 34,
+    isActive: true,
+  },
+  {
+    id: 'cat-unit-conversion-dynamic-viscosity',
+    slug: 'unit-conversion-dynamic-viscosity',
+    nameEn: 'Unit Conversion — Dynamic Viscosity',
+    nameUr: 'یونٹ تبدیلی — حرکی لزوجت (Dynamic Viscosity)',
+    descriptionEn: 'Full 30 exact dynamic viscosity converters across Pascal Second, Millipascal Second, Centipoise, Poise, Pound per Foot Second, and Poundal Second per sq ft.',
+    sortOrder: 35,
+    isActive: true,
+  },
+  {
+    id: 'cat-unit-conversion-electric-charge',
+    slug: 'unit-conversion-electric-charge',
+    nameEn: 'Unit Conversion — Electric Charge',
+    nameUr: 'یونٹ تبدیلی — برقی چارج (Electric Charge)',
+    descriptionEn: 'Full 30 exact electric charge converters across Coulomb, Millicoulomb, Microcoulomb, Ampere Hour, Milliampere Hour, and Franklin (statcoulomb).',
+    sortOrder: 36,
+    isActive: true,
+  },
+  {
+    id: 'cat-unit-conversion-magnetic-flux',
+    slug: 'unit-conversion-magnetic-flux',
+    nameEn: 'Unit Conversion — Magnetic Flux',
+    nameUr: 'یونٹ تبدیلی — مقناطیسی فلکس (Magnetic Flux)',
+    descriptionEn: 'Full 30 exact magnetic flux converters across Weber, Milliweber, Maxwell, Volt Second, Tesla sq Meter, and Gauss sq cm.',
+    sortOrder: 37,
+    isActive: true,
+  },
 ];
 
 function isEngineCategoryId(categoryId: string): boolean {
@@ -359,7 +413,13 @@ function isEngineCategoryId(categoryId: string): boolean {
     categoryId === 'cat-unit-conversion-temperature' ||
     categoryId === 'cat-unit-conversion-force' ||
     categoryId === 'cat-unit-conversion-density' ||
-    categoryId === 'cat-unit-conversion-flow-rate'
+    categoryId === 'cat-unit-conversion-flow-rate' ||
+    categoryId === 'cat-unit-conversion-screen-size' ||
+    categoryId === 'cat-unit-conversion-acceleration' ||
+    categoryId === 'cat-unit-conversion-capacitance' ||
+    categoryId === 'cat-unit-conversion-dynamic-viscosity' ||
+    categoryId === 'cat-unit-conversion-electric-charge' ||
+    categoryId === 'cat-unit-conversion-magnetic-flux'
   );
 }
 
@@ -540,6 +600,15 @@ const tools: AdminTool[] = [
         'बिना किसी अपलोड के शब्दों और अक्षरों की गिनती करें।',
         'draft',
         -12,
+      ),
+      bn: makeTranslation(
+        'bn',
+        'যৌথ শব্দ ও অক্ষর গণনাকারী',
+        'আপলোড ছাড়াই আপনার ব্রাউজারে তাৎক্ষণিকভাবে শব্দ, অক্ষর, বাক্য ও পড়ার সময় গুনুন।',
+        'যৌথ শব্দ ও অক্ষর গণনাকারী — ToolVerse',
+        'কোনো ফাইল আপলোড ছাড়াই আপনার ব্রাউজারে দ্রুত শব্দ ও অক্ষর গুনুন।',
+        'draft',
+        -6,
       ),
     },
     hoursAgo: -12,
@@ -2248,7 +2317,21 @@ export async function registerEngineToolsIntoStore(): Promise<number> {
                                                       ? 'Force Pairs'
                                                       : def.categorySlug === 'unit-conversion-density'
                                                         ? 'Density Pairs'
-                                                        : 'Length Pairs',
+                                                        : def.categorySlug === 'unit-conversion-flow-rate'
+                                                          ? 'Flow Rate Pairs'
+                                                          : def.categorySlug === 'unit-conversion-screen-size'
+                                                            ? 'Screen Size Pairs'
+                                                            : def.categorySlug === 'unit-conversion-acceleration'
+                                                              ? 'Acceleration Pairs'
+                                                              : def.categorySlug === 'unit-conversion-capacitance'
+                                                                ? 'Capacitance Pairs'
+                                                                : def.categorySlug === 'unit-conversion-dynamic-viscosity'
+                                                                  ? 'Dynamic Viscosity Pairs'
+                                                                  : def.categorySlug === 'unit-conversion-electric-charge'
+                                                                    ? 'Electric Charge Pairs'
+                                                                    : def.categorySlug === 'unit-conversion-magnetic-flux'
+                                                                      ? 'Magnetic Flux Pairs'
+                                                                      : 'Length Pairs',
       status: 'published',
       processingMode: 'browser',
       publishedAt: isoAtOffset(-1),
@@ -2353,6 +2436,12 @@ export function getAdminProgressSummary(): AdminProgressSummary {
     'cat-unit-conversion-force': 56,
     'cat-unit-conversion-density': 56,
     'cat-unit-conversion-flow-rate': 56,
+    'cat-unit-conversion-screen-size': 42,
+    'cat-unit-conversion-acceleration': 30,
+    'cat-unit-conversion-capacitance': 30,
+    'cat-unit-conversion-dynamic-viscosity': 30,
+    'cat-unit-conversion-electric-charge': 30,
+    'cat-unit-conversion-magnetic-flux': 30,
   };
 
   const categoriesProgress: CategoryProgressItem[] = getCategories().map((cat) => {

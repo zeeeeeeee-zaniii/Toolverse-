@@ -45,7 +45,9 @@ export const BackToTopRing: React.FC<BackToTopRingProps> = ({ lang }) => {
         ? 'العودة إلى الأعلى'
         : lang === 'hi'
           ? 'ऊपर वापस जाएं'
-          : 'Back to top';
+          : lang === 'bn'
+            ? 'উপরে ফিরুন'
+            : 'Back to top';
 
   return (
     <button

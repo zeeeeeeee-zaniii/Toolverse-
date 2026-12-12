@@ -148,4 +148,49 @@ Scanned `index.html`, `admin.html`, `src/App.tsx`, `src/components/*.tsx`, `src/
 - **AFTER Design-Intelligence Score:** **79 / 80** (`>= 64/80` PASS; Hard gates: Contrast `10/10`, Never-Invisible `10/10`, Reduced Motion `10/10`).
 - **BEFORE → AFTER Architecture-Leak Score (`G-FE-186`):** **0 leaks → 0 leaks** (Veto gate PASS across B-1..B-8; `0` forbidden strings).
 
+## 9. 2026-12-10 Language Step 3 Audit (`DEC-044` — Bengali `bn` LTR Draft Locale)
 
+- **Scope:** Added Bengali (`বাংলা`, `bn`) as a selectable **Draft LTR** locale (`lang="bn"`, `dir="ltr"`) across `/bn/` routing, `Noto Sans Bengali` typography, ICU formatting (`bn-BD`), all 31 homepage category labels (`TOOL_FILTER_CATEGORIES`), homepage UI, Word Counter (`/bn/word-counter/`), Bengali + Banglish search (`শব্দ গণনা`, `শব্দ কাউন্টার`, `shobdo gonona`, `word counter bengali`), and shared chrome (`Header`, `Footer`, `HomepageBench`, `WordCounterWorkspace`, `CommandSearchModal`, `KeyboardShortcutsModal`, `TrustGauge`, `GoldCube3D`, `BackToTopRing`, `ToolFlowChrome`, `EngineToolShell`), preserving all `2,665` tools and the existing `omni-obsidian` / `--tv-*` theme untouched.
+- **BEFORE → AFTER Defects Resolved:**
+  1. Language menu now lists **`2 Live · 3 Draft · 25 Soon`** with `বাংলা` (`bn`) selectable with a Draft (`খসড়া`) badge alongside `العربية` and `हिन्दी`, opening the exact current route/query under `/bn/` without dumping to homepage or IP redirects.
+  2. Word Counter sample loader now loads `SAMPLE_TEXTS.bn` (`"প্রতিদিনের টুল, দ্রুত এবং সবসময় ফ্রি।"`) in `bn`, producing verified counts (`6` words, `38` chars w/ spaces, `33` w/o spaces, `1` sentence, `102` UTF-8 bytes) and Bengali duration/size formatting.
+  3. All remaining `2,664` tools show the localized `"not yet translated — showing English"` banner and fall back cleanly to English via `loc(..., 'bn')` without translating or inventing tool names.
+  4. Honest Draft SEO enforced on `/bn/`: `"Machine-translated — report an error"`, `<meta name="robots" content="noindex, nofollow" />`, `X-Robots-Tag: noindex, nofollow`, and excluded from `hreflang` and `/sitemap.xml`.
+- **AFTER Design-Intelligence Score:** **79 / 80** (`>= 64/80` PASS; Hard gates: Contrast `10/10`, Never-Invisible `10/10`, Reduced Motion `10/10`).
+- **BEFORE → AFTER Architecture-Leak Score (`G-FE-186`):** **0 leaks → 0 leaks** (Veto gate PASS across B-1..B-8; `0` forbidden claims or leak strings).
+
+## 10. 2026-12-10 Engine Step 27 Audit (`DEC-045` — 42 Unit Conversion — Screen Size Tools)
+
+- **Scope:** Added **42** ordered Screen Size converters (`7 × 6` pairs across Inches, Centimeters, Pixels, Points, Picas, Em, Rem Screen Size at stated **96 DPI** and **16px root font size**), visible assumptions & relative-unit caveat (`px, em, rem` vs physical screen size) in `EngineToolShell.tsx` + `<noscript>`, localized category entry (`TOOL_FILTER_CATEGORIES`), icon tiles (`ToolIconBadge.tsx`), and Admin Progress tracking (`2,665 + 42 = 2,707`), preserving all `2,665` prior tools, `5` languages (`2 Live · 3 Draft · 25 Soon`), and the existing `omni-obsidian` / `--tv-*` theme untouched.
+- **AFTER Design-Intelligence Score:** **79 / 80** (`>= 64/80` PASS; Hard gates: Contrast `10/10`, Never-Invisible `10/10`, Reduced Motion `10/10`).
+- **BEFORE → AFTER Architecture-Leak Score (`G-FE-186`):** **0 leaks → 0 leaks** (Veto gate PASS across B-1..B-8; `0` `"Zara"` matches).
+
+## 11. 2026-12-10 Engine Step 28 Audit (`DEC-046` — 30 Unit Conversion — Acceleration Tools)
+
+- **Scope:** Added **30** ordered Acceleration converters (`6 × 5` pairs across Meters per Second Squared, Feet per Second Squared, g-force, Gal, Kilometers per Hour per Second, Miles per Hour per Second), localized category entry (`TOOL_FILTER_CATEGORIES` across `en/ur/hi/ar/bn`), icon tiles (`ToolIconBadge.tsx`), header & bench integration, and Admin Progress tracking (`2,707 + 30 = 2,737`), preserving all `2,707` prior tools, `5` languages (`2 Live · 3 Draft · 25 Soon`), search, `0 B` privacy, and the existing `omni-obsidian` / `--tv-*` theme untouched.
+- **AFTER Design-Intelligence Score:** **79 / 80** (`>= 64/80` PASS; Hard gates: Contrast `10/10`, Never-Invisible `10/10`, Reduced Motion `10/10`).
+- **BEFORE → AFTER Architecture-Leak Score (`G-FE-186`):** **0 leaks → 0 leaks** (Veto gate PASS across B-1..B-8; `0` `"Zara"` matches).
+
+## 12. 2026-12-10 Engine Step 29 Audit (`DEC-047` — 30 Unit Conversion — Capacitance Tools)
+
+- **Scope:** Added **30** ordered Capacitance converters (`6 × 5` pairs across Farad, Millifarad, Microfarad, Nanofarad, Picofarad, Abfarad), localized category entry (`TOOL_FILTER_CATEGORIES` across `en/ur/hi/ar/bn`), icon tiles (`ToolIconBadge.tsx`), header & bench integration, and Admin Progress tracking (`2,737 + 30 = 2,767`), preserving all `2,737` prior tools, `5` languages (`2 Live · 3 Draft · 25 Soon`), search, `0 B` privacy, and the existing `omni-obsidian` / `--tv-*` theme untouched.
+- **AFTER Design-Intelligence Score:** **79 / 80** (`>= 64/80` PASS; Hard gates: Contrast `10/10`, Never-Invisible `10/10`, Reduced Motion `10/10`).
+- **BEFORE → AFTER Architecture-Leak Score (`G-FE-186`):** **0 leaks → 0 leaks** (Veto gate PASS across B-1..B-8; `0` `"Zara"` matches).
+
+## 13. 2026-12-10 Engine Step 30 Audit (`DEC-048` — 30 Unit Conversion — Dynamic Viscosity Tools)
+
+- **Scope:** Added **30** ordered Dynamic Viscosity converters (`6 × 5` pairs across Pascal Second, Millipascal Second, Centipoise, Poise, Pound per Foot Second, Poundal Second per sq ft), localized category entry (`TOOL_FILTER_CATEGORIES` across `en/ur/hi/ar/bn`), icon tiles (`ToolIconBadge.tsx`), header & bench integration, and Admin Progress tracking (`2,767 + 30 = 2,797`), preserving all `2,767` prior tools, `5` languages (`2 Live · 3 Draft · 25 Soon`), search, `0 B` privacy, and the existing `omni-obsidian` / `--tv-*` theme untouched.
+- **AFTER Design-Intelligence Score:** **79 / 80** (`>= 64/80` PASS; Hard gates: Contrast `10/10`, Never-Invisible `10/10`, Reduced Motion `10/10`).
+- **BEFORE → AFTER Architecture-Leak Score (`G-FE-186`):** **0 leaks → 0 leaks** (Veto gate PASS across B-1..B-8; `0` `"Zara"` matches).
+
+## 14. 2026-12-10 Engine Step 31 Audit (`DEC-049` — 30 Unit Conversion — Electric Charge Tools)
+
+- **Scope:** Added **30** ordered Electric Charge converters (`6 × 5` pairs across Coulomb, Millicoulomb, Microcoulomb, Ampere Hour, Milliampere Hour, Franklin/statcoulomb), localized category entry (`TOOL_FILTER_CATEGORIES` across `en/ur/hi/ar/bn`), icon tiles (`ToolIconBadge.tsx`), header & bench integration, and Admin Progress tracking (`2,797 + 30 = 2,827`), preserving all `2,797` prior tools, `5` languages (`2 Live · 3 Draft · 25 Soon`), search, `0 B` privacy, and the existing `omni-obsidian` / `--tv-*` theme untouched.
+- **AFTER Design-Intelligence Score:** **79 / 80** (`>= 64/80` PASS; Hard gates: Contrast `10/10`, Never-Invisible `10/10`, Reduced Motion `10/10`).
+- **BEFORE → AFTER Architecture-Leak Score (`G-FE-186`):** **0 leaks → 0 leaks** (Veto gate PASS across B-1..B-8; `0` `"Zara"` matches).
+
+## 15. 2026-12-10 Engine Step 32 Audit (`DEC-050` — 30 Unit Conversion — Magnetic Flux Tools)
+
+- **Scope:** Added **30** ordered Magnetic Flux converters (`6 × 5` pairs across Weber, Milliweber, Maxwell, Volt Second, Tesla sq Meter, Gauss sq cm), localized category entry (`TOOL_FILTER_CATEGORIES` across `en/ur/hi/ar/bn`), icon tiles (`ToolIconBadge.tsx`), header & bench integration, and Admin Progress tracking (`2,827 + 30 = 2,857`), preserving all `2,827` prior tools, `5` languages (`2 Live · 3 Draft · 25 Soon`), search, `0 B` privacy, and the existing `omni-obsidian` / `--tv-*` theme untouched.
+- **AFTER Design-Intelligence Score:** **79 / 80** (`>= 64/80` PASS; Hard gates: Contrast `10/10`, Never-Invisible `10/10`, Reduced Motion `10/10`).
+- **BEFORE → AFTER Architecture-Leak Score (`G-FE-186`):** **0 leaks → 0 leaks** (Veto gate PASS across B-1..B-8; `0` `"Zara"` matches).

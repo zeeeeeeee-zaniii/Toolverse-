@@ -69,6 +69,7 @@
   --tv-font-urdu: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif;
   --tv-font-arabic: 'Noto Naskh Arabic', 'Noto Nastaliq Urdu', serif;
   --tv-font-devanagari: 'Noto Sans Devanagari', system-ui, sans-serif;
+  --tv-font-bengali: 'Noto Sans Bengali', system-ui, sans-serif;
 
   --tv-radius-control: 10px;
   --tv-radius-card: 14px;

@@ -33,7 +33,9 @@ export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
         ? 'اختصارات لوحة المفاتيح'
         : lang === 'hi'
           ? 'कीबोर्ड शॉर्टकट'
-          : 'Keyboard Shortcuts';
+          : lang === 'bn'
+            ? 'কীবোর্ড শর্টকাট'
+            : 'Keyboard Shortcuts';
 
   const closeLabel =
     lang === 'ur'
@@ -42,7 +44,9 @@ export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
         ? 'إغلاق'
         : lang === 'hi'
           ? 'बंद करें'
-          : 'Close modal';
+          : lang === 'bn'
+            ? 'বন্ধ করুন'
+            : 'Close modal';
 
   const openSearchText =
     lang === 'ur'
@@ -51,7 +55,9 @@ export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
         ? 'فتح البحث السريع'
         : lang === 'hi'
           ? 'त्वरित खोज खोलें'
-          : 'Open Command Search';
+          : lang === 'bn'
+            ? 'দ্রুত অনুসন্ধান খুলুন'
+            : 'Open Command Search';
 
   const quickFocusText =
     lang === 'ur'
@@ -60,7 +66,9 @@ export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
         ? 'التركيز على البحث'
         : lang === 'hi'
           ? 'खोज पर फ़ोकस करें'
-          : 'Quick Search Focus';
+          : lang === 'bn'
+            ? 'সার্চ বক্সে যান'
+            : 'Quick Search Focus';
 
   const helpText =
     lang === 'ur'
@@ -69,7 +77,9 @@ export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
         ? 'عرض هذه المساعدة'
         : lang === 'hi'
           ? 'यह सहायता दिखाएं'
-          : 'Show This Help';
+          : lang === 'bn'
+            ? 'এই সাহায্য দেখুন'
+            : 'Show This Help';
 
   const escHintText =
     lang === 'ur'
@@ -78,7 +88,9 @@ export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
         ? 'اضغط Esc للإغلاق في أي وقت.'
         : lang === 'hi'
           ? 'किसी भी समय बंद करने के लिए Esc दबाएं।'
-          : 'Press Esc to close at any time.';
+          : lang === 'bn'
+            ? 'যেকোনো সময় বন্ধ করতে Esc চাপুন।'
+            : 'Press Esc to close at any time.';
 
   return (
     <div

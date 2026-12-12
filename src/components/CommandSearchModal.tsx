@@ -39,7 +39,15 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
   const t = UI_COPY[lang];
   const rtl = isRtlLang(lang);
   const fmt = new Intl.NumberFormat(
-    lang === 'ur' ? 'ur-PK' : lang === 'hi' ? 'hi-IN' : lang === 'ar' ? 'ar' : 'en-US',
+    lang === 'ur'
+      ? 'ur-PK'
+      : lang === 'hi'
+        ? 'hi-IN'
+        : lang === 'ar'
+          ? 'ar'
+          : lang === 'bn'
+            ? 'bn-BD'
+            : 'en-US',
   );
 
   useEffect(() => {
@@ -160,7 +168,9 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
                       ? `${fmt.format(matches.length)} में से शीर्ष ${fmt.format(24)} परिणाम`
                       : lang === 'ar'
                         ? `عرض أفضل ${fmt.format(24)} من أصل ${fmt.format(matches.length)} نتيجة`
-                        : `Showing top 24 of ${matches.length} matches — type more to narrow`}
+                        : lang === 'bn'
+                          ? `${fmt.format(matches.length)}টির মধ্যে শীর্ষ ${fmt.format(24)}টি ফলাফল দেখানো হচ্ছে`
+                          : `Showing top 24 of ${matches.length} matches — type more to narrow`}
                 </p>
               )}
               {matches.slice(0, 24).map((tool) => {

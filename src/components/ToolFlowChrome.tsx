@@ -45,7 +45,9 @@ export const ToolBreadcrumbBar: React.FC<ToolBreadcrumbBarProps> = ({
               ? 'ब्रेडक्रंब नेविगेशन'
               : lang === 'ar'
                 ? 'مسار التنقل'
-                : 'Breadcrumb'
+                : lang === 'bn'
+                  ? 'ব্রেডক্রাম্ব নেভিগেশন'
+                  : 'Breadcrumb'
         }
         className="max-w-7xl mx-auto px-4 sm:px-6 min-h-[44px] py-2 flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs font-medium"
       >
@@ -66,7 +68,9 @@ export const ToolBreadcrumbBar: React.FC<ToolBreadcrumbBarProps> = ({
                 ? 'होम'
                 : lang === 'ar'
                   ? 'الرئيسية'
-                  : 'Home'}
+                  : lang === 'bn'
+                    ? 'হোম'
+                    : 'Home'}
           </span>
         </a>
 
@@ -146,7 +150,9 @@ export const ToolRelatedStrip: React.FC<ToolRelatedStripProps> = ({
             ? 'संबंधित टूल'
             : lang === 'ar'
               ? 'أدوات ذات صلة'
-              : 'Related tools'
+              : lang === 'bn'
+                ? 'সম্পর্কিত টুল'
+                : 'Related tools'
       }
       className="max-w-7xl mx-auto px-4 sm:px-6 pb-16 pt-4 space-y-6"
     >
@@ -162,7 +168,9 @@ export const ToolRelatedStrip: React.FC<ToolRelatedStripProps> = ({
                 ? `${categoryLabel} में संबंधित टूल`
                 : lang === 'ar'
                   ? `أدوات ذات صلة في ${categoryLabel}`
-                  : `Related in ${categoryLabel}`}
+                  : lang === 'bn'
+                    ? `${categoryLabel}-এ সম্পর্কিত টুল`
+                    : `Related in ${categoryLabel}`}
           </h2>
           <p className="text-xs sm:text-sm m-0" style={{ color: 'var(--tv-ink-muted)' }}>
             {lang === 'ur'
@@ -171,7 +179,9 @@ export const ToolRelatedStrip: React.FC<ToolRelatedStripProps> = ({
                 ? 'तुरंत किसी अन्य स्थानीय टूल पर जाएँ या इस श्रेणी पर लौटें।'
                 : lang === 'ar'
                   ? 'انتقل مباشرة إلى أداة محلية أخرى أو عُد إلى هذا القسم.'
-                  : 'Jump straight to another local utility or return to this category.'}
+                  : lang === 'bn'
+                    ? 'সরাসরি অন্য কোনো স্থানীয় টুলে যান অথবা এই বিভাগে ফিরুন।'
+                    : 'Jump straight to another local utility or return to this category.'}
           </p>
         </div>
 
@@ -194,7 +204,9 @@ export const ToolRelatedStrip: React.FC<ToolRelatedStripProps> = ({
                   ? `सभी ${categoryLabel}`
                   : lang === 'ar'
                     ? `كل ${categoryLabel}`
-                    : `All ${categoryLabel}`}
+                    : lang === 'bn'
+                      ? `সব ${categoryLabel}`
+                      : `All ${categoryLabel}`}
             </span>
           </button>
           <button
@@ -214,7 +226,9 @@ export const ToolRelatedStrip: React.FC<ToolRelatedStripProps> = ({
                   ? 'होमपेज'
                   : lang === 'ar'
                     ? 'الصفحة الرئيسية'
-                    : 'Homepage'}
+                    : lang === 'bn'
+                      ? 'হোমপেজ'
+                      : 'Homepage'}
             </span>
           </button>
         </div>

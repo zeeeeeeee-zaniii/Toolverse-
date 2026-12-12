@@ -54,6 +54,7 @@ const DEFAULT_PREVIEW: Record<Lang, string> = {
   ur: 'براؤزر میں فوری گنتی، صفر اپلوڈ۔',
   hi: 'आपके ब्राउज़र में तुरंत गिनती, शून्य अपलोड।',
   ar: 'عدّ فوري داخل متصفحك، دون رفع أي بيانات.',
+  bn: 'আপনার ব্রাউজারেই তাৎক্ষণিক গণনা, কোনো আপলোড নেই।',
 };
 
 const FEATURED_STRONG_IDS = [
@@ -123,7 +124,15 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
   const fmt = useMemo(
     () =>
       new Intl.NumberFormat(
-        lang === 'ur' ? 'ur-PK' : lang === 'hi' ? 'hi-IN' : lang === 'ar' ? 'ar' : 'en-US',
+        lang === 'ur'
+          ? 'ur-PK'
+          : lang === 'hi'
+            ? 'hi-IN'
+            : lang === 'ar'
+              ? 'ar'
+              : lang === 'bn'
+                ? 'bn-BD'
+                : 'en-US',
       ),
     [lang],
   );
@@ -259,6 +268,12 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
       'unit-conversion-force': [],
       'unit-conversion-density': [],
       'unit-conversion-flow-rate': [],
+      'unit-conversion-screen-size': [],
+      'unit-conversion-acceleration': [],
+      'unit-conversion-capacitance': [],
+      'unit-conversion-dynamic-viscosity': [],
+      'unit-conversion-electric-charge': [],
+      'unit-conversion-magnetic-flux': [],
     };
     for (const item of liveTools) {
       grouped[getToolFilterGroup(item)].push(item);
@@ -559,7 +574,9 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                       ? 'प्रमुख उपयोगी टूल'
                       : lang === 'ar'
                         ? 'أدوات رئيسية مميزة'
-                        : 'Featured Strong Tools'}
+                        : lang === 'bn'
+                          ? 'নির্বাচিত প্রধান টুল'
+                          : 'Featured Strong Tools'}
                 </span>
                 <span className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>
                   {lang === 'ur'
@@ -568,7 +585,9 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                       ? 'एक क्लिक में तैयार 6 प्रमुख टूल'
                       : lang === 'ar'
                         ? '6 أدوات أساسية جاهزة بنقرة واحدة'
-                        : '6 flagship utilities ready in one click'}
+                        : lang === 'bn'
+                          ? 'এক ক্লিকে ব্যবহারের জন্য ৬টি প্রধান টুল'
+                          : '6 flagship utilities ready in one click'}
                 </span>
               </div>
 
@@ -717,7 +736,9 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                     ? `सभी ${fmt.format(TOOL_FILTER_CATEGORIES.length)} श्रेणियाँ देखें`
                     : lang === 'ar'
                       ? `عرض جميع الأقسام (${fmt.format(TOOL_FILTER_CATEGORIES.length)})`
-                      : `Show all ${fmt.format(TOOL_FILTER_CATEGORIES.length)} categories`}
+                      : lang === 'bn'
+                        ? `সব ${fmt.format(TOOL_FILTER_CATEGORIES.length)}টি বিভাগ দেখুন`
+                        : `Show all ${fmt.format(TOOL_FILTER_CATEGORIES.length)} categories`}
               </button>
             </div>
           )}
@@ -755,7 +776,9 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                             ? 'स्थानीय ब्राउज़र टूल'
                             : lang === 'ar'
                               ? 'أدوات متصفح محلية'
-                              : 'local browser tools'}
+                              : lang === 'bn'
+                                ? 'স্থানীয় ব্রাউজার টুল'
+                                : 'local browser tools'}
                       </p>
                     </div>
                   </div>
@@ -783,14 +806,18 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                             ? 'कम दिखाएँ'
                             : lang === 'ar'
                               ? 'عرض أقل'
-                              : 'Show fewer'
+                              : lang === 'bn'
+                                ? 'সংক্ষিপ্ত করুন'
+                                : 'Show fewer'
                         : lang === 'ur'
                           ? `تمام ${fmt.format(catTools.length)} دیکھیں`
                           : lang === 'hi'
                             ? `सभी ${fmt.format(catTools.length)} देखें`
                             : lang === 'ar'
                               ? `عرض الكل (${fmt.format(catTools.length)})`
-                              : `View all ${fmt.format(catTools.length)}`}
+                              : lang === 'bn'
+                                ? `সব ${fmt.format(catTools.length)}টি দেখুন`
+                                : `View all ${fmt.format(catTools.length)}`}
                     </button>
                   )}
                 </div>
@@ -994,7 +1021,9 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                           ? 'अपलोड'
                           : lang === 'ar'
                             ? 'مرفوع'
-                            : 'Uploaded'}
+                            : lang === 'bn'
+                              ? 'আপলোড'
+                              : 'Uploaded'}
                     </div>
                   </div>
                 </div>

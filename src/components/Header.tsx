@@ -131,6 +131,36 @@ const POPULAR_TOOLS_BY_GROUP: Record<ToolFilterGroup, string[]> = {
     'liters-per-second-to-liters-per-minute-converter',
     'gallons-per-minute-to-liters-per-minute-converter',
   ],
+  'unit-conversion-screen-size': [
+    'inches-screen-size-to-pixels-screen-size-converter',
+    'pixels-screen-size-to-rem-screen-size-converter',
+    'points-screen-size-to-picas-screen-size-converter',
+  ],
+  'unit-conversion-acceleration': [
+    'g-force-to-meters-per-second-squared-converter',
+    'gal-to-meters-per-second-squared-converter',
+    'kilometers-per-hour-per-second-to-meters-per-second-squared-converter',
+  ],
+  'unit-conversion-capacitance': [
+    'farad-to-microfarad-converter',
+    'microfarad-to-picofarad-converter',
+    'abfarad-to-farad-converter',
+  ],
+  'unit-conversion-dynamic-viscosity': [
+    'pascal-second-to-centipoise-converter',
+    'centipoise-to-pascal-second-converter',
+    'pascal-second-to-poise-converter',
+  ],
+  'unit-conversion-electric-charge': [
+    'ampere-hour-to-coulomb-converter',
+    'coulomb-to-millicoulomb-converter',
+    'milliampere-hour-to-coulomb-converter',
+  ],
+  'unit-conversion-magnetic-flux': [
+    'weber-to-maxwell-converter',
+    'weber-to-milliweber-converter',
+    'maxwell-to-weber-converter',
+  ],
 };
 
 export const Header: React.FC<HeaderProps> = ({
@@ -161,7 +191,15 @@ export const Header: React.FC<HeaderProps> = ({
   const fmt = useMemo(
     () =>
       new Intl.NumberFormat(
-        lang === 'ur' ? 'ur-PK' : lang === 'hi' ? 'hi-IN' : lang === 'ar' ? 'ar' : 'en-US',
+        lang === 'ur'
+          ? 'ur-PK'
+          : lang === 'hi'
+            ? 'hi-IN'
+            : lang === 'ar'
+              ? 'ar'
+              : lang === 'bn'
+                ? 'bn-BD'
+                : 'en-US',
       ),
     [lang],
   );
@@ -381,7 +419,9 @@ export const Header: React.FC<HeaderProps> = ({
                         ? 'श्रेणी के अनुसार लोकप्रिय टूल'
                         : lang === 'ar'
                           ? 'الأدوات الشائعة حسب القسم'
-                          : 'Popular Tools by Category'}
+                          : lang === 'bn'
+                            ? 'বিভাগ অনুযায়ী জনপ্রিয় টুল'
+                            : 'Popular Tools by Category'}
                   </span>
                   <span className="tv-mono text-xs" style={{ color: 'var(--tv-sage-ink)' }}>
                     {lang === 'ur'
@@ -390,7 +430,9 @@ export const Header: React.FC<HeaderProps> = ({
                         ? '0 बाइट अपलोड · हमेशा मुफ़्त'
                         : lang === 'ar'
                           ? '0 بايت مرفوع · مجاني للأبد'
-                          : '0 B Uploaded · Always Free'}
+                          : lang === 'bn'
+                            ? '0 B আপলোড · চিরকাল ফ্রি'
+                            : '0 B Uploaded · Always Free'}
                   </span>
                 </div>
 
@@ -444,7 +486,9 @@ export const Header: React.FC<HeaderProps> = ({
                                   ? `सभी ${fmt.format(totalCount)} देखें`
                                   : lang === 'ar'
                                     ? `عرض الكل (${fmt.format(totalCount)})`
-                                    : `View all`}
+                                    : lang === 'bn'
+                                      ? `সব ${fmt.format(totalCount)}টি দেখুন`
+                                      : `View all`}
                             </span>
                             <ArrowRight
                               className={`w-3 h-3 shrink-0 ${rtl ? 'rotate-180' : ''}`}
@@ -586,7 +630,9 @@ export const Header: React.FC<HeaderProps> = ({
                           ? 'श्रेणी देखें'
                           : lang === 'ar'
                             ? 'عرض القسم'
-                            : 'View category'}
+                            : lang === 'bn'
+                              ? 'বিভাগ দেখুন'
+                              : 'View category'}
                     </button>
                   </div>
 
@@ -608,12 +654,16 @@ export const Header: React.FC<HeaderProps> = ({
                               ? `${loc(activeCategoryMeta.label, lang)} में खोजें...`
                               : lang === 'ar'
                                 ? `ابحث في ${loc(activeCategoryMeta.label, lang)}...`
-                                : `Filter ${loc(activeCategoryMeta.label, lang).toLowerCase()}...`
+                                : lang === 'bn'
+                                  ? `${loc(activeCategoryMeta.label, lang)}-এ খুঁজুন...`
+                                  : `Filter ${loc(activeCategoryMeta.label, lang).toLowerCase()}...`
                         }
                         aria-label={
                           lang === 'ur'
                             ? `${loc(activeCategoryMeta.label, lang)} میں تلاش کریں`
-                            : `Filter ${loc(activeCategoryMeta.label, lang)}`
+                            : lang === 'bn'
+                              ? `${loc(activeCategoryMeta.label, lang)}-এ খুঁজুন`
+                              : `Filter ${loc(activeCategoryMeta.label, lang)}`
                         }
                         className="tv-control w-full min-h-[36px] ps-8 pe-3 border text-xs bg-transparent"
                         style={{
@@ -672,7 +722,9 @@ export const Header: React.FC<HeaderProps> = ({
                             ? 'इस श्रेणी में कोई टूल नहीं मिला।'
                             : lang === 'ar'
                               ? 'لم يتم العثور على أدوات مطابقة في هذا القسم.'
-                              : 'No tools matched that filter.'}
+                              : lang === 'bn'
+                                ? 'এই বিভাগে কোনো মিল পাওয়া যায়নি।'
+                                : 'No tools matched that filter.'}
                       </p>
                     )}
                   </div>
@@ -736,8 +788,20 @@ export const Header: React.FC<HeaderProps> = ({
               closeAllMenus();
               onOpenShortcuts();
             }}
-            aria-label={lang === 'ur' ? 'کی بورڈ شارٹ کٹس' : 'Keyboard Shortcuts'}
-            title={lang === 'ur' ? 'کی بورڈ شارٹ کٹس (?)' : 'Keyboard Shortcuts (?)'}
+            aria-label={
+              lang === 'ur'
+                ? 'کی بورڈ شارٹ کٹس'
+                : lang === 'bn'
+                  ? 'কীবোর্ড শর্টকাট'
+                  : 'Keyboard Shortcuts'
+            }
+            title={
+              lang === 'ur'
+                ? 'کی بورڈ شارٹ کٹس (?)'
+                : lang === 'bn'
+                  ? 'কীবোর্ড শর্টকাট (?)'
+                  : 'Keyboard Shortcuts (?)'
+            }
             className="tv-control tv-shortcut-chip inline-flex items-center justify-center min-h-[40px] w-10 min-w-[40px] border text-xs font-bold"
             style={{
               backgroundColor: 'var(--tv-espresso-card)',
@@ -958,7 +1022,9 @@ export const Header: React.FC<HeaderProps> = ({
                   ? 'लोकप्रिय टूल'
                   : lang === 'ar'
                     ? 'الأدوات الشائعة'
-                    : 'Popular Tools'}
+                    : lang === 'bn'
+                      ? 'জনপ্রিয় টুল'
+                      : 'Popular Tools'}
             </div>
             <div className="grid grid-cols-2 gap-1.5">
               {['pdf-merger', 'image-compressor', 'json-formatter', 'calculator'].map((id) => {
@@ -1009,7 +1075,9 @@ export const Header: React.FC<HeaderProps> = ({
                     ? 'श्रेणी देखें'
                     : lang === 'ar'
                       ? 'عرض القسم'
-                      : 'View category'}
+                      : lang === 'bn'
+                        ? 'বিভাগ দেখুন'
+                        : 'View category'}
               </button>
             </div>
 
@@ -1055,7 +1123,9 @@ export const Header: React.FC<HeaderProps> = ({
                         ? `${loc(activeCategoryMeta.label, lang)} में खोजें...`
                         : lang === 'ar'
                           ? `ابحث في ${loc(activeCategoryMeta.label, lang)}...`
-                          : `Filter ${loc(activeCategoryMeta.label, lang).toLowerCase()}...`
+                          : lang === 'bn'
+                            ? `${loc(activeCategoryMeta.label, lang)}-এ খুঁজুন...`
+                            : `Filter ${loc(activeCategoryMeta.label, lang).toLowerCase()}...`
                   }
                   className="tv-control w-full min-h-[38px] ps-8 pe-3 border text-xs bg-transparent"
                   style={{

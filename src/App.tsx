@@ -93,9 +93,10 @@ function parseLocaleRouteFromLocation(): { lang: Lang; view: PageView; needsNorm
     if (clean === '/ur') return { lang: 'ur', view: 'home', needsNormalize: !pathname.endsWith('/') };
     if (clean === '/hi') return { lang: 'hi', view: 'home', needsNormalize: !pathname.endsWith('/') };
     if (clean === '/ar') return { lang: 'ar', view: 'home', needsNormalize: !pathname.endsWith('/') };
+    if (clean === '/bn') return { lang: 'bn', view: 'home', needsNormalize: !pathname.endsWith('/') };
 
     // Match locale-prefixed engine routes: /<locale>/<category>/<tool-slug>/
-    const engineMatch = /^\/(en|ur|hi|ar)\/([a-z0-9-]+)\/([a-z0-9-]+)$/.exec(clean);
+    const engineMatch = /^\/(en|ur|hi|ar|bn)\/([a-z0-9-]+)\/([a-z0-9-]+)$/.exec(clean);
     if (engineMatch) {
       const matchedTool = getEngineToolByRoute(engineMatch[2], engineMatch[3]);
       if (matchedTool) {
@@ -112,13 +113,14 @@ function parseLocaleRouteFromLocation(): { lang: Lang; view: PageView; needsNorm
       if (clean === `/ur/${viewName}`) return { lang: 'ur', view: viewName, needsNormalize: !pathname.endsWith('/') };
       if (clean === `/hi/${viewName}`) return { lang: 'hi', view: viewName, needsNormalize: !pathname.endsWith('/') };
       if (clean === `/ar/${viewName}`) return { lang: 'ar', view: viewName, needsNormalize: !pathname.endsWith('/') };
+      if (clean === `/bn/${viewName}`) return { lang: 'bn', view: viewName, needsNormalize: !pathname.endsWith('/') };
     }
 
     const saved = window.localStorage.getItem(STORAGE_KEYS.lang);
     const resolvedLang: Lang =
-      qLang === 'en' || qLang === 'ur' || qLang === 'hi' || qLang === 'ar'
+      qLang === 'en' || qLang === 'ur' || qLang === 'hi' || qLang === 'ar' || qLang === 'bn'
         ? qLang
-        : saved === 'ur' || saved === 'hi' || saved === 'ar' || saved === 'en'
+        : saved === 'ur' || saved === 'hi' || saved === 'ar' || saved === 'bn' || saved === 'en'
           ? (saved as Lang)
           : 'en';
 
@@ -396,7 +398,10 @@ export default function App() {
         return m;
       },
       (el) => {
-        el.setAttribute('content', lang === 'ar' || lang === 'hi' ? 'noindex, nofollow' : 'index, follow');
+        el.setAttribute(
+          'content',
+          lang === 'ar' || lang === 'hi' || lang === 'bn' ? 'noindex, nofollow' : 'index, follow',
+        );
       }
     );
 
@@ -703,7 +708,7 @@ export default function App() {
             onSelectCategory={handleSelectCategory}
           />
         )}
-        {(lang === 'ar' || lang === 'hi') && (
+        {(lang === 'ar' || lang === 'hi' || lang === 'bn') && (
           <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-4 space-y-2">
             <div
               className="tv-control px-4 py-2.5 border text-xs flex flex-wrap items-center justify-between gap-3"

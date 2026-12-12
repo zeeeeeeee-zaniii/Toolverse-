@@ -67,7 +67,15 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
   const fmt = useMemo(
     () =>
       new Intl.NumberFormat(
-        lang === 'ur' ? 'ur-PK' : lang === 'hi' ? 'hi-IN' : lang === 'ar' ? 'ar' : 'en-US',
+        lang === 'ur'
+          ? 'ur-PK'
+          : lang === 'hi'
+            ? 'hi-IN'
+            : lang === 'ar'
+              ? 'ar'
+              : lang === 'bn'
+                ? 'bn-BD'
+                : 'en-US',
       ),
     [lang],
   );
@@ -92,7 +100,9 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
             ? 'फ़ाइल 10 MB से बड़ी है। कृपया छोटी टेक्स्ट फ़ाइल चुनें।'
             : lang === 'ar'
               ? 'يتجاوز حجم الملف 10 ميغابايت. يرجى اختيار ملف نصي أصغر.'
-              : 'File exceeds 10 MB. Please select a smaller text file.'
+              : lang === 'bn'
+                ? 'ফাইলটির আকার ১০ MB-এর বেশি। অনুগ্রহ করে ছোট টেক্সট ফাইল বেছে নিন।'
+                : 'File exceeds 10 MB. Please select a smaller text file.'
       );
       return;
     }
@@ -113,7 +123,9 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
             ? 'फ़ाइल स्थानीय रूप से पढ़ी नहीं जा सकी। कृपया .txt या .md फ़ाइल चुनें।'
             : lang === 'ar'
               ? 'تعذر قراءة هذا الملف محلياً. يرجى اختيار ملف .txt أو .md نصي.'
-              : 'Could not read that file locally. Please choose a plain .txt or .md file.'
+              : lang === 'bn'
+                ? 'ফাইলটি স্থানীয়ভাবে পড়া যায়নি। অনুগ্রহ করে একটি .txt বা .md ফাইল নির্বাচন করুন।'
+                : 'Could not read that file locally. Please choose a plain .txt or .md file.'
       );
     };
     reader.readAsText(file);
@@ -187,7 +199,11 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
       <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-12 pb-16 space-y-6">
         <div className="tv-stage p-6 sm:p-8 space-y-4">
           <p className="tv-smallcaps text-xs" style={{ color: 'var(--tv-gold-ink)' }}>
-            {lang === 'ur' ? 'ادارتی جائزہ' : 'Editorial review'}
+            {lang === 'ur'
+              ? 'ادارتی جائزہ'
+              : lang === 'bn'
+                ? 'সম্পাদকীয় পর্যালোচনা'
+                : 'Editorial review'}
           </p>
           <h1 className="tv-display text-3xl sm:text-4xl" style={{ color: 'var(--tv-heading-ink)' }}>
             {toolTitle}
@@ -195,7 +211,9 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
           <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
             {lang === 'ur'
               ? 'یہ آلہ اس وقت مرکزی بینچ پر عارضی طور پر بند ہے اور دوبارہ اشاعت سے قبل جانچ کے مرحلے میں ہے۔'
-              : 'This instrument is temporarily paused from the public bench while an editorial update is under review.'}
+              : lang === 'bn'
+                ? 'সম্পাদকীয় পর্যালোচনার জন্য এই টুলটি সাময়িকভাবে মূল পাতা থেকে বিরত রাখা হয়েছে।'
+                : 'This instrument is temporarily paused from the public bench while an editorial update is under review.'}
           </p>
           <div className="pt-2">
             <button
@@ -292,7 +310,9 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
                     ? 'लॉगिन की आवश्यकता नहीं'
                     : lang === 'ar'
                       ? 'بدون تسجيل دخول'
-                      : 'No login'}
+                      : lang === 'bn'
+                        ? 'লগইন নেই'
+                        : 'No login'}
               </span>
               {tool.formats && tool.formats.length > 0 && (
                 <>
@@ -343,7 +363,7 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
               </button>
               <button
                 type="button"
-                onClick={() => handleLoadSample(lang === 'hi' || lang === 'ar' ? lang : 'ur')}
+                onClick={() => handleLoadSample(lang === 'hi' || lang === 'ar' || lang === 'bn' ? lang : 'ur')}
                 className="tv-control min-h-[44px] px-3 border text-xs font-medium"
                 style={{
                   backgroundColor: 'var(--tv-surface-lift)',

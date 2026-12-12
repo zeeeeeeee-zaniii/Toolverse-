@@ -714,6 +714,9 @@ ${xmlEntries}
       res.status(404).json({ error: 'Requested resource could not be found.' });
       return;
     }
+    if (/^\/(?:ar|hi|bn)(?:\/|$)/.test(req.path)) {
+      res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    }
     try {
       const publicHtmlPath = isProduction
         ? path.resolve(__dirname, 'dist/index.html')

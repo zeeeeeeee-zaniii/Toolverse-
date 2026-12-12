@@ -89,7 +89,9 @@ export const TrustGauge: React.FC<TrustGaugeProps> = ({
         ? '0 بايت مرفوع'
         : lang === 'hi'
           ? '0 बाइट अपलोड'
-          : '0 B Uploaded';
+          : lang === 'bn'
+            ? '0 বাইট আপলোড'
+            : '0 B Uploaded';
   const labelTail =
     lang === 'ur'
       ? isOnline
@@ -103,9 +105,13 @@ export const TrustGauge: React.FC<TrustGaugeProps> = ({
           ? isOnline
             ? 'ऑफ़लाइन तैयार'
             : 'ऑफ़लाइन मोड सक्रिय'
-          : isOnline
-            ? 'Offline Ready'
-            : 'Offline Mode Active';
+          : lang === 'bn'
+            ? isOnline
+              ? 'অফলাইনে প্রস্তুত'
+              : 'অফলাইন মোড চালু'
+            : isOnline
+              ? 'Offline Ready'
+              : 'Offline Mode Active';
   const labelText = `${labelLead} · ${labelTail}`;
 
   const subLead =
@@ -121,9 +127,13 @@ export const TrustGauge: React.FC<TrustGaugeProps> = ({
           ? statusNote === 'calibrating'
             ? 'जाँच जारी'
             : 'केवल ब्राउज़र मेमोरी'
-          : statusNote === 'calibrating'
-            ? 'CHECKING'
-            : 'BROWSER MEMORY ONLY';
+          : lang === 'bn'
+            ? statusNote === 'calibrating'
+              ? 'যাচাই চলছে'
+              : 'শুধু ব্রাউজার মেমোরি'
+            : statusNote === 'calibrating'
+              ? 'CHECKING'
+              : 'BROWSER MEMORY ONLY';
   const subTail =
     lang === 'ur'
       ? statusNote === 'calibrating'
@@ -137,9 +147,13 @@ export const TrustGauge: React.FC<TrustGaugeProps> = ({
           ? statusNote === 'calibrating'
             ? '0 B पर स्थिर'
             : 'कोई अपलोड नहीं'
-          : statusNote === 'calibrating'
-            ? 'SETTLING ON 0 B'
-            : 'NO UPLOAD';
+          : lang === 'bn'
+            ? statusNote === 'calibrating'
+              ? '0 B-তে স্থির'
+              : 'আপলোড নেই'
+            : statusNote === 'calibrating'
+              ? 'SETTLING ON 0 B'
+              : 'NO UPLOAD';
   const subText = `${subLead} · ${subTail}`;
 
   const flickHint =
@@ -149,7 +163,9 @@ export const TrustGauge: React.FC<TrustGaugeProps> = ({
         ? 'اضغط لفحص المؤشر'
         : lang === 'hi'
           ? 'सुई जांचने के लिए टैप करें'
-          : 'Tap gauge to test needle';
+          : lang === 'bn'
+            ? 'সূচক পরীক্ষা করতে ট্যাপ করুন'
+            : 'Tap gauge to test needle';
 
   if (compact) {
     return (
@@ -343,7 +359,9 @@ export const TrustGauge: React.FC<TrustGaugeProps> = ({
               ? 'تُنفَّذ جميع فحوصات النص وقراءات الملفات المحلية داخل متصفحك فقط.'
               : lang === 'hi'
                 ? 'सभी टेक्स्ट जाँच और स्थानीय फ़ाइल रीड केवल आपके ब्राउज़र के भीतर चलते हैं।'
-                : 'All text checks and local file reads execute strictly inside your browser.'}
+                : lang === 'bn'
+                  ? 'সব লেখা পরীক্ষা ও স্থানীয় ফাইল পড়া শুধু আপনার ব্রাউজারের ভেতরেই চলে।'
+                  : 'All text checks and local file reads execute strictly inside your browser.'}
         </p>
         <div className="pt-0.5">
           <span

@@ -1,4 +1,4 @@
-export type Lang = 'en' | 'ur' | 'hi' | 'ar';
+export type Lang = 'en' | 'ur' | 'hi' | 'ar' | 'bn';
 export type LocalizedText = Record<'en' | 'ur', string> & Partial<Record<Lang, string>>;
 
 export function isRtlLang(lang: Lang): boolean {
@@ -43,7 +43,13 @@ export type ToolFilterGroup =
   | 'unit-conversion-temperature'
   | 'unit-conversion-force'
   | 'unit-conversion-density'
-  | 'unit-conversion-flow-rate';
+  | 'unit-conversion-flow-rate'
+  | 'unit-conversion-screen-size'
+  | 'unit-conversion-acceleration'
+  | 'unit-conversion-capacitance'
+  | 'unit-conversion-dynamic-viscosity'
+  | 'unit-conversion-electric-charge'
+  | 'unit-conversion-magnetic-flux';
 export type CorePageView =
   | 'home'
   | 'word-counter'
@@ -75,23 +81,25 @@ export interface ThemeOption {
 export const THEME_OPTIONS: ThemeOption[] = [
   {
     id: 'slate-blue',
-    name: { en: 'Slate Blue', ur: 'سلیٹ بلیو', hi: 'स्लेट ब्लू', ar: 'أزرق أردوازي' },
+    name: { en: 'Slate Blue', ur: 'سلیٹ بلیو', hi: 'स्लेट ब्लू', ar: 'أزرق أردوازي', bn: 'স্লেট ব্লু' },
     description: {
       en: 'Cool mist, steel blue & midnight navy',
       ur: 'ہلکی برفانی سطح، اسٹیل بلیو اور گہرا نیوی',
       hi: 'हल्का कोहरा, स्टील ब्लू और गहरा नेवी',
       ar: 'ضباب بارد وأزرق فولاذي وكحلي داكن',
+      bn: 'শীতল কুয়াশা, স্টিল ব্লু ও গভীর নেভি',
     },
     swatches: ['#101722', '#26364C', '#4D6680', '#829AB0', '#B8C6D2', '#F0F2F3'],
   },
   {
     id: 'forest-emerald',
-    name: { en: 'Forest Emerald', ur: 'فاریسٹ ایمرلڈ', hi: 'फ़ॉरेस्ट एमराल्ड', ar: 'زمرد الغابة' },
+    name: { en: 'Forest Emerald', ur: 'فاریسٹ ایمرلڈ', hi: 'फ़ॉरेस्ट एमराल्ड', ar: 'زمرد الغابة', bn: 'ফরেস্ট এমারেল্ড' },
     description: {
       en: 'Warm cream, botanical sage & deep pine',
       ur: 'نرم کریم، قدرتی سبز اور گہرا زمرد',
       hi: 'गर्म क्रीम, वनस्पति सेज और गहरा पाइन',
       ar: 'كريم دافئ وأخضر نباتي وصنوبر عميق',
+      bn: 'উষ্ণ ক্রিম, বোটানিক্যাল সেজ ও গভীর পাইন',
     },
     swatches: ['#071B18', '#123C35', '#286451', '#638B72', '#B8C8A7', '#F4EAD8'],
   },
@@ -106,312 +114,409 @@ export interface CategoryFilterMeta {
 export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
   {
     id: 'text',
-    label: { en: 'Text & Writing', ur: 'تحریر اور متن', hi: 'टेक्स्ट और लेखन', ar: 'النصوص والكتابة' },
+    label: { en: 'Text & Writing', ur: 'تحریر اور متن', hi: 'टेक्स्ट और लेखन', ar: 'النصوص والكتابة', bn: 'লেখালেখি ও টেক্সট' },
     shortDesc: {
       en: 'Count words, switch letter case, clean whitespace, and compare drafts',
       ur: 'الفاظ گنیں، حروف بدلیں، اضافی فاصلے صاف کریں اور موازنہ کریں',
       hi: 'शब्द गिनें, अक्षर केस बदलें, अतिरिक्त स्पेस हटाएँ और तुलना करें',
       ar: 'احسب الكلمات، بدّل حالة الأحرف، نظّف المسافات وقارن المسودات',
+      bn: 'শব্দ গুনুন, অক্ষরের কেস বদলান, বাড়তি ফাঁকা জায়গা সরান এবং খসড়া তুলনা করুন',
     },
   },
   {
     id: 'image',
-    label: { en: 'Image', ur: 'تصاویر', hi: 'इमेज', ar: 'الصور' },
+    label: { en: 'Image', ur: 'تصاویر', hi: 'इमेज', ar: 'الصور', bn: 'ছবি' },
     shortDesc: {
       en: 'Compress, resize, and convert photos directly inside your browser',
       ur: 'تصاویر کا حجم کم کریں، سائز بدلیں اور فارمیٹ تبدیل کریں',
       hi: 'सीधे अपने ब्राउज़र में फ़ोटो कंप्रेस, रीसाइज़ और कन्वर्ट करें',
       ar: 'اضغط الصور وغيّر أبعادها وصيغها مباشرة داخل متصفحك',
+      bn: 'সরাসরি আপনার ব্রাউজারেই ছবি কম্প্রেস, রিসাইজ এবং রূপান্তর করুন',
     },
   },
   {
     id: 'pdf',
-    label: { en: 'PDF', ur: 'پی ڈی ایف', hi: 'PDF', ar: 'PDF' },
+    label: { en: 'PDF', ur: 'پی ڈی ایف', hi: 'PDF', ar: 'PDF', bn: 'PDF' },
     shortDesc: {
       en: 'Merge, split, extract pages, and build PDFs locally without uploads',
       ur: 'پی ڈی ایف جوڑیں، صفحات الگ کریں اور تصاویر سے دستاویز بنائیں',
       hi: 'बिना अपलोड किए स्थानीय रूप से PDF मर्ज, स्प्लिट और तैयार करें',
       ar: 'ادمج ملفات PDF وقسّمها واستخرج الصفحات محلياً بدون رفع',
+      bn: 'আপলোড ছাড়াই স্থানীয়ভাবে PDF জোড়া লাগান, ভাগ করুন এবং তৈরি করুন',
     },
   },
   {
     id: 'developer',
-    label: { en: 'Developer', ur: 'ڈویلپر', hi: 'डेवलपर', ar: 'المطورون' },
+    label: { en: 'Developer', ur: 'ڈویلپر', hi: 'डेवलपर', ar: 'المطورون', bn: 'ডেভেলপার' },
     shortDesc: {
       en: 'Format JSON, encode Base64, and generate UUID v4 keys offline',
       ur: 'جے سون درست کریں، بیس 64 انکوڈ کریں اور UUID بنائیں',
       hi: 'JSON फ़ॉर्मेट करें, Base64 एन्कोड करें और ऑफ़लाइन UUID v4 बनाएँ',
       ar: 'نسّق JSON ورمّز Base64 وأنشئ معرفات UUID v4 بدون إنترنت',
+      bn: 'JSON ফরম্যাট করুন, Base64 এনকোড করুন এবং অফলাইনে UUID v4 তৈরি করুন',
     },
   },
   {
     id: 'everyday',
-    label: { en: 'Everyday', ur: 'روزمرہ', hi: 'रोज़मर्रा', ar: 'يومية' },
+    label: { en: 'Everyday', ur: 'روزمرہ', hi: 'रोज़मर्रा', ar: 'يومية', bn: 'দৈনন্দিন' },
     shortDesc: {
       en: 'Standard & percentage calculator, date math, and unit conversions',
       ur: 'کیلکولیٹر، تاریخوں کا فرق اور پیمائش کی اکائیاں تبدیل کریں',
       hi: 'सामान्य व प्रतिशत कैलकुलेटर, तारीख़ गणना और यूनिट कन्वर्टर',
       ar: 'آلة حاسبة ونسبة مئوية وحساب التواريخ وتحويل الوحدات',
+      bn: 'সাধারণ ও শতকরা ক্যালকুলেটর, তারিখের হিসাব এবং একক রূপান্তর',
     },
   },
   {
     id: 'length',
-    label: { en: 'Length', ur: 'لمبائی', hi: 'लंबाई', ar: 'الطول' },
+    label: { en: 'Length', ur: 'لمبائی', hi: 'लंबाई', ar: 'الطول', bn: 'দৈর্ঘ্য' },
     shortDesc: {
       en: 'All 132 exact metric, imperial, nautical, and astronomical length converters',
       ur: 'لمبائی کی تمام 132 میٹرک، امپیریل اور سائنسی اکائیوں کی تبدیلیاں',
       hi: 'सभी 132 सटीक मीट्रिक, इम्पीरियल, समुद्री और खगोलीय लंबाई कन्वर्टर',
       ar: 'جميع محولات الطول الـ 132 المترية والإمبراطورية والبحرية والفلكية',
+      bn: 'সঠিক মেট্রিক, ইম্পেরিয়াল, নটিক্যাল ও জ্যোতির্বিজ্ঞানের সব ১৩২টি দৈর্ঘ্য রূপান্তরকারী',
     },
   },
   {
     id: 'volume',
-    label: { en: 'Volume', ur: 'حجم', hi: 'आयतन', ar: 'الحجم' },
+    label: { en: 'Volume', ur: 'حجم', hi: 'आयतन', ar: 'الحجم', bn: 'আয়তন' },
     shortDesc: {
       en: 'All 182 exact metric, US customary, and UK imperial volume converters',
       ur: 'حجم کی تمام 182 میٹرک، امریکی اور برطانوی اکائیوں کی تبدیلیاں',
       hi: 'सभी 182 सटीक मीट्रिक, यूएस और यूके आयतन कन्वर्टर',
       ar: 'جميع محولات الحجم الـ 182 المترية والأمريكية والبريطانية',
+      bn: 'মেট্রিক, মার্কিন ও ব্রিটিশ ইম্পেরিয়াল সব ১৮২টি আয়তন রূপান্তরকারী',
     },
   },
   {
     id: 'data-transfer',
-    label: { en: 'Data Transfer Rate', ur: 'ڈیٹا ٹرانسفر ریٹ', hi: 'डेटा ट्रांसफ़र दर', ar: 'معدل نقل البيانات' },
+    label: { en: 'Data Transfer Rate', ur: 'ڈیٹا ٹرانسفر ریٹ', hi: 'डेटा ट्रांसफ़र दर', ar: 'معدل نقل البيانات', bn: 'ডেটা ট্রান্সফার হার' },
     shortDesc: {
       en: 'All 182 exact bit, byte, SI decimal, and IEC binary transfer rate converters',
       ur: 'ڈیٹا رفتار کی تمام 182 بٹ، بائٹ، ایس آئی اور بائنری تبدیلیاں',
       hi: 'सभी 182 सटीक बिट, बाइट, SI दशमलव और IEC बाइनरी ट्रांसफ़र दर कन्वर्टर',
       ar: 'جميع محولات سرعة نقل البيانات الـ 182 بالبت والبايت والوحدات الثنائية',
+      bn: 'বিট, বাইট, SI দশমিক এবং IEC বাইনারি ট্রান্সফার হারের সব ১৮২টি রূপান্তরকারী',
     },
   },
   {
     id: 'colour',
-    label: { en: 'Colour', ur: 'رنگ', hi: 'रंग', ar: 'الألوان' },
+    label: { en: 'Colour', ur: 'رنگ', hi: 'रंग', ar: 'الألوان', bn: 'রঙ' },
     shortDesc: {
       en: 'All 182 colour converters across HEX, RGB, RGBA, HSL, HSV, HSB, CMYK, XYZ, YUV, LAB, LCH & swatches',
       ur: 'رنگوں کے تمام 182 کنورٹرز بشمول HEX، RGB، HSL، CMYK، LAB اور سواچ میچز',
       hi: 'HEX, RGB, RGBA, HSL, CMYK, LAB व स्वैच सहित सभी 182 रंग कन्वर्टर',
       ar: 'جميع محولات الألوان الـ 182 عبر HEX و RGB و HSL و CMYK و LAB والعينات',
+      bn: 'HEX, RGB, RGBA, HSL, CMYK, LAB ও সোয়াচসহ সব ১৮২টি রঙ রূপান্তরকারী',
     },
   },
   {
     id: 'angle',
-    label: { en: 'Angle', ur: 'زاویہ', hi: 'कोण', ar: 'الزاوية' },
+    label: { en: 'Angle', ur: 'زاویہ', hi: 'कोण', ar: 'الزاوية', bn: 'কোণ' },
     shortDesc: {
       en: 'All 154 exact radian, degree, gradian, arcminute, arcsecond, and mil angle converters',
       ur: 'زاویے کی تمام 154 درست ریڈین، ڈگری، منٹ اور سیکنڈ تبدیلیاں',
       hi: 'सभी 154 सटीक रेडियन, डिग्री, ग्रेडियन व आर्कमिनट कोण कन्वर्टर',
       ar: 'جميع محولات الزوايا الـ 154 للراديان والدرجة والغراديان والدقيقة القوسية',
+      bn: 'রেডিয়ান, ডিগ্রি, গ্রেডিয়ান এবং আর্ক-মিনিটের সব ১৫৪টি কোণ রূপান্তরকারী',
     },
   },
   {
     id: 'time',
-    label: { en: 'Time', ur: 'وقت', hi: 'समय', ar: 'الوقت' },
+    label: { en: 'Time', ur: 'وقت', hi: 'समय', ar: 'الوقت', bn: 'সময়' },
     shortDesc: {
       en: 'All 132 exact nanosecond, microsecond, second, minute, hour, day, week, month, year, decade, and century converters',
       ur: 'وقت کی تمام 132 نینو سیکنڈ، سیکنڈ، منٹ، گھنٹے، دن، مہینے اور سال تبدیلیاں',
       hi: 'नैनोसेकंड से शताब्दी तक सभी 132 सटीक समय कन्वर्टर',
       ar: 'جميع محولات الوقت الـ 132 من النانو ثانية إلى القرن بدقة',
+      bn: 'ন্যানোসেকেন্ড থেকে শতাব্দী পর্যন্ত সব ১৩২টি সঠিক সময় রূপান্তরকারী',
     },
   },
   {
     id: 'pressure',
-    label: { en: 'Pressure', ur: 'دباؤ', hi: 'दबाव', ar: 'الضغط' },
+    label: { en: 'Pressure', ur: 'دباؤ', hi: 'दबाव', ar: 'الضغط', bn: 'চাপ' },
     shortDesc: {
       en: 'All 132 exact Pascal, Kilopascal, Megapascal, Bar, Millibar, hPa, Atmosphere, PSI, Torr, mmHg, inHg, and kg/cm² converters',
       ur: 'دباؤ کی تمام 132 پاسکل، بار، ایٹموسفیئر، PSI، Torr، mmHg اور inHg تبدیلیاں',
       hi: 'पास्कल, बार, PSI, Torr, mmHg और atm के सभी 132 सटीक दबाव कन्वर्टर',
       ar: 'جميع محولات الضغط الـ 132 بالباسكال والبار و PSI والضغط الجوي',
+      bn: 'প্যাসকেল, বার, PSI, Torr, mmHg এবং atm-এর সব ১৩২টি চাপ রূপান্তরকারী',
     },
   },
   {
     id: 'mass-weight',
-    label: { en: 'Mass & Weight', ur: 'کمیت اور وزن', hi: 'द्रव्यमान और भार', ar: 'الكتلة والوزن' },
+    label: { en: 'Mass & Weight', ur: 'کمیت اور وزن', hi: 'द्रव्यमान और भार', ar: 'الكتلة والوزن', bn: 'ভর ও ওজন' },
     shortDesc: {
       en: 'All 132 exact kilogram, gram, milligram, tonne, UK ton, US ton, pound, ounce, troy ounce, stone, carat, and AMU converters',
       ur: 'وزن اور کمیت کی تمام 132 کلوگرام، گرام، ٹن، پاؤنڈ، اونس، اسٹون اور قیراط تبدیلیاں',
       hi: 'किलोग्राम, ग्राम, पाउंड, औंस, टन और कैरेट के सभी 132 भार कन्वर्टर',
       ar: 'جميع محولات الكتلة والوزن الـ 132 بالكيلوغرام والغرام والرطل والأونصة',
+      bn: 'কিলোগ্রাম, গ্রাম, পাউন্ড, আউন্স, টন ও ক্যারেটের সব ১৩২টি ভর ও ওজন রূপান্তরকারী',
     },
   },
   {
     id: 'energy',
-    label: { en: 'Energy', ur: 'توانائی', hi: 'ऊर्जा', ar: 'الطاقة' },
+    label: { en: 'Energy', ur: 'توانائی', hi: 'ऊर्जा', ar: 'الطاقة', bn: 'শক্তি (এনার্জি)' },
     shortDesc: {
       en: 'All 132 exact Joule, Kilojoule, Calorie, Kilocalorie, BTU, Foot Pound, Erg, eV, Watt Hour, kWh, Therm, and Ton TNT converters',
       ur: 'توانائی کی تمام 132 جول، کیلوری، BTU، واٹ گھنٹہ، kWh، تھرم اور الیکٹران وولٹ تبدیلیاں',
       hi: 'जूल, कैलोरी, BTU, kWh और इलेक्ट्रॉन-वोल्ट के सभी 132 ऊर्जा कन्वर्टर',
       ar: 'جميع محولات الطاقة الـ 132 بالجول والسعرة و BTU والكيلوواط ساعة',
+      bn: 'জুল, ক্যালোরি, BTU, kWh ও ইলেকট্রন-ভোল্টের সব ১৩২টি শক্তি রূপান্তরকারী',
     },
   },
   {
     id: 'data-storage',
-    label: { en: 'Data Storage', ur: 'ڈیٹا اسٹوریج', hi: 'डेटा संग्रहण', ar: 'تخزين البيانات' },
+    label: { en: 'Data Storage', ur: 'ڈیٹا اسٹوریج', hi: 'डेटा संग्रहण', ar: 'تخزين البيانات', bn: 'ডেটা স্টোরেজ' },
     shortDesc: {
       en: 'All 132 exact Decimal SI (KB–EB, powers of 1000) and Binary IEC (KiB–TiB, powers of 1024) data storage converters',
       ur: 'ڈیٹا اسٹوریج کی تمام 132 اعشاری (KB–EB) اور بائنری (KiB–TiB) تبدیلیاں',
       hi: 'दशमलव SI (KB–EB) और बाइनरी IEC (KiB–TiB) के सभी 132 स्टोरेज कन्वर्टर',
       ar: 'جميع محولات سعة التخزين الـ 132 العشرية (KB–EB) والثنائية (KiB–TiB)',
+      bn: 'দশমিক SI (KB–EB) এবং বাইনারি IEC (KiB–TiB)-এর সব ১৩২টি স্টোরেজ রূপান্তরকারী',
     },
   },
   {
     id: 'speed',
-    label: { en: 'Speed', ur: 'رفتار اور پیس', hi: 'गति और रफ़्तार', ar: 'السرعة والوتيرة' },
+    label: { en: 'Speed', ur: 'رفتار اور پیس', hi: 'गति और रफ़्तार', ar: 'السرعة والوتيرة', bn: 'গতি ও পেস' },
     shortDesc: {
       en: 'All 90 exact speed & reciprocal running pace converters across m/s, km/h, mph, ft/s, knots, Mach, speed of light, min/km, min/mile & cm/s',
       ur: 'رفتار اور پیس کی تمام 90 درست تبدیلیاں بشمول km/h، mph، m/s، ناٹس، ماک، روشنی کی رفتار اور منٹ فی کلومیٹر',
       hi: 'm/s, km/h, mph, नॉट्स, मैक व रनिंग पेस के सभी 90 गति कन्वर्टर',
       ar: 'جميع محولات السرعة والوتيرة الـ 90 عبر م/ث وكم/س وميل/س والعقدة والماخ',
+      bn: 'm/s, km/h, mph, নট, ম্যাক এবং রানিং পেসসহ সব ৯০টি গতি রূপান্তরকারী',
     },
   },
   {
     id: 'power',
-    label: { en: 'Power', ur: 'پاور (طاقت)', hi: 'शक्ति (Power)', ar: 'القدرة' },
+    label: { en: 'Power', ur: 'پاور (طاقت)', hi: 'शक्ति (Power)', ar: 'القدرة', bn: 'ক্ষমতা (পাওয়ার)' },
     shortDesc: {
       en: 'All 90 exact Watt, Kilowatt, Megawatt, Horsepower, Metric Horsepower (PS), BTU/h, cal/s, erg/s, ft·lb/s, and Ton of Refrigeration converters',
       ur: 'پاور کی تمام 90 واٹ، کلو واٹ، میگا واٹ، ہارس پاور، میٹرک ہارس پاور، BTU/h اور ٹن آف ریفریجریشن تبدیلیاں',
       hi: 'वाट, किलोवाट, हॉर्सपावर, PS और BTU/h के सभी 90 सटीक शक्ति कन्वर्टर',
       ar: 'جميع محولات القدرة الـ 90 بالواط والكيلوواط والحصان و BTU/ساعة',
+      bn: 'ওয়াট, কিলোওয়াট, হর্সপাওয়ার, PS ও BTU/h-এর সব ৯০টি ক্ষমতা রূপান্তরকারী',
     },
   },
   {
     id: 'area',
-    label: { en: 'Area', ur: 'رقبہ', hi: 'क्षेत्रफल', ar: 'المساحة' },
+    label: { en: 'Area', ur: 'رقبہ', hi: 'क्षेत्रफल', ar: 'المساحة', bn: 'ক্ষেত্রফল' },
     shortDesc: {
       en: 'All 90 exact Square Meter, Square Kilometer, Square Centimeter, Square Millimeter, Square Mile, Square Yard, Square Foot, Square Inch, Acre, and Hectare converters',
       ur: 'رقبے کی تمام 90 مربع میٹر، مربع کلومیٹر، مربع فٹ، مربع گز، مربع میل، ایکڑ اور ہیکٹر تبدیلیاں',
       hi: 'वर्ग मीटर, वर्ग फुट, एकड़ और हेक्टेयर के सभी 90 सटीक क्षेत्रफल कन्वर्टर',
       ar: 'جميع محولات المساحة الـ 90 بالمتر المربع والقدم المربع والفدان والهكتار',
+      bn: 'বর্গমিটার, বর্গফুট, একর ও হেক্টরের সব ৯০টি সঠিক ক্ষেত্রফল রূপান্তরকারী',
     },
   },
   {
     id: 'torque',
-    label: { en: 'Torque', ur: 'ٹর্ক (گھماؤ)', hi: 'टॉर्क', ar: 'عزم الدوران' },
+    label: { en: 'Torque', ur: 'ٹর্ক (گھماؤ)', hi: 'टॉर्क', ar: 'عزم الدوران', bn: 'টর্ক' },
     shortDesc: {
       en: 'All 90 exact Newton Meter, Kilonewton Meter, Millinewton Meter, Dyne Centimeter, Kilogram Meter, Gram Centimeter, Kilogram Centimeter, Foot Pound, Inch Pound, and Ounce Inch asymmetric converters',
       ur: 'ٹর্ক کی تمام 90 درست نیوٹن میٹر، کلو نیوٹن میٹر، کلوگرام میٹر، فٹ پاؤنڈ اور انچ پاؤنڈ تبدیلیاں',
       hi: 'न्यूटन मीटर, किलोग्राम मीटर व फुट पाउंड के सभी 90 सटीक टॉर्क कन्वर्टर',
       ar: 'جميع محولات عزم الدوران الـ 90 بنيوتن متر ورطل قدم وبوصة أونصة',
+      bn: 'নিউটন মিটার, কিলোগ্রাম মিটার ও ফুট পাউন্ডের সব ৯০টি টর্ক রূপান্তরকারী',
     },
   },
   {
     id: 'unit-conversion-torque',
-    label: { en: 'Unit Conversion — Torque', ur: 'یونٹ تبدیلی — ٹرک', hi: 'यूनिट रूपांतरण — टॉर्क', ar: 'تحويل الوحدات — عزم الدوران' },
+    label: { en: 'Unit Conversion — Torque', ur: 'یونٹ تبدیلی — ٹرک', hi: 'यूनिट रूपांतरण — टॉर्क', ar: 'تحويل الوحدات — عزم الدوران', bn: 'একক রূপান্তর — টর্ক' },
     shortDesc: {
       en: 'All 56 exact full-matrix torque converters across Newton Meter, Kilonewton Meter, Kilogram Force Meter, Foot Pound, Pound Foot, Pound Inch, Ounce Inch & Dyne Centimeter',
       ur: 'نیوٹن میٹر، کلو نیوٹن میٹر، کلوگرام فورس میٹر، فٹ پاؤنڈ، پاؤنڈ انچ، اونس انچ اور ڈائن سینٹی میٹر کی تمام 56 مکمل تبدیلیاں',
       hi: 'न्यूटन मीटर, फुट पाउंड व पाउंड इंच के सभी 56 पूर्ण-मैट्रिक्स टॉर्क कन्वर्टर',
       ar: 'جميع محولات عزم الدوران الكاملة الـ 56 من نيوتن متر إلى رطل بوصة',
+      bn: 'নিউটন মিটার, ফুট পাউন্ড ও পাউন্ড ইঞ্চির পূর্ণ-ম্যাট্রিক্স ৫৬টি টর্ক রূপান্তরকারী',
     },
   },
   {
     id: 'luminance',
-    label: { en: 'Luminance Conversion', ur: 'چمک (Luminance)', hi: 'प्रदीप्ति रूपांतरण', ar: 'تحويل النصوع (السطوع)' },
+    label: { en: 'Luminance Conversion', ur: 'چمک (Luminance)', hi: 'प्रदीप्ति रूपांतरण', ar: 'تحويل النصوع (السطوع)', bn: 'দীপ্তি রূপান্তর' },
     shortDesc: {
       en: 'All 78 exact luminance converters across Candela/m², Nit, Candela/cm², Candela/ft², Stilb, Lambert, Foot-lambert, Apostilb, Millilambert & Microlambert',
       ur: 'کینڈیلا فی مربع میٹر، نٹ، اسٹلب، لیمبرٹ، فٹ لیمبرٹ، اپوسٹلب، ملی لیمبرٹ اور مائیکرو لیمبرٹ کی 78 درست تبدیلیاں',
       hi: 'कैंडेला/वर्ग मीटर, निट, स्टिल्ब और लैम्बर्ट के सभी 78 प्रदीप्ति कन्वर्टर',
       ar: 'جميع محولات السطوع الـ 78 عبر كانديلا/م² ونت ولامبرت وستيلب',
+      bn: 'ক্যান্ডেলা/মি², নিট, স্টিল্ব ও ল্যাম্বার্টের সব ৭৮টি দীপ্তি রূপান্তরকারী',
     },
   },
   {
     id: 'time-zone',
-    label: { en: 'Time Zone Conversion', ur: 'ٹائم زون (وقت) کنورٹرز', hi: 'समय क्षेत्र रूपांतरण', ar: 'تحويل المناطق الزمنية' },
+    label: { en: 'Time Zone Conversion', ur: 'ٹائم زون (وقت) کنورٹرز', hi: 'समय क्षेत्र रूपांतरण', ar: 'تحويل المناطق الزمنية', bn: 'সময় অঞ্চল রূপান্তর' },
     shortDesc: {
       en: 'All 76 DST-aware city time converters connecting 16 global cities with New York, London, Dubai, and Karachi hubs',
       ur: 'نیو یارک، لندن، دبئی اور کراچی ہبز کے ساتھ 16 عالمی شہروں کے 76 درست DST ٹائم زون کنورٹرز',
       hi: 'न्यूयॉर्क, लंदन, दुबई व कराची सहित 16 शहरों के सभी 76 समय क्षेत्र कन्वर्टर',
       ar: 'جميع محولات الوقت بين المدن الـ 76 مراعية للتوقيت الصيفي لـ 16 مدينة',
+      bn: 'নিউ ইয়র্ক, লন্ডন, দুবাই ও করাচি হাবের সাথে ১৬টি শহরের DST-সচেতন ৭৬টি সময় অঞ্চল রূপান্তরকারী',
     },
   },
   {
     id: 'currency',
-    label: { en: 'Currency Conversion', ur: 'کرنسی (زرمبادلہ) کنورٹرز', hi: 'मुद्रा रूपांतरण', ar: 'تحويل العملات' },
+    label: { en: 'Currency Conversion', ur: 'کرنسی (زرمبادلہ) کنورٹرز', hi: 'मुद्रा रूपांतरण', ar: 'تحويل العملات', bn: 'মুদ্রা রূপান্তর' },
     shortDesc: {
       en: 'All 74 live-rate USD & PKR hub currency converters across 20 global currencies with daily browser caching and manual override',
       ur: '20 عالمی کرنسیوں کے لیے روزانہ اپڈیٹ ہونے والے لائیو ریٹ اور دستی ریٹ کے ساتھ 74 USD اور PKR کرنسی کنورٹرز',
       hi: '20 वैश्विक मुद्राओं के लिए दैनिक कैश और मैनुअल दर सहित 74 मुद्रा कन्वर्टर',
       ar: 'جميع محولات العملات الـ 74 لـ 20 عملة عالمية مع أسعار يومية وإدخال يدوي',
+      bn: '২০টি বৈশ্বিক মুদ্রার জন্য দৈনিক ব্রাউজার ক্যাশ ও ম্যানুয়াল রেটসহ ৭৪টি মুদ্রা রূপান্তরকারী',
     },
   },
   {
     id: 'unit-conversion-paper-size',
-    label: { en: 'Unit Conversion — Paper Size', ur: 'یونٹ تبدیلی — کاغذ کا سائز', hi: 'यूनिट रूपांतरण — कागज़ का आकार', ar: 'تحويل الوحدات — مقاسات الورق' },
+    label: { en: 'Unit Conversion — Paper Size', ur: 'یونٹ تبدیلی — کاغذ کا سائز', hi: 'यूनिट रूपांतरण — कागज़ का आकार', ar: 'تحويل الوحدات — مقاسات الورق', bn: 'একক রূপান্তর — কাগজের মাপ' },
     shortDesc: {
       en: 'All 72 full-matrix paper size area converters across A0, A1, A2, A3, A4, A5, Letter, Legal & Tabloid with mm and inch dimensions',
       ur: 'A0 سے A5، لیٹر، لیگل اور ٹیبلائڈ کاغذی سائز کے رقبے اور پیمائش کی تمام 72 مکمل تبدیلیاں',
       hi: 'A0–A5, Letter, Legal व Tabloid के मिमी/इंच आयामों सहित सभी 72 पेपर साइज कन्वर्टर',
       ar: 'جميع محولات مقاسات الورق الـ 72 عبر A0–A5 و Letter و Legal و Tabloid',
+      bn: 'মিমি ও ইঞ্চি মাপসহ A0–A5, Letter, Legal ও Tabloid-এর ৭২টি কাগজের মাপ রূপান্তরকারী',
     },
   },
   {
     id: 'electric-current',
-    label: { en: 'Electric Current Conversion', ur: 'برقی رو (Electric Current)', hi: 'विद्युत धारा रूपांतरण', ar: 'تحويل التيار الكهربائي' },
+    label: { en: 'Electric Current Conversion', ur: 'برقی رو (Electric Current)', hi: 'विद्युत धारा रूपांतरण', ar: 'تحويل التيار الكهربائي', bn: 'বৈদ্যুতিক প্রবাহ রূপান্তর' },
     shortDesc: {
       en: 'All 70 asymmetric electric current converters across Ampere, Milliampere, Microampere, Nanoampere, Kiloampere, Abampere, Biot, Statampere, Franklin/s & Gilbert',
       ur: 'ایمپیئر، ملی ایمپیئر، مائیکرو ایمپیئر، نینو ایمپیئر، کلو ایمپیئر، بایوٹ، اسٹیٹ ایمپیئر اور گلبرٹ کی 70 تبدیلیاں',
       hi: 'एम्पीयर, मिलीएम्पीयर, माइक्रोएम्पीयर व बायोट के सभी 70 विद्युत धारा कन्वर्टर',
       ar: 'جميع محولات التيار الكهربائي الـ 70 بالأمبير والملي أمبير والميكرو أمبير',
+      bn: 'অ্যাম্পিয়ার, মিলিঅ্যাম্পিয়ার, মাইক্রোঅ্যাম্পিয়ার ও বায়টের সব ৭০টি বৈদ্যুতিক প্রবাহ রূপান্তরকারী',
     },
   },
   {
     id: 'data-format',
-    label: { en: 'Data Format Conversion', ur: 'ڈیٹا فارمیٹ تبدیلی', hi: 'डेटा फ़ॉर्मेट रूपांतरण', ar: 'تحويل صيغ البيانات' },
+    label: { en: 'Data Format Conversion', ur: 'ڈیٹا فارمیٹ تبدیلی', hi: 'डेटा फ़ॉर्मेट रूपांतरण', ar: 'تحويل صيغ البيانات', bn: 'ডেটা ফরম্যাট রূপান্তর' },
     shortDesc: {
       en: 'All 90 full-matrix data format converters across JSON, CSV, TSV, XML, YAML, TOML, SQL, HTML, Markdown & TXT with local file upload and download',
       ur: 'JSON، CSV، TSV، XML، YAML، TOML، SQL، HTML، Markdown اور TXT کے درمیان تمام 90 مکمل کنورٹرز مقامی فائل اپلوڈ اور ڈاؤن لوڈ کے ساتھ',
       hi: 'JSON, CSV, TSV, XML, YAML, TOML, SQL, HTML व Markdown के सभी 90 फ़ॉर्मेट कन्वर्टर',
       ar: 'جميع محولات صيغ البيانات الـ 90 عبر JSON و CSV و XML و YAML و SQL و Markdown',
+      bn: 'স্থানীয় ফাইল ইনপুট ও ডাউনলোডসহ JSON, CSV, XML, YAML, SQL ও Markdown-এর ৯০টি রূপান্তরকারী',
     },
   },
   {
     id: 'unit-conversion-frequency',
-    label: { en: 'Unit Conversion — Frequency', ur: 'یونٹ تبدیلی — تعدد (Frequency)', hi: 'यूनिट रूपांतरण — आवृत्ति', ar: 'تحويل الوحدات — التردد' },
+    label: { en: 'Unit Conversion — Frequency', ur: 'یونٹ تبدیلی — تعدد (Frequency)', hi: 'यूनिट रूपांतरण — आवृत्ति', ar: 'تحويل الوحدات — التردد', bn: 'একক রূপান্তর — কম্পাঙ্ক' },
     shortDesc: {
       en: 'All 56 exact frequency & angular-frequency converters across Hertz, Kilohertz, Megahertz, Gigahertz, Terahertz, RPM, Radians per Second & Degrees per Second',
       ur: 'ہرٹز، کلو ہرٹز، میگا ہرٹز، گیگا ہرٹز، ٹیرا ہرٹز، RPM، ریڈین فی سیکنڈ اور ڈگری فی سیکنڈ کی تمام 56 مکمل تبدیلیاں',
       hi: 'हर्ट्ज़, किलोहर्ट्ज़, मेगाहर्ट्ज़, गीगाहर्ट्ज़ और RPM के सभी 56 आवृत्ति कन्वर्टर',
       ar: 'جميع محولات التردد الـ 56 بالهرتز والكيلوهرتز والميغاهرتز و RPM',
+      bn: 'হার্টজ, কিলোহার্টজ, মেগাহার্টজ, গিগাহার্টজ ও RPM-এর সব ৫৬টি কম্পাঙ্ক রূপান্তরকারী',
     },
   },
   {
     id: 'unit-conversion-temperature',
-    label: { en: 'Unit Conversion — Temperature', ur: 'یونٹ تبدیلی — درجہ حرارت (Temperature)', hi: 'यूनिट रूपांतरण — तापमान', ar: 'تحويل الوحدات — درجة الحرارة' },
+    label: { en: 'Unit Conversion — Temperature', ur: 'یونٹ تبدیلی — درجہ حرارت (Temperature)', hi: 'यूनिट रूपांतरण — तापमान', ar: 'تحويل الوحدات — درجة الحرارة', bn: 'একক রূপান্তর — তাপমাত্রা' },
     shortDesc: {
       en: 'All 56 formula-mode temperature converters across Celsius, Fahrenheit, Kelvin, Rankine, Reaumur, Delisle, Newton & Romer',
       ur: 'سیلسیئس، فارن ہائیٹ، کیلون، رینکائن، ریومور، ڈیلائل، نیوٹن اور رومر کے تمام 56 فارمولا کنورٹرز',
       hi: 'सेल्सियस, फ़ारेनहाइट, केल्विन और रैंकिन के सभी 56 तापमान कन्वर्टर',
       ar: 'جميع محولات درجة الحرارة الـ 56 بين المئوية والفهرنهايت والكلفن ورانكين',
+      bn: 'সেলসিয়াস, ফারেনহাইট, কেলভিন ও র‍্যাংকিনের ফর্মুলা-ভিত্তিক ৫৬টি তাপমাত্রা রূপান্তরকারী',
     },
   },
   {
     id: 'unit-conversion-force',
-    label: { en: 'Unit Conversion — Force', ur: 'یونٹ تبدیلی — قوت (Force)', hi: 'यूनिट रूपांतरण — बल (Force)', ar: 'تحويل الوحدات — القوة' },
+    label: { en: 'Unit Conversion — Force', ur: 'یونٹ تبدیلی — قوت (Force)', hi: 'यूनिट रूपांतरण — बल (Force)', ar: 'تحويل الوحدات — القوة', bn: 'একক রূপান্তর — বল (ফোর্স)' },
     shortDesc: {
       en: 'All 56 exact force converters across Newton, Kilonewton, Dyne, Pound Force, Ounce Force, Poundal, Kilogram Force & Ton Force (metric tonne-force)',
       ur: 'نیوٹن، کلو نیوٹن، ڈائن، پاؤنڈ فورس، اونس فورس، پاؤنڈل، کلوگرام فورس اور ٹن فورس کی تمام 56 مکمل تبدیلیاں',
       hi: 'न्यूटन, किलोन्यूटन, डाइन और पाउंड फ़ोर्स के सभी 56 बल कन्वर्टर',
       ar: 'جميع محولات القوة الـ 56 بالنيوتن والكيلونيوتن والداين وقوة الرطل',
+      bn: 'নিউটন, কিলোনিউটন, ডাইন ও পাউন্ড ফোর্সের সব ৫৬টি বল রূপান্তরকারী',
     },
   },
   {
     id: 'unit-conversion-density',
-    label: { en: 'Unit Conversion — Density', ur: 'یونٹ تبدیلی — کثافت (Density)', hi: 'यूनिट रूपांतरण — घनत्व (Density)', ar: 'تحويل الوحدات — الكثافة' },
+    label: { en: 'Unit Conversion — Density', ur: 'یونٹ تبدیلی — کثافت (Density)', hi: 'यूनिट रूपांतरण — घनत्व (Density)', ar: 'تحويل الوحدات — الكثافة', bn: 'একক রূপান্তর — ঘনত্ব' },
     shortDesc: {
       en: 'All 56 exact density converters across kg/m³, g/cm³, g/L, kg/L, lb/ft³, lb/gal (US gallon), oz/in³ & imperial slug/ft³',
       ur: 'کلوگرام/مکعب میٹر، گرام/مکعب سینٹی میٹر، گرام/لیٹر، کلوگرام/لیٹر، پاؤنڈ/مکعب فٹ، پاؤنڈ/امریکی گیلن، اونس/مکعب انچ اور سلگ/مکعب فٹ کی تمام 56 تبدیلیاں',
       hi: 'kg/m³, g/cm³, g/L, kg/L व lb/ft³ के सभी 56 सटीक घनत्व कन्वर्टर',
       ar: 'جميع محولات الكثافة الـ 56 عبر كغ/م³ وغ/سم³ وغ/لتر ورطل/قدم³',
+      bn: 'kg/m³, g/cm³, g/L, kg/L ও lb/ft³-এর সব ৫৬টি ঘনত্ব রূপান্তরকারী',
     },
   },
   {
     id: 'unit-conversion-flow-rate',
-    label: { en: 'Unit Conversion — Flow Rate', ur: 'یونٹ تبدیلی — فلو ریٹ (Flow Rate)', hi: 'यूनिट रूपांतरण — प्रवाह दर (Flow Rate)', ar: 'تحويل الوحدات — معدل التدفق' },
+    label: { en: 'Unit Conversion — Flow Rate', ur: 'یونٹ تبدیلی — فلو ریٹ (Flow Rate)', hi: 'यूनिट रूपांतरण — प्रवाह दर (Flow Rate)', ar: 'تحويل الوحدات — معدل التدفق', bn: 'একক রূপান্তর — প্রবাহ হার' },
     shortDesc: {
       en: 'All 56 exact flow rate converters across Cubic Meters per Second, Liters per Second, Liters per Minute, Milliliters per Second, Cubic Feet per Second, Cubic Feet per Minute, Gallons per Minute & Barrels per Day',
       ur: 'مکعب میٹر فی سیکنڈ، لیٹر فی سیکنڈ، لیٹر فی منٹ، ملی لیٹر فی سیکنڈ، مکعب فٹ فی سیکنڈ، مکعب فٹ فی منٹ، گیلن فی منٹ اور بیرل فی دن کی تمام 56 مکمل تبدیلیاں',
       hi: 'घन मीटर/सेकंड, लीटर/सेकंड, GPM और बैरल/दिन के सभी 56 प्रवाह दर कन्वर्टर',
       ar: 'جميع محولات معدل التدفق الـ 56 بالمتر المكعب/ث واللتر/ث والغالون/دقيقة والبرميل/يوم',
+      bn: 'ঘনমিটার/সেকেন্ড, লিটার/সেকেন্ড, GPM ও ব্যারেল/দিনের সব ৫৬টি প্রবাহ হার রূপান্তরকারী',
+    },
+  },
+  {
+    id: 'unit-conversion-screen-size',
+    label: { en: 'Unit Conversion — Screen Size', ur: 'یونٹ تبدیلی — اسکرین سائز (Screen Size)', hi: 'यूनिट रूपांतरण — स्क्रीन साइज (Screen Size)', ar: 'تحويل الوحدات — حجم الشاشة', bn: 'একক রূপান্তর — স্ক্রিন সাইজ' },
+    shortDesc: {
+      en: 'All 42 screen size & CSS/typographic unit converters across Inches, Centimeters, Pixels, Points, Picas, Em & Rem (stated 96 DPI & 16px root font size; relative units noted)',
+      ur: 'انچ، سینٹی میٹر، پکسل، پوائنٹ، پائیکا، Em اور Rem کی تمام 42 اسکرین سائز و CSS تبدیلیاں (96 DPI اور 16px روٹ فونٹ سائز کے معیار کے مطابق)',
+      hi: 'इंच, सेमी, पिक्सेल, पॉइंट, पाइका, Em और Rem के सभी 42 स्क्रीन साइज कन्वर्टर (96 DPI और 16px रूट फ़ॉन्ट साइज)',
+      ar: 'جميع محولات حجم الشاشة الـ 42 عبر البوصة والسم والبكسل والنقطة والبايكا وEm وRem',
+      bn: 'ইঞ্চি, সেমি, পিক্সেল, পয়েন্ট, পাইকা, Em ও Rem-এর সব ৪২টি স্ক্রিন সাইজ রূপান্তরকারী',
+    },
+  },
+  {
+    id: 'unit-conversion-acceleration',
+    label: { en: 'Unit Conversion — Acceleration', ur: 'یونٹ تبدیلی — اسراع (Acceleration)', hi: 'यूनिट रूपांतरण — त्वरण (Acceleration)', ar: 'تحويل الوحدات — التسارع', bn: 'একক রূপান্তর — ত্বরণ' },
+    shortDesc: {
+      en: 'All 30 exact acceleration converters across Meters per Second Squared, Feet per Second Squared, g-force, Gal, Kilometers per Hour per Second & Miles per Hour per Second',
+      ur: 'میٹر فی سیکنڈ مربع، فٹ فی سیکنڈ مربع، g-force، Gal، کلومیٹر/گھنٹہ/سیکنڈ اور میل/گھنٹہ/سیکنڈ کی تمام 30 درست تبدیلیاں',
+      hi: 'm/s², ft/s², g-force, Gal, km/h/s और mph/s के सभी 30 सटीक त्वरण कन्वर्टर',
+      ar: 'جميع محولات التسارع الـ 30 بالمتر/ث² والقدم/ث² وقوة الجاذبية g والغال',
+      bn: 'm/s², ft/s², g-force, Gal, km/h/s ও mph/s-এর সব ৩০টি ত্বরণ রূপান্তরকারী',
+    },
+  },
+  {
+    id: 'unit-conversion-capacitance',
+    label: { en: 'Unit Conversion — Capacitance', ur: 'یونٹ تبدیلی — گنجائشِ برقی (Capacitance)', hi: 'यूनिट रूपांतरण — धारिता (Capacitance)', ar: 'تحويل الوحدات — السعة الكهربائية', bn: 'একক রূপান্তর — ধারকত্ব (Capacitance)' },
+    shortDesc: {
+      en: 'All 30 exact capacitance converters across Farad, Millifarad, Microfarad, Nanofarad, Picofarad & Abfarad',
+      ur: 'فیرڈ، ملی فیرڈ، مائیکرو فیرڈ، نینو فیرڈ، پیکو فیرڈ اور اب فیرڈ کی تمام 30 درست تبدیلیاں',
+      hi: 'फ़ैरड, मिलीफ़ैरड, माइक्रोफ़ैरड, नैनोफ़ैरड, पिकोफ़ैरड और अबफ़ैरड के सभी 30 सटीक धारिता कन्वर्टर',
+      ar: 'جميع محولات السعة الكهربائية الـ 30 عبر الفاراد والملي فاراد والميكرو فاراد والنانو فاراد والبيكو فاراد والأب فاراد',
+      bn: 'ফ্যারাড, মিলিফ্যারাড, মাইক্রোফ্যারাড, ন্যানোফ্যারাড, পিকোফ্যারাড ও অ্যাবফ্যারাডের সব ৩০টি সঠিক ধারকত্ব রূপান্তরকারী',
+    },
+  },
+  {
+    id: 'unit-conversion-dynamic-viscosity',
+    label: { en: 'Unit Conversion — Dynamic Viscosity', ur: 'یونٹ تبدیلی — حرکی لزوجت (Dynamic Viscosity)', hi: 'यूनिट रूपांतरण — गतिक श्यानता (Dynamic Viscosity)', ar: 'تحويل الوحدات — اللزوجة الديناميكية', bn: 'একক রূপান্তর — গতিশীল সান্দ্রতা (Dynamic Viscosity)' },
+    shortDesc: {
+      en: 'All 30 exact dynamic viscosity converters across Pascal Second, Millipascal Second, Centipoise, Poise, Pound per Foot Second & Poundal Second per sq ft',
+      ur: 'پاسکل سیکنڈ، ملی پاسکل سیکنڈ، سینٹی پوائز، پوائز، پاؤنڈ فی فٹ سیکنڈ اور پاؤنڈل سیکنڈ فی مربع فٹ کی تمام 30 درست تبدیلیاں',
+      hi: 'पास्कल सेकंड, मिलीपास्कल सेकंड, सेंटीपॉइज़, पॉइज़, पाउंड/फ़ुट·सेकंड और पाउंडैल·सेकंड/वर्ग फ़ुट के सभी 30 गतिक श्यानता कन्वर्टर',
+      ar: 'جميع محولات اللزوجة الديناميكية الـ 30 عبر باسكال ثانية وملي باسكال ثانية وسنتي بواز وبواز ورطل/قدم·ثانية',
+      bn: 'প্যাসকেল সেকেন্ড, মিলিপ্যাসকেল সেকেন্ড, সেন্টিপয়েজ, পয়েজ, পাউন্ড/ফুট·সেকেন্ড ও পাউন্ডাল·সেকেন্ড/বর্গফুটের সব ৩০টি সান্দ্রতা রূপান্তরকারী',
+    },
+  },
+  {
+    id: 'unit-conversion-electric-charge',
+    label: { en: 'Unit Conversion — Electric Charge', ur: 'یونٹ تبدیلی — برقی چارج (Electric Charge)', hi: 'यूनिट रूपांतरण — विद्युत आवेश (Electric Charge)', ar: 'تحويل الوحدات — الشحنة الكهربائية', bn: 'একক রূপান্তর — বৈদ্যুতিক আধান (Electric Charge)' },
+    shortDesc: {
+      en: 'All 30 exact electric charge converters across Coulomb, Millicoulomb, Microcoulomb, Ampere Hour, Milliampere Hour & Franklin (statcoulomb)',
+      ur: 'کولمب، ملی کولمب، مائیکرو کولمب، ایمپیئر آور، ملی ایمپیئر آور اور فرینکلن (statcoulomb) کی تمام 30 درست تبدیلیاں',
+      hi: 'कूलॉम, मिलीकूलॉम, माइक्रोकूलॉम, एम्पीयर आवर, मिलीएम्पीयर आवर और फ्रैंकलिन के सभी 30 विद्युत आवेश कन्वर्टर',
+      ar: 'جميع محولات الشحنة الكهربائية الـ 30 عبر الكولوم والملي كولوم والميكرو كولوم والأمبير ساعة والفرنكلين',
+      bn: 'কুলম্ব, মিলিকুলম্ব, মাইক্রোকুলম্ব, অ্যাম্পিয়ার আওয়ার, মিলিঅ্যাম্পিয়ার আওয়ার ও ফ্রাঙ্কলিনের সব ৩০টি আধান রূপান্তরকারী',
+    },
+  },
+  {
+    id: 'unit-conversion-magnetic-flux',
+    label: { en: 'Unit Conversion — Magnetic Flux', ur: 'یونٹ تبدیلی — مقناطیسی فلکس (Magnetic Flux)', hi: 'यूनिट रूपांतरण — चुंबकीय फ्लक्स (Magnetic Flux)', ar: 'تحويل الوحدات — التدفق المغناطيسي', bn: 'একক রূপান্তর — চৌম্বক ফ্লাক্স (Magnetic Flux)' },
+    shortDesc: {
+      en: 'All 30 exact magnetic flux converters across Weber, Milliweber, Maxwell, Volt Second, Tesla sq Meter & Gauss sq cm',
+      ur: 'ویبر، ملی ویبر، میکسویل، وولٹ سیکنڈ، ٹیسلا مربع میٹر اور گاس مربع سینٹی میٹر کی تمام 30 درست تبدیلیاں',
+      hi: 'वेबर, मिलीवेबर, मैक्सवेल, वोल्ट सेकंड, टेस्ला वर्ग मीटर और गॉस वर्ग सेमी के सभी 30 चुंबकीय फ्लक्स कन्वर्टर',
+      ar: 'جميع محولات التدفق المغناطيسي الـ 30 عبر الويبر والملي ويبر والماكسويل والفولت ثانية والتسلا·م²',
+      bn: 'ওয়েবার, মিলিওয়েবার, ম্যাক্সওয়েল, ভোল্ট সেকেন্ড, টেসলা বর্গমিটার ও গাউস বর্গসেমির সব ৩০টি ফ্লাক্স রূপান্তরকারী',
     },
   },
 ];
@@ -429,7 +534,7 @@ export const PLANNED_LANGUAGES: PlannedLanguageItem[] = [
   { code: 'ur', endonym: 'اردو', englishName: 'Urdu', status: 'live', dir: 'rtl' },
   { code: 'ar', endonym: 'العربية', englishName: 'Arabic', status: 'draft', dir: 'rtl' },
   { code: 'hi', endonym: 'हिन्दी', englishName: 'Hindi', status: 'draft', dir: 'ltr' },
-  { code: 'bn', endonym: 'বাংলা', englishName: 'Bengali', status: 'soon' },
+  { code: 'bn', endonym: 'বাংলা', englishName: 'Bengali', status: 'draft', dir: 'ltr' },
   { code: 'pa', endonym: 'پنجابی / ਪੰਜਾਬੀ', englishName: 'Punjabi', status: 'soon' },
   { code: 'fa', endonym: 'فارسی', englishName: 'Persian', status: 'soon', dir: 'rtl' },
   { code: 'ps', endonym: 'پښتو', englishName: 'Pashto', status: 'soon', dir: 'rtl' },
@@ -482,6 +587,12 @@ export const ROTATING_SEARCH_PLACEHOLDERS: Record<Lang, string[]> = {
     'جرب "adad al-kalimat" أو "word counter arabic"...',
     'جرب "compress image" أو "merge pdf"...',
     'جرب "calculator" أو "mbps to kbps" أو "hex to rgb"...',
+  ],
+  bn: [
+    'টুল খুঁজুন — লিখুন "শব্দ গণনা" বা "hex to rgb"...',
+    'লিখুন "shobdo gonona" বা "word counter bengali"...',
+    'লিখুন "compress image" বা "merge pdf"...',
+    'লিখুন "calculator", "mbps to kbps", বা "liter to gallon"...',
   ],
 };
 
@@ -818,6 +929,61 @@ const FLOW_RATE_SLUG_PARTS = new Set([
   'barrels-per-day',
 ]);
 
+const SCREEN_SIZE_SLUG_PARTS = new Set([
+  'inches-screen-size',
+  'centimeters-screen-size',
+  'pixels-screen-size',
+  'points-screen-size',
+  'picas-screen-size',
+  'em-screen-size',
+  'rem-screen-size',
+]);
+
+const ACCELERATION_SLUG_PARTS = new Set([
+  'meters-per-second-squared',
+  'feet-per-second-squared',
+  'g-force',
+  'gal',
+  'kilometers-per-hour-per-second',
+  'miles-per-hour-per-second',
+]);
+
+const CAPACITANCE_SLUG_PARTS = new Set([
+  'farad',
+  'millifarad',
+  'microfarad',
+  'nanofarad',
+  'picofarad',
+  'abfarad',
+]);
+
+const DYNAMIC_VISCOSITY_SLUG_PARTS = new Set([
+  'pascal-second',
+  'millipascal-second',
+  'centipoise',
+  'poise',
+  'pound-per-foot-second',
+  'poundal-second-per-sq-ft',
+]);
+
+const ELECTRIC_CHARGE_SLUG_PARTS = new Set([
+  'coulomb',
+  'millicoulomb',
+  'microcoulomb',
+  'ampere-hour',
+  'milliampere-hour',
+  'franklin',
+]);
+
+const MAGNETIC_FLUX_SLUG_PARTS = new Set([
+  'weber',
+  'milliweber',
+  'maxwell',
+  'volt-second',
+  'tesla-sq-meter',
+  'gauss-sq-cm',
+]);
+
 export function getToolFilterGroup(
   toolOrId: string | { id: string; categorySlug?: string },
 ): ToolFilterGroup {
@@ -840,6 +1006,12 @@ export function getToolFilterGroup(
   if (catSlug === 'unit-conversion-force') return 'unit-conversion-force';
   if (catSlug === 'unit-conversion-density') return 'unit-conversion-density';
   if (catSlug === 'unit-conversion-flow-rate') return 'unit-conversion-flow-rate';
+  if (catSlug === 'unit-conversion-screen-size') return 'unit-conversion-screen-size';
+  if (catSlug === 'unit-conversion-acceleration') return 'unit-conversion-acceleration';
+  if (catSlug === 'unit-conversion-capacitance') return 'unit-conversion-capacitance';
+  if (catSlug === 'unit-conversion-dynamic-viscosity') return 'unit-conversion-dynamic-viscosity';
+  if (catSlug === 'unit-conversion-electric-charge') return 'unit-conversion-electric-charge';
+  if (catSlug === 'unit-conversion-magnetic-flux') return 'unit-conversion-magnetic-flux';
   if (catSlug === 'pressure') return 'pressure';
   if (catSlug === 'mass-weight') return 'mass-weight';
   if (catSlug === 'energy') return 'energy';
@@ -938,6 +1110,24 @@ export function getToolFilterGroup(
     if (FLOW_RATE_SLUG_PARTS.has(fromPart) && FLOW_RATE_SLUG_PARTS.has(toPart)) {
       return 'unit-conversion-flow-rate';
     }
+    if (SCREEN_SIZE_SLUG_PARTS.has(fromPart) && SCREEN_SIZE_SLUG_PARTS.has(toPart)) {
+      return 'unit-conversion-screen-size';
+    }
+    if (ACCELERATION_SLUG_PARTS.has(fromPart) && ACCELERATION_SLUG_PARTS.has(toPart)) {
+      return 'unit-conversion-acceleration';
+    }
+    if (CAPACITANCE_SLUG_PARTS.has(fromPart) && CAPACITANCE_SLUG_PARTS.has(toPart)) {
+      return 'unit-conversion-capacitance';
+    }
+    if (DYNAMIC_VISCOSITY_SLUG_PARTS.has(fromPart) && DYNAMIC_VISCOSITY_SLUG_PARTS.has(toPart)) {
+      return 'unit-conversion-dynamic-viscosity';
+    }
+    if (ELECTRIC_CHARGE_SLUG_PARTS.has(fromPart) && ELECTRIC_CHARGE_SLUG_PARTS.has(toPart)) {
+      return 'unit-conversion-electric-charge';
+    }
+    if (MAGNETIC_FLUX_SLUG_PARTS.has(fromPart) && MAGNETIC_FLUX_SLUG_PARTS.has(toPart)) {
+      return 'unit-conversion-magnetic-flux';
+    }
     if (toolId.includes('-per-second-')) {
       return 'data-transfer';
     }
@@ -1029,42 +1219,49 @@ export const BENCH_TOOLS: BenchToolItem[] = [
       ur: 'لفظ اور حرف شمار کنندہ',
       hi: 'शब्द और अक्षर काउंटर',
       ar: 'عداد الكلمات والحروف المشترك',
+      bn: 'যৌথ শব্দ ও অক্ষর গণনাকারী',
     },
     summary: {
       en: 'Count words, characters with or without spaces, sentences, paragraphs, reading time, and UTF-8 bytes in real time.',
       ur: 'الفاظ، حروف (فاصلے سمیت اور بغیر)، جملے، پیراگراف، مطالعہ کا وقت اور متن کا حجم فوری گنیں۔',
       hi: 'बिना अपलोड किए अपने ब्राउज़र में शब्द, अक्षर (स्पेस सहित या बिना), वाक्य, पैराग्राफ, पढ़ने का समय और UTF-8 बाइट्स तुरंत गिनें।',
       ar: 'احسب الكلمات والحروف (مع المسافات وبدونها) والجمل والفقرات ووقت القراءة وحجم UTF-8 فوراً داخل متصفحك.',
+      bn: 'আপলোড ছাড়াই আপনার ব্রাউজারে তাৎক্ষণিকভাবে শব্দ, অক্ষর (স্পেসসহ বা ছাড়া), বাক্য, অনুচ্ছেদ, পড়ার সময় এবং UTF-8 বাইট গুনুন।',
     },
     seoTitle: {
       en: 'Combined Word & Character Counter — ToolVerse',
       ur: 'لفظ اور حرف شمار کنندہ — ToolVerse',
       hi: 'शब्द और अक्षर काउंटर — ToolVerse',
       ar: 'عداد الكلمات والحروف المشترك — ToolVerse',
+      bn: 'যৌথ শব্দ ও অক্ষর গণনাকারী — ToolVerse',
     },
     seoDescription: {
       en: 'Count words and characters across English and Urdu with zero uploads and instant browser-side metrics.',
       ur: 'انگریزی اور اردو متن کے الفاظ، حروف اور جملے بغیر کسی فائل اپ لوڈ کے گنیں۔',
       hi: 'अपने ब्राउज़र में शून्य अपलोड के साथ तुरंत शब्द, अक्षर और वाक्य गिनें।',
       ar: 'احسب الكلمات والحروف والجمل مباشرة في متصفحك بدون رفع أي ملفات.',
+      bn: 'কোনো ফাইল আপলোড ছাড়াই আপনার ব্রাউজারে দ্রুত শব্দ, অক্ষর ও বাক্য গুনুন।',
     },
     category: {
       en: 'Writing & Text',
       ur: 'تحریر اور متن',
       hi: 'टेक्स्ट और लेखन',
       ar: 'النصوص والكتابة',
+      bn: 'লেখালেখি ও টেক্সট',
     },
     processingLabel: {
       en: 'Runs in your browser',
       ur: 'آپ کے براؤزر میں چلتا ہے',
       hi: 'आपके ब्राउज़र में चलता है',
       ar: 'يعمل في متصفحك',
+      bn: 'আপনার ব্রাউজারেই চলে',
     },
     languagesLabel: {
-      en: 'English · اردو · हिन्दी (Draft) · العربية (Draft)',
-      ur: 'اردو · English · हिन्दी (مسودہ) · العربية (مسودہ)',
+      en: 'English · اردو · العربية (Draft) · हिन्दी (Draft) · বাংলা (Draft)',
+      ur: 'اردو · English · العربية (مسودہ) · हिन्दी (مسودہ) · বাংলা (مسودہ)',
       hi: 'हिन्दी (ड्राफ्ट) · English · اردو',
       ar: 'العربية (مسودة) · English · اردو',
+      bn: 'বাংলা (খসড়া) · English · اردو',
     },
     formats: ['.txt', '.md', 'markdown', 'plain text', 'utf-8', 'csv', '.log'],
     keywords: [
@@ -1077,6 +1274,8 @@ export const BENCH_TOOLS: BenchToolItem[] = [
       'shabd ginna', 'shabd gino', 'shabd counter', 'word counter hindi', 'word counter hindi me', 'akshar ginna',
       'عد الكلمات', 'عداد الكلمات', 'عدد الكلمات', 'احسب الكلمات', 'عداد الحروف', 'كلمات', 'حروف', 'جمل', 'فقرات', 'وقت القراءة',
       'adad al-kalimat', 'adad alkalimat', 'add al-kalimat', 'add alkalimat', 'word counter arabic', 'arabic word counter',
+      'শব্দ গণনা', 'শব্দ কাউন্টার', 'শব্দ গুনুন', 'অক্ষর গণনা', 'বাক্য', 'অনুচ্ছেদ', 'পড়ার সময়',
+      'shobdo gonona', 'shobdo gona', 'shobdo counter', 'word counter bengali', 'word counter bangla', 'bangla word counter', 'akkhor gonona',
     ],
   },
   {
@@ -1799,6 +1998,12 @@ export const POPULAR_SEARCH_CHIPS: Record<Lang, Array<{ label: string; query: st
     { label: 'adad al-kalimat', query: 'adad al-kalimat' },
     { label: 'Hex to RGB', query: 'hex to rgb' },
   ],
+  bn: [
+    { label: 'শব্দ গণনা', query: 'শব্দ গণনা' },
+    { label: 'shobdo gonona', query: 'shobdo gonona' },
+    { label: 'Hex to RGB', query: 'hex to rgb' },
+    { label: 'PDF মার্জ', query: 'pdf' },
+  ],
 };
 
 export const SAMPLE_TEXTS: Record<Lang, string> = {
@@ -1810,6 +2015,7 @@ Whether you are trimming an application answer to two hundred words, checking re
 چاہے آپ کسی درخواست کے لیے دو سو الفاظ پورے کر رہے ہوں، اپنی تقریر کا وقت جانچ رہے ہوں، یا اردو اور انگریزی دونوں زبانوں میں حروف گن رہے ہوں، ہر حساب آپ کے اپنے براؤزر کے اندر رہتا ہے۔`,
   hi: `अच्छे उपकरण आपके रास्ते में नहीं आते। वे साफ़-सुथरे खुलते हैं, आपकी बात स्वीकार करते हैं, और बिना खाता बनाए या सर्वर पर अपलोड किए सीधा परिणाम देते हैं।`,
   ar: `أدوات يومية سريعة ومجانية دائمًا، تعمل على هذا الجهاز فقط.`,
+  bn: `প্রতিদিনের টুল, দ্রুত এবং সবসময় ফ্রি।`,
 };
 
 export const UI_COPY = {
@@ -1826,8 +2032,8 @@ export const UI_COPY = {
     langName: 'English',
     otherLangName: 'اردو',
     switchLangAria: 'Open languages menu',
-    langMenuSummary: 'Languages (2 Live · 2 Draft · 26 Soon)',
-    footerLangStatus: '2 Live · 2 Draft · 26 Soon',
+    langMenuSummary: 'Languages (2 Live · 3 Draft · 25 Soon)',
+    footerLangStatus: '2 Live · 3 Draft · 25 Soon',
     skipToContent: 'Skip to main content',
     themeLight: 'Light',
     themeDark: 'Dark',
@@ -1972,8 +2178,8 @@ export const UI_COPY = {
     langName: 'اردو',
     otherLangName: 'English',
     switchLangAria: 'زبانوں کا مینیو کھولیں',
-    langMenuSummary: 'زبانیں (2 لائیو · 2 مسودہ · 26 جلد)',
-    footerLangStatus: '2 لائیو · 2 مسودہ · 26 جلد',
+    langMenuSummary: 'زبانیں (2 لائیو · 3 مسودہ · 25 جلد)',
+    footerLangStatus: '2 لائیو · 3 مسودہ · 25 جلد',
     skipToContent: 'اصل مواد پر جائیں',
     themeLight: 'روشن',
     themeDark: 'تاریک',
@@ -2118,8 +2324,8 @@ export const UI_COPY = {
     langName: 'हिन्दी',
     otherLangName: 'English',
     switchLangAria: 'भाषाएँ बदलें',
-    langMenuSummary: 'भाषाएँ (2 लाइव · 2 ड्राफ्ट · 26 शीघ्र)',
-    footerLangStatus: '2 लाइव · 2 ड्राफ्ट · 26 शीघ्र',
+    langMenuSummary: 'भाषाएँ (2 लाइव · 3 ड्राफ्ट · 25 शीघ्र)',
+    footerLangStatus: '2 लाइव · 3 ड्राफ्ट · 25 शीघ्र',
     skipToContent: 'मुख्य सामग्री पर जाएँ',
     themeLight: 'लाइट',
     themeDark: 'डार्क',
@@ -2253,8 +2459,8 @@ export const UI_COPY = {
     langName: 'العربية',
     otherLangName: 'English',
     switchLangAria: 'فتح قائمة اللغات',
-    langMenuSummary: 'اللغات (2 متاحة · 2 مسودة · 26 قريباً)',
-    footerLangStatus: '2 متاحة · 2 مسودة · 26 قريباً',
+    langMenuSummary: 'اللغات (2 متاحة · 3 مسودة · 25 قريباً)',
+    footerLangStatus: '2 متاحة · 3 مسودة · 25 قريباً',
     skipToContent: 'تخطي إلى المحتوى الرئيسي',
     themeLight: 'فاتح',
     themeDark: 'داكن',
@@ -2383,6 +2589,151 @@ export const UI_COPY = {
     reportErrorEmpty: 'يرجى كتابة ملاحظة قصيرة قبل الإرسال.',
     reportErrorThanks: 'شكراً لك. تم تسجيل تقريرك محلياً برقم المرجع',
     postLaunchAdNote: 'مساحة إعلانية محجوزة هنا — لا توضع أبداً بين المدخلات والنتائج.',
+  },
+  bn: {
+    brand: 'Toolverse',
+    brandTagline: 'বিনামূল্যে ব্রাউজার টুল',
+    navHome: 'টুলস',
+    navAllTools: 'সব টুলস',
+    navCounter: 'শব্দ গণনাকারী',
+    navTasks: 'বিভাগসমূহ',
+    navPrivacy: 'গোপনীয়তা',
+    searchShortcutHint: '⌘K',
+    searchTriggerLabel: 'টুল খুঁজুন',
+    langName: 'বাংলা',
+    otherLangName: 'English',
+    switchLangAria: 'ভাষার মেনু খুলুন',
+    langMenuSummary: 'ভাষা (2 লাইভ · 3 খসড়া · 25 শীঘ্রই)',
+    footerLangStatus: '2 লাইভ · 3 খসড়া · 25 শীঘ্রই',
+    skipToContent: 'মূল বিষয়বস্তুতে যান',
+    themeLight: 'হালকা',
+    themeDark: 'অন্ধকার',
+    themesLabel: 'থিম',
+    switchThemeAria: 'রঙের থিম বদলান',
+    switchPolarityAria: 'হালকা বা অন্ধকার মোড বদলান',
+    langSoonBadge: 'শীঘ্রই',
+    langDraftBadge: 'খসড়া',
+    draftNotice: 'মেশিন-অনুবাদিত — ত্রুটির রিপোর্ট করুন',
+    draftReportLinkLabel: 'ত্রুটির রিপোর্ট করুন',
+    notYetTranslatedNotice: 'এখনো অনুবাদ করা হয়নি — ইংরেজিতে দেখানো হচ্ছে',
+    heroEyebrow: 'চিরকাল ফ্রি · লগইন নেই · 0 B আপলোড',
+    heroHeadline: 'প্রতিদিনের টুল, স্পষ্ট, দ্রুত — এবং সবসময় ফ্রি।',
+    heroHeadlineStart: 'প্রতিদিনের টুল, ',
+    heroHeadlineItalic: 'স্পষ্ট, দ্রুত',
+    heroHeadlineEnd: ' — এবং সবসময় ফ্রি।',
+    heroSubhead:
+      'শব্দ গুনুন, ছবি ছোট করুন, PDF জোড়া লাগান, JSON যাচাই করুন এবং কয়েক সেকেন্ডে একক রূপান্তর করুন — কোনো আপলোড ছাড়াই সরাসরি আপনার ডিভাইসে।',
+    searchPlaceholder: 'টুল খুঁজুন — যেমন "শব্দ গণনা" বা "shobdo gonona"...',
+    searchButton: 'টুল খুঁজুন',
+    statsToolsLabel: 'তৈরি টুল',
+    statsUploadedLabel: 'কখনও আপলোড হয়নি',
+    statsLanguagesLabel: 'পরিকল্পিত ভাষা',
+    trustCardBadge: 'শুধু এই ডিভাইসেই চলছে — 0 B',
+    trustCardSub: 'প্রতিটি টুল সরাসরি আপনার ব্রাউজার মেমোরিতে চলে। এমনকি অফলাইনেও।',
+    marqueeAriaLabel: 'নির্বাচিত ব্রাউজার টুলগুলোর সারি',
+    filterAllLabel: 'সব',
+    openToolCta: 'টুল খুলুন',
+    liveBenchBadge: 'দ্রুত শব্দ গণনাকারী',
+    liveBenchHint: 'এখানেই লিখে পরীক্ষা করুন অথবা সম্পূর্ণ টুল খুলুন:',
+    openFullInstrument: 'শব্দ গণনাকারী খুলুন',
+    urduBannerText: 'ইংরেজি ইন্টারফেস দেখতে চান?',
+    urduBannerAction: 'Toolverse ইংরেজিতে দেখুন',
+    dismissLabel: 'বন্ধ করুন',
+    guidedEyebrow: 'বিভাগ অনুযায়ী ব্রাউজ করুন',
+    guidedHeading: 'সব ব্রাউজার টুল',
+    guidedLead: 'নিচের বিভাগ থেকে বেছে নিন বা কোনো লগইন ছাড়াই সরাসরি যেকোনো টুল খুলুন।',
+    ledgerEyebrow: 'নির্বাচিত ও সংরক্ষিত',
+    ledgerHeading: 'দ্রুত প্রবেশ',
+    ledgerLead: 'সরাসরি শব্দ গণনাকারীতে যান অথবা এই ব্রাউজারে সংরক্ষিত টুলগুলো খুলুন।',
+    statusLive: 'লাইভ ও যাচাইকৃত',
+    statusPlanned: 'শীঘ্রই আসছে',
+    freeForever: 'চিরকাল ফ্রি',
+    saveLabel: 'সংরক্ষণ করুন',
+    savedLabel: 'সংরক্ষিত',
+    savedHeading: 'আপনার সংরক্ষিত ও সাম্প্রতিক টুল',
+    savedEmpty: 'দ্রুত ব্যবহারের জন্য যেকোনো টুল সংরক্ষণ করুন বা শব্দ গণনাকারী খুলুন।',
+    clearHistory: 'স্থানীয় তালিকা মুছুন',
+    privacyEyebrow: 'সৎ প্রতিশ্রুতি',
+    privacyHeading: 'কোনো আপলোড নেই। কোনো ফি নেই।',
+    privacyPoints: [
+      {
+        title: '0 বাইট আপলোড',
+        body: 'লেখা পরীক্ষা, ছবি সংকোচন, PDF সম্পাদনা ও সব রূপান্তর সরাসরি আপনার ব্রাউজার মেমোরিতে হয় — ওয়াই-ফাই বন্ধ থাকলেও।',
+      },
+      {
+        title: 'চিরকাল ফ্রি, লগইন নেই',
+        body: 'কোনো অ্যাকাউন্ট, দৈনিক সীমা, ওয়াটারমার্ক বা পেইড স্তর নেই। জায়নাব ফাতিমার তৈরি প্রতিটি টুল সবার জন্য উন্মুক্ত।',
+      },
+      {
+        title: 'সৎ ও স্বচ্ছ সংখ্যা',
+        body: 'যাচাইকৃত টুলগুলো আজই লাইভ আছে এবং মানব পর্যালোচনা সম্পূর্ণ না হওয়া পর্যন্ত বাকি ভাষাগুলোতে সততার সাথে "খসড়া" বা "শীঘ্রই" লেখা থাকে।',
+      },
+    ],
+    zeroResultsTitle: 'বেঞ্চে মিলে যাওয়া কোনো টুল এখনো নেই।',
+    zeroResultsRelax: 'ছোট শব্দ লিখে চেষ্টা করুন, যেমন "শব্দ গণনা", "shobdo gonona", বা "count"।',
+    zeroResultsNearest: 'নিকটতম সক্রিয় টুল: যৌথ শব্দ ও অক্ষর গণনাকারী',
+    zeroResultsOffer: 'এখনই অফলাইনে শব্দ, অক্ষর বা বাইট গুনতে চান? সরাসরি শব্দ গণনাকারী খুলুন।',
+    zeroResultsRequestLabel: 'পরবর্তী কোন টুলটি তৈরি দেখতে চান লিখুন (আপনার ব্রাউজারে সংরক্ষিত):',
+    zeroResultsRequestPlaceholder: 'যেমন: ২০০ KB-এর নিচে PDF ছোট করা',
+    zeroResultsRequestSubmit: 'স্থানীয় নোট সংরক্ষণ করুন',
+    zeroResultsSavedMsg: 'আপনার ব্রাউজারের স্থানীয় অনুরোধ তালিকায় সংরক্ষিত হয়েছে।',
+    footerTagline: 'শান্ত, শূন্য-আপলোড ব্রাউজার টুল — চিরকাল ফ্রি।',
+    footerColophon: 'জায়নাব ফাতিমা দ্বারা পরিচালিত · চিরকাল ফ্রি, লগইন নেই',
+    backToBench: 'হোমে ফিরুন',
+    toolTitle: 'যৌথ শব্দ ও অক্ষর গণনাকারী',
+    toolJob: 'এক বাইটও আপলোড না করে স্থানীয়ভাবে শব্দ, অক্ষর, বাক্য, পড়ার সময় এবং UTF-8 বাইট মাপুন।',
+    inputLabel: 'আপনার লেখা',
+    inputPlaceholder: 'এখানে বাংলা, ইংরেজি, উর্দু বা আরবি লেখা টাইপ বা পেস্ট করুন...',
+    loadEnSample: 'ইংরেজি নমুনা লোড করুন',
+    loadUrSample: 'বাংলা নমুনা লোড করুন',
+    loadSampleNative: 'বাংলা নমুনা লোড করুন',
+    loadLocalFile: 'স্থানীয় .txt / .md ফাইল খুলুন',
+    clearText: 'মুছে ফেলুন',
+    readingSpeedLabel: 'পড়ার গতি',
+    wpmSlow: '১৮০ শব্দ/মিনিট (ধীর)',
+    wpmStandard: '২২০ শব্দ/মিনিট (মানক)',
+    wpmFast: '২৬০ শব্দ/মিনিট (দ্রুত)',
+    hyphenLabel: 'হাইফেনযুক্ত শব্দকে একটি শব্দ হিসেবে গুনুন',
+    statWords: 'শব্দ',
+    statCharsWith: 'অক্ষর (স্পেসসহ)',
+    statCharsNo: 'অক্ষর (স্পেস ছাড়া)',
+    statSentences: 'বাক্য',
+    statParagraphs: 'অনুচ্ছেদ',
+    statLines: 'লাইন',
+    statReadTime: 'পড়ার সময়',
+    statSpeakTime: 'বলার সময়',
+    statBytes: 'UTF-8 আকার',
+    topWordsTitle: 'সবচেয়ে বেশি ব্যবহৃত শব্দ',
+    topWordsEmpty: 'শব্দের পুনরাবৃত্তি দেখতে কমপক্ষে দুটি শব্দ লিখুন।',
+    copySummary: 'সারাংশ কপি করুন',
+    copiedSummary: 'কপি হয়েছে',
+    downloadReport: '.txt রিপোর্ট ডাউনলোড করুন',
+    limitsTitle: 'সৎ কারিগরি সীমা',
+    limitsBody: 'আধুনিক ডেস্কটপ ও মোবাইল ব্রাউজারে ৫,০০০,০০০ অক্ষর পর্যন্ত মসৃণভাবে তাৎক্ষণিক গণনার জন্য পরীক্ষিত। খুব বড় ফাইল আপনার ডিভাইসের মেমোরির ওপর নির্ভর করে।',
+    privacyBoxTitle: 'গোপনীয়তা যাচাই',
+    privacyBoxBody: 'আপনার লেখা কখনোই আপনার ডিভাইস ছাড়ে না। স্থানীয় ফাইল শুধু ব্রাউজারেই পড়া হয়; নেটওয়ার্ক আপলোড ০ বাইট থাকে।',
+    faqTitle: 'ব্যবহারের নিয়ম ও সাধারণ প্রশ্ন',
+    faqs: [
+      {
+        q: 'ToolVerse কি আমার লেখা আপলোড বা সংরক্ষণ করে?',
+        a: 'না। প্রতিটি হিসাব সরাসরি আপনার ব্রাউজারে হয়। নেটওয়ার্কে কিছুই পাঠানো হয় না এবং ওয়াই-ফাই বন্ধ রাখলেও এটি কাজ করে।',
+      },
+      {
+        q: 'এটি কি বাংলা, উর্দু, আরবি এবং ইংরেজি শব্দ সঠিকভাবে গোনে?',
+        a: 'হ্যাঁ। শব্দ ও বাক্যের সীমানা বাংলা ও দেবনাগরী দাঁড়ি (। ও ॥), উর্দু/আরবি বিরামচিহ্ন এবং ইংরেজি ইউনিকোড অক্ষর সঠিকভাবে চিনতে পারে।',
+      },
+      {
+        q: 'এতে কি কোনো দৈনিক সীমা বা পেইড প্ল্যান আছে?',
+        a: 'কখনোই না। প্রতিটি ToolVerse টুল লগইন, ওয়াটারমার্ক বা অক্ষর সীমা ছাড়াই চিরকাল ফ্রি।',
+      },
+    ],
+    reportErrorTitle: 'এই টুলে কোনো সমস্যার রিপোর্ট করুন',
+    reportErrorPrompt: 'গণনা বা অনুবাদে কোনো ভুল চোখে পড়েছে? সহজ ভাষায় লিখুন:',
+    reportErrorPlaceholder: 'কী হয়েছে লিখুন...',
+    reportErrorSubmit: 'স্থানীয় রিপোর্ট জমা দিন',
+    reportErrorEmpty: 'পাঠানোর আগে অনুগ্রহ করে সমস্যার একটি ছোট বিবরণ লিখুন।',
+    reportErrorThanks: 'ধন্যবাদ। আপনার রিপোর্টটি স্থানীয়ভাবে রেফারেন্স নম্বরসহ সংরক্ষিত হয়েছে:',
+    postLaunchAdNote: 'লঞ্চ-পরবর্তী স্পনসর স্থান এখানে সংরক্ষিত — ইনপুট ও ফলাফলের মাঝে কখনো নয়।',
   },
 } as const;
 
@@ -3244,6 +3595,119 @@ const UNIT_QUERY_CANONICAL: Record<string, string> = {
   'oz-per-cubic-inch': 'oz-per-cubic-inch',
   'slug/ft3': 'slug-per-cubic-foot',
   'slug-per-cubic-foot': 'slug-per-cubic-foot',
+  px: 'pixels-screen-size',
+  pixel: 'pixels-screen-size',
+  pixels: 'pixels-screen-size',
+  'pixels-screen-size': 'pixels-screen-size',
+  point: 'points-screen-size',
+  points: 'points-screen-size',
+  'points-screen-size': 'points-screen-size',
+  pc: 'picas-screen-size',
+  pica: 'picas-screen-size',
+  picas: 'picas-screen-size',
+  'picas-screen-size': 'picas-screen-size',
+  em: 'em-screen-size',
+  'em-screen-size': 'em-screen-size',
+  rem: 'rem-screen-size',
+  'rem-screen-size': 'rem-screen-size',
+  'inches-screen-size': 'inches-screen-size',
+  'inch-screen-size': 'inches-screen-size',
+  'centimeters-screen-size': 'centimeters-screen-size',
+  'centimeter-screen-size': 'centimeters-screen-size',
+  'meters-per-second-squared': 'meters-per-second-squared',
+  'meter-per-second-squared': 'meters-per-second-squared',
+  'm/s2': 'meters-per-second-squared',
+  'feet-per-second-squared': 'feet-per-second-squared',
+  'foot-per-second-squared': 'feet-per-second-squared',
+  'ft/s2': 'feet-per-second-squared',
+  'g-force': 'g-force',
+  gforce: 'g-force',
+  'kilometers-per-hour-per-second': 'kilometers-per-hour-per-second',
+  'kilometer-per-hour-per-second': 'kilometers-per-hour-per-second',
+  'km/h/s': 'kilometers-per-hour-per-second',
+  'miles-per-hour-per-second': 'miles-per-hour-per-second',
+  'mile-per-hour-per-second': 'miles-per-hour-per-second',
+  'mph/s': 'miles-per-hour-per-second',
+  farad: 'farad',
+  farads: 'farad',
+  millifarad: 'millifarad',
+  millifarads: 'millifarad',
+  mf: 'millifarad',
+  microfarad: 'microfarad',
+  microfarads: 'microfarad',
+  uf: 'microfarad',
+  'µf': 'microfarad',
+  nanofarad: 'nanofarad',
+  nanofarads: 'nanofarad',
+  nf: 'nanofarad',
+  picofarad: 'picofarad',
+  picofarads: 'picofarad',
+  pf: 'picofarad',
+  abfarad: 'abfarad',
+  abfarads: 'abfarad',
+  abf: 'abfarad',
+  'pascal-second': 'pascal-second',
+  'pascal-seconds': 'pascal-second',
+  pas: 'pascal-second',
+  'pa-s': 'pascal-second',
+  'millipascal-second': 'millipascal-second',
+  'millipascal-seconds': 'millipascal-second',
+  mpas: 'millipascal-second',
+  'mpa-s': 'millipascal-second',
+  centipoise: 'centipoise',
+  centipoises: 'centipoise',
+  cp: 'centipoise',
+  poise: 'poise',
+  poises: 'poise',
+  'pound-per-foot-second': 'pound-per-foot-second',
+  'pounds-per-foot-second': 'pound-per-foot-second',
+  'lb/ft-s': 'pound-per-foot-second',
+  'poundal-second-per-sq-ft': 'poundal-second-per-sq-ft',
+  'poundal-second-per-square-foot': 'poundal-second-per-sq-ft',
+  'pdl-s-ft2': 'poundal-second-per-sq-ft',
+  coulomb: 'coulomb',
+  coulombs: 'coulomb',
+  millicoulomb: 'millicoulomb',
+  millicoulombs: 'millicoulomb',
+  mc: 'millicoulomb',
+  microcoulomb: 'microcoulomb',
+  microcoulombs: 'microcoulomb',
+  uc: 'microcoulomb',
+  'µc': 'microcoulomb',
+  'ampere-hour': 'ampere-hour',
+  'ampere-hours': 'ampere-hour',
+  ah: 'ampere-hour',
+  'milliampere-hour': 'milliampere-hour',
+  'milliampere-hours': 'milliampere-hour',
+  mah: 'milliampere-hour',
+  franklin: 'franklin',
+  franklins: 'franklin',
+  fr: 'franklin',
+  statcoulomb: 'franklin',
+  statcoulombs: 'franklin',
+  weber: 'weber',
+  webers: 'weber',
+  wb: 'weber',
+  milliweber: 'milliweber',
+  milliwebers: 'milliweber',
+  mwb: 'milliweber',
+  maxwell: 'maxwell',
+  maxwells: 'maxwell',
+  mx: 'maxwell',
+  'volt-second': 'volt-second',
+  'volt-seconds': 'volt-second',
+  'v-s': 'volt-second',
+  vs: 'volt-second',
+  'tesla-sq-meter': 'tesla-sq-meter',
+  'tesla-square-meter': 'tesla-sq-meter',
+  'tesla-meter-squared': 'tesla-sq-meter',
+  't-m2': 'tesla-sq-meter',
+  tm2: 'tesla-sq-meter',
+  'gauss-sq-cm': 'gauss-sq-cm',
+  'gauss-square-cm': 'gauss-sq-cm',
+  'gauss-square-centimeter': 'gauss-sq-cm',
+  'g-cm2': 'gauss-sq-cm',
+  gcm2: 'gauss-sq-cm',
 };
 
 function canonicalizeUnitPhrase(phrase: string): string {
@@ -3276,8 +3740,8 @@ function normalizeSearchText(str: string): string {
     .replace(/[أإآٱ]/g, 'ا')
     .replace(/ى/g, 'ي')
     .replace(/ة/g, 'ه')
-    // Strip Devanagari nukta and zero-width joiners
-    .replace(/[\u093C\u200C\u200D]/g, '')
+    // Strip Devanagari & Bengali nukta and zero-width joiners
+    .replace(/[\u093C\u09BC\u200C\u200D]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -3313,6 +3777,7 @@ export function searchTools(query: string, catalog: BenchToolItem[] = BENCH_TOOL
     const urTitle = normalizeSearchText(tool.title.ur);
     const hiTitle = normalizeSearchText(tool.title.hi ?? '');
     const arTitle = normalizeSearchText(tool.title.ar ?? '');
+    const bnTitle = normalizeSearchText(tool.title.bn ?? '');
     const kwJoined = normalizeSearchText(tool.keywords.join(' '));
     const haystack = normalizeSearchText(
       [
@@ -3321,14 +3786,17 @@ export function searchTools(query: string, catalog: BenchToolItem[] = BENCH_TOOL
         urTitle,
         hiTitle,
         arTitle,
+        bnTitle,
         tool.summary.en,
         tool.summary.ur,
         tool.summary.hi ?? '',
         tool.summary.ar ?? '',
+        tool.summary.bn ?? '',
         tool.category.en,
         tool.category.ur,
         tool.category.hi ?? '',
         tool.category.ar ?? '',
+        tool.category.bn ?? '',
         ...(tool.formats ?? []),
         kwJoined,
       ].join(' '),
@@ -3350,6 +3818,7 @@ export function searchTools(query: string, catalog: BenchToolItem[] = BENCH_TOOL
       urTitle.includes(q) ||
       hiTitle.includes(q) ||
       arTitle.includes(q) ||
+      bnTitle.includes(q) ||
       tool.slug.includes(q.replace(/\s+/g, '-'))
     ) {
       score += 120;
@@ -3386,7 +3855,8 @@ export function searchTools(query: string, catalog: BenchToolItem[] = BENCH_TOOL
           enTitle.includes(tok) ||
           urTitle.includes(tok) ||
           hiTitle.includes(tok) ||
-          arTitle.includes(tok),
+          arTitle.includes(tok) ||
+          bnTitle.includes(tok),
       )
     ) {
       score += 40;

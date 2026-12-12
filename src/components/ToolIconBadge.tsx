@@ -24,6 +24,7 @@ import {
   HardDrive,
   Image as ImageIcon,
   Maximize2,
+  Monitor,
   Palette,
   Ruler,
   Scale,
@@ -528,6 +529,49 @@ const UNIT_SHORT_CODES: Record<string, string> = {
   'lb-per-gallon': 'lb/gal',
   'oz-per-cubic-inch': 'oz/in³',
   'slug-per-cubic-foot': 'slug/ft³',
+  // Screen Size
+  'inches-screen-size': 'in',
+  'centimeters-screen-size': 'cm',
+  'pixels-screen-size': 'px',
+  'points-screen-size': 'pt',
+  'picas-screen-size': 'pc',
+  'em-screen-size': 'em',
+  'rem-screen-size': 'rem',
+  // Acceleration
+  'meters-per-second-squared': 'm/s²',
+  'feet-per-second-squared': 'ft/s²',
+  'g-force': 'g',
+  gal: 'Gal',
+  'kilometers-per-hour-per-second': 'km/h/s',
+  'miles-per-hour-per-second': 'mph/s',
+  // Capacitance
+  farad: 'F',
+  millifarad: 'mF',
+  microfarad: 'µF',
+  nanofarad: 'nF',
+  picofarad: 'pF',
+  abfarad: 'abF',
+  // Dynamic Viscosity
+  'pascal-second': 'Pa·s',
+  'millipascal-second': 'mPa·s',
+  centipoise: 'cP',
+  poise: 'P',
+  'pound-per-foot-second': 'lb/ft·s',
+  'poundal-second-per-sq-ft': 'pdl·s/ft²',
+  // Electric Charge
+  coulomb: 'C',
+  millicoulomb: 'mC',
+  microcoulomb: 'µC',
+  'ampere-hour': 'Ah',
+  'milliampere-hour': 'mAh',
+  franklin: 'Fr',
+  // Magnetic Flux
+  weber: 'Wb',
+  milliweber: 'mWb',
+  maxwell: 'Mx',
+  'volt-second': 'V·s',
+  'tesla-sq-meter': 'T·m²',
+  'gauss-sq-cm': 'G·cm²',
 };
 
 const FORCE_BADGE_UNITS = new Set([
@@ -553,7 +597,7 @@ const TEMPERATURE_BADGE_UNITS = new Set([
 ]);
 
 const UNIT_FAMILY_META: Record<
-  'length' | 'volume' | 'data-transfer' | 'colour' | 'angle' | 'time' | 'time-zone' | 'currency' | 'unit-conversion-paper-size' | 'electric-current' | 'data-format' | 'unit-conversion-frequency' | 'unit-conversion-temperature' | 'unit-conversion-force' | 'unit-conversion-density' | 'unit-conversion-flow-rate' | 'pressure' | 'mass-weight' | 'energy' | 'data-storage' | 'speed' | 'power' | 'area' | 'torque' | 'unit-conversion-torque' | 'luminance',
+  'length' | 'volume' | 'data-transfer' | 'colour' | 'angle' | 'time' | 'time-zone' | 'currency' | 'unit-conversion-paper-size' | 'electric-current' | 'data-format' | 'unit-conversion-frequency' | 'unit-conversion-temperature' | 'unit-conversion-force' | 'unit-conversion-density' | 'unit-conversion-flow-rate' | 'unit-conversion-screen-size' | 'unit-conversion-acceleration' | 'unit-conversion-capacitance' | 'unit-conversion-dynamic-viscosity' | 'unit-conversion-electric-charge' | 'unit-conversion-magnetic-flux' | 'pressure' | 'mass-weight' | 'energy' | 'data-storage' | 'speed' | 'power' | 'area' | 'torque' | 'unit-conversion-torque' | 'luminance',
   { Icon: IconComponent; palettes: PastelPalette[] }
 > = {
   length: {
@@ -660,6 +704,30 @@ const UNIT_FAMILY_META: Record<
     Icon: Waves,
     palettes: [PASTEL_TONES.sky, PASTEL_TONES.teal, PASTEL_TONES.cobalt],
   },
+  'unit-conversion-screen-size': {
+    Icon: Monitor,
+    palettes: [PASTEL_TONES.indigo, PASTEL_TONES.slate, PASTEL_TONES.sky],
+  },
+  'unit-conversion-acceleration': {
+    Icon: Gauge,
+    palettes: [PASTEL_TONES.amber, PASTEL_TONES.coral, PASTEL_TONES.ochre],
+  },
+  'unit-conversion-capacitance': {
+    Icon: Zap,
+    palettes: [PASTEL_TONES.cobalt, PASTEL_TONES.indigo, PASTEL_TONES.amber],
+  },
+  'unit-conversion-dynamic-viscosity': {
+    Icon: Droplets,
+    palettes: [PASTEL_TONES.teal, PASTEL_TONES.sky, PASTEL_TONES.sage],
+  },
+  'unit-conversion-electric-charge': {
+    Icon: Zap,
+    palettes: [PASTEL_TONES.amber, PASTEL_TONES.cobalt, PASTEL_TONES.ochre],
+  },
+  'unit-conversion-magnetic-flux': {
+    Icon: Compass,
+    palettes: [PASTEL_TONES.indigo, PASTEL_TONES.cobalt, PASTEL_TONES.aqua],
+  },
 };
 
 const SLUG_TO_FAMILY: Record<string, keyof typeof UNIT_FAMILY_META> = {};
@@ -680,6 +748,12 @@ const FAMILY_GROUPS: Array<[keyof typeof UNIT_FAMILY_META, string[]]> = [
   ['unit-conversion-force', ['kilonewton', 'dyne', 'pound-force', 'ounce-force', 'poundal', 'kilogram-force', 'ton-force']],
   ['unit-conversion-density', ['kg-per-cubic-meter', 'g-per-cubic-centimeter', 'g-per-liter', 'kg-per-liter', 'lb-per-cubic-foot', 'lb-per-gallon', 'oz-per-cubic-inch', 'slug-per-cubic-foot']],
   ['unit-conversion-flow-rate', ['cubic-meters-per-second', 'liters-per-second', 'liters-per-minute', 'milliliters-per-second', 'cubic-feet-per-second', 'cubic-feet-per-minute', 'gallons-per-minute', 'barrels-per-day']],
+  ['unit-conversion-screen-size', ['inches-screen-size', 'centimeters-screen-size', 'pixels-screen-size', 'points-screen-size', 'picas-screen-size', 'em-screen-size', 'rem-screen-size']],
+  ['unit-conversion-acceleration', ['meters-per-second-squared', 'feet-per-second-squared', 'g-force', 'gal', 'kilometers-per-hour-per-second', 'miles-per-hour-per-second']],
+  ['unit-conversion-capacitance', ['farad', 'millifarad', 'microfarad', 'nanofarad', 'picofarad', 'abfarad']],
+  ['unit-conversion-dynamic-viscosity', ['pascal-second', 'millipascal-second', 'centipoise', 'poise', 'pound-per-foot-second', 'poundal-second-per-sq-ft']],
+  ['unit-conversion-electric-charge', ['coulomb', 'millicoulomb', 'microcoulomb', 'ampere-hour', 'milliampere-hour', 'franklin']],
+  ['unit-conversion-magnetic-flux', ['weber', 'milliweber', 'maxwell', 'volt-second', 'tesla-sq-meter', 'gauss-sq-cm']],
   ['length', ['millimeter', 'millimetre', 'centimeter', 'centimetre', 'meter', 'metre', 'kilometer', 'kilometre', 'inch', 'foot', 'yard', 'mile', 'nautical-mile', 'micrometer', 'micrometre', 'nanometer', 'nanometre', 'light-year']],
   ['volume', ['milliliter', 'liter', 'cubic-centimeter', 'cubic-meter', 'cubic-inch', 'cubic-foot', 'us-gallon', 'uk-gallon', 'us-fluid-ounce', 'cup', 'pint', 'quart', 'tablespoon', 'teaspoon']],
   ['data-transfer', ['bit-per-second', 'kbit-per-second', 'mbit-per-second', 'gbit-per-second', 'tbit-per-second', 'pbit-per-second', 'byte-per-second', 'kb-per-second', 'mb-per-second', 'gb-per-second', 'tb-per-second', 'pb-per-second', 'kibibit-per-second', 'mebibit-per-second']],
@@ -848,6 +922,12 @@ const CATEGORY_VISUAL_MAP: Record<ToolFilterGroup, { tone: PastelPalette; Icon: 
   'unit-conversion-force': { tone: PASTEL_TONES.cobalt, Icon: Gauge },
   'unit-conversion-density': { tone: PASTEL_TONES.teal, Icon: Droplets },
   'unit-conversion-flow-rate': { tone: PASTEL_TONES.sky, Icon: Waves },
+  'unit-conversion-screen-size': { tone: PASTEL_TONES.indigo, Icon: Monitor },
+  'unit-conversion-acceleration': { tone: PASTEL_TONES.amber, Icon: Gauge },
+  'unit-conversion-capacitance': { tone: PASTEL_TONES.cobalt, Icon: Zap },
+  'unit-conversion-dynamic-viscosity': { tone: PASTEL_TONES.teal, Icon: Droplets },
+  'unit-conversion-electric-charge': { tone: PASTEL_TONES.amber, Icon: Zap },
+  'unit-conversion-magnetic-flux': { tone: PASTEL_TONES.indigo, Icon: Compass },
 };
 
 export const CategoryDefiningVisual: React.FC<{ categoryId: ToolFilterGroup }> = ({ categoryId }) => {
@@ -1195,6 +1275,66 @@ export const CATEGORY_CARD_THEMES: Record<ToolFilterGroup, CategoryCardTheme> = 
     cardHoverBorder: '#0284C7',
     cardHoverShadow: '0 8px 24px -4px rgba(2, 132, 199, 0.18)',
     accentBand: '#0284C7',
+  },
+  'unit-conversion-screen-size': {
+    primary: '#4338CA',
+    badgeBg: '#E0E7FF',
+    badgeInk: '#312E81',
+    badgeBorder: 'rgba(67, 56, 202, 0.28)',
+    cardBorder: 'rgba(67, 56, 202, 0.22)',
+    cardHoverBorder: '#4338CA',
+    cardHoverShadow: '0 8px 24px -4px rgba(67, 56, 202, 0.18)',
+    accentBand: '#4338CA',
+  },
+  'unit-conversion-acceleration': {
+    primary: '#B45309',
+    badgeBg: '#FEF3C7',
+    badgeInk: '#78350F',
+    badgeBorder: 'rgba(180, 83, 9, 0.28)',
+    cardBorder: 'rgba(180, 83, 9, 0.22)',
+    cardHoverBorder: '#B45309',
+    cardHoverShadow: '0 8px 24px -4px rgba(180, 83, 9, 0.18)',
+    accentBand: '#B45309',
+  },
+  'unit-conversion-capacitance': {
+    primary: '#1D4ED8',
+    badgeBg: '#DBEAFE',
+    badgeInk: '#1E3A8A',
+    badgeBorder: 'rgba(29, 78, 216, 0.28)',
+    cardBorder: 'rgba(29, 78, 216, 0.22)',
+    cardHoverBorder: '#1D4ED8',
+    cardHoverShadow: '0 8px 24px -4px rgba(29, 78, 216, 0.18)',
+    accentBand: '#1D4ED8',
+  },
+  'unit-conversion-dynamic-viscosity': {
+    primary: '#0F766E',
+    badgeBg: '#CCFBF1',
+    badgeInk: '#115E59',
+    badgeBorder: 'rgba(15, 118, 110, 0.28)',
+    cardBorder: 'rgba(15, 118, 110, 0.22)',
+    cardHoverBorder: '#0F766E',
+    cardHoverShadow: '0 8px 24px -4px rgba(15, 118, 110, 0.18)',
+    accentBand: '#0F766E',
+  },
+  'unit-conversion-electric-charge': {
+    primary: '#B45309',
+    badgeBg: '#FEF3C7',
+    badgeInk: '#78350F',
+    badgeBorder: 'rgba(180, 83, 9, 0.28)',
+    cardBorder: 'rgba(180, 83, 9, 0.22)',
+    cardHoverBorder: '#B45309',
+    cardHoverShadow: '0 8px 24px -4px rgba(180, 83, 9, 0.18)',
+    accentBand: '#B45309',
+  },
+  'unit-conversion-magnetic-flux': {
+    primary: '#4338CA',
+    badgeBg: '#E0E7FF',
+    badgeInk: '#312E81',
+    badgeBorder: 'rgba(67, 56, 202, 0.28)',
+    cardBorder: 'rgba(67, 56, 202, 0.22)',
+    cardHoverBorder: '#4338CA',
+    cardHoverShadow: '0 8px 24px -4px rgba(67, 56, 202, 0.18)',
+    accentBand: '#4338CA',
   },
 };
 

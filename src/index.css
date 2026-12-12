@@ -61,6 +61,12 @@ html[lang="hi"] body {
   line-height: 1.75;
 }
 
+html[lang="bn"] body {
+  font-family: var(--tv-font-bengali);
+  font-size: 1.02rem;
+  line-height: 1.78;
+}
+
 html[lang="en"] .tv-display {
   font-family: var(--tv-font-display);
   font-weight: 700;
@@ -95,6 +101,14 @@ html[lang="hi"] .tv-hero-title {
   text-transform: none;
 }
 
+html[lang="bn"] .tv-display,
+html[lang="bn"] .tv-hero-title {
+  font-family: var(--tv-font-bengali);
+  letter-spacing: 0;
+  line-height: 1.42;
+  text-transform: none;
+}
+
 .tv-hero-italic {
   font-family: var(--tv-font-display);
   font-style: normal;
@@ -123,6 +137,13 @@ html[lang="hi"] .tv-hero-italic {
   letter-spacing: 0;
 }
 
+html[lang="bn"] .tv-hero-italic {
+  font-family: var(--tv-font-bengali);
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
 .tv-smallcaps {
   font-family: var(--tv-font-sans);
   font-weight: 600;
@@ -146,6 +167,13 @@ html[lang="ar"] .tv-smallcaps {
 
 html[lang="hi"] .tv-smallcaps {
   font-family: var(--tv-font-devanagari);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html[lang="bn"] .tv-smallcaps {
+  font-family: var(--tv-font-bengali);
   font-weight: 600;
   letter-spacing: 0;
   text-transform: none;

@@ -40,7 +40,9 @@ export const GoldCube3D: React.FC<GoldCube3DProps> = ({ lang }) => {
             ? 'مكعب ذهبي رمزي للتحقق المحلي من 0 بايت مرفوع'
             : lang === 'hi'
               ? '0 बाइट अपलोड स्थानीय सत्यापन क्यूब'
-              : '0 bytes uploaded calibration cube'
+              : lang === 'bn'
+                ? '0 বাইট আপলোড স্থানীয় যাচাই কিউব'
+                : '0 bytes uploaded calibration cube'
       }
     >
       <div className="w-28 h-24 shrink-0 flex items-center justify-center" aria-hidden="true">
@@ -64,7 +66,9 @@ export const GoldCube3D: React.FC<GoldCube3DProps> = ({ lang }) => {
               ? 'توثيق محلي · 0 B'
               : lang === 'hi'
                 ? 'स्थानीय सत्यापन · 0 B'
-                : 'Local Seal · 0 B'}
+                : lang === 'bn'
+                  ? 'স্থানীয় সিল · 0 B'
+                  : 'Local Seal · 0 B'}
         </div>
         <div className="tv-mono text-sm font-medium" style={{ color: 'var(--tv-ink)' }} dir="ltr">
           0 B TX · IN-BROWSER
@@ -76,7 +80,9 @@ export const GoldCube3D: React.FC<GoldCube3DProps> = ({ lang }) => {
               ? 'المكعب الذهبي المرتبط بالتمرير يظهر في الصفحة الرئيسية فقط؛ وتبقى مساحات العمل هادئة.'
               : lang === 'hi'
                 ? 'स्क्रॉल के साथ घूमने वाला सुनहरा क्यूब केवल मुख्य पृष्ठ पर; टूल कार्यक्षेत्र शांत रहते हैं।'
-                : 'Scroll-linked local seal on discovery; tool workspaces remain still.'}
+                : lang === 'bn'
+                  ? 'স্ক্রলের সাথে ঘূর্ণায়মান সোনালি কিউব কেবল মূল পাতায়; টুল ওয়ার্কস্পেস স্থির থাকে।'
+                  : 'Scroll-linked local seal on discovery; tool workspaces remain still.'}
         </p>
       </div>
     </div>

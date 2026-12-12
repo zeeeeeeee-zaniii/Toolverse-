@@ -495,12 +495,86 @@
   4. **Honest Draft Labelling & SEO (`§E2/E3/E8/E12`):** Every `/ar/` and `/hi/` route displays a localized `"Machine-translated — report an error"` draft notice with a working report action, sets `<meta name="robots" content="noindex, nofollow" />`, avoids any claim of `"Arabic supported"` / `"Hindi supported"`, and omits `/ar/` and `/hi/` from `hreflang` sets and `server.ts` `/sitemap.xml`.
   5. **Scale & Integrity:** Preserves all `2,665` live tools and existing visual theme untouched. Owner is `"Zainab Fatima"` everywhere. Architecture leak score is `0`.
 
+## DEC-044 — Language Step 3: Bengali (bn) Draft LTR Locale Scaffold, Homepage & Word Counter (2026-12-10)
+- **Approved by Owner / Admin:** Zainab Fatima
+- **Scope & Rationale:**
+  1. **Locale Scaffold (`bn`, LTR):** Added Bengali (`বাংলা`, `bn`) as a Draft LTR locale (`lang="bn"`, `dir="ltr"`, zero RTL mirroring) alongside `en` (Live LTR), `ur` (Live RTL), `ar` (Draft RTL), and `hi` (Draft LTR). Language menu and footer summary updated to **`2 Live · 3 Draft · 25 Soon`** (localized across EN/UR/AR/HI/BN) with `বাংলা` selectable and carrying an honest **Draft** badge (never `Soon`). Selecting `বাংলা` opens the exact active route under `/bn/` preserving category, filters, query string, and hash, with zero IP auto-redirects and zero flag icons.
+  2. **Fonts & ICU Formatting:** Loaded Google Font `Noto Sans Bengali` in `index.html`, defined `--tv-font-bengali` in `src/styles/tokens.css`, and added `html[lang="bn"]` typographic rules in `src/index.css`. Formatted numbers, counts, and durations via ICU / `Intl.NumberFormat('bn-BD')` from raw values (`rules.md` §E10).
+  3. **Translated Scope (`Homepage` + `Word Counter` Only):** Translated homepage UI (`Header`, `Footer`, `HomepageBench`, `TrustGauge`, `GoldCube3D`, `BackToTopRing`, `CommandSearchModal`, `KeyboardShortcutsModal`, `ToolFlowChrome`), all 31 category taxonomy labels (`TOOL_FILTER_CATEGORIES`), search vocabulary, and the Word Counter page at `/bn/word-counter/` (title, 1-line summary, controls, buttons, FAQs, report box, result labels). Verified Bengali Word Counter sample (`"প্রতিদিনের টুল, দ্রুত এবং সবসময় ফ্রি।"` -> `6` words / `38` chars w/ spaces / `33` w/o spaces / `1` sentence / `102` UTF-8 bytes using Bengali danda `।`). All remaining `2,664` tools stay in their existing languages with clean English fallback via `loc(..., lang)` and a visible localized `"not yet translated — showing English"` banner (`rules.md §E7`), never translating or inventing tool names (`§E9`).
+  4. **Search (`§E11`):** Bengali script & Roman/Banglish transliteration (`"শব্দ গণনা"`, `"শব্দ কাউন্টার"`, `"shobdo gonona"`, `"word counter bengali"`) rank Word Counter `#1`, with Bengali nukta/ZWJ normalization (`[\u09BC\u200C\u200D]`), while existing `"alfaz ginti"`, `"shabd ginna"`, `"adad al-kalimat"`, and `"hex to rgb"` queries continue ranking `#1`.
+  5. **Honest Draft Labelling & SEO (`§E2/E3/E8/E12`):** Every `/bn/` page displays `"মেশিন-অনুবাদিত — ত্রুটির রিপোর্ট করুন (Machine-translated — report an error)"` with a working error report action, carries `<meta name="robots" content="noindex, nofollow" />`, never claims Bengali is supported beyond Word Counter, and excludes `/bn/` from `hreflang` sets and `server.ts` `/sitemap.xml`.
+  6. **Scale & Integrity:** Preserves all `2,665` live tools (`17` core + `2,648` engine converters) and the existing theme untouched. Owner is `"Zainab Fatima"` everywhere. Architecture leak score is `0`.
 
+## DEC-045 — Engine Step 27: 42 Unit Conversion — Screen Size Tools on Existing Engine & Template (2026-12-10)
+- **Approved by Owner / Admin:** Zainab Fatima
+- **Reuse Policy:** Zero rebuild, zero new engine architecture, and zero theme/locale changes (`2,665` prior tools, `5` languages `2 Live · 3 Draft · 25 Soon`, admin, search, `0 B` privacy, and existing `omni-obsidian` / `--tv-*` theme preserved untouched) — reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`.
+- **7-Unit Screen Size Table (`7 × 6 = 42` ordered pairs; base = `Inches Screen Size` `1`; stated assumptions: `96 DPI` and `16px` root font size):**
+  - `Inches Screen Size` (`in`, `1`)
+  - `Centimeters Screen Size` (`cm`, `1 / 2.54`) — `1 inch = 2.54 cm`
+  - `Pixels Screen Size` (`px`, `1 / 96`) — `1 inch = 96 px` (`96 DPI`)
+  - `Points Screen Size` (`pt`, `1 / 72`) — `1 inch = 72 pt`
+  - `Picas Screen Size` (`pc`, `1 / 6`) — `1 inch = 6 picas` (`72 pt = 6 picas`)
+  - `Em Screen Size` (`em`, `1 / 6`) — `1 inch = 6 em` (`1 em = 16 px` at `16px` root font size)
+  - `Rem Screen Size` (`rem`, `1 / 6`) — `1 inch = 6 rem` (`1 rem = 16 px` at `16px` root font size)
+- **Mandatory Page Caveats & Relative-Unit Notice:** Every Screen Size converter page (`summary` + `EngineToolShell` callout & `<noscript>` fallback) explicitly states the stated assumptions (**96 DPI** and **16px root font size**) and clarifies that **px, em, and rem are relative CSS/typographic units, not physical screen size**.
+- **Scale & Locale Parity:** EN + UR pages follow existing engine tools; HI/AR/BN keep the existing English fallback notice (`loc(..., lang)`). Tracker total updates to `2,665 + 42 = 2,707` (`17` core + `2,690` engine tools across `27` engine categories). Owner is `"Zainab Fatima"` everywhere. Architecture leak score is `0`.
 
+## DEC-046 — Engine Step 28: 30 Unit Conversion — Acceleration Tools on Existing Engine & Template (2026-12-10)
+- **Approved by Owner / Admin:** Zainab Fatima
+- **Reuse Policy:** Zero rebuild, zero new engine architecture, and zero theme/locale changes (`2,707` prior tools, `5` languages `2 Live · 3 Draft · 25 Soon`, admin, search, `0 B` privacy, and existing `omni-obsidian` / `--tv-*` theme preserved untouched) — reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`.
+- **6-Unit Acceleration Table (`6 × 5 = 30` ordered pairs; base = `Meters per Second Squared` `1`):**
+  - `Meters per Second Squared` (`m/s²`, `1`)
+  - `Feet per Second Squared` (`ft/s²`, `0.3048` exact)
+  - `g-force` (`g`, `9.80665` exact standard gravity)
+  - `Gal` (`Gal`, `0.01` exact — `100 Gal = 1 m/s²`)
+  - `Kilometers per Hour per Second` (`km/h/s`, `1000 / 3600` = `0.2777777777777778` — `3.6 km/h/s = 1 m/s²`)
+  - `Miles per Hour per Second` (`mph/s`, `0.44704` exact)
+- **Scale & Locale Parity:** EN + UR pages follow existing engine tools; HI/AR/BN keep the existing English fallback notice (`loc(..., lang)`). Tracker total updates to `2,707 + 30 = 2,737` (`17` core + `2,720` engine tools across `28` engine categories). Owner is `"Zainab Fatima"` everywhere. Architecture leak score is `0`.
 
+## DEC-047 — Engine Step 29: 30 Unit Conversion — Capacitance Tools on Existing Engine & Template (2026-12-10)
+- **Approved by Owner / Admin:** Zainab Fatima
+- **Reuse Policy:** Zero rebuild, zero new engine architecture, and zero theme/locale changes (`2,737` prior tools, `5` languages `2 Live · 3 Draft · 25 Soon`, admin, search, `0 B` privacy, and existing `omni-obsidian` / `--tv-*` theme preserved untouched) — reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`.
+- **6-Unit Capacitance Table (`6 × 5 = 30` ordered pairs; base = `Farad` `1`):**
+  - `Farad` (`F`, `1`)
+  - `Millifarad` (`mF`, `1e-3`)
+  - `Microfarad` (`µF`, `1e-6`)
+  - `Nanofarad` (`nF`, `1e-9`)
+  - `Picofarad` (`pF`, `1e-12`)
+  - `Abfarad` (`abF`, `1e9` — `1 abF = 10⁹ F`)
+- **Scale & Locale Parity:** EN + UR pages follow existing engine tools; HI/AR/BN keep the existing English fallback notice (`loc(..., lang)`). Tracker total updates to `2,737 + 30 = 2,767` (`17` core + `2,750` engine tools across `29` engine categories). Owner is `"Zainab Fatima"` everywhere. Architecture leak score is `0`.
 
+## DEC-048 — Engine Step 30: 30 Unit Conversion — Dynamic Viscosity Tools on Existing Engine & Template (2026-12-10)
+- **Approved by Owner / Admin:** Zainab Fatima
+- **Reuse Policy:** Zero rebuild, zero new engine architecture, and zero theme/locale changes (`2,767` prior tools, `5` languages `2 Live · 3 Draft · 25 Soon`, admin, search, `0 B` privacy, and existing `omni-obsidian` / `--tv-*` theme preserved untouched) — reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`.
+- **6-Unit Dynamic Viscosity Table (`6 × 5 = 30` ordered pairs; base = `Pascal Second` `1 Pa·s`):**
+  - `Pascal Second` (`Pa·s`, `1`)
+  - `Millipascal Second` (`mPa·s`, `1e-3` = `0.001`)
+  - `Centipoise` (`cP`, `1e-3` = `0.001` — numerically equal to `mPa·s`, kept strictly separate with dedicated `millipascal-second-to-centipoise-converter` and `centipoise-to-millipascal-second-converter` pages, never merged)
+  - `Poise` (`P`, `0.1`)
+  - `Pound per Foot Second` (`lb/(ft·s)`, `0.45359237 / 0.3048` = `1.4881639435695538 Pa·s`, since `1 lb = 0.45359237 kg` and `1 ft = 0.3048 m`)
+  - `Poundal Second per sq ft` (`pdl·s/ft²`, `0.138254954376 / 0.09290304` = `0.45359237 / 0.3048` = `1.4881639435695538 Pa·s` — verified dimensionally and numerically from `1 poundal = 0.138254954376 N` and `1 ft² = 0.09290304 m²`, identical to `1 lb/(ft·s)` because `1 pdl = 1 lb·ft/s²`, NOT `0.00148816...`; kept strictly separate from `lb/(ft·s)` with dedicated pages)
+- **Scale & Locale Parity:** EN + UR pages follow existing engine tools; HI/AR/BN keep the existing English fallback notice (`loc(..., lang)`). Tracker total updates to `2,767 + 30 = 2,797` (`17` core + `2,780` engine tools across `30` engine categories). Owner is `"Zainab Fatima"` everywhere. Architecture leak score is `0`.
 
+## DEC-049 — Engine Step 31: 30 Unit Conversion — Electric Charge Tools on Existing Engine & Template (2026-12-10)
+- **Approved by Owner / Admin:** Zainab Fatima
+- **Reuse Policy:** Zero rebuild, zero new engine architecture, and zero theme/locale changes (`2,797` prior tools, `5` languages `2 Live · 3 Draft · 25 Soon`, admin, search, `0 B` privacy, and existing `omni-obsidian` / `--tv-*` theme preserved untouched) — reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`.
+- **6-Unit Electric Charge Table (`6 × 5 = 30` ordered pairs; base = `Coulomb` `1 C`):**
+  - `Coulomb` (`C`, `1`)
+  - `Millicoulomb` (`mC`, `1e-3` = `0.001`)
+  - `Microcoulomb` (`µC`, `1e-6` = `0.000001`)
+  - `Ampere Hour` (`Ah`, `3600` — `1 Ah = 3,600 C`)
+  - `Milliampere Hour` (`mAh`, `3.6` — `1 Ah = 1,000 mAh`)
+  - `Franklin` (`Fr`, `1 / 2997924580` = `3.33564095198152e-10 C` — CGS-ESU statcoulomb, `1 C = 2,997,924,580 Fr`, consistent with Step 20's `Franklin per Second` / `Statampere`)
+- **Scale & Locale Parity:** EN + UR pages follow existing engine tools; HI/AR/BN keep the existing English fallback notice (`loc(..., lang)`). Tracker total updates to `2,797 + 30 = 2,827` (`17` core + `2,810` engine tools across `31` engine categories). Owner is `"Zainab Fatima"` everywhere. Architecture leak score is `0`.
 
-
-
-
+## DEC-050 — Engine Step 32: 30 Unit Conversion — Magnetic Flux Tools on Existing Engine & Template (2026-12-10)
+- **Approved by Owner / Admin:** Zainab Fatima
+- **Reuse Policy:** Zero rebuild, zero new engine architecture, and zero theme/locale changes (`2,827` prior tools, `5` languages `2 Live · 3 Draft · 25 Soon`, admin, search, `0 B` privacy, and existing `omni-obsidian` / `--tv-*` theme preserved untouched) — reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`.
+- **6-Unit Magnetic Flux Table (`6 × 5 = 30` ordered pairs; base = `Weber` `1 Wb`):**
+  - `Weber` (`Wb`, `1`)
+  - `Milliweber` (`mWb`, `1e-3` = `0.001 Wb`)
+  - `Maxwell` (`Mx`, `1e-8` Wb — CGS-EMU magnetic flux unit; kept strictly separate from `Gauss sq cm` with dedicated `maxwell-to-gauss-sq-cm-converter` and `gauss-sq-cm-to-maxwell-converter` pages, never merged)
+  - `Volt Second` (`V·s`, `1` — equivalent SI definition of `1 Wb`, kept strictly separate)
+  - `Tesla sq Meter` (`T·m²`, `1` — equivalent SI definition of `1 Wb`, kept strictly separate)
+  - `Gauss sq cm` (`G·cm²`, `1e-8` Wb — numerically equal to `1 Mx = 10⁻⁸ Wb`, kept strictly separate, never merged)
+- **Scale & Locale Parity:** EN + UR pages follow existing engine tools; HI/AR/BN keep the existing English fallback notice (`loc(..., lang)`). Tracker total updates to `2,827 + 30 = 2,857` (`17` core + `2,840` engine tools across `32` engine categories). Owner is `"Zainab Fatima"` everywhere. Architecture leak score is `0`.

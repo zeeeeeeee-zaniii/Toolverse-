@@ -13,6 +13,7 @@ import {
   Gauge,
   HardDrive,
   Maximize2,
+  Monitor,
   RefreshCw,
   ShieldCheck,
   Sparkles,
@@ -1159,7 +1160,15 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                   {currencySnapshot?.fetchedAtIso && (
                     <span className="tv-mono text-[11px] block" style={{ color: 'var(--tv-ink-muted)' }} dir="ltr">
                       {new Date(currencySnapshot.fetchedAtIso).toLocaleString(
-                        lang === 'ar' ? 'ar' : lang === 'hi' ? 'hi-IN' : lang === 'ur' ? 'ur-PK' : 'en-US',
+                        lang === 'ar'
+                          ? 'ar'
+                          : lang === 'hi'
+                            ? 'hi-IN'
+                            : lang === 'ur'
+                              ? 'ur-PK'
+                              : lang === 'bn'
+                                ? 'bn-BD'
+                                : 'en-US',
                       )}
                     </span>
                   )}
@@ -1708,6 +1717,38 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                   </div>
                 )}
 
+              {unitTable?.id === 'unit-conversion-screen-size' &&
+                activeFromUnit &&
+                activeToUnit && (
+                  <div
+                    className="p-3 text-xs rounded-lg border flex items-start gap-2.5"
+                    style={{
+                      backgroundColor: 'var(--tv-surface-raised)',
+                      borderColor: 'var(--tv-gold)',
+                      color: 'var(--tv-ink)',
+                    }}
+                  >
+                    <Monitor className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--tv-gold-ink)' }} aria-hidden="true" />
+                    <div className="space-y-1">
+                      <div className="font-bold">
+                        {lang === 'ur'
+                          ? 'طے شدہ مفروضات اور اضافی اکائیوں کا نوٹ (Screen Size Assumptions):'
+                          : 'Stated Assumptions & Relative Unit Note:'}
+                      </div>
+                      <div style={{ color: 'var(--tv-ink-muted)' }}>
+                        {lang === 'ur'
+                          ? 'یہ تبدیلی 96 DPI اور 16px root font size کے طے شدہ معیار پر مبنی ہے (1 in = 2.54 cm = 96 px = 72 pt = 6 picas = 6 em = 6 rem)۔'
+                          : 'Calculated using stated assumptions: 96 DPI and 16px root font size (1 in = 2.54 cm = 96 px = 72 pt = 6 picas = 6 em = 6 rem).'}
+                      </div>
+                      <div style={{ color: 'var(--tv-ink-muted)' }}>
+                        {lang === 'ur'
+                          ? 'اہم نوٹ: px، em اور rem اضافی (relative) CSS/ٹائپوگرافک اکائیاں ہیں، اصل جسمانی اسکرین سائز نہیں (اصل جسمانی پیمائش ڈسپلے DPI اور فونٹ سائز پر منحصر ہوتی ہے)۔'
+                          : 'Important: px, em, and rem are relative CSS/typographic units, not physical screen size — actual physical rendering depends on display pixel density and inherited font size.'}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
               {/* Exact Factor & Execution Metadata */}
               <div
                 className="pt-3 border-t flex flex-wrap items-center justify-between gap-3 text-xs"
@@ -1825,6 +1866,13 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                       : 'lb per Gallon uses the US gallon (3.785411784 L); slug per Cubic Foot is the imperial mass-density unit.'}
                   </div>
                 )}
+              {unitTable?.id === 'unit-conversion-screen-size' && (
+                <div className="text-xs opacity-80">
+                  {lang === 'ur'
+                    ? 'طے شدہ مفروضات: 96 DPI اور 16px root font size (1 in = 2.54 cm = 96 px = 72 pt = 6 picas = 6 em = 6 rem)۔ px، em اور rem اضافی (relative) CSS اکائیاں ہیں، جسمانی اسکرین سائز نہیں۔'
+                    : 'Stated assumptions: 96 DPI and 16px root font size (1 in = 2.54 cm = 96 px = 72 pt = 6 picas = 6 em = 6 rem). Note: px, em, and rem are relative CSS/typographic units, not physical screen size.'}
+                </div>
+              )}
             </div>
           </noscript>
         </section>

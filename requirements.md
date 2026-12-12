@@ -475,3 +475,103 @@ ToolVerse helps visitors find the right browser utility for their task quickly, 
 2. **Translated Scope & Honest Labelling:**
    - Homepage UI, all 31 category taxonomy labels, Arabic + Arabizi + diacritic-insensitive search vocabulary (`"عد الكلمات"`, `"عدّ الكلمات"`, `"عداد الكلمات"`, `"adad al-kalimat"`, `"word counter arabic"`), and `/ar/word-counter/` (`10` words / `58` chars / `49` no-spaces / `1` sentence / `106 B` Arabic sample verified).
    - Untranslated tools show `"not yet translated — showing English"`, retain original tool names (`§E9`), show localized `"Machine-translated — report an error"`, carry `<meta name="robots" content="noindex, nofollow" />`, and never appear in `hreflang` or `/sitemap.xml`.
+
+---
+
+## 36. Language Step 3 — Bengali (`bn`, LTR) Draft Locale Scaffold, Homepage & Word Counter
+1. **Locale Scaffold (`bn`, `dir="ltr"`):**
+   - `/bn/` routes alongside `/en/`, `/ur/`, `/hi/`, `/ar/`. `বাংলা` (`bn`) uses `lang="bn"`, `dir="ltr"` (no RTL flip), `Noto Sans Bengali` typography, ICU formatting via `Intl.NumberFormat('bn-BD')`, and zero flag icons.
+   - `বাংলা` is selectable in the header/footer language menu with a **Draft** badge (never `Soon`); switching opens the same active page/tool/category/query under `/bn/` with zero IP redirects. Menu & footer summary reads **`2 Live · 3 Draft · 25 Soon`**.
+2. **Translated Scope & Search (`§E7/E9/E11`):**
+   - Translates ONLY homepage UI, all 31 category taxonomy labels, search vocabulary, and `/bn/word-counter/` (`"প্রতিদিনের টুল, দ্রুত এবং সবসময় ফ্রি।"` = `6` words / `38` chars w/ spaces / `33` w/o spaces / `1` sentence / `102` UTF-8 bytes).
+   - Remaining `2,664` tools show visible localized `"not yet translated — showing English"` notice while keeping original tool names untouched.
+   - Search queries `"শব্দ গণনা"`, `"শব্দ কাউন্টার"`, `"shobdo gonona"`, `"word counter bengali"` rank Word Counter `#1`; existing `"alfaz ginti"`, `"shabd ginna"`, `"adad al-kalimat"`, `"hex to rgb"` stay `#1`.
+3. **Honest Labelling & Preservation:**
+   - Every `/bn/` route shows localized `"Machine-translated — report an error"` with working report form, sets `<meta name="robots" content="noindex, nofollow" />`, avoids any `"Bengali supported"` claim, and stays excluded from `hreflang` and `server.ts` `/sitemap.xml`. All `2,665` tools and existing theme remain untouched.
+
+---
+
+## 37. Engine Step 27 — 42 Unit Conversion — Screen Size Tools
+1. **Preservation & Existing Engine Reuse:**
+   - Preserves ALL existing `2,665` tools, `5` locales (`EN`/`UR` live, `HI`/`AR`/`BN` draft selectable — `2 Live · 3 Draft · 25 Soon`), admin, search, existing theme, `0 B` privacy, and `"Zainab Fatima"` ownership untouched.
+   - Reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`.
+2. **Exact 7-Unit Screen Size Table (`7 × 6 = 42` ordered pairs; `base = Inches Screen Size`):**
+   - `Inches Screen Size` (`1`), `Centimeters Screen Size` (`1 / 2.54`), `Pixels Screen Size` (`1 / 96`), `Points Screen Size` (`1 / 72`), `Picas Screen Size` (`1 / 6`), `Em Screen Size` (`1 / 6`), `Rem Screen Size` (`1 / 6`).
+   - Exact relation: `1 inch = 2.54 cm = 96 px = 72 pt = 6 picas = 6 em = 6 rem` under stated assumptions **96 DPI** and **16px root font size**.
+   - Every Screen Size converter page must state these assumptions (**96 DPI** and **16px root font size**) and clarify that **px, em, and rem are CSS/typographic relative units, not physical screen size**.
+3. **Search, Locales & Spot-Checks:**
+   - EN + UR pages like all other engine tools; `HI`/`AR`/`BN` preserve existing fallback notice.
+   - Search finds Screen Size pairs cleanly (e.g. `"inches to pixels screen size"` `#1`) while `"alfaz ginti"` and `"hex to rgb"` remain `#1`.
+   - Spot-checks: `1 inch = 2.54 cm`; `1 inch = 96 px`; `72 pt = 6 picas`; `16 px = 1 em`; `1 rem = 16 px`; `2.54 cm = 1 inch`.
+   - Admin Progress updates to `2,665 + 42 = 2,707` (`Unit Conversion — Screen Size 42 / 42`, preserving every prior category count untouched).
+
+
+---
+
+## 38. Engine Step 28 — 30 Unit Conversion — Acceleration Tools
+1. **Preservation & Existing Engine Reuse:**
+   - Preserves ALL existing `2,707` tools, `5` locales (`EN`/`UR` live, `HI`/`AR`/`BN` draft selectable — `2 Live · 3 Draft · 25 Soon`), admin, search, existing theme, `0 B` privacy, and `"Zainab Fatima"` ownership untouched.
+   - Reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`.
+2. **Exact 6-Unit Acceleration Table (`6 × 5 = 30` ordered pairs; `base = Meters per Second Squared`):**
+   - `Meters per Second Squared` (`1`), `Feet per Second Squared` (`0.3048` exact), `g-force` (`9.80665` exact), `Gal` (`0.01`), `Kilometers per Hour per Second` (`1000 / 3600`), `Miles per Hour per Second` (`0.44704` exact).
+3. **Search, Locales & Spot-Checks:**
+   - EN + UR pages like all other engine tools; `HI`/`AR`/`BN` preserve existing fallback notice.
+   - Search ranks `"g force to meters per second squared"` `#1` while `"alfaz ginti"` and `"hex to rgb"` stay `#1`.
+   - Spot-checks: `1 g = 9.80665 m/s²`; `100 Gal = 1 m/s²`; `1 ft/s² = 0.3048 m/s²`; `3.6 km/h/s = 1 m/s²`.
+   - Admin Progress updates to `2,707 + 30 = 2,737` (`Unit Conversion — Acceleration 30 / 30`, preserving every prior category count untouched).
+
+---
+
+## 39. Engine Step 29 — 30 Unit Conversion — Capacitance Tools
+1. **Preservation & Existing Engine Reuse:**
+   - Preserves ALL existing `2,737` tools, `5` locales (`EN`/`UR` live, `HI`/`AR`/`BN` draft selectable — `2 Live · 3 Draft · 25 Soon`), admin, search, existing theme, `0 B` privacy, and `"Zainab Fatima"` ownership untouched.
+   - Reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`.
+2. **Exact 6-Unit Capacitance Table (`6 × 5 = 30` ordered pairs; `base = Farad`):**
+   - `Farad` (`1`), `Millifarad` (`1e-3`), `Microfarad` (`1e-6`), `Nanofarad` (`1e-9`), `Picofarad` (`1e-12`), `Abfarad` (`1e9`).
+3. **Search, Locales & Spot-Checks:**
+   - EN + UR pages like all other engine tools; `HI`/`AR`/`BN` preserve existing fallback notice.
+   - Search ranks `"farad to microfarad"` `#1` while `"alfaz ginti"` and `"hex to rgb"` stay `#1`.
+   - Spot-checks: `1 F = 1000 mF = 1000000 µF`; `1 abF = 1000000000 F`.
+   - Admin Progress updates to `2,737 + 30 = 2,767` (`Unit Conversion — Capacitance 30 / 30`, preserving every prior category count untouched).
+
+---
+
+## 40. Engine Step 30 — 30 Unit Conversion — Dynamic Viscosity Tools
+1. **Preservation & Existing Engine Reuse:**
+   - Preserves ALL existing `2,767` tools, `5` locales (`EN`/`UR` live, `HI`/`AR`/`BN` draft selectable — `2 Live · 3 Draft · 25 Soon`), admin, search, existing theme, `0 B` privacy, and `"Zainab Fatima"` ownership untouched.
+   - Reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`.
+2. **Exact 6-Unit Dynamic Viscosity Table (`6 × 5 = 30` ordered pairs; `base = Pascal Second`):**
+   - `Pascal Second` (`Pa·s`, `1`), `Millipascal Second` (`mPa·s`, `1e-3`), `Centipoise` (`cP`, `1e-3`, separate tools from `mPa·s`, never merged), `Poise` (`P`, `0.1`), `Pound per Foot Second` (`lb/(ft·s)`, `0.45359237 / 0.3048 = 1.4881639435695538 Pa·s`), `Poundal Second per sq ft` (`pdl·s/ft²`, `0.138254954376 / 0.09290304 = 1.4881639435695538 Pa·s`, separate tools from `lb/(ft·s)`, never merged).
+3. **Search, Locales & Spot-Checks:**
+   - EN + UR pages like all other engine tools; `HI`/`AR`/`BN` preserve existing fallback notice.
+   - Search finds Dynamic Viscosity queries (e.g. `"centipoise to pascal second"`, `"pascal second to poise"`) while `"alfaz ginti"` and `"hex to rgb"` remain `#1`.
+   - Spot-checks: `1 Pa·s = 1000 mPa·s = 1000 cP = 10 P`; `1 lb/(ft·s) = 1.48816394356955 Pa·s`; `1 pdl·s/ft² = 1.48816394356955 Pa·s` (`0.138254954376 / 0.09290304`).
+   - Admin Progress updates to `2,767 + 30 = 2,797` (`Unit Conversion — Dynamic Viscosity 30 / 30`, preserving every prior category count untouched).
+
+---
+
+## 41. Engine Step 31 — 30 Unit Conversion — Electric Charge Tools
+1. **Preservation & Existing Engine Reuse:**
+   - Preserves ALL existing `2,797` tools, `5` locales (`EN`/`UR` live, `HI`/`AR`/`BN` draft selectable — `2 Live · 3 Draft · 25 Soon`), admin, search, existing theme, `0 B` privacy, and `"Zainab Fatima"` ownership untouched.
+   - Reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`.
+2. **Exact 6-Unit Electric Charge Table (`6 × 5 = 30` ordered pairs; `base = Coulomb`):**
+   - `Coulomb` (`C`, `1`), `Millicoulomb` (`mC`, `1e-3`), `Microcoulomb` (`µC`, `1e-6`), `Ampere Hour` (`Ah`, `3600`), `Milliampere Hour` (`mAh`, `3.6`), `Franklin` (`Fr`, `1 / 2997924580` = `3.33564095198152e-10 C`, CGS-ESU statcoulomb).
+3. **Search, Locales & Spot-Checks:**
+   - EN + UR pages like all other engine tools; `HI`/`AR`/`BN` preserve existing fallback notice.
+   - Search finds Electric Charge queries (e.g. `"ampere hour to coulomb"`, `"coulomb to millicoulomb"`, `"franklin to coulomb"`) while `"alfaz ginti"` and `"hex to rgb"` remain `#1`.
+   - Spot-checks: `1 Ah = 3600 C`; `1 C = 1000 mC`; `1 mAh = 3.6 C`; `1 Fr = 3.33564095198152e-10 C`.
+   - Admin Progress updates to `2,797 + 30 = 2,827` (`Unit Conversion — Electric Charge 30 / 30`, preserving every prior category count untouched).
+
+---
+
+## 42. Engine Step 32 — 30 Unit Conversion — Magnetic Flux Tools
+1. **Preservation & Existing Engine Reuse:**
+   - Preserves ALL existing `2,827` tools, `5` locales (`EN`/`UR` live, `HI`/`AR`/`BN` draft selectable — `2 Live · 3 Draft · 25 Soon`), admin, search, existing theme, `0 B` privacy, FREE/browser-only/no-login/mobile-first policy, and `"Zainab Fatima"` ownership untouched.
+   - Reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`.
+2. **Exact 6-Unit Magnetic Flux Table (`6 × 5 = 30` ordered pairs; `base = Weber`):**
+   - `Weber` (`Wb`, `1`), `Milliweber` (`mWb`, `1e-3`), `Maxwell` (`Mx`, `1e-8`), `Volt Second` (`V·s`, `1`), `Tesla sq Meter` (`T·m²`, `1`), `Gauss sq cm` (`G·cm²`, `1e-8` — equal to `Maxwell` `1e-8 Wb`, kept strictly separate, never merged; `Wb`/`V·s`/`T·m²` also kept strictly separate).
+3. **Search, Locales & Spot-Checks:**
+   - EN + UR pages like all other engine tools; `HI`/`AR`/`BN` preserve existing fallback notice.
+   - Search finds Magnetic Flux queries (e.g. `"weber to maxwell"`, `"weber to milliweber"`, `"gauss sq cm to weber"`) while `"alfaz ginti"` and `"hex to rgb"` remain `#1`.
+   - Spot-checks: `1 Wb = 1000 mWb = 100000000 Mx` (`1e8 Mx`); `1 Wb = 1 V·s = 1 T·m²`; `1 Mx = 1 G·cm² = 1e-8 Wb`.
+   - Admin Progress updates to `2,827 + 30 = 2,857` (`Unit Conversion — Magnetic Flux 30 / 30`, preserving every prior category count untouched).
