@@ -190,6 +190,14 @@ const POPULAR_TOOLS_BY_GROUP: Record<ToolFilterGroup, string[]> = {
     'kilometers-per-liter-to-miles-per-gallon-us-converter',
     'liters-per-100-km-to-kilometers-per-liter-converter',
     'miles-per-gallon-us-to-liters-per-100-km-converter',
+  ],  'unit-conversion-conductance': [
+    'siemens-to-millisiemens-converter',
+    'siemens-to-mho-converter',
+    'millisiemens-to-siemens-converter',
+  ],  'unit-conversion-electric-resistance': [
+    'ohm-to-kiloohm-converter',
+    'kiloohm-to-ohm-converter',
+    'megaohm-to-kiloohm-converter',
   ],
 };
 

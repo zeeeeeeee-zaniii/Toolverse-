@@ -31,6 +31,8 @@ import { UNIT_CONVERSION_MOLAR_AMOUNT_UNIT_TABLE } from './molarAmountUnits.ts';
 import { UNIT_CONVERSION_RADIATION_DOSE_UNIT_TABLE } from './radiationDoseUnits.ts';
 import { UNIT_CONVERSION_TYPOGRAPHY_UNIT_TABLE } from './typographyUnits.ts';
 import { UNIT_CONVERSION_FUEL_ECONOMY_UNIT_TABLE } from './fuelEconomyUnits.ts';
+import { UNIT_CONVERSION_CONDUCTANCE_UNIT_TABLE } from './conductanceUnits.ts';
+import { UNIT_CONVERSION_ELECTRIC_RESISTANCE_UNIT_TABLE } from './electricResistanceUnits.ts';
 import { UNIT_CONVERSION_SCREEN_SIZE_UNIT_TABLE } from './screenSizeUnits.ts';
 import { UNIT_CONVERSION_TORQUE_UNIT_TABLE } from './unitConversionTorqueUnits.ts';
 import { VOLUME_UNIT_TABLE } from './volumeUnits.ts';
@@ -229,6 +231,8 @@ export const UNIT_TABLES: Record<string, UnitTableDefinition> = {
   'unit-conversion-radiation-dose': UNIT_CONVERSION_RADIATION_DOSE_UNIT_TABLE,
   'unit-conversion-typography': UNIT_CONVERSION_TYPOGRAPHY_UNIT_TABLE,
   'unit-conversion-fuel-economy': UNIT_CONVERSION_FUEL_ECONOMY_UNIT_TABLE,
+  'unit-conversion-conductance': UNIT_CONVERSION_CONDUCTANCE_UNIT_TABLE,
+  'unit-conversion-electric-resistance': UNIT_CONVERSION_ELECTRIC_RESISTANCE_UNIT_TABLE,
 };
 
 export function formatConvertedNumber(value: number, significantDigits = 13): string {

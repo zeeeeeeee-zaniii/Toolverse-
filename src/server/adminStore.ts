@@ -433,6 +433,22 @@ const categories: AdminCategory[] = [
     descriptionEn: 'Full 30 exact fuel economy converters across Miles per Gallon US, Miles per Gallon UK, Kilometers per Liter, Liters per 100 km, Miles per Liter, and Gallons per 100 Miles.',
     sortOrder: 43,
     isActive: true,
+  },  {
+    id: 'cat-unit-conversion-conductance',
+    slug: 'unit-conversion-conductance',
+    nameEn: 'Unit Conversion — Conductance',
+    nameUr: 'یونٹ تبدیلی — کنڈکٹنس (Conductance)',
+    descriptionEn: 'Full 20 exact conductance converters across Siemens, Millisiemens, Microsiemens, Mho, and Kilomho.',
+    sortOrder: 44,
+    isActive: true,
+  },  {
+    id: 'cat-unit-conversion-electric-resistance',
+    slug: 'unit-conversion-electric-resistance',
+    nameEn: 'Unit Conversion — Electric Resistance',
+    nameUr: 'یونٹ تبدیلی — برقی مزاحمت (Electric Resistance)',
+    descriptionEn: 'Full 20 exact electric resistance converters across Ohm, Kiloohm, Megaohm, Milliohm, and Abohm.',
+    sortOrder: 45,
+    isActive: true,
   },
 ];
 
@@ -475,7 +491,9 @@ function isEngineCategoryId(categoryId: string): boolean {
     categoryId === 'cat-unit-conversion-molar-amount' ||
     categoryId === 'cat-unit-conversion-radiation-dose' ||
     categoryId === 'cat-unit-conversion-typography' ||
-    categoryId === 'cat-unit-conversion-fuel-economy'
+    categoryId === 'cat-unit-conversion-fuel-economy' ||
+    categoryId === 'cat-unit-conversion-conductance' ||
+    categoryId === 'cat-unit-conversion-electric-resistance'
   );
 }
 
@@ -2399,6 +2417,10 @@ export async function registerEngineToolsIntoStore(): Promise<number> {
                                                                                 ? 'Typography Pairs'
                                                                                 : def.categorySlug === 'unit-conversion-fuel-economy'
                                                                                   ? 'Fuel Economy Pairs'
+                                                                                  : def.categorySlug === 'unit-conversion-conductance'
+                                                                                    ? 'Conductance Pairs'
+                                                                                    : def.categorySlug === 'unit-conversion-electric-resistance'
+                                                                                      ? 'Electric Resistance Pairs'
                                                                               : 'Length Pairs',
       status: 'published',
       processingMode: 'browser',
@@ -2516,6 +2538,8 @@ export function getAdminProgressSummary(): AdminProgressSummary {
     'cat-unit-conversion-radiation-dose': 30,
     'cat-unit-conversion-typography': 30,
     'cat-unit-conversion-fuel-economy': 30,
+    'cat-unit-conversion-conductance': 20,
+    'cat-unit-conversion-electric-resistance': 20,
   };
 
   const categoriesProgress: CategoryProgressItem[] = getCategories().map((cat) => {

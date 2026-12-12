@@ -55,7 +55,9 @@ export type ToolFilterGroup =
   | 'unit-conversion-molar-amount'
   | 'unit-conversion-radiation-dose'
   | 'unit-conversion-typography'
-  | 'unit-conversion-fuel-economy';
+  | 'unit-conversion-fuel-economy'
+  | 'unit-conversion-conductance'
+  | 'unit-conversion-electric-resistance';
 export type CorePageView =
   | 'home'
   | 'word-counter'
@@ -591,6 +593,28 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
       bn: 'mpg US, mpg UK, km/L, L/100km, mi/L ও gal/100mi-এর সব ৩০টি জ্বালানি সাশ্রয় রূপান্তরকারী',
     },
   },
+  {
+    id: 'unit-conversion-conductance',
+    label: { en: 'Unit Conversion — Conductance', ur: 'یونٹ تبدیلی — کنڈکٹنس (Conductance)', hi: 'यूनिट रूपांतरण — चालकता (Conductance)', ar: 'تحويل الوحدات — الموصلية', bn: 'একক রূপান্তর — পরিবাহিতা (Conductance)' },
+    shortDesc: {
+      en: 'All 20 exact conductance converters across Siemens, Millisiemens, Microsiemens, Mho & Kilomho',
+      ur: 'سیمنز، ملی سیمنز، مائیکرو سیمنز، مو اور کلو مو کی تمام 20 درست تبدیلیاں',
+      hi: 'सीमेंस, मिलीसीमेंस, माइक्रोसीमेंस, म्हो और किलोम्हो के सभी 20 चालकता कन्वर्टर',
+      ar: 'جميع محولات الموصلية الـ 20 عبر سيمنز وميلي سيمنز وميكرو سيمنز ومهو وكيلومهو',
+      bn: 'সিমেন্স, মিলিসিমেন্স, মাইক্রোসিমেন্স, মো ও কিলোমো-এর সব ২০টি পরিবাহিতা রূপান্তরকারী',
+    },
+  },
+  {
+    id: 'unit-conversion-electric-resistance',
+    label: { en: 'Unit Conversion — Electric Resistance', ur: 'یونٹ تبدیلی — برقی مزاحمت (Electric Resistance)', hi: 'यूनिट रूपांतरण — विद्युत प्रतिरोध (Electric Resistance)', ar: 'تحويل الوحدات — المقاومة الكهربائية', bn: 'একক রূপান্তর — বৈদ্যুতিক রোধ (Electric Resistance)' },
+    shortDesc: {
+      en: 'All 20 exact electric resistance converters across Ohm, Kiloohm, Megaohm, Milliohm & Abohm',
+      ur: 'اوہم، کلو اوہم، میگا اوہم، ملی اوہم اور ایب اوہم کی تمام 20 درست تبدیلیاں',
+      hi: 'ओम, किलोओम, मेगाओम, मिलीओम और एबओम के सभी 20 विद्युत प्रतिरोध कन्वर्टर',
+      ar: 'جميع محولات المقاومة الكهربائية الـ 20 عبر أوم وكيلو أوم وميغا أوم وميلي أوم وأب أوم',
+      bn: 'ওহম, কিলোওহম, মেগাওহম, মিলিওহম ও অ্যাবওহম-এর সব ২০টি বৈদ্যুতিক রোধ রূপান্তরকারী',
+    },
+  },
 ];
 
 export interface PlannedLanguageItem {
@@ -1110,6 +1134,22 @@ const FUEL_ECONOMY_SLUG_PARTS = new Set([
   'gallons-per-100-miles',
 ]);
 
+const CONDUCTANCE_SLUG_PARTS = new Set([
+  'siemens',
+  'millisiemens',
+  'microsiemens',
+  'mho',
+  'kilomho',
+]);
+
+const ELECTRIC_RESISTANCE_SLUG_PARTS = new Set([
+  'ohm',
+  'kiloohm',
+  'megaohm',
+  'milliohm',
+  'abohm',
+]);
+
 export function getToolFilterGroup(
   toolOrId: string | { id: string; categorySlug?: string },
 ): ToolFilterGroup {
@@ -1144,6 +1184,8 @@ export function getToolFilterGroup(
   if (catSlug === 'unit-conversion-radiation-dose') return 'unit-conversion-radiation-dose';
   if (catSlug === 'unit-conversion-typography') return 'unit-conversion-typography';
   if (catSlug === 'unit-conversion-fuel-economy') return 'unit-conversion-fuel-economy';
+  if (catSlug === 'unit-conversion-conductance') return 'unit-conversion-conductance';
+  if (catSlug === 'unit-conversion-electric-resistance') return 'unit-conversion-electric-resistance';
   if (catSlug === 'pressure') return 'pressure';
   if (catSlug === 'mass-weight') return 'mass-weight';
   if (catSlug === 'energy') return 'energy';
@@ -1277,6 +1319,12 @@ export function getToolFilterGroup(
     }
     if (FUEL_ECONOMY_SLUG_PARTS.has(fromPart) && FUEL_ECONOMY_SLUG_PARTS.has(toPart)) {
       return 'unit-conversion-fuel-economy';
+    }
+    if (CONDUCTANCE_SLUG_PARTS.has(fromPart) && CONDUCTANCE_SLUG_PARTS.has(toPart)) {
+      return 'unit-conversion-conductance';
+    }
+    if (ELECTRIC_RESISTANCE_SLUG_PARTS.has(fromPart) && ELECTRIC_RESISTANCE_SLUG_PARTS.has(toPart)) {
+      return 'unit-conversion-electric-resistance';
     }
     if (toolId.includes('-per-second-')) {
       return 'data-transfer';
@@ -3953,6 +4001,26 @@ const UNIT_QUERY_CANONICAL: Record<string, string> = {
   'miles-per-liter': 'miles-per-liter',
   'miles-per-litre': 'miles-per-liter',
   'gallons-per-100-miles': 'gallons-per-100-miles',
+  siemens: 'siemens',
+  millisiemens: 'millisiemens',
+  microsiemens: 'microsiemens',
+  mho: 'mho',
+  mhos: 'mho',
+  kilomho: 'kilomho',
+  kilomhos: 'kilomho',
+  ohm: 'ohm',
+  ohms: 'ohm',
+  kiloohm: 'kiloohm',
+  kiloohms: 'kiloohm',
+  kohm: 'kiloohm',
+  megaohm: 'megaohm',
+  megaohms: 'megaohm',
+  megohm: 'megaohm',
+  megohms: 'megaohm',
+  milliohm: 'milliohm',
+  milliohms: 'milliohm',
+  abohm: 'abohm',
+  abohms: 'abohm',
 };
 
 function canonicalizeUnitPhrase(phrase: string): string {

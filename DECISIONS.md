@@ -655,3 +655,27 @@
   - `Gallons per 100 Miles` (`gal/100mi`, `42.5143707430272 ÷ value` to km/L, US gallons)
 - **Scope Note:** US gallon = 3.785411784 L exactly, UK gallon = 4.54609 L exactly, mile = 1.609344 km exactly. Zero/negative input is rejected with a friendly error — never Infinity/NaN. Summaries/formulas state the reciprocal via-km/L route instead of a misleading linear "1 = …" factor.
 - **Scale & Locale Parity:** EN + UR pages follow existing engine tools; HI/AR/BN keep the existing English fallback notice (`loc(..., lang)`). Tracker total updates to `3,007 + 30 = 3,037` (`17` core + `3,020` engine tools across `38` engine categories). Owner is `"Zainab Fatima"` everywhere. Architecture leak score is `0`.
+
+## DEC-057 — Engine Step 39: 20 Unit Conversion — Conductance Tools on Existing Engine & Template (2026-12-12)
+- **Approved by Owner / Admin:** Zainab Fatima
+- **Reuse Policy:** Zero rebuild, zero new engine architecture, and zero theme/locale changes (`3,037` prior tools, `5` languages `2 Live · 3 Draft · 25 Soon`, admin, search, `0 B` privacy, and existing `omni-obsidian` / `--tv-*` theme preserved untouched) — reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`. Every tool is a real, functional converter from the verified 10,000-tool CSV list (TV-T-6139–TV-T-6158) — no placeholder/filler tools.
+- **5-Unit Conductance Table (`5 × 4 = 20` ordered pairs; base = `Siemens` `1 S`):**
+  - `Siemens` (`S`, `1`)
+  - `Millisiemens` (`mS`, `0.001`)
+  - `Microsiemens` (`µS`, `0.000001`)
+  - `Mho` (`℧`, `1` — `1 mho = 1 siemens` exactly, kept as its own unit)
+  - `Kilomho` (`k℧`, `1000`)
+- **Scope Note:** Bare `s` / `ms` / `us` are deliberately NOT aliases or search canonicals — they belong to Second / Millisecond / Microsecond (Time); only full unit names (`siemens`, `millisiemens`, `microsiemens`, `mho`, `kilomho`) canonicalize to Conductance.
+- **Scale & Locale Parity:** EN + UR pages follow existing engine tools; HI/AR/BN keep the existing English fallback notice (`loc(..., lang)`). Tracker total updates to `3,037 + 20 = 3,057` (`17` core + `3,040` engine tools across `39` engine categories). Owner is `"Zainab Fatima"` everywhere. Architecture leak score is `0`.
+
+## DEC-058 — Engine Step 40: 20 Unit Conversion — Electric Resistance Tools on Existing Engine & Template (2026-12-12)
+- **Approved by Owner / Admin:** Zainab Fatima
+- **Reuse Policy:** Zero rebuild, zero new engine architecture, and zero theme/locale changes (`3,057` prior tools, `5` languages `2 Live · 3 Draft · 25 Soon`, admin, search, `0 B` privacy, and existing `omni-obsidian` / `--tv-*` theme preserved untouched) — reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`. Every tool is a real, functional converter from the verified 10,000-tool CSV list (TV-T-6367–TV-T-6386) — no placeholder/filler tools.
+- **5-Unit Electric Resistance Table (`5 × 4 = 20` ordered pairs; base = `Ohm` `1 Ω`):**
+  - `Ohm` (`Ω`, `1`)
+  - `Kiloohm` (`kΩ`, `1000`)
+  - `Megaohm` (`MΩ`, `1000000`)
+  - `Milliohm` (`mΩ`, `0.001`)
+  - `Abohm` (`abΩ`, `0.000000001` — `1 abohm = 10^-9 ohm` exactly, CGS electromagnetic unit)
+- **Scope Note:** Only full unit names (`ohm`, `kiloohm`, `megaohm`/`megohm`, `milliohm`, `abohm`) canonicalize to Electric Resistance — no bare single-letter symbol canonicals are claimed from existing categories.
+- **Scale & Locale Parity:** EN + UR pages follow existing engine tools; HI/AR/BN keep the existing English fallback notice (`loc(..., lang)`). Tracker total updates to `3,057 + 20 = 3,077` (`17` core + `3,060` engine tools across `40` engine categories). Owner is `"Zainab Fatima"` everywhere. Architecture leak score is `0`.

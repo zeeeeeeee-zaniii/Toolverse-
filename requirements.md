@@ -664,3 +664,33 @@ ToolVerse helps visitors find the right browser utility for their task quickly, 
    - Search finds Fuel Economy queries (e.g. `"km per liter to mpg"`, `"fuel average badlo"`, `"liters per 100 km to km per liter"`) while `"alfaz ginti"`, `"px to rem"` and `"gray to rad"` remain `#1`.
    - Spot-checks: `30 mpg US = 7.840486111111111 L/100km`; `40 mpg UK = 14.160247597385885 km/L`; `15 km/L = 6.666666666666667 L/100km`; `8 L/100km = 29.401822916666667 mpg US`; `25 mpg US = 4 gal/100mi`; `12 km/L = 7.456454306848007 mi/L`.
    - Admin Progress updates to `3,007 + 30 = 3,037` (`Unit Conversion — Fuel Economy 30 / 30`, preserving every prior category count untouched).
+
+---
+
+## 49. Engine Step 39 — 20 Unit Conversion — Conductance Tools
+1. **Preservation & Existing Engine Reuse:**
+   - Preserves ALL existing `3,037` tools, `5` locales (`EN`/`UR` live, `HI`/`AR`/`BN` draft selectable — `2 Live · 3 Draft · 25 Soon`), admin, search, existing theme, `0 B` privacy, FREE/browser-only/no-login/mobile-first policy, and `"Zainab Fatima"` ownership untouched.
+   - Reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`. Real functional tools only, from the verified 10,000-tool CSV list (TV-T-6139–TV-T-6158) — no fake/filler tools.
+2. **Exact 5-Unit Conductance Table (`5 × 4 = 20` ordered pairs; `base = Siemens`):**
+   - `Siemens` (`S`, `1`), `Millisiemens` (`mS`, `0.001`), `Microsiemens` (`µS`, `0.000001`), `Mho` (`℧`, `1` — `1 mho = 1 siemens` exactly, kept separate), `Kilomho` (`k℧`, `1000`).
+   - Bare `s` / `ms` / `us` never canonicalize to Conductance (Time keeps them).
+3. **Search, Locales & Spot-Checks:**
+   - EN + UR pages like all other engine tools; `HI`/`AR`/`BN` preserve existing fallback notice.
+   - Search finds Conductance queries (e.g. `"siemens to millisiemens"`, `"conductance badlo"`, `"siemens to mho"`) while `"alfaz ginti"`, `"second to minute"` and `"millisecond to second"` remain `#1`.
+   - Spot-checks: `1 Siemens = 1000 Millisiemens`; `1 Siemens = 1 Mho`; `1 Kilomho = 1000 Siemens`; `500 Millisiemens = 0.5 Siemens`; `1 Siemens = 1000000 Microsiemens`.
+   - Admin Progress updates to `3,037 + 20 = 3,057` (`Unit Conversion — Conductance 20 / 20`, preserving every prior category count untouched).
+
+---
+
+## 50. Engine Step 40 — 20 Unit Conversion — Electric Resistance Tools
+1. **Preservation & Existing Engine Reuse:**
+   - Preserves ALL existing `3,057` tools, `5` locales (`EN`/`UR` live, `HI`/`AR`/`BN` draft selectable — `2 Live · 3 Draft · 25 Soon`), admin, search, existing theme, `0 B` privacy, FREE/browser-only/no-login/mobile-first policy, and `"Zainab Fatima"` ownership untouched.
+   - Reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`. Real functional tools only, from the verified 10,000-tool CSV list (TV-T-6367–TV-T-6386) — no fake/filler tools.
+2. **Exact 5-Unit Electric Resistance Table (`5 × 4 = 20` ordered pairs; `base = Ohm`):**
+   - `Ohm` (`Ω`, `1`), `Kiloohm` (`kΩ`, `1000`), `Megaohm` (`MΩ`, `1000000`), `Milliohm` (`mΩ`, `0.001`), `Abohm` (`abΩ`, `0.000000001`).
+   - Only full unit names canonicalize to Electric Resistance; no bare symbol canonicals claimed.
+3. **Search, Locales & Spot-Checks:**
+   - EN + UR pages like all other engine tools; `HI`/`AR`/`BN` preserve existing fallback notice.
+   - Search finds Electric Resistance queries (e.g. `"ohm to kiloohm"`, `"resistance badlo"`, `"ohm badlo"`, `"kiloohm to ohm"`) while `"alfaz ginti"`, `"siemens to millisiemens"` and `"volt to millivolt"` remain `#1`.
+   - Spot-checks: `1 Kiloohm = 1000 Ohm`; `1 Megaohm = 1000 Kiloohm`; `500 Milliohm = 0.5 Ohm`; `1 Ohm = 1000000000 Abohm`; `2.2 Kiloohm = 2200 Ohm`.
+   - Admin Progress updates to `3,057 + 20 = 3,077` (`Unit Conversion — Electric Resistance 20 / 20`, preserving every prior category count untouched).
