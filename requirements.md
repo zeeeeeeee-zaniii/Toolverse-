@@ -769,3 +769,48 @@ ToolVerse helps visitors find the right browser utility for their task quickly, 
    - Search finds Surface Tension queries (e.g. `"newtons per meter to dynes per centimeter"`, `"surface tension badlo"`) while `"alfaz ginti"` and `"volt to millivolt"` remain `#1`.
    - Spot-checks: `1 Newtons per Meter = 1000 Dynes per Centimeter`; `72 Dynes per Centimeter = 0.072 Newtons per Meter`; `1 Pound per Foot = 14.5939029372064 Newtons per Meter`; `5 Erg per sq cm = 5 Dynes per Centimeter`; `1 Newtons per Meter = 1000 Erg per sq cm`.
    - Admin Progress updates to `3,149 + 12 = 3,161` (`Unit Conversion — Surface Tension 12 / 12`, preserving every prior category count untouched).
+
+---
+
+## 56. Engine Step 46 — 12 Unit Conversion — Specific Volume Tools
+1. **Preservation & Existing Engine Reuse:**
+   - Preserves ALL existing `3,161` tools, `5` locales (`EN`/`UR` live, `HI`/`AR`/`BN` draft selectable — `2 Live · 3 Draft · 25 Soon`), admin, search, existing theme, `0 B` privacy, FREE/browser-only/no-login/mobile-first policy, and `"Zainab Fatima"` ownership untouched.
+   - Reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`. Real functional tools only, from the verified 10,000-tool CSV list (TV-T-6247–TV-T-6258) — no fake/filler tools.
+2. **Exact 4-Unit Specific Volume Table (`4 × 3 = 12` ordered pairs; `base = Cubic Meters per kg`):**
+   - `Cubic Meters per kg` (`m³/kg`, `1`), `Cubic Feet per lb` (`ft³/lb`, `0.06242796057614461`), `Liters per kg` (`L/kg`, `0.001`), `Gallons per lb` (`gal/lb`, `0.008345404452019332`). Gallon = US gallon (3.785411784 L exactly); 1 lb = 0.45359237 kg exactly; 1 ft = 0.3048 m exactly.
+   - Only full unit phrases canonicalize to Specific Volume.
+3. **Search, Locales & Spot-Checks:**
+   - EN + UR pages like all other engine tools; `HI`/`AR`/`BN` preserve existing fallback notice.
+   - Search finds Specific Volume queries (e.g. `"cubic meters per kg to liters per kg"`, `"specific volume badlo"`) while `"alfaz ginti"` and `"volt to millivolt"` remain `#1`.
+   - Spot-checks: `1 Cubic Meters per kg = 1000 Liters per kg`; `1 Cubic Feet per lb = 0.0624279605761446 Cubic Meters per kg`; `1 Gallons per lb = 0.00834540445201933 Cubic Meters per kg`; `1000 Liters per kg = 1 Cubic Meters per kg`; `1 Cubic Meters per kg = 16.0184633739601 Cubic Feet per lb`.
+   - Admin Progress updates to `3,161 + 12 = 3,173` (`Unit Conversion — Specific Volume 12 / 12`, preserving every prior category count untouched).
+
+---
+
+## 57. Engine Step 47 — 12 Unit Conversion — Moment of Inertia Tools
+1. **Preservation & Existing Engine Reuse:**
+   - Preserves ALL existing `3,173` tools, `5` locales (`EN`/`UR` live, `HI`/`AR`/`BN` draft selectable — `2 Live · 3 Draft · 25 Soon`), admin, search, existing theme, `0 B` privacy, FREE/browser-only/no-login/mobile-first policy, and `"Zainab Fatima"` ownership untouched.
+   - Reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`. Real functional tools only, from the verified 10,000-tool CSV list (TV-T-6325–TV-T-6336) — no fake/filler tools.
+2. **Exact 4-Unit Moment of Inertia Table (`4 × 3 = 12` ordered pairs; `base = kg sq Meter`):**
+   - `kg sq Meter` (`kg·m²`, `1`), `g sq Centimeter` (`g·cm²`, `0.0000001`), `lb sq Foot` (`lb·ft²`, `0.0421401100938048`), `slug sq Foot` (`slug·ft²`, `1.3558179483314004`). lb = pound-mass (0.45359237 kg exactly); 1 ft = 0.3048 m exactly; slug = 14.593902937206364 kg (1 slug = 1 lbf·s²/ft, lbf = 4.4482216152605 N exactly).
+   - Only full unit phrases canonicalize to Moment of Inertia.
+3. **Search, Locales & Spot-Checks:**
+   - EN + UR pages like all other engine tools; `HI`/`AR`/`BN` preserve existing fallback notice.
+   - Search finds Moment of Inertia queries (e.g. `"kg sq meter to g sq centimeter"`, `"moment of inertia badlo"`) while `"alfaz ginti"` and `"volt to millivolt"` remain `#1`.
+   - Spot-checks: `1 kg sq Meter = 10000000 g sq Centimeter`; `1 slug sq Foot = 1.3558179483314 kg sq Meter`; `1 lb sq Foot = 0.0421401100938048 kg sq Meter`; `10000000 g sq Centimeter = 1 kg sq Meter`; `1 kg sq Meter = 23.7303604042319 lb sq Foot`.
+   - Admin Progress updates to `3,173 + 12 = 3,185` (`Unit Conversion — Moment of Inertia 12 / 12`, preserving every prior category count untouched).
+
+---
+
+## 58. Engine Step 48 — 12 Unit Conversion — Specific Heat Tools
+1. **Preservation & Existing Engine Reuse:**
+   - Preserves ALL existing `3,185` tools, `5` locales (`EN`/`UR` live, `HI`/`AR`/`BN` draft selectable — `2 Live · 3 Draft · 25 Soon`), admin, search, existing theme, `0 B` privacy, FREE/browser-only/no-login/mobile-first policy, and `"Zainab Fatima"` ownership untouched.
+   - Reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`. Real functional tools only, from the verified 10,000-tool CSV list (TV-T-6349–TV-T-6360) — no fake/filler tools.
+2. **Exact 4-Unit Specific Heat Table (`4 × 3 = 12` ordered pairs; `base = Joules per kg Kelvin`):**
+   - `Joules per kg Kelvin` (`J/(kg·K)`, `1`), `BTU per lb Fahrenheit` (`BTU/(lb·°F)`, `4186.8`), `cal per g Celsius` (`cal/(g·°C)`, `4184`), `kJ per kg Kelvin` (`kJ/(kg·K)`, `1000`). BTU = BTU(IT) (1055.05585262 J exactly); cal = thermochemical calorie cal_th (4.184 J exactly); 1 lb = 0.45359237 kg exactly; °F interval = 5/9 K, °C interval = 1 K. Hence 1 BTU/(lb·°F) = 4186.8 J/(kg·K) and 1 cal/(g·°C) = 4184 J/(kg·K) exactly — kept separate.
+   - Only full unit phrases canonicalize to Specific Heat.
+3. **Search, Locales & Spot-Checks:**
+   - EN + UR pages like all other engine tools; `HI`/`AR`/`BN` preserve existing fallback notice.
+   - Search finds Specific Heat queries (e.g. `"joules per kg kelvin to btu per lb fahrenheit"`, `"specific heat badlo"`) while `"alfaz ginti"` and `"volt to millivolt"` remain `#1`.
+   - Spot-checks: `1 BTU per lb Fahrenheit = 4186.8 Joules per kg Kelvin`; `1 cal per g Celsius = 4184 Joules per kg Kelvin`; `4186.8 Joules per kg Kelvin = 4.1868 kJ per kg Kelvin`; `1 kJ per kg Kelvin = 1000 Joules per kg Kelvin`; `1 cal per g Celsius = 0.999331231489443 BTU per lb Fahrenheit`.
+   - Admin Progress updates to `3,185 + 12 = 3,197` (`Unit Conversion — Specific Heat 12 / 12`, preserving every prior category count untouched).

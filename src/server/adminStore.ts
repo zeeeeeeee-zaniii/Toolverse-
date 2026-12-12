@@ -485,6 +485,27 @@ const categories: AdminCategory[] = [
     nameUr: 'یونٹ تبدیلی — سطحی تناؤ (Surface Tension)',
     descriptionEn: 'Full 12 exact surface tension converters across Newtons per Meter, Dynes per Centimeter, Pound per Foot, Erg per sq cm.',
     sortOrder: 50,
+    isActive: true,  },  {
+    id: 'cat-unit-conversion-specific-volume',
+    slug: 'unit-conversion-specific-volume',
+    nameEn: 'Unit Conversion — Specific Volume',
+    nameUr: 'یونٹ تبدیلی — مخصوص حجم (Specific Volume)',
+    descriptionEn: 'Full 12 exact specific volume converters across Cubic Meters per kg, Cubic Feet per lb, Liters per kg, Gallons per lb.',
+    sortOrder: 51,
+    isActive: true,  },  {
+    id: 'cat-unit-conversion-moment-of-inertia',
+    slug: 'unit-conversion-moment-of-inertia',
+    nameEn: 'Unit Conversion — Moment of Inertia',
+    nameUr: 'یونٹ تبدیلی — مومنٹ آف انرشیا (Moment of Inertia)',
+    descriptionEn: 'Full 12 exact moment of inertia converters across kg sq Meter, g sq Centimeter, lb sq Foot, slug sq Foot.',
+    sortOrder: 52,
+    isActive: true,  },  {
+    id: 'cat-unit-conversion-specific-heat',
+    slug: 'unit-conversion-specific-heat',
+    nameEn: 'Unit Conversion — Specific Heat',
+    nameUr: 'یونٹ تبدیلی — مخصوص حرارت (Specific Heat)',
+    descriptionEn: 'Full 12 exact specific heat converters across Joules per kg Kelvin, BTU per lb Fahrenheit, cal per g Celsius, kJ per kg Kelvin.',
+    sortOrder: 53,
     isActive: true,
   },
 ];
@@ -535,7 +556,10 @@ function isEngineCategoryId(categoryId: string): boolean {
     categoryId === 'cat-unit-conversion-electric-field' ||
     categoryId === 'cat-unit-conversion-wave-number' ||
     categoryId === 'cat-unit-conversion-thermal-conductivity' ||
-    categoryId === 'cat-unit-conversion-surface-tension'
+    categoryId === 'cat-unit-conversion-surface-tension' ||
+    categoryId === 'cat-unit-conversion-specific-volume' ||
+    categoryId === 'cat-unit-conversion-moment-of-inertia' ||
+    categoryId === 'cat-unit-conversion-specific-heat'
   );
 }
 
@@ -2473,6 +2497,12 @@ export async function registerEngineToolsIntoStore(): Promise<number> {
                                                                                       ? 'Thermal Conductivity Pairs'
                                                                                     : def.categorySlug === 'unit-conversion-surface-tension'
                                                                                       ? 'Surface Tension Pairs'
+                                                                                    : def.categorySlug === 'unit-conversion-specific-volume'
+                                                                                      ? 'Specific Volume Pairs'
+                                                                                    : def.categorySlug === 'unit-conversion-moment-of-inertia'
+                                                                                      ? 'Moment of Inertia Pairs'
+                                                                                    : def.categorySlug === 'unit-conversion-specific-heat'
+                                                                                      ? 'Specific Heat Pairs'
                                                                               : 'Length Pairs',
       status: 'published',
       processingMode: 'browser',
@@ -2597,6 +2627,9 @@ export function getAdminProgressSummary(): AdminProgressSummary {
     'cat-unit-conversion-wave-number': 20,
     'cat-unit-conversion-thermal-conductivity': 12,
     'cat-unit-conversion-surface-tension': 12,
+    'cat-unit-conversion-specific-volume': 12,
+    'cat-unit-conversion-moment-of-inertia': 12,
+    'cat-unit-conversion-specific-heat': 12,
   };
 
   const categoriesProgress: CategoryProgressItem[] = getCategories().map((cat) => {

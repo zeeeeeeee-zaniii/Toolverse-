@@ -215,6 +215,18 @@ const POPULAR_TOOLS_BY_GROUP: Record<ToolFilterGroup, string[]> = {
     'newtons-per-meter-to-dynes-per-centimeter-converter',
     'newtons-per-meter-to-pound-per-foot-converter',
     'dynes-per-centimeter-to-newtons-per-meter-converter',
+  ],  'unit-conversion-specific-volume': [
+    'cubic-meters-per-kg-to-cubic-feet-per-lb-converter',
+    'cubic-meters-per-kg-to-liters-per-kg-converter',
+    'cubic-feet-per-lb-to-cubic-meters-per-kg-converter',
+  ],  'unit-conversion-moment-of-inertia': [
+    'kg-sq-meter-to-g-sq-centimeter-converter',
+    'kg-sq-meter-to-lb-sq-foot-converter',
+    'g-sq-centimeter-to-kg-sq-meter-converter',
+  ],  'unit-conversion-specific-heat': [
+    'joules-per-kg-kelvin-to-btu-per-lb-fahrenheit-converter',
+    'joules-per-kg-kelvin-to-cal-per-g-celsius-converter',
+    'btu-per-lb-fahrenheit-to-joules-per-kg-kelvin-converter',
   ],
 };
 

@@ -287,6 +287,9 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
       'unit-conversion-wave-number': [],
       'unit-conversion-thermal-conductivity': [],
       'unit-conversion-surface-tension': [],
+      'unit-conversion-specific-volume': [],
+      'unit-conversion-moment-of-inertia': [],
+      'unit-conversion-specific-heat': [],
     };
     for (const item of liveTools) {
       grouped[getToolFilterGroup(item)].push(item);

@@ -62,7 +62,10 @@ export type ToolFilterGroup =
   | 'unit-conversion-electric-field'
   | 'unit-conversion-wave-number'
   | 'unit-conversion-thermal-conductivity'
-  | 'unit-conversion-surface-tension';
+  | 'unit-conversion-surface-tension'
+  | 'unit-conversion-specific-volume'
+  | 'unit-conversion-moment-of-inertia'
+  | 'unit-conversion-specific-heat';
 export type CorePageView =
   | 'home'
   | 'word-counter'
@@ -671,6 +674,36 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
       ar: 'جميع محولات التوتر السطحي الـ 12 عبر Newtons per Meter, Dynes per Centimeter, Pound per Foot, Erg per sq cm',
       bn: 'Newtons per Meter, Dynes per Centimeter, Pound per Foot, Erg per sq cm-এর সব 12টি পৃষ্ঠ টান রূপান্তরকারী',
     },
+  }, {
+    id: 'unit-conversion-specific-volume',
+    label: { en: 'Unit Conversion — Specific Volume', ur: 'یونٹ تبدیلی — مخصوص حجم (Specific Volume)', hi: 'यूनिट रूपांतरण — विशिष्ट आयतन (Specific Volume)', ar: 'تحويل الوحدات — الحجم النوعي', bn: 'একক রূপান্তর — নির্দিষ্ট আয়তন (Specific Volume)' },
+    shortDesc: {
+      en: 'All 12 exact specific volume converters across Cubic Meters per kg, Cubic Feet per lb, Liters per kg, Gallons per lb',
+      ur: 'Cubic Meters per kg, Cubic Feet per lb, Liters per kg, Gallons per lb کی تمام 12 درست تبدیلیاں',
+      hi: 'Cubic Meters per kg, Cubic Feet per lb, Liters per kg, Gallons per lb के सभी 12 विशिष्ट आयतन कन्वर्टर',
+      ar: 'جميع محولات الحجم النوعي الـ 12 عبر Cubic Meters per kg, Cubic Feet per lb, Liters per kg, Gallons per lb',
+      bn: 'Cubic Meters per kg, Cubic Feet per lb, Liters per kg, Gallons per lb-এর সব 12টি নির্দিষ্ট আয়তন রূপান্তরকারী',
+    },
+  }, {
+    id: 'unit-conversion-moment-of-inertia',
+    label: { en: 'Unit Conversion — Moment of Inertia', ur: 'یونٹ تبدیلی — مومنٹ آف انرشیا (Moment of Inertia)', hi: 'यूनिट रूपांतरण — जड़त्व आघूर्ण (Moment of Inertia)', ar: 'تحويل الوحدات — عزم القصور الذاتي', bn: 'একক রূপান্তর — জড়তার ভ্রামক (Moment of Inertia)' },
+    shortDesc: {
+      en: 'All 12 exact moment of inertia converters across kg sq Meter, g sq Centimeter, lb sq Foot, slug sq Foot',
+      ur: 'kg sq Meter, g sq Centimeter, lb sq Foot, slug sq Foot کی تمام 12 درست تبدیلیاں',
+      hi: 'kg sq Meter, g sq Centimeter, lb sq Foot, slug sq Foot के सभी 12 जड़त्व आघूर्ण कन्वर्टर',
+      ar: 'جميع محولات عزم القصور الذاتي الـ 12 عبر kg sq Meter, g sq Centimeter, lb sq Foot, slug sq Foot',
+      bn: 'kg sq Meter, g sq Centimeter, lb sq Foot, slug sq Foot-এর সব 12টি জড়তার ভ্রামক রূপান্তরকারী',
+    },
+  }, {
+    id: 'unit-conversion-specific-heat',
+    label: { en: 'Unit Conversion — Specific Heat', ur: 'یونٹ تبدیلی — مخصوص حرارت (Specific Heat)', hi: 'यूनिट रूपांतरण — विशिष्ट ऊष्मा (Specific Heat)', ar: 'تحويل الوحدات — الحرارة النوعية', bn: 'একক রূপান্তর — আপেক্ষিক তাপ (Specific Heat)' },
+    shortDesc: {
+      en: 'All 12 exact specific heat converters across Joules per kg Kelvin, BTU per lb Fahrenheit, cal per g Celsius, kJ per kg Kelvin',
+      ur: 'Joules per kg Kelvin, BTU per lb Fahrenheit, cal per g Celsius, kJ per kg Kelvin کی تمام 12 درست تبدیلیاں',
+      hi: 'Joules per kg Kelvin, BTU per lb Fahrenheit, cal per g Celsius, kJ per kg Kelvin के सभी 12 विशिष्ट ऊष्मा कन्वर्टर',
+      ar: 'جميع محولات الحرارة النوعية الـ 12 عبر Joules per kg Kelvin, BTU per lb Fahrenheit, cal per g Celsius, kJ per kg Kelvin',
+      bn: 'Joules per kg Kelvin, BTU per lb Fahrenheit, cal per g Celsius, kJ per kg Kelvin-এর সব 12টি আপেক্ষিক তাপ রূপান্তরকারী',
+    },
   },
 ];
 
@@ -1245,6 +1278,27 @@ const SURFACE_TENSION_SLUG_PARTS = new Set([
   'erg-per-sq-cm',
 ]);
 
+const SPECIFIC_VOLUME_SLUG_PARTS = new Set([
+  'cubic-meters-per-kg',
+  'cubic-feet-per-lb',
+  'liters-per-kg',
+  'gallons-per-lb',
+]);
+
+const MOMENT_OF_INERTIA_SLUG_PARTS = new Set([
+  'kg-sq-meter',
+  'g-sq-centimeter',
+  'lb-sq-foot',
+  'slug-sq-foot',
+]);
+
+const SPECIFIC_HEAT_SLUG_PARTS = new Set([
+  'joules-per-kg-kelvin',
+  'btu-per-lb-fahrenheit',
+  'cal-per-g-celsius',
+  'kj-per-kg-kelvin',
+]);
+
 export function getToolFilterGroup(
   toolOrId: string | { id: string; categorySlug?: string },
 ): ToolFilterGroup {
@@ -1286,6 +1340,9 @@ export function getToolFilterGroup(
   if (catSlug === 'unit-conversion-wave-number') return 'unit-conversion-wave-number';
   if (catSlug === 'unit-conversion-thermal-conductivity') return 'unit-conversion-thermal-conductivity';
   if (catSlug === 'unit-conversion-surface-tension') return 'unit-conversion-surface-tension';
+  if (catSlug === 'unit-conversion-specific-volume') return 'unit-conversion-specific-volume';
+  if (catSlug === 'unit-conversion-moment-of-inertia') return 'unit-conversion-moment-of-inertia';
+  if (catSlug === 'unit-conversion-specific-heat') return 'unit-conversion-specific-heat';
   if (catSlug === 'pressure') return 'pressure';
   if (catSlug === 'mass-weight') return 'mass-weight';
   if (catSlug === 'energy') return 'energy';
@@ -1440,6 +1497,15 @@ export function getToolFilterGroup(
     }
     if (SURFACE_TENSION_SLUG_PARTS.has(fromPart) && SURFACE_TENSION_SLUG_PARTS.has(toPart)) {
       return 'unit-conversion-surface-tension';
+    }
+    if (SPECIFIC_VOLUME_SLUG_PARTS.has(fromPart) && SPECIFIC_VOLUME_SLUG_PARTS.has(toPart)) {
+      return 'unit-conversion-specific-volume';
+    }
+    if (MOMENT_OF_INERTIA_SLUG_PARTS.has(fromPart) && MOMENT_OF_INERTIA_SLUG_PARTS.has(toPart)) {
+      return 'unit-conversion-moment-of-inertia';
+    }
+    if (SPECIFIC_HEAT_SLUG_PARTS.has(fromPart) && SPECIFIC_HEAT_SLUG_PARTS.has(toPart)) {
+      return 'unit-conversion-specific-heat';
     }
     if (toolId.includes('-per-second-')) {
       return 'data-transfer';
@@ -4167,6 +4233,18 @@ const UNIT_QUERY_CANONICAL: Record<string, string> = {
   'dynes-per-centimeter': 'dynes-per-centimeter',
   'pound-per-foot': 'pound-per-foot',
   'erg-per-sq-cm': 'erg-per-sq-cm',
+  'cubic-meters-per-kg': 'cubic-meters-per-kg',
+  'cubic-feet-per-lb': 'cubic-feet-per-lb',
+  'liters-per-kg': 'liters-per-kg',
+  'gallons-per-lb': 'gallons-per-lb',
+  'kg-sq-meter': 'kg-sq-meter',
+  'g-sq-centimeter': 'g-sq-centimeter',
+  'lb-sq-foot': 'lb-sq-foot',
+  'slug-sq-foot': 'slug-sq-foot',
+  'joules-per-kg-kelvin': 'joules-per-kg-kelvin',
+  'btu-per-lb-fahrenheit': 'btu-per-lb-fahrenheit',
+  'cal-per-g-celsius': 'cal-per-g-celsius',
+  'kj-per-kg-kelvin': 'kj-per-kg-kelvin',
 };
 
 function canonicalizeUnitPhrase(phrase: string): string {

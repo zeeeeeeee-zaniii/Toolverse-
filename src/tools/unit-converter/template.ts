@@ -421,7 +421,10 @@ export function createUnitConverterTool(options: UnitPairToolOptions): EngineToo
             table.id === 'unit-conversion-electric-field' ||
             table.id === 'unit-conversion-wave-number' ||
             table.id === 'unit-conversion-thermal-conductivity' ||
-            table.id === 'unit-conversion-surface-tension'
+            table.id === 'unit-conversion-surface-tension' ||
+            table.id === 'unit-conversion-specific-volume' ||
+            table.id === 'unit-conversion-moment-of-inertia' ||
+            table.id === 'unit-conversion-specific-heat'
           ? 15
           : table.id === 'unit-conversion-force'
             ? 14
@@ -851,6 +854,12 @@ export function createUnitConverterTool(options: UnitPairToolOptions): EngineToo
                                                                         ? 'unit-conversion-thermal-conductivity'
                                                                       : table.id === 'unit-conversion-surface-tension'
                                                                         ? 'unit-conversion-surface-tension'
+                                                                      : table.id === 'unit-conversion-specific-volume'
+                                                                        ? 'unit-conversion-specific-volume'
+                                                                      : table.id === 'unit-conversion-moment-of-inertia'
+                                                                        ? 'unit-conversion-moment-of-inertia'
+                                                                      : table.id === 'unit-conversion-specific-heat'
+                                                                        ? 'unit-conversion-specific-heat'
                                                                       : 'everyday',
     layout: 'unit-converter',
     maxInputBytes: 8192,
