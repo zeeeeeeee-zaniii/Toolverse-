@@ -176,6 +176,11 @@ const POPULAR_TOOLS_BY_GROUP: Record<ToolFilterGroup, string[]> = {
     'kilomole-to-mole-converter',
     'mole-to-kilomole-converter',
   ],
+  'unit-conversion-radiation-dose': [
+    'gray-to-rad-converter',
+    'sievert-to-rem-converter',
+    'millisievert-to-rem-converter',
+  ],
 };
 
 export const Header: React.FC<HeaderProps> = ({

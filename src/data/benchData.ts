@@ -52,7 +52,8 @@ export type ToolFilterGroup =
   | 'unit-conversion-magnetic-flux'
   | 'unit-conversion-mass-flow-rate'
   | 'unit-conversion-electric-voltage'
-  | 'unit-conversion-molar-amount';
+  | 'unit-conversion-molar-amount'
+  | 'unit-conversion-radiation-dose';
 export type CorePageView =
   | 'home'
   | 'word-counter'
@@ -555,6 +556,17 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
       bn: 'মোল, মিলিমোল, মাইক্রোমোল, কিলোমোল, পাউন্ড মোল ও গ্রাম মোলের সব ৩০টি মোলার পরিমাণ রূপান্তরকারী',
     },
   },
+  {
+    id: 'unit-conversion-radiation-dose',
+    label: { en: 'Unit Conversion — Radiation Dose', ur: 'یونٹ تبدیلی — تابکاری خوراک (Radiation Dose)', hi: 'यूनिट रूपांतरण — विकिरण खुराक (Radiation Dose)', ar: 'تحويل الوحدات — جرعة الإشعاع', bn: 'একক রূপান্তর — বিকিরণ মাত্রা (Radiation Dose)' },
+    shortDesc: {
+      en: 'All 30 exact radiation dose converters across Gray, Milligray, Sievert, Millisievert, Rad & Rem',
+      ur: 'گرے، ملی گرے، سیورٹ، ملی سیورٹ، ریڈ اور ریم کی تمام 30 درست تبدیلیاں',
+      hi: 'ग्रे, मिलीग्रे, सीवर्ट, मिलीसीवर्ट, रेड और रेम के सभी 30 विकिरण खुराक कन्वर्टर',
+      ar: 'جميع محولات جرعة الإشعاع الـ 30 عبر الغراي والملي غراي والسيفرت والملي سيفرت والراد والريم',
+      bn: 'গ্রে, মিলিগ্রে, সিভার্ট, মিলিসিভার্ট, র‍্যাড ও রেমের সব ৩০টি বিকিরণ মাত্রা রূপান্তরকারী',
+    },
+  },
 ];
 
 export interface PlannedLanguageItem {
@@ -1047,6 +1059,15 @@ const MOLAR_AMOUNT_SLUG_PARTS = new Set([
   'gram-mole',
 ]);
 
+const RADIATION_DOSE_SLUG_PARTS = new Set([
+  'gray',
+  'milligray',
+  'sievert',
+  'millisievert',
+  'rad',
+  'rem',
+]);
+
 export function getToolFilterGroup(
   toolOrId: string | { id: string; categorySlug?: string },
 ): ToolFilterGroup {
@@ -1078,6 +1099,7 @@ export function getToolFilterGroup(
   if (catSlug === 'unit-conversion-mass-flow-rate') return 'unit-conversion-mass-flow-rate';
   if (catSlug === 'unit-conversion-electric-voltage') return 'unit-conversion-electric-voltage';
   if (catSlug === 'unit-conversion-molar-amount') return 'unit-conversion-molar-amount';
+  if (catSlug === 'unit-conversion-radiation-dose') return 'unit-conversion-radiation-dose';
   if (catSlug === 'pressure') return 'pressure';
   if (catSlug === 'mass-weight') return 'mass-weight';
   if (catSlug === 'energy') return 'energy';
@@ -1202,6 +1224,9 @@ export function getToolFilterGroup(
     }
     if (MOLAR_AMOUNT_SLUG_PARTS.has(fromPart) && MOLAR_AMOUNT_SLUG_PARTS.has(toPart)) {
       return 'unit-conversion-molar-amount';
+    }
+    if (RADIATION_DOSE_SLUG_PARTS.has(fromPart) && RADIATION_DOSE_SLUG_PARTS.has(toPart)) {
+      return 'unit-conversion-radiation-dose';
     }
     if (toolId.includes('-per-second-')) {
       return 'data-transfer';
@@ -3847,6 +3872,20 @@ const UNIT_QUERY_CANONICAL: Record<string, string> = {
   'gram-moles': 'gram-mole',
   'g-mol': 'gram-mole',
   gmol: 'gram-mole',
+  gray: 'gray',
+  grays: 'gray',
+  grey: 'gray',
+  gy: 'gray',
+  milligray: 'milligray',
+  milligrays: 'milligray',
+  mgy: 'milligray',
+  sievert: 'sievert',
+  sieverts: 'sievert',
+  sv: 'sievert',
+  millisievert: 'millisievert',
+  millisieverts: 'millisievert',
+  msv: 'millisievert',
+  rems: 'rem',
 };
 
 function canonicalizeUnitPhrase(phrase: string): string {

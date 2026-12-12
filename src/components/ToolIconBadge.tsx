@@ -27,6 +27,7 @@ import {
   Maximize2,
   Monitor,
   Palette,
+  Radiation,
   Ruler,
   Scale,
   Scaling,
@@ -594,6 +595,13 @@ const UNIT_SHORT_CODES: Record<string, string> = {
   kilomole: 'kmol',
   'pound-mole': 'lb-mol',
   'gram-mole': 'g-mol',
+  // Radiation Dose
+  gray: 'Gy',
+  milligray: 'mGy',
+  sievert: 'Sv',
+  millisievert: 'mSv',
+  rad: 'rad',
+  rem: 'rem',
 };
 
 const FORCE_BADGE_UNITS = new Set([
@@ -619,7 +627,7 @@ const TEMPERATURE_BADGE_UNITS = new Set([
 ]);
 
 const UNIT_FAMILY_META: Record<
-  'length' | 'volume' | 'data-transfer' | 'colour' | 'angle' | 'time' | 'time-zone' | 'currency' | 'unit-conversion-paper-size' | 'electric-current' | 'data-format' | 'unit-conversion-frequency' | 'unit-conversion-temperature' | 'unit-conversion-force' | 'unit-conversion-density' | 'unit-conversion-flow-rate' | 'unit-conversion-screen-size' | 'unit-conversion-acceleration' | 'unit-conversion-capacitance' | 'unit-conversion-dynamic-viscosity' | 'unit-conversion-electric-charge' | 'unit-conversion-magnetic-flux' | 'unit-conversion-mass-flow-rate' | 'unit-conversion-electric-voltage' | 'unit-conversion-molar-amount' | 'pressure' | 'mass-weight' | 'energy' | 'data-storage' | 'speed' | 'power' | 'area' | 'torque' | 'unit-conversion-torque' | 'luminance',
+  'length' | 'volume' | 'data-transfer' | 'colour' | 'angle' | 'time' | 'time-zone' | 'currency' | 'unit-conversion-paper-size' | 'electric-current' | 'data-format' | 'unit-conversion-frequency' | 'unit-conversion-temperature' | 'unit-conversion-force' | 'unit-conversion-density' | 'unit-conversion-flow-rate' | 'unit-conversion-screen-size' | 'unit-conversion-acceleration' | 'unit-conversion-capacitance' | 'unit-conversion-dynamic-viscosity' | 'unit-conversion-electric-charge' | 'unit-conversion-magnetic-flux' | 'unit-conversion-mass-flow-rate' | 'unit-conversion-electric-voltage' | 'unit-conversion-molar-amount' | 'unit-conversion-radiation-dose' | 'pressure' | 'mass-weight' | 'energy' | 'data-storage' | 'speed' | 'power' | 'area' | 'torque' | 'unit-conversion-torque' | 'luminance',
   { Icon: IconComponent; palettes: PastelPalette[] }
 > = {
   length: {
@@ -762,6 +770,10 @@ const UNIT_FAMILY_META: Record<
     Icon: FlaskConical,
     palettes: [PASTEL_TONES.plum, PASTEL_TONES.lavender, PASTEL_TONES.berry],
   },
+  'unit-conversion-radiation-dose': {
+    Icon: Radiation,
+    palettes: [PASTEL_TONES.ochre, PASTEL_TONES.amber, PASTEL_TONES.rose],
+  },
 };
 
 const SLUG_TO_FAMILY: Record<string, keyof typeof UNIT_FAMILY_META> = {};
@@ -791,6 +803,7 @@ const FAMILY_GROUPS: Array<[keyof typeof UNIT_FAMILY_META, string[]]> = [
   ['unit-conversion-mass-flow-rate', ['kg-per-second', 'g-per-second', 'lb-per-second', 'tonnes-per-hour', 'kg-per-hour', 'lb-per-hour']],
   ['unit-conversion-electric-voltage', ['volt', 'millivolt', 'microvolt', 'kilovolt', 'megavolt', 'abvolt']],
   ['unit-conversion-molar-amount', ['mole', 'millimole', 'micromole', 'kilomole', 'pound-mole', 'gram-mole']],
+  ['unit-conversion-radiation-dose', ['gray', 'milligray', 'sievert', 'millisievert', 'rad', 'rem']],
   ['length', ['millimeter', 'millimetre', 'centimeter', 'centimetre', 'meter', 'metre', 'kilometer', 'kilometre', 'inch', 'foot', 'yard', 'mile', 'nautical-mile', 'micrometer', 'micrometre', 'nanometer', 'nanometre', 'light-year']],
   ['volume', ['milliliter', 'liter', 'cubic-centimeter', 'cubic-meter', 'cubic-inch', 'cubic-foot', 'us-gallon', 'uk-gallon', 'us-fluid-ounce', 'cup', 'pint', 'quart', 'tablespoon', 'teaspoon']],
   ['data-transfer', ['bit-per-second', 'kbit-per-second', 'mbit-per-second', 'gbit-per-second', 'tbit-per-second', 'pbit-per-second', 'byte-per-second', 'kb-per-second', 'mb-per-second', 'gb-per-second', 'tb-per-second', 'pb-per-second', 'kibibit-per-second', 'mebibit-per-second']],
@@ -968,6 +981,7 @@ const CATEGORY_VISUAL_MAP: Record<ToolFilterGroup, { tone: PastelPalette; Icon: 
   'unit-conversion-mass-flow-rate': { tone: PASTEL_TONES.teal, Icon: Waves },
   'unit-conversion-electric-voltage': { tone: PASTEL_TONES.amber, Icon: Zap },
   'unit-conversion-molar-amount': { tone: PASTEL_TONES.plum, Icon: FlaskConical },
+  'unit-conversion-radiation-dose': { tone: PASTEL_TONES.ochre, Icon: Radiation },
 };
 
 export const CategoryDefiningVisual: React.FC<{ categoryId: ToolFilterGroup }> = ({ categoryId }) => {
@@ -1404,6 +1418,15 @@ export const CATEGORY_CARD_THEMES: Record<ToolFilterGroup, CategoryCardTheme> = 
     cardHoverBorder: '#7E22CE',
     cardHoverShadow: '0 8px 24px -4px rgba(126, 34, 206, 0.18)',
     accentBand: '#7E22CE',
+  },  'unit-conversion-radiation-dose': {
+    primary: '#A16207',
+    badgeBg: '#FEF9C3',
+    badgeInk: '#854D0E',
+    badgeBorder: 'rgba(161, 98, 7, 0.28)',
+    cardBorder: 'rgba(161, 98, 7, 0.22)',
+    cardHoverBorder: '#A16207',
+    cardHoverShadow: '0 8px 24px -4px rgba(161, 98, 7, 0.18)',
+    accentBand: '#A16207',
   },
 };
 

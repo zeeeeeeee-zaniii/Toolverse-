@@ -411,7 +411,8 @@ export function createUnitConverterTool(options: UnitPairToolOptions): EngineToo
             table.id === 'unit-conversion-magnetic-flux' ||
             table.id === 'unit-conversion-mass-flow-rate' ||
             table.id === 'unit-conversion-electric-voltage' ||
-            table.id === 'unit-conversion-molar-amount'
+            table.id === 'unit-conversion-molar-amount' ||
+            table.id === 'unit-conversion-radiation-dose'
           ? 15
           : table.id === 'unit-conversion-force'
             ? 14
@@ -685,6 +686,20 @@ export function createUnitConverterTool(options: UnitPairToolOptions): EngineToo
     .filter(Boolean)
     .join('');
 
+  const isRadiationDose = table.id === 'unit-conversion-radiation-dose';
+  const absorbedDoseIds = new Set(['gray', 'milligray', 'rad']);
+  const equivalentDoseIds = new Set(['sievert', 'millisievert', 'rem']);
+  const crossesDoseKind =
+    isRadiationDose &&
+    ((absorbedDoseIds.has(fromUnit.id) && equivalentDoseIds.has(toUnit.id)) ||
+      (equivalentDoseIds.has(fromUnit.id) && absorbedDoseIds.has(toUnit.id)));
+  const radiationNoteEn = crossesDoseKind
+    ? ' Note: Gray/Rad measure absorbed dose and Sievert/Rem measure equivalent dose. Assumes quality factor 1 — for other radiation types the equivalent dose differs. Not medical advice.'
+    : '';
+  const radiationNoteUr = crossesDoseKind
+    ? ' نوٹ: گرے/ریڈ جذب شدہ خوراک اور سیورٹ/ریم مساوی خوراک ناپتے ہیں۔ کوالٹی فیکٹر 1 فرض کیا گیا ہے — دیگر تابکاری اقسام کے لیے مساوی خوراک مختلف ہوتی ہے۔ یہ طبی مشورہ نہیں ہے۔'
+    : '';
+
   const titleEn = isPaperSize
     ? `${fromUnit.name.en} Paper Size to ${toUnit.name.en} Paper Size Converter`
     : `${fromUnit.name.en} to ${toUnit.name.en} Converter`;
@@ -698,12 +713,12 @@ export function createUnitConverterTool(options: UnitPairToolOptions): EngineToo
       ? `Convert ${fromUnit.name.en} to ${toUnit.name.en} paper area in your browser (1 ${fromUnit.symbol} = ${oneForward} ${toUnit.symbol}).${paperDimEn}`
       : isTemperature && tempFormulaPair
         ? `Convert ${fromUnit.name.en} (${fromUnit.symbol}) to ${toUnit.name.en} (${toUnit.symbol}) in your browser using formula mode (${tempFormulaPair.forwardFormula}).${tempNoteEn}`
-        : `Convert ${fromUnit.pluralName.en.toLowerCase()} (${fromUnit.symbol}) to ${toUnit.pluralName.en.toLowerCase()} (${toUnit.symbol}) in your browser with exact factors — 1 ${fromUnit.symbol} = ${oneForward} ${toUnit.symbol}.${machNoteEn}${hpNoteEn}${electricNoteEn}${freqNoteEn}${forceNoteEn}${densityNoteEn}${flowRateNoteEn}${screenSizeNoteEn}${viscosityNoteEn}${chargeNoteEn}${magneticFluxNoteEn}`;
+        : `Convert ${fromUnit.pluralName.en.toLowerCase()} (${fromUnit.symbol}) to ${toUnit.pluralName.en.toLowerCase()} (${toUnit.symbol}) in your browser with exact factors — 1 ${fromUnit.symbol} = ${oneForward} ${toUnit.symbol}.${machNoteEn}${hpNoteEn}${electricNoteEn}${freqNoteEn}${forceNoteEn}${densityNoteEn}${flowRateNoteEn}${screenSizeNoteEn}${viscosityNoteEn}${chargeNoteEn}${magneticFluxNoteEn}${radiationNoteEn}`;
   const summaryUr = isPaperSize
     ? `${fromUnit.name.ur} (${fromUnit.symbol}) کو ${toUnit.name.ur} (${toUnit.symbol}) کے رقبے میں تبدیل کریں (1 ${fromUnit.symbol} = ${oneForward} ${toUnit.symbol})۔${paperDimUr}`
     : isTemperature && tempFormulaPair
       ? `${fromUnit.name.ur} (${fromUnit.symbol}) کو ${toUnit.name.ur} (${toUnit.symbol}) میں درست فارمولے (${tempFormulaPair.forwardFormula}) کے ساتھ براہِ راست براؤزر میں تبدیل کریں۔${tempNoteUr}`
-      : `${fromUnit.name.ur} (${fromUnit.symbol}) کو ${toUnit.name.ur} (${toUnit.symbol}) میں درست حساب کے ساتھ براہِ راست براؤزر میں تبدیل کریں۔${paceNoteUr}${machNoteUr}${hpNoteUr}${electricNoteUr}${freqNoteUr}${forceNoteUr}${densityNoteUr}${flowRateNoteUr}${screenSizeNoteUr}${viscosityNoteUr}${chargeNoteUr}${magneticFluxNoteUr}`;
+      : `${fromUnit.name.ur} (${fromUnit.symbol}) کو ${toUnit.name.ur} (${toUnit.symbol}) میں درست حساب کے ساتھ براہِ راست براؤزر میں تبدیل کریں۔${paceNoteUr}${machNoteUr}${hpNoteUr}${electricNoteUr}${freqNoteUr}${forceNoteUr}${densityNoteUr}${flowRateNoteUr}${screenSizeNoteUr}${viscosityNoteUr}${chargeNoteUr}${magneticFluxNoteUr}${radiationNoteUr}`;
 
   const combinedKeywords = Array.from(
     new Set([
@@ -786,7 +801,9 @@ export function createUnitConverterTool(options: UnitPairToolOptions): EngineToo
                                                                   ? 'unit-conversion-electric-voltage'
                                                                   : table.id === 'unit-conversion-molar-amount'
                                                                     ? 'unit-conversion-molar-amount'
-                                                                    : 'everyday',
+                                                                    : table.id === 'unit-conversion-radiation-dose'
+                                                                      ? 'unit-conversion-radiation-dose'
+                                                                      : 'everyday',
     layout: 'unit-converter',
     maxInputBytes: 8192,
     timeoutMs: 5000,

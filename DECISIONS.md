@@ -616,3 +616,16 @@
   - `Gram Mole` (`g-mol`, `1` — old name for the mole; Mole ↔ Gram Mole is identity, both pages kept because the CSV lists them separately)
 - **Scope Note:** Amount of substance only — NOT molar volume, NOT concentration (mol/L); none of those units in this batch.
 - **Scale & Locale Parity:** EN + UR pages follow existing engine tools; HI/AR/BN keep the existing English fallback notice (`loc(..., lang)`). Tracker total updates to `2,917 + 30 = 2,947` (`17` core + `2,930` engine tools across `35` engine categories). Owner is `"Zainab Fatima"` everywhere. Architecture leak score is `0`.
+
+## DEC-054 — Engine Step 36: 30 Unit Conversion — Radiation Dose Tools on Existing Engine & Template (2026-12-12)
+- **Approved by Owner / Admin:** Zainab Fatima
+- **Reuse Policy:** Zero rebuild, zero new engine architecture, and zero theme/locale changes (`2,947` prior tools, `5` languages `2 Live · 3 Draft · 25 Soon`, admin, search, `0 B` privacy, and existing `omni-obsidian` / `--tv-*` theme preserved untouched) — reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`. Every tool is a real, functional converter from the verified 10,000-tool CSV list — no placeholder/filler tools.
+- **6-Unit Radiation Dose Table (`6 × 5 = 30` ordered pairs; base = `Gray` `1 Gy`):**
+  - `Gray` (`Gy`, `1`)
+  - `Milligray` (`mGy`, `0.001`)
+  - `Sievert` (`Sv`, `1`)
+  - `Millisievert` (`mSv`, `0.001`)
+  - `Rad` (`rad`, `0.01` — `1 Gray = 100 Rad` exactly)
+  - `Rem` (`rem`, `0.01` — `1 Sievert = 100 Rem` exactly)
+- **Scope Note:** Gray/Rad measure absorbed dose and Sievert/Rem measure equivalent dose — every absorbed ↔ equivalent page shows: "Assumes quality factor 1 — for other radiation types the equivalent dose differs. Not medical advice."
+- **Scale & Locale Parity:** EN + UR pages follow existing engine tools; HI/AR/BN keep the existing English fallback notice (`loc(..., lang)`). Tracker total updates to `2,947 + 30 = 2,977` (`17` core + `2,960` engine tools across `36` engine categories). Owner is `"Zainab Fatima"` everywhere. Architecture leak score is `0`.

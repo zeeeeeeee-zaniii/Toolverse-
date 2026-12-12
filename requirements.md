@@ -619,3 +619,18 @@ ToolVerse helps visitors find the right browser utility for their task quickly, 
    - Search finds Molar Amount queries (e.g. `"mole to millimole"`, `"molar amount badlo"`, `"kilomole to mole"`) while `"alfaz ginti"` and `"volt to millivolt"` remain `#1`.
    - Spot-checks: `1 Pound Mole = 453.59237 Mole`; `2 Kilomole = 2000 Mole`; `500 Millimole = 0.5 Mole`; `1 Mole = 1000000 Micromole`; `1 Pound Mole = 0.45359237 Kilomole`; `1 Gram Mole = 1000 Millimole`.
    - Admin Progress updates to `2,917 + 30 = 2,947` (`Unit Conversion — Molar Amount 30 / 30`, preserving every prior category count untouched).
+
+---
+
+## 46. Engine Step 36 — 30 Unit Conversion — Radiation Dose Tools
+1. **Preservation & Existing Engine Reuse:**
+   - Preserves ALL existing `2,947` tools, `5` locales (`EN`/`UR` live, `HI`/`AR`/`BN` draft selectable — `2 Live · 3 Draft · 25 Soon`), admin, search, existing theme, `0 B` privacy, FREE/browser-only/no-login/mobile-first policy, and `"Zainab Fatima"` ownership untouched.
+   - Reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`. Real functional tools only, from the verified 10,000-tool CSV list — no fake/filler tools.
+2. **Exact 6-Unit Radiation Dose Table (`6 × 5 = 30` ordered pairs; `base = Gray`):**
+   - `Gray` (`Gy`, `1`), `Milligray` (`mGy`, `0.001`), `Sievert` (`Sv`, `1`), `Millisievert` (`mSv`, `0.001`), `Rad` (`rad`, `0.01`), `Rem` (`rem`, `0.01`).
+   - Gray/Rad = absorbed dose, Sievert/Rem = equivalent dose; absorbed ↔ equivalent pages show the quality-factor-1 note and "Not medical advice."
+3. **Search, Locales & Spot-Checks:**
+   - EN + UR pages like all other engine tools; `HI`/`AR`/`BN` preserve existing fallback notice.
+   - Search finds Radiation Dose queries (e.g. `"gray to rad"`, `"radiation dose badlo"`, `"millisievert to rem"`) while `"alfaz ginti"` and `"mole to millimole"` remain `#1`.
+   - Spot-checks: `1 Gray = 1000 Milligray`; `1 Gray = 100 Rad`; `1 Sievert = 100 Rem`; `250 Millisievert = 0.25 Sievert`; `5 Rad = 0.05 Gray`; `2 Rem = 20 Millisievert`.
+   - Admin Progress updates to `2,947 + 30 = 2,977` (`Unit Conversion — Radiation Dose 30 / 30`, preserving every prior category count untouched).

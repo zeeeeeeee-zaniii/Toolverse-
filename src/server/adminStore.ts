@@ -409,6 +409,14 @@ const categories: AdminCategory[] = [
     descriptionEn: 'Full 30 exact molar amount converters across Mole, Millimole, Micromole, Kilomole, Pound Mole, and Gram Mole.',
     sortOrder: 40,
     isActive: true,
+  },  {
+    id: 'cat-unit-conversion-radiation-dose',
+    slug: 'unit-conversion-radiation-dose',
+    nameEn: 'Unit Conversion — Radiation Dose',
+    nameUr: 'یونٹ تبدیلی — تابکاری خوراک (Radiation Dose)',
+    descriptionEn: 'Full 30 exact radiation dose converters across Gray, Milligray, Sievert, Millisievert, Rad, and Rem.',
+    sortOrder: 41,
+    isActive: true,
   },
 ];
 
@@ -448,7 +456,8 @@ function isEngineCategoryId(categoryId: string): boolean {
     categoryId === 'cat-unit-conversion-magnetic-flux' ||
     categoryId === 'cat-unit-conversion-mass-flow-rate' ||
     categoryId === 'cat-unit-conversion-electric-voltage' ||
-    categoryId === 'cat-unit-conversion-molar-amount'
+    categoryId === 'cat-unit-conversion-molar-amount' ||
+    categoryId === 'cat-unit-conversion-radiation-dose'
   );
 }
 
@@ -2366,7 +2375,9 @@ export async function registerEngineToolsIntoStore(): Promise<number> {
                                                                           ? 'Electric Voltage Pairs'
                                                                           : def.categorySlug === 'unit-conversion-molar-amount'
                                                                             ? 'Molar Amount Pairs'
-                                                                            : 'Length Pairs',
+                                                                            : def.categorySlug === 'unit-conversion-radiation-dose'
+                                                                              ? 'Radiation Dose Pairs'
+                                                                              : 'Length Pairs',
       status: 'published',
       processingMode: 'browser',
       publishedAt: isoAtOffset(-1),
@@ -2480,6 +2491,7 @@ export function getAdminProgressSummary(): AdminProgressSummary {
     'cat-unit-conversion-mass-flow-rate': 30,
     'cat-unit-conversion-electric-voltage': 30,
     'cat-unit-conversion-molar-amount': 30,
+    'cat-unit-conversion-radiation-dose': 30,
   };
 
   const categoriesProgress: CategoryProgressItem[] = getCategories().map((cat) => {
