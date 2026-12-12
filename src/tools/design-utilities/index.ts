@@ -1,4 +1,5 @@
 import { createTextTool, DESIGN_UTILITIES_CATEGORY, type TextToolSpec } from '../text-utilities/template.ts';
+import { specsBatch2 } from './batch2.ts';
 
 // Step 65 mega expansion — 25 Design & Colour tools from the verified CSV
 // (TV-T-7766–7768, 7770, 7773–7777, 7779, 7786–7792, 7805, 7807–7811,
@@ -479,7 +480,7 @@ const specs: TextToolSpec[] = [
     }, 'Nearest by RGB distance among common CSS colour names'),
 ];
 
-export const tools = specs.map((spec) => createTextTool(spec, {
+export const tools = [...specs, ...specsBatch2].map((spec) => createTextTool(spec, {
   slug: 'design-utilities',
   categoryId: 'cat-design-utilities',
   filterGroup: 'design-utilities',

@@ -1764,3 +1764,14 @@
 | `LANG-5` Samples, Search, Menu & Regressions | PASS | Menu counts live:2 draft:28 soon:0 total 30; supported 30, draft langs 28, all five LTR. Samples exact nl 6/40/35/1/40, pl 6/46/41/1/47, uk 6/50/45/1/93, ta 6/51/46/1/139, te 6/48/43/1/130 (words/chars/no-space/sentences/bytes). Search #1 woordenteller/licznik słów/лічильник слів/சொல் எண்ணிக்கை/పదాల లెక్క → word-counter; alfaz ginti + contaparole regressions intact. |
 | `G-FE-186` Zero Architecture Leaks | PASS (0 leaks) | Scan changed files: 0 nickname-as-owner/PostgreSQL/MongoDB/SQLite/MySQL; "Zainab Fatima" preserved. |
 | `G-FE-163` Typecheck, Build & Lint | PASS | Lint exit 0, build exit 0 (main ~2,166 kB, gzip ~614 kB; no new dependency/font; pre-existing >500 kB warning only). Live browser DOM/Wi-Fi-off not executed. |
+
+## Phase 92 — Engine Step 78: 75 Generators/Design/Text Mega Tools (`DEC-096`)
+- Generators +26 → 74, Design & Colour +25 → 50, Text +24 → 97; tracker `4,118`, locales `30`, no new dependency (lightweight), design unchanged. Implemented locally; not committed, pushed, or deployed in this run.
+
+### Phase 92 — Gate Checks
+| Gate | Result | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-096`) | PASS | 75 mega tools (see DEC-096). |
+| `ENG-78` Discovery, Spot-Checks, Search & Regressions | PASS | Vite SSR discovery `4,101` engine, unique slugs; `17 + 4,101 = 4,118`; generators 74, design 50, text 97. CSV parity 75/75. All 75 run on defaults, 0 fails. Cipher round-trips exact: Bifid/Trifid/Four-Square/Hill HELLOWORLD, Enigma HELLO→ILBDA→HELLO. Unicode U+0041 U+0042; replacer 3/3; chart SVG; colour scheme complementary computed. Search #1 logo/business-card/thumbnail/chart/mind-map makers, app/salon name generators, enigma, bifid, complaint letter; regressions alfaz ginti, hex to rgb, password generator, pdf compressor, image cropper intact. |
+| `G-FE-186` Zero Architecture Leaks | PASS (0 leaks) | Scan new files: 0 nickname-as-owner/PostgreSQL/MongoDB/SQLite/MySQL; "Zainab Fatima" preserved. |
+| `G-FE-163` Typecheck, Build & Lint | PASS | Lint exit 0, build exit 0 (main ~2,222 kB, gzip ~632 kB; no new dependency; pre-existing >500 kB warning only). Live browser DOM/Wi-Fi-off not executed. |

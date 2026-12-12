@@ -1050,3 +1050,7 @@ ToolVerse helps visitors find the right browser utility for their task quickly, 
 ## §87 — Step 77: Final Five Draft Languages NL/PL/UK/TA/TE (DEC-095)
 1. **Locales:** Dutch, Polish, Ukrainian, Tamil, Telugu as labelled Draft (homepage + Word Counter, machine-translated banner, noindex/nofollow, selectable menu, English fallback + not-yet-translated notice elsewhere). Counts `2 Live · 28 Draft · 0 Soon` — all 30 planned languages selectable.
 2. **Scale:** Tracker unchanged `4,043`; locales `30`. No new dependency/font (lightweight for SEO); main chunk ~2,166 kB (gzip ~614 kB).
+
+## §88 — Engine Step 78: 75 Generators/Design/Text Mega Tools (DEC-096)
+1. **Tools:** Generators +26 → 74, Design & Colour +25 → 50, Text +24 → 97; exact CSV slugs, browser-only, EN+UR + Roman Urdu keywords, existing standard-io shell/classes, homepage mega-first, no UI/UX design change.
+2. **Scale:** Tracker `4,118` (`17` core + `4,101` engine); locales `30`. No new dependency (lightweight for SEO); main chunk ~2,222 kB (gzip ~632 kB).

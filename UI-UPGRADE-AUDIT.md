@@ -430,3 +430,6 @@ Existing theme/classes/shell preserved; draft banner/menu pattern reused exactly
 
 ## §60 — Step 77: Final Five Draft Languages NL/PL/UK/TA/TE (DEC-095)
 Existing theme/classes/shell preserved; draft banner/menu pattern reused exactly, all five LTR; homepage mega-first unchanged. No UI/UX design change. Gate 79/80 carried, leak 0.
+
+## §61 — Engine Step 78: 75 Generators/Design/Text Mega Tools (DEC-096)
+Existing theme/classes/standard-io shell preserved; new tools in existing Generators/Design/Text homepage sections (mega-first unchanged); design output is copyable SVG/CSS/HTML text. No UI/UX design change. Gate 79/80 carried, leak 0.

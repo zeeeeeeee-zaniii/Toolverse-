@@ -49,3 +49,4 @@
 - **Step 75 (`5` Draft Languages):** Mandarin/Thai/Persian(RTL)/Tagalog/Swahili draft homepage + Word Counter, `2 Live · 18 Draft · 10 Soon` (`4,043` total live tools).
 - **Step 76 (`5` Draft Languages):** Punjabi(Shahmukhi RTL)/Pashto(RTL)/Sindhi(RTL)/Malay/Italian draft homepage + Word Counter, `2 Live · 23 Draft · 5 Soon` (`4,043` total live tools).
 - **Step 77 (`5` Draft Languages):** Dutch/Polish/Ukrainian/Tamil/Telugu draft homepage + Word Counter, `2 Live · 28 Draft · 0 Soon` (`4,043` total live tools, all 30 planned languages selectable).
+- **Engine Step 78 (`75` Generators/Design/Text Tools):** generators 74, design 50, text 97 incl. real ciphers and SVG/CSS makers (`4,118` total live tools, `30` locales).

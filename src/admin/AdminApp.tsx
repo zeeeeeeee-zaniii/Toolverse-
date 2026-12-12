@@ -1204,7 +1204,7 @@ export default function AdminApp() {
                       Text Utilities
                     </span>
                     <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
-                      {progressSummary.categoriesProgress.find((c) => c.slug === 'text-utilities')?.published ?? 0} / 73
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'text-utilities')?.published ?? 0} / 97
                     </div>
                     <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
                       73 mega text tools · 0 bytes uploaded
@@ -1226,10 +1226,10 @@ export default function AdminApp() {
                       Generators
                     </span>
                     <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
-                      {progressSummary.categoriesProgress.find((c) => c.slug === 'generators')?.published ?? 0} / 48
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'generators')?.published ?? 0} / 74
                     </div>
                     <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
-                      48 mega generators · crypto-random
+                      74 mega generators · crypto-random
                     </span>
                   </div>
 <div className="tv-recess p-4 space-y-1">
@@ -1237,7 +1237,7 @@ export default function AdminApp() {
                       Design &amp; Colour Tools
                     </span>
                     <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
-                      {progressSummary.categoriesProgress.find((c) => c.slug === 'design-utilities')?.published ?? 0} / 25
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'design-utilities')?.published ?? 0} / 50
                     </div>
                     <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
                       25 mega design tools · 0 bytes uploaded

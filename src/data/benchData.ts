@@ -860,7 +860,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'text-utilities',
     label: { en: 'Text Utilities', ur: 'متن کے اوزار (Text Utilities)', hi: 'पाठ उपकरण (Text Utilities)', ar: 'أدوات النصوص', bn: 'পাঠ্য সরঞ্জাম (Text Utilities)' },
     shortDesc: {
-      en: '73 mega text tools: remove duplicate lines, sort lines, find & replace, formatters, Morse, slug, bold/italic text and more — 0 bytes uploaded',
+      en: '97 mega text tools: duplicate lines, formatters, Morse, ciphers (Bifid/Trifid/Hill/Enigma), glitch/unicode, letter generators and more — 0 bytes uploaded',
       ur: '73 بڑے متن اوزار: دہری لائنیں ختم، لائنیں ترتیب، تلاش و تبدیلی، فارمیٹر، مورس، سلگ، موٹا/ترچھا متن — صفر بائٹس اپلوڈ',
       hi: '73 बड़े पाठ उपकरण: डुप्लिकेट लाइन हटाएँ, लाइन क्रमबद्ध करें, खोजें-बदलें, फ़ॉर्मैटर, मोर्स, स्लग, बोल्ड/इटैलिक पाठ — 0 बाइट अपलोड',
       ar: '73 أداة نصوص كبرى: إزالة الأسطر المكررة، ترتيب الأسطر، البحث والاستبدال، المنسقات، مورس، النص العريض والمائل — صفر بايت مرفوع',
@@ -920,7 +920,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'generators',
     label: { en: 'Generators', ur: 'جنریٹرز (Generators)', hi: 'जनरेटर (Generators)', ar: 'المولدات', bn: 'জেনারেটর (Generators)' },
     shortDesc: {
-      en: '48 mega generators: password, PIN, passphrase, random picker, dice, coin flip, lottery, usernames, business names, slogans',
+      en: '74 mega generators: password, picker, dice, usernames, business/product/app/cafe/salon/gym names, quotes, pitches, poems',
       ur: '48 بڑے جنریٹر: پاس ورڈ، پن، پاس فریز، قرعہ، پاسا، سکہ، لاٹری، صارف نام، کاروباری نام، نعرے',
       hi: '48 बड़े जनरेटर: पासवर्ड, पिन, पासफ़्रेज़, रैंडम पिकर, पासा, सिक्का, लॉटरी, यूज़रनेम, व्यवसाय नाम, स्लोगन',
       ar: '48 مولدًا كبيرًا: كلمات المرور وPIN وعبارة المرور والاختيار العشوائي والنرد والعملة واليانصيب وأسماء المستخدمين والأعمال والشعارات',
@@ -930,7 +930,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'design-utilities',
     label: { en: 'Design & Colour Tools', ur: 'ڈیزائن اور رنگ اوزار (Design & Colour Tools)', hi: 'डिज़ाइन और रंग उपकरण (Design & Colour Tools)', ar: 'أدوات التصميم والألوان', bn: 'ডিজাইন ও রঙের সরঞ্জাম (Design & Colour Tools)' },
     shortDesc: {
-      en: '25 mega design tools: colour picker, palette, gradient, contrast checker, box shadow, button maker, CSS generators — 0 bytes uploaded',
+      en: '50 mega design tools: colour, palette, gradient, logo/business-card/thumbnail/chart/diagram/mind-map makers, CSS generators — 0 bytes uploaded',
       ur: '25 بڑے ڈیزائن اوزار: رنگ چننا، پیليٹ، گریڈینٹ، کنٹراسٹ، شیڈو، بٹن اور سی ایس ایس جنریٹر — صفر بائٹس اپلوڈ',
       hi: '25 बड़े डिज़ाइन उपकरण: कलर पिकर, पैलेट, ग्रेडिएंट, कंट्रास्ट, शैडो, बटन और CSS जनरेटर — 0 बाइट अपलोड',
       ar: '25 أداة تصميم كبرى: منتقي الألوان واللوحة والتدرج والتباين والظل والأزرار ومولدات CSS — صفر بايت مرفوع',
