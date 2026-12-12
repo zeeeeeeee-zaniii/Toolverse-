@@ -572,6 +572,13 @@ const UNIT_SHORT_CODES: Record<string, string> = {
   'volt-second': 'V·s',
   'tesla-sq-meter': 'T·m²',
   'gauss-sq-cm': 'G·cm²',
+  // Mass Flow Rate
+  'kg-per-second': 'kg/s',
+  'g-per-second': 'g/s',
+  'lb-per-second': 'lb/s',
+  'tonnes-per-hour': 't/h',
+  'kg-per-hour': 'kg/h',
+  'lb-per-hour': 'lb/h',
 };
 
 const FORCE_BADGE_UNITS = new Set([
@@ -597,7 +604,7 @@ const TEMPERATURE_BADGE_UNITS = new Set([
 ]);
 
 const UNIT_FAMILY_META: Record<
-  'length' | 'volume' | 'data-transfer' | 'colour' | 'angle' | 'time' | 'time-zone' | 'currency' | 'unit-conversion-paper-size' | 'electric-current' | 'data-format' | 'unit-conversion-frequency' | 'unit-conversion-temperature' | 'unit-conversion-force' | 'unit-conversion-density' | 'unit-conversion-flow-rate' | 'unit-conversion-screen-size' | 'unit-conversion-acceleration' | 'unit-conversion-capacitance' | 'unit-conversion-dynamic-viscosity' | 'unit-conversion-electric-charge' | 'unit-conversion-magnetic-flux' | 'pressure' | 'mass-weight' | 'energy' | 'data-storage' | 'speed' | 'power' | 'area' | 'torque' | 'unit-conversion-torque' | 'luminance',
+  'length' | 'volume' | 'data-transfer' | 'colour' | 'angle' | 'time' | 'time-zone' | 'currency' | 'unit-conversion-paper-size' | 'electric-current' | 'data-format' | 'unit-conversion-frequency' | 'unit-conversion-temperature' | 'unit-conversion-force' | 'unit-conversion-density' | 'unit-conversion-flow-rate' | 'unit-conversion-screen-size' | 'unit-conversion-acceleration' | 'unit-conversion-capacitance' | 'unit-conversion-dynamic-viscosity' | 'unit-conversion-electric-charge' | 'unit-conversion-magnetic-flux' | 'unit-conversion-mass-flow-rate' | 'pressure' | 'mass-weight' | 'energy' | 'data-storage' | 'speed' | 'power' | 'area' | 'torque' | 'unit-conversion-torque' | 'luminance',
   { Icon: IconComponent; palettes: PastelPalette[] }
 > = {
   length: {
@@ -728,6 +735,10 @@ const UNIT_FAMILY_META: Record<
     Icon: Compass,
     palettes: [PASTEL_TONES.indigo, PASTEL_TONES.cobalt, PASTEL_TONES.aqua],
   },
+  'unit-conversion-mass-flow-rate': {
+    Icon: Waves,
+    palettes: [PASTEL_TONES.teal, PASTEL_TONES.emerald, PASTEL_TONES.sky],
+  },
 };
 
 const SLUG_TO_FAMILY: Record<string, keyof typeof UNIT_FAMILY_META> = {};
@@ -754,6 +765,7 @@ const FAMILY_GROUPS: Array<[keyof typeof UNIT_FAMILY_META, string[]]> = [
   ['unit-conversion-dynamic-viscosity', ['pascal-second', 'millipascal-second', 'centipoise', 'poise', 'pound-per-foot-second', 'poundal-second-per-sq-ft']],
   ['unit-conversion-electric-charge', ['coulomb', 'millicoulomb', 'microcoulomb', 'ampere-hour', 'milliampere-hour', 'franklin']],
   ['unit-conversion-magnetic-flux', ['weber', 'milliweber', 'maxwell', 'volt-second', 'tesla-sq-meter', 'gauss-sq-cm']],
+  ['unit-conversion-mass-flow-rate', ['kg-per-second', 'g-per-second', 'lb-per-second', 'tonnes-per-hour', 'kg-per-hour', 'lb-per-hour']],
   ['length', ['millimeter', 'millimetre', 'centimeter', 'centimetre', 'meter', 'metre', 'kilometer', 'kilometre', 'inch', 'foot', 'yard', 'mile', 'nautical-mile', 'micrometer', 'micrometre', 'nanometer', 'nanometre', 'light-year']],
   ['volume', ['milliliter', 'liter', 'cubic-centimeter', 'cubic-meter', 'cubic-inch', 'cubic-foot', 'us-gallon', 'uk-gallon', 'us-fluid-ounce', 'cup', 'pint', 'quart', 'tablespoon', 'teaspoon']],
   ['data-transfer', ['bit-per-second', 'kbit-per-second', 'mbit-per-second', 'gbit-per-second', 'tbit-per-second', 'pbit-per-second', 'byte-per-second', 'kb-per-second', 'mb-per-second', 'gb-per-second', 'tb-per-second', 'pb-per-second', 'kibibit-per-second', 'mebibit-per-second']],
@@ -928,6 +940,7 @@ const CATEGORY_VISUAL_MAP: Record<ToolFilterGroup, { tone: PastelPalette; Icon: 
   'unit-conversion-dynamic-viscosity': { tone: PASTEL_TONES.teal, Icon: Droplets },
   'unit-conversion-electric-charge': { tone: PASTEL_TONES.amber, Icon: Zap },
   'unit-conversion-magnetic-flux': { tone: PASTEL_TONES.indigo, Icon: Compass },
+  'unit-conversion-mass-flow-rate': { tone: PASTEL_TONES.teal, Icon: Waves },
 };
 
 export const CategoryDefiningVisual: React.FC<{ categoryId: ToolFilterGroup }> = ({ categoryId }) => {
@@ -1335,6 +1348,16 @@ export const CATEGORY_CARD_THEMES: Record<ToolFilterGroup, CategoryCardTheme> = 
     cardHoverBorder: '#4338CA',
     cardHoverShadow: '0 8px 24px -4px rgba(67, 56, 202, 0.18)',
     accentBand: '#4338CA',
+  },
+  'unit-conversion-mass-flow-rate': {
+    primary: '#0D9488',
+    badgeBg: '#CCFBF1',
+    badgeInk: '#115E59',
+    badgeBorder: 'rgba(13, 148, 136, 0.28)',
+    cardBorder: 'rgba(13, 148, 136, 0.22)',
+    cardHoverBorder: '#0D9488',
+    cardHoverShadow: '0 8px 24px -4px rgba(13, 148, 136, 0.18)',
+    accentBand: '#0D9488',
   },
 };
 

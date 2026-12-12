@@ -49,7 +49,8 @@ export type ToolFilterGroup =
   | 'unit-conversion-capacitance'
   | 'unit-conversion-dynamic-viscosity'
   | 'unit-conversion-electric-charge'
-  | 'unit-conversion-magnetic-flux';
+  | 'unit-conversion-magnetic-flux'
+  | 'unit-conversion-mass-flow-rate';
 export type CorePageView =
   | 'home'
   | 'word-counter'
@@ -519,6 +520,17 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
       bn: 'ওয়েবার, মিলিওয়েবার, ম্যাক্সওয়েল, ভোল্ট সেকেন্ড, টেসলা বর্গমিটার ও গাউস বর্গসেমির সব ৩০টি ফ্লাক্স রূপান্তরকারী',
     },
   },
+  {
+    id: 'unit-conversion-mass-flow-rate',
+    label: { en: 'Unit Conversion — Mass Flow Rate', ur: 'یونٹ تبدیلی — کمیت بہاؤ کی شرح (Mass Flow Rate)', hi: 'यूनिट रूपांतरण — द्रव्यमान प्रवाह दर (Mass Flow Rate)', ar: 'تحويل الوحدات — معدل التدفق الكتلي', bn: 'একক রূপান্তর — ভর প্রবাহের হার (Mass Flow Rate)' },
+    shortDesc: {
+      en: 'All 30 exact mass flow rate converters across kg per Second, g per Second, lb per Second, Tonnes per Hour, kg per Hour & lb per Hour',
+      ur: 'کلوگرام فی سیکنڈ، گرام فی سیکنڈ، پاؤنڈ فی سیکنڈ، ٹن فی گھنٹہ، کلوگرام فی گھنٹہ اور پاؤنڈ فی گھنٹہ کی تمام 30 درست تبدیلیاں',
+      hi: 'किग्रा/सेकंड, ग्राम/सेकंड, पाउंड/सेकंड, टन/घंटा, किग्रा/घंटा और पाउंड/घंटा के सभी 30 द्रव्यमान प्रवाह दर कन्वर्टर',
+      ar: 'جميع محولات معدل التدفق الكتلي الـ 30 عبر كغم/ثانية وغم/ثانية ورطل/ثانية وطن/ساعة وكغم/ساعة ورطل/ساعة',
+      bn: 'কেজি/সেকেন্ড, গ্রাম/সেকেন্ড, পাউন্ড/সেকেন্ড, টন/ঘণ্টা, কেজি/ঘণ্টা ও পাউন্ড/ঘণ্টার সব ৩০টি ভর প্রবাহ রূপান্তরকারী',
+    },
+  },
 ];
 
 export interface PlannedLanguageItem {
@@ -984,6 +996,15 @@ const MAGNETIC_FLUX_SLUG_PARTS = new Set([
   'gauss-sq-cm',
 ]);
 
+const MASS_FLOW_RATE_SLUG_PARTS = new Set([
+  'kg-per-second',
+  'g-per-second',
+  'lb-per-second',
+  'tonnes-per-hour',
+  'kg-per-hour',
+  'lb-per-hour',
+]);
+
 export function getToolFilterGroup(
   toolOrId: string | { id: string; categorySlug?: string },
 ): ToolFilterGroup {
@@ -1012,6 +1033,7 @@ export function getToolFilterGroup(
   if (catSlug === 'unit-conversion-dynamic-viscosity') return 'unit-conversion-dynamic-viscosity';
   if (catSlug === 'unit-conversion-electric-charge') return 'unit-conversion-electric-charge';
   if (catSlug === 'unit-conversion-magnetic-flux') return 'unit-conversion-magnetic-flux';
+  if (catSlug === 'unit-conversion-mass-flow-rate') return 'unit-conversion-mass-flow-rate';
   if (catSlug === 'pressure') return 'pressure';
   if (catSlug === 'mass-weight') return 'mass-weight';
   if (catSlug === 'energy') return 'energy';
@@ -1127,6 +1149,9 @@ export function getToolFilterGroup(
     }
     if (MAGNETIC_FLUX_SLUG_PARTS.has(fromPart) && MAGNETIC_FLUX_SLUG_PARTS.has(toPart)) {
       return 'unit-conversion-magnetic-flux';
+    }
+    if (MASS_FLOW_RATE_SLUG_PARTS.has(fromPart) && MASS_FLOW_RATE_SLUG_PARTS.has(toPart)) {
+      return 'unit-conversion-mass-flow-rate';
     }
     if (toolId.includes('-per-second-')) {
       return 'data-transfer';
@@ -3708,6 +3733,34 @@ const UNIT_QUERY_CANONICAL: Record<string, string> = {
   'gauss-square-centimeter': 'gauss-sq-cm',
   'g-cm2': 'gauss-sq-cm',
   gcm2: 'gauss-sq-cm',
+  'kg/s': 'kg-per-second',
+  kgs: 'kg-per-second',
+  'kg-per-second': 'kg-per-second',
+  'kilogram-per-second': 'kg-per-second',
+  'kilograms-per-second': 'kg-per-second',
+  'g/s': 'g-per-second',
+  gs: 'g-per-second',
+  'g-per-second': 'g-per-second',
+  'gram-per-second': 'g-per-second',
+  'grams-per-second': 'g-per-second',
+  'lb/s': 'lb-per-second',
+  'lb-per-second': 'lb-per-second',
+  'pound-per-second': 'lb-per-second',
+  'pounds-per-second': 'lb-per-second',
+  't/h': 'tonnes-per-hour',
+  'tonnes-per-hour': 'tonnes-per-hour',
+  'tonne-per-hour': 'tonnes-per-hour',
+  'tonnes/hour': 'tonnes-per-hour',
+  'kg/h': 'kg-per-hour',
+  kgh: 'kg-per-hour',
+  'kg-per-hour': 'kg-per-hour',
+  'kilogram-per-hour': 'kg-per-hour',
+  'kilograms-per-hour': 'kg-per-hour',
+  'lb/h': 'lb-per-hour',
+  lbh: 'lb-per-hour',
+  'lb-per-hour': 'lb-per-hour',
+  'pound-per-hour': 'lb-per-hour',
+  'pounds-per-hour': 'lb-per-hour',
 };
 
 function canonicalizeUnitPhrase(phrase: string): string {

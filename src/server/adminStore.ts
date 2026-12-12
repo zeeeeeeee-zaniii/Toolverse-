@@ -384,6 +384,15 @@ const categories: AdminCategory[] = [
     sortOrder: 37,
     isActive: true,
   },
+  {
+    id: 'cat-unit-conversion-mass-flow-rate',
+    slug: 'unit-conversion-mass-flow-rate',
+    nameEn: 'Unit Conversion — Mass Flow Rate',
+    nameUr: 'یونٹ تبدیلی — کمیت بہاؤ کی شرح (Mass Flow Rate)',
+    descriptionEn: 'Full 30 exact mass flow rate converters across kg per Second, g per Second, lb per Second, Tonnes per Hour, kg per Hour, and lb per Hour.',
+    sortOrder: 38,
+    isActive: true,
+  },
 ];
 
 function isEngineCategoryId(categoryId: string): boolean {
@@ -419,7 +428,8 @@ function isEngineCategoryId(categoryId: string): boolean {
     categoryId === 'cat-unit-conversion-capacitance' ||
     categoryId === 'cat-unit-conversion-dynamic-viscosity' ||
     categoryId === 'cat-unit-conversion-electric-charge' ||
-    categoryId === 'cat-unit-conversion-magnetic-flux'
+    categoryId === 'cat-unit-conversion-magnetic-flux' ||
+    categoryId === 'cat-unit-conversion-mass-flow-rate'
   );
 }
 
@@ -2331,7 +2341,9 @@ export async function registerEngineToolsIntoStore(): Promise<number> {
                                                                     ? 'Electric Charge Pairs'
                                                                     : def.categorySlug === 'unit-conversion-magnetic-flux'
                                                                       ? 'Magnetic Flux Pairs'
-                                                                      : 'Length Pairs',
+                                                                      : def.categorySlug === 'unit-conversion-mass-flow-rate'
+                                                                        ? 'Mass Flow Rate Pairs'
+                                                                        : 'Length Pairs',
       status: 'published',
       processingMode: 'browser',
       publishedAt: isoAtOffset(-1),
@@ -2442,6 +2454,7 @@ export function getAdminProgressSummary(): AdminProgressSummary {
     'cat-unit-conversion-dynamic-viscosity': 30,
     'cat-unit-conversion-electric-charge': 30,
     'cat-unit-conversion-magnetic-flux': 30,
+    'cat-unit-conversion-mass-flow-rate': 30,
   };
 
   const categoriesProgress: CategoryProgressItem[] = getCategories().map((cat) => {

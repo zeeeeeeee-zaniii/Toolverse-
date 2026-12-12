@@ -575,3 +575,17 @@ ToolVerse helps visitors find the right browser utility for their task quickly, 
    - Search finds Magnetic Flux queries (e.g. `"weber to maxwell"`, `"weber to milliweber"`, `"gauss sq cm to weber"`) while `"alfaz ginti"` and `"hex to rgb"` remain `#1`.
    - Spot-checks: `1 Wb = 1000 mWb = 100000000 Mx` (`1e8 Mx`); `1 Wb = 1 V·s = 1 T·m²`; `1 Mx = 1 G·cm² = 1e-8 Wb`.
    - Admin Progress updates to `2,827 + 30 = 2,857` (`Unit Conversion — Magnetic Flux 30 / 30`, preserving every prior category count untouched).
+
+---
+
+## 43. Engine Step 33 — 30 Unit Conversion — Mass Flow Rate Tools
+1. **Preservation & Existing Engine Reuse:**
+   - Preserves ALL existing `2,857` tools, `5` locales (`EN`/`UR` live, `HI`/`AR`/`BN` draft selectable — `2 Live · 3 Draft · 25 Soon`), admin, search, existing theme, `0 B` privacy, FREE/browser-only/no-login/mobile-first policy, and `"Zainab Fatima"` ownership untouched.
+   - Reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`.
+2. **Exact 6-Unit Mass Flow Rate Table (`6 × 5 = 30` ordered pairs; `base = kg per Second`):**
+   - `kg per Second` (`kg/s`, `1`), `g per Second` (`g/s`, `0.001`), `lb per Second` (`lb/s`, `0.45359237`), `Tonnes per Hour` (`t/h`, `1000 / 3600`), `kg per Hour` (`kg/h`, `1 / 3600`), `lb per Hour` (`lb/h`, `0.45359237 / 3600`).
+3. **Search, Locales & Spot-Checks:**
+   - EN + UR pages like all other engine tools; `HI`/`AR`/`BN` preserve existing fallback notice.
+   - Search finds Mass Flow Rate queries (e.g. `"kg per second to kg per hour"`, `"kg per second to tonnes per hour"`, `"lb per second to kg per second"`) while `"alfaz ginti"` and `"hex to rgb"` remain `#1`.
+   - Spot-checks: `1 kg/s = 3600 kg/h = 3.6 t/h = 1000 g/s`; `1 lb/s = 0.45359237 kg/s = 3600 lb/h`.
+   - Admin Progress updates to `2,857 + 30 = 2,887` (`Unit Conversion — Mass Flow Rate 30 / 30`, preserving every prior category count untouched).

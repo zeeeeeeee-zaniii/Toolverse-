@@ -161,6 +161,11 @@ const POPULAR_TOOLS_BY_GROUP: Record<ToolFilterGroup, string[]> = {
     'weber-to-milliweber-converter',
     'maxwell-to-weber-converter',
   ],
+  'unit-conversion-mass-flow-rate': [
+    'kg-per-second-to-kg-per-hour-converter',
+    'kg-per-second-to-tonnes-per-hour-converter',
+    'lb-per-second-to-kg-per-second-converter',
+  ],
 };
 
 export const Header: React.FC<HeaderProps> = ({

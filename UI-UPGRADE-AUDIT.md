@@ -194,3 +194,9 @@ Scanned `index.html`, `admin.html`, `src/App.tsx`, `src/components/*.tsx`, `src/
 - **Scope:** Added **30** ordered Magnetic Flux converters (`6 × 5` pairs across Weber, Milliweber, Maxwell, Volt Second, Tesla sq Meter, Gauss sq cm), localized category entry (`TOOL_FILTER_CATEGORIES` across `en/ur/hi/ar/bn`), icon tiles (`ToolIconBadge.tsx`), header & bench integration, and Admin Progress tracking (`2,827 + 30 = 2,857`), preserving all `2,827` prior tools, `5` languages (`2 Live · 3 Draft · 25 Soon`), search, `0 B` privacy, and the existing `omni-obsidian` / `--tv-*` theme untouched.
 - **AFTER Design-Intelligence Score:** **79 / 80** (`>= 64/80` PASS; Hard gates: Contrast `10/10`, Never-Invisible `10/10`, Reduced Motion `10/10`).
 - **BEFORE → AFTER Architecture-Leak Score (`G-FE-186`):** **0 leaks → 0 leaks** (Veto gate PASS across B-1..B-8; `0` `"Zara"` matches).
+
+## 16. 2026-12-11 Engine Step 33 Audit (`DEC-051` — 30 Unit Conversion — Mass Flow Rate Tools)
+
+- **Scope:** Added **30** ordered Mass Flow Rate converters (`6 × 5` pairs across kg per Second, g per Second, lb per Second, Tonnes per Hour, kg per Hour, lb per Hour), localized category entry (`TOOL_FILTER_CATEGORIES` across `en/ur/hi/ar/bn`), icon tiles (`ToolIconBadge.tsx`), header & bench integration, and Admin Progress tracking (`2,857 + 30 = 2,887`), preserving all `2,857` prior tools, `5` languages (`2 Live · 3 Draft · 25 Soon`), search, `0 B` privacy, and the existing `omni-obsidian` / `--tv-*` theme untouched.
+- **AFTER Design-Intelligence Score:** **79 / 80** (`>= 64/80` PASS; Hard gates: Contrast `10/10`, Never-Invisible `10/10`, Reduced Motion `10/10`).
+- **BEFORE → AFTER Architecture-Leak Score (`G-FE-186`):** **0 leaks → 0 leaks** (Veto gate PASS across B-1..B-8; `0` `"Zara"` matches).

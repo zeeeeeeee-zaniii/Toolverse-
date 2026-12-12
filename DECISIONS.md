@@ -578,3 +578,15 @@
   - `Tesla sq Meter` (`T·m²`, `1` — equivalent SI definition of `1 Wb`, kept strictly separate)
   - `Gauss sq cm` (`G·cm²`, `1e-8` Wb — numerically equal to `1 Mx = 10⁻⁸ Wb`, kept strictly separate, never merged)
 - **Scale & Locale Parity:** EN + UR pages follow existing engine tools; HI/AR/BN keep the existing English fallback notice (`loc(..., lang)`). Tracker total updates to `2,827 + 30 = 2,857` (`17` core + `2,840` engine tools across `32` engine categories). Owner is `"Zainab Fatima"` everywhere. Architecture leak score is `0`.
+
+## DEC-051 — Engine Step 33: 30 Unit Conversion — Mass Flow Rate Tools on Existing Engine & Template (2026-12-11)
+- **Approved by Owner / Admin:** Zainab Fatima
+- **Reuse Policy:** Zero rebuild, zero new engine architecture, and zero theme/locale changes (`2,857` prior tools, `5` languages `2 Live · 3 Draft · 25 Soon`, admin, search, `0 B` privacy, and existing `omni-obsidian` / `--tv-*` theme preserved untouched) — reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`.
+- **6-Unit Mass Flow Rate Table (`6 × 5 = 30` ordered pairs; base = `kg per Second` `1 kg/s`):**
+  - `kg per Second` (`kg/s`, `1`)
+  - `g per Second` (`g/s`, `0.001`)
+  - `lb per Second` (`lb/s`, `0.45359237`)
+  - `Tonnes per Hour` (`t/h`, `1000 / 3600` = `0.2777777777777778 kg/s`)
+  - `kg per Hour` (`kg/h`, `1 / 3600` = `0.0002777777777777778 kg/s`)
+  - `lb per Hour` (`lb/h`, `0.45359237 / 3600` = `0.00012599788055555556 kg/s`)
+- **Scale & Locale Parity:** EN + UR pages follow existing engine tools; HI/AR/BN keep the existing English fallback notice (`loc(..., lang)`). Tracker total updates to `2,857 + 30 = 2,887` (`17` core + `2,870` engine tools across `33` engine categories). Owner is `"Zainab Fatima"` everywhere. Architecture leak score is `0`.
