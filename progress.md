@@ -1731,3 +1731,14 @@
 | `LANG-5` Samples, Search, Menu & Regressions | PASS | Menu counts live:2 draft:13 soon:15 total 30. Samples exact de 5/46/42/1/46, ja 2/17/17/1/51, vi 9/42/34/1/53, tr 7/44/38/1/50, ko 5/20/16/1/48 (words/chars/no-space/sentences/bytes). Search #1 wörter zählen/文字数カウント/đếm từ/kelime sayacı/단어 수 세기 → word-counter; alfaz ginti regression intact. |
 | `G-FE-186` Zero Architecture Leaks | PASS (0 leaks) | Scan changed files: 0 nickname-as-owner/PostgreSQL/MongoDB/SQLite/MySQL; "Zainab Fatima" preserved. |
 | `G-FE-163` Typecheck, Build & Lint | PASS | Lint exit 0, build exit 0 (main ~2,050 kB, gzip ~580 kB; no new dependency/font; pre-existing >500 kB warning only). Live browser DOM/Wi-Fi-off not executed. |
+
+## Phase 89 — Step 75: Five Draft Languages ZH/TH/FA/TL/SW (`DEC-093`)
+- Mandarin/Thai/Persian(RTL)/Tagalog/Swahili Draft locales (homepage + Word Counter, draft banner, noindex, selectable menu), counts `2 Live · 18 Draft · 10 Soon`, tracker unchanged `4,043`, no new dependency/font (lightweight), design unchanged. Implemented locally; not committed, pushed, or deployed in this run.
+
+### Phase 89 — Gate Checks
+| Gate | Result | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-093`) | PASS | Five draft languages (see DEC-093). |
+| `LANG-5` Samples, Search, Menu & Regressions | PASS | Menu counts live:2 draft:18 soon:10 total 30; supported 20, draft langs 18, fa RTL true, others LTR. Samples exact zh 2/13/13/1/39, th 2/36/35/1/106, fa 6/37/32/1/68, tl 8/52/45/1/52, sw 9/46/38/1/46 (words/chars/no-space/sentences/bytes). Search #1 字数统计/นับคำ/شمارنده کلمات/bilang ng salita/hesabu maneno → word-counter; alfaz ginti regression intact. |
+| `G-FE-186` Zero Architecture Leaks | PASS (0 leaks) | Scan changed files: 0 nickname-as-owner/PostgreSQL/MongoDB/SQLite/MySQL; "Zainab Fatima" preserved. |
+| `G-FE-163` Typecheck, Build & Lint | PASS | Lint exit 0, build exit 0 (main ~2,087 kB, gzip ~592 kB; no new dependency/font; pre-existing >500 kB warning only). Live browser DOM/Wi-Fi-off not executed. |

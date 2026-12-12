@@ -46,3 +46,4 @@
 - **Engine Step 72 (`75` Creator/SEO/Everyday Tools):** captions/YouTube/pickers/hooks + SEO checkers/schema/ad copy + Pomodoro/splitters/planners/policy drafts/TOTP/JWT/quiz/citations (`4,043` total live tools across 81 engine categories).
 - **Step 73 (`5` Draft Languages):** Spanish/French/Portuguese/Indonesian/Russian draft homepage + Word Counter, `2 Live · 8 Draft · 20 Soon` (`4,043` total live tools).
 - **Step 74 (`5` Draft Languages):** German/Japanese/Vietnamese/Turkish/Korean draft homepage + Word Counter, `2 Live · 13 Draft · 15 Soon` (`4,043` total live tools).
+- **Step 75 (`5` Draft Languages):** Mandarin/Thai/Persian(RTL)/Tagalog/Swahili draft homepage + Word Counter, `2 Live · 18 Draft · 10 Soon` (`4,043` total live tools).

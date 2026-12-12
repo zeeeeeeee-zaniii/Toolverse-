@@ -65,6 +65,11 @@ const DEFAULT_PREVIEW: Record<Lang, string> = {
   vi: 'Đếm ngay trong trình duyệt, không tải lên.',
   tr: 'Tarayıcında anında sayım, yükleme yok.',
   ko: '브라우저에서 즉시 세기, 업로드 없음.',
+  zh: '在浏览器中立即统计，无需上传。',
+  th: 'นับทันทีในเบราว์เซอร์ ไม่ต้องอัปโหลด',
+  fa: 'شمارش فوری در مرورگر، بدون بارگذاری.',
+  tl: 'Agad na bilang sa browser, walang upload.',
+  sw: 'Hesabu mara moja kwenye kivinjari, bila kupakia.',
 };
 
 // Mega tools first (owner direction 2026-12-12): featured showcase leads with

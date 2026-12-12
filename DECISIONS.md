@@ -940,3 +940,12 @@
 - **Samples exact:** de 5 words/46 chars/42 no-space/1 sentence/46 bytes; ja 2/17/17/1/51; vi 9/42/34/1/53; tr 7/44/38/1/50; ko 5/20/16/1/48.
 - **Lightweight:** No new dependency/font; draft UI copy is overrides over English base. Main chunk ~2,050 kB (gzip ~580 kB), up ~32 kB from ~2,018 kB; pre-existing >500 kB warning only. Code-split plan DEC-084 remains.
 - **Scale:** Tracker unchanged `4,043` (`17` core + `4,026` engine); locales `15` (`2 Live · 13 Draft · 15 Soon`). Owner "Zainab Fatima". Architecture leak score `0`. Gate 79/80 carried from identical template pattern, no live browser visual check.
+
+## DEC-093 — Step 75: Five Draft Languages ZH/TH/FA/TL/SW (2026-12-12)
+- **Approved by Owner / Admin:** Zainab Fatima
+- **Direction:** Plan ke according rukna nahi; tools + languages add karo; no fake/demo, sab working, lightweight for SEO; no UI/UX design change.
+- **Locales:** Mandarin Chinese (`zh`, LTR), Thai (`th`, LTR), Persian (`fa`, RTL — `isRtlLang` extended), Tagalog (`tl`, LTR), Swahili (`sw`, LTR) added as labelled Draft locales following existing draft pattern: selectable in language menu, draft banner "Machine-translated — report an error", `noindex, nofollow`, not in hreflang/sitemap, homepage + Word Counter translated, other tools honestly show not-yet-translated notice with English fallback. Menu/footer counts `2 Live · 18 Draft · 10 Soon` (30 total; Tagalog takes the former Gujarati Soon slot to keep the 30-language plan). Routes `/zh/`, `/th/`, `/fa/`, `/tl/`, `/sw/` + `/<lang>/word-counter/` and engine routes parse via SUPPORTED_LANGS/DRAFT_LANGS. Existing system font fallback — no new font/dependency (lightweight).
+- **Search:** Local word-counter keywords added (字数统计, นับคำ, شمارنده کلمات, bilang ng salita, hesabu maneno); each ranks Word Counter #1; alfaz ginti regression intact.
+- **Samples exact:** zh 2 words/13 chars/13 no-space/1 sentence/39 bytes; th 2/36/35/1/106; fa 6/37/32/1/68; tl 8/52/45/1/52; sw 9/46/38/1/46.
+- **Lightweight:** No new dependency/font; draft UI copy is overrides over English base. Main chunk ~2,087 kB (gzip ~592 kB), up ~37 kB from ~2,050 kB; pre-existing >500 kB warning only. Code-split plan DEC-084 remains.
+- **Scale:** Tracker unchanged `4,043` (`17` core + `4,026` engine); locales `20` (`2 Live · 18 Draft · 10 Soon`). Owner "Zainab Fatima". Architecture leak score `0`. Gate 79/80 carried from identical template pattern, no live browser visual check.
