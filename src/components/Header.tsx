@@ -198,6 +198,14 @@ const POPULAR_TOOLS_BY_GROUP: Record<ToolFilterGroup, string[]> = {
     'ohm-to-kiloohm-converter',
     'kiloohm-to-ohm-converter',
     'megaohm-to-kiloohm-converter',
+  ],  'unit-conversion-inductance': [
+    'henry-to-millihenry-converter',
+    'henry-to-microhenry-converter',
+    'millihenry-to-henry-converter',
+  ],  'unit-conversion-electric-field': [
+    'volts-per-meter-to-kilovolts-per-meter-converter',
+    'volts-per-meter-to-newtons-per-coulomb-converter',
+    'kilovolts-per-meter-to-volts-per-meter-converter',
   ],
 };
 

@@ -282,6 +282,8 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
       'unit-conversion-fuel-economy': [],
       'unit-conversion-conductance': [],
       'unit-conversion-electric-resistance': [],
+      'unit-conversion-inductance': [],
+      'unit-conversion-electric-field': [],
     };
     for (const item of liveTools) {
       grouped[getToolFilterGroup(item)].push(item);

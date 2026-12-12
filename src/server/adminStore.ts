@@ -449,6 +449,22 @@ const categories: AdminCategory[] = [
     descriptionEn: 'Full 20 exact electric resistance converters across Ohm, Kiloohm, Megaohm, Milliohm, and Abohm.',
     sortOrder: 45,
     isActive: true,
+  },  {
+    id: 'cat-unit-conversion-inductance',
+    slug: 'unit-conversion-inductance',
+    nameEn: 'Unit Conversion — Inductance',
+    nameUr: 'یونٹ تبدیلی — انڈکٹنس (Inductance)',
+    descriptionEn: 'Full 20 exact inductance converters across Henry, Millihenry, Microhenry, Nanohenry, and Abhenry.',
+    sortOrder: 46,
+    isActive: true,
+  },  {
+    id: 'cat-unit-conversion-electric-field',
+    slug: 'unit-conversion-electric-field',
+    nameEn: 'Unit Conversion — Electric Field',
+    nameUr: 'یونٹ تبدیلی — برقی میدان (Electric Field)',
+    descriptionEn: 'Full 20 exact electric field converters across Volts per Meter, Kilovolts per Meter, Millivolts per Meter, Newtons per Coulomb, and Statvolt per cm.',
+    sortOrder: 47,
+    isActive: true,
   },
 ];
 
@@ -493,7 +509,9 @@ function isEngineCategoryId(categoryId: string): boolean {
     categoryId === 'cat-unit-conversion-typography' ||
     categoryId === 'cat-unit-conversion-fuel-economy' ||
     categoryId === 'cat-unit-conversion-conductance' ||
-    categoryId === 'cat-unit-conversion-electric-resistance'
+    categoryId === 'cat-unit-conversion-electric-resistance' ||
+    categoryId === 'cat-unit-conversion-inductance' ||
+    categoryId === 'cat-unit-conversion-electric-field'
   );
 }
 
@@ -2421,6 +2439,10 @@ export async function registerEngineToolsIntoStore(): Promise<number> {
                                                                                     ? 'Conductance Pairs'
                                                                                     : def.categorySlug === 'unit-conversion-electric-resistance'
                                                                                       ? 'Electric Resistance Pairs'
+                                                                                    : def.categorySlug === 'unit-conversion-inductance'
+                                                                                      ? 'Inductance Pairs'
+                                                                                    : def.categorySlug === 'unit-conversion-electric-field'
+                                                                                      ? 'Electric Field Pairs'
                                                                               : 'Length Pairs',
       status: 'published',
       processingMode: 'browser',
@@ -2540,6 +2562,8 @@ export function getAdminProgressSummary(): AdminProgressSummary {
     'cat-unit-conversion-fuel-economy': 30,
     'cat-unit-conversion-conductance': 20,
     'cat-unit-conversion-electric-resistance': 20,
+    'cat-unit-conversion-inductance': 20,
+    'cat-unit-conversion-electric-field': 20,
   };
 
   const categoriesProgress: CategoryProgressItem[] = getCategories().map((cat) => {

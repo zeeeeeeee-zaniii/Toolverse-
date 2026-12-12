@@ -57,7 +57,9 @@ export type ToolFilterGroup =
   | 'unit-conversion-typography'
   | 'unit-conversion-fuel-economy'
   | 'unit-conversion-conductance'
-  | 'unit-conversion-electric-resistance';
+  | 'unit-conversion-electric-resistance'
+  | 'unit-conversion-inductance'
+  | 'unit-conversion-electric-field';
 export type CorePageView =
   | 'home'
   | 'word-counter'
@@ -615,6 +617,28 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
       bn: 'ওহম, কিলোওহম, মেগাওহম, মিলিওহম ও অ্যাবওহম-এর সব ২০টি বৈদ্যুতিক রোধ রূপান্তরকারী',
     },
   },
+  {
+    id: 'unit-conversion-inductance',
+    label: { en: 'Unit Conversion — Inductance', ur: 'یونٹ تبدیلی — انڈکٹنس (Inductance)', hi: 'यूनिट रूपांतरण — प्रेरकत्व (Inductance)', ar: 'تحويل الوحدات — المحاثة', bn: 'একক রূপান্তর — আবেশ (Inductance)' },
+    shortDesc: {
+      en: 'All 20 exact inductance converters across Henry, Millihenry, Microhenry, Nanohenry & Abhenry',
+      ur: 'ہنری، ملی ہنری، مائیکرو ہنری، نینو ہنری اور ایب ہنری کی تمام 20 درست تبدیلیاں',
+      hi: 'हेनरी, मिलीहेनरी, माइक्रोहेनरी, नैनोहेनरी और एबहनरी के सभी 20 प्रेरकत्व कन्वर्टर',
+      ar: 'جميع محولات المحاثة الـ 20 عبر هنري وميلي هنري وميكرو هنري ونانو هنري وأب هنري',
+      bn: 'হেনরি, মিলিহেনরি, মাইক্রোহেনরি, ন্যানোহেনরি ও অ্যাবহেনরি-এর সব ২০টি আবেশ রূপান্তরকারী',
+    },
+  },
+  {
+    id: 'unit-conversion-electric-field',
+    label: { en: 'Unit Conversion — Electric Field', ur: 'یونٹ تبدیلی — برقی میدان (Electric Field)', hi: 'यूनिट रूपांतरण — विद्युत क्षेत्र (Electric Field)', ar: 'تحويل الوحدات — المجال الكهربائي', bn: 'একক রূপান্তর — বৈদ্যুতিক ক্ষেত্র (Electric Field)' },
+    shortDesc: {
+      en: 'All 20 exact electric field converters across V/m, kV/m, mV/m, N/C & statV/cm',
+      ur: 'V/m، kV/m، mV/m، N/C اور statV/cm کی تمام 20 درست تبدیلیاں',
+      hi: 'V/m, kV/m, mV/m, N/C और statV/cm के सभी 20 विद्युत क्षेत्र कन्वर्टर',
+      ar: 'جميع محولات المجال الكهربائي الـ 20 عبر V/m وkV/m وmV/m وN/C وstatV/cm',
+      bn: 'V/m, kV/m, mV/m, N/C ও statV/cm-এর সব ২০টি বৈদ্যুতিক ক্ষেত্র রূপান্তরকারী',
+    },
+  },
 ];
 
 export interface PlannedLanguageItem {
@@ -1150,6 +1174,22 @@ const ELECTRIC_RESISTANCE_SLUG_PARTS = new Set([
   'abohm',
 ]);
 
+const INDUCTANCE_SLUG_PARTS = new Set([
+  'henry',
+  'millihenry',
+  'microhenry',
+  'nanohenry',
+  'abhenry',
+]);
+
+const ELECTRIC_FIELD_SLUG_PARTS = new Set([
+  'volts-per-meter',
+  'kilovolts-per-meter',
+  'millivolts-per-meter',
+  'newtons-per-coulomb',
+  'statvolt-per-cm',
+]);
+
 export function getToolFilterGroup(
   toolOrId: string | { id: string; categorySlug?: string },
 ): ToolFilterGroup {
@@ -1186,6 +1226,8 @@ export function getToolFilterGroup(
   if (catSlug === 'unit-conversion-fuel-economy') return 'unit-conversion-fuel-economy';
   if (catSlug === 'unit-conversion-conductance') return 'unit-conversion-conductance';
   if (catSlug === 'unit-conversion-electric-resistance') return 'unit-conversion-electric-resistance';
+  if (catSlug === 'unit-conversion-inductance') return 'unit-conversion-inductance';
+  if (catSlug === 'unit-conversion-electric-field') return 'unit-conversion-electric-field';
   if (catSlug === 'pressure') return 'pressure';
   if (catSlug === 'mass-weight') return 'mass-weight';
   if (catSlug === 'energy') return 'energy';
@@ -1325,6 +1367,12 @@ export function getToolFilterGroup(
     }
     if (ELECTRIC_RESISTANCE_SLUG_PARTS.has(fromPart) && ELECTRIC_RESISTANCE_SLUG_PARTS.has(toPart)) {
       return 'unit-conversion-electric-resistance';
+    }
+    if (INDUCTANCE_SLUG_PARTS.has(fromPart) && INDUCTANCE_SLUG_PARTS.has(toPart)) {
+      return 'unit-conversion-inductance';
+    }
+    if (ELECTRIC_FIELD_SLUG_PARTS.has(fromPart) && ELECTRIC_FIELD_SLUG_PARTS.has(toPart)) {
+      return 'unit-conversion-electric-field';
     }
     if (toolId.includes('-per-second-')) {
       return 'data-transfer';
@@ -4021,6 +4069,26 @@ const UNIT_QUERY_CANONICAL: Record<string, string> = {
   milliohms: 'milliohm',
   abohm: 'abohm',
   abohms: 'abohm',
+  henry: 'henry',
+  henries: 'henry',
+  millihenry: 'millihenry',
+  millihenries: 'millihenry',
+  microhenry: 'microhenry',
+  microhenries: 'microhenry',
+  nanohenry: 'nanohenry',
+  nanohenries: 'nanohenry',
+  abhenry: 'abhenry',
+  abhenries: 'abhenry',
+  'volts-per-meter': 'volts-per-meter',
+  'volt-per-meter': 'volts-per-meter',
+  'kilovolts-per-meter': 'kilovolts-per-meter',
+  'kilovolt-per-meter': 'kilovolts-per-meter',
+  'millivolts-per-meter': 'millivolts-per-meter',
+  'millivolt-per-meter': 'millivolts-per-meter',
+  'newtons-per-coulomb': 'newtons-per-coulomb',
+  'newton-per-coulomb': 'newtons-per-coulomb',
+  'statvolt-per-cm': 'statvolt-per-cm',
+  'statvolts-per-cm': 'statvolt-per-cm',
 };
 
 function canonicalizeUnitPhrase(phrase: string): string {

@@ -679,3 +679,27 @@
   - `Abohm` (`abΩ`, `0.000000001` — `1 abohm = 10^-9 ohm` exactly, CGS electromagnetic unit)
 - **Scope Note:** Only full unit names (`ohm`, `kiloohm`, `megaohm`/`megohm`, `milliohm`, `abohm`) canonicalize to Electric Resistance — no bare single-letter symbol canonicals are claimed from existing categories.
 - **Scale & Locale Parity:** EN + UR pages follow existing engine tools; HI/AR/BN keep the existing English fallback notice (`loc(..., lang)`). Tracker total updates to `3,057 + 20 = 3,077` (`17` core + `3,060` engine tools across `40` engine categories). Owner is `"Zainab Fatima"` everywhere. Architecture leak score is `0`.
+
+## DEC-059 — Engine Step 41: 20 Unit Conversion — Inductance Tools on Existing Engine & Template (2026-12-12)
+- **Approved by Owner / Admin:** Zainab Fatima
+- **Reuse Policy:** Zero rebuild, zero new engine architecture, and zero theme/locale changes (`3,077` prior tools, `5` languages `2 Live · 3 Draft · 25 Soon`, admin, search, `0 B` privacy, and existing `omni-obsidian` / `--tv-*` theme preserved untouched) — reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`. Every tool is a real, functional converter from the verified 10,000-tool CSV list (TV-T-6189–TV-T-6208) — no placeholder/filler tools.
+- **5-Unit Inductance Table (`5 × 4 = 20` ordered pairs; base = `Henry` `1 H`):**
+  - `Henry` (`H`, `1`)
+  - `Millihenry` (`mH`, `0.001`)
+  - `Microhenry` (`µH`, `0.000001`)
+  - `Nanohenry` (`nH`, `0.000000001`)
+  - `Abhenry` (`abH`, `0.000000001` — `1 abhenry = 1 nanohenry` exactly, kept as its own unit)
+- **Scope Note:** Only full unit names (`henry`, `millihenry`, `microhenry`, `nanohenry`, `abhenry`) canonicalize to Inductance — no bare symbol canonicals claimed.
+- **Scale & Locale Parity:** EN + UR pages follow existing engine tools; HI/AR/BN keep the existing English fallback notice (`loc(..., lang)`). Tracker total updates to `3,077 + 20 = 3,097` (`17` core + `3,080` engine tools across `41` engine categories). Owner is `"Zainab Fatima"` everywhere. Architecture leak score is `0`.
+
+## DEC-060 — Engine Step 42: 20 Unit Conversion — Electric Field Tools on Existing Engine & Template (2026-12-12)
+- **Approved by Owner / Admin:** Zainab Fatima
+- **Reuse Policy:** Zero rebuild, zero new engine architecture, and zero theme/locale changes (`3,097` prior tools, `5` languages `2 Live · 3 Draft · 25 Soon`, admin, search, `0 B` privacy, and existing `omni-obsidian` / `--tv-*` theme preserved untouched) — reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`. Every tool is a real, functional converter from the verified 10,000-tool CSV list (TV-T-6119–TV-T-6138) — no placeholder/filler tools.
+- **5-Unit Electric Field Table (`5 × 4 = 20` ordered pairs; base = `Volts per Meter` `1 V/m`):**
+  - `Volts per Meter` (`V/m`, `1`)
+  - `Kilovolts per Meter` (`kV/m`, `1000`)
+  - `Millivolts per Meter` (`mV/m`, `0.001`)
+  - `Newtons per Coulomb` (`N/C`, `1` — `1 N/C = 1 V/m` exactly, kept as its own unit)
+  - `Statvolt per cm` (`statV/cm`, `29979.2458` — `1 statvolt = 299.792458 V` exactly, per centimetre)
+- **Scope Note:** Only full unit phrases canonicalize to Electric Field; bare `volt`/`millivolt`/`kilovolt` remain with Electric Voltage.
+- **Scale & Locale Parity:** EN + UR pages follow existing engine tools; HI/AR/BN keep the existing English fallback notice (`loc(..., lang)`). Tracker total updates to `3,097 + 20 = 3,117` (`17` core + `3,100` engine tools across `42` engine categories). Owner is `"Zainab Fatima"` everywhere. Architecture leak score is `0`.

@@ -416,7 +416,9 @@ export function createUnitConverterTool(options: UnitPairToolOptions): EngineToo
             table.id === 'unit-conversion-typography' ||
             table.id === 'unit-conversion-fuel-economy' ||
             table.id === 'unit-conversion-conductance' ||
-            table.id === 'unit-conversion-electric-resistance'
+            table.id === 'unit-conversion-electric-resistance' ||
+            table.id === 'unit-conversion-inductance' ||
+            table.id === 'unit-conversion-electric-field'
           ? 15
           : table.id === 'unit-conversion-force'
             ? 14
@@ -836,6 +838,10 @@ export function createUnitConverterTool(options: UnitPairToolOptions): EngineToo
                                                                         ? 'unit-conversion-conductance'
                                                                       : table.id === 'unit-conversion-electric-resistance'
                                                                         ? 'unit-conversion-electric-resistance'
+                                                                      : table.id === 'unit-conversion-inductance'
+                                                                        ? 'unit-conversion-inductance'
+                                                                      : table.id === 'unit-conversion-electric-field'
+                                                                        ? 'unit-conversion-electric-field'
                                                                       : 'everyday',
     layout: 'unit-converter',
     maxInputBytes: 8192,

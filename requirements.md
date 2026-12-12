@@ -694,3 +694,33 @@ ToolVerse helps visitors find the right browser utility for their task quickly, 
    - Search finds Electric Resistance queries (e.g. `"ohm to kiloohm"`, `"resistance badlo"`, `"ohm badlo"`, `"kiloohm to ohm"`) while `"alfaz ginti"`, `"siemens to millisiemens"` and `"volt to millivolt"` remain `#1`.
    - Spot-checks: `1 Kiloohm = 1000 Ohm`; `1 Megaohm = 1000 Kiloohm`; `500 Milliohm = 0.5 Ohm`; `1 Ohm = 1000000000 Abohm`; `2.2 Kiloohm = 2200 Ohm`.
    - Admin Progress updates to `3,057 + 20 = 3,077` (`Unit Conversion — Electric Resistance 20 / 20`, preserving every prior category count untouched).
+
+---
+
+## 51. Engine Step 41 — 20 Unit Conversion — Inductance Tools
+1. **Preservation & Existing Engine Reuse:**
+   - Preserves ALL existing `3,077` tools, `5` locales (`EN`/`UR` live, `HI`/`AR`/`BN` draft selectable — `2 Live · 3 Draft · 25 Soon`), admin, search, existing theme, `0 B` privacy, FREE/browser-only/no-login/mobile-first policy, and `"Zainab Fatima"` ownership untouched.
+   - Reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`. Real functional tools only, from the verified 10,000-tool CSV list (TV-T-6189–TV-T-6208) — no fake/filler tools.
+2. **Exact 5-Unit Inductance Table (`5 × 4 = 20` ordered pairs; `base = Henry`):**
+   - `Henry` (`H`, `1`), `Millihenry` (`mH`, `0.001`), `Microhenry` (`µH`, `0.000001`), `Nanohenry` (`nH`, `0.000000001`), `Abhenry` (`abH`, `0.000000001` — `1 abhenry = 1 nanohenry` exactly, kept separate).
+   - Only full unit names canonicalize to Inductance; no bare symbol canonicals claimed.
+3. **Search, Locales & Spot-Checks:**
+   - EN + UR pages like all other engine tools; `HI`/`AR`/`BN` preserve existing fallback notice.
+   - Search finds Inductance queries (e.g. `"henry to millihenry"`, `"inductance badlo"`, `"millihenry to henry"`) while `"alfaz ginti"`, `"ohm to kiloohm"` and `"volt to millivolt"` remain `#1`.
+   - Spot-checks: `1 Henry = 1000 Millihenry`; `2 Henry = 2000000 Microhenry`; `500 Millihenry = 0.5 Henry`; `1 Henry = 1000000000 Nanohenry`; `7 Abhenry = 7 Nanohenry`; `1 Microhenry = 1000 Abhenry`.
+   - Admin Progress updates to `3,077 + 20 = 3,097` (`Unit Conversion — Inductance 20 / 20`, preserving every prior category count untouched).
+
+---
+
+## 52. Engine Step 42 — 20 Unit Conversion — Electric Field Tools
+1. **Preservation & Existing Engine Reuse:**
+   - Preserves ALL existing `3,097` tools, `5` locales (`EN`/`UR` live, `HI`/`AR`/`BN` draft selectable — `2 Live · 3 Draft · 25 Soon`), admin, search, existing theme, `0 B` privacy, FREE/browser-only/no-login/mobile-first policy, and `"Zainab Fatima"` ownership untouched.
+   - Reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`. Real functional tools only, from the verified 10,000-tool CSV list (TV-T-6119–TV-T-6138) — no fake/filler tools.
+2. **Exact 5-Unit Electric Field Table (`5 × 4 = 20` ordered pairs; `base = Volts per Meter`):**
+   - `Volts per Meter` (`V/m`, `1`), `Kilovolts per Meter` (`kV/m`, `1000`), `Millivolts per Meter` (`mV/m`, `0.001`), `Newtons per Coulomb` (`N/C`, `1` — `1 N/C = 1 V/m` exactly, kept separate), `Statvolt per cm` (`statV/cm`, `29979.2458`).
+   - Only full unit phrases canonicalize to Electric Field; bare voltage names remain with Electric Voltage.
+3. **Search, Locales & Spot-Checks:**
+   - EN + UR pages like all other engine tools; `HI`/`AR`/`BN` preserve existing fallback notice.
+   - Search finds Electric Field queries (e.g. `"volts per meter to kilovolts per meter"`, `"electric field badlo"`, `"volts per meter to newtons per coulomb"`) while `"alfaz ginti"`, `"henry to millihenry"` and `"volt to millivolt"` remain `#1`.
+   - Spot-checks: `2500 V/m = 2.5 kV/m`; `3 V/m = 3 N/C`; `2 kV/m = 2000 V/m`; `1 statV/cm = 29979.2458 V/m`; `29979.2458 V/m = 1 statV/cm`; `500 mV/m = 0.5 V/m`.
+   - Admin Progress updates to `3,097 + 20 = 3,117` (`Unit Conversion — Electric Field 20 / 20`, preserving every prior category count untouched).

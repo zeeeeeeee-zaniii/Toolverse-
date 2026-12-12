@@ -631,6 +631,18 @@ const UNIT_SHORT_CODES: Record<string, string> = {
   megaohm: 'MΩ',
   milliohm: 'mΩ',
   abohm: 'abΩ',
+  // Inductance
+  henry: 'H',
+  millihenry: 'mH',
+  microhenry: 'µH',
+  nanohenry: 'nH',
+  abhenry: 'abH',
+  // Electric Field
+  'volts-per-meter': 'V/m',
+  'kilovolts-per-meter': 'kV/m',
+  'millivolts-per-meter': 'mV/m',
+  'newtons-per-coulomb': 'N/C',
+  'statvolt-per-cm': 'statV/cm',
 };
 
 const FORCE_BADGE_UNITS = new Set([
@@ -656,7 +668,7 @@ const TEMPERATURE_BADGE_UNITS = new Set([
 ]);
 
 const UNIT_FAMILY_META: Record<
-  'length' | 'volume' | 'data-transfer' | 'colour' | 'angle' | 'time' | 'time-zone' | 'currency' | 'unit-conversion-paper-size' | 'electric-current' | 'data-format' | 'unit-conversion-frequency' | 'unit-conversion-temperature' | 'unit-conversion-force' | 'unit-conversion-density' | 'unit-conversion-flow-rate' | 'unit-conversion-screen-size' | 'unit-conversion-acceleration' | 'unit-conversion-capacitance' | 'unit-conversion-dynamic-viscosity' | 'unit-conversion-electric-charge' | 'unit-conversion-magnetic-flux' | 'unit-conversion-mass-flow-rate' | 'unit-conversion-electric-voltage' | 'unit-conversion-molar-amount' | 'unit-conversion-radiation-dose' | 'unit-conversion-typography' | 'unit-conversion-fuel-economy' | 'unit-conversion-conductance' | 'unit-conversion-electric-resistance' | 'pressure' | 'mass-weight' | 'energy' | 'data-storage' | 'speed' | 'power' | 'area' | 'torque' | 'unit-conversion-torque' | 'luminance',
+  'length' | 'volume' | 'data-transfer' | 'colour' | 'angle' | 'time' | 'time-zone' | 'currency' | 'unit-conversion-paper-size' | 'electric-current' | 'data-format' | 'unit-conversion-frequency' | 'unit-conversion-temperature' | 'unit-conversion-force' | 'unit-conversion-density' | 'unit-conversion-flow-rate' | 'unit-conversion-screen-size' | 'unit-conversion-acceleration' | 'unit-conversion-capacitance' | 'unit-conversion-dynamic-viscosity' | 'unit-conversion-electric-charge' | 'unit-conversion-magnetic-flux' | 'unit-conversion-mass-flow-rate' | 'unit-conversion-electric-voltage' | 'unit-conversion-molar-amount' | 'unit-conversion-radiation-dose' | 'unit-conversion-typography' | 'unit-conversion-fuel-economy' | 'unit-conversion-conductance' | 'unit-conversion-electric-resistance' | 'unit-conversion-inductance' | 'unit-conversion-electric-field' | 'pressure' | 'mass-weight' | 'energy' | 'data-storage' | 'speed' | 'power' | 'area' | 'torque' | 'unit-conversion-torque' | 'luminance',
   { Icon: IconComponent; palettes: PastelPalette[] }
 > = {
   length: {
@@ -816,6 +828,12 @@ const UNIT_FAMILY_META: Record<
   },  'unit-conversion-electric-resistance': {
     Icon: Cable,
     palettes: [PASTEL_TONES.coral, PASTEL_TONES.amber, PASTEL_TONES.rose],
+  },  'unit-conversion-inductance': {
+    Icon: CircuitBoard,
+    palettes: [PASTEL_TONES.indigo, PASTEL_TONES.cobalt, PASTEL_TONES.sky],
+  },  'unit-conversion-electric-field': {
+    Icon: Zap,
+    palettes: [PASTEL_TONES.amber, PASTEL_TONES.ochre, PASTEL_TONES.coral],
   },
 };
 
@@ -851,6 +869,8 @@ const FAMILY_GROUPS: Array<[keyof typeof UNIT_FAMILY_META, string[]]> = [
   ['unit-conversion-fuel-economy', ['miles-per-gallon-us', 'miles-per-gallon-uk', 'kilometers-per-liter', 'liters-per-100-km', 'miles-per-liter', 'gallons-per-100-miles']],
   ['unit-conversion-conductance', ['siemens', 'millisiemens', 'microsiemens', 'mho', 'kilomho']],
   ['unit-conversion-electric-resistance', ['ohm', 'kiloohm', 'megaohm', 'milliohm', 'abohm']],
+  ['unit-conversion-inductance', ['henry', 'millihenry', 'microhenry', 'nanohenry', 'abhenry']],
+  ['unit-conversion-electric-field', ['volts-per-meter', 'kilovolts-per-meter', 'millivolts-per-meter', 'newtons-per-coulomb', 'statvolt-per-cm']],
   ['length', ['millimeter', 'millimetre', 'centimeter', 'centimetre', 'meter', 'metre', 'kilometer', 'kilometre', 'inch', 'foot', 'yard', 'mile', 'nautical-mile', 'micrometer', 'micrometre', 'nanometer', 'nanometre', 'light-year']],
   ['volume', ['milliliter', 'liter', 'cubic-centimeter', 'cubic-meter', 'cubic-inch', 'cubic-foot', 'us-gallon', 'uk-gallon', 'us-fluid-ounce', 'cup', 'pint', 'quart', 'tablespoon', 'teaspoon']],
   ['data-transfer', ['bit-per-second', 'kbit-per-second', 'mbit-per-second', 'gbit-per-second', 'tbit-per-second', 'pbit-per-second', 'byte-per-second', 'kb-per-second', 'mb-per-second', 'gb-per-second', 'tb-per-second', 'pb-per-second', 'kibibit-per-second', 'mebibit-per-second']],
@@ -1033,6 +1053,8 @@ const CATEGORY_VISUAL_MAP: Record<ToolFilterGroup, { tone: PastelPalette; Icon: 
   'unit-conversion-fuel-economy': { tone: PASTEL_TONES.teal, Icon: Fuel },
   'unit-conversion-conductance': { tone: PASTEL_TONES.cobalt, Icon: CircuitBoard },
   'unit-conversion-electric-resistance': { tone: PASTEL_TONES.coral, Icon: Cable },
+  'unit-conversion-inductance': { tone: PASTEL_TONES.indigo, Icon: CircuitBoard },
+  'unit-conversion-electric-field': { tone: PASTEL_TONES.amber, Icon: Zap },
 };
 
 export const CategoryDefiningVisual: React.FC<{ categoryId: ToolFilterGroup }> = ({ categoryId }) => {
@@ -1514,6 +1536,24 @@ export const CATEGORY_CARD_THEMES: Record<ToolFilterGroup, CategoryCardTheme> = 
     cardHoverBorder: '#B91C1C',
     cardHoverShadow: '0 8px 24px -4px rgba(185, 28, 28, 0.18)',
     accentBand: '#B91C1C',
+  },  'unit-conversion-inductance': {
+    primary: '#4338CA',
+    badgeBg: '#E0E7FF',
+    badgeInk: '#3730A3',
+    badgeBorder: 'rgba(67, 56, 202, 0.28)',
+    cardBorder: 'rgba(67, 56, 202, 0.22)',
+    cardHoverBorder: '#4338CA',
+    cardHoverShadow: '0 8px 24px -4px rgba(67, 56, 202, 0.18)',
+    accentBand: '#4338CA',
+  },  'unit-conversion-electric-field': {
+    primary: '#B45309',
+    badgeBg: '#FEF3C7',
+    badgeInk: '#92400E',
+    badgeBorder: 'rgba(180, 83, 9, 0.28)',
+    cardBorder: 'rgba(180, 83, 9, 0.22)',
+    cardHoverBorder: '#B45309',
+    cardHoverShadow: '0 8px 24px -4px rgba(180, 83, 9, 0.18)',
+    accentBand: '#B45309',
   },
 };
 
