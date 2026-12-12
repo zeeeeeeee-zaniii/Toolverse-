@@ -26,6 +26,7 @@ import { UNIT_CONVERSION_DYNAMIC_VISCOSITY_UNIT_TABLE } from './dynamicViscosity
 import { UNIT_CONVERSION_ELECTRIC_CHARGE_UNIT_TABLE } from './electricChargeUnits.ts';
 import { UNIT_CONVERSION_MAGNETIC_FLUX_UNIT_TABLE } from './magneticFluxUnits.ts';
 import { UNIT_CONVERSION_MASS_FLOW_RATE_UNIT_TABLE } from './massFlowRateUnits.ts';
+import { UNIT_CONVERSION_ELECTRIC_VOLTAGE_UNIT_TABLE } from './electricVoltageUnits.ts';
 import { UNIT_CONVERSION_SCREEN_SIZE_UNIT_TABLE } from './screenSizeUnits.ts';
 import { UNIT_CONVERSION_TORQUE_UNIT_TABLE } from './unitConversionTorqueUnits.ts';
 import { VOLUME_UNIT_TABLE } from './volumeUnits.ts';
@@ -219,6 +220,7 @@ export const UNIT_TABLES: Record<string, UnitTableDefinition> = {
   'unit-conversion-electric-charge': UNIT_CONVERSION_ELECTRIC_CHARGE_UNIT_TABLE,
   'unit-conversion-magnetic-flux': UNIT_CONVERSION_MAGNETIC_FLUX_UNIT_TABLE,
   'unit-conversion-mass-flow-rate': UNIT_CONVERSION_MASS_FLOW_RATE_UNIT_TABLE,
+  'unit-conversion-electric-voltage': UNIT_CONVERSION_ELECTRIC_VOLTAGE_UNIT_TABLE,
 };
 
 export function formatConvertedNumber(value: number, significantDigits = 13): string {

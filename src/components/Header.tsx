@@ -166,6 +166,11 @@ const POPULAR_TOOLS_BY_GROUP: Record<ToolFilterGroup, string[]> = {
     'kg-per-second-to-tonnes-per-hour-converter',
     'lb-per-second-to-kg-per-second-converter',
   ],
+  'unit-conversion-electric-voltage': [
+    'volt-to-millivolt-converter',
+    'kilovolt-to-volt-converter',
+    'volt-to-kilovolt-converter',
+  ],
 };
 
 export const Header: React.FC<HeaderProps> = ({

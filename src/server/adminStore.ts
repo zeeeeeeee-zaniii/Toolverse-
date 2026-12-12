@@ -393,6 +393,15 @@ const categories: AdminCategory[] = [
     sortOrder: 38,
     isActive: true,
   },
+  {
+    id: 'cat-unit-conversion-electric-voltage',
+    slug: 'unit-conversion-electric-voltage',
+    nameEn: 'Unit Conversion — Electric Voltage',
+    nameUr: 'یونٹ تبدیلی — برقی وولٹیج (Electric Voltage)',
+    descriptionEn: 'Full 30 exact electric voltage converters across Volt, Millivolt, Microvolt, Kilovolt, Megavolt, and Abvolt.',
+    sortOrder: 39,
+    isActive: true,
+  },
 ];
 
 function isEngineCategoryId(categoryId: string): boolean {
@@ -429,7 +438,8 @@ function isEngineCategoryId(categoryId: string): boolean {
     categoryId === 'cat-unit-conversion-dynamic-viscosity' ||
     categoryId === 'cat-unit-conversion-electric-charge' ||
     categoryId === 'cat-unit-conversion-magnetic-flux' ||
-    categoryId === 'cat-unit-conversion-mass-flow-rate'
+    categoryId === 'cat-unit-conversion-mass-flow-rate' ||
+    categoryId === 'cat-unit-conversion-electric-voltage'
   );
 }
 
@@ -2343,7 +2353,9 @@ export async function registerEngineToolsIntoStore(): Promise<number> {
                                                                       ? 'Magnetic Flux Pairs'
                                                                       : def.categorySlug === 'unit-conversion-mass-flow-rate'
                                                                         ? 'Mass Flow Rate Pairs'
-                                                                        : 'Length Pairs',
+                                                                        : def.categorySlug === 'unit-conversion-electric-voltage'
+                                                                          ? 'Electric Voltage Pairs'
+                                                                          : 'Length Pairs',
       status: 'published',
       processingMode: 'browser',
       publishedAt: isoAtOffset(-1),
@@ -2455,6 +2467,7 @@ export function getAdminProgressSummary(): AdminProgressSummary {
     'cat-unit-conversion-electric-charge': 30,
     'cat-unit-conversion-magnetic-flux': 30,
     'cat-unit-conversion-mass-flow-rate': 30,
+    'cat-unit-conversion-electric-voltage': 30,
   };
 
   const categoriesProgress: CategoryProgressItem[] = getCategories().map((cat) => {

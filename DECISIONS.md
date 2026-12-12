@@ -590,3 +590,16 @@
   - `kg per Hour` (`kg/h`, `1 / 3600` = `0.0002777777777777778 kg/s`)
   - `lb per Hour` (`lb/h`, `0.45359237 / 3600` = `0.00012599788055555556 kg/s`)
 - **Scale & Locale Parity:** EN + UR pages follow existing engine tools; HI/AR/BN keep the existing English fallback notice (`loc(..., lang)`). Tracker total updates to `2,857 + 30 = 2,887` (`17` core + `2,870` engine tools across `33` engine categories). Owner is `"Zainab Fatima"` everywhere. Architecture leak score is `0`.
+
+## DEC-052 — Engine Step 34: 30 Unit Conversion — Electric Voltage Tools on Existing Engine & Template (2026-12-12)
+- **Approved by Owner / Admin:** Zainab Fatima
+- **Reuse Policy:** Zero rebuild, zero new engine architecture, and zero theme/locale changes (`2,887` prior tools, `5` languages `2 Live · 3 Draft · 25 Soon`, admin, search, `0 B` privacy, and existing `omni-obsidian` / `--tv-*` theme preserved untouched) — reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`.
+- **6-Unit Electric Voltage Table (`6 × 5 = 30` ordered pairs; base = `Volt` `1 V`):**
+  - `Volt` (`V`, `1`)
+  - `Millivolt` (`mV`, `0.001`)
+  - `Microvolt` (`µV`, `0.000001`)
+  - `Kilovolt` (`kV`, `1000`)
+  - `Megavolt` (`MV`, `1000000`)
+  - `Abvolt` (`abV`, `0.00000001` — `1 abvolt = 10^-8 volt` exactly, CGS electromagnetic unit)
+- **Scope Note:** Plain voltage only — NOT electron-volts (Energy), NOT volt-seconds (Magnetic Flux), NOT volts per meter (Electric Field); none of those units in this batch.
+- **Scale & Locale Parity:** EN + UR pages follow existing engine tools; HI/AR/BN keep the existing English fallback notice (`loc(..., lang)`). Tracker total updates to `2,887 + 30 = 2,917` (`17` core + `2,900` engine tools across `34` engine categories). Owner is `"Zainab Fatima"` everywhere. Architecture leak score is `0`.

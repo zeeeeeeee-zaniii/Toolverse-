@@ -200,3 +200,9 @@ Scanned `index.html`, `admin.html`, `src/App.tsx`, `src/components/*.tsx`, `src/
 - **Scope:** Added **30** ordered Mass Flow Rate converters (`6 × 5` pairs across kg per Second, g per Second, lb per Second, Tonnes per Hour, kg per Hour, lb per Hour), localized category entry (`TOOL_FILTER_CATEGORIES` across `en/ur/hi/ar/bn`), icon tiles (`ToolIconBadge.tsx`), header & bench integration, and Admin Progress tracking (`2,857 + 30 = 2,887`), preserving all `2,857` prior tools, `5` languages (`2 Live · 3 Draft · 25 Soon`), search, `0 B` privacy, and the existing `omni-obsidian` / `--tv-*` theme untouched.
 - **AFTER Design-Intelligence Score:** **79 / 80** (`>= 64/80` PASS; Hard gates: Contrast `10/10`, Never-Invisible `10/10`, Reduced Motion `10/10`).
 - **BEFORE → AFTER Architecture-Leak Score (`G-FE-186`):** **0 leaks → 0 leaks** (Veto gate PASS across B-1..B-8; `0` `"Zara"` matches).
+
+## 17. 2026-12-12 Engine Step 34 Audit (`DEC-052` — 30 Unit Conversion — Electric Voltage Tools)
+
+- **Scope:** Added **30** ordered Electric Voltage converters (`6 × 5` pairs across Volt, Millivolt, Microvolt, Kilovolt, Megavolt, Abvolt), localized category entry (`TOOL_FILTER_CATEGORIES` across `en/ur/hi/ar/bn`), icon tiles (`ToolIconBadge.tsx`), header & bench integration, and Admin Progress tracking (`2,887 + 30 = 2,917`), preserving all `2,887` prior tools, `5` languages (`2 Live · 3 Draft · 25 Soon`), search, `0 B` privacy, and the existing `omni-obsidian` / `--tv-*` theme untouched. Implemented in the local codebase clone; not pushed or deployed.
+- **AFTER Design-Intelligence Score:** **79 / 80** (`>= 64/80` PASS; Hard gates: Contrast `10/10`, Never-Invisible `10/10`, Reduced Motion `10/10`). *(Carried from the identical Steps 27–33 template pattern; no live browser visual check in this run.)*
+- **BEFORE → AFTER Architecture-Leak Score (`G-FE-186`):** **0 leaks → 0 leaks** (Veto gate PASS across B-1..B-8; `0` `"Zara"` matches).

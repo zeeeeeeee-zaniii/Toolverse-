@@ -50,7 +50,8 @@ export type ToolFilterGroup =
   | 'unit-conversion-dynamic-viscosity'
   | 'unit-conversion-electric-charge'
   | 'unit-conversion-magnetic-flux'
-  | 'unit-conversion-mass-flow-rate';
+  | 'unit-conversion-mass-flow-rate'
+  | 'unit-conversion-electric-voltage';
 export type CorePageView =
   | 'home'
   | 'word-counter'
@@ -531,6 +532,17 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
       bn: 'কেজি/সেকেন্ড, গ্রাম/সেকেন্ড, পাউন্ড/সেকেন্ড, টন/ঘণ্টা, কেজি/ঘণ্টা ও পাউন্ড/ঘণ্টার সব ৩০টি ভর প্রবাহ রূপান্তরকারী',
     },
   },
+  {
+    id: 'unit-conversion-electric-voltage',
+    label: { en: 'Unit Conversion — Electric Voltage', ur: 'یونٹ تبدیلی — برقی وولٹیج (Electric Voltage)', hi: 'यूनिट रूपांतरण — विद्युत वोल्टेज (Electric Voltage)', ar: 'تحويل الوحدات — الجهد الكهربائي', bn: 'একক রূপান্তর — বৈদ্যুতিক ভোল্টেজ (Electric Voltage)' },
+    shortDesc: {
+      en: 'All 30 exact electric voltage converters across Volt, Millivolt, Microvolt, Kilovolt, Megavolt & Abvolt',
+      ur: 'وولٹ، ملی وولٹ، مائیکرو وولٹ، کلو وولٹ، میگا وولٹ اور ایب وولٹ کی تمام 30 درست تبدیلیاں',
+      hi: 'वोल्ट, मिलीवोल्ट, माइक्रोवोल्ट, किलोवोल्ट, मेगावोल्ट और एबवोल्ट के सभी 30 विद्युत वोल्टेज कन्वर्टर',
+      ar: 'جميع محولات الجهد الكهربائي الـ 30 عبر الفولت والملي فولت والميكرو فولت والكيلو فولت والميغا فولت والأبفولت',
+      bn: 'ভোল্ট, মিলিভোল্ট, মাইক্রোভোল্ট, কিলোভোল্ট, মেগাভোল্ট ও অ্যাবভোল্টের সব ৩০টি ভোল্টেজ রূপান্তরকারী',
+    },
+  },
 ];
 
 export interface PlannedLanguageItem {
@@ -1005,6 +1017,15 @@ const MASS_FLOW_RATE_SLUG_PARTS = new Set([
   'lb-per-hour',
 ]);
 
+const ELECTRIC_VOLTAGE_SLUG_PARTS = new Set([
+  'volt',
+  'millivolt',
+  'microvolt',
+  'kilovolt',
+  'megavolt',
+  'abvolt',
+]);
+
 export function getToolFilterGroup(
   toolOrId: string | { id: string; categorySlug?: string },
 ): ToolFilterGroup {
@@ -1034,6 +1055,7 @@ export function getToolFilterGroup(
   if (catSlug === 'unit-conversion-electric-charge') return 'unit-conversion-electric-charge';
   if (catSlug === 'unit-conversion-magnetic-flux') return 'unit-conversion-magnetic-flux';
   if (catSlug === 'unit-conversion-mass-flow-rate') return 'unit-conversion-mass-flow-rate';
+  if (catSlug === 'unit-conversion-electric-voltage') return 'unit-conversion-electric-voltage';
   if (catSlug === 'pressure') return 'pressure';
   if (catSlug === 'mass-weight') return 'mass-weight';
   if (catSlug === 'energy') return 'energy';
@@ -1152,6 +1174,9 @@ export function getToolFilterGroup(
     }
     if (MASS_FLOW_RATE_SLUG_PARTS.has(fromPart) && MASS_FLOW_RATE_SLUG_PARTS.has(toPart)) {
       return 'unit-conversion-mass-flow-rate';
+    }
+    if (ELECTRIC_VOLTAGE_SLUG_PARTS.has(fromPart) && ELECTRIC_VOLTAGE_SLUG_PARTS.has(toPart)) {
+      return 'unit-conversion-electric-voltage';
     }
     if (toolId.includes('-per-second-')) {
       return 'data-transfer';
@@ -3761,6 +3786,22 @@ const UNIT_QUERY_CANONICAL: Record<string, string> = {
   'lb-per-hour': 'lb-per-hour',
   'pound-per-hour': 'lb-per-hour',
   'pounds-per-hour': 'lb-per-hour',
+  volt: 'volt',
+  volts: 'volt',
+  millivolt: 'millivolt',
+  millivolts: 'millivolt',
+  mv: 'millivolt',
+  microvolt: 'microvolt',
+  microvolts: 'microvolt',
+  uv: 'microvolt',
+  kilovolt: 'kilovolt',
+  kilovolts: 'kilovolt',
+  kv: 'kilovolt',
+  megavolt: 'megavolt',
+  megavolts: 'megavolt',
+  abvolt: 'abvolt',
+  abvolts: 'abvolt',
+  abv: 'abvolt',
 };
 
 function canonicalizeUnitPhrase(phrase: string): string {

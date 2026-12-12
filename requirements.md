@@ -589,3 +589,18 @@ ToolVerse helps visitors find the right browser utility for their task quickly, 
    - Search finds Mass Flow Rate queries (e.g. `"kg per second to kg per hour"`, `"kg per second to tonnes per hour"`, `"lb per second to kg per second"`) while `"alfaz ginti"` and `"hex to rgb"` remain `#1`.
    - Spot-checks: `1 kg/s = 3600 kg/h = 3.6 t/h = 1000 g/s`; `1 lb/s = 0.45359237 kg/s = 3600 lb/h`.
    - Admin Progress updates to `2,857 + 30 = 2,887` (`Unit Conversion — Mass Flow Rate 30 / 30`, preserving every prior category count untouched).
+
+---
+
+## 44. Engine Step 34 — 30 Unit Conversion — Electric Voltage Tools
+1. **Preservation & Existing Engine Reuse:**
+   - Preserves ALL existing `2,887` tools, `5` locales (`EN`/`UR` live, `HI`/`AR`/`BN` draft selectable — `2 Live · 3 Draft · 25 Soon`), admin, search, existing theme, `0 B` privacy, FREE/browser-only/no-login/mobile-first policy, and `"Zainab Fatima"` ownership untouched.
+   - Reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`.
+2. **Exact 6-Unit Electric Voltage Table (`6 × 5 = 30` ordered pairs; `base = Volt`):**
+   - `Volt` (`V`, `1`), `Millivolt` (`mV`, `0.001`), `Microvolt` (`µV`, `0.000001`), `Kilovolt` (`kV`, `1000`), `Megavolt` (`MV`, `1000000`), `Abvolt` (`abV`, `0.00000001` — `1 abvolt = 10^-8 volt` exactly, CGS electromagnetic unit).
+   - Plain voltage only — NOT electron-volts (Energy), NOT volt-seconds (Magnetic Flux), NOT volts per meter (Electric Field).
+3. **Search, Locales & Spot-Checks:**
+   - EN + UR pages like all other engine tools; `HI`/`AR`/`BN` preserve existing fallback notice.
+   - Search finds Electric Voltage queries (e.g. `"volt to millivolt"`, `"voltage badlo"`, `"kilovolt to volt"`) while `"alfaz ginti"` and `"hex to rgb"` remain `#1`.
+   - Spot-checks: `1 Volt = 100000000 Abvolt`; `2500 Millivolt = 2.5 Volt`; `0.5 Megavolt = 500 Kilovolt`; `3 Kilovolt = 3000000 Millivolt`; `1 Abvolt = 0.01 Microvolt`; `120 Volt = 0.12 Kilovolt`.
+   - Admin Progress updates to `2,887 + 30 = 2,917` (`Unit Conversion — Electric Voltage 30 / 30`, preserving every prior category count untouched).
