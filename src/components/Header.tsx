@@ -316,6 +316,11 @@ const POPULAR_TOOLS_BY_GROUP: Record<ToolFilterGroup, string[]> = {
     'pomodoro-timer',
     'study-planner',
   ],
+  'audio-video-utilities': [
+    'audio-cutter',
+    'tone-generator',
+    'subtitle-converter',
+  ],
   'generators': [
     'password-generator',
     'random-picker',

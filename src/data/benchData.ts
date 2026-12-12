@@ -98,7 +98,8 @@ export type ToolFilterGroup =
   | 'file-utilities'
   | 'creator-utilities'
   | 'seo-marketing-utilities'
-  | 'everyday-education-utilities';
+  | 'everyday-education-utilities'
+  | 'audio-video-utilities';
 export type CorePageView =
   | 'home'
   | 'word-counter'
@@ -890,7 +891,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'creator-utilities',
     label: { en: 'Creator & Social Tools', ur: 'کریئیٹر اور سوشل ٹولز (Creator & Social Tools)', hi: 'Creator & Social Tools', ar: 'Creator & Social Tools', bn: 'Creator & Social Tools' },
     shortDesc: {
-      en: '25 creator tools: bio, Instagram/TikTok captions, YouTube title/description/tags, engagement rate, comment/giveaway pickers, grid planner, LinkedIn/Facebook/X formatters, viral hooks, CTA, emoji keyboard. Browser-only, 0 bytes uploaded.',
+      en: '35 creator tools: bio, Instagram/TikTok captions, YouTube title/description/tags, engagement rate, comment/giveaway pickers, grid planner, LinkedIn/Facebook/X formatters, viral hooks, CTA, emoji keyboard. Browser-only, 0 bytes uploaded.',
       ur: '25 کریئیٹر ٹولز: بائیو، کیپشن، یوٹیوب ٹائٹل/ٹیگز، قرعہ، گرڈ پلانر، وائرل ہک — صفر بائٹس اپلوڈ',
       hi: '25 क्रिएटर उपकरण: बायो, कैप्शन, YouTube शीर्षक/टैग, विजेता चयन, ग्रिड प्लानर, वायरल हुक — 0 बाइट अपलोड',
       ar: '25 أداة صانعي محتوى: السيرة والتعليقات وعناوين يوتيوب واختيار الفائزين والخطافات — صفر بايت مرفوع',
@@ -900,7 +901,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'seo-marketing-utilities',
     label: { en: 'SEO & Marketing Tools', ur: 'ایس ای او اور مارکیٹنگ ٹولز (SEO & Marketing Tools)', hi: 'SEO & Marketing Tools', ar: 'SEO & Marketing Tools', bn: 'SEO & Marketing Tools' },
     shortDesc: {
-      en: '25 SEO/marketing tools: sitemap/canonical/alt/internal-link/anchor/lazy-load checkers on pasted HTML, OG/Twitter previews, review/product/event schema, ad copy, Google/Facebook ads, subject lines, keyword and content ideas, SWOT, persona. Browser-only.',
+      en: '40 SEO/marketing/security tools: sitemap/canonical/alt/internal-link/anchor/lazy-load checkers on pasted HTML, OG/Twitter previews, review/product/event schema, ad copy, Google/Facebook ads, subject lines, keyword and content ideas, SWOT, persona. Browser-only.',
       ur: '25 ایس ای او/مارکیٹنگ ٹولز: سائٹ میپ/کینونیکل/الٹ چیکر، اسکیما، اشتہار کاپی، کی ورڈ آئیڈیاز — صفر بائٹس اپلوڈ',
       hi: '25 SEO/मार्केटिंग उपकरण: साइटमैप/कैनोनिकल/ऑल्ट चेकर, स्कीमा, विज्ञापन कॉपी, कीवर्ड विचार — 0 बाइट अपलोड',
       ar: '25 أداة SEO وتسويق: فاحصات خريطة الموقع والروابط، المخططات، نصوص الإعلانات وأفكار الكلمات — صفر بايت مرفوع',
@@ -910,11 +911,21 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'everyday-education-utilities',
     label: { en: 'Everyday & Education Tools', ur: 'روزمرہ اور تعلیمی ٹولز (Everyday & Education Tools)', hi: 'Everyday & Education Tools', ar: 'Everyday & Education Tools', bn: 'Everyday & Education Tools' },
     shortDesc: {
-      en: '25 everyday/education tools: Pomodoro schedule, countdowns, world clock, work hours, bill/tip splitter, recipe scaler, meal/grocery/packing planners, invoice/receipt, Secret Santa, privacy/terms/cookie drafts, GDPR checklist, TOTP, JWT generator, quiz/flashcards, citations, study planner. Browser-only.',
+      en: '50 everyday/education/health tools: Pomodoro schedule, countdowns, world clock, work hours, bill/tip splitter, recipe scaler, meal/grocery/packing planners, invoice/receipt, Secret Santa, privacy/terms/cookie drafts, GDPR checklist, TOTP, JWT generator, quiz/flashcards, citations, study planner. Browser-only.',
       ur: '25 روزمرہ/تعلیمی ٹولز: پومودورو، کاؤنٹ ڈاؤن، بل تقسیم، رسید، پرائیویسی ڈرافٹ، کوئز، اسٹڈی پلانر — صفر بائٹس اپلوڈ',
       hi: '25 रोज़मर्रा/शिक्षा उपकरण: पोमोडोरो, काउंटडाउन, बिल विभाजन, रसीद, गोपनीयता ड्राफ़्ट, क्विज़, अध्ययन योजना — 0 बाइट अपलोड',
       ar: '25 أداة يومية وتعليمية: بومودورو والعد التنازلي وتقسيم الفواتير والإيصالات والاختبارات وخطة الدراسة — صفر بايت مرفوع',
       bn: '25টি প্রতিদিনের/শিক্ষা সরঞ্জাম: পোমোডোরো, কাউন্টডাউন, বিল ভাগ, রসিদ, গোপনীয়তা খসড়া, কুইজ, অধ্যয়ন পরিকল্পনা — 0 বাইট আপলোড',
+    },
+  }, {
+    id: 'audio-video-utilities',
+    label: { en: 'Audio & Video Tools', ur: 'آڈیو اور ویڈیو ٹولز (Audio & Video Tools)', hi: 'Audio & Video Tools', ar: 'Audio & Video Tools', bn: 'Audio & Video Tools' },
+    shortDesc: {
+      en: '25 audio/video tools: WAV cutter/joiner/volume/looper, tone/noise/rain/ocean/lullaby generators, piano, guitar tuner, beat maker, subtitle converter, video bitrate/size/duration. Browser-only, 0 bytes uploaded.',
+      ur: '25 آڈیو/ویڈیو ٹولز: آڈیو کاٹنا/جوڑنا، ٹون اور شور جنریٹر، پیانو، گٹار ٹیونر، سب ٹائٹل کنورٹر — صفر بائٹس اپلوڈ',
+      hi: '25 ऑडियो/वीडियो उपकरण: ऑडियो काटना/जोड़ना, टोन और शोर जनरेटर, पियानो, गिटार ट्यूनर, सबटाइटल कनवर्टर — 0 बाइट अपलोड',
+      ar: '25 أداة صوت وفيديو: قص ودمج الصوت ومولدات النغمات والضوضاء والبيانو وضبط الغيتار ومحول الترجمات — صفر بايت مرفوع',
+      bn: '25টি অডিও/ভিডিও সরঞ্জাম: অডিও কাটা/যোগ, টোন ও নয়েজ জেনারেটর, পিয়ানো, গিটার টিউনার, সাবটাইটেল কনভার্টার — 0 বাইট আপলোড',
     },
   }, {
     id: 'generators',
@@ -1813,6 +1824,7 @@ export function getToolFilterGroup(
   if (catSlug === 'creator-utilities') return 'creator-utilities';
   if (catSlug === 'seo-marketing-utilities') return 'seo-marketing-utilities';
   if (catSlug === 'everyday-education-utilities') return 'everyday-education-utilities';
+  if (catSlug === 'audio-video-utilities') return 'audio-video-utilities';
   if (catSlug === 'pressure') return 'pressure';
   if (catSlug === 'mass-weight') return 'mass-weight';
   if (catSlug === 'energy') return 'energy';

@@ -739,18 +739,23 @@ const categories: AdminCategory[] = [
   }, {
     id: 'cat-creator-utilities', slug: 'creator-utilities',
     nameEn: 'Creator & Social Tools', nameUr: 'کریئیٹر اور سوشل ٹولز (Creator & Social Tools)',
-    descriptionEn: '25 creator tools: bio, Instagram/TikTok captions, YouTube title/description/tags, engagement rate, comment/giveaway pickers, grid planner, LinkedIn/Facebook/X formatters, viral hooks, CTA, emoji keyboard. Browser-only, 0 bytes uploaded.',
+    descriptionEn: '35 creator tools: bio, Instagram/TikTok captions, YouTube title/description/tags, engagement rate, comment/giveaway pickers, grid planner, LinkedIn/Facebook/X formatters, viral hooks, CTA, emoji keyboard. Browser-only, 0 bytes uploaded.',
     sortOrder: 84, isActive: true,
   }, {
     id: 'cat-seo-marketing-utilities', slug: 'seo-marketing-utilities',
     nameEn: 'SEO & Marketing Tools', nameUr: 'ایس ای او اور مارکیٹنگ ٹولز (SEO & Marketing Tools)',
-    descriptionEn: '25 SEO/marketing tools: sitemap/canonical/alt/internal-link/anchor/lazy-load checkers on pasted HTML, OG/Twitter previews, review/product/event schema, ad copy, Google/Facebook ads, subject lines, keyword and content ideas, SWOT, persona. Browser-only.',
+    descriptionEn: '40 SEO/marketing/security tools: sitemap/canonical/alt/internal-link/anchor/lazy-load checkers on pasted HTML, OG/Twitter previews, review/product/event schema, ad copy, Google/Facebook ads, subject lines, keyword and content ideas, SWOT, persona. Browser-only.',
     sortOrder: 85, isActive: true,
   }, {
     id: 'cat-everyday-education-utilities', slug: 'everyday-education-utilities',
     nameEn: 'Everyday & Education Tools', nameUr: 'روزمرہ اور تعلیمی ٹولز (Everyday & Education Tools)',
-    descriptionEn: '25 everyday/education tools: Pomodoro schedule, countdowns, world clock, work hours, bill/tip splitter, recipe scaler, meal/grocery/packing planners, invoice/receipt, Secret Santa, privacy/terms/cookie drafts, GDPR checklist, TOTP, JWT generator, quiz/flashcards, citations, study planner. Browser-only.',
+    descriptionEn: '50 everyday/education/health tools: Pomodoro schedule, countdowns, world clock, work hours, bill/tip splitter, recipe scaler, meal/grocery/packing planners, invoice/receipt, Secret Santa, privacy/terms/cookie drafts, GDPR checklist, TOTP, JWT generator, quiz/flashcards, citations, study planner. Browser-only.',
     sortOrder: 86, isActive: true,
+  }, {
+    id: 'cat-audio-video-utilities', slug: 'audio-video-utilities',
+    nameEn: 'Audio & Video Tools', nameUr: 'آڈیو اور ویڈیو ٹولز (Audio & Video Tools)',
+    descriptionEn: '25 audio/video tools: WAV cutter/joiner/volume booster/looper, metadata/format checkers, bitrate/duration calculators, tone/frequency/noise/rain/ocean/lullaby/sleep generators, piano, guitar tuner, beat maker, drum machine, subtitle converter, video bitrate/size/duration calculators. Browser-only, 0 bytes uploaded.',
+    sortOrder: 87, isActive: true,
   },
 ];
 
@@ -836,7 +841,8 @@ function isEngineCategoryId(categoryId: string): boolean {
     categoryId === 'cat-file-utilities' ||
     categoryId === 'cat-creator-utilities' ||
     categoryId === 'cat-seo-marketing-utilities' ||
-    categoryId === 'cat-everyday-education-utilities'
+    categoryId === 'cat-everyday-education-utilities' ||
+    categoryId === 'cat-audio-video-utilities'
   );
 }
 
@@ -2844,7 +2850,7 @@ export async function registerEngineToolsIntoStore(): Promise<number> {
                                                                               ? 'Creator & Social Tools'
                                                                             : def.categorySlug === 'seo-marketing-utilities'
                                                                               ? 'SEO & Marketing Tools'
-                                                                            : def.categorySlug === 'everyday-education-utilities'
+                                                                            : def.categorySlug === 'everyday-education-utilities' || def.categorySlug === 'audio-video-utilities'
                                                                               ? 'Everyday & Education Tools'
                                                                               : 'Length Pairs',
       status: 'published',
@@ -2861,7 +2867,7 @@ export async function registerEngineToolsIntoStore(): Promise<number> {
               ? 'Amount, source & target currencies + live or manual rate'
               : def.categorySlug === 'data-format'
                 ? 'Pasted text or local file (.json, .csv, .tsv, .xml, .yaml, .toml, .sql, .html, .md, .txt)'
-                : def.categorySlug === 'text-utilities' || def.categorySlug === 'developer-utilities' || def.categorySlug === 'generators' || def.categorySlug === 'design-utilities' || def.categorySlug === 'finance-calculators' || def.categorySlug === 'everyday-calculators' || def.categorySlug === 'geometry-calculators' || def.categorySlug === 'statistics-calculators' || def.categorySlug === 'physics-calculators' || def.categorySlug === 'engineering-calculators' || def.categorySlug === 'chemistry-calculators' || def.categorySlug === 'business-calculators' || def.categorySlug === 'electrical-calculators' || def.categorySlug === 'cooking-calculators' || def.categorySlug === 'sports-calculators' || def.categorySlug === 'pdf-utilities' || def.categorySlug === 'image-utilities' || def.categorySlug === 'file-utilities' || def.categorySlug === 'creator-utilities' || def.categorySlug === 'seo-marketing-utilities' || def.categorySlug === 'everyday-education-utilities'
+                : def.categorySlug === 'text-utilities' || def.categorySlug === 'developer-utilities' || def.categorySlug === 'generators' || def.categorySlug === 'design-utilities' || def.categorySlug === 'finance-calculators' || def.categorySlug === 'everyday-calculators' || def.categorySlug === 'geometry-calculators' || def.categorySlug === 'statistics-calculators' || def.categorySlug === 'physics-calculators' || def.categorySlug === 'engineering-calculators' || def.categorySlug === 'chemistry-calculators' || def.categorySlug === 'business-calculators' || def.categorySlug === 'electrical-calculators' || def.categorySlug === 'cooking-calculators' || def.categorySlug === 'sports-calculators' || def.categorySlug === 'pdf-utilities' || def.categorySlug === 'image-utilities' || def.categorySlug === 'file-utilities' || def.categorySlug === 'creator-utilities' || def.categorySlug === 'seo-marketing-utilities' || def.categorySlug === 'everyday-education-utilities' || def.categorySlug === 'audio-video-utilities'
                   ? 'Local file or options (processed in browser, 0 bytes uploaded)'
                   : def.categorySlug === 'calculator-math'
                     ? 'Numeric or text values for the exact formula'
@@ -3007,9 +3013,10 @@ export function getAdminProgressSummary(): AdminProgressSummary {
     'cat-pdf-utilities': 19,
     'cat-image-utilities': 56,
     'cat-file-utilities': 38,
-    'cat-creator-utilities': 25,
-    'cat-seo-marketing-utilities': 25,
-    'cat-everyday-education-utilities': 25,
+    'cat-creator-utilities': 35,
+    'cat-seo-marketing-utilities': 40,
+    'cat-everyday-education-utilities': 50,
+    'cat-audio-video-utilities': 25,
   };
 
   const categoriesProgress: CategoryProgressItem[] = getCategories().map((cat) => {

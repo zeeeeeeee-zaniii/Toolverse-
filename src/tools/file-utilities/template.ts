@@ -9,10 +9,15 @@ export const FILE_UTILITIES_CATEGORY = {
 export interface FileToolField { name: string; labelEn: string; kind: 'number' | 'text' | 'textarea'; defaultValue: number | string }
 export interface FileToolResult { formattedResult: string; detailText: string; downloadBytes?: Uint8Array; downloadName?: string; downloadMime?: string }
 export interface FileContext { bytes: Uint8Array; fileName: string; bytes2: Uint8Array | null; file2Name: string; values: Record<string, string | number> }
+export const AUDIO_VIDEO_UTILITIES_CATEGORY = {
+  en: 'Audio & Video Tools', ur: 'آڈیو اور ویڈیو ٹولز (Audio & Video Tools)', hi: 'ऑडियो और वीडियो उपकरण (Audio & Video Tools)',
+  ar: 'أدوات الصوت والفيديو', bn: 'অডিও ও ভিডিও সরঞ্জাম (Audio & Video Tools)',
+};
 export interface FileToolSpec {
   slug: string; titleEn: string; summaryEn: string; keywords: string[];
   fields: FileToolField[]; secondFile?: boolean; optionalSecond?: boolean; noFile?: boolean; methodText: string;
   run: (ctx: FileContext) => Promise<FileToolResult> | FileToolResult;
+  category?: { slug: string; categoryId: string; filterGroup: string; categoryName: typeof FILE_UTILITIES_CATEGORY };
 }
 /** Same shell/classes/dropzone/download flow as PDF/image file tools. */
 export function createFileTool(spec: FileToolSpec): EngineToolDefinition {
@@ -26,16 +31,16 @@ export function createFileTool(spec: FileToolSpec): EngineToolDefinition {
     ? (tv.number({ label: f.labelEn }) as SchemaType<unknown>)
     : (tv.string({ label: f.labelEn, maxLength: 200000 }) as SchemaType<unknown>);
   return defineTool({
-    id: `file-utilities-${spec.slug}`, slug: spec.slug,
-    categorySlug: 'file-utilities', categoryId: 'cat-file-utilities',
-    filterGroup: 'file-utilities', layout: 'generic-file',
+    id: `${spec.category?.slug ?? 'file-utilities'}-${spec.slug}`, slug: spec.slug,
+    categorySlug: spec.category?.slug ?? 'file-utilities', categoryId: spec.category?.categoryId ?? 'cat-file-utilities',
+    filterGroup: (spec.category?.filterGroup ?? 'file-utilities') as never, layout: 'generic-file',
     maxInputBytes: 42_000_000, timeoutMs: 120_000,
     metadata: {
       title: { en: spec.titleEn, ur: `${spec.titleEn} (File)` },
       summary: { en: spec.summaryEn, ur: 'فائل براؤزر میں ہی پروسیس ہوتی ہے — کوئی فائل اپلوڈ نہیں ہوتی، 0 بائٹس۔' },
       seoTitle: { en: `${spec.titleEn} — Free Online — ToolVerse`, ur: `${spec.titleEn} — مفت آن لائن — ToolVerse` },
       seoDescription: { en: spec.summaryEn, ur: 'فائل براؤزر میں ہی پروسیس ہوتی ہے — 0 بائٹس اپلوڈ۔' },
-      categoryName: FILE_UTILITIES_CATEGORY,
+      categoryName: spec.category?.categoryName ?? FILE_UTILITIES_CATEGORY,
       keywords: Array.from(new Set([spec.slug, spec.titleEn.toLowerCase(), 'file', 'online', ...spec.keywords])),
       formats: ['file', 'browser', '0 bytes uploaded'],
     },

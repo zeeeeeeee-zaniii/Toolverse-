@@ -93,3 +93,4 @@
 - **Step 76 (`5` Draft Languages):** PA/PS/SD/MS/IT draft locales on existing shell, system font fallback, no new dependency (`4,043` total live tools, `25` locales).
 - **Step 77 (`5` Draft Languages):** NL/PL/UK/TA/TE draft locales on existing shell, system font fallback, no new dependency (`4,043` total live tools, `30` locales).
 - **Engine Step 78 (`75` Generators/Design/Text Tools):** existing mega template/standard-io shell, pure functions + Web Crypto, no new dependency (`4,118` total live tools, `30` locales).
+- **Engine Step 79 (`75` Audio/Video/Health/Education/Security/Marketing/Creator Tools):** existing generic-file/standard-io shells, pure functions + Web Crypto + WAV synthesis, no new dependency (`4,193` total live tools, `30` locales).
