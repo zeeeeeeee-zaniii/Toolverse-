@@ -1742,3 +1742,14 @@
 | `LANG-5` Samples, Search, Menu & Regressions | PASS | Menu counts live:2 draft:18 soon:10 total 30; supported 20, draft langs 18, fa RTL true, others LTR. Samples exact zh 2/13/13/1/39, th 2/36/35/1/106, fa 6/37/32/1/68, tl 8/52/45/1/52, sw 9/46/38/1/46 (words/chars/no-space/sentences/bytes). Search #1 字数统计/นับคำ/شمارنده کلمات/bilang ng salita/hesabu maneno → word-counter; alfaz ginti regression intact. |
 | `G-FE-186` Zero Architecture Leaks | PASS (0 leaks) | Scan changed files: 0 nickname-as-owner/PostgreSQL/MongoDB/SQLite/MySQL; "Zainab Fatima" preserved. |
 | `G-FE-163` Typecheck, Build & Lint | PASS | Lint exit 0, build exit 0 (main ~2,087 kB, gzip ~592 kB; no new dependency/font; pre-existing >500 kB warning only). Live browser DOM/Wi-Fi-off not executed. |
+
+## Phase 90 — Step 76: Five Draft Languages PA/PS/SD/MS/IT (`DEC-094`)
+- Punjabi(Shahmukhi RTL)/Pashto(RTL)/Sindhi(RTL)/Malay/Italian Draft locales (homepage + Word Counter, draft banner, noindex, selectable menu), counts `2 Live · 23 Draft · 5 Soon`, tracker unchanged `4,043`, no new dependency/font (lightweight), design unchanged. Implemented locally; not committed, pushed, or deployed in this run.
+
+### Phase 90 — Gate Checks
+| Gate | Result | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-094`) | PASS | Five draft languages (see DEC-094). |
+| `LANG-5` Samples, Search, Menu & Regressions | PASS | Menu counts live:2 draft:23 soon:5 total 30; supported 25, draft langs 23, pa/ps/sd RTL true, ms/it LTR. Samples exact pa 7/31/25/1/56, ps 6/28/23/1/50, sd 7/30/24/1/53, ms 6/41/36/1/41, it 6/47/42/1/47 (words/chars/no-space/sentences/bytes). Search #1 لفظ گنتی/د کلمو شمېر/لفظ ڳڻپ/pengira perkataan/contaparole → word-counter; alfaz ginti + hesabu maneno regressions intact. |
+| `G-FE-186` Zero Architecture Leaks | PASS (0 leaks) | Scan changed files: 0 nickname-as-owner/PostgreSQL/MongoDB/SQLite/MySQL; "Zainab Fatima" preserved. |
+| `G-FE-163` Typecheck, Build & Lint | PASS | Lint exit 0, build exit 0 (main ~2,120 kB, gzip ~602 kB; no new dependency/font; pre-existing >500 kB warning only). Live browser DOM/Wi-Fi-off not executed. |

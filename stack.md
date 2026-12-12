@@ -90,3 +90,4 @@
 - **Step 73 (`5` Draft Languages):** ES/FR/PT/ID/RU draft locales on existing shell, system sans font, no new dependency (`4,043` total live tools, `10` locales).
 - **Step 74 (`5` Draft Languages):** DE/JA/VI/TR/KO draft locales on existing shell, system sans font fallback, no new dependency (`4,043` total live tools, `15` locales).
 - **Step 75 (`5` Draft Languages):** ZH/TH/FA/TL/SW draft locales on existing shell, system font fallback, no new dependency (`4,043` total live tools, `20` locales).
+- **Step 76 (`5` Draft Languages):** PA/PS/SD/MS/IT draft locales on existing shell, system font fallback, no new dependency (`4,043` total live tools, `25` locales).

@@ -949,3 +949,12 @@
 - **Samples exact:** zh 2 words/13 chars/13 no-space/1 sentence/39 bytes; th 2/36/35/1/106; fa 6/37/32/1/68; tl 8/52/45/1/52; sw 9/46/38/1/46.
 - **Lightweight:** No new dependency/font; draft UI copy is overrides over English base. Main chunk ~2,087 kB (gzip ~592 kB), up ~37 kB from ~2,050 kB; pre-existing >500 kB warning only. Code-split plan DEC-084 remains.
 - **Scale:** Tracker unchanged `4,043` (`17` core + `4,026` engine); locales `20` (`2 Live · 18 Draft · 10 Soon`). Owner "Zainab Fatima". Architecture leak score `0`. Gate 79/80 carried from identical template pattern, no live browser visual check.
+
+## DEC-094 — Step 76: Five Draft Languages PA/PS/SD/MS/IT (2026-12-12)
+- **Approved by Owner / Admin:** Zainab Fatima
+- **Direction:** Rukna nahi, plan ke according; no fake/demo, sab working, lightweight for SEO; no UI/UX design change.
+- **Locales:** Punjabi (`pa`, Shahmukhi, RTL), Pashto (`ps`, RTL), Sindhi (`sd`, RTL), Malay (`ms`, LTR), Italian (`it`, LTR) — next five from remaining Soon list in plan order — added as labelled Draft locales following existing draft pattern: selectable in language menu, draft banner "Machine-translated — report an error", `noindex, nofollow`, not in hreflang/sitemap, homepage + Word Counter translated (106 UI strings each), other tools honestly show not-yet-translated notice with English fallback. Menu/footer counts `2 Live · 23 Draft · 5 Soon` (30 total; remaining Soon: Dutch, Polish, Ukrainian, Tamil, Telugu). Routes `/pa/`, `/ps/`, `/sd/`, `/ms/`, `/it/` + `/<lang>/word-counter/` and engine routes parse via SUPPORTED_LANGS/DRAFT_LANGS; `isRtlLang` extended for pa/ps/sd. Existing system font fallback — no new font/dependency (lightweight).
+- **Search:** Local word-counter keywords added (لفظ گنتی, د کلمو شمېر, لفظ ڳڻپ, pengira perkataan, contaparole); each ranks Word Counter #1; alfaz ginti and hesabu maneno regressions intact.
+- **Samples exact:** pa 7 words/31 chars/25 no-space/1 sentence/56 bytes; ps 6/28/23/1/50; sd 7/30/24/1/53; ms 6/41/36/1/41; it 6/47/42/1/47.
+- **Lightweight:** No new dependency/font; draft UI copy is overrides over English base. Main chunk ~2,120 kB (gzip ~602 kB), up ~33 kB from ~2,087 kB; pre-existing >500 kB warning only. Code-split plan DEC-084 remains.
+- **Scale:** Tracker unchanged `4,043` (`17` core + `4,026` engine); locales `25` (`2 Live · 23 Draft · 5 Soon`). Owner "Zainab Fatima". Architecture leak score `0`. Gate 79/80 carried from identical template pattern, no live browser visual check.

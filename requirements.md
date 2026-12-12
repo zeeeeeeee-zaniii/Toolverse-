@@ -1042,3 +1042,7 @@ ToolVerse helps visitors find the right browser utility for their task quickly, 
 ## §85 — Step 75: Five Draft Languages ZH/TH/FA/TL/SW (DEC-093)
 1. **Locales:** Mandarin Chinese, Thai, Persian (RTL), Tagalog, Swahili as labelled Draft (homepage + Word Counter, machine-translated banner, noindex/nofollow, selectable menu, English fallback + not-yet-translated notice elsewhere). Counts `2 Live · 18 Draft · 10 Soon`.
 2. **Scale:** Tracker unchanged `4,043`; locales `20`. No new dependency/font (lightweight for SEO); main chunk ~2,087 kB (gzip ~592 kB).
+
+## §86 — Step 76: Five Draft Languages PA/PS/SD/MS/IT (DEC-094)
+1. **Locales:** Punjabi (Shahmukhi, RTL), Pashto (RTL), Sindhi (RTL), Malay, Italian as labelled Draft (homepage + Word Counter, machine-translated banner, noindex/nofollow, selectable menu, English fallback + not-yet-translated notice elsewhere). Counts `2 Live · 23 Draft · 5 Soon`.
+2. **Scale:** Tracker unchanged `4,043`; locales `25`. No new dependency/font (lightweight for SEO); main chunk ~2,120 kB (gzip ~602 kB).

@@ -70,6 +70,11 @@ const DEFAULT_PREVIEW: Record<Lang, string> = {
   fa: 'شمارش فوری در مرورگر، بدون بارگذاری.',
   tl: 'Agad na bilang sa browser, walang upload.',
   sw: 'Hesabu mara moja kwenye kivinjari, bila kupakia.',
+  pa: 'براؤزر وچ فوراً گنتی، اپلوڈ نہیں۔',
+  ps: 'په براوزر کې سمدستي شمېر، بې له پورته کولو.',
+  sd: 'برائوزر ۾ فوراً ڳڻپ، اپلوڊ ناهي.',
+  ms: 'Kira segera dalam pelayar, tanpa muat naik.',
+  it: 'Conta subito nel browser, senza caricamenti.',
 };
 
 // Mega tools first (owner direction 2026-12-12): featured showcase leads with
