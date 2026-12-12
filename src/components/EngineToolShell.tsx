@@ -262,7 +262,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                 }
               : genericFields;
 
-    if (toolDef.layout === 'pdf-file' && !genericFields.fileBase64) {
+    if ((toolDef.layout === 'pdf-file' || toolDef.layout === 'image-file') && !genericFields.fileBase64 && toolDef.fields.some((f) => f.kind === 'file')) {
       setExecutionResult(null);
       return () => {
         active = false;
@@ -318,7 +318,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
       : null;
 
   const genericOutput =
-    (toolDef.layout === 'standard-io' || toolDef.layout === 'pdf-file') && executionResult?.ok
+    (toolDef.layout === 'standard-io' || toolDef.layout === 'pdf-file' || toolDef.layout === 'image-file') && executionResult?.ok
       ? (executionResult.data as {
           formattedResult?: string;
           formulaText?: string;
@@ -2171,7 +2171,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                   >
                     <input
                       type="file"
-                      accept=".pdf,application/pdf"
+                      accept={toolDef.layout === 'image-file' ? 'image/*,.svg' : '.pdf,application/pdf'}
                       className="sr-only"
                       onChange={(e) => {
                         const file = e.target.files?.[0];
@@ -2181,19 +2181,19 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                           const result = String(reader.result ?? '');
                           setGenericFields((prev) => ({
                             ...prev,
-                            fileBase64: result.replace(/^data:[^;]+;base64,/, ''),
-                            fileName: file.name,
+                            [field.name]: result.replace(/^data:[^;]+;base64,/, ''),
+                            [field.name === 'file2Base64' ? 'file2Name' : 'fileName']: file.name,
                           }));
                         };
                         reader.readAsDataURL(file);
                       }}
                     />
                     <p className="text-sm font-medium mb-1" style={{ color: 'var(--tv-ink)' }}>
-                      {genericFields.fileName
-                        ? genericFields.fileName
+                      {(field.name === 'file2Base64' ? genericFields.file2Name : genericFields.fileName)
+                        ? (field.name === 'file2Base64' ? genericFields.file2Name : genericFields.fileName)
                         : lang === 'ur'
-                          ? 'پی ڈی ایف فائل منتخب کریں'
-                          : 'Click to choose a PDF file'}
+                          ? 'فائل منتخب کریں'
+                          : toolDef.layout === 'image-file' ? 'Click to choose an image file' : 'Click to choose a PDF file'}
                     </p>
                     <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>
                       {lang === 'ur'
@@ -2249,6 +2249,14 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                         <p className="text-xs sm:text-sm m-0" style={{ color: 'var(--tv-ink-muted)' }} dir="ltr">
                           {genericOutput.detailText}
                         </p>
+                      ) : null}
+                      {genericOutput.downloadBase64 && genericOutput.downloadMime?.startsWith('image/') ? (
+                        <img
+                          src={`data:${genericOutput.downloadMime};base64,${genericOutput.downloadBase64}`}
+                          alt={lang === 'ur' ? 'نتیجہ تصویر' : 'Result image preview'}
+                          className="max-w-full max-h-80 rounded-lg border"
+                          style={{ borderColor: 'var(--tv-hairline)' }}
+                        />
                       ) : null}
                       {genericOutput.downloadBase64 ? (
                         <button

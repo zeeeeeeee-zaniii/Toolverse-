@@ -1018,3 +1018,7 @@ ToolVerse helps visitors find the right browser utility for their task quickly, 
 1. **Core fix:** PDF Merger/Splitter/PDF-to-Image real (actual pages, pdf.js rendering); no count inflation.
 2. **Tools:** 19 exact-CSV PDF tools (compressor honest sizes, rotator, watermark, unlocker owner-restrictions only, page deleter/extractor/reorderer, signature typed-visual, form filler, highlighter, annotator, metadata editor/viewer, page numbers, header, footer, size checker, page counter, PDF to ZIP). Locker/redactor/grayscale skipped, not faked.
 3. **Scale:** Tracker `3,818 + 19 = 3,837` (`17` core + `3,820` engine, 76 engine categories). Browser-only, 0 bytes uploaded, 30 MB limit.
+
+## §80 — Engine Step 70: 56 Image File Mega Tools (DEC-088)
+1. **Tools:** 56 exact-CSV image tools (crop/rotate/flip/watermark/meme/filters/border/rounded/frame/split/combine/collage/metadata viewer+remover/colour picker/palette/histogram/aspect/DPI/Base64/ASCII/CSS/pixel art/emoji/mosaic/puzzle/wallpaper/passport+ID/ICO/SVG/WebP/BMP/TIFF/comparison/difference). ML background/face tools and format-pair filler skipped, not faked.
+2. **Scale:** Tracker `3,837 + 56 = 3,893` (`17` core + `3,876` engine, 77 engine categories). Browser-only, 0 bytes uploaded, 30 MB limit; JPEG/WebP/GIF/SVG via browser canvas, PNG/BMP/PPM pure.

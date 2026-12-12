@@ -701,6 +701,11 @@ const categories: AdminCategory[] = [
     nameEn: 'PDF Tools', nameUr: 'پی ڈی ایف ٹولز (PDF Tools)',
     descriptionEn: '19 real PDF tools: compressor, rotator, watermark, unlocker, page deleter/extractor/reorderer, signature, form filler, highlighter, annotator, metadata editor/viewer, page numbers, header, footer, size checker, page counter, PDF to ZIP. Browser-only, 0 bytes uploaded.',
     sortOrder: 81, isActive: true,
+  }, {
+    id: 'cat-image-utilities', slug: 'image-utilities',
+    nameEn: 'Image Tools', nameUr: 'تصویری ٹولز (Image Tools)',
+    descriptionEn: '56 real image tools: crop, rotate, flip, watermark, meme, blur, sharpen, brightness/contrast/saturation/hue, invert, pixelate, grayscale, sepia, filters, border, rounded corners, frame, splitter, combiner, collage, metadata viewer/remover, colour picker/palette/histogram, aspect ratio, DPI checker/changer, Base64, ASCII, CSS, pixel art, emoji, mosaic, puzzle, wallpaper, passport/ID photo, ICO, SVG optimizer/converter, WebP/BMP/TIFF, comparison/difference. Browser-only, 0 bytes uploaded.',
+    sortOrder: 82, isActive: true,
   },
 ];
 
@@ -781,7 +786,8 @@ function isEngineCategoryId(categoryId: string): boolean {
     categoryId === 'cat-electrical-calculators' ||
     categoryId === 'cat-cooking-calculators' ||
     categoryId === 'cat-sports-calculators' ||
-    categoryId === 'cat-pdf-utilities'
+    categoryId === 'cat-pdf-utilities' ||
+    categoryId === 'cat-image-utilities'
   );
 }
 
@@ -2779,6 +2785,10 @@ export async function registerEngineToolsIntoStore(): Promise<number> {
                                                                                       ? 'Cooking Calculators'
                                                                                     : def.categorySlug === 'sports-calculators'
                                                                                       ? 'Sports Calculators'
+                                                                                    : def.categorySlug === 'pdf-utilities'
+                                                                                      ? 'PDF Tools'
+                                                                                    : def.categorySlug === 'image-utilities'
+                                                                                      ? 'Image Tools'
                                                                               : 'Length Pairs',
       status: 'published',
       processingMode: 'browser',
@@ -2794,8 +2804,8 @@ export async function registerEngineToolsIntoStore(): Promise<number> {
               ? 'Amount, source & target currencies + live or manual rate'
               : def.categorySlug === 'data-format'
                 ? 'Pasted text or local file (.json, .csv, .tsv, .xml, .yaml, .toml, .sql, .html, .md, .txt)'
-                : def.categorySlug === 'text-utilities' || def.categorySlug === 'developer-utilities' || def.categorySlug === 'generators' || def.categorySlug === 'design-utilities' || def.categorySlug === 'finance-calculators' || def.categorySlug === 'everyday-calculators' || def.categorySlug === 'geometry-calculators' || def.categorySlug === 'statistics-calculators' || def.categorySlug === 'physics-calculators' || def.categorySlug === 'engineering-calculators' || def.categorySlug === 'chemistry-calculators' || def.categorySlug === 'business-calculators' || def.categorySlug === 'electrical-calculators' || def.categorySlug === 'cooking-calculators' || def.categorySlug === 'sports-calculators' || def.categorySlug === 'pdf-utilities'
-                  ? 'Pasted text or options (processed in browser, 0 bytes uploaded)'
+                : def.categorySlug === 'text-utilities' || def.categorySlug === 'developer-utilities' || def.categorySlug === 'generators' || def.categorySlug === 'design-utilities' || def.categorySlug === 'finance-calculators' || def.categorySlug === 'everyday-calculators' || def.categorySlug === 'geometry-calculators' || def.categorySlug === 'statistics-calculators' || def.categorySlug === 'physics-calculators' || def.categorySlug === 'engineering-calculators' || def.categorySlug === 'chemistry-calculators' || def.categorySlug === 'business-calculators' || def.categorySlug === 'electrical-calculators' || def.categorySlug === 'cooking-calculators' || def.categorySlug === 'sports-calculators' || def.categorySlug === 'pdf-utilities' || def.categorySlug === 'image-utilities'
+                  ? 'Local file or options (processed in browser, 0 bytes uploaded)'
                   : def.categorySlug === 'calculator-math'
                     ? 'Numeric or text values for the exact formula'
                     : 'Numeric value + source & target units',
@@ -2938,6 +2948,7 @@ export function getAdminProgressSummary(): AdminProgressSummary {
     'cat-cooking-calculators': 25,
     'cat-sports-calculators': 25,
     'cat-pdf-utilities': 19,
+    'cat-image-utilities': 56,
   };
 
   const categoriesProgress: CategoryProgressItem[] = getCategories().map((cat) => {

@@ -44,7 +44,7 @@ interface HeaderProps {
 const POPULAR_TOOLS_BY_GROUP: Record<ToolFilterGroup, string[]> = {
   text: ['word-counter', 'case-converter', 'text-cleaner'],
   pdf: ['pdf-merger', 'pdf-compressor', 'pdf-splitter'],
-  image: ['image-compressor', 'image-resizer', 'image-format-converter'],
+  image: ['image-compressor', 'image-cropper', 'image-metadata-remover'],
   developer: ['json-formatter', 'base64-encoder', 'uuid-generator'],
   everyday: ['calculator', 'unit-converter', 'date-calculator'],
   length: ['meter-to-foot-converter', 'kilometer-to-mile-converter'],

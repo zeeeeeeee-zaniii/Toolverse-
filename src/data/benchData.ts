@@ -1737,6 +1737,7 @@ export function getToolFilterGroup(
   if (catSlug === 'cooking-calculators') return 'cooking-calculators';
   if (catSlug === 'sports-calculators') return 'sports-calculators';
   if (catSlug === 'pdf-utilities') return 'pdf';
+  if (catSlug === 'image-utilities') return 'image';
   if (catSlug === 'pressure') return 'pressure';
   if (catSlug === 'mass-weight') return 'mass-weight';
   if (catSlug === 'energy') return 'energy';

@@ -145,7 +145,7 @@ export async function runEngineTool<TInput, TOutput>(
     const friendlyMessage =
       err instanceof Error && err.message.includes('timed out')
         ? 'Calculation timed out after 5 seconds. Enter a smaller value.'
-        : (tool.layout === 'format-converter' || tool.layout === 'standard-io' || tool.layout === 'pdf-file') &&
+        : (tool.layout === 'format-converter' || tool.layout === 'standard-io' || tool.layout === 'pdf-file' || tool.layout === 'image-file') &&
             err instanceof Error &&
             err.message
           ? err.message

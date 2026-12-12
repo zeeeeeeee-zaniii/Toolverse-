@@ -1,6 +1,6 @@
 import type { Lang, LocalizedText, ToolFilterGroup } from '../data/benchData.ts';
 
-export type ToolLayoutKind = 'unit-converter' | 'color-converter' | 'format-converter' | 'standard-io' | 'pdf-file';
+export type ToolLayoutKind = 'unit-converter' | 'color-converter' | 'format-converter' | 'standard-io' | 'pdf-file' | 'image-file';
 
 export type ValidationSuccess<T> = {
   success: true;
