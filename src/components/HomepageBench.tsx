@@ -276,6 +276,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
       'unit-conversion-magnetic-flux': [],
       'unit-conversion-mass-flow-rate': [],
       'unit-conversion-electric-voltage': [],
+      'unit-conversion-molar-amount': [],
     };
     for (const item of liveTools) {
       grouped[getToolFilterGroup(item)].push(item);

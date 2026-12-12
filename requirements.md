@@ -604,3 +604,18 @@ ToolVerse helps visitors find the right browser utility for their task quickly, 
    - Search finds Electric Voltage queries (e.g. `"volt to millivolt"`, `"voltage badlo"`, `"kilovolt to volt"`) while `"alfaz ginti"` and `"hex to rgb"` remain `#1`.
    - Spot-checks: `1 Volt = 100000000 Abvolt`; `2500 Millivolt = 2.5 Volt`; `0.5 Megavolt = 500 Kilovolt`; `3 Kilovolt = 3000000 Millivolt`; `1 Abvolt = 0.01 Microvolt`; `120 Volt = 0.12 Kilovolt`.
    - Admin Progress updates to `2,887 + 30 = 2,917` (`Unit Conversion — Electric Voltage 30 / 30`, preserving every prior category count untouched).
+
+---
+
+## 45. Engine Step 35 — 30 Unit Conversion — Molar Amount Tools
+1. **Preservation & Existing Engine Reuse:**
+   - Preserves ALL existing `2,917` tools, `5` locales (`EN`/`UR` live, `HI`/`AR`/`BN` draft selectable — `2 Live · 3 Draft · 25 Soon`), admin, search, existing theme, `0 B` privacy, FREE/browser-only/no-login/mobile-first policy, and `"Zainab Fatima"` ownership untouched.
+   - Reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`.
+2. **Exact 6-Unit Molar Amount Table (`6 × 5 = 30` ordered pairs; `base = Mole`):**
+   - `Mole` (`mol`, `1`), `Millimole` (`mmol`, `0.001`), `Micromole` (`µmol`, `0.000001`), `Kilomole` (`kmol`, `1000`), `Pound Mole` (`lb-mol`, `453.59237`), `Gram Mole` (`g-mol`, `1` — old name for the mole, identity with Mole).
+   - Amount of substance only — NOT molar volume, NOT concentration (mol/L).
+3. **Search, Locales & Spot-Checks:**
+   - EN + UR pages like all other engine tools; `HI`/`AR`/`BN` preserve existing fallback notice.
+   - Search finds Molar Amount queries (e.g. `"mole to millimole"`, `"molar amount badlo"`, `"kilomole to mole"`) while `"alfaz ginti"` and `"volt to millivolt"` remain `#1`.
+   - Spot-checks: `1 Pound Mole = 453.59237 Mole`; `2 Kilomole = 2000 Mole`; `500 Millimole = 0.5 Mole`; `1 Mole = 1000000 Micromole`; `1 Pound Mole = 0.45359237 Kilomole`; `1 Gram Mole = 1000 Millimole`.
+   - Admin Progress updates to `2,917 + 30 = 2,947` (`Unit Conversion — Molar Amount 30 / 30`, preserving every prior category count untouched).

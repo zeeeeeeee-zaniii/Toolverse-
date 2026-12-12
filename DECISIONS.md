@@ -603,3 +603,16 @@
   - `Abvolt` (`abV`, `0.00000001` — `1 abvolt = 10^-8 volt` exactly, CGS electromagnetic unit)
 - **Scope Note:** Plain voltage only — NOT electron-volts (Energy), NOT volt-seconds (Magnetic Flux), NOT volts per meter (Electric Field); none of those units in this batch.
 - **Scale & Locale Parity:** EN + UR pages follow existing engine tools; HI/AR/BN keep the existing English fallback notice (`loc(..., lang)`). Tracker total updates to `2,887 + 30 = 2,917` (`17` core + `2,900` engine tools across `34` engine categories). Owner is `"Zainab Fatima"` everywhere. Architecture leak score is `0`.
+
+## DEC-053 — Engine Step 35: 30 Unit Conversion — Molar Amount Tools on Existing Engine & Template (2026-12-12)
+- **Approved by Owner / Admin:** Zainab Fatima
+- **Reuse Policy:** Zero rebuild, zero new engine architecture, and zero theme/locale changes (`2,917` prior tools, `5` languages `2 Live · 3 Draft · 25 Soon`, admin, search, `0 B` privacy, and existing `omni-obsidian` / `--tv-*` theme preserved untouched) — reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`.
+- **6-Unit Molar Amount Table (`6 × 5 = 30` ordered pairs; base = `Mole` `1 mol`):**
+  - `Mole` (`mol`, `1`)
+  - `Millimole` (`mmol`, `0.001`)
+  - `Micromole` (`µmol`, `0.000001`)
+  - `Kilomole` (`kmol`, `1000`)
+  - `Pound Mole` (`lb-mol`, `453.59237` — same number of entities as there are grams in one avoirdupois pound, exactly)
+  - `Gram Mole` (`g-mol`, `1` — old name for the mole; Mole ↔ Gram Mole is identity, both pages kept because the CSV lists them separately)
+- **Scope Note:** Amount of substance only — NOT molar volume, NOT concentration (mol/L); none of those units in this batch.
+- **Scale & Locale Parity:** EN + UR pages follow existing engine tools; HI/AR/BN keep the existing English fallback notice (`loc(..., lang)`). Tracker total updates to `2,917 + 30 = 2,947` (`17` core + `2,930` engine tools across `35` engine categories). Owner is `"Zainab Fatima"` everywhere. Architecture leak score is `0`.

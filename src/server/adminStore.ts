@@ -401,6 +401,14 @@ const categories: AdminCategory[] = [
     descriptionEn: 'Full 30 exact electric voltage converters across Volt, Millivolt, Microvolt, Kilovolt, Megavolt, and Abvolt.',
     sortOrder: 39,
     isActive: true,
+  },  {
+    id: 'cat-unit-conversion-molar-amount',
+    slug: 'unit-conversion-molar-amount',
+    nameEn: 'Unit Conversion — Molar Amount',
+    nameUr: 'یونٹ تبدیلی — مولر مقدار (Molar Amount)',
+    descriptionEn: 'Full 30 exact molar amount converters across Mole, Millimole, Micromole, Kilomole, Pound Mole, and Gram Mole.',
+    sortOrder: 40,
+    isActive: true,
   },
 ];
 
@@ -439,7 +447,8 @@ function isEngineCategoryId(categoryId: string): boolean {
     categoryId === 'cat-unit-conversion-electric-charge' ||
     categoryId === 'cat-unit-conversion-magnetic-flux' ||
     categoryId === 'cat-unit-conversion-mass-flow-rate' ||
-    categoryId === 'cat-unit-conversion-electric-voltage'
+    categoryId === 'cat-unit-conversion-electric-voltage' ||
+    categoryId === 'cat-unit-conversion-molar-amount'
   );
 }
 
@@ -2355,7 +2364,9 @@ export async function registerEngineToolsIntoStore(): Promise<number> {
                                                                         ? 'Mass Flow Rate Pairs'
                                                                         : def.categorySlug === 'unit-conversion-electric-voltage'
                                                                           ? 'Electric Voltage Pairs'
-                                                                          : 'Length Pairs',
+                                                                          : def.categorySlug === 'unit-conversion-molar-amount'
+                                                                            ? 'Molar Amount Pairs'
+                                                                            : 'Length Pairs',
       status: 'published',
       processingMode: 'browser',
       publishedAt: isoAtOffset(-1),
@@ -2468,6 +2479,7 @@ export function getAdminProgressSummary(): AdminProgressSummary {
     'cat-unit-conversion-magnetic-flux': 30,
     'cat-unit-conversion-mass-flow-rate': 30,
     'cat-unit-conversion-electric-voltage': 30,
+    'cat-unit-conversion-molar-amount': 30,
   };
 
   const categoriesProgress: CategoryProgressItem[] = getCategories().map((cat) => {

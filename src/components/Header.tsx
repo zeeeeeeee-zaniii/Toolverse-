@@ -171,6 +171,11 @@ const POPULAR_TOOLS_BY_GROUP: Record<ToolFilterGroup, string[]> = {
     'kilovolt-to-volt-converter',
     'volt-to-kilovolt-converter',
   ],
+  'unit-conversion-molar-amount': [
+    'mole-to-millimole-converter',
+    'kilomole-to-mole-converter',
+    'mole-to-kilomole-converter',
+  ],
 };
 
 export const Header: React.FC<HeaderProps> = ({

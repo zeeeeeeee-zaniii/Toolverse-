@@ -51,7 +51,8 @@ export type ToolFilterGroup =
   | 'unit-conversion-electric-charge'
   | 'unit-conversion-magnetic-flux'
   | 'unit-conversion-mass-flow-rate'
-  | 'unit-conversion-electric-voltage';
+  | 'unit-conversion-electric-voltage'
+  | 'unit-conversion-molar-amount';
 export type CorePageView =
   | 'home'
   | 'word-counter'
@@ -543,6 +544,17 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
       bn: 'ভোল্ট, মিলিভোল্ট, মাইক্রোভোল্ট, কিলোভোল্ট, মেগাভোল্ট ও অ্যাবভোল্টের সব ৩০টি ভোল্টেজ রূপান্তরকারী',
     },
   },
+  {
+    id: 'unit-conversion-molar-amount',
+    label: { en: 'Unit Conversion — Molar Amount', ur: 'یونٹ تبدیلی — مولر مقدار (Molar Amount)', hi: 'यूनिट रूपांतरण — मोलर मात्रा (Molar Amount)', ar: 'تحويل الوحدات — الكمية المولية', bn: 'একক রূপান্তর — মোলার পরিমাণ (Molar Amount)' },
+    shortDesc: {
+      en: 'All 30 exact molar amount converters across Mole, Millimole, Micromole, Kilomole, Pound Mole & Gram Mole',
+      ur: 'مول، ملی مول، مائیکرو مول، کلو مول، پاؤنڈ مول اور گرام مول کی تمام 30 درست تبدیلیاں',
+      hi: 'मोल, मिलीमोल, माइक्रोमोल, किलोमोल, पाउंड मोल और ग्राम मोल के सभी 30 मोलर मात्रा कन्वर्टर',
+      ar: 'جميع محولات الكمية المولية الـ 30 عبر المول والملي مول والميكرو مول والكيلو مول وباوند مول وغرام مول',
+      bn: 'মোল, মিলিমোল, মাইক্রোমোল, কিলোমোল, পাউন্ড মোল ও গ্রাম মোলের সব ৩০টি মোলার পরিমাণ রূপান্তরকারী',
+    },
+  },
 ];
 
 export interface PlannedLanguageItem {
@@ -1026,6 +1038,15 @@ const ELECTRIC_VOLTAGE_SLUG_PARTS = new Set([
   'abvolt',
 ]);
 
+const MOLAR_AMOUNT_SLUG_PARTS = new Set([
+  'mole',
+  'millimole',
+  'micromole',
+  'kilomole',
+  'pound-mole',
+  'gram-mole',
+]);
+
 export function getToolFilterGroup(
   toolOrId: string | { id: string; categorySlug?: string },
 ): ToolFilterGroup {
@@ -1056,6 +1077,7 @@ export function getToolFilterGroup(
   if (catSlug === 'unit-conversion-magnetic-flux') return 'unit-conversion-magnetic-flux';
   if (catSlug === 'unit-conversion-mass-flow-rate') return 'unit-conversion-mass-flow-rate';
   if (catSlug === 'unit-conversion-electric-voltage') return 'unit-conversion-electric-voltage';
+  if (catSlug === 'unit-conversion-molar-amount') return 'unit-conversion-molar-amount';
   if (catSlug === 'pressure') return 'pressure';
   if (catSlug === 'mass-weight') return 'mass-weight';
   if (catSlug === 'energy') return 'energy';
@@ -1177,6 +1199,9 @@ export function getToolFilterGroup(
     }
     if (ELECTRIC_VOLTAGE_SLUG_PARTS.has(fromPart) && ELECTRIC_VOLTAGE_SLUG_PARTS.has(toPart)) {
       return 'unit-conversion-electric-voltage';
+    }
+    if (MOLAR_AMOUNT_SLUG_PARTS.has(fromPart) && MOLAR_AMOUNT_SLUG_PARTS.has(toPart)) {
+      return 'unit-conversion-molar-amount';
     }
     if (toolId.includes('-per-second-')) {
       return 'data-transfer';
@@ -3802,6 +3827,26 @@ const UNIT_QUERY_CANONICAL: Record<string, string> = {
   abvolt: 'abvolt',
   abvolts: 'abvolt',
   abv: 'abvolt',
+  mole: 'mole',
+  moles: 'mole',
+  mol: 'mole',
+  millimole: 'millimole',
+  millimoles: 'millimole',
+  mmol: 'millimole',
+  micromole: 'micromole',
+  micromoles: 'micromole',
+  umol: 'micromole',
+  kilomole: 'kilomole',
+  kilomoles: 'kilomole',
+  kmol: 'kilomole',
+  'pound-mole': 'pound-mole',
+  'pound-moles': 'pound-mole',
+  'lb-mol': 'pound-mole',
+  lbmol: 'pound-mole',
+  'gram-mole': 'gram-mole',
+  'gram-moles': 'gram-mole',
+  'g-mol': 'gram-mole',
+  gmol: 'gram-mole',
 };
 
 function canonicalizeUnitPhrase(phrase: string): string {

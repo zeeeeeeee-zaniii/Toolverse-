@@ -410,7 +410,8 @@ export function createUnitConverterTool(options: UnitPairToolOptions): EngineToo
             table.id === 'unit-conversion-electric-charge' ||
             table.id === 'unit-conversion-magnetic-flux' ||
             table.id === 'unit-conversion-mass-flow-rate' ||
-            table.id === 'unit-conversion-electric-voltage'
+            table.id === 'unit-conversion-electric-voltage' ||
+            table.id === 'unit-conversion-molar-amount'
           ? 15
           : table.id === 'unit-conversion-force'
             ? 14
@@ -783,7 +784,9 @@ export function createUnitConverterTool(options: UnitPairToolOptions): EngineToo
                                                                 ? 'unit-conversion-mass-flow-rate'
                                                                 : table.id === 'unit-conversion-electric-voltage'
                                                                   ? 'unit-conversion-electric-voltage'
-                                                                  : 'everyday',
+                                                                  : table.id === 'unit-conversion-molar-amount'
+                                                                    ? 'unit-conversion-molar-amount'
+                                                                    : 'everyday',
     layout: 'unit-converter',
     maxInputBytes: 8192,
     timeoutMs: 5000,
