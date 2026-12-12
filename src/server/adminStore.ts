@@ -563,6 +563,38 @@ const categories: AdminCategory[] = [
     descriptionEn: 'Full 6 exact engine displacement converters across Cubic Centimeters Displacement, Cubic Inches Displacement, Liters Displacement.',
     sortOrder: 60,
     isActive: true,
+  }, {
+    id: 'cat-unit-conversion-blood-glucose',
+    slug: 'unit-conversion-blood-glucose',
+    nameEn: 'Unit Conversion — Blood Glucose',
+    nameUr: 'یونٹ تبدیلی — خون میں گلوکوز (Blood Glucose)',
+    descriptionEn: 'Full 12 exact blood glucose converters across mg per dL Glucose, mmol per L Glucose, g per L Glucose, mg Percent Glucose.',
+    sortOrder: 61,
+    isActive: true,
+  }, {
+    id: 'cat-unit-conversion-cholesterol',
+    slug: 'unit-conversion-cholesterol',
+    nameEn: 'Unit Conversion — Cholesterol',
+    nameUr: 'یونٹ تبدیلی — کولیسٹرول (Cholesterol)',
+    descriptionEn: 'Full 2 exact cholesterol converters across mg per dL Cholesterol, mmol per L Cholesterol.',
+    sortOrder: 62,
+    isActive: true,
+  }, {
+    id: 'cat-unit-conversion-power-density',
+    slug: 'unit-conversion-power-density',
+    nameEn: 'Unit Conversion — Power Density',
+    nameUr: 'یونٹ تبدیلی — طاقت کثافت (Power Density)',
+    descriptionEn: 'Full 2 exact power density converters across Watts per sq Meter, BTU per Hour sq Foot.',
+    sortOrder: 63,
+    isActive: true,
+  }, {
+    id: 'cat-unit-conversion-cooking-volume',
+    slug: 'unit-conversion-cooking-volume',
+    nameEn: 'Unit Conversion — Cooking Volume',
+    nameUr: 'یونٹ تبدیلی — کھانا پکانے کا حجم (Cooking Volume)',
+    descriptionEn: 'Full 14 exact cooking volume converters across Cup, Tablespoon, Teaspoon, Milliliter, Fluid Ounce, Liter, Pint, Quart.',
+    sortOrder: 64,
+    isActive: true,
   },
 ];
 
@@ -622,7 +654,11 @@ function isEngineCategoryId(categoryId: string): boolean {
     categoryId === 'cat-unit-conversion-impulse' ||
     categoryId === 'cat-unit-conversion-magnetic-field-strength' ||
     categoryId === 'cat-unit-conversion-energy-density' ||
-    categoryId === 'cat-unit-conversion-engine-displacement'
+    categoryId === 'cat-unit-conversion-engine-displacement' ||
+    categoryId === 'cat-unit-conversion-blood-glucose' ||
+    categoryId === 'cat-unit-conversion-cholesterol' ||
+    categoryId === 'cat-unit-conversion-power-density' ||
+    categoryId === 'cat-unit-conversion-cooking-volume'
   );
 }
 
@@ -2580,6 +2616,14 @@ export async function registerEngineToolsIntoStore(): Promise<number> {
                                                                                       ? 'Energy Density Pairs'
                                                                                     : def.categorySlug === 'unit-conversion-engine-displacement'
                                                                                       ? 'Engine Displacement Pairs'
+                                                                                    : def.categorySlug === 'unit-conversion-blood-glucose'
+                                                                                      ? 'Blood Glucose Pairs'
+                                                                                    : def.categorySlug === 'unit-conversion-cholesterol'
+                                                                                      ? 'Cholesterol Pairs'
+                                                                                    : def.categorySlug === 'unit-conversion-power-density'
+                                                                                      ? 'Power Density Pairs'
+                                                                                    : def.categorySlug === 'unit-conversion-cooking-volume'
+                                                                                      ? 'Cooking Volume Pairs'
                                                                               : 'Length Pairs',
       status: 'published',
       processingMode: 'browser',
@@ -2714,6 +2758,10 @@ export function getAdminProgressSummary(): AdminProgressSummary {
     'cat-unit-conversion-magnetic-field-strength': 6,
     'cat-unit-conversion-energy-density': 6,
     'cat-unit-conversion-engine-displacement': 6,
+    'cat-unit-conversion-blood-glucose': 12,
+    'cat-unit-conversion-cholesterol': 2,
+    'cat-unit-conversion-power-density': 2,
+    'cat-unit-conversion-cooking-volume': 14,
   };
 
   const categoriesProgress: CategoryProgressItem[] = getCategories().map((cat) => {

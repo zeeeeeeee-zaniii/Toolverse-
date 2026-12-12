@@ -297,6 +297,10 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
       'unit-conversion-magnetic-field-strength': [],
       'unit-conversion-energy-density': [],
       'unit-conversion-engine-displacement': [],
+      'unit-conversion-blood-glucose': [],
+      'unit-conversion-cholesterol': [],
+      'unit-conversion-power-density': [],
+      'unit-conversion-cooking-volume': [],
     };
     for (const item of liveTools) {
       grouped[getToolFilterGroup(item)].push(item);

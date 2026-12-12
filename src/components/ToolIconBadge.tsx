@@ -699,6 +699,18 @@ const UNIT_SHORT_CODES: Record<string, string> = {
   'cubic-centimeters-displacement': 'cc',
   'cubic-inches-displacement': 'in³',
   'liters-displacement': 'L',
+  // Blood Glucose
+  'mg-per-dl-glucose': 'mg/dL',
+  'mmol-per-l-glucose': 'mmol/L',
+  'g-per-l-glucose': 'g/L',
+  'mg-percent-glucose': 'mg%',
+  // Cholesterol
+  'mg-per-dl-cholesterol': 'mg/dL',
+  'mmol-per-l-cholesterol': 'mmol/L',
+  // Power Density
+  'watts-per-sq-meter': 'W/m²',
+  'btu-per-hour-sq-foot': 'BTU/(h·ft²)',
+  // Cooking Volume units reuse existing Volume badge codes
 };
 
 const FORCE_BADGE_UNITS = new Set([
@@ -724,7 +736,7 @@ const TEMPERATURE_BADGE_UNITS = new Set([
 ]);
 
 const UNIT_FAMILY_META: Record<
-  'length' | 'volume' | 'data-transfer' | 'colour' | 'angle' | 'time' | 'time-zone' | 'currency' | 'unit-conversion-paper-size' | 'electric-current' | 'data-format' | 'unit-conversion-frequency' | 'unit-conversion-temperature' | 'unit-conversion-force' | 'unit-conversion-density' | 'unit-conversion-flow-rate' | 'unit-conversion-screen-size' | 'unit-conversion-acceleration' | 'unit-conversion-capacitance' | 'unit-conversion-dynamic-viscosity' | 'unit-conversion-electric-charge' | 'unit-conversion-magnetic-flux' | 'unit-conversion-mass-flow-rate' | 'unit-conversion-electric-voltage' | 'unit-conversion-molar-amount' | 'unit-conversion-radiation-dose' | 'unit-conversion-typography' | 'unit-conversion-fuel-economy' | 'unit-conversion-conductance' | 'unit-conversion-electric-resistance' | 'unit-conversion-inductance' | 'unit-conversion-electric-field' | 'unit-conversion-wave-number' | 'unit-conversion-thermal-conductivity' | 'unit-conversion-surface-tension' | 'unit-conversion-specific-volume' | 'unit-conversion-moment-of-inertia' | 'unit-conversion-specific-heat' | 'unit-conversion-heat-transfer-coefficient' | 'unit-conversion-molar-volume' | 'unit-conversion-angular-momentum' | 'unit-conversion-impulse' | 'unit-conversion-magnetic-field-strength' | 'unit-conversion-energy-density' | 'unit-conversion-engine-displacement' | 'pressure' | 'mass-weight' | 'energy' | 'data-storage' | 'speed' | 'power' | 'area' | 'torque' | 'unit-conversion-torque' | 'luminance',
+  'length' | 'volume' | 'data-transfer' | 'colour' | 'angle' | 'time' | 'time-zone' | 'currency' | 'unit-conversion-paper-size' | 'electric-current' | 'data-format' | 'unit-conversion-frequency' | 'unit-conversion-temperature' | 'unit-conversion-force' | 'unit-conversion-density' | 'unit-conversion-flow-rate' | 'unit-conversion-screen-size' | 'unit-conversion-acceleration' | 'unit-conversion-capacitance' | 'unit-conversion-dynamic-viscosity' | 'unit-conversion-electric-charge' | 'unit-conversion-magnetic-flux' | 'unit-conversion-mass-flow-rate' | 'unit-conversion-electric-voltage' | 'unit-conversion-molar-amount' | 'unit-conversion-radiation-dose' | 'unit-conversion-typography' | 'unit-conversion-fuel-economy' | 'unit-conversion-conductance' | 'unit-conversion-electric-resistance' | 'unit-conversion-inductance' | 'unit-conversion-electric-field' | 'unit-conversion-wave-number' | 'unit-conversion-thermal-conductivity' | 'unit-conversion-surface-tension' | 'unit-conversion-specific-volume' | 'unit-conversion-moment-of-inertia' | 'unit-conversion-specific-heat' | 'unit-conversion-heat-transfer-coefficient' | 'unit-conversion-molar-volume' | 'unit-conversion-angular-momentum' | 'unit-conversion-impulse' | 'unit-conversion-magnetic-field-strength' | 'unit-conversion-energy-density' | 'unit-conversion-engine-displacement' | 'unit-conversion-blood-glucose' | 'unit-conversion-cholesterol' | 'unit-conversion-power-density' | 'unit-conversion-cooking-volume' | 'pressure' | 'mass-weight' | 'energy' | 'data-storage' | 'speed' | 'power' | 'area' | 'torque' | 'unit-conversion-torque' | 'luminance',
   { Icon: IconComponent; palettes: PastelPalette[] }
 > = {
   length: {
@@ -929,6 +941,20 @@ const UNIT_FAMILY_META: Record<
   },  'unit-conversion-engine-displacement': {
     Icon: Fuel,
     palettes: [PASTEL_TONES.teal, PASTEL_TONES.amber, PASTEL_TONES.ochre],
+  },  'unit-conversion-blood-glucose': {
+    Icon: Activity,
+    palettes: [PASTEL_TONES.coral, PASTEL_TONES.peach, PASTEL_TONES.amber],
+  },  'unit-conversion-cholesterol': {
+    Icon: FlaskConical,
+    palettes: [PASTEL_TONES.amber, PASTEL_TONES.ochre, PASTEL_TONES.peach],
+  },
+  'unit-conversion-power-density': {
+    Icon: Zap,
+    palettes: [PASTEL_TONES.ochre, PASTEL_TONES.amber, PASTEL_TONES.peach],
+  },
+  'unit-conversion-cooking-volume': {
+    Icon: Scale,
+    palettes: [PASTEL_TONES.teal, PASTEL_TONES.aqua, PASTEL_TONES.sky],
   },
 };
 
@@ -979,6 +1005,10 @@ const FAMILY_GROUPS: Array<[keyof typeof UNIT_FAMILY_META, string[]]> = [
   ['unit-conversion-magnetic-field-strength', ['ampere-per-meter', 'oersted', 'gilbert-per-cm']],
   ['unit-conversion-energy-density', ['joules-per-liter', 'btu-per-gallon', 'kwh-per-liter']],
   ['unit-conversion-engine-displacement', ['cubic-centimeters-displacement', 'cubic-inches-displacement', 'liters-displacement']],
+  ['unit-conversion-cooking-volume', ['cup', 'tablespoon', 'teaspoon', 'milliliter', 'fluid-ounce', 'liter', 'pint', 'quart']],
+  ['unit-conversion-power-density', ['watts-per-sq-meter', 'btu-per-hour-sq-foot']],
+  ['unit-conversion-cholesterol', ['mg-per-dl-cholesterol', 'mmol-per-l-cholesterol']],
+  ['unit-conversion-blood-glucose', ['mg-per-dl-glucose', 'mmol-per-l-glucose', 'g-per-l-glucose', 'mg-percent-glucose']],
   ['length', ['millimeter', 'millimetre', 'centimeter', 'centimetre', 'meter', 'metre', 'kilometer', 'kilometre', 'inch', 'foot', 'yard', 'mile', 'nautical-mile', 'micrometer', 'micrometre', 'nanometer', 'nanometre', 'light-year']],
   ['volume', ['milliliter', 'liter', 'cubic-centimeter', 'cubic-meter', 'cubic-inch', 'cubic-foot', 'us-gallon', 'uk-gallon', 'us-fluid-ounce', 'cup', 'pint', 'quart', 'tablespoon', 'teaspoon']],
   ['data-transfer', ['bit-per-second', 'kbit-per-second', 'mbit-per-second', 'gbit-per-second', 'tbit-per-second', 'pbit-per-second', 'byte-per-second', 'kb-per-second', 'mb-per-second', 'gb-per-second', 'tb-per-second', 'pb-per-second', 'kibibit-per-second', 'mebibit-per-second']],
@@ -1176,6 +1206,10 @@ const CATEGORY_VISUAL_MAP: Record<ToolFilterGroup, { tone: PastelPalette; Icon: 
   'unit-conversion-magnetic-field-strength': { tone: PASTEL_TONES.indigo, Icon: Compass },
   'unit-conversion-energy-density': { tone: PASTEL_TONES.amber, Icon: Zap },
   'unit-conversion-engine-displacement': { tone: PASTEL_TONES.teal, Icon: Fuel },
+  'unit-conversion-blood-glucose': { tone: PASTEL_TONES.coral, Icon: Activity },
+  'unit-conversion-cholesterol': { tone: PASTEL_TONES.amber, Icon: FlaskConical },
+  'unit-conversion-power-density': { tone: PASTEL_TONES.ochre, Icon: Zap },
+  'unit-conversion-cooking-volume': { tone: PASTEL_TONES.teal, Icon: Scale },
 };
 
 export const CategoryDefiningVisual: React.FC<{ categoryId: ToolFilterGroup }> = ({ categoryId }) => {
@@ -1798,6 +1832,46 @@ export const CATEGORY_CARD_THEMES: Record<ToolFilterGroup, CategoryCardTheme> = 
     cardBorder: 'rgba(15, 118, 110, 0.22)',
     cardHoverBorder: '#0F766E',
     cardHoverShadow: '0 8px 24px -4px rgba(15, 118, 110, 0.18)',
+    accentBand: '#0F766E',
+  },
+  'unit-conversion-blood-glucose': {
+    primary: '#E11D48',
+    badgeBg: '#FFE4E6',
+    badgeInk: '#9F1239',
+    badgeBorder: 'rgba(225,29,72,0.28)',
+    cardBorder: 'rgba(225,29,72,0.22)',
+    cardHoverBorder: '#BE123C',
+    cardHoverShadow: 'rgba(225,29,72,0.18)',
+    accentBand: '#E11D48',
+  },
+  'unit-conversion-cholesterol': {
+    primary: '#D97706',
+    badgeBg: '#FEF3C7',
+    badgeInk: '#92400E',
+    badgeBorder: 'rgba(217,119,6,0.28)',
+    cardBorder: 'rgba(217,119,6,0.22)',
+    cardHoverBorder: '#B45309',
+    cardHoverShadow: 'rgba(217,119,6,0.18)',
+    accentBand: '#D97706',
+  },
+  'unit-conversion-power-density': {
+    primary: '#B45309',
+    badgeBg: '#FEF3C7',
+    badgeInk: '#92400E',
+    badgeBorder: 'rgba(180,83,9,0.28)',
+    cardBorder: 'rgba(180,83,9,0.22)',
+    cardHoverBorder: '#92400E',
+    cardHoverShadow: 'rgba(180,83,9,0.18)',
+    accentBand: '#B45309',
+  },
+  'unit-conversion-cooking-volume': {
+    primary: '#0F766E',
+    badgeBg: '#CCFBF1',
+    badgeInk: '#115E59',
+    badgeBorder: 'rgba(15,118,110,0.28)',
+    cardBorder: 'rgba(15,118,110,0.22)',
+    cardHoverBorder: '#0F766E',
+    cardHoverShadow: 'rgba(15,118,110,0.18)',
     accentBand: '#0F766E',
   },
 };

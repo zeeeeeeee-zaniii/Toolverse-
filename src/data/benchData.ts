@@ -72,7 +72,11 @@ export type ToolFilterGroup =
   | 'unit-conversion-impulse'
   | 'unit-conversion-magnetic-field-strength'
   | 'unit-conversion-energy-density'
-  | 'unit-conversion-engine-displacement';
+  | 'unit-conversion-engine-displacement'
+  | 'unit-conversion-blood-glucose'
+  | 'unit-conversion-cholesterol'
+  | 'unit-conversion-power-density'
+  | 'unit-conversion-cooking-volume';
 export type CorePageView =
   | 'home'
   | 'word-counter'
@@ -780,6 +784,45 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
       hi: 'Cubic Centimeters Displacement, Cubic Inches Displacement, Liters Displacement के सभी 6 इंजन विस्थापन कन्वर्टर',
       ar: 'جميع محولات إزاحة المحرك الـ 6 عبر Cubic Centimeters Displacement, Cubic Inches Displacement, Liters Displacement',
       bn: 'Cubic Centimeters Displacement, Cubic Inches Displacement, Liters Displacement-এর সব 6টি ইঞ্জিন ডিসপ্লেসমেন্ট রূপান্তরকারী',
+    },  }, {
+    id: 'unit-conversion-blood-glucose',
+    label: { en: 'Unit Conversion — Blood Glucose', ur: 'یونٹ تبدیلی — خون میں گلوکوز (Blood Glucose)', hi: 'यूनिट रूपांतरण — रक्त ग्लूकोज़ (Blood Glucose)', ar: 'تحويل الوحدات — جلوكوز الدم', bn: 'একক রূপান্তর — রক্তের গ্লুকোজ (Blood Glucose)' },
+    shortDesc: {
+      en: 'All 12 exact blood glucose converters across mg per dL Glucose, mmol per L Glucose, g per L Glucose, mg Percent Glucose',
+      ur: 'mg per dL Glucose, mmol per L Glucose, g per L Glucose, mg Percent Glucose کی تمام 12 درست تبدیلیاں',
+      hi: 'mg per dL Glucose, mmol per L Glucose, g per L Glucose, mg Percent Glucose के सभी 12 रक्त ग्लूकोज़ (Blood Glucose) कन्वर्टर',
+      ar: 'جميع محولات جلوكوز الدم الـ 12 عبر mg per dL Glucose, mmol per L Glucose, g per L Glucose, mg Percent Glucose',
+      bn: 'mg per dL Glucose, mmol per L Glucose, g per L Glucose, mg Percent Glucose-এর সব 12টি রক্তের গ্লুকোজ (Blood Glucose) রূপান্তরকারী',
+    },
+  }, {
+    id: 'unit-conversion-cholesterol',
+    label: { en: 'Unit Conversion — Cholesterol', ur: 'یونٹ تبدیلی — کولیسٹرول (Cholesterol)', hi: 'यूनिट रूपांतरण — कोलेस्ट्रॉल (Cholesterol)', ar: 'تحويل الوحدات — الكوليسترول', bn: 'একক রূপান্তর — কোলেস্টেরল (Cholesterol)' },
+    shortDesc: {
+      en: 'All 2 exact cholesterol converters across mg per dL Cholesterol, mmol per L Cholesterol',
+      ur: 'mg per dL Cholesterol, mmol per L Cholesterol کی تمام 2 درست تبدیلیاں',
+      hi: 'mg per dL Cholesterol, mmol per L Cholesterol के सभी 2 कोलेस्ट्रॉल (Cholesterol) कन्वर्टर',
+      ar: 'جميع محولات الكوليسترول الـ 2 عبر mg per dL Cholesterol, mmol per L Cholesterol',
+      bn: 'mg per dL Cholesterol, mmol per L Cholesterol-এর সব 2টি কোলেস্টেরল (Cholesterol) রূপান্তরকারী',
+    },
+  }, {
+    id: 'unit-conversion-power-density',
+    label: { en: 'Unit Conversion — Power Density', ur: 'یونٹ تبدیلی — طاقت کثافت (Power Density)', hi: 'यूनिट रूपांतरण — शक्ति घनत्व (Power Density)', ar: 'تحويل الوحدات — كثافة القدرة', bn: 'একক রূপান্তর — শক্তির ঘনত্ব (Power Density)' },
+    shortDesc: {
+      en: 'All 2 exact power density converters across Watts per sq Meter, BTU per Hour sq Foot',
+      ur: 'Watts per sq Meter, BTU per Hour sq Foot کی تمام 2 درست تبدیلیاں',
+      hi: 'Watts per sq Meter, BTU per Hour sq Foot के सभी 2 शक्ति घनत्व (Power Density) कन्वर्टर',
+      ar: 'جميع محولات كثافة القدرة الـ 2 عبر Watts per sq Meter, BTU per Hour sq Foot',
+      bn: 'Watts per sq Meter, BTU per Hour sq Foot-এর সব 2টি শক্তির ঘনত্ব (Power Density) রূপান্তরকারী',
+    },
+  }, {
+    id: 'unit-conversion-cooking-volume',
+    label: { en: 'Unit Conversion — Cooking Volume', ur: 'یونٹ تبدیلی — کھانا پکانے کا حجم (Cooking Volume)', hi: 'यूनिट रूपांतरण — खाना पकाने का आयतन (Cooking Volume)', ar: 'تحويل الوحدات — حجم الطهي', bn: 'একক রূপান্তর — রান্নার আয়তন (Cooking Volume)' },
+    shortDesc: {
+      en: 'All 14 exact cooking volume converters across Cup, Tablespoon, Teaspoon, Milliliter, Fluid Ounce, Liter, Pint, Quart',
+      ur: 'Cup, Tablespoon, Teaspoon, Milliliter, Fluid Ounce, Liter, Pint, Quart کی تمام 14 درست تبدیلیاں',
+      hi: 'Cup, Tablespoon, Teaspoon, Milliliter, Fluid Ounce, Liter, Pint, Quart के सभी 14 खाना पकाने का आयतन (Cooking Volume) कन्वर्टर',
+      ar: 'جميع محولات حجم الطهي الـ 14 عبر Cup, Tablespoon, Teaspoon, Milliliter, Fluid Ounce, Liter, Pint, Quart',
+      bn: 'Cup, Tablespoon, Teaspoon, Milliliter, Fluid Ounce, Liter, Pint, Quart-এর সব 14টি রান্নার আয়তন (Cooking Volume) রূপান্তরকারী',
     },
   },
 ];
@@ -1418,6 +1461,34 @@ const ENGINE_DISPLACEMENT_SLUG_PARTS = new Set([
   'liters-displacement',
 ]);
 
+const COOKING_VOLUME_SLUG_PARTS = new Set([
+  'cup',
+  'tablespoon',
+  'teaspoon',
+  'milliliter',
+  'fluid-ounce',
+  'liter',
+  'pint',
+  'quart',
+]);
+
+const POWER_DENSITY_SLUG_PARTS = new Set([
+  'watts-per-sq-meter',
+  'btu-per-hour-sq-foot',
+]);
+
+const CHOLESTEROL_SLUG_PARTS = new Set([
+  'mg-per-dl-cholesterol',
+  'mmol-per-l-cholesterol',
+]);
+
+const BLOOD_GLUCOSE_SLUG_PARTS = new Set([
+  'mg-per-dl-glucose',
+  'mmol-per-l-glucose',
+  'g-per-l-glucose',
+  'mg-percent-glucose',
+]);
+
 export function getToolFilterGroup(
   toolOrId: string | { id: string; categorySlug?: string },
 ): ToolFilterGroup {
@@ -1469,6 +1540,10 @@ export function getToolFilterGroup(
   if (catSlug === 'unit-conversion-magnetic-field-strength') return 'unit-conversion-magnetic-field-strength';
   if (catSlug === 'unit-conversion-energy-density') return 'unit-conversion-energy-density';
   if (catSlug === 'unit-conversion-engine-displacement') return 'unit-conversion-engine-displacement';
+  if (catSlug === 'unit-conversion-cooking-volume') return 'unit-conversion-cooking-volume';
+  if (catSlug === 'unit-conversion-power-density') return 'unit-conversion-power-density';
+  if (catSlug === 'unit-conversion-cholesterol') return 'unit-conversion-cholesterol';
+  if (catSlug === 'unit-conversion-blood-glucose') return 'unit-conversion-blood-glucose';
   if (catSlug === 'pressure') return 'pressure';
   if (catSlug === 'mass-weight') return 'mass-weight';
   if (catSlug === 'energy') return 'energy';
@@ -1653,6 +1728,21 @@ export function getToolFilterGroup(
     }
     if (ENGINE_DISPLACEMENT_SLUG_PARTS.has(fromPart) && ENGINE_DISPLACEMENT_SLUG_PARTS.has(toPart)) {
       return 'unit-conversion-engine-displacement';
+    }
+    if (
+      (fromPart === 'fluid-ounce' && COOKING_VOLUME_SLUG_PARTS.has(toPart)) ||
+      (toPart === 'fluid-ounce' && COOKING_VOLUME_SLUG_PARTS.has(fromPart))
+    ) {
+      return 'unit-conversion-cooking-volume';
+    }
+    if (POWER_DENSITY_SLUG_PARTS.has(fromPart) && POWER_DENSITY_SLUG_PARTS.has(toPart)) {
+      return 'unit-conversion-power-density';
+    }
+    if (CHOLESTEROL_SLUG_PARTS.has(fromPart) && CHOLESTEROL_SLUG_PARTS.has(toPart)) {
+      return 'unit-conversion-cholesterol';
+    }
+    if (BLOOD_GLUCOSE_SLUG_PARTS.has(fromPart) && BLOOD_GLUCOSE_SLUG_PARTS.has(toPart)) {
+      return 'unit-conversion-blood-glucose';
     }
     if (toolId.includes('-per-second-')) {
       return 'data-transfer';
@@ -4414,6 +4504,14 @@ const UNIT_QUERY_CANONICAL: Record<string, string> = {
   'cubic-centimeters-displacement': 'cubic-centimeters-displacement',
   'cubic-inches-displacement': 'cubic-inches-displacement',
   'liters-displacement': 'liters-displacement',
+  'mg-per-dl-glucose': 'mg-per-dl-glucose',
+  'mmol-per-l-glucose': 'mmol-per-l-glucose',
+  'g-per-l-glucose': 'g-per-l-glucose',
+  'mg-percent-glucose': 'mg-percent-glucose',
+  'mg-per-dl-cholesterol': 'mg-per-dl-cholesterol',
+  'mmol-per-l-cholesterol': 'mmol-per-l-cholesterol',
+  'watts-per-sq-meter': 'watts-per-sq-meter',
+  'btu-per-hour-sq-foot': 'btu-per-hour-sq-foot',
 };
 
 function canonicalizeUnitPhrase(phrase: string): string {
@@ -4431,6 +4529,7 @@ function unitSlugMatchesCanon(slugPart: string, canon: string): boolean {
   if (!canon) return false;
   if (slugPart === canon) return true;
   if (canon === 'gallon' && (slugPart === 'us-gallon' || slugPart === 'uk-gallon')) return true;
+  if (canon === 'us-fluid-ounce' && slugPart === 'fluid-ounce') return true;
   if (canon === 'kilogram-meter' && slugPart === 'kilogram-force-meter') return true;
   if (canon === 'kilogram-force-meter' && slugPart === 'kilogram-meter') return true;
   return false;

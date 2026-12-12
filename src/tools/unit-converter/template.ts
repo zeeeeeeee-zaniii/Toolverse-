@@ -431,7 +431,11 @@ export function createUnitConverterTool(options: UnitPairToolOptions): EngineToo
             table.id === 'unit-conversion-impulse' ||
             table.id === 'unit-conversion-magnetic-field-strength' ||
             table.id === 'unit-conversion-energy-density' ||
-            table.id === 'unit-conversion-engine-displacement'
+            table.id === 'unit-conversion-engine-displacement' ||
+            table.id === 'unit-conversion-blood-glucose' ||
+            table.id === 'unit-conversion-cholesterol' ||
+            table.id === 'unit-conversion-power-density' ||
+            table.id === 'unit-conversion-cooking-volume'
           ? 15
           : table.id === 'unit-conversion-force'
             ? 14
@@ -738,6 +742,16 @@ export function createUnitConverterTool(options: UnitPairToolOptions): EngineToo
     ? ' نوٹ: تبدیلی کلومیٹر فی لیٹر کے ذریعے ہوتی ہے (کھپت والی اکائیوں کے لیے الٹا فارمولا)۔'
     : '';
 
+  const isMedicalUnit =
+    table.id === 'unit-conversion-blood-glucose' ||
+    table.id === 'unit-conversion-cholesterol';
+  const medicalNoteEn = isMedicalUnit
+    ? ' Standard conversion factor only — not medical advice.'
+    : '';
+  const medicalNoteUr = isMedicalUnit
+    ? ' نوٹ: یہ صرف معیاری تبدیلی کا حساب ہے — طبی مشورہ نہیں ہے۔'
+    : '';
+
   const titleEn = isPaperSize
     ? `${fromUnit.name.en} Paper Size to ${toUnit.name.en} Paper Size Converter`
     : `${fromUnit.name.en} to ${toUnit.name.en} Converter`;
@@ -753,12 +767,12 @@ export function createUnitConverterTool(options: UnitPairToolOptions): EngineToo
       ? `Convert ${fromUnit.name.en} to ${toUnit.name.en} paper area in your browser (1 ${fromUnit.symbol} = ${oneForward} ${toUnit.symbol}).${paperDimEn}`
       : isTemperature && tempFormulaPair
         ? `Convert ${fromUnit.name.en} (${fromUnit.symbol}) to ${toUnit.name.en} (${toUnit.symbol}) in your browser using formula mode (${tempFormulaPair.forwardFormula}).${tempNoteEn}`
-        : `Convert ${fromUnit.pluralName.en.toLowerCase()} (${fromUnit.symbol}) to ${toUnit.pluralName.en.toLowerCase()} (${toUnit.symbol}) in your browser with exact factors — 1 ${fromUnit.symbol} = ${oneForward} ${toUnit.symbol}.${machNoteEn}${hpNoteEn}${electricNoteEn}${freqNoteEn}${forceNoteEn}${densityNoteEn}${flowRateNoteEn}${screenSizeNoteEn}${viscosityNoteEn}${chargeNoteEn}${magneticFluxNoteEn}${radiationNoteEn}${typographyNoteEn}${fuelNoteEn}`;
+        : `Convert ${fromUnit.pluralName.en.toLowerCase()} (${fromUnit.symbol}) to ${toUnit.pluralName.en.toLowerCase()} (${toUnit.symbol}) in your browser with exact factors — 1 ${fromUnit.symbol} = ${oneForward} ${toUnit.symbol}.${machNoteEn}${hpNoteEn}${electricNoteEn}${freqNoteEn}${forceNoteEn}${densityNoteEn}${flowRateNoteEn}${screenSizeNoteEn}${viscosityNoteEn}${chargeNoteEn}${magneticFluxNoteEn}${radiationNoteEn}${typographyNoteEn}${fuelNoteEn}${medicalNoteEn}`;
   const summaryUr = isPaperSize
     ? `${fromUnit.name.ur} (${fromUnit.symbol}) کو ${toUnit.name.ur} (${toUnit.symbol}) کے رقبے میں تبدیل کریں (1 ${fromUnit.symbol} = ${oneForward} ${toUnit.symbol})۔${paperDimUr}`
     : isTemperature && tempFormulaPair
       ? `${fromUnit.name.ur} (${fromUnit.symbol}) کو ${toUnit.name.ur} (${toUnit.symbol}) میں درست فارمولے (${tempFormulaPair.forwardFormula}) کے ساتھ براہِ راست براؤزر میں تبدیل کریں۔${tempNoteUr}`
-      : `${fromUnit.name.ur} (${fromUnit.symbol}) کو ${toUnit.name.ur} (${toUnit.symbol}) میں درست حساب کے ساتھ براہِ راست براؤزر میں تبدیل کریں۔${paceNoteUr}${machNoteUr}${hpNoteUr}${electricNoteUr}${freqNoteUr}${forceNoteUr}${densityNoteUr}${flowRateNoteUr}${screenSizeNoteUr}${viscosityNoteUr}${chargeNoteUr}${magneticFluxNoteUr}${radiationNoteUr}${typographyNoteUr}${fuelNoteUr}`;
+      : `${fromUnit.name.ur} (${fromUnit.symbol}) کو ${toUnit.name.ur} (${toUnit.symbol}) میں درست حساب کے ساتھ براہِ راست براؤزر میں تبدیل کریں۔${paceNoteUr}${machNoteUr}${hpNoteUr}${electricNoteUr}${freqNoteUr}${forceNoteUr}${densityNoteUr}${flowRateNoteUr}${screenSizeNoteUr}${viscosityNoteUr}${chargeNoteUr}${magneticFluxNoteUr}${radiationNoteUr}${typographyNoteUr}${fuelNoteUr}${medicalNoteUr}`;
 
   const combinedKeywords = Array.from(
     new Set([
@@ -881,6 +895,14 @@ export function createUnitConverterTool(options: UnitPairToolOptions): EngineToo
                                                                         ? 'unit-conversion-energy-density'
                                                                       : table.id === 'unit-conversion-engine-displacement'
                                                                         ? 'unit-conversion-engine-displacement'
+                                                                      : table.id === 'unit-conversion-blood-glucose'
+                                                                        ? 'unit-conversion-blood-glucose'
+                                                                      : table.id === 'unit-conversion-cholesterol'
+                                                                        ? 'unit-conversion-cholesterol'
+                                                                      : table.id === 'unit-conversion-power-density'
+                                                                        ? 'unit-conversion-power-density'
+                                                                      : table.id === 'unit-conversion-cooking-volume'
+                                                                        ? 'unit-conversion-cooking-volume'
                                                                       : 'everyday',
     layout: 'unit-converter',
     maxInputBytes: 8192,

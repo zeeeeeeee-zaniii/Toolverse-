@@ -48,6 +48,10 @@ import { UNIT_CONVERSION_IMPULSE_UNIT_TABLE } from './impulseUnits.ts';
 import { UNIT_CONVERSION_MAGNETIC_FIELD_STRENGTH_UNIT_TABLE } from './magneticFieldStrengthUnits.ts';
 import { UNIT_CONVERSION_ENERGY_DENSITY_UNIT_TABLE } from './energyDensityUnits.ts';
 import { UNIT_CONVERSION_ENGINE_DISPLACEMENT_UNIT_TABLE } from './engineDisplacementUnits.ts';
+import { UNIT_CONVERSION_COOKING_VOLUME_UNIT_TABLE } from './cookingVolumeUnits.ts';
+import { UNIT_CONVERSION_POWER_DENSITY_UNIT_TABLE } from './powerDensityUnits.ts';
+import { UNIT_CONVERSION_CHOLESTEROL_UNIT_TABLE } from './cholesterolUnits.ts';
+import { UNIT_CONVERSION_BLOOD_GLUCOSE_UNIT_TABLE } from './bloodGlucoseUnits.ts';
 import { UNIT_CONVERSION_SCREEN_SIZE_UNIT_TABLE } from './screenSizeUnits.ts';
 import { UNIT_CONVERSION_TORQUE_UNIT_TABLE } from './unitConversionTorqueUnits.ts';
 import { VOLUME_UNIT_TABLE } from './volumeUnits.ts';
@@ -263,6 +267,10 @@ export const UNIT_TABLES: Record<string, UnitTableDefinition> = {
   'unit-conversion-magnetic-field-strength': UNIT_CONVERSION_MAGNETIC_FIELD_STRENGTH_UNIT_TABLE,
   'unit-conversion-energy-density': UNIT_CONVERSION_ENERGY_DENSITY_UNIT_TABLE,
   'unit-conversion-engine-displacement': UNIT_CONVERSION_ENGINE_DISPLACEMENT_UNIT_TABLE,
+  'unit-conversion-cooking-volume': UNIT_CONVERSION_COOKING_VOLUME_UNIT_TABLE,
+  'unit-conversion-power-density': UNIT_CONVERSION_POWER_DENSITY_UNIT_TABLE,
+  'unit-conversion-cholesterol': UNIT_CONVERSION_CHOLESTEROL_UNIT_TABLE,
+  'unit-conversion-blood-glucose': UNIT_CONVERSION_BLOOD_GLUCOSE_UNIT_TABLE,
 };
 
 export function formatConvertedNumber(value: number, significantDigits = 13): string {

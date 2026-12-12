@@ -263,6 +263,24 @@ const POPULAR_TOOLS_BY_GROUP: Record<ToolFilterGroup, string[]> = {
     'cubic-centimeters-displacement-to-liters-displacement-converter',
     'cubic-inches-displacement-to-cubic-centimeters-displacement-converter',
   ],
+  'unit-conversion-blood-glucose': [
+    'mg-per-dl-glucose-to-mmol-per-l-glucose-converter',
+    'mmol-per-l-glucose-to-mg-per-dl-glucose-converter',
+    'mg-per-dl-glucose-to-g-per-l-glucose-converter',
+  ],
+  'unit-conversion-cholesterol': [
+    'mg-per-dl-cholesterol-to-mmol-per-l-cholesterol-converter',
+    'mmol-per-l-cholesterol-to-mg-per-dl-cholesterol-converter',
+  ],
+  'unit-conversion-power-density': [
+    'watts-per-sq-meter-to-btu-per-hour-sq-foot-converter',
+    'btu-per-hour-sq-foot-to-watts-per-sq-meter-converter',
+  ],
+  'unit-conversion-cooking-volume': [
+    'cup-to-fluid-ounce-converter',
+    'fluid-ounce-to-cup-converter',
+    'tablespoon-to-fluid-ounce-converter',
+  ],
 };
 
 export const Header: React.FC<HeaderProps> = ({
