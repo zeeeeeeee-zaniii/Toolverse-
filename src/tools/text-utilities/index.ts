@@ -1,5 +1,6 @@
 import { createTextTool, requireText, textField, type TextToolSpec } from './template.ts';
 import { specsBatch2 } from './batch2.ts';
+import { specsBatch3 } from './batch3.ts';
 
 // Auto-discovered by src/tools/registry.ts (Vite glob) and src/server/toolDiscovery.ts
 // Step 63 — Mega tools first (owner direction, 2026-12-12): tools people must visit the
@@ -637,5 +638,5 @@ const specs: TextToolSpec[] = [
   },
 ];
 
-export const tools = [...specs, ...specsBatch2].map((spec) => createTextTool(spec));
+export const tools = [...specs, ...specsBatch2, ...specsBatch3].map((spec) => createTextTool(spec));
 export default tools;

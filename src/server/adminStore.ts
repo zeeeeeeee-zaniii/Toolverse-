@@ -608,7 +608,7 @@ const categories: AdminCategory[] = [
     slug: 'text-utilities',
     nameEn: 'Text Utilities',
     nameUr: 'متن کے اوزار (Text Utilities)',
-    descriptionEn: '48 mega text tools: duplicate-line removal, line sorting/shuffling, find & replace, XML/HTML/CSS/SQL formatters, Morse code, slug, URL/HTML-entity coding, bold/italic/small-caps/strikethrough text, word frequency, emoji removal and Lorem Ipsum. Browser-only, 0 bytes uploaded.',
+    descriptionEn: '73 mega text tools: duplicate-line removal, line sorting/shuffling, find & replace, XML/HTML/CSS/SQL formatters, Morse code, slug, URL/HTML-entity coding, bold/italic/small-caps/strikethrough text, word frequency, emoji removal and Lorem Ipsum. Browser-only, 0 bytes uploaded.',
     sortOrder: 66,
     isActive: true,
   }, {
@@ -616,7 +616,7 @@ const categories: AdminCategory[] = [
     slug: 'developer-utilities',
     nameEn: 'Developer Utilities',
     nameUr: 'ڈویلپر اوزار (Developer Utilities)',
-    descriptionEn: '29 mega developer tools: JSON minifier/beautifier/validator, XML validator, YAML/TOML/CSV formatters, SQL minifier, regex tester, Unicode/ASCII converters, SHA-1/256/512, ULID, Nano ID, random string/token, cron explainer, timestamp converters, HTTP/MIME lookup, Markdown table converters, HTML<->text. Browser-only, 0 bytes uploaded.',
+    descriptionEn: '54 mega developer tools: JSON minifier/beautifier/validator, XML validator, YAML/TOML/CSV formatters, SQL minifier, regex tester, Unicode/ASCII converters, SHA-1/256/512, ULID, Nano ID, random string/token, cron explainer, timestamp converters, HTTP/MIME lookup, Markdown table converters, HTML<->text. Browser-only, 0 bytes uploaded.',
     sortOrder: 67,
     isActive: true,
   }, {
@@ -624,7 +624,7 @@ const categories: AdminCategory[] = [
     slug: 'generators',
     nameEn: 'Generators',
     nameUr: 'جنریٹرز (Generators)',
-    descriptionEn: '23 mega generators: password, memorable password, PIN, passphrase, random colour/letter/yes-no/picker, dice roller, coin flip, lottery, bingo, magic 8 ball, Instagram/TikTok/gaming usernames, business/brand/blog/domain names, wedding hashtags, slogans, taglines. Crypto randomness, browser-only.',
+    descriptionEn: '48 mega generators: password, memorable password, PIN, passphrase, random colour/letter/yes-no/picker, dice roller, coin flip, lottery, bingo, magic 8 ball, Instagram/TikTok/gaming usernames, business/brand/blog/domain names, wedding hashtags, slogans, taglines. Crypto randomness, browser-only.',
     sortOrder: 68,
     isActive: true,
   },
@@ -2811,9 +2811,9 @@ export function getAdminProgressSummary(): AdminProgressSummary {
     'cat-unit-conversion-power-density': 2,
     'cat-unit-conversion-cooking-volume': 14,
     'cat-calculator-math': 74,
-    'cat-text-utilities': 48,
-    'cat-developer-utilities': 29,
-    'cat-generators': 23,
+    'cat-text-utilities': 73,
+    'cat-developer-utilities': 54,
+    'cat-generators': 48,
   };
 
   const categoriesProgress: CategoryProgressItem[] = getCategories().map((cat) => {

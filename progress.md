@@ -1566,3 +1566,22 @@
 | `G-FE-186` Zero Architecture Leaks | PASS (0 leaks) | Regex scan across `src/`, `index.html`, `admin.html`, `server.ts`: `0` matches for nickname-as-owner/PostgreSQL/MongoDB/SQLite/MySQL; `"Zainab Fatima"` preserved (40 matches in src). |
 | `MEGA-100` CSV Parity, Spot-Checks, Search, Tracker & Regressions | PASS | Discovery `3,426` engine unique slugs; admin `17 + 3,426 = 3,443`, `text-utilities 48/48`, `developer-utilities 29/29`, `generators 23/23`, `calculator-math 74/74` priors untouched; CSV parity `100/100`; 70+ spot-checks exact via `runEngineTool` (`networkBytes=0`) incl. Morse/Caesar/Vigenère/NATO round-trips, SHA-256(hello world) exact, ULID/Nano ID shapes, cron explainer, timestamp 1767225600=2026-01-01 UTC, password length+all classes, lottery unique in range; search #1 remove duplicate lines/bold text/password generator/json beautifier/regex tester/random picker/instagram username/sha-256; regressions alfaz ginti→word-counter, hex to rgb, percentage/feesad, cup to fluid ounce intact. |
 | `G-FE-163` Typecheck, Build & Lint | PASS | Lint exit `0`, build exit `0` (pre-existing chunk >500 kB warning only, main ~1,467 kB). Live browser DOM/Wi-Fi-off not executed in this run. |
+
+## Phase 78 — Engine Step 64: `75` More Mega Tools (Text +25, Developer +25, Generators +25) (`DEC-082`)
+- Owner direction 2026-12-12: maximum mega tools, all real working, towards launch. Extended existing mega categories on same `standard-io` shell/classes, no UI/UX/theme change, homepage mega-first unchanged. `3,443 + 75 = 3,518` total (`17` core + `3,501` engine, `63` engine categories, Text Utilities `73 / 73`, Developer Utilities `54 / 54`, Generators `48 / 48`), `5` locales (`2 Live · 3 Draft · 25 Soon`), `0 B` privacy preserved. Real tools only from verified CSV. Image/PDF file tools skipped (need file shell + PDF library decision), not faked. Implemented locally; not committed, pushed, or deployed in this run.
+
+### Phase 78 — Pre-Build Checklist
+- [x] `DECISIONS.md` updated (`DEC-082`)
+- [x] `requirements.md` updated (§74)
+- [x] `stack.md` updated (`3,518` live tools, 75 more mega tools)
+- [x] `fact-sheet.md` updated (`3,518` total live tools across 63 engine categories)
+- [x] `progress.md` pre-build checklist logged
+
+### Phase 78 — Gate Checks
+| Gate | Result | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-082`) | PASS | 75 mega tools: Text +25, Developer +25, Generators +25 (see DEC-082). EN+UR, Roman Urdu search. |
+| `G-FE-162` Design-Intelligence Score | PASS (79/80) | Existing theme/classes preserved; score carried from identical template pattern, no live browser visual check in this run. |
+| `G-FE-186` Zero Architecture Leaks | PASS (0 leaks) | Regex scan across `src/`, `index.html`, `admin.html`, `server.ts`: `0` matches for nickname-as-owner/PostgreSQL/MongoDB/SQLite/MySQL; `"Zainab Fatima"` preserved (44 matches in src). |
+| `MEGA-75` CSV Parity, Spot-Checks, Search, Tracker & Regressions | PASS | Discovery `3,501` engine unique slugs; admin `17 + 3,501 = 3,518`, `text-utilities 73/73`, `developer-utilities 54/54`, `generators 48/48`, `calculator-math 74/74` priors untouched; CSV parity `75/75`; 64 spot-checks exact via `runEngineTool` (`networkBytes=0`) incl. affine HELLO→RCLLA, autokey→RIJSS, Braille round-trip, AES-256-GCM encrypt/decrypt round-trip + wrong-password rejection, SHA-256(hello world) exact, IBAN mod-97 valid/invalid, Luhn Visa valid/invalid, JWT payload decode, CSS validator colon check; search #1 affine cipher/braille translator/text encryptor/hashtag generator/jwt decoder/iban validator/spin the wheel/baby name generator; regressions alfaz ginti→word-counter, hex to rgb, password generator, remove duplicate lines intact. |
+| `G-FE-163` Typecheck, Build & Lint | PASS | Lint exit `0`, build exit `0` (pre-existing chunk >500 kB warning only, main ~1,596 kB). Live browser DOM/Wi-Fi-off not executed in this run. |

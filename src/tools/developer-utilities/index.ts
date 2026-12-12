@@ -7,6 +7,7 @@ import {
   DEVELOPER_UTILITIES_CATEGORY,
   type TextToolSpec,
 } from '../text-utilities/template.ts';
+import { specsBatch2 } from './batch2.ts';
 
 // Step 63 mega expansion — 29 Developer Utilities from the verified CSV
 // (TV-T-8471–8478, 8492, 8497–8499, 8505–8511, 8513–8515, 8523–8524,
@@ -703,7 +704,7 @@ const specs: TextToolSpec[] = [
   },
 ];
 
-export const tools = specs.map((spec) =>
+export const tools = [...specs, ...specsBatch2].map((spec) =>
   createTextTool(spec, {
     slug: 'developer-utilities',
     categoryId: 'cat-developer-utilities',

@@ -1204,10 +1204,10 @@ export default function AdminApp() {
                       Text Utilities
                     </span>
                     <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
-                      {progressSummary.categoriesProgress.find((c) => c.slug === 'text-utilities')?.published ?? 0} / 48
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'text-utilities')?.published ?? 0} / 73
                     </div>
                     <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
-                      48 mega text tools · 0 bytes uploaded
+                      73 mega text tools · 0 bytes uploaded
                     </span>
                   </div>
 <div className="tv-recess p-4 space-y-1">
@@ -1215,10 +1215,10 @@ export default function AdminApp() {
                       Developer Utilities
                     </span>
                     <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
-                      {progressSummary.categoriesProgress.find((c) => c.slug === 'developer-utilities')?.published ?? 0} / 29
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'developer-utilities')?.published ?? 0} / 54
                     </div>
                     <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
-                      29 mega developer tools · 0 bytes uploaded
+                      54 mega developer tools · 0 bytes uploaded
                     </span>
                   </div>
 <div className="tv-recess p-4 space-y-1">
@@ -1226,10 +1226,10 @@ export default function AdminApp() {
                       Generators
                     </span>
                     <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
-                      {progressSummary.categoriesProgress.find((c) => c.slug === 'generators')?.published ?? 0} / 23
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'generators')?.published ?? 0} / 48
                     </div>
                     <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
-                      23 mega generators · crypto-random
+                      48 mega generators · crypto-random
                     </span>
                   </div>
 <div className="tv-recess p-4 space-y-1">

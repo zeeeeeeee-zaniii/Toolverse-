@@ -5,6 +5,7 @@ import {
   GENERATORS_CATEGORY,
   type TextToolSpec,
 } from '../text-utilities/template.ts';
+import { specsBatch2 } from './batch2.ts';
 
 // Step 63 mega expansion — 23 Generators from the verified CSV
 // (TV-T-7953–7956, 7958–7960, 7990–7994, 7997, 7999–8001, 8004–8005,
@@ -542,7 +543,7 @@ const specs: TextToolSpec[] = [
   },
 ];
 
-export const tools = specs.map((spec) =>
+export const tools = [...specs, ...specsBatch2].map((spec) =>
   createTextTool(spec, {
     slug: 'generators',
     categoryId: 'cat-generators',
