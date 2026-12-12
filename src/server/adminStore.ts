@@ -651,6 +651,21 @@ const categories: AdminCategory[] = [
     descriptionEn: '25 everyday calculators: age, date difference, business days, grade/GPA/final grade, attendance, reading/typing speed, paint, tiles, flooring, fuel cost, electricity bill estimate, data usage, BMI, BMR, TDEE, macros, water intake, heart-rate zones, sleep cycles, pregnancy due date, Pythagorean theorem, concrete volume. Health results are estimates with disclaimers.',
     sortOrder: 71,
     isActive: true,
+  }, {
+    id: 'cat-geometry-calculators', slug: 'geometry-calculators',
+    nameEn: 'Geometry Calculators', nameUr: 'جیومیٹری کیلکولیٹر (Geometry Calculators)',
+    descriptionEn: '25 geometry calculators: circle/triangle/trapezoid/ellipse/sector/annulus/pentagon/hexagon/octagon area, cube/cuboid/cylinder/sphere/cone/pyramid/torus/hemisphere/capsule/frustum volume, distance, midpoint, slope, arc, chord, regular polygon. Browser-only.',
+    sortOrder: 72, isActive: true,
+  }, {
+    id: 'cat-statistics-calculators', slug: 'statistics-calculators',
+    nameEn: 'Statistics Calculators', nameUr: 'شماریات کیلکولیٹر (Statistics Calculators)',
+    descriptionEn: '25 statistics calculators: mean, median, mode, range, variance, population/sample standard deviation, quartiles, IQR, z-score, percentile, correlation, linear regression, combinations, permutations, binomial/normal/Poisson, confidence interval, sample size, standard error, geometric/harmonic/weighted mean, five-number summary. Browser-only.',
+    sortOrder: 73, isActive: true,
+  }, {
+    id: 'cat-physics-calculators', slug: 'physics-calculators',
+    nameEn: 'Physics Calculators', nameUr: 'طبیعیات کیلکولیٹر (Physics Calculators)',
+    descriptionEn: '25 physics calculators: velocity, acceleration, force, kinetic/potential energy, momentum, work, power, pressure, density, Ohm law, capacitance, gravity, escape velocity, centripetal force, projectile, free fall, friction, pendulum, Doppler, ideal gas, buoyancy, photon energy, Snell law, lens equation. SI units, constants pinned.',
+    sortOrder: 74, isActive: true,
   },
 ];
 
@@ -721,7 +736,10 @@ function isEngineCategoryId(categoryId: string): boolean {
     categoryId === 'cat-generators' ||
     categoryId === 'cat-design-utilities' ||
     categoryId === 'cat-finance-calculators' ||
-    categoryId === 'cat-everyday-calculators'
+    categoryId === 'cat-everyday-calculators' ||
+    categoryId === 'cat-geometry-calculators' ||
+    categoryId === 'cat-statistics-calculators' ||
+    categoryId === 'cat-physics-calculators'
   );
 }
 
@@ -2701,6 +2719,12 @@ export async function registerEngineToolsIntoStore(): Promise<number> {
                                                                                       ? 'Finance Calculators'
                                                                                     : def.categorySlug === 'everyday-calculators'
                                                                                       ? 'Everyday & Health Calculators'
+                                                                                    : def.categorySlug === 'geometry-calculators'
+                                                                                      ? 'Geometry Calculators'
+                                                                                    : def.categorySlug === 'statistics-calculators'
+                                                                                      ? 'Statistics Calculators'
+                                                                                    : def.categorySlug === 'physics-calculators'
+                                                                                      ? 'Physics Calculators'
                                                                               : 'Length Pairs',
       status: 'published',
       processingMode: 'browser',
@@ -2716,7 +2740,7 @@ export async function registerEngineToolsIntoStore(): Promise<number> {
               ? 'Amount, source & target currencies + live or manual rate'
               : def.categorySlug === 'data-format'
                 ? 'Pasted text or local file (.json, .csv, .tsv, .xml, .yaml, .toml, .sql, .html, .md, .txt)'
-                : def.categorySlug === 'text-utilities' || def.categorySlug === 'developer-utilities' || def.categorySlug === 'generators' || def.categorySlug === 'design-utilities' || def.categorySlug === 'finance-calculators' || def.categorySlug === 'everyday-calculators'
+                : def.categorySlug === 'text-utilities' || def.categorySlug === 'developer-utilities' || def.categorySlug === 'generators' || def.categorySlug === 'design-utilities' || def.categorySlug === 'finance-calculators' || def.categorySlug === 'everyday-calculators' || def.categorySlug === 'geometry-calculators' || def.categorySlug === 'statistics-calculators' || def.categorySlug === 'physics-calculators'
                   ? 'Pasted text or options (processed in browser, 0 bytes uploaded)'
                   : def.categorySlug === 'calculator-math'
                     ? 'Numeric or text values for the exact formula'
@@ -2850,6 +2874,9 @@ export function getAdminProgressSummary(): AdminProgressSummary {
     'cat-design-utilities': 25,
     'cat-finance-calculators': 25,
     'cat-everyday-calculators': 25,
+    'cat-geometry-calculators': 25,
+    'cat-statistics-calculators': 25,
+    'cat-physics-calculators': 25,
   };
 
   const categoriesProgress: CategoryProgressItem[] = getCategories().map((cat) => {

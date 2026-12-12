@@ -86,6 +86,30 @@ export const EVERYDAY_CALCULATORS_CATEGORY = {
   bn: 'প্রতিদিনের ও স্বাস্থ্য ক্যালকুলেটর (Everyday & Health Calculators)',
 };
 
+export const GEOMETRY_CALCULATORS_CATEGORY = {
+  en: 'Geometry Calculators',
+  ur: 'جیومیٹری کیلکولیٹر (Geometry Calculators)',
+  hi: 'ज्यामिति कैलकुलेटर (Geometry Calculators)',
+  ar: 'حاسبات الهندسة',
+  bn: 'জ্যামিতি ক্যালকুলেটর (Geometry Calculators)',
+};
+
+export const STATISTICS_CALCULATORS_CATEGORY = {
+  en: 'Statistics Calculators',
+  ur: 'شماریات کیلکولیٹر (Statistics Calculators)',
+  hi: 'सांख्यिकी कैलकुलेटर (Statistics Calculators)',
+  ar: 'حاسبات الإحصاء',
+  bn: 'পরিসংখ্যান ক্যালকুলেটর (Statistics Calculators)',
+};
+
+export const PHYSICS_CALCULATORS_CATEGORY = {
+  en: 'Physics Calculators',
+  ur: 'طبیعیات کیلکولیٹر (Physics Calculators)',
+  hi: 'भौतिकी कैलकुलेटर (Physics Calculators)',
+  ar: 'حاسبات الفيزياء',
+  bn: 'পদার্থবিজ্ঞান ক্যালকুলেটর (Physics Calculators)',
+};
+
 export function createTextTool(
   spec: TextToolSpec,
   category: MegaCategory = {

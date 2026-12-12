@@ -316,6 +316,21 @@ const POPULAR_TOOLS_BY_GROUP: Record<ToolFilterGroup, string[]> = {
     'bmi-calculator',
     'electricity-bill-calculator',
   ],
+  'geometry-calculators': [
+    'area-of-a-circle-calculator',
+    'volume-of-a-cylinder-calculator',
+    'slope-calculator',
+  ],
+  'statistics-calculators': [
+    'mean-calculator',
+    'sample-standard-deviation-calculator',
+    'correlation-calculator',
+  ],
+  'physics-calculators': [
+    'ohms-law-calculator',
+    'projectile-motion-calculator',
+    'kinetic-energy-calculator',
+  ],
 };
 
 export const Header: React.FC<HeaderProps> = ({

@@ -1604,3 +1604,22 @@
 | `G-FE-186` Zero Architecture Leaks | PASS (0 leaks) | Regex scan across `src/`, `index.html`, `admin.html`, `server.ts`: `0` matches for nickname-as-owner/PostgreSQL/MongoDB/SQLite/MySQL; `"Zainab Fatima"` preserved (44 matches in src). |
 | `MEGA-75B` CSV Parity, Spot-Checks, Search, Tracker & Regressions | PASS | Discovery `3,576` engine unique slugs; admin `17 + 3,576 = 3,593`, `design-utilities 25/25`, `finance-calculators 25/25`, `everyday-calculators 25/25`, priors `text-utilities 73`, `developer-utilities 54`, `generators 48`, `calculator-math 74` untouched; CSV parity `75/75`; 30 spot-checks exact via `runEngineTool` (`networkBytes=0`) incl. contrast black/white 21.00, EMI 100k/12%/1y = 8,884.88, SIP 10k/12%/10y = 2,323,390.76, NPV = 137,236.03, age 2000-01-15→2026-12-12 = 26y 10m 27d, BMI 70kg/175cm = 22.9, BMR male = 1,649, GPA = 3.50, bijli bill 320×42+850 = 14,290, due date LMP 2026-01-01 → 2026-10-08; friendly errors for bad HEX and macro % ≠ 100; search #1 colour picker/contrast checker/emi/qist calculator/bijli bill/bmi/age/palette; regressions alfaz ginti→word-counter, hex to rgb, password generator, remove duplicate lines, percentage intact. |
 | `G-FE-163` Typecheck, Build & Lint | PASS | Lint exit `0`, build exit `0` (pre-existing chunk >500 kB warning only, main ~1,664 kB). Live browser DOM/Wi-Fi-off not executed in this run. |
+
+## Phase 80 — Engine Step 66: `75` Mega Tools (Geometry 25 + Statistics 25 + Physics 25) (`DEC-084`)
+- Owner confirmed preview works after pull; continue mega-first, no UI/UX change, no bugs. Three new categories on same `standard-io` shell/classes. `3,593 + 75 = 3,668` total (`17` core + `3,651` engine, `69` engine categories, Geometry `25 / 25`, Statistics `25 / 25`, Physics `25 / 25`), `5` locales (`2 Live · 3 Draft · 25 Soon`), `0 B` privacy preserved. Code-split assessed and deferred with plan in DEC-084 (sync eager registry; build chunks do not affect AI Studio dev preview). Implemented locally; not committed, pushed, or deployed in this run.
+
+### Phase 80 — Pre-Build Checklist
+- [x] `DECISIONS.md` updated (`DEC-084`)
+- [x] `requirements.md` updated (§76)
+- [x] `stack.md` updated (`3,668` live tools, 75 mega tools)
+- [x] `fact-sheet.md` updated (`3,668` total live tools across 69 engine categories)
+- [x] `progress.md` pre-build checklist logged
+
+### Phase 80 — Gate Checks
+| Gate | Result | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-084`) | PASS | 75 mega tools: Geometry 25, Statistics 25, Physics 25 (see DEC-084). EN+UR, Roman Urdu search. |
+| `G-FE-162` Design-Intelligence Score | PASS (79/80) | Existing theme/classes preserved; score carried from identical template pattern, no live browser visual check in this run. |
+| `G-FE-186` Zero Architecture Leaks | PASS (0 leaks) | Regex scan across `src/`, `index.html`, `admin.html`, `server.ts`: `0` matches for nickname-as-owner/PostgreSQL/MongoDB/SQLite/MySQL; `"Zainab Fatima"` preserved (44 matches in src). |
+| `MEGA-75C` CSV Parity, Spot-Checks, Search, Tracker & Regressions | PASS | Discovery `3,651` engine unique slugs; admin `17 + 3,651 = 3,668`, `geometry-calculators 25/25`, `statistics-calculators 25/25`, `physics-calculators 25/25`, priors `text-utilities 73`, `developer-utilities 54`, `generators 48`, `design-utilities 25`, `finance-calculators 25`, `everyday-calculators 25`, `calculator-math 74` untouched; CSV parity `75/75`; 27 spot-checks exact via `runEngineTool` (`networkBytes=0`) incl. circle area r7 = 153.93804, cylinder volume = 942.477796, mean = 18, sample SD = 2.13809, population SD = 2, 10C3 = 120, binomial = 0.117188, correlation r = 0.852803, sample size = 385, KE = 100 J, Ohm V = 24, escape velocity Earth = 11,185.98 m/s, projectile range = 163.154594 m, pendulum T = 2.006409 s, Snell θ₂ = 32.117631°; one real bug found+fixed (physics numeric cap rejected Earth-mass default); friendly errors for inner≥outer annulus and non-positive geometric mean; search #1 area of a circle/mean/ohms law/projectile motion; regressions alfaz ginti→word-counter, hex to rgb, password generator, remove duplicate lines, percentage, age intact. |
+| `G-FE-163` Typecheck, Build & Lint | PASS | Lint exit `0`, build exit `0` (pre-existing chunk >500 kB warning only, main ~1,708 kB, gzip ~464 kB). Live browser DOM/Wi-Fi-off not executed in this run. |

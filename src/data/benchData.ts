@@ -83,7 +83,10 @@ export type ToolFilterGroup =
   | 'generators'
   | 'design-utilities'
   | 'finance-calculators'
-  | 'everyday-calculators';
+  | 'everyday-calculators'
+  | 'geometry-calculators'
+  | 'statistics-calculators'
+  | 'physics-calculators';
 export type CorePageView =
   | 'home'
   | 'word-counter'
@@ -901,6 +904,36 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
       ar: '25 حاسبة يومية: العمر والمعدل والحضور والدهان والبلاط والوقود وفاتورة الكهرباء ومؤشر كتلة الجسم والنوم',
       bn: '25টি প্রতিদিনের ক্যালকুলেটর: বয়স, GPA, উপস্থিতি, পেইন্ট, টাইল, জ্বালানি, বিদ্যুৎ বিল, BMI ও ঘুম',
     },
+  }, {
+    id: 'geometry-calculators',
+    label: { en: 'Geometry Calculators', ur: 'جیومیٹری کیلکولیٹر (Geometry Calculators)', hi: 'ज्यामिति कैलकुलेटर (Geometry Calculators)', ar: 'حاسبات الهندسة', bn: 'জ্যামিতি ক্যালকুলেটর (Geometry Calculators)' },
+    shortDesc: {
+      en: '25 geometry calculators: area, volume, distance, midpoint, slope, arc, chord and regular polygons',
+      ur: '25 جیومیٹری کیلکولیٹر: رقبہ، حجم، فاصلہ اور ڈھلوان',
+      hi: '25 ज्यामिति कैलकुलेटर: क्षेत्रफल, आयतन, दूरी, ढलान',
+      ar: '25 حاسبة هندسة: المساحة والحجم والمسافة والميل',
+      bn: '25টি জ্যামিতি ক্যালকুলেটর: ক্ষেত্রফল, আয়তন, দূরত্ব, ঢাল',
+    },
+  }, {
+    id: 'statistics-calculators',
+    label: { en: 'Statistics Calculators', ur: 'شماریات کیلکولیٹر (Statistics Calculators)', hi: 'सांख्यिकी कैलकुलेटर (Statistics Calculators)', ar: 'حاسبات الإحصاء', bn: 'পরিসংখ্যান ক্যালকুলেটর (Statistics Calculators)' },
+    shortDesc: {
+      en: '25 statistics calculators: mean, median, variance, standard deviation, quartiles, correlation, regression, probability distributions',
+      ur: '25 شماریات کیلکولیٹر: اوسط، وسطانیہ، انحراف اور احتمال',
+      hi: '25 सांख्यिकी कैलकुलेटर: माध्य, माध्यिका, विचलन, संभावना',
+      ar: '25 حاسبة إحصاء: المتوسط والوسيط والانحراف والاحتمال',
+      bn: '25টি পরিসংখ্যান ক্যালকুলেটর: গড়, মধ্যমা, বিচ্যুতি, সম্ভাবনা',
+    },
+  }, {
+    id: 'physics-calculators',
+    label: { en: 'Physics Calculators', ur: 'طبیعیات کیلکولیٹر (Physics Calculators)', hi: 'भौतिकी कैलकुलेटर (Physics Calculators)', ar: 'حاسبات الفيزياء', bn: 'পদার্থবিজ্ঞান ক্যালকুলেটর (Physics Calculators)' },
+    shortDesc: {
+      en: '25 physics calculators: velocity, force, energy, momentum, gravity, projectile, pendulum, Doppler, ideal gas, photon, lens',
+      ur: '25 طبیعیات کیلکولیٹر: رفتار، قوت، توانائی اور کشش ثقل',
+      hi: '25 भौतिकी कैलकुलेटर: वेग, बल, ऊर्जा, गुरुत्व',
+      ar: '25 حاسبة فيزياء: السرعة والقوة والطاقة والجاذبية',
+      bn: '25টি পদার্থবিজ্ঞান ক্যালকুলেটর: বেগ, বল, শক্তি, অভিকর্ষ',
+    },
   },
 ];
 
@@ -1628,6 +1661,9 @@ export function getToolFilterGroup(
   if (catSlug === 'design-utilities') return 'design-utilities';
   if (catSlug === 'finance-calculators') return 'finance-calculators';
   if (catSlug === 'everyday-calculators') return 'everyday-calculators';
+  if (catSlug === 'geometry-calculators') return 'geometry-calculators';
+  if (catSlug === 'statistics-calculators') return 'statistics-calculators';
+  if (catSlug === 'physics-calculators') return 'physics-calculators';
   if (catSlug === 'pressure') return 'pressure';
   if (catSlug === 'mass-weight') return 'mass-weight';
   if (catSlug === 'energy') return 'energy';
