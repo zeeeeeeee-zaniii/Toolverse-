@@ -95,7 +95,7 @@ function parseLocaleRouteFromLocation(): { lang: Lang; view: PageView; needsNorm
     if (homeLang) return { lang: homeLang, view: 'home', needsNormalize: !pathname.endsWith('/') };
 
     // Match locale-prefixed engine routes: /<locale>/<category>/<tool-slug>/
-    const engineMatch = /^\/(en|ur|hi|ar|bn|es|fr|pt|id|ru)\/([a-z0-9-]+)\/([a-z0-9-]+)$/.exec(clean);
+    const engineMatch = /^\/(en|ur|hi|ar|bn|es|fr|pt|id|ru|de|ja|vi|tr|ko)\/([a-z0-9-]+)\/([a-z0-9-]+)$/.exec(clean);
     if (engineMatch) {
       const matchedTool = getEngineToolByRoute(engineMatch[2], engineMatch[3]);
       if (matchedTool) {

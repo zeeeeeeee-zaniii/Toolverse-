@@ -931,3 +931,12 @@
 - **Samples exact:** es 6 words/47 chars/42 no-space/1 sentence/48 bytes; fr 7/52/46/1/52; pt 6/48/43/1/50; id 6/38/33/1/38; ru 6/54/49/1/101.
 - **Lightweight:** No new dependency/font; draft UI copy is overrides over English base. Main chunk ~2,018 kB (gzip ~568 kB), up ~32 kB from ~1,986 kB; pre-existing >500 kB warning only. Code-split plan DEC-084 remains.
 - **Scale:** Tracker unchanged `4,043` (`17` core + `4,026` engine); locales `10` (`2 Live · 8 Draft · 20 Soon`). Owner "Zainab Fatima". Architecture leak score `0`. Gate 79/80 carried from identical template pattern, no live browser visual check.
+
+## DEC-092 — Step 74: Five Draft Languages DE/JA/VI/TR/KO (2026-12-12)
+- **Approved by Owner / Admin:** Zainab Fatima
+- **Direction:** Plan ke according rukna nahi; tools + languages add karo; no fake/demo, sab working, lightweight for SEO; no UI/UX design change.
+- **Locales:** German (`de`), Japanese (`ja`), Vietnamese (`vi`), Turkish (`tr`), Korean (`ko`) added as labelled Draft LTR locales following HI/AR/BN/ES/FR/PT/ID/RU pattern: selectable in language menu, draft banner "Machine-translated — report an error", `noindex, nofollow`, not in hreflang/sitemap, homepage + Word Counter translated, other tools honestly show not-yet-translated notice with English fallback. Menu/footer counts `2 Live · 13 Draft · 15 Soon` (30 total). Routes `/de/`, `/ja/`, `/vi/`, `/tr/`, `/ko/` + `/<lang>/word-counter/` and engine routes parse via SUPPORTED_LANGS/DRAFT_LANGS. Latin/Japanese/Korean use existing system sans font fallback — no new font/dependency (lightweight).
+- **Search:** Local word-counter keywords added (wörter zählen, 文字数カウント, đếm từ, kelime sayacı, 단어 수 세기); each ranks Word Counter #1; alfaz ginti regression intact.
+- **Samples exact:** de 5 words/46 chars/42 no-space/1 sentence/46 bytes; ja 2/17/17/1/51; vi 9/42/34/1/53; tr 7/44/38/1/50; ko 5/20/16/1/48.
+- **Lightweight:** No new dependency/font; draft UI copy is overrides over English base. Main chunk ~2,050 kB (gzip ~580 kB), up ~32 kB from ~2,018 kB; pre-existing >500 kB warning only. Code-split plan DEC-084 remains.
+- **Scale:** Tracker unchanged `4,043` (`17` core + `4,026` engine); locales `15` (`2 Live · 13 Draft · 15 Soon`). Owner "Zainab Fatima". Architecture leak score `0`. Gate 79/80 carried from identical template pattern, no live browser visual check.

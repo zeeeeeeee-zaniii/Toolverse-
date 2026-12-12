@@ -60,6 +60,11 @@ const DEFAULT_PREVIEW: Record<Lang, string> = {
   pt: 'Contagem instantânea no navegador, sem envios.',
   id: 'Hitung instan di browser, tanpa unggahan.',
   ru: 'Мгновенный подсчёт в браузере, без загрузки.',
+  de: 'Sofortiges Zählen in deinem Browser, ohne Upload.',
+  ja: 'ブラウザで即座にカウント、アップロードなし。',
+  vi: 'Đếm ngay trong trình duyệt, không tải lên.',
+  tr: 'Tarayıcında anında sayım, yükleme yok.',
+  ko: '브라우저에서 즉시 세기, 업로드 없음.',
 };
 
 // Mega tools first (owner direction 2026-12-12): featured showcase leads with

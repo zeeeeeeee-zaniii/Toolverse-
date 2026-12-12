@@ -1720,3 +1720,14 @@
 | `LANG-5` Samples, Search, Menu & Regressions | PASS | Menu counts live:2 draft:8 soon:20 total 30. Samples exact es 6/47/42/1/48, fr 7/52/46/1/52, pt 6/48/43/1/50, id 6/38/33/1/38, ru 6/54/49/1/101 (words/chars/no-space/sentences/bytes). Search #1 contador de palabras/compteur de mots/contar palavras/penghitung kata/счётчик слов → word-counter; alfaz ginti regression intact. |
 | `G-FE-186` Zero Architecture Leaks | PASS (0 leaks) | Scan changed files: 0 nickname-as-owner/PostgreSQL/MongoDB/SQLite/MySQL; "Zainab Fatima" preserved. |
 | `G-FE-163` Typecheck, Build & Lint | PASS | Lint exit 0, build exit 0 (main ~2,018 kB, gzip ~568 kB; no new dependency/font; pre-existing >500 kB warning only). Live browser DOM/Wi-Fi-off not executed. |
+
+## Phase 88 — Step 74: Five Draft Languages DE/JA/VI/TR/KO (`DEC-092`)
+- German/Japanese/Vietnamese/Turkish/Korean Draft LTR locales (homepage + Word Counter, draft banner, noindex, selectable menu), counts `2 Live · 13 Draft · 15 Soon`, tracker unchanged `4,043`, no new dependency/font (lightweight), design unchanged. Implemented locally; not committed, pushed, or deployed in this run.
+
+### Phase 88 — Gate Checks
+| Gate | Result | Evidence |
+|---|---|---|
+| `G-FE-161` Decision Record (`DEC-092`) | PASS | Five draft languages (see DEC-092). |
+| `LANG-5` Samples, Search, Menu & Regressions | PASS | Menu counts live:2 draft:13 soon:15 total 30. Samples exact de 5/46/42/1/46, ja 2/17/17/1/51, vi 9/42/34/1/53, tr 7/44/38/1/50, ko 5/20/16/1/48 (words/chars/no-space/sentences/bytes). Search #1 wörter zählen/文字数カウント/đếm từ/kelime sayacı/단어 수 세기 → word-counter; alfaz ginti regression intact. |
+| `G-FE-186` Zero Architecture Leaks | PASS (0 leaks) | Scan changed files: 0 nickname-as-owner/PostgreSQL/MongoDB/SQLite/MySQL; "Zainab Fatima" preserved. |
+| `G-FE-163` Typecheck, Build & Lint | PASS | Lint exit 0, build exit 0 (main ~2,050 kB, gzip ~580 kB; no new dependency/font; pre-existing >500 kB warning only). Live browser DOM/Wi-Fi-off not executed. |

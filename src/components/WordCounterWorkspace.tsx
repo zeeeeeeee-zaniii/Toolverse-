@@ -67,7 +67,7 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
   const fmt = useMemo(
     () =>
       new Intl.NumberFormat(
-        ({ ur: 'ur-PK', hi: 'hi-IN', ar: 'ar', bn: 'bn-BD', es: 'es', fr: 'fr', pt: 'pt', id: 'id', ru: 'ru', en: 'en-US' } as Record<Lang, string>)[lang],
+        ({ ur: 'ur-PK', hi: 'hi-IN', ar: 'ar', bn: 'bn-BD', es: 'es', fr: 'fr', pt: 'pt', id: 'id', ru: 'ru', de: 'de', ja: 'ja', vi: 'vi', tr: 'tr', ko: 'ko', en: 'en-US' } as Record<Lang, string>)[lang],
       ),
     [lang],
   );

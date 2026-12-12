@@ -88,3 +88,4 @@
 - **Engine Step 71 (`75` Developer + File Tools):** developer batch3 + new `file-utilities` category, `generic-file` layout on existing shell (`3,968` total live tools).
 - **Engine Step 72 (`75` Creator/SEO/Everyday Tools):** three new categories on existing mega template/standard-io shell, pure functions + Web Crypto, no new dependency (`4,043` total live tools).
 - **Step 73 (`5` Draft Languages):** ES/FR/PT/ID/RU draft locales on existing shell, system sans font, no new dependency (`4,043` total live tools, `10` locales).
+- **Step 74 (`5` Draft Languages):** DE/JA/VI/TR/KO draft locales on existing shell, system sans font fallback, no new dependency (`4,043` total live tools, `15` locales).
