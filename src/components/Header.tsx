@@ -205,7 +205,16 @@ const POPULAR_TOOLS_BY_GROUP: Record<ToolFilterGroup, string[]> = {
   ],  'unit-conversion-electric-field': [
     'volts-per-meter-to-kilovolts-per-meter-converter',
     'volts-per-meter-to-newtons-per-coulomb-converter',
-    'kilovolts-per-meter-to-volts-per-meter-converter',
+    'kilovolts-per-meter-to-volts-per-meter-converter',  ],  'unit-conversion-wave-number': [
+    'per-meter-to-per-centimeter-converter',
+    'per-meter-to-kayser-converter',
+    'per-centimeter-to-per-meter-converter',  ],  'unit-conversion-thermal-conductivity': [
+    'watts-per-meter-kelvin-to-btu-per-hour-foot-fahrenheit-converter',
+    'watts-per-meter-kelvin-to-kcal-per-hour-meter-celsius-converter',
+    'btu-per-hour-foot-fahrenheit-to-watts-per-meter-kelvin-converter',  ],  'unit-conversion-surface-tension': [
+    'newtons-per-meter-to-dynes-per-centimeter-converter',
+    'newtons-per-meter-to-pound-per-foot-converter',
+    'dynes-per-centimeter-to-newtons-per-meter-converter',
   ],
 };
 

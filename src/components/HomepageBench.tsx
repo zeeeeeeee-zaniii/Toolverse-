@@ -284,6 +284,9 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
       'unit-conversion-electric-resistance': [],
       'unit-conversion-inductance': [],
       'unit-conversion-electric-field': [],
+      'unit-conversion-wave-number': [],
+      'unit-conversion-thermal-conductivity': [],
+      'unit-conversion-surface-tension': [],
     };
     for (const item of liveTools) {
       grouped[getToolFilterGroup(item)].push(item);

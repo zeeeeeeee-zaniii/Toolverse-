@@ -642,7 +642,20 @@ const UNIT_SHORT_CODES: Record<string, string> = {
   'kilovolts-per-meter': 'kV/m',
   'millivolts-per-meter': 'mV/m',
   'newtons-per-coulomb': 'N/C',
-  'statvolt-per-cm': 'statV/cm',
+  'statvolt-per-cm': 'statV/cm',  // Wave Number
+  'per-meter': 'm⁻¹',
+  'per-centimeter': 'cm⁻¹',
+  'per-millimeter': 'mm⁻¹',
+  'per-inch': 'in⁻¹',
+  'kayser': 'K',  // Thermal Conductivity
+  'watts-per-meter-kelvin': 'W/(m·K)',
+  'btu-per-hour-foot-fahrenheit': 'BTU/(h·ft·°F)',
+  'cal-per-second-cm-celsius': 'cal/(s·cm·°C)',
+  'kcal-per-hour-meter-celsius': 'kcal/(h·m·°C)',  // Surface Tension
+  'newtons-per-meter': 'N/m',
+  'dynes-per-centimeter': 'dyn/cm',
+  'pound-per-foot': 'lbf/ft',
+  'erg-per-sq-cm': 'erg/cm²',
 };
 
 const FORCE_BADGE_UNITS = new Set([
@@ -668,7 +681,7 @@ const TEMPERATURE_BADGE_UNITS = new Set([
 ]);
 
 const UNIT_FAMILY_META: Record<
-  'length' | 'volume' | 'data-transfer' | 'colour' | 'angle' | 'time' | 'time-zone' | 'currency' | 'unit-conversion-paper-size' | 'electric-current' | 'data-format' | 'unit-conversion-frequency' | 'unit-conversion-temperature' | 'unit-conversion-force' | 'unit-conversion-density' | 'unit-conversion-flow-rate' | 'unit-conversion-screen-size' | 'unit-conversion-acceleration' | 'unit-conversion-capacitance' | 'unit-conversion-dynamic-viscosity' | 'unit-conversion-electric-charge' | 'unit-conversion-magnetic-flux' | 'unit-conversion-mass-flow-rate' | 'unit-conversion-electric-voltage' | 'unit-conversion-molar-amount' | 'unit-conversion-radiation-dose' | 'unit-conversion-typography' | 'unit-conversion-fuel-economy' | 'unit-conversion-conductance' | 'unit-conversion-electric-resistance' | 'unit-conversion-inductance' | 'unit-conversion-electric-field' | 'pressure' | 'mass-weight' | 'energy' | 'data-storage' | 'speed' | 'power' | 'area' | 'torque' | 'unit-conversion-torque' | 'luminance',
+  'length' | 'volume' | 'data-transfer' | 'colour' | 'angle' | 'time' | 'time-zone' | 'currency' | 'unit-conversion-paper-size' | 'electric-current' | 'data-format' | 'unit-conversion-frequency' | 'unit-conversion-temperature' | 'unit-conversion-force' | 'unit-conversion-density' | 'unit-conversion-flow-rate' | 'unit-conversion-screen-size' | 'unit-conversion-acceleration' | 'unit-conversion-capacitance' | 'unit-conversion-dynamic-viscosity' | 'unit-conversion-electric-charge' | 'unit-conversion-magnetic-flux' | 'unit-conversion-mass-flow-rate' | 'unit-conversion-electric-voltage' | 'unit-conversion-molar-amount' | 'unit-conversion-radiation-dose' | 'unit-conversion-typography' | 'unit-conversion-fuel-economy' | 'unit-conversion-conductance' | 'unit-conversion-electric-resistance' | 'unit-conversion-inductance' | 'unit-conversion-electric-field' | 'unit-conversion-wave-number' | 'unit-conversion-thermal-conductivity' | 'unit-conversion-surface-tension' | 'pressure' | 'mass-weight' | 'energy' | 'data-storage' | 'speed' | 'power' | 'area' | 'torque' | 'unit-conversion-torque' | 'luminance',
   { Icon: IconComponent; palettes: PastelPalette[] }
 > = {
   length: {
@@ -834,6 +847,15 @@ const UNIT_FAMILY_META: Record<
   },  'unit-conversion-electric-field': {
     Icon: Zap,
     palettes: [PASTEL_TONES.amber, PASTEL_TONES.ochre, PASTEL_TONES.coral],
+  },  'unit-conversion-wave-number': {
+    Icon: Waves,
+    palettes: [PASTEL_TONES.sky, PASTEL_TONES.aqua, PASTEL_TONES.cobalt],
+  },  'unit-conversion-thermal-conductivity': {
+    Icon: Thermometer,
+    palettes: [PASTEL_TONES.coral, PASTEL_TONES.amber, PASTEL_TONES.rose],
+  },  'unit-conversion-surface-tension': {
+    Icon: Droplets,
+    palettes: [PASTEL_TONES.aqua, PASTEL_TONES.sky, PASTEL_TONES.teal],
   },
 };
 
@@ -871,6 +893,9 @@ const FAMILY_GROUPS: Array<[keyof typeof UNIT_FAMILY_META, string[]]> = [
   ['unit-conversion-electric-resistance', ['ohm', 'kiloohm', 'megaohm', 'milliohm', 'abohm']],
   ['unit-conversion-inductance', ['henry', 'millihenry', 'microhenry', 'nanohenry', 'abhenry']],
   ['unit-conversion-electric-field', ['volts-per-meter', 'kilovolts-per-meter', 'millivolts-per-meter', 'newtons-per-coulomb', 'statvolt-per-cm']],
+  ['unit-conversion-wave-number', ['per-meter', 'per-centimeter', 'per-millimeter', 'per-inch', 'kayser']],
+  ['unit-conversion-thermal-conductivity', ['watts-per-meter-kelvin', 'btu-per-hour-foot-fahrenheit', 'cal-per-second-cm-celsius', 'kcal-per-hour-meter-celsius']],
+  ['unit-conversion-surface-tension', ['newtons-per-meter', 'dynes-per-centimeter', 'pound-per-foot', 'erg-per-sq-cm']],
   ['length', ['millimeter', 'millimetre', 'centimeter', 'centimetre', 'meter', 'metre', 'kilometer', 'kilometre', 'inch', 'foot', 'yard', 'mile', 'nautical-mile', 'micrometer', 'micrometre', 'nanometer', 'nanometre', 'light-year']],
   ['volume', ['milliliter', 'liter', 'cubic-centimeter', 'cubic-meter', 'cubic-inch', 'cubic-foot', 'us-gallon', 'uk-gallon', 'us-fluid-ounce', 'cup', 'pint', 'quart', 'tablespoon', 'teaspoon']],
   ['data-transfer', ['bit-per-second', 'kbit-per-second', 'mbit-per-second', 'gbit-per-second', 'tbit-per-second', 'pbit-per-second', 'byte-per-second', 'kb-per-second', 'mb-per-second', 'gb-per-second', 'tb-per-second', 'pb-per-second', 'kibibit-per-second', 'mebibit-per-second']],
@@ -1055,6 +1080,9 @@ const CATEGORY_VISUAL_MAP: Record<ToolFilterGroup, { tone: PastelPalette; Icon: 
   'unit-conversion-electric-resistance': { tone: PASTEL_TONES.coral, Icon: Cable },
   'unit-conversion-inductance': { tone: PASTEL_TONES.indigo, Icon: CircuitBoard },
   'unit-conversion-electric-field': { tone: PASTEL_TONES.amber, Icon: Zap },
+  'unit-conversion-wave-number': { tone: PASTEL_TONES.sky, Icon: Waves },
+  'unit-conversion-thermal-conductivity': { tone: PASTEL_TONES.coral, Icon: Thermometer },
+  'unit-conversion-surface-tension': { tone: PASTEL_TONES.aqua, Icon: Droplets },
 };
 
 export const CategoryDefiningVisual: React.FC<{ categoryId: ToolFilterGroup }> = ({ categoryId }) => {
@@ -1553,7 +1581,31 @@ export const CATEGORY_CARD_THEMES: Record<ToolFilterGroup, CategoryCardTheme> = 
     cardBorder: 'rgba(180, 83, 9, 0.22)',
     cardHoverBorder: '#B45309',
     cardHoverShadow: '0 8px 24px -4px rgba(180, 83, 9, 0.18)',
-    accentBand: '#B45309',
+    accentBand: '#B45309',  },  'unit-conversion-wave-number': {
+    primary: '#0369A1',
+    badgeBg: '#E0F2FE',
+    badgeInk: '#075985',
+    badgeBorder: 'rgba(3, 105, 161, 0.28)',
+    cardBorder: 'rgba(3, 105, 161, 0.22)',
+    cardHoverBorder: '#0369A1',
+    cardHoverShadow: '0 8px 24px -4px rgba(3, 105, 161, 0.18)',
+    accentBand: '#0369A1',  },  'unit-conversion-thermal-conductivity': {
+    primary: '#C2410C',
+    badgeBg: '#FFEDD5',
+    badgeInk: '#9A3412',
+    badgeBorder: 'rgba(194, 65, 12, 0.28)',
+    cardBorder: 'rgba(194, 65, 12, 0.22)',
+    cardHoverBorder: '#C2410C',
+    cardHoverShadow: '0 8px 24px -4px rgba(194, 65, 12, 0.18)',
+    accentBand: '#C2410C',  },  'unit-conversion-surface-tension': {
+    primary: '#0E7490',
+    badgeBg: '#CFFAFE',
+    badgeInk: '#155E75',
+    badgeBorder: 'rgba(14, 116, 144, 0.28)',
+    cardBorder: 'rgba(14, 116, 144, 0.22)',
+    cardHoverBorder: '#0E7490',
+    cardHoverShadow: '0 8px 24px -4px rgba(14, 116, 144, 0.18)',
+    accentBand: '#0E7490',
   },
 };
 

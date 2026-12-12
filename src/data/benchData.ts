@@ -59,7 +59,10 @@ export type ToolFilterGroup =
   | 'unit-conversion-conductance'
   | 'unit-conversion-electric-resistance'
   | 'unit-conversion-inductance'
-  | 'unit-conversion-electric-field';
+  | 'unit-conversion-electric-field'
+  | 'unit-conversion-wave-number'
+  | 'unit-conversion-thermal-conductivity'
+  | 'unit-conversion-surface-tension';
 export type CorePageView =
   | 'home'
   | 'word-counter'
@@ -638,6 +641,36 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
       ar: 'جميع محولات المجال الكهربائي الـ 20 عبر V/m وkV/m وmV/m وN/C وstatV/cm',
       bn: 'V/m, kV/m, mV/m, N/C ও statV/cm-এর সব ২০টি বৈদ্যুতিক ক্ষেত্র রূপান্তরকারী',
     },
+  },  {
+    id: 'unit-conversion-wave-number',
+    label: { en: 'Unit Conversion — Wave Number', ur: 'یونٹ تبدیلی — ویو نمبر (Wave Number)', hi: 'यूनिट रूपांतरण — तरंग संख्या (Wave Number)', ar: 'تحويل الوحدات — العدد الموجي', bn: 'একক রূপান্তর — তরঙ্গ সংখ্যা (Wave Number)' },
+    shortDesc: {
+      en: 'All 20 exact wave number converters across per Meter, per Centimeter, per Millimeter, per Inch, Kayser',
+      ur: 'per Meter, per Centimeter, per Millimeter, per Inch, Kayser کی تمام 20 درست تبدیلیاں',
+      hi: 'per Meter, per Centimeter, per Millimeter, per Inch, Kayser के सभी 20 तरंग संख्या कन्वर्टर',
+      ar: 'جميع محولات العدد الموجي الـ 20 عبر per Meter, per Centimeter, per Millimeter, per Inch, Kayser',
+      bn: 'per Meter, per Centimeter, per Millimeter, per Inch, Kayser-এর সব 20টি তরঙ্গ সংখ্যা রূপান্তরকারী',
+    },
+  },  {
+    id: 'unit-conversion-thermal-conductivity',
+    label: { en: 'Unit Conversion — Thermal Conductivity', ur: 'یونٹ تبدیلی — حرارتی موصلیت (Thermal Conductivity)', hi: 'यूनिट रूपांतरण — ऊष्मीय चालकता (Thermal Conductivity)', ar: 'تحويل الوحدات — التوصيل الحراري', bn: 'একক রূপান্তর — তাপ পরিবাহিতা (Thermal Conductivity)' },
+    shortDesc: {
+      en: 'All 12 exact thermal conductivity converters across Watts per Meter Kelvin, BTU per Hour Foot Fahrenheit, cal per Second cm Celsius, kcal per Hour Meter Celsius',
+      ur: 'Watts per Meter Kelvin, BTU per Hour Foot Fahrenheit, cal per Second cm Celsius, kcal per Hour Meter Celsius کی تمام 12 درست تبدیلیاں',
+      hi: 'Watts per Meter Kelvin, BTU per Hour Foot Fahrenheit, cal per Second cm Celsius, kcal per Hour Meter Celsius के सभी 12 ऊष्मीय चालकता कन्वर्टर',
+      ar: 'جميع محولات التوصيل الحراري الـ 12 عبر Watts per Meter Kelvin, BTU per Hour Foot Fahrenheit, cal per Second cm Celsius, kcal per Hour Meter Celsius',
+      bn: 'Watts per Meter Kelvin, BTU per Hour Foot Fahrenheit, cal per Second cm Celsius, kcal per Hour Meter Celsius-এর সব 12টি তাপ পরিবাহিতা রূপান্তরকারী',
+    },
+  },  {
+    id: 'unit-conversion-surface-tension',
+    label: { en: 'Unit Conversion — Surface Tension', ur: 'یونٹ تبدیلی — سطحی تناؤ (Surface Tension)', hi: 'यूनिट रूपांतरण — पृष्ठ तनाव (Surface Tension)', ar: 'تحويل الوحدات — التوتر السطحي', bn: 'একক রূপান্তর — পৃষ্ঠ টান (Surface Tension)' },
+    shortDesc: {
+      en: 'All 12 exact surface tension converters across Newtons per Meter, Dynes per Centimeter, Pound per Foot, Erg per sq cm',
+      ur: 'Newtons per Meter, Dynes per Centimeter, Pound per Foot, Erg per sq cm کی تمام 12 درست تبدیلیاں',
+      hi: 'Newtons per Meter, Dynes per Centimeter, Pound per Foot, Erg per sq cm के सभी 12 पृष्ठ तनाव कन्वर्टर',
+      ar: 'جميع محولات التوتر السطحي الـ 12 عبر Newtons per Meter, Dynes per Centimeter, Pound per Foot, Erg per sq cm',
+      bn: 'Newtons per Meter, Dynes per Centimeter, Pound per Foot, Erg per sq cm-এর সব 12টি পৃষ্ঠ টান রূপান্তরকারী',
+    },
   },
 ];
 
@@ -1190,6 +1223,28 @@ const ELECTRIC_FIELD_SLUG_PARTS = new Set([
   'statvolt-per-cm',
 ]);
 
+const WAVE_NUMBER_SLUG_PARTS = new Set([
+  'per-meter',
+  'per-centimeter',
+  'per-millimeter',
+  'per-inch',
+  'kayser',
+]);
+
+const THERMAL_CONDUCTIVITY_SLUG_PARTS = new Set([
+  'watts-per-meter-kelvin',
+  'btu-per-hour-foot-fahrenheit',
+  'cal-per-second-cm-celsius',
+  'kcal-per-hour-meter-celsius',
+]);
+
+const SURFACE_TENSION_SLUG_PARTS = new Set([
+  'newtons-per-meter',
+  'dynes-per-centimeter',
+  'pound-per-foot',
+  'erg-per-sq-cm',
+]);
+
 export function getToolFilterGroup(
   toolOrId: string | { id: string; categorySlug?: string },
 ): ToolFilterGroup {
@@ -1228,6 +1283,9 @@ export function getToolFilterGroup(
   if (catSlug === 'unit-conversion-electric-resistance') return 'unit-conversion-electric-resistance';
   if (catSlug === 'unit-conversion-inductance') return 'unit-conversion-inductance';
   if (catSlug === 'unit-conversion-electric-field') return 'unit-conversion-electric-field';
+  if (catSlug === 'unit-conversion-wave-number') return 'unit-conversion-wave-number';
+  if (catSlug === 'unit-conversion-thermal-conductivity') return 'unit-conversion-thermal-conductivity';
+  if (catSlug === 'unit-conversion-surface-tension') return 'unit-conversion-surface-tension';
   if (catSlug === 'pressure') return 'pressure';
   if (catSlug === 'mass-weight') return 'mass-weight';
   if (catSlug === 'energy') return 'energy';
@@ -1373,6 +1431,15 @@ export function getToolFilterGroup(
     }
     if (ELECTRIC_FIELD_SLUG_PARTS.has(fromPart) && ELECTRIC_FIELD_SLUG_PARTS.has(toPart)) {
       return 'unit-conversion-electric-field';
+    }
+    if (WAVE_NUMBER_SLUG_PARTS.has(fromPart) && WAVE_NUMBER_SLUG_PARTS.has(toPart)) {
+      return 'unit-conversion-wave-number';
+    }
+    if (THERMAL_CONDUCTIVITY_SLUG_PARTS.has(fromPart) && THERMAL_CONDUCTIVITY_SLUG_PARTS.has(toPart)) {
+      return 'unit-conversion-thermal-conductivity';
+    }
+    if (SURFACE_TENSION_SLUG_PARTS.has(fromPart) && SURFACE_TENSION_SLUG_PARTS.has(toPart)) {
+      return 'unit-conversion-surface-tension';
     }
     if (toolId.includes('-per-second-')) {
       return 'data-transfer';
@@ -4088,7 +4155,18 @@ const UNIT_QUERY_CANONICAL: Record<string, string> = {
   'newtons-per-coulomb': 'newtons-per-coulomb',
   'newton-per-coulomb': 'newtons-per-coulomb',
   'statvolt-per-cm': 'statvolt-per-cm',
-  'statvolts-per-cm': 'statvolt-per-cm',
+  'statvolts-per-cm': 'statvolt-per-cm',  'per-meter': 'per-meter',
+  'per-centimeter': 'per-centimeter',
+  'per-millimeter': 'per-millimeter',
+  'per-inch': 'per-inch',
+  'kayser': 'kayser',
+  'kaysers': 'kayser',  'watts-per-meter-kelvin': 'watts-per-meter-kelvin',
+  'btu-per-hour-foot-fahrenheit': 'btu-per-hour-foot-fahrenheit',
+  'cal-per-second-cm-celsius': 'cal-per-second-cm-celsius',
+  'kcal-per-hour-meter-celsius': 'kcal-per-hour-meter-celsius',  'newtons-per-meter': 'newtons-per-meter',
+  'dynes-per-centimeter': 'dynes-per-centimeter',
+  'pound-per-foot': 'pound-per-foot',
+  'erg-per-sq-cm': 'erg-per-sq-cm',
 };
 
 function canonicalizeUnitPhrase(phrase: string): string {

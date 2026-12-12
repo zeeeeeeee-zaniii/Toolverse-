@@ -724,3 +724,48 @@ ToolVerse helps visitors find the right browser utility for their task quickly, 
    - Search finds Electric Field queries (e.g. `"volts per meter to kilovolts per meter"`, `"electric field badlo"`, `"volts per meter to newtons per coulomb"`) while `"alfaz ginti"`, `"henry to millihenry"` and `"volt to millivolt"` remain `#1`.
    - Spot-checks: `2500 V/m = 2.5 kV/m`; `3 V/m = 3 N/C`; `2 kV/m = 2000 V/m`; `1 statV/cm = 29979.2458 V/m`; `29979.2458 V/m = 1 statV/cm`; `500 mV/m = 0.5 V/m`.
    - Admin Progress updates to `3,097 + 20 = 3,117` (`Unit Conversion — Electric Field 20 / 20`, preserving every prior category count untouched).
+
+---
+
+## 53. Engine Step 43 — 20 Unit Conversion — Wave Number Tools
+1. **Preservation & Existing Engine Reuse:**
+   - Preserves ALL existing `3,117` tools, `5` locales (`EN`/`UR` live, `HI`/`AR`/`BN` draft selectable — `2 Live · 3 Draft · 25 Soon`), admin, search, existing theme, `0 B` privacy, FREE/browser-only/no-login/mobile-first policy, and `"Zainab Fatima"` ownership untouched.
+   - Reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`. Real functional tools only, from the verified 10,000-tool CSV list (TV-T-6209–TV-T-6228) — no fake/filler tools.
+2. **Exact 5-Unit Wave Number Table (`5 × 4 = 20` ordered pairs; `base = per Meter`):**
+   - `per Meter` (`m⁻¹`, `1`), `per Centimeter` (`cm⁻¹`, `100`), `per Millimeter` (`mm⁻¹`, `1000`), `per Inch` (`in⁻¹`, `39.37007874015748`), `Kayser` (`K`, `100`). Kayser = 1 per Centimeter exactly (100 per Meter), kept separate. 1 inch = 0.0254 m exactly.
+   - Only full unit phrases canonicalize to Wave Number; bare length names remain with Length.
+3. **Search, Locales & Spot-Checks:**
+   - EN + UR pages like all other engine tools; `HI`/`AR`/`BN` preserve existing fallback notice.
+   - Search finds Wave Number queries (e.g. `"per meter to per centimeter"`, `"wave number badlo"`) while `"alfaz ginti"` and `"volt to millivolt"` remain `#1`.
+   - Spot-checks: `100 per Meter = 1 per Centimeter`; `1 per Centimeter = 1 Kayser`; `1000 per Meter = 1 per Millimeter`; `39.37007874015748 per Meter = 1 per Inch`; `2 Kayser = 200 per Meter`; `5 per Inch = 196.850393700787 per Meter`.
+   - Admin Progress updates to `3,117 + 20 = 3,137` (`Unit Conversion — Wave Number 20 / 20`, preserving every prior category count untouched).
+
+---
+
+## 54. Engine Step 44 — 12 Unit Conversion — Thermal Conductivity Tools
+1. **Preservation & Existing Engine Reuse:**
+   - Preserves ALL existing `3,137` tools, `5` locales (`EN`/`UR` live, `HI`/`AR`/`BN` draft selectable — `2 Live · 3 Draft · 25 Soon`), admin, search, existing theme, `0 B` privacy, FREE/browser-only/no-login/mobile-first policy, and `"Zainab Fatima"` ownership untouched.
+   - Reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`. Real functional tools only, from the verified 10,000-tool CSV list (TV-T-5559–TV-T-5570) — no fake/filler tools.
+2. **Exact 4-Unit Thermal Conductivity Table (`4 × 3 = 12` ordered pairs; `base = Watts per Meter Kelvin`):**
+   - `Watts per Meter Kelvin` (`W/(m·K)`, `1`), `BTU per Hour Foot Fahrenheit` (`BTU/(h·ft·°F)`, `1.730734666371391`), `cal per Second cm Celsius` (`cal/(s·cm·°C)`, `418.68`), `kcal per Hour Meter Celsius` (`kcal/(h·m·°C)`, `1.163`). BTU(IT) = 1055.05585262 J, cal(IT) = 4.1868 J exactly; 1 ft = 0.3048 m; °F interval = 5/9 K.
+   - Only full unit phrases canonicalize to Thermal Conductivity.
+3. **Search, Locales & Spot-Checks:**
+   - EN + UR pages like all other engine tools; `HI`/`AR`/`BN` preserve existing fallback notice.
+   - Search finds Thermal Conductivity queries (e.g. `"watts per meter kelvin to btu per hour foot fahrenheit"`, `"thermal conductivity badlo"`) while `"alfaz ginti"` and `"volt to millivolt"` remain `#1`.
+   - Spot-checks: `1 cal per Second cm Celsius = 418.68 Watts per Meter Kelvin`; `1 kcal per Hour Meter Celsius = 1.163 Watts per Meter Kelvin`; `1 BTU per Hour Foot Fahrenheit = 1.73073466637139 Watts per Meter Kelvin`; `418.68 Watts per Meter Kelvin = 1 cal per Second cm Celsius`; `2 Watts per Meter Kelvin = 1.71969045571797 kcal per Hour Meter Celsius`.
+   - Admin Progress updates to `3,137 + 12 = 3,149` (`Unit Conversion — Thermal Conductivity 12 / 12`, preserving every prior category count untouched).
+
+---
+
+## 55. Engine Step 45 — 12 Unit Conversion — Surface Tension Tools
+1. **Preservation & Existing Engine Reuse:**
+   - Preserves ALL existing `3,149` tools, `5` locales (`EN`/`UR` live, `HI`/`AR`/`BN` draft selectable — `2 Live · 3 Draft · 25 Soon`), admin, search, existing theme, `0 B` privacy, FREE/browser-only/no-login/mobile-first policy, and `"Zainab Fatima"` ownership untouched.
+   - Reuses `defineTool()`, `generateOrderedUnitPairTools()`, Vite/Node auto-discovery (`src/tools/registry.ts` + `src/server/toolDiscovery.ts`), and `EngineToolShell`. Real functional tools only, from the verified 10,000-tool CSV list (TV-T-6229–TV-T-6240) — no fake/filler tools.
+2. **Exact 4-Unit Surface Tension Table (`4 × 3 = 12` ordered pairs; `base = Newtons per Meter`):**
+   - `Newtons per Meter` (`N/m`, `1`), `Dynes per Centimeter` (`dyn/cm`, `0.001`), `Pound per Foot` (`lbf/ft`, `14.593902937206362`), `Erg per sq cm` (`erg/cm²`, `0.001`). Pound = pound-force (lbf = 4.4482216152605 N exactly); 1 ft = 0.3048 m. 1 erg/cm² = 1 dyn/cm exactly, kept separate.
+   - Only full unit phrases canonicalize to Surface Tension.
+3. **Search, Locales & Spot-Checks:**
+   - EN + UR pages like all other engine tools; `HI`/`AR`/`BN` preserve existing fallback notice.
+   - Search finds Surface Tension queries (e.g. `"newtons per meter to dynes per centimeter"`, `"surface tension badlo"`) while `"alfaz ginti"` and `"volt to millivolt"` remain `#1`.
+   - Spot-checks: `1 Newtons per Meter = 1000 Dynes per Centimeter`; `72 Dynes per Centimeter = 0.072 Newtons per Meter`; `1 Pound per Foot = 14.5939029372064 Newtons per Meter`; `5 Erg per sq cm = 5 Dynes per Centimeter`; `1 Newtons per Meter = 1000 Erg per sq cm`.
+   - Admin Progress updates to `3,149 + 12 = 3,161` (`Unit Conversion — Surface Tension 12 / 12`, preserving every prior category count untouched).

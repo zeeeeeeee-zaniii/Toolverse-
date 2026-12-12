@@ -464,6 +464,27 @@ const categories: AdminCategory[] = [
     nameUr: 'یونٹ تبدیلی — برقی میدان (Electric Field)',
     descriptionEn: 'Full 20 exact electric field converters across Volts per Meter, Kilovolts per Meter, Millivolts per Meter, Newtons per Coulomb, and Statvolt per cm.',
     sortOrder: 47,
+    isActive: true,  },  {
+    id: 'cat-unit-conversion-wave-number',
+    slug: 'unit-conversion-wave-number',
+    nameEn: 'Unit Conversion — Wave Number',
+    nameUr: 'یونٹ تبدیلی — ویو نمبر (Wave Number)',
+    descriptionEn: 'Full 20 exact wave number converters across per Meter, per Centimeter, per Millimeter, per Inch, Kayser.',
+    sortOrder: 48,
+    isActive: true,  },  {
+    id: 'cat-unit-conversion-thermal-conductivity',
+    slug: 'unit-conversion-thermal-conductivity',
+    nameEn: 'Unit Conversion — Thermal Conductivity',
+    nameUr: 'یونٹ تبدیلی — حرارتی موصلیت (Thermal Conductivity)',
+    descriptionEn: 'Full 12 exact thermal conductivity converters across Watts per Meter Kelvin, BTU per Hour Foot Fahrenheit, cal per Second cm Celsius, kcal per Hour Meter Celsius.',
+    sortOrder: 49,
+    isActive: true,  },  {
+    id: 'cat-unit-conversion-surface-tension',
+    slug: 'unit-conversion-surface-tension',
+    nameEn: 'Unit Conversion — Surface Tension',
+    nameUr: 'یونٹ تبدیلی — سطحی تناؤ (Surface Tension)',
+    descriptionEn: 'Full 12 exact surface tension converters across Newtons per Meter, Dynes per Centimeter, Pound per Foot, Erg per sq cm.',
+    sortOrder: 50,
     isActive: true,
   },
 ];
@@ -511,7 +532,10 @@ function isEngineCategoryId(categoryId: string): boolean {
     categoryId === 'cat-unit-conversion-conductance' ||
     categoryId === 'cat-unit-conversion-electric-resistance' ||
     categoryId === 'cat-unit-conversion-inductance' ||
-    categoryId === 'cat-unit-conversion-electric-field'
+    categoryId === 'cat-unit-conversion-electric-field' ||
+    categoryId === 'cat-unit-conversion-wave-number' ||
+    categoryId === 'cat-unit-conversion-thermal-conductivity' ||
+    categoryId === 'cat-unit-conversion-surface-tension'
   );
 }
 
@@ -2443,6 +2467,12 @@ export async function registerEngineToolsIntoStore(): Promise<number> {
                                                                                       ? 'Inductance Pairs'
                                                                                     : def.categorySlug === 'unit-conversion-electric-field'
                                                                                       ? 'Electric Field Pairs'
+                                                                                    : def.categorySlug === 'unit-conversion-wave-number'
+                                                                                      ? 'Wave Number Pairs'
+                                                                                    : def.categorySlug === 'unit-conversion-thermal-conductivity'
+                                                                                      ? 'Thermal Conductivity Pairs'
+                                                                                    : def.categorySlug === 'unit-conversion-surface-tension'
+                                                                                      ? 'Surface Tension Pairs'
                                                                               : 'Length Pairs',
       status: 'published',
       processingMode: 'browser',
@@ -2564,6 +2594,9 @@ export function getAdminProgressSummary(): AdminProgressSummary {
     'cat-unit-conversion-electric-resistance': 20,
     'cat-unit-conversion-inductance': 20,
     'cat-unit-conversion-electric-field': 20,
+    'cat-unit-conversion-wave-number': 20,
+    'cat-unit-conversion-thermal-conductivity': 12,
+    'cat-unit-conversion-surface-tension': 12,
   };
 
   const categoriesProgress: CategoryProgressItem[] = getCategories().map((cat) => {
