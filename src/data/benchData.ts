@@ -877,7 +877,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'developer-utilities',
     label: { en: 'Developer Utilities', ur: 'ڈویلپر اوزار (Developer Utilities)', hi: 'डेवलपर उपकरण (Developer Utilities)', ar: 'أدوات المطورين', bn: 'ডেভেলপার সরঞ্জাম (Developer Utilities)' },
     shortDesc: {
-      en: '159 mega developer tools: JSON/YAML/TOML/CSV/SQL tools, regex tester, SHA hashes, ULID/Nano ID, cron explainer, timestamps — 0 bytes uploaded',
+      en: '183 mega developer tools: JSON/YAML/TOML/CSV/SQL tools, regex tester, SHA hashes, ULID/Nano ID, cron explainer, timestamps — 0 bytes uploaded',
       ur: '54 بڑے ڈویلپر اوزار: جے سن/یامل/ٹومل/سی ایس وی/ایس کیو ایل، ریجیکس، ہیش، کرون، ٹائم اسٹیمپ — صفر بائٹس اپلوڈ',
       hi: '54 बड़े डेवलपर उपकरण: JSON/YAML/TOML/CSV/SQL, regex, हैश, cron, टाइमस्टैम्प — 0 बाइट अपलोड',
       ar: '54 أداة مطورين كبرى: JSON/YAML/TOML/CSV/SQL وregex والتجزئة وcron والطوابع الزمنية — صفر بايت مرفوع',
@@ -887,7 +887,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'file-utilities',
     label: { en: 'File Tools', ur: 'فائل ٹولز (File Tools)', hi: 'फ़ाइल उपकरण (File Tools)', ar: 'أدوات الملفات', bn: 'ফাইল সরঞ্জাম (File Tools)' },
     shortDesc: {
-      en: '85 mega file tools: ZIP creator/extractor, Excel to CSV, file renamer/splitter/joiner, Base64/hex/binary, viewers, resume builder — 0 bytes uploaded',
+      en: '96 mega file tools: ZIP creator/extractor, Excel to CSV, file renamer/splitter/joiner, Base64/hex/binary, viewers, resume builder — 0 bytes uploaded',
       ur: '38 بڑے فائل ٹولز: زپ بنانا/کھولنا، ایکسل سے سی ایس وی، نام بدلنا، فائل توڑنا/جوڑنا، ویور اور ریزیومے — صفر بائٹس اپلوڈ',
       hi: '38 बड़े फ़ाइल उपकरण: ZIP बनाना/खोलना, Excel से CSV, नाम बदलना, फ़ाइल तोड़ना/जोड़ना, व्यूअर और रिज़्यूमे — 0 बाइट अपलोड',
       ar: '38 أداة ملفات كبرى: إنشاء وفك ZIP، Excel إلى CSV، إعادة التسمية، التقسيم والدمج، العارضات والسيرة الذاتية — صفر بايت مرفوع',
@@ -917,7 +917,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'everyday-education-utilities',
     label: { en: 'Everyday & Education Tools', ur: 'روزمرہ اور تعلیمی ٹولز (Everyday & Education Tools)', hi: 'Everyday & Education Tools', ar: 'Everyday & Education Tools', bn: 'Everyday & Education Tools' },
     shortDesc: {
-      en: '92 everyday/education/health tools: CGPA, study plan, timetable, seating/group/team makers, report card, Pomodoro, Pomodoro schedule, countdowns, world clock, work hours, bill/tip splitter, recipe scaler, meal/grocery/packing planners, invoice/receipt, Secret Santa, privacy/terms/cookie drafts, GDPR checklist, TOTP, JWT generator, quiz/flashcards, citations, study planner. Browser-only.',
+      en: '99 everyday/education/health tools: CGPA, study plan, timetable, seating/group/team makers, report card, Pomodoro, Pomodoro schedule, countdowns, world clock, work hours, bill/tip splitter, recipe scaler, meal/grocery/packing planners, invoice/receipt, Secret Santa, privacy/terms/cookie drafts, GDPR checklist, TOTP, JWT generator, quiz/flashcards, citations, study planner. Browser-only.',
       ur: '25 روزمرہ/تعلیمی ٹولز: پومودورو، کاؤنٹ ڈاؤن، بل تقسیم، رسید، پرائیویسی ڈرافٹ، کوئز، اسٹڈی پلانر — صفر بائٹس اپلوڈ',
       hi: '25 रोज़मर्रा/शिक्षा उपकरण: पोमोडोरो, काउंटडाउन, बिल विभाजन, रसीद, गोपनीयता ड्राफ़्ट, क्विज़, अध्ययन योजना — 0 बाइट अपलोड',
       ar: '25 أداة يومية وتعليمية: بومودورو والعد التنازلي وتقسيم الفواتير والإيصالات والاختبارات وخطة الدراسة — صفر بايت مرفوع',
@@ -1007,7 +1007,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'design-utilities',
     label: { en: 'Design & Colour Tools', ur: 'ڈیزائن اور رنگ اوزار (Design & Colour Tools)', hi: 'डिज़ाइन और रंग उपकरण (Design & Colour Tools)', ar: 'أدوات التصميم والألوان', bn: 'ডিজাইন ও রঙের সরঞ্জাম (Design & Colour Tools)' },
     shortDesc: {
-      en: '63 mega design tools: colour, palette, gradient, logo/business-card/thumbnail/chart/diagram/mind-map makers, CSS generators — 0 bytes uploaded',
+      en: '64 mega design tools: colour, palette, gradient, logo/business-card/thumbnail/chart/diagram/mind-map makers, CSS generators — 0 bytes uploaded',
       ur: '25 بڑے ڈیزائن اوزار: رنگ چننا، پیليٹ، گریڈینٹ، کنٹراسٹ، شیڈو، بٹن اور سی ایس ایس جنریٹر — صفر بائٹس اپلوڈ',
       hi: '25 बड़े डिज़ाइन उपकरण: कलर पिकर, पैलेट, ग्रेडिएंट, कंट्रास्ट, शैडो, बटन और CSS जनरेटर — 0 बाइट अपलोड',
       ar: '25 أداة تصميم كبرى: منتقي الألوان واللوحة والتدرج والتباين والظل والأزرار ومولدات CSS — صفر بايت مرفوع',
