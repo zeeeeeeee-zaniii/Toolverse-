@@ -1,4 +1,5 @@
 import { constructionDepth4 } from '../calculator-depth/specs4.ts';
+import { constructionDepth8 } from '../calculator-depth/specs8.ts';
 import { createTextTool, CONSTRUCTION_CALCULATORS_CATEGORY, type TextToolSpec } from '../text-utilities/template.ts';
 import { constructionDepth6 } from '../calculator-depth/specs6.ts';
 // Step 80 mega — 25 Construction calculators, exact CSV TV-T-7206–7242 subset, browser-only.
@@ -37,5 +38,5 @@ const specs:TextToolSpec[]=[
  mk('swimming-pool-cost-calculator','Swimming Pool Cost Calculator','Pool volume and cost estimate.',['swimming pool cost calculator','pool volume calculator'],[f('length','Length (m)',8),f('width','Width (m)',4),f('depth','Average depth (m)',1.5),f('rate','Rate per m² surface (your currency)',25000)],({length,width,depth,rate})=>{const area=pos(length,'Length')*pos(width,'Width');const vol=area*pos(depth,'Depth',20);return out(`Water volume ≈ ${r(vol)} m³ (${r(vol*1000)} litres)\nEstimated build cost ≈ ${r(area*nonNeg(rate,'Rate'))}`,'Plant, tiling, fencing and permits may be extra; local quotes decide.');},'volume = L×W×avg depth'),
  mk('solar-panel-cost-calculator','Solar Panel Cost Calculator','Solar system cost, panels and subsidy.',['solar panel cost calculator','solar cost calculator'],[f('kw','System size (kW)',5),f('costPerKw','Installed cost per kW (your currency)',180000),f('subsidy','Subsidy/discount (%)',0),f('panelW','Panel wattage (W)',550)],({kw,costPerKw,subsidy,panelW})=>{const gross=pos(kw,'System size',10000)*pos(costPerKw,'Cost per kW');const net=gross*(1-nonNeg(subsidy,'Subsidy',100)/100);return out(`Gross cost ≈ ${r(gross)}\nAfter subsidy ≈ ${r(net)}\nPanels ≈ ${Math.ceil(pos(kw,'System size',10000)*1000/pos(panelW,'Panel wattage',2000))}`,'Inverter, battery, structure and net-metering fees may be extra.');},'cost = kW × cost/kW × (1−subsidy)'),
 ];
-export const tools=[...specs, ...constructionDepth4, ...constructionDepth6].map(spec=>createTextTool(spec,{slug:'construction-calculators',categoryId:'cat-construction-calculators',filterGroup:'construction-calculators',categoryName:CONSTRUCTION_CALCULATORS_CATEGORY}));
+export const tools=[...specs, ...constructionDepth4, ...constructionDepth6, ...constructionDepth8].map(spec=>createTextTool(spec,{slug:'construction-calculators',categoryId:'cat-construction-calculators',filterGroup:'construction-calculators',categoryName:CONSTRUCTION_CALCULATORS_CATEGORY}));
 export default tools;

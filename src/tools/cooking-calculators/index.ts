@@ -1,4 +1,5 @@
 import { createTextTool, COOKING_CALCULATORS_CATEGORY, type TextToolSpec } from '../text-utilities/template.ts';
+import { cookingDepth8 } from '../calculator-depth/specs8.ts';
 import { cookingDepth } from '../calculator-depth/specs.ts';
 import { cookingDepth6 } from '../calculator-depth/specs6.ts';
 import { cookingDepth7 } from '../calculator-depth/specs7.ts';
@@ -39,5 +40,5 @@ const specs:TextToolSpec[]=[
  cup('milk-cups-to-grams-calculator','Milk',245,'milk cups to grams'),
  cup('water-cups-to-grams-calculator','Water',236.588,'water cups to grams'),
 ];
-export const tools=[...specs, ...cookingDepth, ...cookingDepth6, ...cookingDepth7].map(spec=>createTextTool(spec,{slug:'cooking-calculators',categoryId:'cat-cooking-calculators',filterGroup:'cooking-calculators',categoryName:COOKING_CALCULATORS_CATEGORY}));
+export const tools=[...specs, ...cookingDepth, ...cookingDepth6, ...cookingDepth7, ...cookingDepth8].map(spec=>createTextTool(spec,{slug:'cooking-calculators',categoryId:'cat-cooking-calculators',filterGroup:'cooking-calculators',categoryName:COOKING_CALCULATORS_CATEGORY}));
 export default tools;

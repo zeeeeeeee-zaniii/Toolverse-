@@ -1114,3 +1114,7 @@ ToolVerse helps visitors find the right browser utility for their task quickly, 
 ## §103 — Engine Step 93: 135 Strong Frontend Tools (DEC-111)
 1. **Scope:** Finance +22 → 164, Everyday/Health +43 → 134, Construction +15 → 42, Cooking +11 → 38, Geometry +15 → 59, Statistics +6 → 62, Physics +3 → 61, Chemistry +1 → 45, Sports +4 → 40, Music +3 → 30, Photography +3 → 30, E-commerce +3 → 28, Science +6 → 39. Exact CSV browser slugs 135/135, EN+UR + Roman Urdu keywords, existing standard-io shell/classes, homepage mega-first, no UI/UX design change. Editable rates/targets stated in-tool; health estimates labelled.
 2. **Scale:** Tracker `5,210` (`17` core + `5,193` engine); locales `30`. No new dependency; main chunk ~2,965 kB (gzip ~892 kB).
+
+## §104 — Engine Step 94: 120 Remaining Strong Frontend Tools (DEC-112)
+1. **Scope:** Geometry +24 → 83, Physics +10 → 71, Chemistry +5 → 50, Finance/Specialised +11 → 175, Everyday/Health +18 → 152, Engineering +10 → 52, Construction +7 → 49, Cooking +7 → 45, Automotive +2 → 33, Sports +5 → 45, Music +4 → 34, Photography +1 → 31, Science +12 → 51, Security/SEO +4 → 73. Exact CSV browser slugs 120/120, EN+UR + Roman Urdu keywords, existing standard-io shell/classes, homepage mega-first, no UI/UX design change. Editable rates/assumptions stated in-tool; health/finance/engineering estimates labelled.
+2. **Scale:** Tracker `5,330` (`17` core + `5,313` engine); locales `30`. No new dependency; main chunk ~3,019 kB (gzip ~911 kB).

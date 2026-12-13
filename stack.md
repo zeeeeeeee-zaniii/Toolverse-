@@ -108,3 +108,4 @@
 - **Engine Step 91 (`65` Final Calculators to 5,000):** shared pure-function specs (`src/tools/calculator-depth/specs4.ts`) imported by existing calculator/SEO categories, no new dependency (`5,000` total live tools exact, `30` locales).
 - **Engine Step 92 (`75` Strong Frontend Tools):** shared pure-function specs (`src/tools/calculator-depth/specs5.ts`) + PDF presets (`src/tools/mega-depth/specs7.ts`), WebCrypto for CSR, pdf.js/pdf-lib lazy, no new dependency (`5,075` total live tools, `30` locales).
 - **Engine Step 93 (`135` Strong Frontend Tools):** shared pure-function specs (`src/tools/calculator-depth/specs6.ts` + `specs7.ts`), numeric CDF integration for distributions, no new dependency (`5,210` total live tools, `30` locales).
+- **Engine Step 94 (`120` Remaining Strong Frontend Tools):** shared pure-function specs (`src/tools/calculator-depth/specs8.ts`) imported by existing categories, no new dependency (`5,330` total live tools, `30` locales).

@@ -1,4 +1,5 @@
 import { musicDepth4 } from '../calculator-depth/specs4.ts';
+import { musicDepth8 } from '../calculator-depth/specs8.ts';
 import { createTextTool, MUSIC_CALCULATORS_CATEGORY, type TextToolSpec } from '../text-utilities/template.ts';
 import { musicDepth6 } from '../calculator-depth/specs6.ts';
 // Step 80 mega — 25 Music calculators, exact CSV TV-T-7466–7503 subset, browser-only.
@@ -41,5 +42,5 @@ const specs:TextToolSpec[]=[
  mk('gig-pay-calculator','Gig Pay Calculator','Pay per member and per hour for a gig.',['gig pay calculator','band pay calculator'],[f('fee','Total gig fee',50000),f('members','Band members',4),f('expenses','Expenses (travel/food)',8000),f('hours','Hours including travel/setup',6)],({fee,members,expenses,hours})=>{const net=pos(fee,'Fee')-nonNeg(expenses,'Expenses');if(net<0)throw new Error('Expenses exceed the fee.');const each=net/pos(members,'Members',100);return out(`Net after expenses = ${r(net)}\nPer member = ${r(each)}\nPer member per hour = ${r(each/pos(hours,'Hours',100))}`,'Equal split assumed; agree splits before the gig.');},'per member = (fee − expenses) ÷ members'),
  mk('royalty-calculator','Royalty Calculator','Royalties from streams and per-stream rate.',['royalty calculator','music royalty calculator'],[f('streams','Streams/plays',100000),f('rate','Rate per stream (your currency)',1.2),f('split','Your split (%)',50)],({streams,rate,split})=>{const gross=pos(streams,'Streams')*nonNeg(rate,'Rate',1000);return out(`Gross royalties ≈ ${r(gross)}\nYour share (${r(pos(split,'Split',100))}%) ≈ ${r(gross*pos(split,'Split',100)/100)}`,'Per-stream rates vary by platform and country; use your distributor statement rate.');},'royalty = streams × rate × split'),
 ];
-export const tools=[...specs, ...musicDepth4, ...musicDepth6].map(spec=>createTextTool(spec,{slug:'music-calculators',categoryId:'cat-music-calculators',filterGroup:'music-calculators',categoryName:MUSIC_CALCULATORS_CATEGORY}));
+export const tools=[...specs, ...musicDepth4, ...musicDepth6, ...musicDepth8].map(spec=>createTextTool(spec,{slug:'music-calculators',categoryId:'cat-music-calculators',filterGroup:'music-calculators',categoryName:MUSIC_CALCULATORS_CATEGORY}));
 export default tools;

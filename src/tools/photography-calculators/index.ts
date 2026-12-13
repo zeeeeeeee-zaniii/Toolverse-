@@ -1,4 +1,5 @@
 import { photographyDepth4 } from '../calculator-depth/specs4.ts';
+import { photographyDepth8 } from '../calculator-depth/specs8.ts';
 import { createTextTool, PHOTOGRAPHY_CALCULATORS_CATEGORY, type TextToolSpec } from '../text-utilities/template.ts';
 import { photographyDepth6 } from '../calculator-depth/specs6.ts';
 import { photographyDepth7 } from '../calculator-depth/specs7.ts';
@@ -51,5 +52,5 @@ const specs:TextToolSpec[]=[
  mk('filter-factor-calculator','Filter Factor Calculator','Stops and new shutter speed for a filter factor.',['filter factor calculator'],[f('factor','Filter factor (×)',8),f('shutter','Shutter without filter (denominator)',250)],({factor,shutter})=>{const ff=pos(factor,'Filter factor',100000);return out(`Filter = ${r(Math.log2(ff))} stops\nNew shutter ≈ 1/${r(Math.round(pos(shutter,'Shutter denominator',100000)/ff))} s (or open aperture ${r(Math.log2(ff))} stops / raise ISO ${r(ff)}×)`,'Polariser ≈ 1.5–2 stops; ND8 = 3 stops.');},'stops = log2(filter factor)'),
  mk('nd-filter-calculator','ND Filter Calculator','Long-exposure shutter speed with ND filter stops.',['nd filter calculator','nd calculator'],[f('shutter','Shutter without filter (denominator)',250),f('stops','ND filter strength (stops)',10)],({shutter,stops})=>{const base=1/pos(shutter,'Shutter denominator',100000);const t=base*2**nonNeg(stops,'Stops',30);return out(`New shutter speed ≈ ${t<1?'1/'+r(Math.round(1/t))+' s':r(t)+' s'}\nND${r(Math.round(10*nonNeg(stops,'Stops',30)/3.32))} ≈ ${r(nonNeg(stops,'Stops',30))} stops`,'ND1000 ≈ 10 stops turns 1/250 s into about 4 seconds — silky water territory.');},'new time = base time × 2^stops'),
 ];
-export const tools=[...specs, ...photographyDepth4, ...photographyDepth6, ...photographyDepth7].map(spec=>createTextTool(spec,{slug:'photography-calculators',categoryId:'cat-photography-calculators',filterGroup:'photography-calculators',categoryName:PHOTOGRAPHY_CALCULATORS_CATEGORY}));
+export const tools=[...specs, ...photographyDepth4, ...photographyDepth6, ...photographyDepth7, ...photographyDepth8].map(spec=>createTextTool(spec,{slug:'photography-calculators',categoryId:'cat-photography-calculators',filterGroup:'photography-calculators',categoryName:PHOTOGRAPHY_CALCULATORS_CATEGORY}));
 export default tools;

@@ -1,4 +1,5 @@
 import { createTextTool, EVERYDAY_CALCULATORS_CATEGORY, type TextToolSpec } from '../text-utilities/template.ts';
+import { everydayDepth8 } from '../calculator-depth/specs8.ts';
 import { everydayDepth } from '../calculator-depth/specs.ts';
 import { dateTimeDepth } from '../calculator-depth/specs2.ts';
 import { everydayDepth4 } from '../calculator-depth/specs4.ts';
@@ -454,7 +455,7 @@ const specs: TextToolSpec[] = [
     'Volume = length × width × thickness'),
 ];
 
-export const tools = [...specs, ...everydayDepth, ...dateTimeDepth, ...everydayDepth4, ...everydayDepth5, ...everydayDepth6, ...everydayDepth7].map((spec) => createTextTool(spec, {
+export const tools = [...specs, ...everydayDepth, ...dateTimeDepth, ...everydayDepth4, ...everydayDepth5, ...everydayDepth6, ...everydayDepth7, ...everydayDepth8].map((spec) => createTextTool(spec, {
   slug: 'everyday-calculators',
   categoryId: 'cat-everyday-calculators',
   filterGroup: 'everyday-calculators',

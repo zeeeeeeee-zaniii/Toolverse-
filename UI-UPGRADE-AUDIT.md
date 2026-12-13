@@ -478,3 +478,6 @@ Existing theme/classes/shells preserved; tools sit in existing developer/file/ev
 
 ## §76 — Engine Step 93: 135 Strong Frontend Tools (DEC-111)
 - No UI/UX design change: existing standard-io shell, classes, icons and card tokens reused; homepage mega-first order unchanged. Gate 79/80 carried from identical template pattern, no live browser visual check.
+
+## §77 — Engine Step 94: 120 Remaining Strong Frontend Tools (DEC-112)
+- No UI/UX design change: existing standard-io shell, classes, icons and card tokens reused; homepage mega-first order unchanged. Gate 79/80 carried from identical template pattern, no live browser visual check.
