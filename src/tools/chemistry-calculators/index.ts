@@ -2,6 +2,7 @@ import { createTextTool, CHEMISTRY_CALCULATORS_CATEGORY, type TextToolSpec } fro
 import { chemistryDepth } from '../calculator-depth/specs.ts';
 import { chemistryDepth3 } from '../calculator-depth/specs3.ts';
 import { chemistryDepth4 } from '../calculator-depth/specs4.ts';
+import { chemistryDepth5 } from '../calculator-depth/specs5.ts';
 
 // Step 67 mega expansion — 25 Chemistry calculators from verified CSV.
 // Exact formulas, constants pinned, browser-only (0 bytes uploaded).
@@ -149,7 +150,7 @@ const specs: TextToolSpec[] = [
       return out(`Charge Q = I·t = ${r(Q)} C\nMass deposited = QM/(nF) = ${r(mass)} g`, 'Default is copper from Cu²⁺ (63.55 g/mol, n = 2); 100% current efficiency assumed'); }, 'm = QM/(nF)'),
 ];
 
-export const tools = [...specs, ...chemistryDepth, ...chemistryDepth3, ...chemistryDepth4].map((spec) => createTextTool(spec, {
+export const tools = [...specs, ...chemistryDepth, ...chemistryDepth3, ...chemistryDepth4, ...chemistryDepth5].map((spec) => createTextTool(spec, {
   slug: 'chemistry-calculators', categoryId: 'cat-chemistry-calculators',
   filterGroup: 'chemistry-calculators', categoryName: CHEMISTRY_CALCULATORS_CATEGORY,
 }));

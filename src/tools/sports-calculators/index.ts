@@ -1,4 +1,5 @@
 import { sportsDepth4 } from '../calculator-depth/specs4.ts';
+import { sportsDepth5 } from '../calculator-depth/specs5.ts';
 import { createTextTool, SPORTS_CALCULATORS_CATEGORY, type TextToolSpec } from '../text-utilities/template.ts';
 import { sportsDepth } from '../calculator-depth/specs.ts';
 // Step 68 mega — 25 Sports calculators, exact CSV TV-T-7318–7342, browser-only.
@@ -38,5 +39,5 @@ const specs:TextToolSpec[]=[
  mk('climbing-grade-converter-calculator','Climbing Grade Converter','YDS grade to French grade (approx table).',['climbing grade converter','yds to french'],[f('yds','YDS grade after 5. (6–15, e.g. 10 for 5.10)',10),f('letter','Letter a=1 b=2 c=3 d=4 (for 5.10+)',1)],({yds,letter})=>{const minor=Math.round(pos(yds,'YDS grade',15));if(minor<6)throw new Error('Grade must be 5.6 or harder.');const table:Record<string,string>={'6':'4','7':'5a','8':'5b','9':'5c','10a':'6a','10b':'6a+','10c':'6b','10d':'6b+','11a':'6c','11b':'6c+','11c':'7a','11d':'7a+','12a':'7b','12b':'7b+','12c':'7c','12d':'7c+','13a':'8a','13b':'8a+','13c':'8b','13d':'8b+','14a':'8c','14b':'8c+','14c':'9a','14d':'9a+','15a':'9b','15b':'9b+','15c':'9c'};const key=minor>=10?`${minor}${'abcd'[Math.min(4,Math.max(1,Math.round(pos(letter,'Letter',4))))-1]}`:`${minor}`;const fr=table[key];if(!fr)throw new Error('Grade outside table (5.6–5.15c).');return out(`5.${key} (YDS) ≈ ${fr} (French sport)`,'Conversion tables vary slightly by source.');},'YDS↔French table'),
  mk('surfboard-volume-calculator','Surfboard Volume Calculator','Board volume guide from weight and ability.',['surfboard volume calculator'],[f('kg','Body weight (kg)',75),f('level','Level 1=beginner 2=intermediate 3=advanced 4=pro',2)],({kg,level})=>{const factors=[0.55,0.45,0.38,0.34];const idx=Math.min(4,Math.max(1,Math.round(pos(level,'Level',4))))-1;return out(`Suggested volume ≈ ${r(pos(kg,'Weight',300)*factors[idx])} litres (${factors[idx]} L/kg)`,'Guide only — wave type, fitness and board shape matter.');},'volume = kg × factor'),
 ];
-export const tools=[...specs, ...sportsDepth, ...sportsDepth4].map(spec=>createTextTool(spec,{slug:'sports-calculators',categoryId:'cat-sports-calculators',filterGroup:'sports-calculators',categoryName:SPORTS_CALCULATORS_CATEGORY}));
+export const tools=[...specs, ...sportsDepth, ...sportsDepth4, ...sportsDepth5].map(spec=>createTextTool(spec,{slug:'sports-calculators',categoryId:'cat-sports-calculators',filterGroup:'sports-calculators',categoryName:SPORTS_CALCULATORS_CATEGORY}));
 export default tools;

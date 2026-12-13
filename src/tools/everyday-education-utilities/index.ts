@@ -1,5 +1,6 @@
 import { tools as batch2Tools } from './batch2.ts';
 import { educationDepth } from '../calculator-depth/specs2.ts';
+import { educationDepth5 } from '../calculator-depth/specs5.ts';
 import { everydayMega2 } from '../mega-depth/specs2.ts';
 import { everydayMega3 } from '../mega-depth/specs3.ts';
 import { everydayMega4 } from '../mega-depth/specs4.ts';
@@ -414,7 +415,7 @@ export const tools = [...specs.map((spec) => createTextTool(spec, {
 })), ...batch2Tools, ...[...everydayMega2, ...everydayMega3, ...everydayMega4, ...everydayResearch].map((spec) => createTextTool(spec, {
   slug: 'everyday-education-utilities', categoryId: 'cat-everyday-education-utilities',
   filterGroup: 'everyday-education-utilities', categoryName: EVERYDAY_EDUCATION_UTILITIES_CATEGORY,
-})), ...educationDepth.map((spec) => createTextTool(spec, {
+})), ...[...educationDepth, ...educationDepth5].map((spec) => createTextTool(spec, {
   slug: 'everyday-education-utilities', categoryId: 'cat-everyday-education-utilities',
   filterGroup: 'everyday-education-utilities', categoryName: EVERYDAY_EDUCATION_UTILITIES_CATEGORY,
 }))];

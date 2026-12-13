@@ -1,5 +1,6 @@
 import { createTextTool, BUSINESS_CALCULATORS_CATEGORY, type TextToolSpec } from '../text-utilities/template.ts';
 import { businessDepth } from '../calculator-depth/specs.ts';
+import { businessDepth5 } from '../calculator-depth/specs5.ts';
 
 // Step 67 mega expansion — 25 Business calculators from verified CSV.
 // Exact formulas, currency-agnostic, browser-only (0 bytes uploaded).
@@ -140,7 +141,7 @@ const specs: TextToolSpec[] = [
       return out(`Total cost = ${r(cost)}\nQuote total = ${r(total)}\nMargin amount = ${r(total-cost)}`, 'Tax not included — add separately if applicable'); }, 'quote = (materials+labour) × (1+margin)'),
 ];
 
-export const tools = [...specs, ...businessDepth].map((spec) => createTextTool(spec, {
+export const tools = [...specs, ...businessDepth, ...businessDepth5].map((spec) => createTextTool(spec, {
   slug: 'business-calculators', categoryId: 'cat-business-calculators',
   filterGroup: 'business-calculators', categoryName: BUSINESS_CALCULATORS_CATEGORY,
 }));

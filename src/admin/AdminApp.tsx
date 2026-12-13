@@ -1215,7 +1215,7 @@ export default function AdminApp() {
                       Developer Utilities
                     </span>
                     <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
-                      {progressSummary.categoriesProgress.find((c) => c.slug === 'developer-utilities')?.published ?? 0} / 183
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'developer-utilities')?.published ?? 0} / 184
                     </div>
                     <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
                       183 mega developer tools · 0 bytes uploaded
@@ -1248,7 +1248,7 @@ export default function AdminApp() {
                       Finance Calculators
                     </span>
                     <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
-                      {progressSummary.categoriesProgress.find((c) => c.slug === 'finance-calculators')?.published ?? 0} / 129
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'finance-calculators')?.published ?? 0} / 142
                     </div>
                     <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
                       75 finance/specialised calculators · assumptions stated
@@ -1259,7 +1259,7 @@ export default function AdminApp() {
                       Everyday &amp; Health Calculators
                     </span>
                     <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
-                      {progressSummary.categoriesProgress.find((c) => c.slug === 'everyday-calculators')?.published ?? 0} / 77
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'everyday-calculators')?.published ?? 0} / 91
                     </div>
                     <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
                       65 everyday/date-time calculators · health estimates labelled
@@ -1281,7 +1281,7 @@ export default function AdminApp() {
                       Statistics Calculators
                     </span>
                     <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
-                      {progressSummary.categoriesProgress.find((c) => c.slug === 'statistics-calculators')?.published ?? 0} / 52
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'statistics-calculators')?.published ?? 0} / 56
                     </div>
                     <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
                       25 statistics calculators · population/sample stated
@@ -1292,7 +1292,7 @@ export default function AdminApp() {
                       Physics Calculators
                     </span>
                     <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
-                      {progressSummary.categoriesProgress.find((c) => c.slug === 'physics-calculators')?.published ?? 0} / 56
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'physics-calculators')?.published ?? 0} / 58
                     </div>
                     <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
                       25 physics calculators · SI units, constants pinned
@@ -1314,7 +1314,7 @@ export default function AdminApp() {
                       Chemistry Calculators
                     </span>
                     <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
-                      {progressSummary.categoriesProgress.find((c) => c.slug === 'chemistry-calculators')?.published ?? 0} / 42
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'chemistry-calculators')?.published ?? 0} / 44
                     </div>
                     <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
                       25 chemistry calculators · constants pinned
@@ -1325,7 +1325,7 @@ export default function AdminApp() {
                       Business Calculators
                     </span>
                     <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
-                      {progressSummary.categoriesProgress.find((c) => c.slug === 'business-calculators')?.published ?? 0} / 27
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'business-calculators')?.published ?? 0} / 35
                     </div>
                     <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
                       25 business calculators · currency-agnostic
@@ -1358,7 +1358,7 @@ export default function AdminApp() {
                       Sports Calculators
                     </span>
                     <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
-                      {progressSummary.categoriesProgress.find((c) => c.slug === 'sports-calculators')?.published ?? 0} / 30
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'sports-calculators')?.published ?? 0} / 36
                     </div>
                     <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
                       25 sports calculators · formulas stated
@@ -1369,7 +1369,7 @@ export default function AdminApp() {
                       PDF Tools
                     </span>
                     <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
-                      {progressSummary.categoriesProgress.find((c) => c.slug === 'pdf-utilities')?.published ?? 0} / 24
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'pdf-utilities')?.published ?? 0} / 28
                     </div>
                     <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
                       19 real PDF tools · browser-only
@@ -1413,7 +1413,7 @@ export default function AdminApp() {
                       SEO & Marketing Tools
                     </span>
                     <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
-                      {progressSummary.categoriesProgress.find((c) => c.slug === 'seo-marketing-utilities')?.published ?? 0} / 62
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'seo-marketing-utilities')?.published ?? 0} / 69
                     </div>
                     <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
                       40 SEO/marketing/security tools · browser-only
@@ -1424,7 +1424,7 @@ export default function AdminApp() {
                       Everyday & Education Tools
                     </span>
                     <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
-                      {progressSummary.categoriesProgress.find((c) => c.slug === 'everyday-education-utilities')?.published ?? 0} / 107
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'everyday-education-utilities')?.published ?? 0} / 109
                     </div>
                     <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
                       99 everyday/education/health tools · browser-only
@@ -1457,7 +1457,7 @@ export default function AdminApp() {
                       Automotive Calculators
                     </span>
                     <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
-                      {progressSummary.categoriesProgress.find((c) => c.slug === 'automotive-calculators')?.published ?? 0} / 25
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'automotive-calculators')?.published ?? 0} / 31
                     </div>
                     <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
                       25 automotive calculators · browser-only
@@ -1501,7 +1501,7 @@ export default function AdminApp() {
                       Science Calculators
                     </span>
                     <div className="tv-mono text-2xl font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
-                      {progressSummary.categoriesProgress.find((c) => c.slug === 'science-calculators')?.published ?? 0} / 27
+                      {progressSummary.categoriesProgress.find((c) => c.slug === 'science-calculators')?.published ?? 0} / 33
                     </div>
                     <span className="text-xs block" style={{ color: 'var(--tv-ink-muted)' }}>
                       25 science calculators · browser-only

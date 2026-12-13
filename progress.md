@@ -1918,3 +1918,14 @@
 | `ENG-91` Discovery, Spot-Checks, Search & Regressions | PASS with caveats | Discovery `4,983` engine, unique slugs; `17 + 4,983 = 5,000` exact. CSV parity 65/65 exact browser slugs. All 65 run via runEngineTool on defaults, ok, networkBytes=0, 0 fails. Spot exact: tip 500/total 5,500/per person 1,375; hypotenuse 5; p-value z=1.96 ≈ 0.049996; tiles 62 to buy; carbon footprint 3,348 kg/year; debt snowball 9 months. Search #1: tip calculator, rent vs buy, hypotenuse, t-test calculator, tiles calculator, carbon footprint, click through rate calculator; regressions hex to rgb, password generator, pdf compressor, cricket run rate, zakat calculator, qr code generator intact. |
 | `G-FE-187` Zero Architecture Leaks | PASS (0 leaks) | Scan new file: 0 nickname-as-owner/PostgreSQL/MongoDB/SQLite/MySQL; "Zainab Fatima" preserved. |
 | `G-FE-164` Typecheck, Build & Lint | PASS | Lint exit 0, build exit 0 (main ~2,837 kB gzip ~848 kB; no new dependency; pre-existing >500 kB warning only). Live browser DOM/Wi-Fi-off not executed. |
+
+## Phase 106 — Engine Step 92: 75 Strong Frontend Tools (`DEC-110`)
+- Finance 142, everyday 91, business 35, seo-marketing 69, automotive 31, sports 36, science 33, statistics 56, chemistry 44, physics 58, developer 184, everyday-education 109, pdf 28; tracker `5,075`, locales `30`, design unchanged. Implemented locally; not committed, pushed, or deployed in this run.
+
+### Phase 106 — Gate Checks
+| Gate | Result | Evidence |
+|---|---|---|
+| `G-FE-162` Decision Record (`DEC-110`) | PASS | 75 strong frontend tools (see DEC-110). |
+| `ENG-92` Discovery, Spot-Checks, Search & Regressions | PASS with caveats | Discovery `5,058` engine, unique slugs; `17 + 5,058 = 5,075`. CSV parity 70/71 text slugs exact CSV (step-counter research borderline) + 4 PDF preset SEO pages. All 71 text specs run on defaults, 0 fails; 4 PDF presets run on fixture PDF, under target with download. Spot exact: home affordability payment 78,000/month; debt avalanche 23 months; VO2 max 44.72; period tracker next 2026-12-29; CLV revenue 54,000; Nernst 1.159 V; gamma 1.666667 at 80% c; CSR PEM + private key generated; broken-link checker 5 links classified. Search #1: home affordability calculator, period tracker, csr generator, compress pdf to 100kb, broken link checker, debt avalanche, vo2 max, thesis generator; regressions hex to rgb, password generator, pdf compressor, cricket run rate, zakat calculator, qr code generator intact. |
+| `G-FE-187` Zero Architecture Leaks | PASS (0 leaks) | Scan new files: 0 nickname-as-owner/PostgreSQL/MongoDB/SQLite/MySQL; "Zainab Fatima" preserved. |
+| `G-FE-164` Typecheck, Build & Lint | PASS | Lint exit 0, build exit 0 (main ~2,890 kB gzip ~867 kB; no new dependency; pre-existing >500 kB warning only). Live browser DOM/Wi-Fi-off not executed. |

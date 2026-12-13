@@ -2,6 +2,7 @@ import { createTextTool, EVERYDAY_CALCULATORS_CATEGORY, type TextToolSpec } from
 import { everydayDepth } from '../calculator-depth/specs.ts';
 import { dateTimeDepth } from '../calculator-depth/specs2.ts';
 import { everydayDepth4 } from '../calculator-depth/specs4.ts';
+import { everydayDepth5 } from '../calculator-depth/specs5.ts';
 
 // Step 65 mega expansion — 25 Everyday & Health calculators from the
 // verified CSV (TV-T-6599, 6622, 6924–6926, 6928, 6932–6933, 6937, 6940,
@@ -451,7 +452,7 @@ const specs: TextToolSpec[] = [
     'Volume = length × width × thickness'),
 ];
 
-export const tools = [...specs, ...everydayDepth, ...dateTimeDepth, ...everydayDepth4].map((spec) => createTextTool(spec, {
+export const tools = [...specs, ...everydayDepth, ...dateTimeDepth, ...everydayDepth4, ...everydayDepth5].map((spec) => createTextTool(spec, {
   slug: 'everyday-calculators',
   categoryId: 'cat-everyday-calculators',
   filterGroup: 'everyday-calculators',
