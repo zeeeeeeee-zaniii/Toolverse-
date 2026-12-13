@@ -1,6 +1,7 @@
 import { scienceDepth4 } from '../calculator-depth/specs4.ts';
 import { scienceDepth5 } from '../calculator-depth/specs5.ts';
 import { createTextTool, SCIENCE_CALCULATORS_CATEGORY, type TextToolSpec } from '../text-utilities/template.ts';
+import { scienceDepth7 } from '../calculator-depth/specs7.ts';
 // Step 81 mega — 25 Science calculators, exact CSV TV-T-7565–7589, browser-only.
 type Compute = TextToolSpec['compute']; type Field = TextToolSpec['fields'][number];
 function mk(slug:string,titleEn:string,summaryEn:string,keywords:string[],fields:Field[],compute:Compute,methodText:string):TextToolSpec{
@@ -37,5 +38,5 @@ const specs:TextToolSpec[]=[
  mk('population-growth-calculator','Population Growth Calculator','Exponential population growth.',['population growth calculator'],[f('start','Starting population',1000000),f('ratePct','Annual growth rate (%)',2),f('years','Years',10)],({start,ratePct,years})=>{const p=pos(start,'Population')*(1+Number(ratePct)/100)**pos(years,'Years',1000);const dbl=Number(ratePct)>0?Math.LN2/Math.log(1+Number(ratePct)/100):Infinity;return out(`Population after ${r(pos(years,'Years',1000))} years ≈ ${r(Math.round(p))}\nDoubling time ≈ ${dbl===Infinity?'— (no growth)':r(dbl)+' years'}`,'Constant-rate model; real growth slows with resources.');},'P = P0 × (1+r)^t'),
  mk('logistic-growth-calculator','Logistic Growth Calculator','Population with carrying capacity.',['logistic growth calculator'],[f('start','Starting population',100),f('capacity','Carrying capacity K',10000),f('rate','Growth rate r (per year)',0.5),f('years','Years',5)],({start,capacity,rate,years})=>{const p0=pos(start,'Population'),K=pos(capacity,'Carrying capacity');if(p0>=K)throw new Error('Starting population must be below carrying capacity.');const t=pos(years,'Years',1000);const p=K/(1+((K-p0)/p0)*Math.exp(-pos(rate,'Growth rate',100)*t));return out(`Population after ${r(t)} years ≈ ${r(Math.round(p))} (of K = ${r(K)})`,'S-curve: fast growth slows as population nears K.');},'P = K ÷ (1 + ((K−P0)/P0)·e^(−rt))'),
 ];
-export const tools=[...specs, ...scienceDepth4, ...scienceDepth5].map(spec=>createTextTool(spec,{slug:'science-calculators',categoryId:'cat-science-calculators',filterGroup:'science-calculators',categoryName:SCIENCE_CALCULATORS_CATEGORY}));
+export const tools=[...specs, ...scienceDepth4, ...scienceDepth5, ...scienceDepth7].map(spec=>createTextTool(spec,{slug:'science-calculators',categoryId:'cat-science-calculators',filterGroup:'science-calculators',categoryName:SCIENCE_CALCULATORS_CATEGORY}));
 export default tools;

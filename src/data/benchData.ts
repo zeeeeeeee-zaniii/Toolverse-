@@ -937,7 +937,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'construction-calculators',
     label: { en: 'Construction Calculators', ur: 'تعمیراتی کیلکولیٹر (Construction Calculators)', hi: 'Construction Calculators', ar: 'Construction Calculators', bn: 'Construction Calculators' },
     shortDesc: {
-      en: '27 construction calculators: cement, aggregate, bricks, blocks, steel, rebar, excavation, asphalt, stairs, insulation, plaster, grout, septic tank, driveway, patio, house/pool/solar cost. Assumptions stated. Browser-only.',
+      en: '42 construction calculators: cement, aggregate, bricks, blocks, steel, rebar, excavation, asphalt, stairs, insulation, plaster, grout, septic tank, driveway, patio, house/pool/solar cost. Assumptions stated. Browser-only.',
       ur: '25 تعمیراتی کیلکولیٹر: سیمنٹ، بجری، اینٹ، سریا، کھدائی، سیڑھی، پلستر، گھر اور سولر لاگت — صفر بائٹس اپلوڈ',
       hi: '25 निर्माण कैलकुलेटर: सीमेंट, ईंट, स्टील, खुदाई, सीढ़ी, प्लास्टर, घर और सोलर लागत — 0 बाइट अपलोड',
       ar: '25 حاسبة بناء: الأسمنت والطوب والفولاذ والحفر والسلالم والجص وتكلفة المنزل والطاقة الشمسية — صفر بايت مرفوع',
@@ -957,7 +957,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'music-calculators',
     label: { en: 'Music Calculators', ur: 'موسیقی کیلکولیٹر (Music Calculators)', hi: 'Music Calculators', ar: 'Music Calculators', bn: 'Music Calculators' },
     shortDesc: {
-      en: '27 music calculators: BPM, BPM to ms, tempo, note frequency, chord/scale finder, interval, transposition, capo, delay/reverb time, latency, sample rate, bit depth, concert pitch, cents, chord progressions, royalties. Browser-only.',
+      en: '30 music calculators: BPM, BPM to ms, tempo, note frequency, chord/scale finder, interval, transposition, capo, delay/reverb time, latency, sample rate, bit depth, concert pitch, cents, chord progressions, royalties. Browser-only.',
       ur: '25 موسیقی کیلکولیٹر: BPM، نوٹ فریکوئنسی، کورڈ اور اسکیل، انٹرول، کیپو، ڈیلے ٹائم، رائلٹی — صفر بائٹس اپلوڈ',
       hi: '25 संगीत कैलकुलेटर: BPM, नोट आवृत्ति, कॉर्ड और स्केल, अंतराल, कैपो, डिले समय, रॉयल्टी — 0 बाइट अपलोड',
       ar: '25 حاسبة موسيقى: BPM وتردد النغمة والوتر والمقياس والفاصل والكابو ووقت التأخير والعوائد — صفر بايت مرفوع',
@@ -967,7 +967,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'photography-calculators',
     label: { en: 'Photography Calculators', ur: 'فوٹوگرافی کیلکولیٹر (Photography Calculators)', hi: 'Photography Calculators', ar: 'Photography Calculators', bn: 'Photography Calculators' },
     shortDesc: {
-      en: '27 photography calculators: depth of field, exposure EV, aperture, shutter speed, ISO, hyperfocal, field of view, crop factor, print size, megapixels, aspect ratio, rule of thirds, golden/blue hour, light meter, flash guide number, macro. Browser-only.',
+      en: '30 photography calculators: depth of field, exposure EV, aperture, shutter speed, ISO, hyperfocal, field of view, crop factor, print size, megapixels, aspect ratio, rule of thirds, golden/blue hour, light meter, flash guide number, macro. Browser-only.',
       ur: '25 فوٹوگرافی کیلکولیٹر: ڈیپتھ آف فیلڈ، ایکسپوژر، اپرچر، شٹر سپیڈ، ISO، گولڈن آور، فلیش — صفر بائٹس اپلوڈ',
       hi: '25 photography calculators: depth of field, exposure EV, aperture, shutter speed, ISO, hyperfocal, field of view, crop factor, print size, megapixels, aspect ratio, rule of thirds, golden/blue hour, light meter, flash guide number, macro. Browser-only.',
       ar: '25 photography calculators: depth of field, exposure EV, aperture, shutter speed, ISO, hyperfocal, field of view, crop factor, print size, megapixels, aspect ratio, rule of thirds, golden/blue hour, light meter, flash guide number, macro. Browser-only.',
@@ -977,7 +977,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'ecommerce-calculators',
     label: { en: 'E-commerce Calculators', ur: 'ای کامرس کیلکولیٹر (E-commerce Calculators)', hi: 'E-commerce Calculators', ar: 'E-commerce Calculators', bn: 'E-commerce Calculators' },
     shortDesc: {
-      en: '25 e-commerce calculators: shipping cost, volumetric weight, profit margin, Amazon FBA/eBay/Etsy/Shopify/PayPal/Stripe/Square fees (editable %), dropshipping profit, pricing, reorder point, safety stock, EOQ, returns, refunds, chargebacks. Browser-only.',
+      en: '28 e-commerce calculators: shipping cost, volumetric weight, profit margin, Amazon FBA/eBay/Etsy/Shopify/PayPal/Stripe/Square fees (editable %), dropshipping profit, pricing, reorder point, safety stock, EOQ, returns, refunds, chargebacks. Browser-only.',
       ur: '25 ای کامرس کیلکولیٹر: شپنگ خرچ، والیومیٹرک وزن، منافع مارجن، مارکیٹ پلیس فیس، ری آرڈر پوائنٹ — صفر بائٹس اپلوڈ',
       hi: '25 e-commerce calculators: shipping cost, volumetric weight, profit margin, Amazon FBA/eBay/Etsy/Shopify/PayPal/Stripe/Square fees (editable %), dropshipping profit, pricing, reorder point, safety stock, EOQ, returns, refunds, chargebacks. Browser-only.',
       ar: '25 e-commerce calculators: shipping cost, volumetric weight, profit margin, Amazon FBA/eBay/Etsy/Shopify/PayPal/Stripe/Square fees (editable %), dropshipping profit, pricing, reorder point, safety stock, EOQ, returns, refunds, chargebacks. Browser-only.',
@@ -987,7 +987,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'science-calculators',
     label: { en: 'Science Calculators', ur: 'سائنس کیلکولیٹر (Science Calculators)', hi: 'Science Calculators', ar: 'Science Calculators', bn: 'Science Calculators' },
     shortDesc: {
-      en: '33 science calculators: gas law, viscosity, surface tension, refractive index, specific/API gravity, Baumé, Brix, Plato, ABV, proof, osmolarity, buffer, cell culture, PCR, primer Tm, DNA/RNA/protein concentration, enzyme activity, growth. Browser-only.',
+      en: '39 science calculators: gas law, viscosity, surface tension, refractive index, specific/API gravity, Baumé, Brix, Plato, ABV, proof, osmolarity, buffer, cell culture, PCR, primer Tm, DNA/RNA/protein concentration, enzyme activity, growth. Browser-only.',
       ur: '25 سائنس کیلکولیٹر: گیس لا، وسکوسٹی، ریفریکٹو انڈیکس، بفر، PCR، DNA ارتکاز، نمو — صفر بائٹس اپلوڈ',
       hi: '25 science calculators: gas law, viscosity, surface tension, refractive index, specific/API gravity, Baumé, Brix, Plato, ABV, proof, osmolarity, buffer, cell culture, PCR, primer Tm, DNA/RNA/protein concentration, enzyme activity, growth. Browser-only.',
       ar: '25 science calculators: gas law, viscosity, surface tension, refractive index, specific/API gravity, Baumé, Brix, Plato, ABV, proof, osmolarity, buffer, cell culture, PCR, primer Tm, DNA/RNA/protein concentration, enzyme activity, growth. Browser-only.',
@@ -1017,7 +1017,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'finance-calculators',
     label: { en: 'Finance Calculators', ur: 'مالی کیلکولیٹر (Finance Calculators)', hi: 'वित्त कैलकुलेटर (Finance Calculators)', ar: 'حاسبات المالية', bn: 'অর্থ ক্যালকুলেটর (Finance Calculators)' },
     shortDesc: {
-      en: '142 finance/specialised calculators incl. VAT/GST, markup/margin, profit, ratios, ROA/ROE, P/E, EPS, market cap: real estate, rental yield, freight, customs, wedding budget, EMI, loan, mortgage, SIP, EMI, loan, mortgage, SIP, FD, retirement, salary, break-even, ROI, NPV and IRR with stated assumptions',
+      en: '164 finance/specialised calculators incl. VAT/GST, markup/margin, profit, ratios, ROA/ROE, P/E, EPS, market cap: real estate, rental yield, freight, customs, wedding budget, EMI, loan, mortgage, SIP, EMI, loan, mortgage, SIP, FD, retirement, salary, break-even, ROI, NPV and IRR with stated assumptions',
       ur: '25 مالی کیلکولیٹر: قسط، قرض، رہن، بچت، ریٹائرمنٹ، تنخواہ اور سرمایہ کاری — مفروضے واضح لکھے ہیں',
       hi: '25 वित्त कैलकुलेटर: EMI, ऋण, बंधक, SIP, FD, सेवानिवृत्ति, वेतन, ROI, NPV और IRR — मान्यताएँ स्पष्ट',
       ar: '25 حاسبة مالية: القسط والقرض والرهن والادخار والتقاعد والراتب والعائد — مع ذكر الافتراضات',
@@ -1027,7 +1027,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'everyday-calculators',
     label: { en: 'Everyday & Health Calculators', ur: 'روزمرہ اور صحت کیلکولیٹر (Everyday & Health Calculators)', hi: 'रोज़मर्रा और स्वास्थ्य कैलकुलेटर (Everyday & Health Calculators)', ar: 'حاسبات يومية وصحية', bn: 'প্রতিদিনের ও স্বাস্থ্য ক্যালকুলেটর (Everyday & Health Calculators)' },
     shortDesc: {
-      en: '91 everyday/date-time calculators: days until Eid/Ramadan/exam, sunrise/sunset, moon phase, age, GPA, age, GPA, attendance, paint, tiles, fuel and electricity bill, BMI, BMR, TDEE, sleep cycles',
+      en: '134 everyday/date-time calculators: days until Eid/Ramadan/exam, sunrise/sunset, moon phase, age, GPA, age, GPA, attendance, paint, tiles, fuel and electricity bill, BMI, BMR, TDEE, sleep cycles',
       ur: '25 روزمرہ کیلکولیٹر: عمر، جی پی اے، حاضری، پینٹ، ٹائل، ایندھن، بجلی بل، بی ایم آئی اور نیند',
       hi: '25 रोज़मर्रा कैलकुलेटर: आयु, GPA, उपस्थिति, पेंट, टाइल, ईंधन, बिजली बिल, BMI और नींद',
       ar: '25 حاسبة يومية: العمر والمعدل والحضور والدهان والبلاط والوقود وفاتورة الكهرباء ومؤشر كتلة الجسم والنوم',
@@ -1037,7 +1037,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'geometry-calculators',
     label: { en: 'Geometry Calculators', ur: 'جیومیٹری کیلکولیٹر (Geometry Calculators)', hi: 'ज्यामिति कैलकुलेटर (Geometry Calculators)', ar: 'حاسبات الهندسة', bn: 'জ্যামিতি ক্যালকুলেটর (Geometry Calculators)' },
     shortDesc: {
-      en: '44 geometry calculators: area, volume, distance, midpoint, slope, arc, chord and regular polygons',
+      en: '59 geometry calculators: area, volume, distance, midpoint, slope, arc, chord and regular polygons',
       ur: '25 جیومیٹری کیلکولیٹر: رقبہ، حجم، فاصلہ اور ڈھلوان',
       hi: '25 ज्यामिति कैलकुलेटर: क्षेत्रफल, आयतन, दूरी, ढलान',
       ar: '25 حاسبة هندسة: المساحة والحجم والمسافة والميل',
@@ -1047,7 +1047,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'statistics-calculators',
     label: { en: 'Statistics Calculators', ur: 'شماریات کیلکولیٹر (Statistics Calculators)', hi: 'सांख्यिकी कैलकुलेटर (Statistics Calculators)', ar: 'حاسبات الإحصاء', bn: 'পরিসংখ্যান ক্যালকুলেটর (Statistics Calculators)' },
     shortDesc: {
-      en: '56 statistics calculators incl. skewness, kurtosis, covariance, moving average, R², outliers, histogram, distributions: mean, median, variance, standard deviation, quartiles, correlation, regression, probability distributions',
+      en: '62 statistics calculators incl. skewness, kurtosis, covariance, moving average, R², outliers, histogram, distributions: mean, median, variance, standard deviation, quartiles, correlation, regression, probability distributions',
       ur: '25 شماریات کیلکولیٹر: اوسط، وسطانیہ، انحراف اور احتمال',
       hi: '25 सांख्यिकी कैलकुलेटर: माध्य, माध्यिका, विचलन, संभावना',
       ar: '25 حاسبة إحصاء: المتوسط والوسيط والانحراف والاحتمال',
@@ -1057,7 +1057,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'physics-calculators',
     label: { en: 'Physics Calculators', ur: 'طبیعیات کیلکولیٹر (Physics Calculators)', hi: 'भौतिकी कैलकुलेटर (Physics Calculators)', ar: 'حاسبات الفيزياء', bn: 'পদার্থবিজ্ঞান ক্যালকুলেটর (Physics Calculators)' },
     shortDesc: {
-      en: '58 physics calculators incl. angular motion, collisions, SHM, decibel, gas laws, Bernoulli: velocity, force, energy, momentum, gravity, projectile, pendulum, Doppler, ideal gas, photon, lens',
+      en: '61 physics calculators incl. angular motion, collisions, SHM, decibel, gas laws, Bernoulli: velocity, force, energy, momentum, gravity, projectile, pendulum, Doppler, ideal gas, photon, lens',
       ur: '25 طبیعیات کیلکولیٹر: رفتار، قوت، توانائی اور کشش ثقل',
       hi: '25 भौतिकी कैलकुलेटर: वेग, बल, ऊर्जा, गुरुत्व',
       ar: '25 حاسبة فيزياء: السرعة والقوة والطاقة والجاذبية',
@@ -1077,7 +1077,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'chemistry-calculators',
     label: { en: 'Chemistry Calculators', ur: 'کیمسٹری کیلکولیٹر (Chemistry Calculators)', hi: 'रसायन कैलकुलेटर (Chemistry Calculators)', ar: 'حاسبات الكيمياء', bn: 'রসায়ন ক্যালকুলেটর (Chemistry Calculators)' },
     shortDesc: {
-      en: '44 chemistry calculators incl. empirical/molecular formula, stoichiometry, limiting reactant, dilution, colligative properties, Ka: molarity, dilution, pH, pOH, percent yield, titration, buffer pH, equilibrium, enthalpy, Gibbs energy, moles, gas volume, Arrhenius, Faraday law',
+      en: '45 chemistry calculators incl. empirical/molecular formula, stoichiometry, limiting reactant, dilution, colligative properties, Ka: molarity, dilution, pH, pOH, percent yield, titration, buffer pH, equilibrium, enthalpy, Gibbs energy, moles, gas volume, Arrhenius, Faraday law',
       ur: '25 کیمسٹری کیلکولیٹر: مولیریٹی، pH، ٹائٹریشن، مول اور گیس حجم',
       hi: '25 रसायन कैलकुलेटर: मोलरता, pH, अनुमापन, मोल, गैस आयतन',
       ar: '25 حاسبة كيمياء: المولارية والأس الهيدروجيني والمعايرة والمولات',
@@ -1107,7 +1107,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'cooking-calculators',
     label: { en: 'Cooking Calculators', ur: 'کھانا پکانے کیلکولیٹر (Cooking Calculators)', hi: 'खाना पकाने कैलकुलेटर (Cooking Calculators)', ar: 'حاسبات الطبخ', bn: 'রান্নার ক্যালকুলেটর (Cooking Calculators)' },
     shortDesc: {
-      en: '27 cooking calculators: baker percentage, pizza dough, hydration, coffee ratio, cold brew, brine, turkey time, egg timer, pasta/rice water, syrup, tempering, jam, fermentation salt, yeast, oven temperature, cups to grams',
+      en: '38 cooking calculators: baker percentage, pizza dough, hydration, coffee ratio, cold brew, brine, turkey time, egg timer, pasta/rice water, syrup, tempering, jam, fermentation salt, yeast, oven temperature, cups to grams',
       ur: '25 کھانا پکانے کیلکولیٹر: پیزا آٹا، کافی، چاول پانی، خمیر اور کپ سے گرام',
       hi: '25 खाना पकाने कैलकुलेटर: पिज़्ज़ा आटा, कॉफ़ी, चावल पानी, यीस्ट, कप से ग्राम',
       ar: '25 حاسبة طبخ: عجينة البيتزا والقهوة والأرز والخميرة والأكواب إلى غرام',
@@ -1117,7 +1117,7 @@ export const TOOL_FILTER_CATEGORIES: CategoryFilterMeta[] = [
     id: 'sports-calculators',
     label: { en: 'Sports Calculators', ur: 'کھیل کیلکولیٹر (Sports Calculators)', hi: 'खेल कैलकुलेटर (Sports Calculators)', ar: 'حاسبات الرياضة', bn: 'খেলাধুলার ক্যালকুলেটর (Sports Calculators)' },
     shortDesc: {
-      en: '36 sports calculators: rowing pace, golf handicap, cricket run rate, football points, baseball ERA, Elo rating, marathon, triathlon, calories, Wilks, Sinclair, FTP, TSS, CTL, ATL, swim CSS, VDOT, surfboard volume',
+      en: '40 sports calculators: rowing pace, golf handicap, cricket run rate, football points, baseball ERA, Elo rating, marathon, triathlon, calories, Wilks, Sinclair, FTP, TSS, CTL, ATL, swim CSS, VDOT, surfboard volume',
       ur: '25 کھیل کیلکولیٹر: کرکٹ رن ریٹ، میراتھن، FTP، کیلوریز اور VDOT',
       hi: '25 खेल कैलकुलेटर: क्रिकेट रन रेट, मैराथन, FTP, कैलोरी, VDOT',
       ar: '25 حاسبة رياضة: معدل الكريكيت والماراثون والسعرات وFTP',

@@ -1,4 +1,6 @@
 import { createTextTool, ECOMMERCE_CALCULATORS_CATEGORY, type TextToolSpec } from '../text-utilities/template.ts';
+import { ecommerceDepth6 } from '../calculator-depth/specs6.ts';
+import { ecommerceDepth7 } from '../calculator-depth/specs7.ts';
 // Step 81 mega — 25 E-commerce calculators, exact CSV TV-T-7435–7459, browser-only.
 // Fee % defaults are editable examples — always check the platform's current fee page.
 type Compute = TextToolSpec['compute']; type Field = TextToolSpec['fields'][number];
@@ -42,5 +44,5 @@ const specs:TextToolSpec[]=[
  mk('storage-fee-calculator','Storage Fee Calculator','Monthly storage cost from volume and rate.',['storage fee calculator','warehouse cost calculator'],[f('volume','Stored volume (cubic feet)',100),f('rate','Rate per cubic foot per month',80),f('months','Months stored',3)],({volume,rate,months})=>out(`Storage cost = ${r(pos(volume,'Volume')*nonNeg(rate,'Rate')*pos(months,'Months',120))} for ${r(pos(months,'Months',120))} months`,'Slow-moving stock quietly eats margin — discount before long-term fees hit.'),'cost = volume × rate × months'),
  mk('fulfillment-fee-calculator','Fulfillment Fee Calculator','Pick/pack/ship cost per order.',['fulfillment fee calculator','pick pack calculator'],[f('pick','Pick fee',80),f('pack','Pack fee',60),f('ship','Shipping charged by fulfilment centre',350),f('orders','Orders per month',500)],({pick,pack,ship,orders})=>{const per=nonNeg(pick,'Pick fee')+nonNeg(pack,'Pack fee')+nonNeg(ship,'Shipping');return out(`Fulfilment cost per order = ${r(per)}\nMonthly total at ${r(pos(orders,'Orders'))} orders = ${r(per*pos(orders,'Orders'))}`,'Compare against doing it yourself including your time and packaging.');},'per order = pick + pack + shipping'),
 ];
-export const tools=specs.map(spec=>createTextTool(spec,{slug:'ecommerce-calculators',categoryId:'cat-ecommerce-calculators',filterGroup:'ecommerce-calculators',categoryName:ECOMMERCE_CALCULATORS_CATEGORY}));
+export const tools=[...specs, ...ecommerceDepth6, ...ecommerceDepth7].map(spec=>createTextTool(spec,{slug:'ecommerce-calculators',categoryId:'cat-ecommerce-calculators',filterGroup:'ecommerce-calculators',categoryName:ECOMMERCE_CALCULATORS_CATEGORY}));
 export default tools;

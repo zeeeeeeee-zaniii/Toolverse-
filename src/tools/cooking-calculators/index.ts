@@ -1,5 +1,7 @@
 import { createTextTool, COOKING_CALCULATORS_CATEGORY, type TextToolSpec } from '../text-utilities/template.ts';
 import { cookingDepth } from '../calculator-depth/specs.ts';
+import { cookingDepth6 } from '../calculator-depth/specs6.ts';
+import { cookingDepth7 } from '../calculator-depth/specs7.ts';
 // Step 68 mega — 25 Cooking calculators, exact CSV TV-T-7243–7267, browser-only. Ingredient pins stated.
 type Compute = TextToolSpec['compute']; type Field = TextToolSpec['fields'][number];
 function mk(slug:string,titleEn:string,summaryEn:string,keywords:string[],fields:Field[],compute:Compute,methodText:string):TextToolSpec{
@@ -37,5 +39,5 @@ const specs:TextToolSpec[]=[
  cup('milk-cups-to-grams-calculator','Milk',245,'milk cups to grams'),
  cup('water-cups-to-grams-calculator','Water',236.588,'water cups to grams'),
 ];
-export const tools=[...specs, ...cookingDepth].map(spec=>createTextTool(spec,{slug:'cooking-calculators',categoryId:'cat-cooking-calculators',filterGroup:'cooking-calculators',categoryName:COOKING_CALCULATORS_CATEGORY}));
+export const tools=[...specs, ...cookingDepth, ...cookingDepth6, ...cookingDepth7].map(spec=>createTextTool(spec,{slug:'cooking-calculators',categoryId:'cat-cooking-calculators',filterGroup:'cooking-calculators',categoryName:COOKING_CALCULATORS_CATEGORY}));
 export default tools;

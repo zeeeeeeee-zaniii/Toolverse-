@@ -3,6 +3,7 @@ import { physicsDepth } from '../calculator-depth/specs.ts';
 import { physicsDepth3 } from '../calculator-depth/specs3.ts';
 import { physicsDepth4 } from '../calculator-depth/specs4.ts';
 import { physicsDepth5 } from '../calculator-depth/specs5.ts';
+import { physicsDepth6 } from '../calculator-depth/specs6.ts';
 
 // Step 66 mega expansion — 25 Physics calculators from verified CSV.
 // SI units stated; constants pinned; browser-only (0 bytes uploaded).
@@ -140,7 +141,7 @@ const specs: TextToolSpec[] = [
         'Thin-lens sign convention: positive image distance = real image on far side'); }, '1/f = 1/dₒ + 1/dᵢ'),
 ];
 
-export const tools = [...specs, ...physicsDepth, ...physicsDepth3, ...physicsDepth4, ...physicsDepth5].map((spec) => createTextTool(spec, {
+export const tools = [...specs, ...physicsDepth, ...physicsDepth3, ...physicsDepth4, ...physicsDepth5, ...physicsDepth6].map((spec) => createTextTool(spec, {
   slug: 'physics-calculators', categoryId: 'cat-physics-calculators',
   filterGroup: 'physics-calculators', categoryName: PHYSICS_CALCULATORS_CATEGORY,
 }));
