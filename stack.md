@@ -105,3 +105,4 @@
 - **Engine Step 88 (`43` Mega File Tools Only):** shared pure-function specs (`src/tools/mega-depth/specs4.ts`) imported by existing mega categories, existing pdf.js/jsPDF/js-yaml/smol-toml, no new dependency (`4,843` total live tools, `30` locales).
 - **Engine Step 89 (`54` Research Browser Tools):** shared specs (`src/tools/mega-depth/specs5.ts`), qrcode/jsqr/lamejs dynamic-import lazy chunks only (`4,897` total live tools, `30` locales).
 - **Engine Step 90 (`38` Traffic-Cluster International Tools):** shared specs (`src/tools/mega-depth/specs6.ts`), qrcode lazy only, no new dependency (`4,935` total live tools, `30` locales).
+- **Engine Step 91 (`65` Final Calculators to 5,000):** shared pure-function specs (`src/tools/calculator-depth/specs4.ts`) imported by existing calculator/SEO categories, no new dependency (`5,000` total live tools exact, `30` locales).

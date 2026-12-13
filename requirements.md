@@ -1102,3 +1102,7 @@ ToolVerse helps visitors find the right browser utility for their task quickly, 
 ## §100 — Engine Step 90: 38 Traffic-Cluster International Tools (DEC-108)
 1. **Scope:** Traffic clusters pehle, international audience dhyan mein. Audit first — Step 89 Pakistan cluster tools already existed, duplicates nahi banaye; sirf missing international variants: passport/visa photo presets (US/UK/EU/Schengen/India/UAE/China/Canada/Australia/Pakistan), compress image 20/50/100/200KB pages, QR variants (WiFi/vCard/WhatsApp/URL/email/SMS/phone/location), generic income tax/electricity bill/gold/land area, GPA/grade/SAT-ACT student tools, prayer any city, Qibla, Hijri both directions. Presets/formulas stated, official claim nahi.
 2. **Scale:** Tracker `4,935` (`17` core + `4,918` engine); locales `30`. No new dependency; main chunk ~2,794 kB (gzip ~832 kB).
+
+## §101 — Engine Step 91: Final 65 Calculators to Exactly 5,000 (DEC-109)
+1. **Scope:** Finance +13 → 129, Everyday/Health +12 → 77, Geometry +7 → 44, Statistics +6 → 52, Physics +6 → 56, Chemistry +4 → 42, Engineering +3 → 42, Construction +2 → 27, Sports +3 → 30, Music +2 → 27, Photography +2 → 27, Science +2 → 27, SEO/Marketing +3 → 62. Exact CSV browser slugs 65/65, EN+UR + Roman Urdu keywords, existing standard-io shell/classes, homepage mega-first, no UI/UX design change. Assumptions/estimates stated in-tool.
+2. **Scale:** Tracker `5,000` exact (`17` core + `4,983` engine); locales `30`. No new dependency; main chunk ~2,837 kB (gzip ~848 kB).

@@ -469,3 +469,6 @@ Existing theme/classes/shells preserved; tools sit in existing developer/file/ev
 
 ## §73 — Engine Step 90: 38 Traffic-Cluster International Tools (DEC-108)
 - No UI/UX design change: existing shells, classes, icons and card tokens reused; homepage mega-first order unchanged. Gate 79/80 carried from identical template pattern, no live browser visual check.
+
+## §74 — Engine Step 91: Final 65 Calculators to Exactly 5,000 (DEC-109)
+- No UI/UX design change: existing standard-io shell, classes, icons and card tokens reused; tools sit in existing calculator homepage sections, mega-first order unchanged. Gate 79/80 carried from identical template pattern, no live browser visual check.

@@ -1,5 +1,6 @@
 import { createTextTool, GEOMETRY_CALCULATORS_CATEGORY, type TextToolSpec } from '../text-utilities/template.ts';
 import { geometryDepth } from '../calculator-depth/specs.ts';
+import { geometryDepth4 } from '../calculator-depth/specs4.ts';
 
 // Step 66 mega expansion — 25 Geometry calculators from verified CSV.
 // Exact formulas, units stated, browser-only (0 bytes uploaded).
@@ -125,7 +126,7 @@ const specs: TextToolSpec[] = [
       return out(`Area = ${r(n * s * apothem / 2)} square units\nPerimeter = ${r(n * s)} units\nApothem = ${r(apothem)} units\nInterior angle = ${r((n-2)*180/n)}°`, 'Regular polygon: all sides and angles equal'); }, 'A = n·s·a/2'),
 ];
 
-export const tools = [...specs, ...geometryDepth].map((spec) => createTextTool(spec, {
+export const tools = [...specs, ...geometryDepth, ...geometryDepth4].map((spec) => createTextTool(spec, {
   slug: 'geometry-calculators', categoryId: 'cat-geometry-calculators',
   filterGroup: 'geometry-calculators', categoryName: GEOMETRY_CALCULATORS_CATEGORY,
 }));

@@ -1,6 +1,7 @@
 import { createTextTool, ENGINEERING_CALCULATORS_CATEGORY, type TextToolSpec } from '../text-utilities/template.ts';
 import { engineeringDepth } from '../calculator-depth/specs.ts';
 import { engineeringDepth3 } from '../calculator-depth/specs3.ts';
+import { engineeringDepth4 } from '../calculator-depth/specs4.ts';
 
 // Step 67 mega expansion — 25 Engineering calculators from verified CSV.
 // Exact formulas, units/assumptions stated, browser-only (0 bytes uploaded).
@@ -152,7 +153,7 @@ const specs: TextToolSpec[] = [
       return out(`Volume = ${r(yd)} cubic yards\n= ${r(yd*0.764555)} m³`, 'Depth entered in inches; add wastage for ordering'); }, 'yd³ = L×W×D(ft) ÷ 27'),
 ];
 
-export const tools = [...specs, ...engineeringDepth, ...engineeringDepth3].map((spec) => createTextTool(spec, {
+export const tools = [...specs, ...engineeringDepth, ...engineeringDepth3, ...engineeringDepth4].map((spec) => createTextTool(spec, {
   slug: 'engineering-calculators', categoryId: 'cat-engineering-calculators',
   filterGroup: 'engineering-calculators', categoryName: ENGINEERING_CALCULATORS_CATEGORY,
 }));

@@ -1907,3 +1907,14 @@
 | `ENG-90` Discovery & Spot-Checks | PASS with caveats | Discovery `4,918` engine, unique slugs; `17 + 4,918 = 4,935`; text 130, finance 116, image 79, file 108; all 38 new slugs discovered. Spot exact: 88% = GPA 3.3 B+; CGPA 8.5/10 = 80.75%; UK 68% = 2:1; SAT 1300 ≈ ACT 27; ACT 28 ≈ SAT 1310; Qibla Lahore 260.31° West; 1 Ramadan 1447 = 2026-02-18; 2026-12-13 = Rajab 4, 1448 AH; WiFi/vCard/WhatsApp/URL/email/SMS/phone/location QR payloads generated as SVG. Search #1: us passport photo, wifi qr, gpa converter, qibla direction, compress image to 50kb, sat to act, prayer times dubai; regressions hex to rgb, password generator, pdf compressor, zakat calculator, qr code generator intact. Canvas JPEG photo/KB tools need browser canvas — honest error in Node, same pattern as existing exact-KB tool. |
 | `G-FE-187` Zero Architecture Leaks | PASS (0 leaks) | Scan new file: 0 nickname-as-owner/PostgreSQL/MongoDB/SQLite/MySQL; "Zainab Fatima" preserved. |
 | `G-FE-164` Typecheck, Build & Lint | PASS | Lint exit 0, build exit 0 (main ~2,794 kB gzip ~832 kB; no new dependency; pre-existing >500 kB warning only). Live browser DOM/Wi-Fi-off not executed. |
+
+## Phase 105 — Engine Step 91: Final 65 Calculators to Exactly 5,000 (`DEC-109`)
+- Finance 129, everyday 77, geometry 44, statistics 52, physics 56, chemistry 42, engineering 42, construction 27, sports 30, music 27, photography 27, science 27, seo-marketing 62; tracker `5,000` exact, locales `30`, design unchanged. Implemented locally; not committed, pushed, or deployed in this run.
+
+### Phase 105 — Gate Checks
+| Gate | Result | Evidence |
+|---|---|---|
+| `G-FE-162` Decision Record (`DEC-109`) | PASS | Final 65 calculators (see DEC-109). |
+| `ENG-91` Discovery, Spot-Checks, Search & Regressions | PASS with caveats | Discovery `4,983` engine, unique slugs; `17 + 4,983 = 5,000` exact. CSV parity 65/65 exact browser slugs. All 65 run via runEngineTool on defaults, ok, networkBytes=0, 0 fails. Spot exact: tip 500/total 5,500/per person 1,375; hypotenuse 5; p-value z=1.96 ≈ 0.049996; tiles 62 to buy; carbon footprint 3,348 kg/year; debt snowball 9 months. Search #1: tip calculator, rent vs buy, hypotenuse, t-test calculator, tiles calculator, carbon footprint, click through rate calculator; regressions hex to rgb, password generator, pdf compressor, cricket run rate, zakat calculator, qr code generator intact. |
+| `G-FE-187` Zero Architecture Leaks | PASS (0 leaks) | Scan new file: 0 nickname-as-owner/PostgreSQL/MongoDB/SQLite/MySQL; "Zainab Fatima" preserved. |
+| `G-FE-164` Typecheck, Build & Lint | PASS | Lint exit 0, build exit 0 (main ~2,837 kB gzip ~848 kB; no new dependency; pre-existing >500 kB warning only). Live browser DOM/Wi-Fi-off not executed. |
