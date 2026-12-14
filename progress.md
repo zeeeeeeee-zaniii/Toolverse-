@@ -1951,3 +1951,16 @@
 | `ENG-94` Discovery, Spot-Checks, Search & Regressions | PASS with caveats | Discovery `5,313` engine, unique slugs; `17 + 5,313 = 5,330`. CSV parity 120/120 exact browser slugs. All 120 run via runEngineTool on defaults, ok, networkBytes=0, 0 fails. Spot exact: cuboid SA 248/volume 240; electric field 120 V/m; oxidation number +6; mortgage affordability payment 84,000, loan 7,628,830.97; blood sugar 110 mg/dL=6.105823 mmol/L; truss moment 90 kN·m/chord 60 kN; kitchen remodel 1,440,000→1,584,000 with contingency; rice 2 cups=370 g; crosswind 12.855752 kn; key finder C major 7/7; Richter M6 energy 6.310e13 J, 31.622777× M5; rate limit 1 req/sec/user, 1,000 req/sec total. Search #1: surface area cuboid, electric field calculator, oxidation number, mortgage affordability, blood sugar calculator, truss calculator, kitchen remodel cost, rice cups to grams, crosswind calculator, key finder, richter scale, rate limit calculator; regressions hex to rgb, password generator, pdf compressor, cricket run rate, zakat calculator, qr code generator intact. |
 | `G-FE-187` Zero Architecture Leaks | PASS (0 leaks) | Scan new file: 0 nickname-as-owner/PostgreSQL/MongoDB/SQLite/MySQL; "Zainab Fatima" preserved. |
 | `G-FE-164` Typecheck, Build & Lint | PASS | Lint exit 0, build exit 0 (main ~3,019 kB gzip ~911 kB; no new dependency; pre-existing >500 kB warning only). Live browser DOM/Wi-Fi-off not executed. |
+
+## Phase 109 — Cloudflare Pages Launch Preparation (`DEC-113`)
+- Sitemap auto EN+UR (10,662 URLs), robots.txt, _redirects SPA fallback + admin route, _headers cache/security, lazy workspaces + vendor chunks (main 3,019 -> 2,320 kB, gzip ~897 -> ~725 kB). Tracker `5,330`, locales `30`, design unchanged. Admin API caveat: Express server not on static Pages. Not deployed live.
+
+### Phase 109 — Gate Checks
+| Gate | Result | Evidence |
+|---|---|---|
+| `G-FE-162` Decision Record (`DEC-113`) | PASS | Launch preparation (see DEC-113). |
+| `LAUNCH-1` SEO Files | PASS | Build log `[seo] engine=5313 core=17 paths=5331 urls=10662`; sitemap `<loc>` count 10,662; robots disallows /admin + 28 draft locales. |
+| `LAUNCH-2` Deep-Link Local Test | PASS with caveats | vite preview: /, /en/, /ur/word-counter/, /en/pdf-utilities/pdf-compressor/, /admin, /sitemap.xml, /robots.txt all 200; titles Toolverse / Editorial Workbench. Real Cloudflare _redirects behaviour verified only after deploy. |
+| `ENG-95` Spot-Checks | PASS with caveats | Discovery 5,313 engine unique slugs; electric-field-calculator exact 120 V/m networkBytes=0; pdf-compressor/qr-code-generator routes present (empty-input validation rejects as expected). |
+| `G-FE-187` Zero Architecture Leaks | PASS (0 leaks) | Secret-pattern scan 0; "Zainab Fatima" preserved. |
+| `G-FE-164` Typecheck, Build & Lint | PASS | Lint exit 0, build exit 0 (main ~2,320 kB gzip ~725 kB). Live browser DOM/Wi-Fi-off not executed. |

@@ -1,32 +1,11 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { BackToTopRing } from './components/BackToTopRing';
 import { BackgroundToolIcons } from './components/BackgroundToolIcons';
-import { Base64Workspace } from './components/Base64Workspace';
-import { CalculatorWorkspace } from './components/CalculatorWorkspace';
-import { CaseConverterWorkspace } from './components/CaseConverterWorkspace';
-import { CommandSearchModal } from './components/CommandSearchModal';
-import { DateCalculatorWorkspace } from './components/DateCalculatorWorkspace';
-import { EngineToolShell } from './components/EngineToolShell';
-import { FormatConverterShell } from './components/FormatConverterShell';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HomepageBench } from './components/HomepageBench';
-import { ImageCompressorWorkspace } from './components/ImageCompressorWorkspace';
-import { ImageFormatConverterWorkspace } from './components/ImageFormatConverterWorkspace';
-import { ImageResizerWorkspace } from './components/ImageResizerWorkspace';
-import { ImageToPdfWorkspace } from './components/ImageToPdfWorkspace';
-import { JsonFormatterWorkspace } from './components/JsonFormatterWorkspace';
-import { PdfMergerWorkspace } from './components/PdfMergerWorkspace';
-import { PdfSplitterWorkspace } from './components/PdfSplitterWorkspace';
-import { PdfToImageWorkspace } from './components/PdfToImageWorkspace';
-import { TextCleanerWorkspace } from './components/TextCleanerWorkspace';
-import { TextDiffCheckerWorkspace } from './components/TextDiffCheckerWorkspace';
-import { UnitConverterWorkspace } from './components/UnitConverterWorkspace';
-import { UuidGeneratorWorkspace } from './components/UuidGeneratorWorkspace';
-import { WordCounterWorkspace } from './components/WordCounterWorkspace';
 import { ToolBreadcrumbBar, ToolRelatedStrip } from './components/ToolFlowChrome';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
-import { KeyboardShortcutsModal } from './components/KeyboardShortcutsModal';
 import {
   BENCH_TOOLS,
   UI_COPY,
@@ -48,6 +27,30 @@ import {
   getEngineBenchItems,
   getEngineToolByRoute,
 } from './tools/registry';
+
+
+// DEC-113 launch speed: tool workspaces load on demand, homepage stays light.
+const Base64Workspace = lazy(() => import('./components/Base64Workspace').then((m) => ({ default: m.Base64Workspace })));
+const CalculatorWorkspace = lazy(() => import('./components/CalculatorWorkspace').then((m) => ({ default: m.CalculatorWorkspace })));
+const CaseConverterWorkspace = lazy(() => import('./components/CaseConverterWorkspace').then((m) => ({ default: m.CaseConverterWorkspace })));
+const CommandSearchModal = lazy(() => import('./components/CommandSearchModal').then((m) => ({ default: m.CommandSearchModal })));
+const DateCalculatorWorkspace = lazy(() => import('./components/DateCalculatorWorkspace').then((m) => ({ default: m.DateCalculatorWorkspace })));
+const EngineToolShell = lazy(() => import('./components/EngineToolShell').then((m) => ({ default: m.EngineToolShell })));
+const FormatConverterShell = lazy(() => import('./components/FormatConverterShell').then((m) => ({ default: m.FormatConverterShell })));
+const ImageCompressorWorkspace = lazy(() => import('./components/ImageCompressorWorkspace').then((m) => ({ default: m.ImageCompressorWorkspace })));
+const ImageFormatConverterWorkspace = lazy(() => import('./components/ImageFormatConverterWorkspace').then((m) => ({ default: m.ImageFormatConverterWorkspace })));
+const ImageResizerWorkspace = lazy(() => import('./components/ImageResizerWorkspace').then((m) => ({ default: m.ImageResizerWorkspace })));
+const ImageToPdfWorkspace = lazy(() => import('./components/ImageToPdfWorkspace').then((m) => ({ default: m.ImageToPdfWorkspace })));
+const JsonFormatterWorkspace = lazy(() => import('./components/JsonFormatterWorkspace').then((m) => ({ default: m.JsonFormatterWorkspace })));
+const PdfMergerWorkspace = lazy(() => import('./components/PdfMergerWorkspace').then((m) => ({ default: m.PdfMergerWorkspace })));
+const PdfSplitterWorkspace = lazy(() => import('./components/PdfSplitterWorkspace').then((m) => ({ default: m.PdfSplitterWorkspace })));
+const PdfToImageWorkspace = lazy(() => import('./components/PdfToImageWorkspace').then((m) => ({ default: m.PdfToImageWorkspace })));
+const TextCleanerWorkspace = lazy(() => import('./components/TextCleanerWorkspace').then((m) => ({ default: m.TextCleanerWorkspace })));
+const TextDiffCheckerWorkspace = lazy(() => import('./components/TextDiffCheckerWorkspace').then((m) => ({ default: m.TextDiffCheckerWorkspace })));
+const UnitConverterWorkspace = lazy(() => import('./components/UnitConverterWorkspace').then((m) => ({ default: m.UnitConverterWorkspace })));
+const UuidGeneratorWorkspace = lazy(() => import('./components/UuidGeneratorWorkspace').then((m) => ({ default: m.UuidGeneratorWorkspace })));
+const WordCounterWorkspace = lazy(() => import('./components/WordCounterWorkspace').then((m) => ({ default: m.WordCounterWorkspace })));
+const KeyboardShortcutsModal = lazy(() => import('./components/KeyboardShortcutsModal').then((m) => ({ default: m.KeyboardShortcutsModal })));
 
 const STORAGE_KEYS = {
   lang: 'tv-lang',
@@ -837,6 +840,7 @@ export default function App() {
             )}
           </div>
         )}
+        <Suspense fallback={null}>
         {view === 'word-counter' ? (
           <WordCounterWorkspace
             lang={lang}
@@ -1040,6 +1044,7 @@ export default function App() {
             onSaveRequest={handleSaveRequest}
           />
         )}
+        </Suspense>
         {view !== 'home' && !activeEngineTool && activeToolItem && activeToolItem.status === 'live' && (
           <ToolRelatedStrip
             lang={lang}
@@ -1061,6 +1066,7 @@ export default function App() {
 
       <BackToTopRing lang={lang} />
 
+      <Suspense fallback={null}>
       <CommandSearchModal
         open={searchModalOpen}
         lang={lang}
@@ -1076,6 +1082,7 @@ export default function App() {
         lang={lang}
         onClose={() => setShortcutsModalOpen(false)}
       />
+      </Suspense>
     </div>
   );
 }
