@@ -407,11 +407,26 @@ export default function App() {
     };
   }, []);
 
-  // Lock single unified clean bright theme on <html>
+  // Forest/Cream theme with light/dark switch (DEC-120); choice persists locally.
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    try {
+      return window.localStorage.getItem('tv-theme') === 'dark' ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
+  });
   useEffect(() => {
     const root = window.document.documentElement;
-    root.classList.remove('dark');
-    root.setAttribute('data-tv-palette', 'slate-blue');
+    root.classList.toggle('dark', theme === 'dark');
+    root.setAttribute('data-tv-palette', 'forest-cream');
+    try {
+      window.localStorage.setItem('tv-theme', theme);
+    } catch {
+      // Ignore storage error
+    }
+  }, [theme]);
+  const handleToggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   }, []);
 
   // Sync <html lang dir>, document title, description, canonical, and reciprocal hreflang links
@@ -728,6 +743,8 @@ export default function App() {
         onOpenTool={handleOpenTool}
         onOpenSearch={() => handleOpenSearchModal('')}
         onOpenShortcuts={() => setShortcutsModalOpen(true)}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
       />
 
       <main id="main-content" tabIndex={-1} className="flex-1 outline-none relative z-10">

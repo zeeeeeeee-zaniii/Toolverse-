@@ -826,8 +826,11 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
               >
                 {/* Category Heading + Defining Visual */}
                 <div
-                  className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b"
-                  style={{ borderColor: cardTheme.cardBorder }}
+                  className="tv-card flex flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-5"
+                  style={{
+                    borderColor: cardTheme.cardBorder,
+                    background: `linear-gradient(120deg, ${cardTheme.badgeBg} 0%, var(--tv-surface-card) 62%)`,
+                  }}
                 >
                   <div className="flex items-center gap-4 min-w-0">
                     <CategoryDefiningVisual categoryId={cat.id} />

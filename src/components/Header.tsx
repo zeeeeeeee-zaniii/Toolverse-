@@ -6,7 +6,9 @@ import {
   Globe,
   LayoutGrid,
   Menu,
+  Moon,
   Search,
+  Sun,
   X,
 } from 'lucide-react';
 import {
@@ -35,6 +37,8 @@ interface HeaderProps {
   onOpenTool: (tool: BenchToolItem) => void;
   onOpenSearch: () => void;
   onOpenShortcuts: () => void;
+  theme: 'light' | 'dark';
+  onToggleTheme: () => void;
 }
 
 /**
@@ -428,6 +432,8 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenTool,
   onOpenSearch,
   onOpenShortcuts,
+  theme,
+  onToggleTheme,
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [toolsMenuOpen, setToolsMenuOpen] = useState(false);
@@ -755,6 +761,36 @@ export const Header: React.FC<HeaderProps> = ({
                     </div>
                   ))}
                 </div>
+
+                <div className="mt-4 pt-3 border-t" style={{ borderColor: 'var(--tv-hairline)' }}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      closeAllMenus();
+                      onSelectCategory('all');
+                    }}
+                    className="tv-control w-full min-h-[44px] px-4 border text-sm font-bold inline-flex items-center justify-center gap-2 transition-opacity hover:opacity-90"
+                    style={{
+                      backgroundColor: 'var(--tv-primary)',
+                      borderColor: 'var(--tv-primary)',
+                      color: 'var(--tv-primary-contrast)',
+                    }}
+                  >
+                    <LayoutGrid className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+                    <span>
+                      {lang === 'ur'
+                        ? 'تمام اوزار دیکھیں'
+                        : lang === 'hi'
+                          ? 'सभी टूल देखें'
+                          : lang === 'ar'
+                            ? 'عرض جميع الأدوات'
+                            : lang === 'bn'
+                              ? 'সব টুল দেখুন'
+                              : 'View all tools'}
+                    </span>
+                    <ArrowRight className={`w-4 h-4 ${rtl ? 'rotate-180' : ''}`} aria-hidden="true" />
+                  </button>
+                </div>
               </div>
             )}
           </div>
@@ -809,6 +845,28 @@ export const Header: React.FC<HeaderProps> = ({
                   role="tablist"
                   aria-label={t.navTasks}
                 >
+                  <button
+                    type="button"
+                    onClick={() => {
+                      closeAllMenus();
+                      onSelectCategory('all');
+                    }}
+                    className="tv-control w-full min-h-[38px] px-2.5 py-1.5 text-start flex items-center justify-between gap-2 text-xs font-bold transition-colors"
+                    style={{ backgroundColor: 'var(--tv-surface-lift)', color: 'var(--tv-accent-ink)' }}
+                  >
+                    <span className="truncate">
+                      {lang === 'ur'
+                        ? 'تمام زمرے'
+                        : lang === 'hi'
+                          ? 'सभी श्रेणियाँ'
+                          : lang === 'ar'
+                            ? 'جميع الفئات'
+                            : lang === 'bn'
+                              ? 'সব বিভাগ'
+                              : 'All categories'}
+                    </span>
+                    <ArrowRight className={`w-3.5 h-3.5 shrink-0 ${rtl ? 'rotate-180' : ''}`} aria-hidden="true" />
+                  </button>
                   {TOOL_FILTER_CATEGORIES.map((cat) => {
                     const count = (categoryCounts[cat.id] ?? []).length;
                     const isSelected = activeCatId === cat.id;
@@ -1006,6 +1064,27 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Zone 3: Search | Shortcuts | Languages | Mobile Menu (Deep Espresso Embossed Tiles) */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          {/* Light / Dark Theme Switch */}
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            title={theme === 'dark' ? 'Light theme' : 'Dark theme'}
+            aria-pressed={theme === 'dark'}
+            className="tv-control tv-shortcut-chip inline-flex items-center justify-center min-h-[40px] w-10 min-w-[40px] border text-xs font-bold"
+            style={{
+              backgroundColor: 'var(--tv-espresso-card)',
+              borderColor: 'var(--tv-espresso-border)',
+              color: 'var(--tv-espresso-ink)',
+            }}
+          >
+            {theme === 'dark' ? (
+              <Sun className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+            ) : (
+              <Moon className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+            )}
+          </button>
+
           {/* Search Trigger */}
           <button
             type="button"
@@ -1109,7 +1188,7 @@ export const Header: React.FC<HeaderProps> = ({
                 </div>
 
                 {/* Live & Draft Languages (English, اردو, हिन्दी, العربية) */}
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-2 gap-2 max-h-[62vh] overflow-y-auto pe-1">
                   {PLANNED_LANGUAGES.filter((l) => l.status === 'live' || l.status === 'draft').map((item) => {
                     const active = lang === item.code;
                     const isDraft = item.status === 'draft';

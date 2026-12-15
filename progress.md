@@ -1994,3 +1994,7 @@
 - Headless Chrome real-file test of the 22 browser-only tools (23 cases, SVG both directions): 22 pass, 1 real bug — SVG→PNG failed because Chrome createImageBitmap rejects SVG blobs.
 - Fix: decodeImage falls back to HTMLImageElement decode; retest 23/23 pass, 0 fail (exact dims, KB targets, WAV 2ch/44.1kHz/2.00s verified).
 - Lint/build exit 0; sitemap 10,662 URLs; tracker 5,330 unchanged; locales 30. No UI/UX change.
+
+## Phase 116 — Forest/Cream UI Update (`DEC-120`)
+- Zara-approved prototype applied to live repo: forest green/sage/cream/copper tokens, light default + dark switch (persisted), category banner cards, Tools menu "View all tools", Categories "All categories", scrollable 30-language menu. Presentation only; logic/routes/search/SEO untouched.
+- Verification: lint/build exit 0; 5,313 engine pages render crash 0; homepage EN/UR + header light/dark + footer render pass; deep links all 200; sitemap 10,662 URLs; tracker 5,330 unchanged.

@@ -1,66 +1,64 @@
-/* OmniForge Cyber-Obsidian & Neon Theme Tokens
- * Canvas: #07090E
- * Surface: #0D111A / #131824
- * Ink: #F8FAFC
- * Accents: Electric Cyan (#00F2FE), Emerald (#10B981)
- */
+/* ToolKoraHub Forest / Sage / Cream / Copper theme (DEC-120, Zara-approved prototype)
+ * Light (default): cream ground, forest ink, sage tints, copper accent.
+ * Dark (html.dark): deep forest ground, cream ink, sage + copper accents.
+ * Same variable names as before — every component keeps working unchanged. */
 
 :root,
-[data-tv-palette="omni-obsidian"] {
-  --tv-ground: #07090e;
-  --tv-surface: #0d111a;
-  --tv-surface-card: #131824;
-  --tv-surface-lift: #1a2233;
-  --tv-ink: #f8fafc;
-  --tv-ink-muted: #94a3b8;
-  --tv-ink-faint: #64748b;
-  --tv-heading-ink: #f8fafc;
-  --tv-heading-accent: #00f2fe;
+[data-tv-palette="forest-cream"] {
+  --tv-ground: #faf6ee;
+  --tv-surface: #fffdf8;
+  --tv-surface-card: #fffcf5;
+  --tv-surface-lift: #eef3e6;
+  --tv-ink: #1e2b22;
+  --tv-ink-muted: #54665a;
+  --tv-ink-faint: #7c8a7e;
+  --tv-heading-ink: #173b2a;
+  --tv-heading-accent: #9a5b2e;
 
-  --tv-espresso-card: #131824;
-  --tv-espresso-box: #0d111a;
-  --tv-espresso-border: rgba(0, 242, 254, 0.25);
-  --tv-espresso-ink: #f8fafc;
-  --tv-espresso-muted: #94a3b8;
+  --tv-espresso-card: #1f5138;
+  --tv-espresso-box: #173b2a;
+  --tv-espresso-border: rgba(154, 91, 46, 0.45);
+  --tv-espresso-ink: #fdf6ee;
+  --tv-espresso-muted: #d8e4d2;
 
-  --tv-primary: #00f2fe;
-  --tv-primary-ink: #f8fafc;
-  --tv-primary-contrast: #07090e;
+  --tv-primary: #1f5138;
+  --tv-primary-ink: #1f5138;
+  --tv-primary-contrast: #fdf6ee;
 
-  --tv-accent: #10b981;
-  --tv-accent-lit: #34d399;
-  --tv-accent-ink: #34d399;
+  --tv-accent: #b06a32;
+  --tv-accent-lit: #9a5b2e;
+  --tv-accent-ink: #8f5222;
 
-  --tv-gold: #00f2fe;
-  --tv-gold-lit: #38bdf8;
-  --tv-gold-ink: #00f2fe;
+  --tv-gold: #b06a32;
+  --tv-gold-lit: #c98a4b;
+  --tv-gold-ink: #8f5222;
 
-  --tv-burgundy: #6366f1;
-  --tv-burgundy-ink: #f8fafc;
+  --tv-burgundy: #7a4a21;
+  --tv-burgundy-ink: #fdf6ee;
   --tv-burgundy-contrast: #ffffff;
 
-  --tv-highlight: #00f2fe;
-  --tv-highlight-contrast: #07090e;
+  --tv-highlight: #dce8d4;
+  --tv-highlight-contrast: #173b2a;
 
-  --tv-sage: #10b981;
-  --tv-sage-ink: #34d399;
+  --tv-sage: #5f7d5a;
+  --tv-sage-ink: #43603f;
   --tv-sage-contrast: #ffffff;
 
-  --tv-alarm: #f43f5e;
-  --tv-alarm-surface: rgba(244, 63, 94, 0.12);
+  --tv-alarm: #c2334b;
+  --tv-alarm-surface: rgba(194, 51, 75, 0.1);
 
-  --tv-hairline: rgba(255, 255, 255, 0.08);
-  --tv-hairline-strong: rgba(0, 242, 254, 0.25);
-  --tv-backdrop: rgba(7, 9, 14, 0.8);
+  --tv-hairline: rgba(31, 81, 56, 0.14);
+  --tv-hairline-strong: rgba(154, 91, 46, 0.38);
+  --tv-backdrop: rgba(250, 246, 238, 0.85);
 
   --tv-hero-gradient: radial-gradient(
       ellipse 85% 65% at 50% 0%,
-      rgba(0, 242, 254, 0.1) 0%,
-      rgba(16, 185, 129, 0.05) 48%,
-      #07090e 100%
+      rgba(168, 195, 160, 0.42) 0%,
+      rgba(217, 154, 91, 0.16) 52%,
+      #faf6ee 100%
     );
-  --tv-hero-ink: #f8fafc;
-  --tv-hero-muted: #94a3b8;
+  --tv-hero-ink: #173b2a;
+  --tv-hero-muted: #54665a;
 
   --tv-font-display: 'Inter', system-ui, sans-serif;
   --tv-font-serif-italic: 'Inter', system-ui, sans-serif;
@@ -72,12 +70,73 @@
   --tv-font-bengali: 'Noto Sans Bengali', system-ui, sans-serif;
 
   --tv-radius-control: 10px;
-  --tv-radius-card: 14px;
-  --tv-radius-stage: 18px;
-  --tv-shadow-soft: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
-  --tv-shadow-lift: 0 20px 40px -15px rgba(0, 242, 254, 0.15);
+  --tv-radius-card: 16px;
+  --tv-radius-stage: 20px;
+  --tv-shadow-soft: 0 10px 30px -14px rgba(23, 59, 42, 0.22);
+  --tv-shadow-lift: 0 22px 44px -18px rgba(23, 59, 42, 0.32);
 
   --tv-dur-fast: 180ms;
   --tv-dur-settle: 320ms;
   --tv-ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.dark,
+html.dark[data-tv-palette="forest-cream"] {
+  --tv-ground: #10231a;
+  --tv-surface: #16301f;
+  --tv-surface-card: #1b3a27;
+  --tv-surface-lift: #24452f;
+  --tv-ink: #f4efe3;
+  --tv-ink-muted: #b9c6b4;
+  --tv-ink-faint: #8fa38c;
+  --tv-heading-ink: #f4efe3;
+  --tv-heading-accent: #d99a5b;
+
+  --tv-espresso-card: #0c1d14;
+  --tv-espresso-box: #08150e;
+  --tv-espresso-border: rgba(201, 138, 75, 0.4);
+  --tv-espresso-ink: #f4efe3;
+  --tv-espresso-muted: #b9c6b4;
+
+  --tv-primary: #a8c3a0;
+  --tv-primary-ink: #f4efe3;
+  --tv-primary-contrast: #10231a;
+
+  --tv-accent: #c98a4b;
+  --tv-accent-lit: #d99a5b;
+  --tv-accent-ink: #e0aa6e;
+
+  --tv-gold: #c98a4b;
+  --tv-gold-lit: #d99a5b;
+  --tv-gold-ink: #e0aa6e;
+
+  --tv-burgundy: #c98a4b;
+  --tv-burgundy-ink: #10231a;
+  --tv-burgundy-contrast: #10231a;
+
+  --tv-highlight: #24452f;
+  --tv-highlight-contrast: #f4efe3;
+
+  --tv-sage: #a8c3a0;
+  --tv-sage-ink: #c4d8bc;
+  --tv-sage-contrast: #10231a;
+
+  --tv-alarm: #fb7185;
+  --tv-alarm-surface: rgba(251, 113, 133, 0.14);
+
+  --tv-hairline: rgba(244, 239, 227, 0.12);
+  --tv-hairline-strong: rgba(201, 138, 75, 0.42);
+  --tv-backdrop: rgba(16, 35, 26, 0.85);
+
+  --tv-hero-gradient: radial-gradient(
+      ellipse 85% 65% at 50% 0%,
+      rgba(95, 125, 90, 0.34) 0%,
+      rgba(201, 138, 75, 0.14) 52%,
+      #10231a 100%
+    );
+  --tv-hero-ink: #f4efe3;
+  --tv-hero-muted: #b9c6b4;
+
+  --tv-shadow-soft: 0 10px 30px -12px rgba(0, 0, 0, 0.55);
+  --tv-shadow-lift: 0 22px 44px -16px rgba(0, 0, 0, 0.65);
 }

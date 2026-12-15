@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr" data-tv-palette="omni-obsidian">
+<html lang="en" dir="ltr" data-tv-palette="forest-cream">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -79,8 +79,10 @@
 
         try {
           var root = document.documentElement;
-          root.classList.remove('dark');
-          root.setAttribute('data-tv-palette', 'omni-obsidian');
+          root.setAttribute('data-tv-palette', 'forest-cream');
+          try {
+            if (localStorage.getItem('tv-theme') === 'dark') root.classList.add('dark');
+          } catch (eTheme) {}
 
           var pathname = window.location.pathname || '/';
           var pathLang =
