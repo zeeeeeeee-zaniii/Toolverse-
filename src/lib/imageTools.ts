@@ -172,6 +172,25 @@ export async function decodeImage(bytes: Uint8Array, fileName = ''): Promise<Ras
       const ctx = canvas.getContext('2d'); ctx.drawImage(bmp, 0, 0);
       const img = ctx.getImageData(0, 0, bmp.width, bmp.height);
       return { width: bmp.width, height: bmp.height, data: new Uint8ClampedArray(img.data) };
+    } catch { /* fall through to the Image-element decoder / pure decoders */ }
+  }
+  // Chrome's createImageBitmap rejects SVG blobs ("source image could not be
+  // decoded") even with explicit width/height; an <img> element decodes them.
+  if (typeof g.Image === 'function' && typeof g.URL?.createObjectURL === 'function' && typeof g.OffscreenCanvas === 'function' && fmt !== 'PPM') {
+    try {
+      const mime = fmt === 'PNG' ? 'image/png' : fmt === 'JPEG' ? 'image/jpeg' : fmt === 'GIF' ? 'image/gif' : fmt === 'WebP' ? 'image/webp' : fmt === 'SVG' ? 'image/svg+xml' : fmt === 'BMP' ? 'image/bmp' : 'application/octet-stream';
+      const url = g.URL.createObjectURL(new Blob([bytes as BlobPart], { type: mime }));
+      try {
+        const imgEl = new g.Image();
+        imgEl.src = url;
+        await imgEl.decode();
+        const width = imgEl.naturalWidth, height = imgEl.naturalHeight;
+        if (!width || !height) throw new Error('Image has no intrinsic size.');
+        const canvas = new g.OffscreenCanvas(width, height);
+        const ctx = canvas.getContext('2d'); ctx.drawImage(imgEl, 0, 0);
+        const img = ctx.getImageData(0, 0, width, height);
+        return { width, height, data: new Uint8ClampedArray(img.data) };
+      } finally { g.URL.revokeObjectURL(url); }
     } catch { /* fall through to pure decoders */ }
   }
   if (fmt === 'PNG') return decodePng(bytes);

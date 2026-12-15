@@ -1989,3 +1989,8 @@
 - All 5,313 engine tools executed on defaults/real file fixtures: 5,291 pass, 22 browser-only (canvas/audio, not counted pass), 0 fail; render crash 0 (5,313/5,313); core 17 render 17/17 + logic spot exact.
 - Only image-utilities (21) and audio-video-utilities (1) hold browser-only tools; other 86 categories 100% pass. No site bug found, no code change.
 - Lint/build exit 0; sitemap 10,662 URLs; tracker 5,330 unchanged; locales 30. No UI/UX change.
+
+## Phase 115 — Browser-Only 22 Tools Test + SVG Fix (`DEC-119`)
+- Headless Chrome real-file test of the 22 browser-only tools (23 cases, SVG both directions): 22 pass, 1 real bug — SVG→PNG failed because Chrome createImageBitmap rejects SVG blobs.
+- Fix: decodeImage falls back to HTMLImageElement decode; retest 23/23 pass, 0 fail (exact dims, KB targets, WAV 2ch/44.1kHz/2.00s verified).
+- Lint/build exit 0; sitemap 10,662 URLs; tracker 5,330 unchanged; locales 30. No UI/UX change.
