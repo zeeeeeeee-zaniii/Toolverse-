@@ -5,6 +5,7 @@ import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HomepageBench } from './components/HomepageBench';
 import { ToolBreadcrumbBar, ToolRelatedStrip } from './components/ToolFlowChrome';
+import { ToolErrorBoundary } from './components/ToolErrorBoundary';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 import {
   BENCH_TOOLS,
@@ -840,6 +841,7 @@ export default function App() {
             )}
           </div>
         )}
+        <ToolErrorBoundary key={`${view}-${lang}`} onBackHome={() => handleNavigate('home')}>
         <Suspense fallback={null}>
         {view === 'word-counter' ? (
           <WordCounterWorkspace
@@ -1045,6 +1047,7 @@ export default function App() {
           />
         )}
         </Suspense>
+        </ToolErrorBoundary>
         {view !== 'home' && !activeEngineTool && activeToolItem && activeToolItem.status === 'live' && (
           <ToolRelatedStrip
             lang={lang}
@@ -1066,6 +1069,7 @@ export default function App() {
 
       <BackToTopRing lang={lang} />
 
+      <ToolErrorBoundary silent>
       <Suspense fallback={null}>
       <CommandSearchModal
         open={searchModalOpen}
@@ -1083,6 +1087,7 @@ export default function App() {
         onClose={() => setShortcutsModalOpen(false)}
       />
       </Suspense>
+      </ToolErrorBoundary>
     </div>
   );
 }
