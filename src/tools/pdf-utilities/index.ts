@@ -7,6 +7,7 @@ import {
 import { formatBytes } from '../../lib/pdfBytes.ts';
 import { pdfResearch } from '../mega-depth/specs5.ts';
 import { pdfPresets } from '../mega-depth/specs7.ts';
+import { pdfMega95 } from '../mega-depth/specs8.ts';
 type PdfLib = typeof import('../../lib/pdfTools.ts');
 const loadLib = (): Promise<PdfLib> => import('../../lib/pdfTools.ts');
 
@@ -254,5 +255,5 @@ const specs: PdfToolSpec[] = [
     }, 'store-only ZIP with CRC32, PDF unchanged inside'),
 ];
 
-export const tools = [...specs, ...pdfResearch, ...pdfPresets].map(createPdfTool);
+export const tools = [...specs, ...pdfResearch, ...pdfPresets, ...pdfMega95].map(createPdfTool);
 export default tools;

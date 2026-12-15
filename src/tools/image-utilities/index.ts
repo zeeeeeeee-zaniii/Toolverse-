@@ -2,6 +2,7 @@ import { createImageTool, outName, type ImageToolField, type ImageToolResult, ty
 import { imageMega3 } from '../mega-depth/specs3.ts';
 import { imageResearch } from '../mega-depth/specs5.ts';
 import { imageTraffic } from '../mega-depth/specs6.ts';
+import { imageMega95 } from '../mega-depth/specs8.ts';
 import { base64ToBytes, bytesToBase64, formatBytes } from '../../lib/pdfBytes.ts';
 import {
   addBorder, blackAndWhite, boxBlur, brightness, collage, combine, contrast,
@@ -198,4 +199,4 @@ specs.push(
         if (Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]) + Math.abs(p[2] - q[2]) > 24) { out.data.set([255, 0, 0, 255], (y * w + x) * 4); diff++; } }
       return png(out, ctx.fileName, 'difference', `${diff} changed pixels highlighted red`); } },
 );
-export const tools = [...specs, ...imageMega3, ...imageResearch, ...imageTraffic].map(createImageTool);
+export const tools = [...specs, ...imageMega3, ...imageResearch, ...imageTraffic, ...imageMega95].map(createImageTool);
