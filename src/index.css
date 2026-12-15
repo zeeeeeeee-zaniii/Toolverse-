@@ -325,8 +325,12 @@ html.dark .tv-backdrop-layer {
   position: absolute;
   pointer-events: none;
   color: var(--tv-accent-ink);
-  opacity: 0.18;
+  opacity: 0.2;
   will-change: transform;
+}
+
+html.dark .tv-bg-icon {
+  opacity: 0.27;
 }
 
 .tv-bg-icon-blur-sm {
