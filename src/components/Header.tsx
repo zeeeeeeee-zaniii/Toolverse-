@@ -617,7 +617,7 @@ export const Header: React.FC<HeaderProps> = ({
             </svg>
           </span>
           <span
-            className="text-lg sm:text-[1.2rem] font-bold tracking-tight transition-opacity group-hover:opacity-85"
+            className="hidden min-[420px]:inline text-lg sm:text-[1.2rem] font-bold tracking-tight transition-opacity group-hover:opacity-85"
             style={{ fontFamily: 'var(--tv-font-display)', color: 'var(--tv-heading-ink)' }}
             dir="ltr"
           >
