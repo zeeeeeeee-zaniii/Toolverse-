@@ -2002,3 +2002,7 @@
 ## Phase 117 — Prototype Hero Floating Tiles (`DEC-121`)
 - Zara: prototype hero ki animated tool tiles live par lagao. 6 floating clickable tiles (PDF Merger, Word Counter, Image Compressor, QR, Password Generator, JSON Formatter) matching visuals + gentle float, mobile 2-col, reduced-motion safe. Presentation only.
 - Verification: lint/build exit 0; SSR homepage EN/UR 6 tiles pass; search top results correct; deep links all 200; sitemap 10,662; tracker 5,330 unchanged.
+
+## Phase 118 — Exact Prototype Homepage (`DEC-122`)
+- Zara screenshots: live cream centered hero vs prototype dark forest hero. Homepage rebuilt to prototype: left heading/search/chips, right floating PDF/Image/Word/Calculator cards + QR tile, large pastel mega-tool cards with badge/arrow, large category banners with description/chips/right visual, centered View-all pill. Presentation only; menus/search/languages/Urdu/footer/logic untouched. SW v15.
+- Verification: lint/build exit 0; SSR EN/UR pass (5 float, 6 mega, 91 banners); search tops correct; deep links 200; sitemap 10,662; desktop+mobile Chrome screenshots checked; tracker 5,330 unchanged.

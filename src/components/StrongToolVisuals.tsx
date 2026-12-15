@@ -12,9 +12,9 @@ export const StrongToolVisual: React.FC<StrongToolVisualProps> = ({ toolId }) =>
   if (toolId === 'pdf-merger') {
     return (
       <div
-        className="w-full h-24 rounded-lg border px-4 flex items-center justify-center gap-3 overflow-hidden"
+        className="tv-strong-visual w-full h-24 rounded-lg border px-4 flex items-center justify-center gap-3 overflow-hidden"
         style={{
-          backgroundColor: 'var(--tv-ground)',
+          backgroundColor: '#f6ded2',
           borderColor: 'var(--tv-hairline)',
         }}
         aria-hidden="true"
@@ -58,9 +58,9 @@ export const StrongToolVisual: React.FC<StrongToolVisualProps> = ({ toolId }) =>
   if (toolId === 'image-compressor') {
     return (
       <div
-        className="w-full h-24 rounded-lg border px-4 flex items-center justify-between gap-3 overflow-hidden"
+        className="tv-strong-visual w-full h-24 rounded-lg border px-4 flex items-center justify-between gap-3 overflow-hidden"
         style={{
-          backgroundColor: 'var(--tv-ground)',
+          backgroundColor: '#dfe9d6',
           borderColor: 'var(--tv-hairline)',
         }}
         aria-hidden="true"
@@ -92,9 +92,9 @@ export const StrongToolVisual: React.FC<StrongToolVisualProps> = ({ toolId }) =>
   if (toolId === 'json-formatter') {
     return (
       <div
-        className="w-full h-24 rounded-lg border px-4 py-2.5 flex flex-col justify-center gap-1 overflow-hidden tv-mono text-[11px] leading-tight"
+        className="tv-strong-visual w-full h-24 rounded-lg border px-4 py-2.5 flex flex-col justify-center gap-1 overflow-hidden tv-mono text-[11px] leading-tight"
         style={{
-          backgroundColor: 'var(--tv-ground)',
+          backgroundColor: '#dbe7f3',
           borderColor: 'var(--tv-hairline)',
           color: 'var(--tv-ink)',
         }}
@@ -121,7 +121,7 @@ export const StrongToolVisual: React.FC<StrongToolVisualProps> = ({ toolId }) =>
   if (toolId === 'unit-converter') {
     return (
       <div
-        className="w-full h-24 rounded-lg border px-4 flex items-center justify-between gap-2 overflow-hidden"
+        className="tv-strong-visual w-full h-24 rounded-lg border px-4 flex items-center justify-between gap-2 overflow-hidden"
         style={{
           backgroundColor: 'var(--tv-ground)',
           borderColor: 'var(--tv-hairline)',
@@ -153,7 +153,7 @@ export const StrongToolVisual: React.FC<StrongToolVisualProps> = ({ toolId }) =>
   if (toolId === 'hex-to-rgb-converter') {
     return (
       <div
-        className="w-full h-24 rounded-lg border px-4 flex items-center justify-between gap-3 overflow-hidden"
+        className="tv-strong-visual w-full h-24 rounded-lg border px-4 flex items-center justify-between gap-3 overflow-hidden"
         style={{
           backgroundColor: 'var(--tv-ground)',
           borderColor: 'var(--tv-hairline)',
@@ -186,7 +186,7 @@ export const StrongToolVisual: React.FC<StrongToolVisualProps> = ({ toolId }) =>
   if (toolId === 'remove-duplicate-lines') {
     return (
       <div
-        className="w-full h-24 rounded-lg border px-4 flex items-center justify-center gap-3 overflow-hidden"
+        className="tv-strong-visual w-full h-24 rounded-lg border px-4 flex items-center justify-center gap-3 overflow-hidden"
         style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}
         aria-hidden="true"
       >
@@ -230,7 +230,7 @@ export const StrongToolVisual: React.FC<StrongToolVisualProps> = ({ toolId }) =>
   if (toolId === 'password-generator') {
     return (
       <div
-        className="w-full h-24 rounded-lg border px-4 flex items-center justify-center gap-3 overflow-hidden"
+        className="tv-strong-visual w-full h-24 rounded-lg border px-4 flex items-center justify-center gap-3 overflow-hidden"
         style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}
         aria-hidden="true"
       >
@@ -256,7 +256,7 @@ export const StrongToolVisual: React.FC<StrongToolVisualProps> = ({ toolId }) =>
   if (toolId === 'bold-text-generator') {
     return (
       <div
-        className="w-full h-24 rounded-lg border px-4 flex items-center justify-center gap-3 overflow-hidden"
+        className="tv-strong-visual w-full h-24 rounded-lg border px-4 flex items-center justify-center gap-3 overflow-hidden"
         style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}
         aria-hidden="true"
       >
@@ -272,8 +272,8 @@ export const StrongToolVisual: React.FC<StrongToolVisualProps> = ({ toolId }) =>
   if (toolId === 'word-counter') {
     return (
       <div
-        className="w-full h-24 rounded-lg border px-4 flex items-center justify-center gap-3 overflow-hidden"
-        style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}
+        className="tv-strong-visual w-full h-24 rounded-lg border px-4 flex items-center justify-center gap-3 overflow-hidden"
+        style={{ backgroundColor: '#e8def6', borderColor: 'var(--tv-hairline)' }}
         aria-hidden="true"
       >
         <div className="space-y-1.5 flex-1 min-w-0">
@@ -296,8 +296,8 @@ export const StrongToolVisual: React.FC<StrongToolVisualProps> = ({ toolId }) =>
   if (toolId === 'qr-code-generator') {
     return (
       <div
-        className="w-full h-24 rounded-lg border px-4 flex items-center justify-center gap-3 overflow-hidden"
-        style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}
+        className="tv-strong-visual w-full h-24 rounded-lg border px-4 flex items-center justify-center gap-3 overflow-hidden"
+        style={{ backgroundColor: '#dfe9d6', borderColor: 'var(--tv-hairline)' }}
         aria-hidden="true"
       >
         <div
@@ -320,9 +320,9 @@ export const StrongToolVisual: React.FC<StrongToolVisualProps> = ({ toolId }) =>
   // calculator
   return (
     <div
-      className="w-full h-24 rounded-lg border px-4 py-2 flex items-center justify-between gap-3 overflow-hidden"
+      className="tv-strong-visual w-full h-24 rounded-lg border px-4 py-2 flex items-center justify-between gap-3 overflow-hidden"
       style={{
-        backgroundColor: 'var(--tv-ground)',
+        backgroundColor: '#f3e5cf',
         borderColor: 'var(--tv-hairline)',
       }}
       dir="ltr"

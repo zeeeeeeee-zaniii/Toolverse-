@@ -87,21 +87,48 @@ const DEFAULT_PREVIEW: Record<Lang, string> = {
 const FEATURED_STRONG_IDS = [
   'pdf-merger',
   'image-compressor',
-  'remove-duplicate-lines',
-  'password-generator',
-  'bold-text-generator',
+  'word-counter',
   'json-formatter',
+  'qr-code-generator',
+  'calculator',
 ] as const;
+
+const HERO_CARD_SUBTITLES: Record<string, { en: string; ur: string }> = {
+  'pdf-merger': { en: 'Documents', ur: 'دستاویزات' },
+  'image-compressor': { en: 'Photos', ur: 'تصاویر' },
+  'word-counter': { en: 'Text', ur: 'متن' },
+  calculator: { en: 'Everyday maths', ur: 'روزمرہ حساب' },
+  'qr-code-generator': { en: 'QR code', ur: 'کیو آر کوڈ' },
+};
+
+const PROTO_SHORT_TITLES: Record<string, string> = {
+  'pdf-merger': 'PDF Merger',
+  'image-compressor': 'Image Compressor',
+  'word-counter': 'Word Counter',
+  calculator: 'Calculator',
+  'qr-code-generator': 'QR Code Generator',
+  'json-formatter': 'JSON Formatter',
+};
+
+const CATEGORY_BANNER_COPY: Partial<Record<ToolFilterGroup, { eyebrow: string; description: string; chips: string[] }>> = {
+  pdf: { eyebrow: 'Documents, sorted', description: 'Merge, split, compress and sign PDFs right in your browser — nothing is uploaded.', chips: ['Merge', 'Split', 'Compress', 'Sign'] },
+  image: { eyebrow: 'Photos, ready to share', description: 'Compress photos to an exact size, resize them, and make passport pictures that fit the form first time.', chips: ['Compress', 'Resize', 'Passport', 'Exact KB'] },
+  text: { eyebrow: 'Words, made clear', description: 'Count, clean and reshape text instantly, with every word staying on this device.', chips: ['Count', 'Clean', 'Case', 'Compare'] },
+  'text-utilities': { eyebrow: 'Words, made clear', description: 'Count, clean and reshape text instantly, with every word staying on this device.', chips: ['Count', 'Clean', 'Case', 'Compare'] },
+  developer: { eyebrow: 'Code, checked fast', description: 'Format, validate and convert developer data without sending it to a server.', chips: ['JSON', 'Base64', 'UUID', 'Regex'] },
+  'developer-utilities': { eyebrow: 'Code, checked fast', description: 'Format, validate and convert developer data without sending it to a server.', chips: ['JSON', 'Base64', 'UUID', 'Regex'] },
+  everyday: { eyebrow: 'Everyday maths', description: 'Clear calculators for dates, percentages and daily numbers — fast, free and private.', chips: ['Calculator', 'Dates', 'Percent', 'Units'] },
+  'calculator-math': { eyebrow: 'Everyday maths', description: 'Clear calculators for dates, percentages and daily numbers — fast, free and private.', chips: ['Calculator', 'Dates', 'Percent', 'Units'] },
+};
 
 // DEC-121: prototype hero floating animated tool tiles (owner-approved
 // prototype look). Real tools, click opens the tool; presentation only.
 const HERO_FLOATING_IDS = [
   'pdf-merger',
-  'word-counter',
   'image-compressor',
+  'word-counter',
+  'calculator',
   'qr-code-generator',
-  'password-generator',
-  'json-formatter',
 ] as const;
 
 // Category sections: mega families first, converter families after.
@@ -411,367 +438,191 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
     <div className="relative pb-16 overflow-x-clip">
       {/* Foreground Content Layer */}
       <div className="relative z-10">
-        {/* SECTION 1: Centered Hero -> Search -> 4 Search Chips -> Featured 6 Strong Tools Showcase */}
-        <section className="relative border-b" style={{ borderColor: 'var(--tv-hairline)' }}>
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 tv-hero-gradient-layer opacity-85"
-          />
-
-          {/* Drifting blurred tool icons in hero backdrop behind headline and search */}
+        {/* SECTION 1: Prototype dark forest hero — left copy/search, right floating cards */}
+        <section className="tv-proto-hero relative overflow-hidden">
           <BackgroundToolIcons variant="hero" />
-
-          <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-12 sm:pb-16 space-y-10">
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 lg:pt-16 pb-12 lg:pb-20">
             {showUrduBanner && (
-              <div
-                className="tv-card max-w-2xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-sm"
-                style={{ borderColor: 'var(--tv-hairline)' }}
-              >
+              <div className="tv-proto-urdu-banner max-w-2xl mb-8 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-sm">
                 <div className="flex items-center gap-2 min-w-0">
-                  <Globe className="w-4 h-4 shrink-0" style={{ color: 'var(--tv-accent-ink)' }} strokeWidth={1.75} aria-hidden="true" />
-                  <span style={{ color: 'var(--tv-ink)' }}>{t.urduBannerText}</span>
+                  <Globe className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                  <span>{t.urduBannerText}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={onToggleLang}
-                    className="tv-control min-h-[40px] px-4 text-xs font-semibold transition-opacity hover:opacity-90"
-                    style={{
-                      backgroundColor: 'var(--tv-primary)',
-                      color: 'var(--tv-primary-contrast)',
-                    }}
-                  >
+                  <button type="button" onClick={onToggleLang} className="tv-control min-h-[40px] px-4 text-xs font-bold tv-proto-urdu-action">
                     {t.urduBannerAction}
                   </button>
-                  <button
-                    type="button"
-                    onClick={onDismissUrduBanner}
-                    aria-label={t.dismissLabel}
-                    className="tv-control min-h-[40px] min-w-[40px] inline-flex items-center justify-center"
-                    style={{ color: 'var(--tv-ink-muted)' }}
-                  >
+                  <button type="button" onClick={onDismissUrduBanner} aria-label={t.dismissLabel} className="tv-control min-h-[40px] min-w-[40px] inline-flex items-center justify-center">
                     <X className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
                   </button>
                 </div>
               </div>
             )}
 
-            {/* Centered Hero Heading + Search Console */}
-            <div className="text-center space-y-6">
-              <div className="space-y-3 max-w-3xl mx-auto">
-                <p
-                  className="tv-smallcaps text-xs tracking-[0.1em]"
-                  style={{ color: 'var(--tv-heading-accent)' }}
-                >
-                  {t.heroEyebrow}
-                </p>
+            <div className="tv-proto-hero-grid">
+              <div className="min-w-0 space-y-7">
+                <div className="space-y-5 max-w-2xl">
+                  <p className="tv-proto-eyebrow"><span aria-hidden="true" />{t.heroEyebrow}</p>
+                  <h1 className="tv-display tv-hero-title tv-proto-hero-title">
+                    <span className="tv-proto-title-cream">{t.heroHeadlineStart}</span>
+                    <span className="tv-proto-title-sage">{t.heroHeadlineItalic}</span>
+                    <span className="tv-proto-title-copper">{t.heroHeadlineEnd}</span>
+                  </h1>
+                  <p className="tv-proto-hero-sub">{t.heroSubhead}</p>
+                </div>
 
-                <h1
-                  className="tv-display tv-hero-title text-[2rem] min-[390px]:text-[2.3rem] sm:text-5xl lg:text-[3.5rem] text-balance"
-                  style={{ color: 'var(--tv-hero-ink)' }}
-                >
-                  {t.heroHeadlineStart}
-                  <span
-                    className="tv-hero-italic"
-                    style={{ color: 'var(--tv-heading-accent)' }}
-                  >
-                    {t.heroHeadlineItalic}
-                  </span>
-                  {t.heroHeadlineEnd}
-                </h1>
+                <div className="max-w-2xl space-y-4">
+                  <form onSubmit={handleHeroSearchSubmit} className="tv-proto-search">
+                    <div className="flex items-center gap-3 px-3 flex-1 min-w-0">
+                      <Search className="w-5 h-5 shrink-0" strokeWidth={2} aria-hidden="true" />
+                      <input
+                        type="search"
+                        value={heroQuery}
+                        onChange={(e) => setHeroQuery(e.target.value)}
+                        placeholder={lang === 'en' ? 'Try "merge pdf" or "qr code"...' : activePlaceholder}
+                        aria-label={t.searchPlaceholder}
+                        className="w-full min-h-[48px] bg-transparent text-base outline-none"
+                      />
+                    </div>
+                    <button type="submit" className="tv-proto-search-button">{t.searchButton}</button>
+                  </form>
 
-                <p
-                  className="text-base sm:text-lg max-w-2xl mx-auto leading-relaxed"
-                  style={{ color: 'var(--tv-hero-muted)' }}
-                >
-                  {t.heroSubhead}
-                </p>
-              </div>
-
-              {/* Centered Search Bar + 4 Search Shortcut Chips */}
-              <div className="max-w-2xl mx-auto space-y-4">
-                <form
-                  onSubmit={handleHeroSearchSubmit}
-                  className="tv-card w-full p-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 text-start"
-                  style={{
-                    borderColor: 'var(--tv-espresso-border)',
-                    boxShadow: 'var(--tv-shadow-lift)',
-                  }}
-                >
-                  <div className="flex items-center gap-3 px-3 flex-1 min-w-0">
-                    <Search
-                      className="w-5 h-5 shrink-0"
-                      style={{ color: 'var(--tv-heading-accent)' }}
-                      strokeWidth={2}
-                      aria-hidden="true"
-                    />
-                    <input
-                      type="search"
-                      value={heroQuery}
-                      onChange={(e) => setHeroQuery(e.target.value)}
-                      placeholder={activePlaceholder}
-                      aria-label={t.searchPlaceholder}
-                      className="w-full min-h-[44px] bg-transparent text-base outline-none"
-                      style={{ color: 'var(--tv-heading-ink)' }}
-                    />
-                  </div>
-                  <button
-                    type="submit"
-                    className="tv-control w-full sm:w-auto min-h-[44px] px-6 text-sm font-bold shrink-0 transition-opacity hover:opacity-90"
-                    style={{
-                      backgroundColor: 'var(--tv-espresso-card)',
-                      color: 'var(--tv-espresso-ink)',
-                    }}
-                  >
-                    {t.searchButton}
-                  </button>
-                </form>
-
-                {/* Inline Live Search Suggestions */}
-                {heroQuery.trim() && (
-                  <div
-                    className="tv-card p-3.5 space-y-2 text-start"
-                    style={{ boxShadow: 'var(--tv-shadow-lift)' }}
-                  >
-                    {searchMatches.length > 0 ? (
-                      searchMatches.slice(0, 6).map((tool) => (
-                        <button
-                          key={tool.id}
-                          type="button"
-                          onClick={() => onOpenTool(tool)}
-                          className="tv-control w-full text-start p-2.5 border flex items-center justify-between gap-3 transition-colors hover:border-[var(--tv-accent)]"
-                          style={{
-                            backgroundColor: 'var(--tv-ground)',
-                            borderColor: 'var(--tv-hairline)',
-                          }}
-                        >
-                          <div className="flex items-center gap-3 min-w-0">
-                            <ToolIconBadge toolId={tool.id} size="sm" />
-                            <div className="min-w-0">
-                              <div className="text-sm font-bold truncate" style={{ color: 'var(--tv-ink)' }}>
-                                {loc(tool.title, lang)}
-                              </div>
-                              <div className="text-xs truncate" style={{ color: 'var(--tv-ink-muted)' }}>
-                                {loc(tool.category, lang)} · {loc(tool.processingLabel, lang)}
+                  {heroQuery.trim() && (
+                    <div className="tv-card p-3.5 space-y-2 text-start" style={{ boxShadow: 'var(--tv-shadow-lift)' }}>
+                      {searchMatches.length > 0 ? (
+                        searchMatches.slice(0, 6).map((tool) => (
+                          <button key={tool.id} type="button" onClick={() => onOpenTool(tool)} className="tv-control w-full text-start p-2.5 border flex items-center justify-between gap-3 transition-colors hover:border-[var(--tv-accent)]" style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}>
+                            <div className="flex items-center gap-3 min-w-0">
+                              <ToolIconBadge toolId={tool.id} size="sm" />
+                              <div className="min-w-0">
+                                <div className="text-sm font-bold truncate" style={{ color: 'var(--tv-ink)' }}>{loc(tool.title, lang)}</div>
+                                <div className="text-xs truncate" style={{ color: 'var(--tv-ink-muted)' }}>{loc(tool.category, lang)} · {loc(tool.processingLabel, lang)}</div>
                               </div>
                             </div>
-                          </div>
-                          <ArrowRight
-                            className={`w-4 h-4 shrink-0 ${rtl ? 'rotate-180' : ''}`}
-                            style={{ color: 'var(--tv-accent-ink)' }}
-                            strokeWidth={2}
-                            aria-hidden="true"
-                          />
-                        </button>
-                      ))
-                    ) : (
-                      <div className="space-y-3 p-1.5">
-                        <div className="text-sm font-bold" style={{ color: 'var(--tv-ink)' }}>
-                          {t.zeroResultsTitle}
+                            <ArrowRight className={`w-4 h-4 shrink-0 ${rtl ? 'rotate-180' : ''}`} style={{ color: 'var(--tv-accent-ink)' }} strokeWidth={2} aria-hidden="true" />
+                          </button>
+                        ))
+                      ) : (
+                        <div className="space-y-3 p-1.5">
+                          <div className="text-sm font-bold" style={{ color: 'var(--tv-ink)' }}>{t.zeroResultsTitle}</div>
+                          <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>{t.zeroResultsRelax}</p>
+                          {primaryWordCounter && (
+                            <button type="button" onClick={() => onOpenTool(primaryWordCounter)} className="tv-control min-h-[40px] px-4 text-xs font-semibold inline-flex items-center gap-2" style={{ backgroundColor: 'var(--tv-sage)', color: 'var(--tv-sage-contrast)' }}>
+                              <span>{t.zeroResultsNearest}</span>
+                              <ArrowRight className={`w-3.5 h-3.5 ${rtl ? 'rotate-180' : ''}`} strokeWidth={1.75} aria-hidden="true" />
+                            </button>
+                          )}
+                          <form onSubmit={handleRequestSubmit} className="pt-2 border-t flex flex-col sm:flex-row gap-2" style={{ borderColor: 'var(--tv-hairline)' }}>
+                            <input type="text" value={requestNote} onChange={(e) => setRequestNote(e.target.value)} placeholder={t.zeroResultsRequestPlaceholder} aria-label={t.zeroResultsRequestLabel} className="tv-control flex-1 min-h-[42px] px-3 border text-xs bg-transparent" style={{ borderColor: 'var(--tv-hairline-strong)', color: 'var(--tv-ink)' }} />
+                            <button type="submit" className="tv-control min-h-[42px] px-3.5 border text-xs font-semibold" style={{ backgroundColor: 'var(--tv-surface-lift)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}>{t.zeroResultsRequestSubmit}</button>
+                          </form>
+                          {requestSaved && <p className="text-xs font-medium" style={{ color: 'var(--tv-sage-ink)' }}>{t.zeroResultsSavedMsg}</p>}
                         </div>
-                        <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>
-                          {t.zeroResultsRelax}
-                        </p>
-                        {primaryWordCounter && (
-                          <button
-                            type="button"
-                            onClick={() => onOpenTool(primaryWordCounter)}
-                            className="tv-control min-h-[40px] px-4 text-xs font-semibold inline-flex items-center gap-2"
-                            style={{
-                              backgroundColor: 'var(--tv-sage)',
-                              color: 'var(--tv-sage-contrast)',
-                            }}
-                          >
-                            <span>{t.zeroResultsNearest}</span>
-                            <ArrowRight
-                              className={`w-3.5 h-3.5 ${rtl ? 'rotate-180' : ''}`}
-                              strokeWidth={1.75}
-                              aria-hidden="true"
-                            />
-                          </button>
-                        )}
-                        <form
-                          onSubmit={handleRequestSubmit}
-                          className="pt-2 border-t flex flex-col sm:flex-row gap-2"
-                          style={{ borderColor: 'var(--tv-hairline)' }}
-                        >
-                          <input
-                            type="text"
-                            value={requestNote}
-                            onChange={(e) => setRequestNote(e.target.value)}
-                            placeholder={t.zeroResultsRequestPlaceholder}
-                            aria-label={t.zeroResultsRequestLabel}
-                            className="tv-control flex-1 min-h-[42px] px-3 border text-xs bg-transparent"
-                            style={{ borderColor: 'var(--tv-hairline-strong)', color: 'var(--tv-ink)' }}
-                          />
-                          <button
-                            type="submit"
-                            className="tv-control min-h-[42px] px-3.5 border text-xs font-semibold"
-                            style={{
-                              backgroundColor: 'var(--tv-surface-lift)',
-                              borderColor: 'var(--tv-hairline)',
-                              color: 'var(--tv-ink)',
-                            }}
-                          >
-                            {t.zeroResultsRequestSubmit}
-                          </button>
-                        </form>
-                        {requestSaved && (
-                          <p className="text-xs font-medium" style={{ color: 'var(--tv-sage-ink)' }}>
-                            {t.zeroResultsSavedMsg}
-                          </p>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                )}
+                      )}
+                    </div>
+                  )}
 
-                {/* Uniform Quick Search Shortcut Chips (Deep Espresso Coffee Brown + Warm Cream Light Text) */}
-                <div className="flex flex-wrap items-center justify-center gap-2">
-                  {POPULAR_SEARCH_CHIPS[lang].map((chip) => (
-                    <button
-                      key={chip.query}
-                      type="button"
-                      onClick={() => {
-                        setHeroQuery(chip.query);
-                        const direct = searchTools(chip.query, liveTools);
-                        if (direct.length === 1) {
-                          onOpenTool(direct[0]);
-                        }
-                      }}
-                      className="tv-control tv-shortcut-chip min-h-[40px] px-4 border text-xs font-semibold whitespace-nowrap"
-                      style={{
-                        backgroundColor: 'var(--tv-espresso-card)',
-                        borderColor: 'var(--tv-espresso-border)',
-                        color: 'var(--tv-espresso-ink)',
-                      }}
-                    >
-                      {chip.label}
-                    </button>
-                  ))}
+                  <div className="flex flex-wrap items-center gap-2">
+                    {(lang === 'en'
+                      ? [
+                          { label: 'Word counter', query: 'word counter' },
+                          { label: 'PDF merger', query: 'pdf merger' },
+                          { label: 'Passport photo', query: 'passport photo' },
+                          { label: 'QR code', query: 'qr code' },
+                          { label: 'JSON formatter', query: 'json formatter' },
+                        ]
+                      : POPULAR_SEARCH_CHIPS[lang]
+                    ).map((chip) => (
+                      <button
+                        key={chip.query}
+                        type="button"
+                        onClick={() => {
+                          setHeroQuery(chip.query);
+                          const direct = searchTools(chip.query, liveTools);
+                          if (direct.length === 1) onOpenTool(direct[0]);
+                        }}
+                        className="tv-proto-chip"
+                      >
+                        {chip.label}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
-            </div>
 
-            {/* DEC-121: Prototype hero floating animated tool tiles.
-                Real clickable tools with matching visuals, gentle float
-                animation (transform only, reduced-motion safe in CSS). */}
-            <div
-              className="tv-hero-tiles"
-              role="list"
-              aria-label={lang === 'ur' ? 'نمایاں اوزار' : 'Popular tools'}
-            >
-              {heroFloatingTools.map((tool, index) => (
-                <button
-                  key={`hero-tile-${tool.id}`}
-                  type="button"
-                  role="listitem"
-                  onClick={() => onOpenTool(tool)}
-                  className={`tv-hero-tile tv-hero-tile-${(index % 3) + 1}`}
-                  style={{ animationDelay: `${index * 0.45}s` }}
-                >
-                  <span className="tv-hero-tile-visual">
-                    <StrongToolVisual toolId={tool.slug} />
-                  </span>
-                  <span className="tv-hero-tile-label">
-                    <ToolIconBadge toolId={tool.id} size="xs" />
-                    <span className="truncate">{loc(tool.title, lang)}</span>
-                  </span>
-                </button>
-              ))}
-            </div>
-
-            {/* Featured Strong Tools 6-Card Showcase (§1) */}
-            <div className="space-y-4">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--tv-accent-ink)' }}>
-                  {lang === 'ur'
-                    ? 'نمایاں خصوصی اوزار'
-                    : lang === 'hi'
-                      ? 'प्रमुख उपयोगी टूल'
-                      : lang === 'ar'
-                        ? 'أدوات رئيسية مميزة'
-                        : lang === 'bn'
-                          ? 'নির্বাচিত প্রধান টুল'
-                          : 'Featured Strong Tools'}
-                </span>
-                <span className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>
-                  {lang === 'ur'
-                    ? 'فوری آغاز کے لیے منتخب 6 اوزار'
-                    : lang === 'hi'
-                      ? 'एक क्लिक में तैयार 6 प्रमुख टूल'
-                      : lang === 'ar'
-                        ? '6 أدوات أساسية جاهزة بنقرة واحدة'
-                        : lang === 'bn'
-                          ? 'এক ক্লিকে ব্যবহারের জন্য ৬টি প্রধান টুল'
-                          : '6 flagship utilities ready in one click'}
-                </span>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-                {featuredStrongTools.map((tool) => {
-                  const groupId = getToolFilterGroup(tool);
-                  const groupMeta = TOOL_FILTER_CATEGORIES.find((c) => c.id === groupId);
-                  const cardTheme = CATEGORY_CARD_THEMES[groupId] ?? CATEGORY_CARD_THEMES.text;
+              <div className="tv-proto-floating-stage" role="list" aria-label={lang === 'ur' ? 'نمایاں اوزار' : 'Popular tools'}>
+                <div className="tv-proto-orbit" aria-hidden="true" />
+                {heroFloatingTools.map((tool, index) => {
+                  const subtitle = HERO_CARD_SUBTITLES[tool.slug] ?? HERO_CARD_SUBTITLES[tool.id];
+                  const isQr = tool.slug === 'qr-code-generator' || tool.id === 'qr-code-generator';
                   return (
                     <button
-                      key={tool.id}
+                      key={`hero-card-${tool.id}`}
                       type="button"
+                      role="listitem"
                       onClick={() => onOpenTool(tool)}
-                      className="tv-tool-card p-5 text-start flex flex-col justify-between gap-4 h-full w-full min-w-0 relative overflow-hidden group"
-                      style={{
-                        borderColor: cardTheme.cardBorder,
-                      }}
+                      className={`tv-proto-float-card tv-proto-float-${index + 1} ${isQr ? 'tv-proto-float-qr' : ''}`}
+                      style={{ animationDelay: `${index * 0.55}s` }}
+                      aria-label={loc(tool.title, lang)}
                     >
-                      <div
-                        className="absolute top-0 inset-x-0 h-1 transition-opacity opacity-80 group-hover:opacity-100"
-                        style={{ backgroundColor: cardTheme.primary }}
-                        aria-hidden="true"
-                      />
-
-                      <StrongToolVisual toolId={tool.id} />
-
-                      <div className="space-y-2 w-full min-w-0">
-                        <div className="flex items-center gap-2.5 min-w-0">
-                          <ToolIconBadge toolId={tool.id} size="sm" />
-                          <h2 className="text-base font-bold truncate" style={{ color: 'var(--tv-heading-ink)' }}>
-                            {loc(tool.title, lang)}
-                          </h2>
-                        </div>
-                        <p
-                          className="text-sm leading-snug line-clamp-1"
-                          style={{ color: 'var(--tv-ink-muted)' }}
-                          title={loc(tool.summary, lang)}
-                        >
-                          {loc(tool.summary, lang)}
-                        </p>
-                      </div>
-
-                      <div
-                        className="w-full pt-3 border-t flex items-center justify-between gap-2 text-xs"
-                        style={{ borderColor: cardTheme.cardBorder }}
-                      >
-                        <span
-                          className="font-semibold px-2 py-0.5 rounded-full text-[11px] truncate"
-                          style={{
-                            backgroundColor: cardTheme.badgeBg,
-                            color: cardTheme.badgeInk,
-                          }}
-                        >
-                          {loc(groupMeta?.label, lang) || loc(tool.category, lang)}
-                        </span>
-                        <span className="inline-flex items-center gap-1 font-bold shrink-0" style={{ color: cardTheme.primary }}>
-                          <span>{t.openToolCta}</span>
-                          <ArrowRight
-                            className={`tv-tool-arrow w-3.5 h-3.5 ${rtl ? 'rotate-180' : ''}`}
-                            strokeWidth={2.2}
-                            aria-hidden="true"
-                          />
-                        </span>
-                      </div>
+                      {isQr ? (
+                        <span className="tv-proto-qr-visual"><StrongToolVisual toolId={tool.slug} /></span>
+                      ) : (
+                        <>
+                          <span className="tv-proto-float-icon"><ToolIconBadge toolId={tool.id} size="md" /></span>
+                          <span className="min-w-0 text-start">
+                            <span className="block font-bold leading-tight truncate">{lang === 'en' ? (PROTO_SHORT_TITLES[tool.slug] ?? loc(tool.title, lang)) : loc(tool.title, lang)}</span>
+                            <span className="block text-sm opacity-65 truncate">{subtitle ? (lang === 'ur' ? subtitle.ur : subtitle.en) : loc(tool.category, lang)}</span>
+                          </span>
+                        </>
+                      )}
                     </button>
                   );
                 })}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Featured mega tools on cream, prototype large visual cards */}
+        <section className="tv-proto-featured-section">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+            <div className="space-y-6">
+              <div className="flex flex-wrap items-end justify-between gap-2">
+                <div>
+                  <p className="tv-proto-section-eyebrow">{lang === 'ur' ? 'نمایاں اوزار' : 'Mega tools'}</p>
+                  <h2 className="tv-display text-3xl sm:text-4xl" style={{ color: 'var(--tv-heading-ink)' }}>
+                    {lang === 'ur' ? 'سب سے زیادہ استعمال ہونے والے اوزار' : 'Start with the tools people need most'}
+                  </h2>
+                </div>
+                <span className="text-sm" style={{ color: 'var(--tv-ink-muted)' }}>
+                  {lang === 'ur' ? 'ایک کلک میں تیار' : 'Ready in one click'}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                {featuredStrongTools.map((tool) => (
+                  <button
+                    key={tool.id}
+                    type="button"
+                    onClick={() => onOpenTool(tool)}
+                    className="tv-proto-mega-card group"
+                  >
+                    <span className="tv-proto-mega-visual">
+                      <span className="tv-proto-mega-badge">MEGA TOOL</span>
+                      <StrongToolVisual toolId={tool.slug} />
+                    </span>
+                    <span className="tv-proto-mega-body">
+                      <span className="min-w-0">
+                        <span className="block text-xl font-bold leading-tight" style={{ color: 'var(--tv-heading-ink)' }}>{lang === 'en' ? (PROTO_SHORT_TITLES[tool.slug] ?? loc(tool.title, lang)) : loc(tool.title, lang)}</span>
+                        <span className="mt-1.5 block text-[15px] leading-snug" style={{ color: 'var(--tv-ink-muted)' }}>{loc(tool.summary, lang)}</span>
+                      </span>
+                      <span className="tv-proto-arrow-circle" aria-hidden="true">
+                        <ArrowRight className={`w-5 h-5 ${rtl ? 'rotate-180' : ''}`} strokeWidth={2} />
+                      </span>
+                    </span>
+                  </button>
+                ))}
               </div>
             </div>
           </div>
@@ -872,74 +723,29 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                 id={`cat-${cat.id}`}
                 className="space-y-6 scroll-mt-20"
               >
-                {/* Category Heading + Defining Visual */}
-                <div
-                  className="tv-card flex flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-5"
-                  style={{
-                    borderColor: cardTheme.cardBorder,
-                    background: `linear-gradient(120deg, ${cardTheme.badgeBg} 0%, var(--tv-surface-card) 62%)`,
-                  }}
-                >
-                  <div className="flex items-center gap-4 min-w-0">
-                    <CategoryDefiningVisual categoryId={cat.id} />
-                    <div className="min-w-0 space-y-0.5">
-                      <h2 className="tv-display text-xl sm:text-2xl m-0 truncate" style={{ color: 'var(--tv-heading-ink)' }}>
-                        {loc(cat.label, lang)}
-                      </h2>
-                      <p className="text-xs sm:text-sm m-0" style={{ color: 'var(--tv-ink-muted)' }}>
-                        <span className="tv-mono font-semibold" style={{ color: cardTheme.primary }}>
-                          {fmt.format(catTools.length)}
-                        </span>{' '}
-                        {lang === 'ur'
-                          ? 'مقامی براؤزر اوزار'
-                          : lang === 'hi'
-                            ? 'स्थानीय ब्राउज़र टूल'
-                            : lang === 'ar'
-                              ? 'أدوات متصفح محلية'
-                              : lang === 'bn'
-                                ? 'স্থানীয় ব্রাউজার টুল'
-                                : 'local browser tools'}
-                      </p>
+                {/* Prototype category banner: copy + chips left, large visual right */}
+                <div className="tv-proto-category-banner" style={{ '--tv-cat-primary': cardTheme.primary, '--tv-cat-bg': cardTheme.badgeBg, '--tv-cat-border': cardTheme.cardBorder } as React.CSSProperties}>
+                  <div className="min-w-0 space-y-3 relative z-10">
+                    <p className="tv-proto-category-eyebrow">{CATEGORY_BANNER_COPY[cat.id]?.eyebrow ?? loc(cat.label, lang)}</p>
+                    <h2 className="tv-display tv-proto-category-title">{loc(cat.label, lang)}</h2>
+                    <p className="tv-proto-category-desc">
+                      {CATEGORY_BANNER_COPY[cat.id]?.description ?? `${fmt.format(catTools.length)} ${lang === 'ur' ? 'مقامی براؤزر اوزار، بغیر اپلوڈ کے۔' : 'local browser tools, with zero uploads.'}`}
+                    </p>
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      {(CATEGORY_BANNER_COPY[cat.id]?.chips ?? catTools.slice(0, 4).map((tool) => loc(tool.title, lang))).map((chip) => (
+                        <span key={chip} className="tv-proto-category-chip">{chip}</span>
+                      ))}
                     </div>
                   </div>
-
-                  {hasMore && (
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setExpandedCategories((prev) => ({
-                          ...prev,
-                          [cat.id]: !isExpanded,
-                        }))
-                      }
-                      className="tv-control min-h-[40px] px-4 border text-xs font-bold transition-colors whitespace-nowrap shrink-0 hover:opacity-90"
-                      style={{
-                        backgroundColor: cardTheme.badgeBg,
-                        borderColor: cardTheme.cardBorder,
-                        color: cardTheme.primary,
-                      }}
-                    >
-                      {isExpanded
-                        ? lang === 'ur'
-                          ? 'مختصر فہرست'
-                          : lang === 'hi'
-                            ? 'कम दिखाएँ'
-                            : lang === 'ar'
-                              ? 'عرض أقل'
-                              : lang === 'bn'
-                                ? 'সংক্ষিপ্ত করুন'
-                                : 'Show fewer'
-                        : lang === 'ur'
-                          ? `تمام ${fmt.format(catTools.length)} دیکھیں`
-                          : lang === 'hi'
-                            ? `सभी ${fmt.format(catTools.length)} देखें`
-                            : lang === 'ar'
-                              ? `عرض الكل (${fmt.format(catTools.length)})`
-                              : lang === 'bn'
-                                ? `সব ${fmt.format(catTools.length)}টি দেখুন`
-                                : `View all ${fmt.format(catTools.length)}`}
-                    </button>
-                  )}
+                  <div className="tv-proto-category-visual" aria-hidden="true">
+                    {cat.id === 'pdf' ? <StrongToolVisual toolId="pdf-merger" /> :
+                     cat.id === 'image' ? <StrongToolVisual toolId="image-compressor" /> :
+                     cat.id === 'text' || cat.id === 'text-utilities' ? <StrongToolVisual toolId="word-counter" /> :
+                     cat.id === 'developer' || cat.id === 'developer-utilities' || cat.id === 'data-format' ? <StrongToolVisual toolId="json-formatter" /> :
+                     cat.id === 'file-utilities' ? <StrongToolVisual toolId="qr-code-generator" /> :
+                     cat.id === 'everyday' || cat.id === 'calculator-math' || cat.id.includes('calculators') ? <StrongToolVisual toolId="calculator" /> :
+                     <CategoryDefiningVisual categoryId={cat.id} />}
+                  </div>
                 </div>
 
                 {/* Uniform Cards Grid (Icon Top, Bold Name, 1-Line Description, Category Label) */}
@@ -951,18 +757,11 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                     return (
                       <article
                         key={tool.id}
-                        className="tv-tool-card w-full min-w-0 p-6 h-full flex flex-col justify-between gap-4 relative overflow-hidden group"
+                        className="tv-tool-card tv-proto-tool-card w-full min-w-0 p-5 h-full flex flex-col justify-between gap-4 relative overflow-hidden group"
                         style={{
                           borderColor: cardTheme.cardBorder,
                         }}
                       >
-                        {/* Top category color accent strip */}
-                        <div
-                          className="absolute top-0 inset-x-0 h-1 transition-opacity opacity-80 group-hover:opacity-100"
-                          style={{ backgroundColor: cardTheme.primary }}
-                          aria-hidden="true"
-                        />
-
                         <div className="space-y-4 min-w-0">
                           <div className="flex items-start justify-between gap-3">
                             <button
@@ -1044,6 +843,21 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                     );
                   })}
                 </div>
+
+                {hasMore && (
+                  <div className="flex justify-center pt-1">
+                    <button
+                      type="button"
+                      onClick={() => setExpandedCategories((prev) => ({ ...prev, [cat.id]: !isExpanded }))}
+                      className="tv-proto-view-all"
+                    >
+                      {isExpanded
+                        ? (lang === 'ur' ? 'مختصر فہرست' : 'Show fewer')
+                        : (lang === 'ur' ? `تمام ${loc(cat.label, lang)} اوزار دیکھیں` : `View all ${loc(cat.label, lang).toLowerCase()} tools`)}
+                      <ArrowRight className={`w-4 h-4 ${rtl ? 'rotate-180' : ''}`} strokeWidth={2} aria-hidden="true" />
+                    </button>
+                  </div>
+                )}
               </section>
             );
           })}

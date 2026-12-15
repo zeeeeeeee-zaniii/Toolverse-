@@ -1,4 +1,4 @@
-const CACHE_NAME = 'toolkorahub-v14';
+const CACHE_NAME = 'toolkorahub-v15';
 const APP_SHELL_URLS = [
   '/',
   '/en/',
