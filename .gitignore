@@ -6,3 +6,13 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# DEC-124 generated brand images (source: scripts/brand-assets.base64.json)
+public/logo.webp
+public/favicon.ico
+public/favicon-16x16.png
+public/favicon-32x32.png
+public/apple-touch-icon.png
+public/android-chrome-192x192.png
+public/android-chrome-512x512.png
+public/og-image.jpg

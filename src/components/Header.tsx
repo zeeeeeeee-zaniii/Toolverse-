@@ -575,7 +575,7 @@ export const Header: React.FC<HeaderProps> = ({
       }}
     >
       <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
-        {/* Zone 1: Custom Crafted Coffee-Brown Logo & Wordmark */}
+        {/* Zone 1: ToolKoraHub logo & wordmark */}
         <a
           href={`/${lang}/`}
           onClick={(e) => {
@@ -585,37 +585,17 @@ export const Header: React.FC<HeaderProps> = ({
           }}
           className="group inline-flex items-center gap-2.5 whitespace-nowrap min-w-0 shrink min-h-[44px]"
           style={{ color: 'var(--tv-heading-ink)' }}
+          aria-label={t.brand}
         >
-          <span
-            className="w-9 h-9 rounded-xl inline-flex items-center justify-center border shrink-0 tv-shortcut-chip"
-            style={{
-              backgroundColor: 'var(--tv-espresso-card)',
-              borderColor: 'var(--tv-espresso-border)',
-              color: 'var(--tv-espresso-ink)',
-            }}
+          <img
+            src="/logo.webp?v=124"
+            alt=""
+            width={40}
+            height={40}
+            className="w-10 h-10 rounded-[10px] shrink-0 object-cover"
             dir="ltr"
             aria-hidden="true"
-          >
-            <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none">
-              <rect
-                x="3.5"
-                y="3.5"
-                width="17"
-                height="17"
-                rx="4.5"
-                stroke="#eadbc8"
-                strokeOpacity="0.45"
-                strokeWidth="1.25"
-              />
-              <path
-                d="M7.5 8.5H16.5M12 8.5V16.5"
-                stroke="#fdf6ee"
-                strokeWidth="2.3"
-                strokeLinecap="round"
-              />
-              <circle cx="16.5" cy="15.5" r="1.4" fill="#eadbc8" />
-            </svg>
-          </span>
+          />
           <span
             className="hidden min-[420px]:inline text-lg sm:text-[1.2rem] font-bold tracking-tight transition-opacity group-hover:opacity-85"
             style={{ fontFamily: 'var(--tv-font-display)', color: 'var(--tv-heading-ink)' }}

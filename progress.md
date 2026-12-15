@@ -2010,3 +2010,7 @@
 ## Phase 119 — SW Cache Poisoning Fix (`DEC-123`)
 - Live unstyled-page incident after DEC-122 deploy: SPA fallback HTML cached as CSS by SW. Fix in public/sw.js only: cache v16 purge, content-type guard before caching assets, hashed assets fetched cache:'reload'.
 - Verification: node --check, lint/build exit 0, sitemap 10,662, tracker 5,330 unchanged.
+
+## Phase 120 — Logo G Installed (`DEC-124`)
+- Zara chose Logo G (sage toolbox with PDF/QR/calculator/image tools). Installed: header+footer logo.webp, favicon.ico/PNGs, apple-touch-icon, android icons + site.webmanifest, og-image 1200x630 + og/twitter image meta, theme-color. SW v18, icon/logo URLs ?v=124 cache-bust. Presentation/assets only; logic untouched.
+- Verification: lint/build exit 0; sitemap 10,662; deep links + assets 200; Chrome desktop light/mobile 390px/dark screenshots logo clear, no overflow; tracker 5,330 unchanged.

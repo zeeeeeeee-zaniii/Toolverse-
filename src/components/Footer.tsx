@@ -43,18 +43,15 @@ export const Footer: React.FC<FooterProps> = ({
               }}
               className="inline-flex items-center gap-2.5"
             >
-              <span
-                className="w-8 h-8 rounded-lg inline-flex items-center justify-center font-bold text-lg shrink-0"
-                style={{
-                  backgroundColor: 'var(--tv-primary)',
-                  color: 'var(--tv-primary-contrast)',
-                  fontFamily: 'var(--tv-font-display)',
-                }}
+              <img
+                src="/logo.webp?v=124"
+                alt=""
+                width={40}
+                height={40}
+                className="w-10 h-10 rounded-[10px] shrink-0 object-cover"
                 dir="ltr"
                 aria-hidden="true"
-              >
-                T
-              </span>
+              />
               <span
                 className="text-xl font-bold tracking-tight"
                 style={{ fontFamily: 'var(--tv-font-display)', color: 'var(--tv-ink)' }}
