@@ -1998,3 +1998,7 @@
 ## Phase 116 — Forest/Cream UI Update (`DEC-120`)
 - Zara-approved prototype applied to live repo: forest green/sage/cream/copper tokens, light default + dark switch (persisted), category banner cards, Tools menu "View all tools", Categories "All categories", scrollable 30-language menu. Presentation only; logic/routes/search/SEO untouched.
 - Verification: lint/build exit 0; 5,313 engine pages render crash 0; homepage EN/UR + header light/dark + footer render pass; deep links all 200; sitemap 10,662 URLs; tracker 5,330 unchanged.
+
+## Phase 117 — Prototype Hero Floating Tiles (`DEC-121`)
+- Zara: prototype hero ki animated tool tiles live par lagao. 6 floating clickable tiles (PDF Merger, Word Counter, Image Compressor, QR, Password Generator, JSON Formatter) matching visuals + gentle float, mobile 2-col, reduced-motion safe. Presentation only.
+- Verification: lint/build exit 0; SSR homepage EN/UR 6 tiles pass; search top results correct; deep links all 200; sitemap 10,662; tracker 5,330 unchanged.

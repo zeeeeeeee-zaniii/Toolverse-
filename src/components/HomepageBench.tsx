@@ -93,6 +93,17 @@ const FEATURED_STRONG_IDS = [
   'json-formatter',
 ] as const;
 
+// DEC-121: prototype hero floating animated tool tiles (owner-approved
+// prototype look). Real tools, click opens the tool; presentation only.
+const HERO_FLOATING_IDS = [
+  'pdf-merger',
+  'word-counter',
+  'image-compressor',
+  'qr-code-generator',
+  'password-generator',
+  'json-formatter',
+] as const;
+
 // Category sections: mega families first, converter families after.
 // Same sections/cards/styles — only the order changes.
 const MEGA_FIRST_CATEGORY_ORDER: ToolFilterGroup[] = [
@@ -213,6 +224,15 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
       map.set(item.slug, item);
     }
     return FEATURED_STRONG_IDS.map((id) => map.get(id)).filter((item): item is BenchToolItem => Boolean(item));
+  }, [liveTools]);
+
+  const heroFloatingTools = useMemo(() => {
+    const map = new Map<string, BenchToolItem>();
+    for (const item of liveTools) {
+      map.set(item.id, item);
+      map.set(item.slug, item);
+    }
+    return HERO_FLOATING_IDS.map((id) => map.get(id)).filter((item): item is BenchToolItem => Boolean(item));
   }, [liveTools]);
 
   const marqueeTools = useMemo(() => {
@@ -633,6 +653,34 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
               </div>
             </div>
 
+            {/* DEC-121: Prototype hero floating animated tool tiles.
+                Real clickable tools with matching visuals, gentle float
+                animation (transform only, reduced-motion safe in CSS). */}
+            <div
+              className="tv-hero-tiles"
+              role="list"
+              aria-label={lang === 'ur' ? 'نمایاں اوزار' : 'Popular tools'}
+            >
+              {heroFloatingTools.map((tool, index) => (
+                <button
+                  key={`hero-tile-${tool.id}`}
+                  type="button"
+                  role="listitem"
+                  onClick={() => onOpenTool(tool)}
+                  className={`tv-hero-tile tv-hero-tile-${(index % 3) + 1}`}
+                  style={{ animationDelay: `${index * 0.45}s` }}
+                >
+                  <span className="tv-hero-tile-visual">
+                    <StrongToolVisual toolId={tool.slug} />
+                  </span>
+                  <span className="tv-hero-tile-label">
+                    <ToolIconBadge toolId={tool.id} size="xs" />
+                    <span className="truncate">{loc(tool.title, lang)}</span>
+                  </span>
+                </button>
+              ))}
+            </div>
+
             {/* Featured Strong Tools 6-Card Showcase (§1) */}
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-2">
@@ -729,10 +777,10 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
           </div>
         </section>
 
-        {/* SECTION 2: Half-Speed Slow Moving Tool Marquee Strip (600s, §6) */}
+        {/* SECTION 2: Prototype moving marquee line (DEC-121, visible gentle scroll) */}
         <section
           aria-label={t.marqueeAriaLabel}
-          className="w-full max-w-full border-b py-3 overflow-hidden tv-marquee-viewport"
+          className="w-full max-w-full border-y py-3.5 overflow-hidden tv-marquee-viewport"
           style={{
             backgroundColor: 'var(--tv-surface)',
             borderColor: 'var(--tv-hairline)',
@@ -745,7 +793,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                 key={`mq-1-${tool.id}`}
                 type="button"
                 onClick={() => onOpenTool(tool)}
-                className="tv-control shrink-0 min-h-[40px] px-3 py-1.5 border inline-flex items-center gap-2.5 text-xs sm:text-sm font-semibold transition-colors hover:border-[var(--tv-accent)]"
+                className="tv-marquee-chip tv-control shrink-0 min-h-[44px] px-4 py-2 border inline-flex items-center gap-2.5 text-xs sm:text-sm font-bold transition-colors hover:border-[var(--tv-accent)]"
                 style={{
                   backgroundColor: 'var(--tv-ground)',
                   borderColor: 'var(--tv-hairline)',
@@ -753,7 +801,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                 }}
                 dir={rtl ? 'rtl' : 'ltr'}
               >
-                <ToolIconBadge toolId={tool.id} size="xs" />
+                <ToolIconBadge toolId={tool.id} size="sm" />
                 <span className="whitespace-nowrap">{loc(tool.title, lang)}</span>
               </button>
             ))}
@@ -764,7 +812,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                 tabIndex={-1}
                 aria-hidden="true"
                 onClick={() => onOpenTool(tool)}
-                className="tv-marquee-duplicate tv-control shrink-0 min-h-[40px] px-3 py-1.5 border inline-flex items-center gap-2.5 text-xs sm:text-sm font-semibold transition-colors hover:border-[var(--tv-accent)]"
+                className="tv-marquee-duplicate tv-marquee-chip tv-control shrink-0 min-h-[44px] px-4 py-2 border inline-flex items-center gap-2.5 text-xs sm:text-sm font-semibold transition-colors hover:border-[var(--tv-accent)]"
                 style={{
                   backgroundColor: 'var(--tv-ground)',
                   borderColor: 'var(--tv-hairline)',
@@ -772,7 +820,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                 }}
                 dir={rtl ? 'rtl' : 'ltr'}
               >
-                <ToolIconBadge toolId={tool.id} size="xs" />
+                <ToolIconBadge toolId={tool.id} size="sm" />
                 <span className="whitespace-nowrap">{loc(tool.title, lang)}</span>
               </button>
             ))}

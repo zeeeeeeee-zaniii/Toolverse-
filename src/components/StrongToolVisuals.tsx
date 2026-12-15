@@ -269,6 +269,54 @@ export const StrongToolVisual: React.FC<StrongToolVisualProps> = ({ toolId }) =>
     );
   }
 
+  if (toolId === 'word-counter') {
+    return (
+      <div
+        className="w-full h-24 rounded-lg border px-4 flex items-center justify-center gap-3 overflow-hidden"
+        style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}
+        aria-hidden="true"
+      >
+        <div className="space-y-1.5 flex-1 min-w-0">
+          <span className="block h-2 w-full rounded-sm opacity-60" style={{ backgroundColor: 'var(--tv-ink-muted)' }} />
+          <span className="block h-2 w-4/5 rounded-sm opacity-45" style={{ backgroundColor: 'var(--tv-ink-muted)' }} />
+          <span className="block h-2 w-3/5 rounded-sm" style={{ backgroundColor: 'var(--tv-accent)' }} />
+        </div>
+        <div
+          className="rounded-md border px-2.5 py-2 text-center shrink-0"
+          style={{ backgroundColor: 'var(--tv-primary)', borderColor: 'var(--tv-primary)', color: 'var(--tv-primary-contrast)' }}
+          dir="ltr"
+        >
+          <div className="tv-mono text-base font-bold leading-none">128</div>
+          <div className="text-[9px] font-bold tracking-wider mt-1">WORDS</div>
+        </div>
+      </div>
+    );
+  }
+
+  if (toolId === 'qr-code-generator') {
+    return (
+      <div
+        className="w-full h-24 rounded-lg border px-4 flex items-center justify-center gap-3 overflow-hidden"
+        style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}
+        aria-hidden="true"
+      >
+        <div
+          className="grid grid-cols-5 gap-[3px] p-2 rounded-md border shrink-0"
+          style={{ backgroundColor: 'var(--tv-surface)', borderColor: 'var(--tv-hairline-strong)' }}
+        >
+          {[1,1,1,0,1, 1,0,1,0,0, 1,1,1,1,0, 0,0,1,0,1, 1,0,0,1,1].map((cell, i) => (
+            <span
+              key={i}
+              className="w-2 h-2 rounded-[2px]"
+              style={{ backgroundColor: cell ? 'var(--tv-primary)' : 'transparent' }}
+            />
+          ))}
+        </div>
+        <span className="tv-mono text-xs font-bold" style={{ color: 'var(--tv-accent-ink)' }} dir="ltr">QR</span>
+      </div>
+    );
+  }
+
   // calculator
   return (
     <div
