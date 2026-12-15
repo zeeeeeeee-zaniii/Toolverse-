@@ -21,12 +21,17 @@ export interface FileToolSpec {
 }
 /** Same shell/classes/dropzone/download flow as PDF/image file tools. */
 export function createFileTool(spec: FileToolSpec): EngineToolDefinition {
-  const shape: Record<string, SchemaType<unknown>> = {
-    fileBase64: tv.string({ label: 'File' }) as SchemaType<unknown>,
-    fileName: tv.string({ label: 'File name' }) as SchemaType<unknown>,
-    file2Base64: tv.string({ label: 'Second file' }) as SchemaType<unknown>,
-    file2Name: tv.string({ label: 'Second file name' }) as SchemaType<unknown>,
-  };
+  // DEC-117: only validate the file keys this tool actually shows.
+  // Requiring all four made no-file tools (QR Code Generator and kin)
+  // fail schema validation on their own defaults with
+  // "File must be plain text.".
+  const shape: Record<string, SchemaType<unknown>> = {};
+  if (!spec.noFile) {
+    shape.fileBase64 = tv.string({ label: 'File' }) as SchemaType<unknown>;
+  }
+  if (spec.secondFile) {
+    shape.file2Base64 = tv.string({ label: 'Second file' }) as SchemaType<unknown>;
+  }
   for (const f of spec.fields) shape[f.name] = f.kind === 'number'
     ? (tv.number({ label: f.labelEn }) as SchemaType<unknown>)
     : (tv.string({ label: f.labelEn, maxLength: 200000 }) as SchemaType<unknown>);

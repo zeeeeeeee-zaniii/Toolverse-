@@ -28,12 +28,15 @@ export interface ImageToolSpec {
   run: (ctx: ImageContext) => Promise<ImageToolResult>;
 }
 export function createImageTool(spec: ImageToolSpec): EngineToolDefinition {
-  const shape: Record<string, SchemaType<unknown>> = {
-    fileBase64: tv.string({ label: 'Image file' }) as SchemaType<unknown>,
-    fileName: tv.string({ label: 'File name' }) as SchemaType<unknown>,
-    file2Base64: tv.string({ label: 'Second image' }) as SchemaType<unknown>,
-    file2Name: tv.string({ label: 'Second file name' }) as SchemaType<unknown>,
-  };
+  // DEC-117: only validate the file keys this tool actually shows
+  // (same hidden-key schema bug as the file template / QR generator).
+  const shape: Record<string, SchemaType<unknown>> = {};
+  if (!spec.noFile) {
+    shape.fileBase64 = tv.string({ label: 'Image file' }) as SchemaType<unknown>;
+  }
+  if (spec.secondFile) {
+    shape.file2Base64 = tv.string({ label: 'Second image' }) as SchemaType<unknown>;
+  }
   for (const f of spec.fields) shape[f.name] = f.kind === 'number'
     ? (tv.number({ label: f.labelEn }) as SchemaType<unknown>)
     : (tv.string({ label: f.labelEn, maxLength: 200000 }) as SchemaType<unknown>);

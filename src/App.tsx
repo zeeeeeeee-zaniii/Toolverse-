@@ -31,27 +31,58 @@ import {
 
 
 // DEC-113 launch speed: tool workspaces load on demand, homepage stays light.
-const Base64Workspace = lazy(() => import('./components/Base64Workspace').then((m) => ({ default: m.Base64Workspace })));
-const CalculatorWorkspace = lazy(() => import('./components/CalculatorWorkspace').then((m) => ({ default: m.CalculatorWorkspace })));
-const CaseConverterWorkspace = lazy(() => import('./components/CaseConverterWorkspace').then((m) => ({ default: m.CaseConverterWorkspace })));
-const CommandSearchModal = lazy(() => import('./components/CommandSearchModal').then((m) => ({ default: m.CommandSearchModal })));
-const DateCalculatorWorkspace = lazy(() => import('./components/DateCalculatorWorkspace').then((m) => ({ default: m.DateCalculatorWorkspace })));
-const EngineToolShell = lazy(() => import('./components/EngineToolShell').then((m) => ({ default: m.EngineToolShell })));
-const FormatConverterShell = lazy(() => import('./components/FormatConverterShell').then((m) => ({ default: m.FormatConverterShell })));
-const ImageCompressorWorkspace = lazy(() => import('./components/ImageCompressorWorkspace').then((m) => ({ default: m.ImageCompressorWorkspace })));
-const ImageFormatConverterWorkspace = lazy(() => import('./components/ImageFormatConverterWorkspace').then((m) => ({ default: m.ImageFormatConverterWorkspace })));
-const ImageResizerWorkspace = lazy(() => import('./components/ImageResizerWorkspace').then((m) => ({ default: m.ImageResizerWorkspace })));
-const ImageToPdfWorkspace = lazy(() => import('./components/ImageToPdfWorkspace').then((m) => ({ default: m.ImageToPdfWorkspace })));
-const JsonFormatterWorkspace = lazy(() => import('./components/JsonFormatterWorkspace').then((m) => ({ default: m.JsonFormatterWorkspace })));
-const PdfMergerWorkspace = lazy(() => import('./components/PdfMergerWorkspace').then((m) => ({ default: m.PdfMergerWorkspace })));
-const PdfSplitterWorkspace = lazy(() => import('./components/PdfSplitterWorkspace').then((m) => ({ default: m.PdfSplitterWorkspace })));
-const PdfToImageWorkspace = lazy(() => import('./components/PdfToImageWorkspace').then((m) => ({ default: m.PdfToImageWorkspace })));
-const TextCleanerWorkspace = lazy(() => import('./components/TextCleanerWorkspace').then((m) => ({ default: m.TextCleanerWorkspace })));
-const TextDiffCheckerWorkspace = lazy(() => import('./components/TextDiffCheckerWorkspace').then((m) => ({ default: m.TextDiffCheckerWorkspace })));
-const UnitConverterWorkspace = lazy(() => import('./components/UnitConverterWorkspace').then((m) => ({ default: m.UnitConverterWorkspace })));
-const UuidGeneratorWorkspace = lazy(() => import('./components/UuidGeneratorWorkspace').then((m) => ({ default: m.UuidGeneratorWorkspace })));
-const WordCounterWorkspace = lazy(() => import('./components/WordCounterWorkspace').then((m) => ({ default: m.WordCounterWorkspace })));
-const KeyboardShortcutsModal = lazy(() => import('./components/KeyboardShortcutsModal').then((m) => ({ default: m.KeyboardShortcutsModal })));
+// DEC-116: a transient chunk-load failure (fresh deploy, stale service
+// worker, brief network drop) must not surface as a crashed tool page.
+// Retry the import twice; if it still fails, reload once per session so
+// the browser fetches the current build, then let the error boundary show.
+function lazyWithRetry<T extends React.ComponentType<any>>(
+  load: () => Promise<{ default: T }>,
+): React.LazyExoticComponent<T> {
+  return lazy(async () => {
+    let lastError: unknown;
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      try {
+        return await load();
+      } catch (err) {
+        lastError = err;
+        await new Promise((resolve) => window.setTimeout(resolve, 400 * (attempt + 1)));
+      }
+    }
+    try {
+      const key = 'tkh-chunk-reload';
+      if (!window.sessionStorage.getItem(key)) {
+        window.sessionStorage.setItem(key, '1');
+        window.location.reload();
+        await new Promise(() => undefined);
+      }
+    } catch {
+      // Storage unavailable; fall through to the error boundary.
+    }
+    throw lastError;
+  });
+}
+
+const Base64Workspace = lazyWithRetry(() => import('./components/Base64Workspace').then((m) => ({ default: m.Base64Workspace })));
+const CalculatorWorkspace = lazyWithRetry(() => import('./components/CalculatorWorkspace').then((m) => ({ default: m.CalculatorWorkspace })));
+const CaseConverterWorkspace = lazyWithRetry(() => import('./components/CaseConverterWorkspace').then((m) => ({ default: m.CaseConverterWorkspace })));
+const CommandSearchModal = lazyWithRetry(() => import('./components/CommandSearchModal').then((m) => ({ default: m.CommandSearchModal })));
+const DateCalculatorWorkspace = lazyWithRetry(() => import('./components/DateCalculatorWorkspace').then((m) => ({ default: m.DateCalculatorWorkspace })));
+const EngineToolShell = lazyWithRetry(() => import('./components/EngineToolShell').then((m) => ({ default: m.EngineToolShell })));
+const FormatConverterShell = lazyWithRetry(() => import('./components/FormatConverterShell').then((m) => ({ default: m.FormatConverterShell })));
+const ImageCompressorWorkspace = lazyWithRetry(() => import('./components/ImageCompressorWorkspace').then((m) => ({ default: m.ImageCompressorWorkspace })));
+const ImageFormatConverterWorkspace = lazyWithRetry(() => import('./components/ImageFormatConverterWorkspace').then((m) => ({ default: m.ImageFormatConverterWorkspace })));
+const ImageResizerWorkspace = lazyWithRetry(() => import('./components/ImageResizerWorkspace').then((m) => ({ default: m.ImageResizerWorkspace })));
+const ImageToPdfWorkspace = lazyWithRetry(() => import('./components/ImageToPdfWorkspace').then((m) => ({ default: m.ImageToPdfWorkspace })));
+const JsonFormatterWorkspace = lazyWithRetry(() => import('./components/JsonFormatterWorkspace').then((m) => ({ default: m.JsonFormatterWorkspace })));
+const PdfMergerWorkspace = lazyWithRetry(() => import('./components/PdfMergerWorkspace').then((m) => ({ default: m.PdfMergerWorkspace })));
+const PdfSplitterWorkspace = lazyWithRetry(() => import('./components/PdfSplitterWorkspace').then((m) => ({ default: m.PdfSplitterWorkspace })));
+const PdfToImageWorkspace = lazyWithRetry(() => import('./components/PdfToImageWorkspace').then((m) => ({ default: m.PdfToImageWorkspace })));
+const TextCleanerWorkspace = lazyWithRetry(() => import('./components/TextCleanerWorkspace').then((m) => ({ default: m.TextCleanerWorkspace })));
+const TextDiffCheckerWorkspace = lazyWithRetry(() => import('./components/TextDiffCheckerWorkspace').then((m) => ({ default: m.TextDiffCheckerWorkspace })));
+const UnitConverterWorkspace = lazyWithRetry(() => import('./components/UnitConverterWorkspace').then((m) => ({ default: m.UnitConverterWorkspace })));
+const UuidGeneratorWorkspace = lazyWithRetry(() => import('./components/UuidGeneratorWorkspace').then((m) => ({ default: m.UuidGeneratorWorkspace })));
+const WordCounterWorkspace = lazyWithRetry(() => import('./components/WordCounterWorkspace').then((m) => ({ default: m.WordCounterWorkspace })));
+const KeyboardShortcutsModal = lazyWithRetry(() => import('./components/KeyboardShortcutsModal').then((m) => ({ default: m.KeyboardShortcutsModal })));
 
 const STORAGE_KEYS = {
   lang: 'tv-lang',

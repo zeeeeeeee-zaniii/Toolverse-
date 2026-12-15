@@ -69,6 +69,23 @@ interface EngineToolShellProps {
 const PRESET_VALUES = ['1', '10', '100', '1000'];
 const TEMP_PRESET_VALUES = ['-40', '0', '20', '37', '100'];
 
+// DEC-117: generic field defaults must exist on the very first render.
+// Initialising them in an effect made the first execution run with an
+// empty payload, flashing a schema error (e.g. QR Code Generator showed
+// "File must be plain text.") before the defaults landed.
+function genericFieldDefaults(toolDef: EngineToolDefinition): Record<string, string> {
+  const defaults: Record<string, string> = {
+    fileBase64: '',
+    fileName: '',
+    file2Base64: '',
+    file2Name: '',
+  };
+  for (const field of toolDef.fields) {
+    defaults[field.name] = String(field.defaultValue ?? '');
+  }
+  return defaults;
+}
+
 export const EngineToolShell: React.FC<EngineToolShellProps> = ({
   lang,
   toolDef,
@@ -127,7 +144,9 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
   );
 
   // Generic standard-io fallback field values for future non-unit tools
-  const [genericFields, setGenericFields] = useState<Record<string, string>>({});
+  const [genericFields, setGenericFields] = useState<Record<string, string>>(() =>
+    genericFieldDefaults(toolDef),
+  );
 
   // Sync default from/to units whenever route switches to a different pair tool
   useEffect(() => {
@@ -151,19 +170,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
     setInputColorText(COLOR_FORMAT_MAP[nextFrom as ColorFormatId]?.example ?? '#FF0000');
     setCopied(false);
 
-    // DEC-114: file templates validate all four file keys even when the
-    // tool only shows one (or no) file field; initialise them empty so
-    // single-file and no-file tools do not fail schema validation.
-    const defaults: Record<string, string> = {
-      fileBase64: '',
-      fileName: '',
-      file2Base64: '',
-      file2Name: '',
-    };
-    for (const field of toolDef.fields) {
-      defaults[field.name] = String(field.defaultValue ?? '');
-    }
-    setGenericFields(defaults);
+    setGenericFields(genericFieldDefaults(toolDef));
   }, [toolDef, unitTable]);
 
   // Track online/offline state + load daily cached or live exchange rates for currency tools

@@ -301,16 +301,34 @@ function bdecode(src: string): unknown {
     if (p >= src.length) throw new Error('Truncated bencode data.');
     const ch = src[p];
     if (ch === 'i') { const end = src.indexOf('e', p); if (end < 0) throw new Error('Bad bencode integer.');
-      const n = Number(src.slice(p + 1, end)); p = end + 1; return n; }
-    if (ch === 'l') { p++; const arr: unknown[] = []; while (src[p] !== 'e') arr.push(read()); p++; return arr; }
+      const raw = src.slice(p + 1, end);
+      if (!/^-?(0|[1-9]\d*)$/.test(raw)) throw new Error('Bad bencode integer.');
+      const n = Number(raw); p = end + 1; return n; }
+    if (ch === 'l') { p++; const arr: unknown[] = [];
+      while (p < src.length && src[p] !== 'e') arr.push(read());
+      if (p >= src.length) throw new Error('Truncated bencode list.');
+      p++; return arr; }
     if (ch === 'd') { p++; const o: Record<string, unknown> = {};
-      while (src[p] !== 'e') o[String(read())] = read(); p++; return o; }
+      while (p < src.length && src[p] !== 'e') {
+        const key = read();
+        if (typeof key !== 'string') throw new Error('Bencode dictionary keys must be strings.');
+        o[key] = read();
+      }
+      if (p >= src.length) throw new Error('Truncated bencode dictionary.');
+      p++; return o; }
+    if (!/\d/.test(ch)) throw new Error(`Bad bencode data at position ${p}.`);
     const colon = src.indexOf(':', p);
     if (colon < 0) throw new Error('Bad bencode string.');
-    const n = Number(src.slice(p, colon)); const s = src.slice(colon + 1, colon + 1 + n);
+    const rawLength = src.slice(p, colon);
+    if (!/^(0|[1-9]\d*)$/.test(rawLength)) throw new Error('Bad bencode string length.');
+    const n = Number(rawLength);
+    if (colon + 1 + n > src.length) throw new Error('Truncated bencode string.');
+    const s = src.slice(colon + 1, colon + 1 + n);
     p = colon + 1 + n; return s;
   };
-  return read();
+  const value = read();
+  if (p !== src.length) throw new Error('Extra data after the bencode value.');
+  return value;
 }
 
 /* ---------- Developer depth (26) ---------- */
@@ -486,7 +504,7 @@ export const developerMega3: TextToolSpec[] = [
     'Bencode encoder (no floats/booleans in the format)'),
   mk('bencode-to-json-converter', 'Bencode to JSON Converter', 'Decode bencode (torrent metadata format) into JSON.',
     ['bencode to json', 'bencode decode'],
-    [a('data', 'Bencode data', 'd4:name9:ToolKoraHub5:toolsi4721ee')],
+    [a('data', 'Bencode data', 'd4:name11:ToolKoraHub5:toolsi4721ee')],
     ({ data }) => out(JSON.stringify(bdecode(req(data, 'Bencode')), null, 2), 'Bencode decoded'),
     'Bencode parser'),
   mk('json-to-ubjson-converter', 'JSON to UBJSON Converter', 'Encode JSON as UBJSON bytes.',

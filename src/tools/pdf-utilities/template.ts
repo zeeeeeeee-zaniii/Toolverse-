@@ -58,9 +58,10 @@ export interface PdfToolOutput {
 }
 
 export function createPdfTool(spec: PdfToolSpec): EngineToolDefinition {
+  // DEC-117: fileName is shell-supplied metadata, not a shown field;
+  // requiring it in schema is the same hidden-key bug as QR generator.
   const shape: Record<string, SchemaType<unknown>> = {
     fileBase64: tv.string({ label: 'PDF file', minLength: 1 }) as SchemaType<unknown>,
-    fileName: tv.string({ label: 'File name' }) as SchemaType<unknown>,
   };
   for (const field of spec.fields) {
     shape[field.name] =

@@ -1974,3 +1974,13 @@
 
 ## Phase 111 — Prelaunch Deep Check (`DEC-115`)
 - iLovePDF 37-tool comparison + traffic-tool gaps recorded in goal report; admin auth flow tested locally (401 unauth/wrong, 200 correct, progress 5,330); _headers CSP/frame/COOP/permissions hardened, no UI change; .env.example clarified names-only, Pages launch needs no env vars; Supabase decision: not for launch, later for persistent admin backend only. Lint/build exit 0, secret scan 0 real keys.
+
+## Phase 112 — Live YAML Crash Fix (`DEC-116`)
+- YAML Formatter verified working locally (logic + render); live crash traced to lazy chunk load failure on fresh deploy. All lazy workspaces now retry import 3x then one guarded session reload; SW cache v12. No UI/UX change.
+- Bencode to JSON infinite hang fixed: invalid default length 9 -> 11 for ToolKoraHub; bdecode validates formats/truncation/trailing data and errors cleanly instead of looping.
+- Render checks: 184 developer tools crash 0; 90 data-format tools crash 0. Lint/build exit 0; tracker 5,330 unchanged; sitemap 10,662 URLs.
+
+## Phase 113 — Developer Tools Full Test & QR Fix (`DEC-117`)
+- All 184 developer-utilities tools tested: default-input run 184/184 pass, EngineToolShell render 184/184 crash 0, duplicates 0. YAML Formatter exact default verified; live crash = DEC-116 lazy-chunk load failure.
+- QR Code Generator default error fixed: shell defaults now synchronous on first render; file/image/PDF templates validate only shown file keys. 94/94 no-file tools pass on defaults (9 QR generators included), 131/131 single-file tools clean choose-file guard.
+- Lint/build exit 0; sitemap 10,662 URLs; tracker 5,330 unchanged; locales 30. No UI/UX change.
