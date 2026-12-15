@@ -1,4 +1,4 @@
-const CACHE_NAME = 'toolkorahub-v15';
+const CACHE_NAME = 'toolkorahub-v16';
 const APP_SHELL_URLS = [
   '/',
   '/en/',
@@ -33,6 +33,17 @@ function isDevOrDynamicPath(url) {
     return true;
   }
   return false;
+}
+
+// The SPA fallback answers missing asset URLs with index.html (200), e.g. a
+// stale page asking for a previous build's CSS. Caching that HTML under a
+// .css/.js URL leaves the site unstyled, so only cache matching types.
+function hasExpectedType(url, res) {
+  const type = res.headers.get('content-type') || '';
+  if (/\.css$/i.test(url.pathname)) return type.includes('text/css');
+  if (/\.(js|mjs)$/i.test(url.pathname)) return type.includes('javascript');
+  if (/\.(json|webmanifest)$/i.test(url.pathname)) return type.includes('json');
+  return !type.includes('text/html');
 }
 
 self.addEventListener('install', (event) => {
@@ -88,14 +99,24 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Static public assets & manifest: network-first so fresh builds always win while offline still works
+  // Static public assets & manifest: network-first so fresh builds always win while offline still works.
+  // Hashed /assets/ files bypass the HTTP cache so a poisoned immutable entry
+  // from a deploy race can never be served again.
+  const isHashedAsset = url.pathname.startsWith('/assets/');
   event.respondWith(
-    fetch(req)
-      .then((res) => {
-        if (res.ok) {
+    fetch(req, isHashedAsset ? { cache: 'reload' } : undefined)
+      .then(async (res) => {
+        if (res.ok && hasExpectedType(url, res)) {
           const copy = res.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          return res;
         }
+        // Wrong type (SPA fallback HTML for a missing asset): never cache it,
+        // drop any poisoned entry, and fall back to a good cached copy if any.
+        const cache = await caches.open(CACHE_NAME);
+        const cached = await cache.match(req);
+        if (cached && hasExpectedType(url, cached)) return cached;
+        await cache.delete(req);
         return res;
       })
       .catch(() => caches.match(req)),

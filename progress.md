@@ -2006,3 +2006,7 @@
 ## Phase 118 — Exact Prototype Homepage (`DEC-122`)
 - Zara screenshots: live cream centered hero vs prototype dark forest hero. Homepage rebuilt to prototype: left heading/search/chips, right floating PDF/Image/Word/Calculator cards + QR tile, large pastel mega-tool cards with badge/arrow, large category banners with description/chips/right visual, centered View-all pill. Presentation only; menus/search/languages/Urdu/footer/logic untouched. SW v15.
 - Verification: lint/build exit 0; SSR EN/UR pass (5 float, 6 mega, 91 banners); search tops correct; deep links 200; sitemap 10,662; desktop+mobile Chrome screenshots checked; tracker 5,330 unchanged.
+
+## Phase 119 — SW Cache Poisoning Fix (`DEC-123`)
+- Live unstyled-page incident after DEC-122 deploy: SPA fallback HTML cached as CSS by SW. Fix in public/sw.js only: cache v16 purge, content-type guard before caching assets, hashed assets fetched cache:'reload'.
+- Verification: node --check, lint/build exit 0, sitemap 10,662, tracker 5,330 unchanged.
