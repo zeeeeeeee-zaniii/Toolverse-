@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { benchMotionLoop } from '../lib/motionLoop';
-import { isRtlLang, type Lang } from '../data/benchData';
+import { isRtlLang, type Lang, tr } from '../data/benchData';
 
 interface TrustGaugeProps {
   lang: Lang;
@@ -83,15 +83,7 @@ export const TrustGauge: React.FC<TrustGaugeProps> = ({
   const rtl = isRtlLang(lang);
 
   const labelLead =
-    lang === 'ur'
-      ? '0 بائٹس اپلوڈ'
-      : lang === 'ar'
-        ? '0 بايت مرفوع'
-        : lang === 'hi'
-          ? '0 बाइट अपलोड'
-          : lang === 'bn'
-            ? '0 বাইট আপলোড'
-            : '0 B Uploaded';
+    tr(lang, "0 B Uploaded", { ur: "0 بائٹس اپلوڈ", ar: "0 بايت مرفوع", hi: "0 बाइट अपलोड", bn: "0 বাইট আপলোড" });
   const labelTail =
     lang === 'ur'
       ? isOnline
@@ -157,15 +149,7 @@ export const TrustGauge: React.FC<TrustGaugeProps> = ({
   const subText = `${subLead} · ${subTail}`;
 
   const flickHint =
-    lang === 'ur'
-      ? 'سوئی چیک کرنے کے لیے دبائیں'
-      : lang === 'ar'
-        ? 'اضغط لفحص المؤشر'
-        : lang === 'hi'
-          ? 'सुई जांचने के लिए टैप करें'
-          : lang === 'bn'
-            ? 'সূচক পরীক্ষা করতে ট্যাপ করুন'
-            : 'Tap gauge to test needle';
+    tr(lang, "Tap gauge to test needle", { ur: "سوئی چیک کرنے کے لیے دبائیں", ar: "اضغط لفحص المؤشر", hi: "सुई जांचने के लिए टैप करें", bn: "সূচক পরীক্ষা করতে ট্যাপ করুন" });
 
   if (compact) {
     return (
@@ -353,15 +337,7 @@ export const TrustGauge: React.FC<TrustGaugeProps> = ({
           <span className="whitespace-nowrap">{labelTail}</span>
         </div>
         <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
-          {lang === 'ur'
-            ? 'آپ کی تحریر اور فائلیں صرف براؤزر کے اندر پروسیس ہوتی ہیں۔'
-            : lang === 'ar'
-              ? 'تُنفَّذ جميع فحوصات النص وقراءات الملفات المحلية داخل متصفحك فقط.'
-              : lang === 'hi'
-                ? 'सभी टेक्स्ट जाँच और स्थानीय फ़ाइल रीड केवल आपके ब्राउज़र के भीतर चलते हैं।'
-                : lang === 'bn'
-                  ? 'সব লেখা পরীক্ষা ও স্থানীয় ফাইল পড়া শুধু আপনার ব্রাউজারের ভেতরেই চলে।'
-                  : 'All text checks and local file reads execute strictly inside your browser.'}
+          {tr(lang, "All text checks and local file reads execute strictly inside your browser.", { ur: "آپ کی تحریر اور فائلیں صرف براؤزر کے اندر پروسیس ہوتی ہیں۔", ar: "تُنفَّذ جميع فحوصات النص وقراءات الملفات المحلية داخل متصفحك فقط.", hi: "सभी टेक्स्ट जाँच और स्थानीय फ़ाइल रीड केवल आपके ब्राउज़र के भीतर चलते हैं।", bn: "সব লেখা পরীক্ষা ও স্থানীয় ফাইল পড়া শুধু আপনার ব্রাউজারের ভেতরেই চলে।" })}
         </p>
         <div className="pt-0.5">
           <span

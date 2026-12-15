@@ -15,7 +15,6 @@ import {
   isRtlLang,
   loc,
   type BenchToolItem,
-  DRAFT_LANGS,
   SUPPORTED_LANGS,
   type Lang,
   type PageView,
@@ -82,7 +81,6 @@ const TextDiffCheckerWorkspace = lazyWithRetry(() => import('./components/TextDi
 const UnitConverterWorkspace = lazyWithRetry(() => import('./components/UnitConverterWorkspace').then((m) => ({ default: m.UnitConverterWorkspace })));
 const UuidGeneratorWorkspace = lazyWithRetry(() => import('./components/UuidGeneratorWorkspace').then((m) => ({ default: m.UuidGeneratorWorkspace })));
 const WordCounterWorkspace = lazyWithRetry(() => import('./components/WordCounterWorkspace').then((m) => ({ default: m.WordCounterWorkspace })));
-const KeyboardShortcutsModal = lazyWithRetry(() => import('./components/KeyboardShortcutsModal').then((m) => ({ default: m.KeyboardShortcutsModal })));
 
 const STORAGE_KEYS = {
   lang: 'tv-lang',
@@ -262,12 +260,7 @@ export default function App() {
   const [bannerDismissed, setBannerDismissed] = useState<boolean>(readBannerDismissed);
   const [searchModalOpen, setSearchModalOpen] = useState(false);
   const [searchModalQuery, setSearchModalQuery] = useState('');
-  const [shortcutsModalOpen, setShortcutsModalOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<'all' | ToolFilterGroup>('all');
-  const [draftReportOpen, setDraftReportOpen] = useState(false);
-  const [draftReportNote, setDraftReportNote] = useState('');
-  const [draftReportRef, setDraftReportRef] = useState<string | null>(null);
-  const [draftReportErr, setDraftReportErr] = useState<string | null>(null);
 
   const engineTools = useMemo(() => getAllEngineTools(), []);
   const engineBenchItems = useMemo(() => getEngineBenchItems(), []);
@@ -446,7 +439,7 @@ export default function App() {
       (el) => {
         el.setAttribute(
           'content',
-          DRAFT_LANGS.includes(lang) ? 'noindex, nofollow' : 'index, follow',
+          'index, follow',
         );
       }
     );
@@ -465,7 +458,6 @@ export default function App() {
     const origin = window.location.origin;
     const canonicalUrl = `${origin}${buildLocalePath(lang, view)}`;
     const enUrl = `${origin}${buildLocalePath('en', view)}`;
-    const urUrl = `${origin}${buildLocalePath('ur', view)}`;
 
     upsertHeadMeta(
       'meta[name="description"]',
@@ -503,26 +495,19 @@ export default function App() {
       },
       (el) => el.setAttribute('href', canonicalUrl),
     );
-    upsertHeadMeta(
-      'link[rel="alternate"][hreflang="en"]',
-      () => {
-        const l = window.document.createElement('link');
-        l.setAttribute('rel', 'alternate');
-        l.setAttribute('hreflang', 'en');
-        return l;
-      },
-      (el) => el.setAttribute('href', enUrl),
-    );
-    upsertHeadMeta(
-      'link[rel="alternate"][hreflang="ur"]',
-      () => {
-        const l = window.document.createElement('link');
-        l.setAttribute('rel', 'alternate');
-        l.setAttribute('hreflang', 'ur');
-        return l;
-      },
-      (el) => el.setAttribute('href', urUrl),
-    );
+    // DEC-125: reciprocal hreflang for all 30 live languages.
+    for (const altLang of SUPPORTED_LANGS) {
+      upsertHeadMeta(
+        `link[rel="alternate"][hreflang="${altLang}"]`,
+        () => {
+          const l = window.document.createElement('link');
+          l.setAttribute('rel', 'alternate');
+          l.setAttribute('hreflang', altLang);
+          return l;
+        },
+        (el) => el.setAttribute('href', `${origin}${buildLocalePath(altLang, view)}`),
+      );
+    }
     upsertHeadMeta(
       'link[rel="alternate"][hreflang="x-default"]',
       () => {
@@ -572,11 +557,6 @@ export default function App() {
         return;
       }
 
-      if (!inEditable && (e.key === '?' || (e.key === '/' && e.shiftKey)) && !e.metaKey && !e.ctrlKey && !e.altKey) {
-        e.preventDefault();
-        setShortcutsModalOpen((prev) => !prev);
-        return;
-      }
 
       if (!inEditable && e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey) {
         e.preventDefault();
@@ -742,7 +722,6 @@ export default function App() {
         onSelectCategory={handleSelectCategory}
         onOpenTool={handleOpenTool}
         onOpenSearch={() => handleOpenSearchModal('')}
-        onOpenShortcuts={() => setShortcutsModalOpen(true)}
         theme={theme}
         onToggleTheme={handleToggleTheme}
       />
@@ -755,139 +734,6 @@ export default function App() {
             onBackHome={() => handleNavigate('home')}
             onSelectCategory={handleSelectCategory}
           />
-        )}
-        {DRAFT_LANGS.includes(lang) && (
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-4 space-y-2">
-            <div
-              className="tv-control px-4 py-2.5 border text-xs flex flex-wrap items-center justify-between gap-3"
-              style={{
-                backgroundColor: 'var(--tv-surface)',
-                borderColor: 'var(--tv-gold)',
-                color: 'var(--tv-ink)',
-              }}
-            >
-              <div className="flex flex-wrap items-center gap-2">
-                <span
-                  className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded"
-                  style={{
-                    backgroundColor: 'var(--tv-surface-lift)',
-                    color: 'var(--tv-gold-ink)',
-                  }}
-                >
-                  {UI_COPY[lang].langDraftBadge}
-                </span>
-                <span className="font-medium">
-                  {UI_COPY[lang].draftNotice}
-                </span>
-                <span style={{ color: 'var(--tv-ink-muted)' }} dir="ltr">
-                  (Machine-translated — report an error)
-                </span>
-              </div>
-              {view === 'word-counter' ? (
-                <a
-                  href="#report"
-                  className="underline font-bold shrink-0"
-                  style={{ color: 'var(--tv-accent-ink)' }}
-                >
-                  {UI_COPY[lang].draftReportLinkLabel}
-                </a>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setDraftReportOpen((prev) => !prev);
-                    setDraftReportRef(null);
-                    setDraftReportErr(null);
-                  }}
-                  className="underline font-bold shrink-0"
-                  style={{ color: 'var(--tv-accent-ink)' }}
-                >
-                  {UI_COPY[lang].draftReportLinkLabel}
-                </button>
-              )}
-            </div>
-
-            {draftReportOpen && view !== 'word-counter' && (
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  const cleaned = draftReportNote.trim();
-                  if (!cleaned) {
-                    setDraftReportErr(UI_COPY[lang].reportErrorEmpty);
-                    return;
-                  }
-                  const refCode = `TV-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
-                  try {
-                    const existing = JSON.parse(window.localStorage.getItem('tv-error-reports') || '[]');
-                    existing.unshift({ ref: refCode, note: cleaned, view, lang, at: new Date().toISOString() });
-                    window.localStorage.setItem('tv-error-reports', JSON.stringify(existing.slice(0, 20)));
-                  } catch {
-                    // Ignore storage error
-                  }
-                  setDraftReportNote('');
-                  setDraftReportErr(null);
-                  setDraftReportRef(refCode);
-                }}
-                className="tv-card p-3.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 text-xs"
-              >
-                <input
-                  type="text"
-                  dir="auto"
-                  value={draftReportNote}
-                  onChange={(e) => {
-                    setDraftReportNote(e.target.value);
-                    if (draftReportErr) setDraftReportErr(null);
-                  }}
-                  placeholder={UI_COPY[lang].reportErrorPlaceholder}
-                  aria-label={UI_COPY[lang].reportErrorPrompt}
-                  className="tv-control flex-1 min-h-[40px] px-3 border bg-transparent"
-                  style={{ borderColor: 'var(--tv-hairline-strong)', color: 'var(--tv-ink)' }}
-                />
-                <button
-                  type="submit"
-                  className="tv-control min-h-[40px] px-4 border font-semibold shrink-0"
-                  style={{
-                    backgroundColor: 'var(--tv-alarm-surface)',
-                    borderColor: 'var(--tv-alarm)',
-                    color: 'var(--tv-ink)',
-                  }}
-                >
-                  {UI_COPY[lang].reportErrorSubmit}
-                </button>
-                {draftReportErr && (
-                  <span role="alert" style={{ color: 'var(--tv-alarm)' }}>
-                    {draftReportErr}
-                  </span>
-                )}
-                {draftReportRef && (
-                  <span role="status" style={{ color: 'var(--tv-sage-ink)' }}>
-                    {UI_COPY[lang].reportErrorThanks} <span className="tv-mono" dir="ltr">{draftReportRef}</span>
-                  </span>
-                )}
-              </form>
-            )}
-
-            {view !== 'home' && view !== 'word-counter' && (
-              <div
-                className="tv-control px-4 py-2 border text-xs flex flex-wrap items-center justify-between gap-2"
-                style={{
-                  backgroundColor: 'var(--tv-surface-lift)',
-                  borderColor: 'var(--tv-hairline-strong)',
-                  color: 'var(--tv-ink-muted)',
-                }}
-              >
-                <span>{UI_COPY[lang].notYetTranslatedNotice}</span>
-                <button
-                  type="button"
-                  onClick={() => handleSetLang('en')}
-                  className="underline font-semibold"
-                  style={{ color: 'var(--tv-accent-ink)' }}
-                >
-                  English
-                </button>
-              </div>
-            )}
-          </div>
         )}
         <ToolErrorBoundary key={`${view}-${lang}`} onBackHome={() => handleNavigate('home')}>
         <Suspense fallback={null}>
@@ -1129,11 +975,6 @@ export default function App() {
         onSaveRequest={handleSaveRequest}
       />
 
-      <KeyboardShortcutsModal
-        open={shortcutsModalOpen}
-        lang={lang}
-        onClose={() => setShortcutsModalOpen(false)}
-      />
       </Suspense>
       </ToolErrorBoundary>
     </div>

@@ -1,11 +1,11 @@
-const CACHE_NAME = 'toolkorahub-v18';
+const CACHE_NAME = 'toolkorahub-v19';
 const APP_SHELL_URLS = [
   '/',
   '/en/',
   '/ur/',
   '/en/word-counter/',
   '/ur/word-counter/',
-  '/logo.webp?v=124',
+  '/logo.webp?v=125',
 ];
 
 function isDevOrDynamicPath(url) {

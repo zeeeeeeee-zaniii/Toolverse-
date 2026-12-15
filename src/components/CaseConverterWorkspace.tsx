@@ -9,7 +9,7 @@ import {
   FileText,
   Trash2,
 } from 'lucide-react';
-import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
+import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang, tr } from '../data/benchData';
 import { TrustGauge } from './TrustGauge';
 
 interface CaseConverterWorkspaceProps {
@@ -33,7 +33,7 @@ export const CaseConverterWorkspace: React.FC<CaseConverterWorkspaceProps> = ({
   const [text, setText] = useState('');
   const [copied, setCopied] = useState(false);
 
-  const toolTitle = loc(tool.title, lang) || (lang === 'ur' ? 'حروف کی ترتیب اور سلیگ کنورٹر' : 'Text Case Converter & Slug Formatter');
+  const toolTitle = loc(tool.title, lang) || (tr(lang, "Text Case Converter & Slug Formatter", "حروف کی ترتیب اور سلیگ کنورٹر"));
   const toolSummary = loc(tool.summary, lang);
 
   const conversions = useMemo(() => {
@@ -123,15 +123,13 @@ export const CaseConverterWorkspace: React.FC<CaseConverterWorkspaceProps> = ({
       <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-12 pb-16 space-y-6">
         <div className="tv-stage p-6 sm:p-8 space-y-4">
           <p className="tv-smallcaps text-xs" style={{ color: 'var(--tv-gold-ink)' }}>
-            {lang === 'ur' ? 'ادارتی جائزہ' : 'Editorial review'}
+            {tr(lang, "Editorial review", "ادارتی جائزہ")}
           </p>
           <h1 className="tv-display text-3xl sm:text-4xl" style={{ color: 'var(--tv-ink)' }}>
             {toolTitle}
           </h1>
           <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
-            {lang === 'ur'
-              ? 'یہ آلہ اس وقت مرکزی بینچ پر عارضی طور پر بند ہے اور دوبارہ اشاعت سے قبل جانچ کے مرحلے میں ہے۔'
-              : 'This instrument is temporarily paused from the public bench while an editorial update is under review.'}
+            {tr(lang, "This instrument is temporarily paused from the public bench while an editorial update is under review.", "یہ آلہ اس وقت مرکزی بینچ پر عارضی طور پر بند ہے اور دوبارہ اشاعت سے قبل جانچ کے مرحلے میں ہے۔")}
           </p>
           <div className="pt-2">
             <button
@@ -216,7 +214,7 @@ export const CaseConverterWorkspace: React.FC<CaseConverterWorkspaceProps> = ({
               <span aria-hidden="true" style={{ color: 'var(--tv-ink-faint)' }}>·</span>
               <span style={{ color: 'var(--tv-sage-ink)' }}>{t.freeForever}</span>
               <span aria-hidden="true" style={{ color: 'var(--tv-ink-faint)' }}>·</span>
-              <span style={{ color: 'var(--tv-ink-muted)' }}>{lang === 'ur' ? 'بغیر لاگ ان' : 'No login'}</span>
+              <span style={{ color: 'var(--tv-ink-muted)' }}>{tr(lang, "No login", "بغیر لاگ ان")}</span>
             </div>
             <h1 className="tv-display text-3xl sm:text-4xl text-balance" style={{ color: 'var(--tv-ink)' }}>
               {toolTitle}
@@ -234,7 +232,7 @@ export const CaseConverterWorkspace: React.FC<CaseConverterWorkspaceProps> = ({
         <div className="lg:col-span-6 tv-stage p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between gap-2">
             <label htmlFor="case-input" className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
-              {lang === 'ur' ? 'آپ کا متن' : 'Input text'}
+              {tr(lang, "Input text", "آپ کا متن")}
             </label>
             {text.length > 0 && (
               <button
@@ -259,7 +257,7 @@ export const CaseConverterWorkspace: React.FC<CaseConverterWorkspaceProps> = ({
             dir="auto"
             value={text}
             onChange={(e) => setText(e.target.value)}
-            placeholder={lang === 'ur' ? 'یہاں متن درج کریں یا پیسٹ کریں...' : 'Type or paste text here to convert casing instantly...'}
+            placeholder={tr(lang, "Type or paste text here to convert casing instantly...", "یہاں متن درج کریں یا پیسٹ کریں...")}
             className="tv-control w-full p-4 border text-base leading-relaxed bg-transparent resize-y min-h-[220px]"
             style={{
               backgroundColor: 'var(--tv-ground)',
@@ -295,7 +293,7 @@ export const CaseConverterWorkspace: React.FC<CaseConverterWorkspaceProps> = ({
         <div className="lg:col-span-6 space-y-4">
           <div className="tv-stage p-5 sm:p-6 space-y-4">
             <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
-              {lang === 'ur' ? 'تبدیل شدہ نتائج' : 'Live Formats'}
+              {tr(lang, "Live Formats", "تبدیل شدہ نتائج")}
             </h2>
 
             <div className="space-y-3">
@@ -314,7 +312,7 @@ export const CaseConverterWorkspace: React.FC<CaseConverterWorkspaceProps> = ({
                         onClick={() => handleApply(item.val)}
                         className="underline"
                       >
-                        {lang === 'ur' ? 'استعمال کریں' : 'Apply'}
+                        {tr(lang, "Apply", "استعمال کریں")}
                       </button>
                       <span>·</span>
                       <button
@@ -335,7 +333,7 @@ export const CaseConverterWorkspace: React.FC<CaseConverterWorkspaceProps> = ({
                     }}
                     dir="ltr"
                   >
-                    {item.val || (lang === 'ur' ? '(خالی)' : '(empty)')}
+                    {item.val || (tr(lang, "(empty)", "(خالی)"))}
                   </div>
                 </div>
               ))}

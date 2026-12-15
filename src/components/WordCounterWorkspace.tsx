@@ -18,8 +18,7 @@ import {
   isRtlLang,
   loc,
   type BenchToolItem,
-  type Lang,
-} from '../data/benchData';
+  type Lang, tr } from '../data/benchData';
 import { analyzeText, formatBytes, formatDuration } from '../lib/wordCounter';
 import { TrustGauge } from './TrustGauge';
 
@@ -86,15 +85,7 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
 
     if (file.size > 10 * 1024 * 1024) {
       setFileError(
-        lang === 'ur'
-          ? 'فائل 10 MB سے بڑی ہے۔ براہِ کرم چھوٹی ٹیکسٹ فائل منتخب کریں۔'
-          : lang === 'hi'
-            ? 'फ़ाइल 10 MB से बड़ी है। कृपया छोटी टेक्स्ट फ़ाइल चुनें।'
-            : lang === 'ar'
-              ? 'يتجاوز حجم الملف 10 ميغابايت. يرجى اختيار ملف نصي أصغر.'
-              : lang === 'bn'
-                ? 'ফাইলটির আকার ১০ MB-এর বেশি। অনুগ্রহ করে ছোট টেক্সট ফাইল বেছে নিন।'
-                : 'File exceeds 10 MB. Please select a smaller text file.'
+        tr(lang, "File exceeds 10 MB. Please select a smaller text file.", { ur: "فائل 10 MB سے بڑی ہے۔ براہِ کرم چھوٹی ٹیکسٹ فائل منتخب کریں۔", hi: "फ़ाइल 10 MB से बड़ी है। कृपया छोटी टेक्स्ट फ़ाइल चुनें।", ar: "يتجاوز حجم الملف 10 ميغابايت. يرجى اختيار ملف نصي أصغر.", bn: "ফাইলটির আকার ১০ MB-এর বেশি। অনুগ্রহ করে ছোট টেক্সট ফাইল বেছে নিন।" })
       );
       return;
     }
@@ -109,15 +100,7 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
     };
     reader.onerror = () => {
       setFileError(
-        lang === 'ur'
-          ? 'فائل براؤزر میں نہیں پڑھی جا سکی۔ براہِ کرم .txt یا .md فائل منتخب کریں۔'
-          : lang === 'hi'
-            ? 'फ़ाइल स्थानीय रूप से पढ़ी नहीं जा सकी। कृपया .txt या .md फ़ाइल चुनें।'
-            : lang === 'ar'
-              ? 'تعذر قراءة هذا الملف محلياً. يرجى اختيار ملف .txt أو .md نصي.'
-              : lang === 'bn'
-                ? 'ফাইলটি স্থানীয়ভাবে পড়া যায়নি। অনুগ্রহ করে একটি .txt বা .md ফাইল নির্বাচন করুন।'
-                : 'Could not read that file locally. Please choose a plain .txt or .md file.'
+        tr(lang, "Could not read that file locally. Please choose a plain .txt or .md file.", { ur: "فائل براؤزر میں نہیں پڑھی جا سکی۔ براہِ کرم .txt یا .md فائل منتخب کریں۔", hi: "फ़ाइल स्थानीय रूप से पढ़ी नहीं जा सकी। कृपया .txt या .md फ़ाइल चुनें।", ar: "تعذر قراءة هذا الملف محلياً. يرجى اختيار ملف .txt أو .md نصي.", bn: "ফাইলটি স্থানীয়ভাবে পড়া যায়নি। অনুগ্রহ করে একটি .txt বা .md ফাইল নির্বাচন করুন।" })
       );
     };
     reader.readAsText(file);
@@ -191,21 +174,13 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
       <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-12 pb-16 space-y-6">
         <div className="tv-stage p-6 sm:p-8 space-y-4">
           <p className="tv-smallcaps text-xs" style={{ color: 'var(--tv-gold-ink)' }}>
-            {lang === 'ur'
-              ? 'ادارتی جائزہ'
-              : lang === 'bn'
-                ? 'সম্পাদকীয় পর্যালোচনা'
-                : 'Editorial review'}
+            {tr(lang, "Editorial review", { ur: "ادارتی جائزہ", bn: "সম্পাদকীয় পর্যালোচনা" })}
           </p>
           <h1 className="tv-display text-3xl sm:text-4xl" style={{ color: 'var(--tv-heading-ink)' }}>
             {toolTitle}
           </h1>
           <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
-            {lang === 'ur'
-              ? 'یہ آلہ اس وقت مرکزی بینچ پر عارضی طور پر بند ہے اور دوبارہ اشاعت سے قبل جانچ کے مرحلے میں ہے۔'
-              : lang === 'bn'
-                ? 'সম্পাদকীয় পর্যালোচনার জন্য এই টুলটি সাময়িকভাবে মূল পাতা থেকে বিরত রাখা হয়েছে।'
-                : 'This instrument is temporarily paused from the public bench while an editorial update is under review.'}
+            {tr(lang, "This instrument is temporarily paused from the public bench while an editorial update is under review.", { ur: "یہ آلہ اس وقت مرکزی بینچ پر عارضی طور پر بند ہے اور دوبارہ اشاعت سے قبل جانچ کے مرحلے میں ہے۔", bn: "সম্পাদকীয় পর্যালোচনার জন্য এই টুলটি সাময়িকভাবে মূল পাতা থেকে বিরত রাখা হয়েছে।" })}
           </p>
           <div className="pt-2">
             <button
@@ -296,15 +271,7 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
                 ·
               </span>
               <span style={{ color: 'var(--tv-ink-muted)' }}>
-                {lang === 'ur'
-                  ? 'بغیر لاگ ان'
-                  : lang === 'hi'
-                    ? 'लॉगिन की आवश्यकता नहीं'
-                    : lang === 'ar'
-                      ? 'بدون تسجيل دخول'
-                      : lang === 'bn'
-                        ? 'লগইন নেই'
-                        : 'No login'}
+                {tr(lang, "No login", { ur: "بغیر لاگ ان", hi: "लॉगिन की आवश्यकता नहीं", ar: "بدون تسجيل دخول", bn: "লগইন নেই" })}
               </span>
               {tool.formats && tool.formats.length > 0 && (
                 <>

@@ -11,7 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import { jsPDF } from 'jspdf';
-import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
+import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang, tr } from '../data/benchData';
 import { TrustGauge } from './TrustGauge';
 
 interface ImageToPdfWorkspaceProps {
@@ -36,7 +36,7 @@ export const ImageToPdfWorkspace: React.FC<ImageToPdfWorkspaceProps> = ({
   const [generating, setGenerating] = useState<boolean>(false);
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
 
-  const toolTitle = loc(tool.title, lang) || (lang === 'ur' ? 'تصویر سے پی ڈی ایف کنورٹر' : 'Browser Image to PDF Converter');
+  const toolTitle = loc(tool.title, lang) || (tr(lang, "Browser Image to PDF Converter", "تصویر سے پی ڈی ایف کنورٹر"));
   const toolSummary = loc(tool.summary, lang) || 'Convert JPG, PNG, or WebP images into a structured PDF document locally with zero uploads.';
 
   const handleImagesSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -161,7 +161,7 @@ export const ImageToPdfWorkspace: React.FC<ImageToPdfWorkspaceProps> = ({
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
         <div className="lg:col-span-6 tv-stage p-5 sm:p-6 space-y-5">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{lang === 'ur' ? 'تصاویر منتخب کریں' : 'Select Images'}</h2>
+            <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Select Images", "تصاویر منتخب کریں")}</h2>
             {images.length > 0 && (
               <button type="button" onClick={() => { setImages([]); setPdfUrl(null); }} className="tv-control px-3 py-1.5 border text-xs" style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}>
                 <Trash2 className="w-3.5 h-3.5 inline mr-1" /> {t.clearText}
@@ -174,7 +174,7 @@ export const ImageToPdfWorkspace: React.FC<ImageToPdfWorkspaceProps> = ({
             <div className="w-12 h-12 rounded-full flex items-center justify-center mb-3" style={{ backgroundColor: 'var(--tv-surface-lift)', color: 'var(--tv-gold-ink)' }}>
               <Upload className="w-6 h-6" />
             </div>
-            <p className="text-sm font-medium mb-1" style={{ color: 'var(--tv-ink)' }}>{lang === 'ur' ? 'تصاویر یہاں ڈراپ کریں' : 'Drop images here to convert to PDF'}</p>
+            <p className="text-sm font-medium mb-1" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Drop images here to convert to PDF", "تصاویر یہاں ڈراپ کریں")}</p>
             <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>PNG, JPG, WebP — 100% browser-side</p>
           </label>
 
@@ -196,17 +196,17 @@ export const ImageToPdfWorkspace: React.FC<ImageToPdfWorkspaceProps> = ({
         </div>
 
         <div className="lg:col-span-6 tv-stage p-5 sm:p-6 space-y-4">
-          <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{lang === 'ur' ? 'پی ڈی ایف نتیجہ' : 'PDF Document Result'}</h2>
+          <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "PDF Document Result", "پی ڈی ایف نتیجہ")}</h2>
 
           <div className="tv-recess p-5 rounded-xl flex flex-col items-center justify-center min-h-[240px] text-center space-y-4" style={{ backgroundColor: 'var(--tv-surface-lift)' }}>
             {generating ? (
               <div className="space-y-2">
                 <RefreshCw className="w-6 h-6 animate-spin mx-auto" style={{ color: 'var(--tv-gold-ink)' }} />
-                <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>{lang === 'ur' ? 'پی ڈی ایف تیار ہو رہی ہے...' : 'Generating PDF from images locally...'}</p>
+                <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>{tr(lang, "Generating PDF from images locally...", "پی ڈی ایف تیار ہو رہی ہے...")}</p>
               </div>
             ) : pdfUrl ? (
               <div className="space-y-3">
-                <p className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{lang === 'ur' ? 'پی ڈی ایف دستاویز تیار ہے!' : 'PDF Document is ready!'}</p>
+                <p className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "PDF Document is ready!", "پی ڈی ایف دستاویز تیار ہے!")}</p>
                 <button
                   type="button"
                   onClick={handleDownload}
@@ -214,12 +214,12 @@ export const ImageToPdfWorkspace: React.FC<ImageToPdfWorkspaceProps> = ({
                   style={{ backgroundColor: 'var(--tv-sage)', color: 'var(--tv-sage-contrast)' }}
                 >
                   <Download className="w-4 h-4" />
-                  <span>{lang === 'ur' ? 'پی ڈی ایف ڈاؤن لوڈ کریں' : 'Download PDF Document'}</span>
+                  <span>{tr(lang, "Download PDF Document", "پی ڈی ایف ڈاؤن لوڈ کریں")}</span>
                 </button>
               </div>
             ) : (
               <div className="space-y-2">
-                <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>{images.length === 0 ? (lang === 'ur' ? 'پی ڈی ایف کے لیے تصاویر منتخب کریں' : 'Select images to create PDF') : `${images.length} images queued`}</p>
+                <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>{images.length === 0 ? (tr(lang, "Select images to create PDF", "پی ڈی ایف کے لیے تصاویر منتخب کریں")) : `${images.length} images queued`}</p>
                 {images.length > 0 && (
                   <button
                     type="button"
@@ -227,7 +227,7 @@ export const ImageToPdfWorkspace: React.FC<ImageToPdfWorkspaceProps> = ({
                     className="tv-control min-h-[44px] px-6 text-xs font-semibold inline-flex items-center gap-2"
                     style={{ backgroundColor: 'var(--tv-ink)', color: 'var(--tv-ground)' }}
                   >
-                    <span>{lang === 'ur' ? 'پی ڈی ایف بنائیں' : 'Generate PDF'}</span>
+                    <span>{tr(lang, "Generate PDF", "پی ڈی ایف بنائیں")}</span>
                   </button>
                 )}
               </div>

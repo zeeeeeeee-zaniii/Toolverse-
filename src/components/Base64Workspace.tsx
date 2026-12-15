@@ -8,7 +8,7 @@ import {
   Repeat,
   Trash2,
 } from 'lucide-react';
-import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
+import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang, tr } from '../data/benchData';
 import { TrustGauge } from './TrustGauge';
 
 interface Base64WorkspaceProps {
@@ -33,7 +33,7 @@ export const Base64Workspace: React.FC<Base64WorkspaceProps> = ({
   const [input, setInput] = useState('');
   const [copied, setCopied] = useState(false);
 
-  const toolTitle = loc(tool.title, lang) || (lang === 'ur' ? 'بیس 64 انکوڈر اور ڈिकोڈر' : 'Base64 Encoder & Decoder');
+  const toolTitle = loc(tool.title, lang) || (tr(lang, "Base64 Encoder & Decoder", "بیس 64 انکوڈر اور ڈिकोڈر"));
   const toolSummary = loc(tool.summary, lang) || 'Encode text to Base64 or decode Base64 strings locally in your browser with zero server uploads.';
 
   const output = useMemo(() => {
@@ -141,7 +141,7 @@ export const Base64Workspace: React.FC<Base64WorkspaceProps> = ({
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <label htmlFor="b64-input" className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
-                {mode === 'encode' ? (lang === 'ur' ? 'انکوڈ کرنے کے لیے متن' : 'Text to Encode') : (lang === 'ur' ? 'ڈیکوڈ کرنے کے لیے بیس 64' : 'Base64 to Decode')}
+                {mode === 'encode' ? (tr(lang, "Text to Encode", "انکوڈ کرنے کے لیے متن")) : (tr(lang, "Base64 to Decode", "ڈیکوڈ کرنے کے لیے بیس 64"))}
               </label>
             </div>
             {input.length > 0 && (
@@ -170,8 +170,8 @@ export const Base64Workspace: React.FC<Base64WorkspaceProps> = ({
 
           <div className="flex items-center gap-2 pt-2">
             {[
-              { id: 'encode', label: lang === 'ur' ? 'انکوڈ (Encode)' : 'Encode to Base64' },
-              { id: 'decode', label: lang === 'ur' ? 'ڈیکوڈ (Decode)' : 'Decode from Base64' },
+              { id: 'encode', label: tr(lang, "Encode to Base64", "انکوڈ (Encode)") },
+              { id: 'decode', label: tr(lang, "Decode from Base64", "ڈیکوڈ (Decode)") },
             ].map((m) => (
               <button
                 key={m.id}
@@ -188,7 +188,7 @@ export const Base64Workspace: React.FC<Base64WorkspaceProps> = ({
 
         <div className="lg:col-span-6 tv-stage p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{lang === 'ur' ? 'نتیجہ' : 'Result'}</h2>
+            <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Result", "نتیجہ")}</h2>
             {output.text && (
               <div className="flex items-center gap-2">
                 <button
@@ -231,7 +231,7 @@ export const Base64Workspace: React.FC<Base64WorkspaceProps> = ({
               dir="ltr"
               readOnly
               value={output.text}
-              placeholder={lang === 'ur' ? 'نتیجہ یہاں ظاہر ہوگا...' : 'Result appears here...'}
+              placeholder={tr(lang, "Result appears here...", "نتیجہ یہاں ظاہر ہوگا...")}
               className="tv-control w-full p-4 border text-sm font-mono leading-relaxed bg-transparent resize-y min-h-[220px]"
               style={{ backgroundColor: 'var(--tv-surface-lift)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}
             />

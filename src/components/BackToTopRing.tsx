@@ -1,7 +1,7 @@
 import React, { useEffect, useId, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 import { benchMotionLoop } from '../lib/motionLoop';
-import type { Lang } from '../data/benchData';
+import { tr, type Lang } from '../data/benchData';
 
 interface BackToTopRingProps {
   lang: Lang;
@@ -39,15 +39,7 @@ export const BackToTopRing: React.FC<BackToTopRingProps> = ({ lang }) => {
   const dashOffset = CIRCUMFERENCE * (1 - Math.max(0, Math.min(1, progress)));
 
   const backToTopLabel =
-    lang === 'ur'
-      ? 'اوپر واپس جائیں'
-      : lang === 'ar'
-        ? 'العودة إلى الأعلى'
-        : lang === 'hi'
-          ? 'ऊपर वापस जाएं'
-          : lang === 'bn'
-            ? 'উপরে ফিরুন'
-            : 'Back to top';
+    tr(lang, "Back to top", { ur: "اوپر واپس جائیں", ar: "العودة إلى الأعلى", hi: "ऊपर वापस जाएं", bn: "উপরে ফিরুন" });
 
   return (
     <button

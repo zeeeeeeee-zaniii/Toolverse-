@@ -10,7 +10,7 @@ import {
   Scale,
   Thermometer,
 } from 'lucide-react';
-import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
+import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang, tr } from '../data/benchData';
 import { TrustGauge } from './TrustGauge';
 
 interface UnitConverterWorkspaceProps {
@@ -87,7 +87,7 @@ export const UnitConverterWorkspace: React.FC<UnitConverterWorkspaceProps> = ({
   const [copied, setCopied] = useState(false);
 
   const toolTitle =
-    loc(tool.title, lang) || (lang === 'ur' ? 'یونٹ کنورٹر (پیمائشوں کی تبدیلی)' : 'Unit Converter');
+    loc(tool.title, lang) || (tr(lang, "Unit Converter", "یونٹ کنورٹر (پیمائشوں کی تبدیلی)"));
   const toolSummary =
     loc(tool.summary, lang) ||
     'Convert length, weight, and temperature measurements locally in your browser with zero server uploads.';
@@ -111,8 +111,8 @@ export const UnitConverterWorkspace: React.FC<UnitConverterWorkspaceProps> = ({
         value: formatted,
         fromSymbol: fromObj.symbol,
         toSymbol: toObj.symbol,
-        fromName: lang === 'ur' ? fromObj.nameUr : fromObj.nameEn,
-        toName: lang === 'ur' ? toObj.nameUr : toObj.nameEn,
+        fromName: tr(lang, fromObj.nameEn, fromObj.nameUr),
+        toName: tr(lang, toObj.nameEn, toObj.nameUr),
         formula: `1 ${fromObj.symbol} = ${(fromObj.factorToStandard! / toObj.factorToStandard!).toFixed(6)} ${toObj.symbol}`,
       };
     }
@@ -131,8 +131,8 @@ export const UnitConverterWorkspace: React.FC<UnitConverterWorkspaceProps> = ({
         value: formatted,
         fromSymbol: fromObj.symbol,
         toSymbol: toObj.symbol,
-        fromName: lang === 'ur' ? fromObj.nameUr : fromObj.nameEn,
-        toName: lang === 'ur' ? toObj.nameUr : toObj.nameEn,
+        fromName: tr(lang, fromObj.nameEn, fromObj.nameUr),
+        toName: tr(lang, toObj.nameEn, toObj.nameUr),
         formula: `1 ${fromObj.symbol} = ${(fromObj.factorToStandard! / toObj.factorToStandard!).toFixed(6)} ${toObj.symbol}`,
       };
     }
@@ -172,8 +172,8 @@ export const UnitConverterWorkspace: React.FC<UnitConverterWorkspaceProps> = ({
         value: formatted,
         fromSymbol: fromObj.symbol,
         toSymbol: toObj.symbol,
-        fromName: lang === 'ur' ? fromObj.nameUr : fromObj.nameEn,
-        toName: lang === 'ur' ? toObj.nameUr : toObj.nameEn,
+        fromName: tr(lang, fromObj.nameEn, fromObj.nameUr),
+        toName: tr(lang, toObj.nameEn, toObj.nameUr),
         formula: formulaStr,
       };
     }
@@ -296,7 +296,7 @@ export const UnitConverterWorkspace: React.FC<UnitConverterWorkspaceProps> = ({
           }}
         >
           <Ruler className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} />
-          <span>{lang === 'ur' ? 'لمبائی (Length)' : 'Length'}</span>
+          <span>{tr(lang, "Length", "لمبائی (Length)")}</span>
         </button>
         <button
           type="button"
@@ -311,7 +311,7 @@ export const UnitConverterWorkspace: React.FC<UnitConverterWorkspaceProps> = ({
           }}
         >
           <Scale className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} />
-          <span>{lang === 'ur' ? 'وزن (Weight)' : 'Weight'}</span>
+          <span>{tr(lang, "Weight", "وزن (Weight)")}</span>
         </button>
         <button
           type="button"
@@ -326,7 +326,7 @@ export const UnitConverterWorkspace: React.FC<UnitConverterWorkspaceProps> = ({
           }}
         >
           <Thermometer className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} />
-          <span>{lang === 'ur' ? 'درجہ حرارت (Temperature)' : 'Temperature'}</span>
+          <span>{tr(lang, "Temperature", "درجہ حرارت (Temperature)")}</span>
         </button>
       </div>
 
@@ -336,7 +336,7 @@ export const UnitConverterWorkspace: React.FC<UnitConverterWorkspaceProps> = ({
           <div className="space-y-4">
             <div>
               <label className="text-xs block mb-1 font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
-                {lang === 'ur' ? 'مقدار درج کریں' : 'Enter Value'}
+                {tr(lang, "Enter Value", "مقدار درج کریں")}
               </label>
               <input
                 type="number"
@@ -350,7 +350,7 @@ export const UnitConverterWorkspace: React.FC<UnitConverterWorkspaceProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-5 items-center gap-3 pt-2">
               <div className="sm:col-span-2 space-y-1">
                 <label className="text-xs block font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
-                  {lang === 'ur' ? 'کس سے (From)' : 'From Unit'}
+                  {tr(lang, "From Unit", "کس سے (From)")}
                 </label>
                 <select
                   value={currentFrom}
@@ -360,7 +360,7 @@ export const UnitConverterWorkspace: React.FC<UnitConverterWorkspaceProps> = ({
                 >
                   {currentUnits.map((u) => (
                     <option key={u.id} value={u.id}>
-                      {lang === 'ur' ? u.nameUr : u.nameEn} ({u.symbol})
+                      {tr(lang, u.nameEn, u.nameUr)} ({u.symbol})
                     </option>
                   ))}
                 </select>
@@ -380,7 +380,7 @@ export const UnitConverterWorkspace: React.FC<UnitConverterWorkspaceProps> = ({
 
               <div className="sm:col-span-2 space-y-1">
                 <label className="text-xs block font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
-                  {lang === 'ur' ? 'کس میں (To)' : 'To Unit'}
+                  {tr(lang, "To Unit", "کس میں (To)")}
                 </label>
                 <select
                   value={currentTo}
@@ -390,7 +390,7 @@ export const UnitConverterWorkspace: React.FC<UnitConverterWorkspaceProps> = ({
                 >
                   {currentUnits.map((u) => (
                     <option key={u.id} value={u.id}>
-                      {lang === 'ur' ? u.nameUr : u.nameEn} ({u.symbol})
+                      {tr(lang, u.nameEn, u.nameUr)} ({u.symbol})
                     </option>
                   ))}
                 </select>
@@ -400,7 +400,7 @@ export const UnitConverterWorkspace: React.FC<UnitConverterWorkspaceProps> = ({
             {/* Quick unit presets */}
             <div className="space-y-1.5 pt-2">
               <span className="text-xs font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
-                {lang === 'ur' ? 'فوری پیمائشیں:' : 'Quick Presets:'}
+                {tr(lang, "Quick Presets:", "فوری پیمائشیں:")}
               </span>
               <div className="flex flex-wrap gap-2">
                 {category === 'length' && (
@@ -496,7 +496,7 @@ export const UnitConverterWorkspace: React.FC<UnitConverterWorkspaceProps> = ({
         <div className="lg:col-span-6 tv-stage p-6 sm:p-8 space-y-6">
           <div className="flex items-center justify-between pb-3 border-b" style={{ borderColor: 'var(--tv-hairline)' }}>
             <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
-              {lang === 'ur' ? 'تبدیل شدہ نتیجہ' : 'Conversion Output'}
+              {tr(lang, "Conversion Output", "تبدیل شدہ نتیجہ")}
             </h2>
             {conversionResult && (
               <button
@@ -527,18 +527,18 @@ export const UnitConverterWorkspace: React.FC<UnitConverterWorkspaceProps> = ({
 
               <div className="tv-recess p-4 rounded-xl space-y-1.5 text-xs font-mono" style={{ color: 'var(--tv-ink-muted)' }}>
                 <div className="flex justify-between items-center">
-                  <span>{lang === 'ur' ? 'تبدیلی کا فارمولا:' : 'Conversion Formula:'}</span>
+                  <span>{tr(lang, "Conversion Formula:", "تبدیلی کا فارمولا:")}</span>
                   <span className="font-semibold" style={{ color: 'var(--tv-ink)' }}>{conversionResult.formula}</span>
                 </div>
                 <div className="flex justify-between items-center pt-1 border-t" style={{ borderColor: 'var(--tv-hairline)' }}>
-                  <span>{lang === 'ur' ? 'حساب کی جگہ:' : 'Execution Context:'}</span>
-                  <span className="font-semibold" style={{ color: 'var(--tv-sage-ink)' }}>{lang === 'ur' ? '100% مقامی براؤزر میموری' : '100% Local In-Browser'}</span>
+                  <span>{tr(lang, "Execution Context:", "حساب کی جگہ:")}</span>
+                  <span className="font-semibold" style={{ color: 'var(--tv-sage-ink)' }}>{tr(lang, "100% Local In-Browser", "100% مقامی براؤزر میموری")}</span>
                 </div>
               </div>
             </div>
           ) : (
             <div className="p-8 text-center text-xs font-mono" style={{ color: 'var(--tv-ink-muted)' }}>
-              {lang === 'ur' ? 'براہِ کرم درست عددی مقدار درج کریں۔' : 'Please enter a valid numeric value.'}
+              {tr(lang, "Please enter a valid numeric value.", "براہِ کرم درست عددی مقدار درج کریں۔")}
             </div>
           )}
         </div>

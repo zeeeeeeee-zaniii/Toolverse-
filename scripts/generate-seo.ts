@@ -1,7 +1,15 @@
-// DEC-113: build-time sitemap.xml + robots.txt for Cloudflare Pages launch.
+// DEC-113/DEC-125: build-time sitemap.xml + robots.txt for Cloudflare Pages.
 // Origin lives in ONE place: site.config.json (SITE_ORIGIN env overrides it,
-// e.g. when the paid domain arrives). Only live locales (EN+UR) are listed;
-// 28 draft locales and /admin stay out (noindex in-app + robots disallow).
+// e.g. when the paid domain arrives).
+//
+// DEC-125: all 30 languages are live and indexable (robots allows every
+// locale; in-app hreflang covers all 30). The sitemap lists the full
+// 5,331-path catalog for the human-written locales (EN+UR) and home + core
+// + featured mega tools for the other 28 machine-translated locales.
+// Listing all 5,331 paths x 30 locales would create ~160k near-duplicate
+// machine-translated URLs and a >200 MB sitemap, which would hurt SEO and
+// break the Cloudflare 25 MiB single-file limit, so it is deliberately
+// not done. Every localized page is still reachable and indexable.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,9 +19,12 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const config = JSON.parse(fs.readFileSync(path.join(root, 'site.config.json'), 'utf8')) as {
   origin: string;
   liveLocales: string[];
+  sitemapFullLocales?: string[];
 };
 const origin = (process.env.SITE_ORIGIN || config.origin).replace(/\/+$/, '');
-const locales = config.liveLocales;
+const liveLocales = config.liveLocales;
+const fullLocales = config.sitemapFullLocales ?? ['en', 'ur'];
+const extraLocales = liveLocales.filter((l) => !fullLocales.includes(l));
 
 // 17 core workspaces (kept in sync with ALL_VIEWS in src/App.tsx).
 const CORE_VIEWS = [
@@ -24,30 +35,50 @@ const CORE_VIEWS = [
   'unit-converter',
 ];
 
+// Featured mega tools also listed for the machine-translated locales.
+const FEATURED_SLUGS = ['qr-code-generator', 'password-generator'];
+
 const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 async function main(): Promise<void> {
   const engine = await discoverServerEngineTools();
-  const paths: string[] = ['']; // home
-  for (const v of CORE_VIEWS) paths.push(v);
-  for (const t of engine) paths.push(`${t.categorySlug}/${t.slug}`);
-  const unique = [...new Set(paths)];
+  const allPaths: string[] = ['']; // home
+  for (const v of CORE_VIEWS) allPaths.push(v);
+  for (const t of engine) allPaths.push(`${t.categorySlug}/${t.slug}`);
+  const uniqueAll = [...new Set(allPaths)];
+
+  const featuredPaths = FEATURED_SLUGS
+    .map((slug) => engine.find((t) => t.slug === slug))
+    .filter((t): t is NonNullable<typeof t> => Boolean(t))
+    .map((t) => `${t.categorySlug}/${t.slug}`);
+  const extraPaths = [...new Set(['', ...CORE_VIEWS, ...featuredPaths])];
 
   const urls: string[] = [];
-  for (const p of unique) {
-    for (const loc of locales) {
-      const locPath = p ? `/${loc}/${p}/` : `/${loc}/`;
-      const alternates = locales
-        .map(
-          (a) =>
-            `    <xhtml:link rel="alternate" hreflang="${a}" href="${esc(origin)}${p ? `/${a}/${p}/` : `/${a}/`}"/>`,
-        )
-        .join('\n');
-      urls.push(
-        `  <url>\n    <loc>${esc(origin)}${locPath}</loc>\n${alternates}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${esc(origin)}/en/${p ? `${p}/` : ''}"/>${p ? '' : '\n    <priority>1.0</priority>'}\n  </url>`,
-      );
-    }
+  const addUrl = (p: string, loc: string, alternates: string[]) => {
+    const locPath = p ? `/${loc}/${p}/` : `/${loc}/`;
+    const links = alternates
+      .map(
+        (a) =>
+          `    <xhtml:link rel="alternate" hreflang="${a}" href="${esc(origin)}${p ? `/${a}/${p}/` : `/${a}/`}"/>`,
+      )
+      .join('\n');
+    urls.push(
+      `  <url>\n    <loc>${esc(origin)}${locPath}</loc>\n${links}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${esc(origin)}/en/${p ? `${p}/` : ''}"/>${p ? '' : '\n    <priority>1.0</priority>'}\n  </url>`,
+    );
+  };
+
+  // Full catalog for human-written locales. Home/core/featured pages get
+  // hreflang alternates for all 30 live locales; engine-only pages get
+  // alternates for the full-catalog locales listed in the sitemap.
+  const extraPathSet = new Set(extraPaths);
+  for (const p of uniqueAll) {
+    const alternates = extraPathSet.has(p) ? liveLocales : fullLocales;
+    for (const loc of fullLocales) addUrl(p, loc, alternates);
+  }
+  // Home + core + featured for the machine-translated locales.
+  for (const p of extraPaths) {
+    for (const loc of extraLocales) addUrl(p, loc, liveLocales);
   }
 
   const sitemap =
@@ -58,9 +89,6 @@ async function main(): Promise<void> {
 
   const robots =
     `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /admin.html\n` +
-    ['hi', 'ar', 'bn', 'es', 'fr', 'pt', 'id', 'ru', 'de', 'ja', 'vi', 'tr', 'ko', 'zh', 'th', 'fa', 'tl', 'sw', 'pa', 'ps', 'sd', 'ms', 'it', 'nl', 'pl', 'uk', 'ta', 'te']
-      .map((l) => `Disallow: /${l}/\n`)
-      .join('') +
     `\nSitemap: ${origin}/sitemap.xml\n`;
 
   const dist = path.join(root, 'dist');
@@ -68,7 +96,7 @@ async function main(): Promise<void> {
   fs.writeFileSync(path.join(dist, 'sitemap.xml'), sitemap);
   fs.writeFileSync(path.join(dist, 'robots.txt'), robots);
   console.log(
-    `[seo] origin=${origin} engine=${engine.length} core=${CORE_VIEWS.length} paths=${unique.length} urls=${urls.length} (paths x ${locales.length} locales)`,
+    `[seo] origin=${origin} engine=${engine.length} core=${CORE_VIEWS.length} paths=${uniqueAll.length} urls=${urls.length} (full ${fullLocales.length} locales x ${uniqueAll.length} paths + ${extraLocales.length} locales x ${extraPaths.length} paths)`,
   );
 }
 

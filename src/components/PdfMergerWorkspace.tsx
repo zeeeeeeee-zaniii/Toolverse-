@@ -12,7 +12,7 @@ import {
   Upload,
   X,
 } from 'lucide-react';
-import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
+import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang, tr } from '../data/benchData';
 import { TrustGauge } from './TrustGauge';
 
 interface PdfMergerWorkspaceProps {
@@ -41,7 +41,7 @@ export const PdfMergerWorkspace: React.FC<PdfMergerWorkspaceProps> = ({
   const [mergedUrl, setMergedUrl] = useState<string | null>(null);
   const cancelRef = useRef<boolean>(false);
 
-  const toolTitle = loc(tool.title, lang) || (lang === 'ur' ? 'پی ڈی ایف مرجر (ضم کرنے والا)' : 'Browser PDF Merger');
+  const toolTitle = loc(tool.title, lang) || (tr(lang, "Browser PDF Merger", "پی ڈی ایف مرجر (ضم کرنے والا)"));
   const toolSummary = loc(tool.summary, lang) || 'Combine multiple PDF or document files into a single merged PDF locally with zero uploads.';
 
   const handleFilesSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -167,7 +167,7 @@ export const PdfMergerWorkspace: React.FC<PdfMergerWorkspaceProps> = ({
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
         <div className="lg:col-span-6 tv-stage p-5 sm:p-6 space-y-5">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{lang === 'ur' ? 'فائلیں منتخب کریں' : 'Select PDF Files'}</h2>
+            <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Select PDF Files", "فائلیں منتخب کریں")}</h2>
             {files.length > 0 && (
               <button type="button" onClick={handleClear} className="tv-control px-3 py-1.5 border text-xs" style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}>
                 <Trash2 className="w-3.5 h-3.5 inline mr-1" /> {t.clearText}
@@ -180,7 +180,7 @@ export const PdfMergerWorkspace: React.FC<PdfMergerWorkspaceProps> = ({
             <div className="w-12 h-12 rounded-full flex items-center justify-center mb-3" style={{ backgroundColor: 'var(--tv-surface-lift)', color: 'var(--tv-gold-ink)' }}>
               <Upload className="w-6 h-6" />
             </div>
-            <p className="text-sm font-medium mb-1" style={{ color: 'var(--tv-ink)' }}>{lang === 'ur' ? 'مزید فائلیں شامل کرنے کے لیے کلک کریں' : 'Click to add files to merge'}</p>
+            <p className="text-sm font-medium mb-1" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Click to add files to merge", "مزید فائلیں شامل کرنے کے لیے کلک کریں")}</p>
             <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>PDF — 100% browser-side, 0 bytes uploaded</p>
           </label>
 
@@ -203,26 +203,26 @@ export const PdfMergerWorkspace: React.FC<PdfMergerWorkspaceProps> = ({
         </div>
 
         <div className="lg:col-span-6 tv-stage p-5 sm:p-6 space-y-4">
-          <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{lang === 'ur' ? 'مرج شدہ نتیجہ' : 'Merged Result'}</h2>
+          <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Merged Result", "مرج شدہ نتیجہ")}</h2>
 
           <div className="tv-recess p-5 rounded-xl flex flex-col items-center justify-center min-h-[240px] text-center space-y-4" style={{ backgroundColor: 'var(--tv-surface-lift)' }}>
             {merging ? (
               <div className="w-full space-y-3 px-4">
                 <div className="flex justify-between text-xs font-medium" style={{ color: 'var(--tv-ink)' }}>
-                  <span>{lang === 'ur' ? 'مرج ہو رہا ہے...' : 'Merging documents locally...'}</span>
+                  <span>{tr(lang, "Merging documents locally...", "مرج ہو رہا ہے...")}</span>
                   <span>{progress}%</span>
                 </div>
                 <div className="w-full h-2 rounded-full overflow-hidden bg-black/10">
                   <div className="h-full bg-[var(--tv-gold)] transition-all duration-300" style={{ width: `${progress}%` }} />
                 </div>
                 <button type="button" onClick={handleCancelMerge} className="tv-control px-4 py-1.5 border text-xs" style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}>
-                  {lang === 'ur' ? 'منسوخ کریں' : 'Cancel'}
+                  {tr(lang, "Cancel", "منسوخ کریں")}
                 </button>
               </div>
             ) : mergedUrl ? (
               <div className="space-y-3">
                 <Layers className="w-10 h-10 mx-auto" style={{ color: 'var(--tv-sage-ink)' }} />
-                <p className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{lang === 'ur' ? 'مرج شدہ پی ڈی ایف تیار ہے!' : 'Merged PDF is ready!'}</p>
+                <p className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Merged PDF is ready!", "مرج شدہ پی ڈی ایف تیار ہے!")}</p>
                 <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>{mergedPages} pages merged · input {formatBytes(totalSize)}</p>
                 <button
                   type="button"
@@ -231,13 +231,13 @@ export const PdfMergerWorkspace: React.FC<PdfMergerWorkspaceProps> = ({
                   style={{ backgroundColor: 'var(--tv-sage)', color: 'var(--tv-sage-contrast)' }}
                 >
                   <Download className="w-4 h-4" />
-                  <span>{lang === 'ur' ? 'مرج شدہ پی ڈی ایف ڈاؤن لوڈ کریں' : 'Download Merged PDF'}</span>
+                  <span>{tr(lang, "Download Merged PDF", "مرج شدہ پی ڈی ایف ڈاؤن لوڈ کریں")}</span>
                 </button>
               </div>
             ) : (
               <div className="space-y-2">
                 {error ? <p className="text-xs" style={{ color: 'var(--tv-alarm)' }}>{error}</p> : null}
-                <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>{files.length === 0 ? (lang === 'ur' ? 'مرج کے لیے فائلیں منتخب کریں' : 'Select files to begin merging') : `${files.length} files queued (${formatBytes(totalSize)})`}</p>
+                <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>{files.length === 0 ? (tr(lang, "Select files to begin merging", "مرج کے لیے فائلیں منتخب کریں")) : `${files.length} files queued (${formatBytes(totalSize)})`}</p>
                 {files.length > 0 && (
                   <button
                     type="button"
@@ -245,7 +245,7 @@ export const PdfMergerWorkspace: React.FC<PdfMergerWorkspaceProps> = ({
                     className="tv-control min-h-[44px] px-6 text-xs font-semibold inline-flex items-center gap-2"
                     style={{ backgroundColor: 'var(--tv-ink)', color: 'var(--tv-ground)' }}
                   >
-                    <span>{lang === 'ur' ? 'پی ڈی ایف مرج شروع کریں' : 'Start PDF Merge'}</span>
+                    <span>{tr(lang, "Start PDF Merge", "پی ڈی ایف مرج شروع کریں")}</span>
                   </button>
                 )}
               </div>

@@ -7,8 +7,7 @@ import {
   loc,
   type BenchToolItem,
   type Lang,
-  type ToolFilterGroup,
-} from '../data/benchData';
+  type ToolFilterGroup, tr } from '../data/benchData';
 import { ToolIconBadge } from './ToolIconBadge';
 
 interface ToolBreadcrumbBarProps {
@@ -39,15 +38,7 @@ export const ToolBreadcrumbBar: React.FC<ToolBreadcrumbBarProps> = ({
     >
       <nav
         aria-label={
-          lang === 'ur'
-            ? 'بریڈکرمب نیویگیشن'
-            : lang === 'hi'
-              ? 'ब्रेडक्रंब नेविगेशन'
-              : lang === 'ar'
-                ? 'مسار التنقل'
-                : lang === 'bn'
-                  ? 'ব্রেডক্রাম্ব নেভিগেশন'
-                  : 'Breadcrumb'
+          tr(lang, "Breadcrumb", { ur: "بریڈکرمب نیویگیشن", hi: "ब्रेडक्रंब नेविगेशन", ar: "مسار التنقل", bn: "ব্রেডক্রাম্ব নেভিগেশন" })
         }
         className="max-w-7xl mx-auto px-4 sm:px-6 min-h-[44px] py-2 flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs font-medium"
       >
@@ -62,15 +53,7 @@ export const ToolBreadcrumbBar: React.FC<ToolBreadcrumbBarProps> = ({
         >
           <Home className="w-3.5 h-3.5 shrink-0" strokeWidth={1.9} aria-hidden="true" />
           <span>
-            {lang === 'ur'
-              ? 'ہوم'
-              : lang === 'hi'
-                ? 'होम'
-                : lang === 'ar'
-                  ? 'الرئيسية'
-                  : lang === 'bn'
-                    ? 'হোম'
-                    : 'Home'}
+            {tr(lang, "Home", { ur: "ہوم", hi: "होम", ar: "الرئيسية", bn: "হোম" })}
           </span>
         </a>
 
@@ -144,15 +127,7 @@ export const ToolRelatedStrip: React.FC<ToolRelatedStripProps> = ({
   return (
     <section
       aria-label={
-        lang === 'ur'
-          ? 'متعلقہ اوزار'
-          : lang === 'hi'
-            ? 'संबंधित टूल'
-            : lang === 'ar'
-              ? 'أدوات ذات صلة'
-              : lang === 'bn'
-                ? 'সম্পর্কিত টুল'
-                : 'Related tools'
+        tr(lang, "Related tools", { ur: "متعلقہ اوزار", hi: "संबंधित टूल", ar: "أدوات ذات صلة", bn: "সম্পর্কিত টুল" })
       }
       className="max-w-7xl mx-auto px-4 sm:px-6 pb-16 pt-4 space-y-6"
     >
@@ -173,15 +148,7 @@ export const ToolRelatedStrip: React.FC<ToolRelatedStripProps> = ({
                     : `Related in ${categoryLabel}`}
           </h2>
           <p className="text-xs sm:text-sm m-0" style={{ color: 'var(--tv-ink-muted)' }}>
-            {lang === 'ur'
-              ? 'فوری طور پر کسی دوسرے براؤزر آلے پر جائیں یا واپس جائیں۔'
-              : lang === 'hi'
-                ? 'तुरंत किसी अन्य स्थानीय टूल पर जाएँ या इस श्रेणी पर लौटें।'
-                : lang === 'ar'
-                  ? 'انتقل مباشرة إلى أداة محلية أخرى أو عُد إلى هذا القسم.'
-                  : lang === 'bn'
-                    ? 'সরাসরি অন্য কোনো স্থানীয় টুলে যান অথবা এই বিভাগে ফিরুন।'
-                    : 'Jump straight to another local utility or return to this category.'}
+            {tr(lang, "Jump straight to another local utility or return to this category.", { ur: "فوری طور پر کسی دوسرے براؤزر آلے پر جائیں یا واپس جائیں۔", hi: "तुरंत किसी अन्य स्थानीय टूल पर जाएँ या इस श्रेणी पर लौटें।", ar: "انتقل مباشرة إلى أداة محلية أخرى أو عُد إلى هذا القسم.", bn: "সরাসরি অন্য কোনো স্থানীয় টুলে যান অথবা এই বিভাগে ফিরুন।" })}
           </p>
         </div>
 

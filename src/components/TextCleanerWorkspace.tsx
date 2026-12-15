@@ -9,7 +9,7 @@ import {
   FileText,
   Trash2,
 } from 'lucide-react';
-import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
+import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang, tr } from '../data/benchData';
 import { TrustGauge } from './TrustGauge';
 
 interface TextCleanerWorkspaceProps {
@@ -37,7 +37,7 @@ export const TextCleanerWorkspace: React.FC<TextCleanerWorkspaceProps> = ({
   const [stripPunctuation, setStripPunctuation] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const toolTitle = loc(tool.title, lang) || (lang === 'ur' ? 'متن صاف کرنے والا اور اضافی فاصلے ہٹانے والا' : 'Text Cleaner & Whitespace Remover');
+  const toolTitle = loc(tool.title, lang) || (tr(lang, "Text Cleaner & Whitespace Remover", "متن صاف کرنے والا اور اضافی فاصلے ہٹانے والا"));
   const toolSummary = loc(tool.summary, lang);
 
   const cleanedText = useMemo(() => {
@@ -103,15 +103,13 @@ export const TextCleanerWorkspace: React.FC<TextCleanerWorkspaceProps> = ({
       <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-12 pb-16 space-y-6">
         <div className="tv-stage p-6 sm:p-8 space-y-4">
           <p className="tv-smallcaps text-xs" style={{ color: 'var(--tv-gold-ink)' }}>
-            {lang === 'ur' ? 'ادارتی جائزہ' : 'Editorial review'}
+            {tr(lang, "Editorial review", "ادارتی جائزہ")}
           </p>
           <h1 className="tv-display text-3xl sm:text-4xl" style={{ color: 'var(--tv-ink)' }}>
             {toolTitle}
           </h1>
           <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
-            {lang === 'ur'
-              ? 'یہ آلہ اس وقت مرکزی بینچ پر عارضی طور پر بند ہے اور دوبارہ اشاعت سے قبل جانچ کے مرحلے میں ہے۔'
-              : 'This instrument is temporarily paused from the public bench while an editorial update is under review.'}
+            {tr(lang, "This instrument is temporarily paused from the public bench while an editorial update is under review.", "یہ آلہ اس وقت مرکزی بینچ پر عارضی طور پر بند ہے اور دوبارہ اشاعت سے قبل جانچ کے مرحلے میں ہے۔")}
           </p>
           <div className="pt-2">
             <button
@@ -196,7 +194,7 @@ export const TextCleanerWorkspace: React.FC<TextCleanerWorkspaceProps> = ({
               <span aria-hidden="true" style={{ color: 'var(--tv-ink-faint)' }}>·</span>
               <span style={{ color: 'var(--tv-sage-ink)' }}>{t.freeForever}</span>
               <span aria-hidden="true" style={{ color: 'var(--tv-ink-faint)' }}>·</span>
-              <span style={{ color: 'var(--tv-ink-muted)' }}>{lang === 'ur' ? 'بغیر لاگ ان' : 'No login'}</span>
+              <span style={{ color: 'var(--tv-ink-muted)' }}>{tr(lang, "No login", "بغیر لاگ ان")}</span>
             </div>
             <h1 className="tv-display text-3xl sm:text-4xl text-balance" style={{ color: 'var(--tv-ink)' }}>
               {toolTitle}
@@ -214,7 +212,7 @@ export const TextCleanerWorkspace: React.FC<TextCleanerWorkspaceProps> = ({
         <div className="lg:col-span-6 tv-stage p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between gap-2">
             <label htmlFor="cleaner-input" className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
-              {lang === 'ur' ? 'گندا یا ناخالص متن' : 'Raw text input'}
+              {tr(lang, "Raw text input", "گندا یا ناخالص متن")}
             </label>
             {text.length > 0 && (
               <button
@@ -239,7 +237,7 @@ export const TextCleanerWorkspace: React.FC<TextCleanerWorkspaceProps> = ({
             dir="auto"
             value={text}
             onChange={(e) => setText(e.target.value)}
-            placeholder={lang === 'ur' ? 'یہاں بے قاعدہ فاصلوں والا متن پیسٹ کریں...' : 'Paste raw text with extra spaces, duplicate breaks, or messy formatting here...'}
+            placeholder={tr(lang, "Paste raw text with extra spaces, duplicate breaks, or messy formatting here...", "یہاں بے قاعدہ فاصلوں والا متن پیسٹ کریں...")}
             className="tv-control w-full p-4 border text-base leading-relaxed bg-transparent resize-y min-h-[220px]"
             style={{
               backgroundColor: 'var(--tv-ground)',
@@ -250,10 +248,10 @@ export const TextCleanerWorkspace: React.FC<TextCleanerWorkspaceProps> = ({
 
           <div className="space-y-2.5 pt-2">
             {[
-              { label: lang === 'ur' ? 'لائن کے شروع اور آخر کے فاصلے صاف کریں' : 'Trim leading & trailing whitespace per line', val: trimLines, set: setTrimLines },
-              { label: lang === 'ur' ? 'متعدد فاصلوں کو ایک فاصلے میں تبدیل کریں' : 'Collapse multiple consecutive spaces', val: collapseSpaces, set: setCollapseSpaces },
-              { label: lang === 'ur' ? 'خالی سطریں ہٹا دیں' : 'Remove blank / empty lines', val: removeBlankLines, set: setRemoveBlankLines },
-              { label: lang === 'ur' ? 'علاماتِ ترقیم (Punctuation) ہٹا دیں' : 'Strip unwanted symbols & punctuation', val: stripPunctuation, set: setStripPunctuation },
+              { label: tr(lang, "Trim leading & trailing whitespace per line", "لائن کے شروع اور آخر کے فاصلے صاف کریں"), val: trimLines, set: setTrimLines },
+              { label: tr(lang, "Collapse multiple consecutive spaces", "متعدد فاصلوں کو ایک فاصلے میں تبدیل کریں"), val: collapseSpaces, set: setCollapseSpaces },
+              { label: tr(lang, "Remove blank / empty lines", "خالی سطریں ہٹا دیں"), val: removeBlankLines, set: setRemoveBlankLines },
+              { label: tr(lang, "Strip unwanted symbols & punctuation", "علاماتِ ترقیم (Punctuation) ہٹا دیں"), val: stripPunctuation, set: setStripPunctuation },
             ].map((opt, idx) => (
               <label key={idx} className="flex items-center gap-2.5 text-xs min-h-[36px] cursor-pointer">
                 <input
@@ -273,7 +271,7 @@ export const TextCleanerWorkspace: React.FC<TextCleanerWorkspaceProps> = ({
           <div className="tv-stage p-5 sm:p-6 space-y-4">
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
-                {lang === 'ur' ? 'صاف شدہ نتیجہ' : 'Cleaned Output'}
+                {tr(lang, "Cleaned Output", "صاف شدہ نتیجہ")}
               </h2>
               <span className="tv-mono text-xs font-medium" style={{ color: 'var(--tv-sage-ink)' }}>
                 {lang === 'ur' ? `${stats.savedChars} حروف کم کیے گئے` : `Removed ${stats.savedChars} redundant chars`}
@@ -285,7 +283,7 @@ export const TextCleanerWorkspace: React.FC<TextCleanerWorkspaceProps> = ({
               dir="auto"
               readOnly
               value={cleanedText}
-              placeholder={lang === 'ur' ? 'نتیجہ یہاں ظاہر ہوگا...' : 'Cleaned result appears here instantly...'}
+              placeholder={tr(lang, "Cleaned result appears here instantly...", "نتیجہ یہاں ظاہر ہوگا...")}
               className="tv-control w-full p-4 border text-base leading-relaxed bg-transparent resize-y min-h-[220px]"
               style={{
                 backgroundColor: 'var(--tv-surface-lift)',

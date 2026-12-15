@@ -22,8 +22,7 @@ import {
   searchTools,
   type BenchToolItem,
   type Lang,
-  type ToolFilterGroup,
-} from '../data/benchData';
+  type ToolFilterGroup, tr, localeForLang } from '../data/benchData';
 import { benchMotionLoop } from '../lib/motionLoop';
 import { analyzeText } from '../lib/wordCounter';
 import { ScrollTiltCard } from './ScrollTiltCard';
@@ -226,23 +225,15 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
   const fmt = useMemo(
     () =>
       new Intl.NumberFormat(
-        lang === 'ur'
-          ? 'ur-PK'
-          : lang === 'hi'
-            ? 'hi-IN'
-            : lang === 'ar'
-              ? 'ar'
-              : lang === 'bn'
-                ? 'bn-BD'
-                : 'en-US',
+        localeForLang(lang),
       ),
     [lang],
   );
 
   const searchMatches = useMemo(() => {
     if (!heroQuery.trim()) return [];
-    return searchTools(heroQuery, liveTools);
-  }, [heroQuery, liveTools]);
+    return searchTools(heroQuery, liveTools, lang);
+  }, [heroQuery, liveTools, lang]);
 
   const featuredStrongTools = useMemo(() => {
     const map = new Map<string, BenchToolItem>();
@@ -417,7 +408,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
 
   const handleHeroSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const matches = searchTools(heroQuery, liveTools);
+    const matches = searchTools(heroQuery, liveTools, lang);
     if (heroQuery.trim() && matches.length === 1) {
       onOpenTool(matches[0]);
       return;
@@ -538,7 +529,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                         type="button"
                         onClick={() => {
                           setHeroQuery(chip.query);
-                          const direct = searchTools(chip.query, liveTools);
+                          const direct = searchTools(chip.query, liveTools, lang);
                           if (direct.length === 1) onOpenTool(direct[0]);
                         }}
                         className="tv-proto-chip"
@@ -550,7 +541,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                 </div>
               </div>
 
-              <div className="tv-proto-floating-stage" role="list" aria-label={lang === 'ur' ? 'نمایاں اوزار' : 'Popular tools'}>
+              <div className="tv-proto-floating-stage" role="list" aria-label={tr(lang, "Popular tools", "نمایاں اوزار")}>
                 <div className="tv-proto-orbit" aria-hidden="true" />
                 {heroFloatingTools.map((tool, index) => {
                   const subtitle = HERO_CARD_SUBTITLES[tool.slug] ?? HERO_CARD_SUBTITLES[tool.id];
@@ -572,7 +563,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                           <span className="tv-proto-float-icon"><ToolIconBadge toolId={tool.id} size="md" /></span>
                           <span className="min-w-0 text-start">
                             <span className="block font-bold leading-tight truncate">{lang === 'en' ? (PROTO_SHORT_TITLES[tool.slug] ?? loc(tool.title, lang)) : loc(tool.title, lang)}</span>
-                            <span className="block text-sm opacity-65 truncate">{subtitle ? (lang === 'ur' ? subtitle.ur : subtitle.en) : loc(tool.category, lang)}</span>
+                            <span className="block text-sm opacity-65 truncate">{subtitle ? tr(lang, subtitle.en, subtitle.ur) : loc(tool.category, lang)}</span>
                           </span>
                         </>
                       )}
@@ -590,13 +581,13 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
             <div className="space-y-6">
               <div className="flex flex-wrap items-end justify-between gap-2">
                 <div>
-                  <p className="tv-proto-section-eyebrow">{lang === 'ur' ? 'نمایاں اوزار' : 'Mega tools'}</p>
+                  <p className="tv-proto-section-eyebrow">{tr(lang, "Mega tools", "نمایاں اوزار")}</p>
                   <h2 className="tv-display text-3xl sm:text-4xl" style={{ color: 'var(--tv-heading-ink)' }}>
-                    {lang === 'ur' ? 'سب سے زیادہ استعمال ہونے والے اوزار' : 'Start with the tools people need most'}
+                    {tr(lang, "Start with the tools people need most", "سب سے زیادہ استعمال ہونے والے اوزار")}
                   </h2>
                 </div>
                 <span className="text-sm" style={{ color: 'var(--tv-ink-muted)' }}>
-                  {lang === 'ur' ? 'ایک کلک میں تیار' : 'Ready in one click'}
+                  {tr(lang, "Ready in one click", "ایک کلک میں تیار")}
                 </span>
               </div>
 
@@ -609,7 +600,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                     className="tv-proto-mega-card group"
                   >
                     <span className="tv-proto-mega-visual">
-                      <span className="tv-proto-mega-badge">MEGA TOOL</span>
+                      <span className="tv-proto-mega-badge">{tr(lang, "MEGA TOOL", "نمایاں آلہ")}</span>
                       <StrongToolVisual toolId={tool.slug} />
                     </span>
                     <span className="tv-proto-mega-body">
@@ -698,15 +689,13 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                   color: 'var(--tv-accent-ink)',
                 }}
               >
-                {lang === 'ur'
-                  ? `تمام ${fmt.format(TOOL_FILTER_CATEGORIES.length)} زمرے دیکھیں`
-                  : lang === 'hi'
-                    ? `सभी ${fmt.format(TOOL_FILTER_CATEGORIES.length)} श्रेणियाँ देखें`
-                    : lang === 'ar'
-                      ? `عرض جميع الأقسام (${fmt.format(TOOL_FILTER_CATEGORIES.length)})`
-                      : lang === 'bn'
-                        ? `সব ${fmt.format(TOOL_FILTER_CATEGORIES.length)}টি বিভাগ দেখুন`
-                        : `Show all ${fmt.format(TOOL_FILTER_CATEGORIES.length)} categories`}
+                {lang === 'hi'
+                  ? `सभी ${fmt.format(TOOL_FILTER_CATEGORIES.length)} श्रेणियाँ देखें`
+                  : lang === 'ar'
+                    ? `عرض جميع الأقسام (${fmt.format(TOOL_FILTER_CATEGORIES.length)})`
+                    : lang === 'bn'
+                      ? `সব ${fmt.format(TOOL_FILTER_CATEGORIES.length)}টি বিভাগ দেখুন`
+                      : `${tr(lang, 'Show all', 'تمام')} ${fmt.format(TOOL_FILTER_CATEGORIES.length)} ${tr(lang, 'categories', 'زمرے دیکھیں')}`}
               </button>
             </div>
           )}
@@ -726,13 +715,13 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                 {/* Prototype category banner: copy + chips left, large visual right */}
                 <div className="tv-proto-category-banner" style={{ '--tv-cat-primary': cardTheme.primary, '--tv-cat-bg': cardTheme.badgeBg, '--tv-cat-border': cardTheme.cardBorder } as React.CSSProperties}>
                   <div className="min-w-0 space-y-3 relative z-10">
-                    <p className="tv-proto-category-eyebrow">{CATEGORY_BANNER_COPY[cat.id]?.eyebrow ?? loc(cat.label, lang)}</p>
+                    <p className="tv-proto-category-eyebrow">{CATEGORY_BANNER_COPY[cat.id] ? tr(lang, CATEGORY_BANNER_COPY[cat.id]!.eyebrow) : loc(cat.label, lang)}</p>
                     <h2 className="tv-display tv-proto-category-title">{loc(cat.label, lang)}</h2>
                     <p className="tv-proto-category-desc">
-                      {CATEGORY_BANNER_COPY[cat.id]?.description ?? `${fmt.format(catTools.length)} ${lang === 'ur' ? 'مقامی براؤزر اوزار، بغیر اپلوڈ کے۔' : 'local browser tools, with zero uploads.'}`}
+                      {(CATEGORY_BANNER_COPY[cat.id] ? tr(lang, CATEGORY_BANNER_COPY[cat.id]!.description) : null) ?? `${fmt.format(catTools.length)} ${tr(lang, "local browser tools, with zero uploads.", "مقامی براؤزر اوزار، بغیر اپلوڈ کے۔")}`}
                     </p>
                     <div className="flex flex-wrap gap-2 pt-1">
-                      {(CATEGORY_BANNER_COPY[cat.id]?.chips ?? catTools.slice(0, 4).map((tool) => loc(tool.title, lang))).map((chip) => (
+                      {(CATEGORY_BANNER_COPY[cat.id]?.chips.map((chip) => tr(lang, chip)) ?? catTools.slice(0, 4).map((tool) => loc(tool.title, lang))).map((chip) => (
                         <span key={chip} className="tv-proto-category-chip">{chip}</span>
                       ))}
                     </div>
@@ -852,8 +841,8 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                       className="tv-proto-view-all"
                     >
                       {isExpanded
-                        ? (lang === 'ur' ? 'مختصر فہرست' : 'Show fewer')
-                        : (lang === 'ur' ? `تمام ${loc(cat.label, lang)} اوزار دیکھیں` : `View all ${loc(cat.label, lang).toLowerCase()} tools`)}
+                        ? (tr(lang, "Show fewer", "مختصر فہرست"))
+                        : `${tr(lang, 'View all', 'تمام')} ${loc(cat.label, lang)} ${tr(lang, 'tools', 'اوزار دیکھیں')}`}
                       <ArrowRight className={`w-4 h-4 ${rtl ? 'rotate-180' : ''}`} strokeWidth={2} aria-hidden="true" />
                     </button>
                   </div>
@@ -949,15 +938,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                       0 B
                     </div>
                     <div className="text-[11px] leading-snug" style={{ color: 'var(--tv-espresso-muted)' }}>
-                      {lang === 'ur'
-                        ? 'اپلوڈ'
-                        : lang === 'hi'
-                          ? 'अपलोड'
-                          : lang === 'ar'
-                            ? 'مرفوع'
-                            : lang === 'bn'
-                              ? 'আপলোড'
-                              : 'Uploaded'}
+                      {tr(lang, "Uploaded", { ur: "اپلوڈ", hi: "अपलोड", ar: "مرفوع", bn: "আপলোড" })}
                     </div>
                   </div>
                 </div>

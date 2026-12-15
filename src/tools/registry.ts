@@ -88,8 +88,8 @@ export function engineToolToBenchItem(def: EngineToolDefinition): BenchToolItem 
       ur: 'آپ کے براؤزر میں چلتا ہے',
     },
     languagesLabel: {
-      en: 'English · اردو',
-      ur: 'اردو · English',
+      en: '30 languages',
+      ur: '30 زبانیں',
     },
     formats: def.metadata.formats,
     keywords: def.metadata.keywords,

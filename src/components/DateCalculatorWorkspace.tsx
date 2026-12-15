@@ -9,7 +9,7 @@ import {
   Clock,
   Copy,
 } from 'lucide-react';
-import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
+import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang, tr, localeForLang } from '../data/benchData';
 import { TrustGauge } from './TrustGauge';
 
 interface DateCalculatorWorkspaceProps {
@@ -51,7 +51,7 @@ export const DateCalculatorWorkspace: React.FC<DateCalculatorWorkspaceProps> = (
   const [copiedOffset, setCopiedOffset] = useState(false);
 
   const toolTitle =
-    loc(tool.title, lang) || (lang === 'ur' ? 'تاریخ اور دنوں کا کیلکولیٹر' : 'Date Calculator');
+    loc(tool.title, lang) || (tr(lang, "Date Calculator", "تاریخ اور دنوں کا کیلکولیٹر"));
   const toolSummary =
     loc(tool.summary, lang) ||
     'Calculate days between two dates, or add and subtract days from any date locally with zero server uploads.';
@@ -113,20 +113,19 @@ export const DateCalculatorWorkspace: React.FC<DateCalculatorWorkspaceProps> = (
       target.setDate(target.getDate() - days);
     }
 
-    const weekdaysEn = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     const weekdaysUr = ['اتوار', 'پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ'];
 
-    const monthsEn = [
-      'January', 'February', 'March', 'April', 'May', 'June',
-      'July', 'August', 'September', 'October', 'November', 'December'
-    ];
     const monthsUr = [
       'جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون',
       'جولائی', 'اگست', 'ستمبر', 'اکتوبر', 'نومبر', 'دسمبر'
     ];
 
-    const dayName = lang === 'ur' ? weekdaysUr[target.getDay()] : weekdaysEn[target.getDay()];
-    const monthName = lang === 'ur' ? monthsUr[target.getMonth()] : monthsEn[target.getMonth()];
+    const dayName = lang === 'ur'
+      ? weekdaysUr[target.getDay()]
+      : new Intl.DateTimeFormat(localeForLang(lang), { weekday: 'long' }).format(target);
+    const monthName = lang === 'ur'
+      ? monthsUr[target.getMonth()]
+      : new Intl.DateTimeFormat(localeForLang(lang), { month: 'long' }).format(target);
     const dateNum = target.getDate();
     const yearNum = target.getFullYear();
 
@@ -226,7 +225,7 @@ export const DateCalculatorWorkspace: React.FC<DateCalculatorWorkspaceProps> = (
           }}
         >
           <Calendar className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} />
-          <span>{lang === 'ur' ? 'دو تاریخوں کے درمیان دن' : 'Days Between Dates'}</span>
+          <span>{tr(lang, "Days Between Dates", "دو تاریخوں کے درمیان دن")}</span>
         </button>
         <button
           type="button"
@@ -241,7 +240,7 @@ export const DateCalculatorWorkspace: React.FC<DateCalculatorWorkspaceProps> = (
           }}
         >
           <CalendarPlus className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} />
-          <span>{lang === 'ur' ? 'دن جمع یا منہا کریں' : 'Add or Subtract Days'}</span>
+          <span>{tr(lang, "Add or Subtract Days", "دن جمع یا منہا کریں")}</span>
         </button>
       </div>
 
@@ -250,13 +249,13 @@ export const DateCalculatorWorkspace: React.FC<DateCalculatorWorkspaceProps> = (
           {/* Inputs */}
           <div className="lg:col-span-5 tv-stage p-6 sm:p-8 space-y-6">
             <h2 className="text-base font-semibold" style={{ color: 'var(--tv-ink)' }}>
-              {lang === 'ur' ? 'تاریخیں منتخب کریں' : 'Select Date Range'}
+              {tr(lang, "Select Date Range", "تاریخیں منتخب کریں")}
             </h2>
 
             <div className="space-y-4">
               <div>
                 <label className="text-xs block mb-1 font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
-                  {lang === 'ur' ? 'ابتدائی تاریخ (Start Date)' : 'Start Date'}
+                  {tr(lang, "Start Date", "ابتدائی تاریخ (Start Date)")}
                 </label>
                 <input
                   type="date"
@@ -269,7 +268,7 @@ export const DateCalculatorWorkspace: React.FC<DateCalculatorWorkspaceProps> = (
 
               <div>
                 <label className="text-xs block mb-1 font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
-                  {lang === 'ur' ? 'آخری تاریخ (End Date)' : 'End Date'}
+                  {tr(lang, "End Date", "آخری تاریخ (End Date)")}
                 </label>
                 <input
                   type="date"
@@ -292,7 +291,7 @@ export const DateCalculatorWorkspace: React.FC<DateCalculatorWorkspaceProps> = (
                   className="tv-control px-3 py-1.5 border text-xs rounded"
                   style={{ backgroundColor: 'var(--tv-surface-lift)', borderColor: 'var(--tv-hairline)' }}
                 >
-                  {lang === 'ur' ? '+1 ہفتہ' : '+1 Week'}
+                  {tr(lang, "+1 Week", "+1 ہفتہ")}
                 </button>
                 <button
                   type="button"
@@ -305,7 +304,7 @@ export const DateCalculatorWorkspace: React.FC<DateCalculatorWorkspaceProps> = (
                   className="tv-control px-3 py-1.5 border text-xs rounded"
                   style={{ backgroundColor: 'var(--tv-surface-lift)', borderColor: 'var(--tv-hairline)' }}
                 >
-                  {lang === 'ur' ? '+1 ماہ' : '+30 Days'}
+                  {tr(lang, "+30 Days", "+1 ماہ")}
                 </button>
                 <button
                   type="button"
@@ -318,7 +317,7 @@ export const DateCalculatorWorkspace: React.FC<DateCalculatorWorkspaceProps> = (
                   className="tv-control px-3 py-1.5 border text-xs rounded"
                   style={{ backgroundColor: 'var(--tv-surface-lift)', borderColor: 'var(--tv-hairline)' }}
                 >
-                  {lang === 'ur' ? '+1 سال' : '+1 Year'}
+                  {tr(lang, "+1 Year", "+1 سال")}
                 </button>
               </div>
             </div>
@@ -330,7 +329,7 @@ export const DateCalculatorWorkspace: React.FC<DateCalculatorWorkspaceProps> = (
               <div className="flex items-center gap-2">
                 <Clock className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} />
                 <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
-                  {lang === 'ur' ? 'دنوں کا تجزیہ' : 'Calculated Duration'}
+                  {tr(lang, "Calculated Duration", "دنوں کا تجزیہ")}
                 </h2>
               </div>
               {diffResult && (
@@ -359,10 +358,10 @@ export const DateCalculatorWorkspace: React.FC<DateCalculatorWorkspaceProps> = (
                     {diffResult.absDays}
                   </span>
                   <span className="text-sm font-medium" style={{ color: 'var(--tv-ink)' }}>
-                    {lang === 'ur' ? 'کل دن' : 'Total Days'}
+                    {tr(lang, "Total Days", "کل دن")}
                   </span>
                   <p className="text-xs font-mono pt-1" style={{ color: 'var(--tv-ink-muted)' }}>
-                    {diffResult.weeks} {lang === 'ur' ? 'ہفتے اور' : 'weeks and'} {diffResult.remainingDays} {lang === 'ur' ? 'دن' : 'days'}
+                    {diffResult.weeks} {tr(lang, "weeks and", "ہفتے اور")} {diffResult.remainingDays} {tr(lang, "days", "دن")}
                   </p>
                 </div>
 
@@ -370,28 +369,28 @@ export const DateCalculatorWorkspace: React.FC<DateCalculatorWorkspaceProps> = (
                 <div className="grid grid-cols-2 gap-4">
                   <div className="tv-recess p-4 rounded-xl space-y-1">
                     <span className="text-xs font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
-                      {lang === 'ur' ? 'کاروباری دن (پیر تا جمعہ)' : 'Business Days (Mon-Fri)'}
+                      {tr(lang, "Business Days (Mon-Fri)", "کاروباری دن (پیر تا جمعہ)")}
                     </span>
                     <p className="text-2xl font-mono font-semibold" style={{ color: 'var(--tv-ink)' }}>
                       {diffResult.workdays}
                     </p>
-                    <p className="text-[11px]" style={{ color: 'var(--tv-ink-faint)' }}>{lang === 'ur' ? 'چھٹیوں کے بغیر' : 'Work days'}</p>
+                    <p className="text-[11px]" style={{ color: 'var(--tv-ink-faint)' }}>{tr(lang, "Work days", "چھٹیوں کے بغیر")}</p>
                   </div>
 
                   <div className="tv-recess p-4 rounded-xl space-y-1">
                     <span className="text-xs font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
-                      {lang === 'ur' ? 'ویک اینڈ کے دن (ہفتہ و اتوار)' : 'Weekend Days (Sat-Sun)'}
+                      {tr(lang, "Weekend Days (Sat-Sun)", "ویک اینڈ کے دن (ہفتہ و اتوار)")}
                     </span>
                     <p className="text-2xl font-mono font-semibold" style={{ color: 'var(--tv-ink)' }}>
                       {diffResult.weekends}
                     </p>
-                    <p className="text-[11px]" style={{ color: 'var(--tv-ink-faint)' }}>{lang === 'ur' ? 'ہفتہ اور اتوار' : 'Saturday & Sunday'}</p>
+                    <p className="text-[11px]" style={{ color: 'var(--tv-ink-faint)' }}>{tr(lang, "Saturday & Sunday", "ہفتہ اور اتوار")}</p>
                   </div>
                 </div>
               </div>
             ) : (
               <div className="p-8 text-center text-xs font-mono" style={{ color: 'var(--tv-ink-muted)' }}>
-                {lang === 'ur' ? 'براہِ کرم درست تاریخیں منتخب کریں۔' : 'Please select valid start and end dates.'}
+                {tr(lang, "Please select valid start and end dates.", "براہِ کرم درست تاریخیں منتخب کریں۔")}
               </div>
             )}
           </div>
@@ -401,13 +400,13 @@ export const DateCalculatorWorkspace: React.FC<DateCalculatorWorkspaceProps> = (
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
           <div className="lg:col-span-5 tv-stage p-6 sm:p-8 space-y-6">
             <h2 className="text-base font-semibold" style={{ color: 'var(--tv-ink)' }}>
-              {lang === 'ur' ? 'بنیادی تاریخ اور دن' : 'Base Date & Operation'}
+              {tr(lang, "Base Date & Operation", "بنیادی تاریخ اور دن")}
             </h2>
 
             <div className="space-y-4">
               <div>
                 <label className="text-xs block mb-1 font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
-                  {lang === 'ur' ? 'بنیادی تاریخ (Base Date)' : 'Base Date'}
+                  {tr(lang, "Base Date", "بنیادی تاریخ (Base Date)")}
                 </label>
                 <input
                   type="date"
@@ -420,7 +419,7 @@ export const DateCalculatorWorkspace: React.FC<DateCalculatorWorkspaceProps> = (
 
               <div>
                 <label className="text-xs block mb-1 font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
-                  {lang === 'ur' ? 'عمل (Operation)' : 'Operation'}
+                  {tr(lang, "Operation", "عمل (Operation)")}
                 </label>
                 <div className="grid grid-cols-2 gap-2">
                   <button
@@ -435,7 +434,7 @@ export const DateCalculatorWorkspace: React.FC<DateCalculatorWorkspaceProps> = (
                       color: 'var(--tv-ink)',
                     }}
                   >
-                    + {lang === 'ur' ? 'دن جمع کریں (Add)' : 'Add Days'}
+                    + {tr(lang, "Add Days", "دن جمع کریں (Add)")}
                   </button>
                   <button
                     type="button"
@@ -449,14 +448,14 @@ export const DateCalculatorWorkspace: React.FC<DateCalculatorWorkspaceProps> = (
                       color: 'var(--tv-ink)',
                     }}
                   >
-                    - {lang === 'ur' ? 'دن منہا کریں (Subtract)' : 'Subtract Days'}
+                    - {tr(lang, "Subtract Days", "دن منہا کریں (Subtract)")}
                   </button>
                 </div>
               </div>
 
               <div>
                 <label className="text-xs block mb-1 font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
-                  {lang === 'ur' ? 'دنوں کی تعداد' : 'Number of Days'}
+                  {tr(lang, "Number of Days", "دنوں کی تعداد")}
                 </label>
                 <input
                   type="number"
@@ -477,7 +476,7 @@ export const DateCalculatorWorkspace: React.FC<DateCalculatorWorkspaceProps> = (
                     className="tv-control px-3 py-1.5 border text-xs rounded"
                     style={{ backgroundColor: 'var(--tv-surface-lift)', borderColor: 'var(--tv-hairline)' }}
                   >
-                    {d} {lang === 'ur' ? 'دن' : 'days'}
+                    {d} {tr(lang, "days", "دن")}
                   </button>
                 ))}
               </div>
@@ -489,7 +488,7 @@ export const DateCalculatorWorkspace: React.FC<DateCalculatorWorkspaceProps> = (
               <div className="flex items-center gap-2">
                 <Calendar className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} />
                 <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
-                  {lang === 'ur' ? 'نتیجہ تاریخ' : 'Resulting Date'}
+                  {tr(lang, "Resulting Date", "نتیجہ تاریخ")}
                 </h2>
               </div>
               {offsetResult && (
@@ -521,20 +520,20 @@ export const DateCalculatorWorkspace: React.FC<DateCalculatorWorkspaceProps> = (
 
                 <div className="tv-recess p-4 rounded-xl space-y-2 text-xs" style={{ color: 'var(--tv-ink-muted)' }}>
                   <div className="flex justify-between items-center">
-                    <span>{lang === 'ur' ? 'بنیادی تاریخ:' : 'Base Date:'}</span>
+                    <span>{tr(lang, "Base Date:", "بنیادی تاریخ:")}</span>
                     <span className="font-mono" style={{ color: 'var(--tv-ink)' }}>{baseDate}</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span>{lang === 'ur' ? 'تبدیلی:' : 'Adjustment:'}</span>
+                    <span>{tr(lang, "Adjustment:", "تبدیلی:")}</span>
                     <span className="font-mono" style={{ color: 'var(--tv-ink)' }}>
-                      {operation === 'add' ? '+' : '-'} {offsetResult.days} {lang === 'ur' ? 'دن' : 'days'}
+                      {operation === 'add' ? '+' : '-'} {offsetResult.days} {tr(lang, "days", "دن")}
                     </span>
                   </div>
                 </div>
               </div>
             ) : (
               <div className="p-8 text-center text-xs font-mono" style={{ color: 'var(--tv-ink-muted)' }}>
-                {lang === 'ur' ? 'براہِ کرم درست بنیادی تاریخ درج کریں۔' : 'Please provide a valid base date.'}
+                {tr(lang, "Please provide a valid base date.", "براہِ کرم درست بنیادی تاریخ درج کریں۔")}
               </div>
             )}
           </div>

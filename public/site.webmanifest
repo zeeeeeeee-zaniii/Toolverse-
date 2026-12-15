@@ -7,7 +7,7 @@
   "background_color": "#faf6ee",
   "theme_color": "#1f5138",
   "icons": [
-    { "src": "/android-chrome-192x192.png?v=124", "sizes": "192x192", "type": "image/png" },
-    { "src": "/android-chrome-512x512.png?v=124", "sizes": "512x512", "type": "image/png" }
+    { "src": "/android-chrome-192x192.png?v=125", "sizes": "192x192", "type": "image/png" },
+    { "src": "/android-chrome-512x512.png?v=125", "sizes": "512x512", "type": "image/png" }
   ]
 }

@@ -10,7 +10,7 @@ import {
   Trash2,
   XCircle,
 } from 'lucide-react';
-import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
+import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang, tr } from '../data/benchData';
 import { TrustGauge } from './TrustGauge';
 
 interface JsonFormatterWorkspaceProps {
@@ -35,7 +35,7 @@ export const JsonFormatterWorkspace: React.FC<JsonFormatterWorkspaceProps> = ({
   const [indent, setIndent] = useState<number>(2);
   const [copied, setCopied] = useState(false);
 
-  const toolTitle = loc(tool.title, lang) || (lang === 'ur' ? 'جے سون فارمیٹر اور جانچ کار' : 'JSON Formatter & Validator');
+  const toolTitle = loc(tool.title, lang) || (tr(lang, "JSON Formatter & Validator", "جے سون فارمیٹر اور جانچ کار"));
   const toolSummary = loc(tool.summary, lang) || 'Inspect, format, and validate structured JSON text locally in your browser with zero server uploads.';
 
   const result = useMemo(() => {
@@ -140,7 +140,7 @@ export const JsonFormatterWorkspace: React.FC<JsonFormatterWorkspaceProps> = ({
         <div className="lg:col-span-6 tv-stage p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between gap-2">
             <label htmlFor="json-input" className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
-              {lang === 'ur' ? 'جے سون ان پٹ' : 'Raw JSON Input'}
+              {tr(lang, "Raw JSON Input", "جے سون ان پٹ")}
             </label>
             {input.length > 0 && (
               <button
@@ -161,14 +161,14 @@ export const JsonFormatterWorkspace: React.FC<JsonFormatterWorkspaceProps> = ({
             dir="ltr"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder={lang === 'ur' ? 'یہاں جے سون پیسٹ کریں...' : 'Paste raw or minified JSON here...'}
+            placeholder={tr(lang, "Paste raw or minified JSON here...", "یہاں جے سون پیسٹ کریں...")}
             className="tv-control w-full p-4 border text-sm font-mono leading-relaxed bg-transparent resize-y min-h-[240px]"
             style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline-strong)', color: 'var(--tv-ink)' }}
           />
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-medium" style={{ color: 'var(--tv-ink-muted)' }}>{lang === 'ur' ? 'انڈینٹ:' : 'Indent:'}</span>
+              <span className="text-xs font-medium" style={{ color: 'var(--tv-ink-muted)' }}>{tr(lang, "Indent:", "انڈینٹ:")}</span>
               {[2, 4].map((sp) => (
                 <button
                   key={sp}
@@ -177,7 +177,7 @@ export const JsonFormatterWorkspace: React.FC<JsonFormatterWorkspaceProps> = ({
                   className={`tv-control px-3 py-1 text-xs font-semibold border rounded ${indent === sp ? 'border-[var(--tv-gold)]' : ''}`}
                   style={{ backgroundColor: indent === sp ? 'var(--tv-surface-lift)' : 'var(--tv-ground)', borderColor: indent === sp ? 'var(--tv-gold)' : 'var(--tv-hairline)' }}
                 >
-                  {sp} {lang === 'ur' ? 'اسپیس' : 'spaces'}
+                  {sp} {tr(lang, "spaces", "اسپیس")}
                 </button>
               ))}
             </div>
@@ -189,7 +189,7 @@ export const JsonFormatterWorkspace: React.FC<JsonFormatterWorkspaceProps> = ({
               className="tv-control px-3 py-1.5 border text-xs font-medium disabled:opacity-50"
               style={{ backgroundColor: 'var(--tv-surface-lift)', borderColor: 'var(--tv-hairline)' }}
             >
-              {lang === 'ur' ? 'منیفائی کریں' : 'Minify'}
+              {tr(lang, "Minify", "منیفائی کریں")}
             </button>
           </div>
         </div>
@@ -197,15 +197,15 @@ export const JsonFormatterWorkspace: React.FC<JsonFormatterWorkspaceProps> = ({
         <div className="lg:col-span-6 tv-stage p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{lang === 'ur' ? 'فارمیٹڈ آؤٹ پٹ' : 'Formatted Output'}</h2>
+              <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Formatted Output", "فارمیٹڈ آؤٹ پٹ")}</h2>
               {input.trim() && (
                 result.isValid ? (
                   <span className="inline-flex items-center gap-1 text-xs font-semibold" style={{ color: 'var(--tv-sage-ink)' }}>
-                    <CheckCircle2 className="w-3.5 h-3.5" /> {lang === 'ur' ? 'درست' : 'Valid'}
+                    <CheckCircle2 className="w-3.5 h-3.5" /> {tr(lang, "Valid", "درست")}
                   </span>
                 ) : (
                   <span className="inline-flex items-center gap-1 text-xs font-semibold" style={{ color: 'var(--tv-alarm)' }}>
-                    <XCircle className="w-3.5 h-3.5" /> {lang === 'ur' ? 'غلطی' : 'Syntax Error'}
+                    <XCircle className="w-3.5 h-3.5" /> {tr(lang, "Syntax Error", "غلطی")}
                   </span>
                 )
               )}
@@ -253,7 +253,7 @@ export const JsonFormatterWorkspace: React.FC<JsonFormatterWorkspaceProps> = ({
               dir="ltr"
               readOnly
               value={result.formatted}
-              placeholder={lang === 'ur' ? 'فارمیٹ شدہ جے سون یہاں ظاہر ہوگی...' : 'Formatted JSON result appears here...'}
+              placeholder={tr(lang, "Formatted JSON result appears here...", "فارمیٹ شدہ جے سون یہاں ظاہر ہوگی...")}
               className="tv-control w-full p-4 border text-sm font-mono leading-relaxed bg-transparent resize-y min-h-[240px]"
               style={{ backgroundColor: 'var(--tv-surface-lift)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}
             />

@@ -8,7 +8,7 @@ import {
   Fingerprint,
   RefreshCw,
 } from 'lucide-react';
-import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
+import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang, tr } from '../data/benchData';
 import { TrustGauge } from './TrustGauge';
 
 interface UuidGeneratorWorkspaceProps {
@@ -34,7 +34,7 @@ export const UuidGeneratorWorkspace: React.FC<UuidGeneratorWorkspaceProps> = ({
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
   const [copiedAll, setCopiedAll] = useState(false);
 
-  const toolTitle = loc(tool.title, lang) || (lang === 'ur' ? 'UUID v4 جنریٹر' : 'UUID v4 Generator');
+  const toolTitle = loc(tool.title, lang) || (tr(lang, "UUID v4 Generator", "UUID v4 جنریٹر"));
   const toolSummary = loc(tool.summary, lang) || 'Generate random UUID v4 identifiers locally in your browser with zero server calls.';
 
   function generateUv4(): string {
@@ -148,7 +148,7 @@ export const UuidGeneratorWorkspace: React.FC<UuidGeneratorWorkspaceProps> = ({
         <div className="tv-stage p-6 sm:p-8 space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <label className="text-xs font-semibold" style={{ color: 'var(--tv-ink)' }}>{lang === 'ur' ? 'تعداد (Count):' : 'Batch Count:'}</label>
+              <label className="text-xs font-semibold" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Batch Count:", "تعداد (Count):")}</label>
               <select
                 value={count}
                 onChange={(e) => {
@@ -160,7 +160,7 @@ export const UuidGeneratorWorkspace: React.FC<UuidGeneratorWorkspaceProps> = ({
                 style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}
               >
                 {[1, 5, 10, 25, 50].map((num) => (
-                  <option key={num} value={num}>{num} {lang === 'ur' ? 'UUIDs' : 'UUIDs'}</option>
+                  <option key={num} value={num}>{num} {tr(lang, "UUIDs", "UUIDs")}</option>
                 ))}
               </select>
             </div>
@@ -173,7 +173,7 @@ export const UuidGeneratorWorkspace: React.FC<UuidGeneratorWorkspaceProps> = ({
                 style={{ backgroundColor: 'var(--tv-ink)', color: 'var(--tv-ground)' }}
               >
                 <RefreshCw className="w-3.5 h-3.5" />
-                <span>{lang === 'ur' ? 'نیا جنریٹ کریں' : 'Generate New'}</span>
+                <span>{tr(lang, "Generate New", "نیا جنریٹ کریں")}</span>
               </button>
               <button
                 type="button"
@@ -182,7 +182,7 @@ export const UuidGeneratorWorkspace: React.FC<UuidGeneratorWorkspaceProps> = ({
                 style={{ backgroundColor: 'var(--tv-surface-lift)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}
               >
                 <Copy className="w-3.5 h-3.5" />
-                <span>{copiedAll ? t.copiedSummary : (lang === 'ur' ? 'تمام کاپی کریں' : 'Copy All')}</span>
+                <span>{copiedAll ? t.copiedSummary : (tr(lang, "Copy All", "تمام کاپی کریں"))}</span>
               </button>
               <button
                 type="button"

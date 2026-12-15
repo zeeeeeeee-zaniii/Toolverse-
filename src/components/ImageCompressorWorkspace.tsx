@@ -10,7 +10,7 @@ import {
   Trash2,
   Upload,
 } from 'lucide-react';
-import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
+import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang, tr } from '../data/benchData';
 import { TrustGauge } from './TrustGauge';
 
 interface ImageCompressorWorkspaceProps {
@@ -40,14 +40,14 @@ export const ImageCompressorWorkspace: React.FC<ImageCompressorWorkspaceProps> =
   const [compressedSize, setCompressedSize] = useState<number>(0);
   const [processing, setProcessing] = useState<boolean>(false);
 
-  const toolTitle = loc(tool.title, lang) || (lang === 'ur' ? 'براؤزر امیج کمپریسر' : 'Browser Image Compressor');
+  const toolTitle = loc(tool.title, lang) || (tr(lang, "Browser Image Compressor", "براؤزر امیج کمپریسر"));
   const toolSummary = loc(tool.summary, lang) || 'Compress images locally in your browser with zero uploads.';
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     if (!file.type.startsWith('image/')) {
-      alert(lang === 'ur' ? 'براہِ کرم تصویر کی درست فائل منتخب کریں (.jpg, .png, .webp)' : 'Please select a valid image file (.jpg, .png, .webp)');
+      alert(tr(lang, "Please select a valid image file (.jpg, .png, .webp)", "براہِ کرم تصویر کی درست فائل منتخب کریں (.jpg, .png, .webp)"));
       return;
     }
     setImageName(file.name);
@@ -138,15 +138,13 @@ export const ImageCompressorWorkspace: React.FC<ImageCompressorWorkspaceProps> =
       <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-12 pb-16 space-y-6">
         <div className="tv-stage p-6 sm:p-8 space-y-4">
           <p className="tv-smallcaps text-xs" style={{ color: 'var(--tv-gold-ink)' }}>
-            {lang === 'ur' ? 'ادارتی جائزہ' : 'Editorial review'}
+            {tr(lang, "Editorial review", "ادارتی جائزہ")}
           </p>
           <h1 className="tv-display text-3xl sm:text-4xl" style={{ color: 'var(--tv-ink)' }}>
             {toolTitle}
           </h1>
           <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
-            {lang === 'ur'
-              ? 'یہ آلہ اس وقت مرکزی بینچ پر عارضی طور پر بند ہے اور دوبارہ اشاعت سے قبل جانچ کے مرحلے میں ہے۔'
-              : 'This instrument is temporarily paused from the public bench while an editorial update is under review.'}
+            {tr(lang, "This instrument is temporarily paused from the public bench while an editorial update is under review.", "یہ آلہ اس وقت مرکزی بینچ پر عارضی طور پر بند ہے اور دوبارہ اشاعت سے قبل جانچ کے مرحلے میں ہے۔")}
           </p>
           <div className="pt-2">
             <button
@@ -231,7 +229,7 @@ export const ImageCompressorWorkspace: React.FC<ImageCompressorWorkspaceProps> =
               <span aria-hidden="true" style={{ color: 'var(--tv-ink-faint)' }}>·</span>
               <span style={{ color: 'var(--tv-sage-ink)' }}>{t.freeForever}</span>
               <span aria-hidden="true" style={{ color: 'var(--tv-ink-faint)' }}>·</span>
-              <span style={{ color: 'var(--tv-ink-muted)' }}>{lang === 'ur' ? 'بغیر لاگ ان' : 'No login'}</span>
+              <span style={{ color: 'var(--tv-ink-muted)' }}>{tr(lang, "No login", "بغیر لاگ ان")}</span>
             </div>
             <h1 className="tv-display text-3xl sm:text-4xl text-balance" style={{ color: 'var(--tv-ink)' }}>
               {toolTitle}
@@ -249,7 +247,7 @@ export const ImageCompressorWorkspace: React.FC<ImageCompressorWorkspaceProps> =
         <div className="lg:col-span-6 tv-stage p-5 sm:p-6 space-y-5">
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
-              {lang === 'ur' ? 'تصویر منتخب کریں' : 'Select Source Image'}
+              {tr(lang, "Select Source Image", "تصویر منتخب کریں")}
             </h2>
             {imageSrc && (
               <button
@@ -289,10 +287,10 @@ export const ImageCompressorWorkspace: React.FC<ImageCompressorWorkspaceProps> =
                 <Upload className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" />
               </div>
               <p className="text-sm font-medium mb-1" style={{ color: 'var(--tv-ink)' }}>
-                {lang === 'ur' ? 'تصویر یہاں ڈراپ کریں یا براؤز کریں' : 'Drop image here or click to browse'}
+                {tr(lang, "Drop image here or click to browse", "تصویر یہاں ڈراپ کریں یا براؤز کریں")}
               </p>
               <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>
-                {lang === 'ur' ? 'JPG, PNG, WebP (براؤزر سے باہر نہیں جاتی)' : 'PNG, JPG, WebP — 100% private in browser'}
+                {tr(lang, "PNG, JPG, WebP — 100% private in browser", "JPG, PNG, WebP (براؤزر سے باہر نہیں جاتی)")}
               </p>
             </label>
           ) : (
@@ -303,11 +301,11 @@ export const ImageCompressorWorkspace: React.FC<ImageCompressorWorkspaceProps> =
                     {imageName}
                   </span>
                   <span style={{ color: 'var(--tv-ink-muted)' }}>
-                    {lang === 'ur' ? 'اصل حجم: ' : 'Original: '} {formatBytes(originalSize)}
+                    {tr(lang, "Original: ", "اصل حجم: ")} {formatBytes(originalSize)}
                   </span>
                 </div>
                 <label className="tv-control min-h-[44px] px-3.5 inline-flex items-center border text-xs font-medium cursor-pointer rounded-lg shrink-0" style={{ backgroundColor: 'var(--tv-surface)', borderColor: 'var(--tv-hairline)' }}>
-                  <span>{lang === 'ur' ? 'بدلیں' : 'Change'}</span>
+                  <span>{tr(lang, "Change", "بدلیں")}</span>
                   <input type="file" accept="image/png,image/jpeg,image/webp" onChange={handleFileSelect} className="sr-only" />
                 </label>
               </div>
@@ -315,7 +313,7 @@ export const ImageCompressorWorkspace: React.FC<ImageCompressorWorkspaceProps> =
               <div className="space-y-3 pt-2">
                 <div>
                   <div className="flex justify-between text-xs mb-1.5" style={{ color: 'var(--tv-ink)' }}>
-                    <span className="font-medium">{lang === 'ur' ? 'کمپریشن کوالٹی' : 'Compression Quality'}</span>
+                    <span className="font-medium">{tr(lang, "Compression Quality", "کمپریشن کوالٹی")}</span>
                     <span className="tv-mono font-semibold" style={{ color: 'var(--tv-gold-ink)' }}>{quality}%</span>
                   </div>
                   <input
@@ -330,7 +328,7 @@ export const ImageCompressorWorkspace: React.FC<ImageCompressorWorkspaceProps> =
 
                 <div>
                   <label className="block text-xs font-medium mb-1.5" style={{ color: 'var(--tv-ink)' }}>
-                    {lang === 'ur' ? 'آؤٹ پٹ فارمیٹ' : 'Output Format'}
+                    {tr(lang, "Output Format", "آؤٹ پٹ فارمیٹ")}
                   </label>
                   <div className="grid grid-cols-3 gap-2">
                     {[
@@ -364,11 +362,11 @@ export const ImageCompressorWorkspace: React.FC<ImageCompressorWorkspaceProps> =
         <div className="lg:col-span-6 tv-stage p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
-              {lang === 'ur' ? 'کمپریس شدہ نتیجہ' : 'Compressed Result'}
+              {tr(lang, "Compressed Result", "کمپریس شدہ نتیجہ")}
             </h2>
             {compressedSize > 0 && (
               <span className="tv-mono text-xs font-semibold px-2.5 py-1 rounded" style={{ backgroundColor: 'var(--tv-sage)', color: 'var(--tv-sage-contrast)' }}>
-                {savingsPct}% {lang === 'ur' ? 'حجم کم ہوا' : 'smaller'}
+                {savingsPct}% {tr(lang, "smaller", "حجم کم ہوا")}
               </span>
             )}
           </div>
@@ -381,7 +379,7 @@ export const ImageCompressorWorkspace: React.FC<ImageCompressorWorkspaceProps> =
               <div className="flex flex-col items-center gap-2 py-8">
                 <RefreshCw className="w-6 h-6 animate-spin" style={{ color: 'var(--tv-gold-ink)' }} strokeWidth={1.75} />
                 <span className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>
-                  {lang === 'ur' ? 'مقامی طور پر کمپریس ہو رہا ہے...' : 'Compressing locally...'}
+                  {tr(lang, "Compressing locally...", "مقامی طور پر کمپریس ہو رہا ہے...")}
                 </span>
               </div>
             ) : compressedDataUrl ? (
@@ -391,19 +389,19 @@ export const ImageCompressorWorkspace: React.FC<ImageCompressorWorkspaceProps> =
                 </div>
                 <div className="flex flex-wrap items-center justify-center gap-4 text-xs">
                   <div>
-                    <span style={{ color: 'var(--tv-ink-muted)' }}>{lang === 'ur' ? 'نیا حجم: ' : 'New size: '}</span>
+                    <span style={{ color: 'var(--tv-ink-muted)' }}>{tr(lang, "New size: ", "نیا حجم: ")}</span>
                     <span className="tv-mono font-bold" style={{ color: 'var(--tv-ink)' }}>{formatBytes(compressedSize)}</span>
                   </div>
                   <span aria-hidden="true" style={{ color: 'var(--tv-ink-faint)' }}>·</span>
                   <div>
-                    <span style={{ color: 'var(--tv-ink-muted)' }}>{lang === 'ur' ? 'بچت: ' : 'Saved: '}</span>
+                    <span style={{ color: 'var(--tv-ink-muted)' }}>{tr(lang, "Saved: ", "بچت: ")}</span>
                     <span className="tv-mono font-bold" style={{ color: 'var(--tv-sage-ink)' }}>{formatBytes(originalSize - compressedSize)}</span>
                   </div>
                 </div>
               </div>
             ) : (
               <p className="text-xs py-12" style={{ color: 'var(--tv-ink-muted)' }}>
-                {lang === 'ur' ? 'کمپریشن کے لیے تصویر منتخب کریں' : 'Select an image on the left to see compressed preview'}
+                {tr(lang, "Select an image on the left to see compressed preview", "کمپریشن کے لیے تصویر منتخب کریں")}
               </p>
             )}
           </div>
@@ -420,7 +418,7 @@ export const ImageCompressorWorkspace: React.FC<ImageCompressorWorkspaceProps> =
               }}
             >
               <Download className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-              <span>{lang === 'ur' ? 'کمپریس شدہ تصویر ڈاؤن لوڈ کریں' : 'Download Compressed Image'}</span>
+              <span>{tr(lang, "Download Compressed Image", "کمپریس شدہ تصویر ڈاؤن لوڈ کریں")}</span>
             </button>
           </div>
         </div>

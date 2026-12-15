@@ -21,7 +21,7 @@ export const Footer: React.FC<FooterProps> = ({
   onNavigate,
 }) => {
   const t = UI_COPY[lang];
-  const activeLanguages = PLANNED_LANGUAGES.filter((l) => l.status === 'live' || l.status === 'draft');
+  const activeLanguages = PLANNED_LANGUAGES.filter((l) => l.status === 'live');
 
   return (
     <footer
@@ -44,7 +44,7 @@ export const Footer: React.FC<FooterProps> = ({
               className="inline-flex items-center gap-2.5"
             >
               <img
-                src="/logo.webp?v=124"
+                src="/logo.webp?v=125"
                 alt=""
                 width={40}
                 height={40}
@@ -148,9 +148,6 @@ export const Footer: React.FC<FooterProps> = ({
                       aria-hidden="true"
                     />
                     <span dir={item.dir ?? 'ltr'}>{item.endonym}</span>
-                    {item.status === 'draft' && (
-                      <span className="text-[10px] opacity-85">({t.langDraftBadge})</span>
-                    )}
                   </button>
                 );
               })}

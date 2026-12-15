@@ -23,7 +23,7 @@ import {
   Zap,
   Waves,
 } from 'lucide-react';
-import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
+import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang, tr, localeForLang } from '../data/benchData';
 import { runEngineTool } from '../engine/defineTool';
 import type { EngineToolDefinition, ToolResult } from '../engine/types';
 import {
@@ -253,9 +253,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
               toUnitId,
               exchangeRate: effectiveCurrencyRate,
               rateSourceLabel: hasValidManualRate
-                ? lang === 'ur'
-                  ? 'دستی مقرر کردہ ریٹ'
-                  : 'Manual rate override'
+                ? tr(lang, "Manual rate override", "دستی مقرر کردہ ریٹ")
                 : lang === 'ur'
                   ? currencySnapshot?.sourceLabelUr ?? ''
                   : currencySnapshot?.sourceLabelEn ?? '',
@@ -437,15 +435,13 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
       <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-12 pb-16 space-y-6">
         <div className="tv-stage p-6 sm:p-8 space-y-4">
           <p className="tv-smallcaps text-xs" style={{ color: 'var(--tv-gold-ink)' }}>
-            {lang === 'ur' ? 'ادارتی جائزہ' : 'Editorial review'}
+            {tr(lang, "Editorial review", "ادارتی جائزہ")}
           </p>
           <h1 className="tv-display text-3xl sm:text-4xl" style={{ color: 'var(--tv-heading-ink)' }}>
             {loc(benchTool.title, lang)}
           </h1>
           <p className="text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
-            {lang === 'ur'
-              ? 'یہ آلہ اس وقت عارضی جائزے کے تحت موقوف ہے۔'
-              : 'This converter is temporarily paused for editorial review.'}
+            {tr(lang, "This converter is temporarily paused for editorial review.", "یہ آلہ اس وقت عارضی جائزے کے تحت موقوف ہے۔")}
           </p>
           <button
             type="button"
@@ -510,7 +506,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
           </span>
           <span aria-hidden="true" style={{ color: 'var(--tv-hairline-strong)' }}>·</span>
           <span className="tv-mono text-xs font-semibold" style={{ color: 'var(--tv-sage-ink)' }}>
-            0 B {lang === 'ur' ? 'اپلوڈ' : 'uploaded'}
+            0 B {tr(lang, "uploaded", "اپلوڈ")}
           </span>
         </div>
         <h1 className="tv-display text-3xl sm:text-4xl leading-tight" style={{ color: 'var(--tv-heading-ink)' }}>
@@ -531,7 +527,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
           {/* Quick Date/Time Presets */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--tv-ink-muted)' }}>
-              {lang === 'ur' ? 'فوری اوقات:' : 'Quick presets:'}
+              {tr(lang, "Quick presets:", "فوری اوقات:")}
             </span>
             <div className="flex flex-wrap items-center gap-2">
               <button
@@ -548,11 +544,11 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                   color: 'var(--tv-ink)',
                 }}
               >
-                {lang === 'ur' ? 'موجودہ وقت' : 'Current time'}
+                {tr(lang, "Current time", "موجودہ وقت")}
               </button>
               {[
-                { label: lang === 'ur' ? 'سردی · 15 جنوری 12:00' : 'Winter · 15 Jan 12:00', date: '2026-01-15', time: '12:00' },
-                { label: lang === 'ur' ? 'گرمی · 15 جولائی 12:00' : 'Summer · 15 Jul 12:00', date: '2026-07-15', time: '12:00' },
+                { label: tr(lang, "Winter · 15 Jan 12:00", "سردی · 15 جنوری 12:00"), date: '2026-01-15', time: '12:00' },
+                { label: tr(lang, "Summer · 15 Jul 12:00", "گرمی · 15 جولائی 12:00"), date: '2026-07-15', time: '12:00' },
                 { label: '09:00', date: inputDate, time: '09:00' },
                 { label: '18:00', date: inputDate, time: '18:00' },
               ].map((preset) => {
@@ -584,7 +580,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
             <div className="md:col-span-3 space-y-2">
               <label htmlFor={dateInputId} className="block text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
-                {lang === 'ur' ? 'تاریخ (پہلا شہر)' : 'Date'}
+                {tr(lang, "Date", "تاریخ (پہلا شہر)")}
               </label>
               <input
                 id={dateInputId}
@@ -603,7 +599,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
 
             <div className="md:col-span-2 space-y-2">
               <label htmlFor={timeInputId} className="block text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
-                {lang === 'ur' ? 'وقت' : 'Time'}
+                {tr(lang, "Time", "وقت")}
               </label>
               <input
                 id={timeInputId}
@@ -622,7 +618,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
 
             <div className="md:col-span-3 space-y-2">
               <label htmlFor={fromSelectId} className="block text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
-                {lang === 'ur' ? 'اس شہر سے' : 'From city'}
+                {tr(lang, "From city", "اس شہر سے")}
               </label>
               <select
                 id={fromSelectId}
@@ -647,7 +643,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
               <button
                 type="button"
                 onClick={handleSwap}
-                aria-label={lang === 'ur' ? 'شہر آپس میں بدلیں' : 'Swap cities'}
+                aria-label={tr(lang, "Swap cities", "شہر آپس میں بدلیں")}
                 className="tv-control w-full min-h-[48px] px-3 border inline-flex items-center justify-center gap-2 text-sm font-semibold transition-colors hover:border-[var(--tv-gold)]"
                 style={{
                   backgroundColor: 'var(--tv-surface-lift)',
@@ -656,13 +652,13 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                 }}
               >
                 <ArrowRightLeft className="w-4 h-4 shrink-0" strokeWidth={2} aria-hidden="true" />
-                <span className="md:hidden">{lang === 'ur' ? 'شہر بدلیں' : 'Swap'}</span>
+                <span className="md:hidden">{tr(lang, "Swap", "شہر بدلیں")}</span>
               </button>
             </div>
 
             <div className="md:col-span-3 space-y-2">
               <label htmlFor={toSelectId} className="block text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
-                {lang === 'ur' ? 'اس شہر میں' : 'To city'}
+                {tr(lang, "To city", "اس شہر میں")}
               </label>
               <select
                 id={toSelectId}
@@ -749,7 +745,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                   ) : (
                     <Copy className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                   )}
-                  <span>{copied ? t.copiedSummary : lang === 'ur' ? 'نتیجہ کاپی کریں' : 'Copy result'}</span>
+                  <span>{copied ? t.copiedSummary : tr(lang, "Copy result", "نتیجہ کاپی کریں")}</span>
                 </button>
               </div>
 
@@ -823,9 +819,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
             <div className="tv-recess p-4 border text-sm space-y-1" style={{ borderColor: 'var(--tv-hairline)' }}>
               <div>{loc(toolDef.metadata.summary, lang)}</div>
               <div className="text-xs opacity-80">
-                {lang === 'ur'
-                  ? 'یہ کنورٹر منتخب تاریخ کے مطابق خودکار DST اور معیاری UTC فرق لاگو کرتا ہے۔'
-                  : 'Automatically applies winter standard time and summer daylight saving time (DST) rules for any chosen date.'}
+                {tr(lang, "Automatically applies winter standard time and summer daylight saving time (DST) rules for any chosen date.", "یہ کنورٹر منتخب تاریخ کے مطابق خودکار DST اور معیاری UTC فرق لاگو کرتا ہے۔")}
               </div>
             </div>
           </noscript>
@@ -839,7 +833,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
           {/* Presets */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--tv-ink-muted)' }}>
-              {lang === 'ur' ? 'فوری نمونے:' : 'Quick values:'}
+              {tr(lang, "Quick values:", "فوری نمونے:")}
             </span>
             <div className="flex flex-wrap items-center gap-2">
               {(isTemperatureTool ? TEMP_PRESET_VALUES : PRESET_VALUES).map((preset) => (
@@ -865,7 +859,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
             <div className="md:col-span-4 space-y-2">
               <label htmlFor={valueInputId} className="block text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
-                {lang === 'ur' ? 'مقدار درج کریں' : 'Enter value'}
+                {tr(lang, "Enter value", "مقدار درج کریں")}
               </label>
               <input
                 id={valueInputId}
@@ -887,7 +881,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
 
             <div className="md:col-span-3 space-y-2">
               <label htmlFor={fromSelectId} className="block text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
-                {lang === 'ur' ? 'اس اکائی سے' : 'From'}
+                {tr(lang, "From", "اس اکائی سے")}
               </label>
               <select
                 id={fromSelectId}
@@ -912,7 +906,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
               <button
                 type="button"
                 onClick={handleSwap}
-                aria-label={lang === 'ur' ? 'اکائیاں آپس میں بدلیں' : 'Swap units'}
+                aria-label={tr(lang, "Swap units", "اکائیاں آپس میں بدلیں")}
                 className="tv-control w-full md:w-auto min-h-[48px] px-4 border inline-flex items-center justify-center gap-2 text-sm font-semibold transition-colors hover:border-[var(--tv-gold)]"
                 style={{
                   backgroundColor: 'var(--tv-surface-lift)',
@@ -921,13 +915,13 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                 }}
               >
                 <ArrowRightLeft className="w-4 h-4 shrink-0" strokeWidth={2} aria-hidden="true" />
-                <span className="md:hidden">{lang === 'ur' ? 'اکائیاں بدلیں' : 'Swap'}</span>
+                <span className="md:hidden">{tr(lang, "Swap", "اکائیاں بدلیں")}</span>
               </button>
             </div>
 
             <div className="md:col-span-3 space-y-2">
               <label htmlFor={toSelectId} className="block text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
-                {lang === 'ur' ? 'اس اکائی میں' : 'To'}
+                {tr(lang, "To", "اس اکائی میں")}
               </label>
               <select
                 id={toSelectId}
@@ -981,9 +975,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                     placeholder={
                       Number.isFinite(livePairRate)
                         ? String(Number(livePairRate.toPrecision(8)))
-                        : lang === 'ur'
-                          ? 'مثال: 280'
-                          : 'e.g. 280'
+                        : tr(lang, "e.g. 280", "مثال: 280")
                     }
                     className="tv-control tv-mono w-full sm:w-52 min-h-[42px] px-3.5 border text-sm font-semibold bg-transparent"
                     style={{
@@ -1003,7 +995,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                         color: 'var(--tv-ink)',
                       }}
                     >
-                      {lang === 'ur' ? 'لائیو ریٹ بحال کریں' : 'Use live rate'}
+                      {tr(lang, "Use live rate", "لائیو ریٹ بحال کریں")}
                     </button>
                   )}
                 </div>
@@ -1023,12 +1015,8 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                 <RefreshCw className={`w-3.5 h-3.5 ${currencyLoading ? 'animate-spin' : ''}`} aria-hidden="true" />
                 <span>
                   {currencyLoading
-                    ? lang === 'ur'
-                      ? 'تازہ ہو رہا ہے...'
-                      : 'Refreshing...'
-                    : lang === 'ur'
-                      ? 'ریٹ تازہ کریں'
-                      : 'Refresh rate'}
+                    ? tr(lang, "Refreshing...", "تازہ ہو رہا ہے...")
+                    : tr(lang, "Refresh rate", "ریٹ تازہ کریں")}
                 </span>
               </button>
             </div>
@@ -1046,12 +1034,8 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
             >
               <div className="font-semibold">
                 {currencyLoading
-                  ? lang === 'ur'
-                    ? 'لائیو کرنسی ریٹ لوڈ ہو رہا ہے...'
-                    : 'Loading live market exchange rates...'
-                  : lang === 'ur'
-                    ? 'لائیو کرنسی ریٹ دستیاب نہیں — انٹرنیٹ چیک کریں یا اوپر دستی ریٹ درج کریں۔'
-                    : 'Live exchange rate is currently unavailable — check your connection or enter a manual rate override above.'}
+                  ? tr(lang, "Loading live market exchange rates...", "لائیو کرنسی ریٹ لوڈ ہو رہا ہے...")
+                  : tr(lang, "Live exchange rate is currently unavailable — check your connection or enter a manual rate override above.", "لائیو کرنسی ریٹ دستیاب نہیں — انٹرنیٹ چیک کریں یا اوپر دستی ریٹ درج کریں۔")}
               </div>
             </div>
           ) : executionResult && !executionResult.ok ? (
@@ -1066,9 +1050,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
             >
               {(activeFromUnit?.paceNumerator !== undefined || activeToUnit?.paceNumerator !== undefined) &&
               Number(inputValue) <= 0
-                ? lang === 'ur'
-                  ? 'پیس (time per distance) کی تبدیلی کے لیے 0 سے بڑا مثبت عدد درج کریں۔'
-                  : 'Pace conversions require a positive number greater than 0.'
+                ? tr(lang, "Pace conversions require a positive number greater than 0.", "پیس (time per distance) کی تبدیلی کے لیے 0 سے بڑا مثبت عدد درج کریں۔")
                 : lang === 'ur'
                   ? 'براہِ کرم درست عددی مقدار درج کریں۔'
                   : executionResult.error}
@@ -1100,7 +1082,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1 min-w-0">
                   <p className="tv-smallcaps text-xs m-0" style={{ color: 'var(--tv-gold-ink)' }}>
-                    {lang === 'ur' ? 'تبدیل شدہ رقم' : 'Converted amount'}
+                    {tr(lang, "Converted amount", "تبدیل شدہ رقم")}
                   </p>
                   <div
                     className="tv-mono text-2xl sm:text-4xl font-bold break-all"
@@ -1132,7 +1114,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                   ) : (
                     <Copy className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                   )}
-                  <span>{copied ? t.copiedSummary : lang === 'ur' ? 'نتیجہ کاپی کریں' : 'Copy result'}</span>
+                  <span>{copied ? t.copiedSummary : tr(lang, "Copy result", "نتیجہ کاپی کریں")}</span>
                 </button>
               </div>
 
@@ -1147,7 +1129,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
               >
                 <div className="space-y-0.5">
                   <span className="block font-semibold uppercase tracking-wider text-[11px]" style={{ color: 'var(--tv-ink-faint)' }}>
-                    {lang === 'ur' ? 'استعمال شدہ ریٹ' : 'Rate used'}
+                    {tr(lang, "Rate used", "استعمال شدہ ریٹ")}
                   </span>
                   <span className="tv-mono font-bold block" dir="ltr">
                     {currencyOutput.formulaText}
@@ -1159,7 +1141,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
 
                 <div className="space-y-0.5">
                   <span className="block font-semibold uppercase tracking-wider text-[11px]" style={{ color: 'var(--tv-ink-faint)' }}>
-                    {lang === 'ur' ? 'ذریعہ اور حیثیت' : 'Source & status'}
+                    {tr(lang, "Source & status", "ذریعہ اور حیثیت")}
                   </span>
                   <span className="font-semibold block">{currencyOutput.rateSourceLabel}</span>
                   <span
@@ -1173,22 +1155,16 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                     }}
                   >
                     {currencyOutput.isManualRate
-                      ? lang === 'ur'
-                        ? 'دستی ریٹ'
-                        : 'Manual override'
+                      ? tr(lang, "Manual override", "دستی ریٹ")
                       : currencyOutput.isStale
-                        ? lang === 'ur'
-                          ? 'پرانا / آف لائن محفوظ شدہ'
-                          : 'STALE (cached offline)'
-                        : lang === 'ur'
-                          ? 'لائیو (روزانہ اپڈیٹ)'
-                          : 'Live (daily cache)'}
+                        ? tr(lang, "STALE (cached offline)", "پرانا / آف لائن محفوظ شدہ")
+                        : tr(lang, "Live (daily cache)", "لائیو (روزانہ اپڈیٹ)")}
                   </span>
                 </div>
 
                 <div className="space-y-0.5">
                   <span className="block font-semibold uppercase tracking-wider text-[11px]" style={{ color: 'var(--tv-ink-faint)' }}>
-                    {lang === 'ur' ? 'ریٹ کی تاریخ و وقت' : 'Rate date & time'}
+                    {tr(lang, "Rate date & time", "ریٹ کی تاریخ و وقت")}
                   </span>
                   <span className="tv-mono font-semibold block" dir="ltr">
                     {currencySnapshot?.rateDate || currencyOutput.rateDate || '—'}
@@ -1196,15 +1172,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                   {currencySnapshot?.fetchedAtIso && (
                     <span className="tv-mono text-[11px] block" style={{ color: 'var(--tv-ink-muted)' }} dir="ltr">
                       {new Date(currencySnapshot.fetchedAtIso).toLocaleString(
-                        lang === 'ar'
-                          ? 'ar'
-                          : lang === 'hi'
-                            ? 'hi-IN'
-                            : lang === 'ur'
-                              ? 'ur-PK'
-                              : lang === 'bn'
-                                ? 'bn-BD'
-                                : 'en-US',
+                        localeForLang(lang),
                       )}
                     </span>
                   )}
@@ -1217,9 +1185,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                 style={{ borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink-muted)' }}
               >
                 <span>
-                  {lang === 'ur'
-                    ? 'آپ کی درج کردہ رقم آپ کے آلے پر ہی رہتی ہے (صرف عمومی مارکیٹ ریٹ حاصل کیے جاتے ہیں)۔'
-                    : 'Your entered amount never leaves this device — calculations run locally in browser memory.'}
+                  {tr(lang, "Your entered amount never leaves this device — calculations run locally in browser memory.", "آپ کی درج کردہ رقم آپ کے آلے پر ہی رہتی ہے (صرف عمومی مارکیٹ ریٹ حاصل کیے جاتے ہیں)۔")}
                 </span>
                 <div className="flex items-center gap-3 tv-mono" dir="ltr" style={{ color: 'var(--tv-sage-ink)' }}>
                   <span className="inline-flex items-center gap-1">
@@ -1239,7 +1205,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1 min-w-0">
                   <p className="tv-smallcaps text-xs m-0" style={{ color: 'var(--tv-gold-ink)' }}>
-                    {lang === 'ur' ? 'تبدیل شدہ نتیجہ' : 'Converted result'}
+                    {tr(lang, "Converted result", "تبدیل شدہ نتیجہ")}
                   </p>
                   <div
                     className="tv-mono text-2xl sm:text-4xl font-bold break-all"
@@ -1271,7 +1237,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                   ) : (
                     <Copy className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                   )}
-                  <span>{copied ? t.copiedSummary : lang === 'ur' ? 'نتیجہ کاپی کریں' : 'Copy result'}</span>
+                  <span>{copied ? t.copiedSummary : tr(lang, "Copy result", "نتیجہ کاپی کریں")}</span>
                 </button>
               </div>
 
@@ -1287,11 +1253,9 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                   <Clock className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--tv-gold-ink)' }} aria-hidden="true" />
                   <div>
                     <span className="font-bold">
-                      {lang === 'ur' ? 'مہینہ اور سال کا اوسط کنونشن:' : 'Month & Year Convention Note:'}
+                      {tr(lang, "Month & Year Convention Note:", "مہینہ اور سال کا اوسط کنونشن:")}
                     </span>{' '}
-                    {lang === 'ur'
-                      ? '1 سال = 365.25 دن (جولیئن سال، 31,557,600 سیکنڈ)۔ اوسط مہینہ = سال ÷ 12 = 30.4375 دن (2,629,800 سیکنڈ)۔ یہ اوسط اقدار ہیں، قطعی تقویمی لمبائیاں نہیں۔'
-                      : '1 year = 365.25 days (Julian year, 31,557,600 s); Average month = year ÷ 12 = 30.4375 days (2,629,800 s). Month and Year are averages, not exact calendar lengths.'}
+                    {tr(lang, "1 year = 365.25 days (Julian year, 31,557,600 s); Average month = year ÷ 12 = 30.4375 days (2,629,800 s). Month and Year are averages, not exact calendar lengths.", "1 سال = 365.25 دن (جولیئن سال، 31,557,600 سیکنڈ)۔ اوسط مہینہ = سال ÷ 12 = 30.4375 دن (2,629,800 سیکنڈ)۔ یہ اوسط اقدار ہیں، قطعی تقویمی لمبائیاں نہیں۔")}
                   </div>
                 </div>
               )}
@@ -1308,17 +1272,17 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                   <HardDrive className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--tv-gold-ink)' }} aria-hidden="true" />
                   <div>
                     <span className="font-bold">
-                      {lang === 'ur' ? 'اسٹوریج سسٹم (اعشاری SI بمقابلہ بائنری IEC):' : 'Storage System (Decimal SI vs. Binary IEC):'}
+                      {tr(lang, "Storage System (Decimal SI vs. Binary IEC):", "اسٹوریج سسٹم (اعشاری SI بمقابلہ بائنری IEC):")}
                     </span>{' '}
                     {(() => {
                       const describeSystem = (unitId?: string) => {
                         if (unitId === 'kibibyte' || unitId === 'mebibyte' || unitId === 'gibibyte' || unitId === 'tebibyte') {
-                          return lang === 'ur' ? 'بائنری (IEC، 1024 کی طاقت)' : 'Binary (IEC, powers of 1024)';
+                          return tr(lang, "Binary (IEC, powers of 1024)", "بائنری (IEC، 1024 کی طاقت)");
                         }
                         if (unitId === 'kilobyte' || unitId === 'megabyte' || unitId === 'gigabyte' || unitId === 'terabyte' || unitId === 'petabyte' || unitId === 'exabyte') {
-                          return lang === 'ur' ? 'اعشاری (SI، 1000 کی طاقت)' : 'Decimal (SI, powers of 1000)';
+                          return tr(lang, "Decimal (SI, powers of 1000)", "اعشاری (SI، 1000 کی طاقت)");
                         }
-                        return lang === 'ur' ? 'بنیادی اکائی (اعشاری اور بائنری دونوں میں مشترک)' : 'Base unit (shared by Decimal & Binary)';
+                        return tr(lang, "Base unit (shared by Decimal & Binary)", "بنیادی اکائی (اعشاری اور بائنری دونوں میں مشترک)");
                       };
                       return lang === 'ur'
                         ? `${activeFromUnit?.name.ur} (${unitOutput.fromSymbol}): ${describeSystem(activeFromUnit?.id)} · ${activeToUnit?.name.ur} (${unitOutput.toSymbol}): ${describeSystem(activeToUnit?.id)}۔ نوٹ: 1 کلو بائٹ (KB) = 1,000 بائٹس (اعشاری)، جبکہ 1 کیبی بائٹ (KiB) = 1,024 بائٹس (بائنری)۔`
@@ -1341,11 +1305,9 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                     <Wind className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--tv-gold-ink)' }} aria-hidden="true" />
                     <div>
                       <span className="font-bold">
-                        {lang === 'ur' ? 'ماک کا مقررہ معیار:' : 'Mach Convention Note:'}
+                        {tr(lang, "Mach Convention Note:", "ماک کا مقررہ معیار:")}
                       </span>{' '}
-                      {lang === 'ur'
-                        ? '1 ماک (Mach) = 343 میٹر فی سیکنڈ (سطحِ سمندر اور 20°C پر آواز کی رفتار)۔ درجہ حرارت بدلنے سے ماک کی رفتار بدلتی ہے، اس لیے یہاں یہی مقررہ معیار استعمال کیا گیا ہے۔'
-                        : '1 Mach = 343 m/s (speed of sound at sea level, 20°C). Because the speed of sound varies with air temperature, this tool uses the fixed 343 m/s sea-level convention.'}
+                      {tr(lang, "1 Mach = 343 m/s (speed of sound at sea level, 20°C). Because the speed of sound varies with air temperature, this tool uses the fixed 343 m/s sea-level convention.", "1 ماک (Mach) = 343 میٹر فی سیکنڈ (سطحِ سمندر اور 20°C پر آواز کی رفتار)۔ درجہ حرارت بدلنے سے ماک کی رفتار بدلتی ہے، اس لیے یہاں یہی مقررہ معیار استعمال کیا گیا ہے۔")}
                     </div>
                   </div>
                 )}
@@ -1391,25 +1353,19 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                     <div className="space-y-1">
                       <div>
                         <span className="font-bold">
-                          {lang === 'ur' ? 'ہارس پاور کا معیار:' : 'Horsepower Standard Note:'}
+                          {tr(lang, "Horsepower Standard Note:", "ہارس پاور کا معیار:")}
                         </span>{' '}
                         {(() => {
                           const hasImp = activeFromUnit?.id === 'horsepower' || activeToUnit?.id === 'horsepower';
                           const hasMetric =
                             activeFromUnit?.id === 'metric-horsepower' || activeToUnit?.id === 'metric-horsepower';
                           if (hasImp && hasMetric) {
-                            return lang === 'ur'
-                              ? 'امپیریل/میکینیکل ہارس پاور (1 hp = 745.699872 W) اور میٹرک ہارس پاور (1 PS = 735.49875 W، یعنی 75 kgf·m/s) دو مختلف معیارات ہیں۔'
-                              : 'This tool converts between two different standards: Imperial/mechanical Horsepower (1 hp = 745.699872 W) and Metric Horsepower (1 PS = 735.49875 W, or 75 kgf·m/s).';
+                            return tr(lang, "This tool converts between two different standards: Imperial/mechanical Horsepower (1 hp = 745.699872 W) and Metric Horsepower (1 PS = 735.49875 W, or 75 kgf·m/s).", "امپیریل/میکینیکل ہارس پاور (1 hp = 745.699872 W) اور میٹرک ہارس پاور (1 PS = 735.49875 W، یعنی 75 kgf·m/s) دو مختلف معیارات ہیں۔");
                           }
                           if (hasImp) {
-                            return lang === 'ur'
-                              ? 'یہ آلہ امپیریل/میکینیکل ہارس پاور (1 hp = 745.699872 W) استعمال کرتا ہے — یہ میٹرک ہارس پاور (PS = 735.49875 W) سے مختلف ہے۔'
-                              : 'Uses Imperial/mechanical Horsepower (1 hp = 745.699872 W) — note that Metric Horsepower (PS = 735.49875 W) is a different unit.';
+                            return tr(lang, "Uses Imperial/mechanical Horsepower (1 hp = 745.699872 W) — note that Metric Horsepower (PS = 735.49875 W) is a different unit.", "یہ آلہ امپیریل/میکینیکل ہارس پاور (1 hp = 745.699872 W) استعمال کرتا ہے — یہ میٹرک ہارس پاور (PS = 735.49875 W) سے مختلف ہے۔");
                           }
-                          return lang === 'ur'
-                            ? 'یہ آلہ میٹرک ہارس پاور (1 PS = 735.49875 W، یعنی 75 kgf·m/s) استعمال کرتا ہے — یہ امپیریل ہارس پاور (hp = 745.699872 W) سے مختلف ہے۔'
-                            : 'Uses Metric Horsepower (1 PS = 735.49875 W, or 75 kgf·m/s) — note that Imperial/mechanical Horsepower (hp = 745.699872 W) is a different unit.';
+                          return tr(lang, "Uses Metric Horsepower (1 PS = 735.49875 W, or 75 kgf·m/s) — note that Imperial/mechanical Horsepower (hp = 745.699872 W) is a different unit.", "یہ آلہ میٹرک ہارس پاور (1 PS = 735.49875 W، یعنی 75 kgf·m/s) استعمال کرتا ہے — یہ امپیریل ہارس پاور (hp = 745.699872 W) سے مختلف ہے۔");
                         })()}
                       </div>
                     </div>
@@ -1434,9 +1390,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                       <div className="flex items-center gap-2 font-bold">
                         <Maximize2 className="w-4 h-4 shrink-0" style={{ color: 'var(--tv-gold-ink)' }} aria-hidden="true" />
                         <span>
-                          {lang === 'ur'
-                            ? 'کاغذ کی پیمائش (ملی میٹر اور انچ) اور تعریفی رقبہ:'
-                            : 'Paper Sheet Dimensions (mm & inches) & Definition Area:'}
+                          {tr(lang, "Paper Sheet Dimensions (mm & inches) & Definition Area:", "کاغذ کی پیمائش (ملی میٹر اور انچ) اور تعریفی رقبہ:")}
                         </span>
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1466,9 +1420,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                         </div>
                       </div>
                       <div style={{ color: 'var(--tv-ink-muted)' }}>
-                        {lang === 'ur'
-                          ? 'نوٹ: A-سیریز کا رقبہ 1 مربع میٹر (A0 = 1، ہر قدم نصف) کے قطعی حصوں پر مبنی ہے — گول کیے گئے ملی میٹر سے ضرب نہیں دیا جاتا۔ امریکی سائز قطعی انچ (1 انچ = 25.4 ملی میٹر) استعمال کرتے ہیں۔'
-                          : 'Note: A-series factors use exact ISO fractions of 1 m² (A0 = 1, each step halves); printed whole-mm dimensions are rounded and are not multiplied to calculate area. US sizes use exact inches (1 in = 25.4 mm).'}
+                        {tr(lang, "Note: A-series factors use exact ISO fractions of 1 m² (A0 = 1, each step halves); printed whole-mm dimensions are rounded and are not multiplied to calculate area. US sizes use exact inches (1 in = 25.4 mm).", "نوٹ: A-سیریز کا رقبہ 1 مربع میٹر (A0 = 1، ہر قدم نصف) کے قطعی حصوں پر مبنی ہے — گول کیے گئے ملی میٹر سے ضرب نہیں دیا جاتا۔ امریکی سائز قطعی انچ (1 انچ = 25.4 ملی میٹر) استعمال کرتے ہیں۔")}
                       </div>
                     </div>
                   );
@@ -1498,15 +1450,11 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                     <Zap className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--tv-gold-ink)' }} aria-hidden="true" />
                     <div className="space-y-1">
                       <div className="font-bold">
-                        {lang === 'ur'
-                          ? 'برقی رو (Electric Current) کا معیار اور وضاحت:'
-                          : 'Electric Current Unit Standard & Note:'}
+                        {tr(lang, "Electric Current Unit Standard & Note:", "برقی رو (Electric Current) کا معیار اور وضاحت:")}
                       </div>
                       {(activeFromUnit.id === 'gilbert' || activeToUnit.id === 'gilbert') && (
                         <div style={{ color: 'var(--tv-ink-muted)' }}>
-                          {lang === 'ur'
-                            ? 'گلبرٹ (Gi) دراصل مقناطیسی محرک قوت (Magnetomotive Force) کی اکائی ہے، جسے روایتی کنورٹر قدر 1 Gilbert = 0.795774715 A کے مطابق شامل کیا گیا ہے۔'
-                            : 'Gilbert (Gi) is strictly a magnetomotive-force unit, listed here at the conventional converter equivalence 1 Gilbert = 0.795774715 A.'}
+                          {tr(lang, "Gilbert (Gi) is strictly a magnetomotive-force unit, listed here at the conventional converter equivalence 1 Gilbert = 0.795774715 A.", "گلبرٹ (Gi) دراصل مقناطیسی محرک قوت (Magnetomotive Force) کی اکائی ہے، جسے روایتی کنورٹر قدر 1 Gilbert = 0.795774715 A کے مطابق شامل کیا گیا ہے۔")}
                         </div>
                       )}
                       {(activeFromUnit.id === 'biot' ||
@@ -1514,9 +1462,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                         activeFromUnit.id === 'abampere' ||
                         activeToUnit.id === 'abampere') && (
                         <div style={{ color: 'var(--tv-ink-muted)' }}>
-                          {lang === 'ur'
-                            ? 'بایوٹ (Bi) اور ایب ایمپیئر (abA) برابر ہیں: 1 Biot = 1 Abampere = 10 A۔'
-                            : 'Biot (Bi) and Abampere (abA) represent the same CGS electromagnetic current magnitude: 1 Biot = 1 Abampere = 10 A.'}
+                          {tr(lang, "Biot (Bi) and Abampere (abA) represent the same CGS electromagnetic current magnitude: 1 Biot = 1 Abampere = 10 A.", "بایوٹ (Bi) اور ایب ایمپیئر (abA) برابر ہیں: 1 Biot = 1 Abampere = 10 A۔")}
                         </div>
                       )}
                       {(activeFromUnit.id === 'statampere' ||
@@ -1524,9 +1470,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                         activeFromUnit.id === 'franklin-per-second' ||
                         activeToUnit.id === 'franklin-per-second') && (
                         <div style={{ color: 'var(--tv-ink-muted)' }}>
-                          {lang === 'ur'
-                            ? 'قطعی نسبت: 1 ایمپیئر = 2,997,924,580 اسٹیٹ ایمپیئر = 2,997,924,580 فرینکلن فی سیکنڈ (1 statA = 1 Fr/s = 3.3356409519815205e-10 A)۔'
-                            : 'Exact CGS electrostatic relation: 1 A = 2,997,924,580 Statampere = 2,997,924,580 Franklin per Second (1 statA = 1 Fr/s = 3.3356409519815205e-10 A).'}
+                          {tr(lang, "Exact CGS electrostatic relation: 1 A = 2,997,924,580 Statampere = 2,997,924,580 Franklin per Second (1 statA = 1 Fr/s = 3.3356409519815205e-10 A).", "قطعی نسبت: 1 ایمپیئر = 2,997,924,580 اسٹیٹ ایمپیئر = 2,997,924,580 فرینکلن فی سیکنڈ (1 statA = 1 Fr/s = 3.3356409519815205e-10 A)۔")}
                         </div>
                       )}
                     </div>
@@ -1553,14 +1497,10 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                     <Activity className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--tv-gold-ink)' }} aria-hidden="true" />
                     <div className="space-y-1">
                       <div className="font-bold">
-                        {lang === 'ur'
-                          ? 'زاویائی تعدد (Angular Frequency) کا معیار اور وضاحت:'
-                          : 'Angular Frequency Unit Note:'}
+                        {tr(lang, "Angular Frequency Unit Note:", "زاویائی تعدد (Angular Frequency) کا معیار اور وضاحت:")}
                       </div>
                       <div style={{ color: 'var(--tv-ink-muted)' }}>
-                        {lang === 'ur'
-                          ? 'RPM، ریڈین فی سیکنڈ (rad/s) اور ڈگری فی سیکنڈ (°/s) گردشی / زاویائی تعدد (Angular Frequency) کی اکائیاں ہیں:'
-                          : 'RPM, Radians per Second (rad/s), and Degrees per Second (°/s) are angular-frequency units linked directly to cycles per second (Hz):'}
+                        {tr(lang, "RPM, Radians per Second (rad/s), and Degrees per Second (°/s) are angular-frequency units linked directly to cycles per second (Hz):", "RPM، ریڈین فی سیکنڈ (rad/s) اور ڈگری فی سیکنڈ (°/s) گردشی / زاویائی تعدد (Angular Frequency) کی اکائیاں ہیں:")}
                       </div>
                       {(activeFromUnit.id === 'rpm' || activeToUnit.id === 'rpm') && (
                         <div className="tv-mono" dir="ltr" style={{ color: 'var(--tv-gold-ink)' }}>
@@ -1613,9 +1553,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                       <div className="space-y-1.5 w-full">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <span className="font-bold">
-                            {lang === 'ur'
-                              ? 'درجہ حرارت فارمولا اور پیمانے کا نوٹ:'
-                              : 'Temperature Formula Mode & Scale Note:'}
+                            {tr(lang, "Temperature Formula Mode & Scale Note:", "درجہ حرارت فارمولا اور پیمانے کا نوٹ:")}
                           </span>
                           {fromTemp.id !== 'celsius' && toTemp.id !== 'celsius' && Number.isFinite(celsiusVal) && (
                             <span className="tv-mono" dir="ltr" style={{ color: 'var(--tv-sage-ink)' }}>
@@ -1628,16 +1566,12 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                         </div>
                         {hasAbsZeroScale && (
                           <div style={{ color: isBelowAbsZero ? 'var(--tv-alarm)' : 'var(--tv-ink-muted)' }}>
-                            {lang === 'ur'
-                              ? 'مطلق صفر (Absolute zero): −273.15°C = 0 K = 0°R (فزکس میں اس سے کم درجہ حرارت ممکن نہیں)۔'
-                              : 'Absolute zero is −273.15°C = 0 K = 0°R (lowest theoretical thermodynamic temperature).'}
+                            {tr(lang, "Absolute zero is −273.15°C = 0 K = 0°R (lowest theoretical thermodynamic temperature).", "مطلق صفر (Absolute zero): −273.15°C = 0 K = 0°R (فزکس میں اس سے کم درجہ حرارت ممکن نہیں)۔")}
                           </div>
                         )}
                         {hasDelisleScale && (
                           <div style={{ color: 'var(--tv-ink-muted)' }}>
-                            {lang === 'ur'
-                              ? 'ڈیلائل (Delisle) الٹا پیمانہ ہے: زیادہ گرمی پر عدد کم ہوتا ہے (100°C = 0°De، 0°C = 150°De)۔'
-                              : 'Delisle is a reversed scale — hotter temperatures produce a smaller number (100°C = 0°De, 0°C = 150°De).'}
+                            {tr(lang, "Delisle is a reversed scale — hotter temperatures produce a smaller number (100°C = 0°De, 0°C = 150°De).", "ڈیلائل (Delisle) الٹا پیمانہ ہے: زیادہ گرمی پر عدد کم ہوتا ہے (100°C = 0°De، 0°C = 150°De)۔")}
                           </div>
                         )}
                       </div>
@@ -1660,14 +1594,10 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                     <Gauge className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--tv-gold-ink)' }} aria-hidden="true" />
                     <div className="space-y-1">
                       <div className="font-bold">
-                        {lang === 'ur'
-                          ? 'ٹن فورس کا معیار (Metric Tonne-Force):'
-                          : 'Ton Force Convention Note:'}
+                        {tr(lang, "Ton Force Convention Note:", "ٹن فورس کا معیار (Metric Tonne-Force):")}
                       </div>
                       <div style={{ color: 'var(--tv-ink-muted)' }}>
-                        {lang === 'ur'
-                          ? 'اس صفحے پر Ton Force سے مراد metric tonne-force (1,000 kgf) = 9,806.65 N ہے (امریکی شارٹ ٹن فورس 8,896.44 N یا برطانوی لانگ ٹن فورس 9,964.02 N نہیں)۔'
-                          : 'Ton Force on this converter uses metric tonne-force (1,000 kgf) = 9,806.65 N exactly (not US short ton-force 8,896.44 N or UK long ton-force 9,964.02 N).'}
+                        {tr(lang, "Ton Force on this converter uses metric tonne-force (1,000 kgf) = 9,806.65 N exactly (not US short ton-force 8,896.44 N or UK long ton-force 9,964.02 N).", "اس صفحے پر Ton Force سے مراد metric tonne-force (1,000 kgf) = 9,806.65 N ہے (امریکی شارٹ ٹن فورس 8,896.44 N یا برطانوی لانگ ٹن فورس 9,964.02 N نہیں)۔")}
                       </div>
                     </div>
                   </div>
@@ -1691,22 +1621,16 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                     <Gauge className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--tv-gold-ink)' }} aria-hidden="true" />
                     <div className="space-y-1">
                       <div className="font-bold">
-                        {lang === 'ur'
-                          ? 'کثافت کے پیمانے کا معیار (Density Unit Note):'
-                          : 'Density Scale & Gallon Note:'}
+                        {tr(lang, "Density Scale & Gallon Note:", "کثافت کے پیمانے کا معیار (Density Unit Note):")}
                       </div>
                       {(activeFromUnit.id === 'lb-per-gallon' || activeToUnit.id === 'lb-per-gallon') && (
                         <div style={{ color: 'var(--tv-ink-muted)' }}>
-                          {lang === 'ur'
-                            ? 'lb per Gallon سے مراد US gallon (3.785411784 L) ہے: 1 lb/gal (US) = 119.82642731689663 kg/m³ (امپیریل گیلن نہیں)۔'
-                            : 'lb per Gallon uses the US gallon (3.785411784 L): 1 lb/gal = 119.82642731689663 kg/m³ (not the imperial gallon 99.776 kg/m³).'}
+                          {tr(lang, "lb per Gallon uses the US gallon (3.785411784 L): 1 lb/gal = 119.82642731689663 kg/m³ (not the imperial gallon 99.776 kg/m³).", "lb per Gallon سے مراد US gallon (3.785411784 L) ہے: 1 lb/gal (US) = 119.82642731689663 kg/m³ (امپیریل گیلن نہیں)۔")}
                         </div>
                       )}
                       {(activeFromUnit.id === 'slug-per-cubic-foot' || activeToUnit.id === 'slug-per-cubic-foot') && (
                         <div style={{ color: 'var(--tv-ink-muted)' }}>
-                          {lang === 'ur'
-                            ? 'slug per Cubic Foot کثافت کی امپیریل (imperial) اکائی ہے: 1 slug = 14.5939029372 kg، 1 slug/ft³ = 515.3788183929714 kg/m³۔'
-                            : 'slug per Cubic Foot is the imperial mass-density unit (1 slug = 14.5939029372 kg; 1 slug/ft³ = 515.3788183929714 kg/m³).'}
+                          {tr(lang, "slug per Cubic Foot is the imperial mass-density unit (1 slug = 14.5939029372 kg; 1 slug/ft³ = 515.3788183929714 kg/m³).", "slug per Cubic Foot کثافت کی امپیریل (imperial) اکائی ہے: 1 slug = 14.5939029372 kg، 1 slug/ft³ = 515.3788183929714 kg/m³۔")}
                         </div>
                       )}
                     </div>
@@ -1731,22 +1655,16 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                     <Waves className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--tv-gold-ink)' }} aria-hidden="true" />
                     <div className="space-y-1">
                       <div className="font-bold">
-                        {lang === 'ur'
-                          ? 'فلو ریٹ کا معیار اور تیل کا بیرل (Flow Rate & Oil Barrel Note):'
-                          : 'Flow Rate & Oil Barrel Scale Note:'}
+                        {tr(lang, "Flow Rate & Oil Barrel Scale Note:", "فلو ریٹ کا معیار اور تیل کا بیرل (Flow Rate & Oil Barrel Note):")}
                       </div>
                       {(activeFromUnit.id === 'barrels-per-day' || activeToUnit.id === 'barrels-per-day') && (
                         <div style={{ color: 'var(--tv-ink-muted)' }}>
-                          {lang === 'ur'
-                            ? 'بیرل فی دن (bbl/day) تیل کے معیار کے مطابق 42 امریکی گیلن = 158.987294928 لیٹر پر سختی سے طے ہے۔'
-                            : 'Barrels per Day is pinned strictly to the oil barrel = 42 US gallons = 158.987294928 L exactly.'}
+                          {tr(lang, "Barrels per Day is pinned strictly to the oil barrel = 42 US gallons = 158.987294928 L exactly.", "بیرل فی دن (bbl/day) تیل کے معیار کے مطابق 42 امریکی گیلن = 158.987294928 لیٹر پر سختی سے طے ہے۔")}
                         </div>
                       )}
                       {(activeFromUnit.id === 'gallons-per-minute' || activeToUnit.id === 'gallons-per-minute') && (
                         <div style={{ color: 'var(--tv-ink-muted)' }}>
-                          {lang === 'ur'
-                            ? 'گیلن فی منٹ میں US gallon (3.785411784 L) استعمال ہوتا ہے (برطانوی امپیریل گیلن نہیں)۔'
-                            : 'Gallons per Minute uses the US gallon (3.785411784 L), not the imperial gallon.'}
+                          {tr(lang, "Gallons per Minute uses the US gallon (3.785411784 L), not the imperial gallon.", "گیلن فی منٹ میں US gallon (3.785411784 L) استعمال ہوتا ہے (برطانوی امپیریل گیلن نہیں)۔")}
                         </div>
                       )}
                     </div>
@@ -1767,19 +1685,13 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                     <Monitor className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--tv-gold-ink)' }} aria-hidden="true" />
                     <div className="space-y-1">
                       <div className="font-bold">
-                        {lang === 'ur'
-                          ? 'طے شدہ مفروضات اور اضافی اکائیوں کا نوٹ (Screen Size Assumptions):'
-                          : 'Stated Assumptions & Relative Unit Note:'}
+                        {tr(lang, "Stated Assumptions & Relative Unit Note:", "طے شدہ مفروضات اور اضافی اکائیوں کا نوٹ (Screen Size Assumptions):")}
                       </div>
                       <div style={{ color: 'var(--tv-ink-muted)' }}>
-                        {lang === 'ur'
-                          ? 'یہ تبدیلی 96 DPI اور 16px root font size کے طے شدہ معیار پر مبنی ہے (1 in = 2.54 cm = 96 px = 72 pt = 6 picas = 6 em = 6 rem)۔'
-                          : 'Calculated using stated assumptions: 96 DPI and 16px root font size (1 in = 2.54 cm = 96 px = 72 pt = 6 picas = 6 em = 6 rem).'}
+                        {tr(lang, "Calculated using stated assumptions: 96 DPI and 16px root font size (1 in = 2.54 cm = 96 px = 72 pt = 6 picas = 6 em = 6 rem).", "یہ تبدیلی 96 DPI اور 16px root font size کے طے شدہ معیار پر مبنی ہے (1 in = 2.54 cm = 96 px = 72 pt = 6 picas = 6 em = 6 rem)۔")}
                       </div>
                       <div style={{ color: 'var(--tv-ink-muted)' }}>
-                        {lang === 'ur'
-                          ? 'اہم نوٹ: px، em اور rem اضافی (relative) CSS/ٹائپوگرافک اکائیاں ہیں، اصل جسمانی اسکرین سائز نہیں (اصل جسمانی پیمائش ڈسپلے DPI اور فونٹ سائز پر منحصر ہوتی ہے)۔'
-                          : 'Important: px, em, and rem are relative CSS/typographic units, not physical screen size — actual physical rendering depends on display pixel density and inherited font size.'}
+                        {tr(lang, "Important: px, em, and rem are relative CSS/typographic units, not physical screen size — actual physical rendering depends on display pixel density and inherited font size.", "اہم نوٹ: px، em اور rem اضافی (relative) CSS/ٹائپوگرافک اکائیاں ہیں، اصل جسمانی اسکرین سائز نہیں (اصل جسمانی پیمائش ڈسپلے DPI اور فونٹ سائز پر منحصر ہوتی ہے)۔")}
                       </div>
                     </div>
                   </div>
@@ -1812,9 +1724,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
               <div>{loc(toolDef.metadata.summary, lang)}</div>
               {unitTable?.id === 'data-storage' && (
                 <div className="text-xs opacity-80">
-                  {lang === 'ur'
-                    ? 'اعشاری SI اکائیاں (KB, MB, GB, TB, PB, EB) 1000 کی طاقت استعمال کرتی ہیں اور بائنری IEC اکائیاں (KiB, MiB, GiB, TiB) 1024 کی طاقت۔'
-                    : 'Decimal SI units (KB, MB, GB, TB, PB, EB) use powers of 1000; Binary IEC units (KiB, MiB, GiB, TiB) use powers of 1024.'}
+                  {tr(lang, "Decimal SI units (KB, MB, GB, TB, PB, EB) use powers of 1000; Binary IEC units (KiB, MiB, GiB, TiB) use powers of 1024.", "اعشاری SI اکائیاں (KB, MB, GB, TB, PB, EB) 1000 کی طاقت استعمال کرتی ہیں اور بائنری IEC اکائیاں (KiB, MiB, GiB, TiB) 1024 کی طاقت۔")}
                 </div>
               )}
               {unitTable?.id === 'speed' &&
@@ -1840,9 +1750,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                 )}
               {isCurrencyTool && (
                 <div className="text-xs opacity-80">
-                  {lang === 'ur'
-                    ? 'کرنسی ریٹ روزانہ محفوظ کیے جاتے ہیں؛ آف لائن ہونے پر پرانا ریٹ واضح انتباہ کے ساتھ دکھایا جاتا ہے۔'
-                    : 'Live currency exchange rates update daily in your browser, with offline cached fallback and manual rate override.'}
+                  {tr(lang, "Live currency exchange rates update daily in your browser, with offline cached fallback and manual rate override.", "کرنسی ریٹ روزانہ محفوظ کیے جاتے ہیں؛ آف لائن ہونے پر پرانا ریٹ واضح انتباہ کے ساتھ دکھایا جاتا ہے۔")}
                 </div>
               )}
               {unitTable?.id === 'unit-conversion-paper-size' && activeFromUnit && activeToUnit && (
@@ -1852,9 +1760,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
               )}
               {unitTable?.id === 'electric-current' && activeFromUnit && activeToUnit && (
                 <div className="text-xs opacity-80">
-                  {lang === 'ur'
-                    ? '1 ایمپیئر = 2,997,924,580 اسٹیٹ ایمپیئر (1 Bi = 1 abA = 10 A)؛ گلبرٹ مقناطیسی محرک قوت کی اکائی ہے جو روایتی قدر 0.795774715 A پر شامل ہے۔'
-                    : '1 A = 2,997,924,580 Statampere = 2,997,924,580 Fr/s; 1 Biot = 1 Abampere = 10 A; Gilbert is a magnetomotive-force unit included at 0.795774715 A.'}
+                  {tr(lang, "1 A = 2,997,924,580 Statampere = 2,997,924,580 Fr/s; 1 Biot = 1 Abampere = 10 A; Gilbert is a magnetomotive-force unit included at 0.795774715 A.", "1 ایمپیئر = 2,997,924,580 اسٹیٹ ایمپیئر (1 Bi = 1 abA = 10 A)؛ گلبرٹ مقناطیسی محرک قوت کی اکائی ہے جو روایتی قدر 0.795774715 A پر شامل ہے۔")}
                 </div>
               )}
               {unitTable?.id === 'unit-conversion-frequency' &&
@@ -1867,16 +1773,12 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                   activeFromUnit.id === 'degrees-per-second' ||
                   activeToUnit.id === 'degrees-per-second') && (
                   <div className="text-xs opacity-80">
-                    {lang === 'ur'
-                      ? 'RPM (60 RPM = 1 Hz)، ریڈین فی سیکنڈ (1 Hz = 6.283185307179586 rad/s) اور ڈگری فی سیکنڈ (360 °/s = 1 Hz) زاویائی تعدد کی اکائیاں ہیں۔'
-                      : 'Angular-frequency units: 60 RPM = 1 Hz; 1 Hz = 6.283185307179586 rad/s (1/(2π) Hz); 360 Degrees per Second = 1 Hz.'}
+                    {tr(lang, "Angular-frequency units: 60 RPM = 1 Hz; 1 Hz = 6.283185307179586 rad/s (1/(2π) Hz); 360 Degrees per Second = 1 Hz.", "RPM (60 RPM = 1 Hz)، ریڈین فی سیکنڈ (1 Hz = 6.283185307179586 rad/s) اور ڈگری فی سیکنڈ (360 °/s = 1 Hz) زاویائی تعدد کی اکائیاں ہیں۔")}
                   </div>
                 )}
               {isTemperatureTool && activeFromUnit && activeToUnit && (
                 <div className="text-xs opacity-80">
-                  {lang === 'ur'
-                    ? 'تمام تبدیلیاں سیلسیئس (°C) فارمولوں سے گزرتی ہیں؛ مطلق صفر −273.15°C = 0 K = 0°R اور ڈیلائل الٹا پیمانہ ہے (100°C = 0°De، 0°C = 150°De)۔'
-                    : 'Formula mode routed via Celsius; absolute zero is −273.15°C = 0 K = 0°R, and Delisle is reversed (100°C = 0°De, 0°C = 150°De).'}
+                  {tr(lang, "Formula mode routed via Celsius; absolute zero is −273.15°C = 0 K = 0°R, and Delisle is reversed (100°C = 0°De, 0°C = 150°De).", "تمام تبدیلیاں سیلسیئس (°C) فارمولوں سے گزرتی ہیں؛ مطلق صفر −273.15°C = 0 K = 0°R اور ڈیلائل الٹا پیمانہ ہے (100°C = 0°De، 0°C = 150°De)۔")}
                 </div>
               )}
               {unitTable?.id === 'unit-conversion-force' &&
@@ -1884,9 +1786,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                 activeToUnit &&
                 (activeFromUnit.id === 'ton-force' || activeToUnit.id === 'ton-force') && (
                   <div className="text-xs opacity-80">
-                    {lang === 'ur'
-                      ? 'ٹن فورس = metric tonne-force (1,000 kgf) = 9,806.65 N (امریکی شارٹ یا برطانوی لانگ ٹن فورس نہیں)۔'
-                      : 'Ton Force = metric tonne-force (1,000 kgf) = 9,806.65 N exactly.'}
+                    {tr(lang, "Ton Force = metric tonne-force (1,000 kgf) = 9,806.65 N exactly.", "ٹن فورس = metric tonne-force (1,000 kgf) = 9,806.65 N (امریکی شارٹ یا برطانوی لانگ ٹن فورس نہیں)۔")}
                   </div>
                 )}
               {unitTable?.id === 'unit-conversion-density' &&
@@ -1897,16 +1797,12 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                   activeFromUnit.id === 'slug-per-cubic-foot' ||
                   activeToUnit.id === 'slug-per-cubic-foot') && (
                   <div className="text-xs opacity-80">
-                    {lang === 'ur'
-                      ? 'lb per Gallon میں US gallon (3.785411784 L) استعمال ہوتا ہے اور slug/ft³ امپیریل (imperial) کثافت کی اکائی ہے۔'
-                      : 'lb per Gallon uses the US gallon (3.785411784 L); slug per Cubic Foot is the imperial mass-density unit.'}
+                    {tr(lang, "lb per Gallon uses the US gallon (3.785411784 L); slug per Cubic Foot is the imperial mass-density unit.", "lb per Gallon میں US gallon (3.785411784 L) استعمال ہوتا ہے اور slug/ft³ امپیریل (imperial) کثافت کی اکائی ہے۔")}
                   </div>
                 )}
               {unitTable?.id === 'unit-conversion-screen-size' && (
                 <div className="text-xs opacity-80">
-                  {lang === 'ur'
-                    ? 'طے شدہ مفروضات: 96 DPI اور 16px root font size (1 in = 2.54 cm = 96 px = 72 pt = 6 picas = 6 em = 6 rem)۔ px، em اور rem اضافی (relative) CSS اکائیاں ہیں، جسمانی اسکرین سائز نہیں۔'
-                    : 'Stated assumptions: 96 DPI and 16px root font size (1 in = 2.54 cm = 96 px = 72 pt = 6 picas = 6 em = 6 rem). Note: px, em, and rem are relative CSS/typographic units, not physical screen size.'}
+                  {tr(lang, "Stated assumptions: 96 DPI and 16px root font size (1 in = 2.54 cm = 96 px = 72 pt = 6 picas = 6 em = 6 rem). Note: px, em, and rem are relative CSS/typographic units, not physical screen size.", "طے شدہ مفروضات: 96 DPI اور 16px root font size (1 in = 2.54 cm = 96 px = 72 pt = 6 picas = 6 em = 6 rem)۔ px، em اور rem اضافی (relative) CSS اکائیاں ہیں، جسمانی اسکرین سائز نہیں۔")}
                 </div>
               )}
             </div>
@@ -1921,7 +1817,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
           {/* Colour Sample Presets */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--tv-ink-muted)' }}>
-              {lang === 'ur' ? 'فوری نمونے:' : 'Sample colours:'}
+              {tr(lang, "Sample colours:", "فوری نمونے:")}
             </span>
             <div className="flex flex-wrap items-center gap-2">
               {activeFromColor.presets.map((preset) => (
@@ -1947,7 +1843,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
             <div className="md:col-span-4 space-y-2">
               <label htmlFor={valueInputId} className="block text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
-                {lang === 'ur' ? 'رنگ درج کریں' : 'Enter colour value'}
+                {tr(lang, "Enter colour value", "رنگ درج کریں")}
               </label>
               <input
                 id={valueInputId}
@@ -1967,7 +1863,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
 
             <div className="md:col-span-3 space-y-2">
               <label htmlFor={fromSelectId} className="block text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
-                {lang === 'ur' ? 'اس فارمیٹ سے' : 'From'}
+                {tr(lang, "From", "اس فارمیٹ سے")}
               </label>
               <select
                 id={fromSelectId}
@@ -1992,7 +1888,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
               <button
                 type="button"
                 onClick={handleSwap}
-                aria-label={lang === 'ur' ? 'فارمیٹ آپس میں بدلیں' : 'Swap colour formats'}
+                aria-label={tr(lang, "Swap colour formats", "فارمیٹ آپس میں بدلیں")}
                 className="tv-control w-full md:w-auto min-h-[48px] px-4 border inline-flex items-center justify-center gap-2 text-sm font-semibold transition-colors hover:border-[var(--tv-gold)]"
                 style={{
                   backgroundColor: 'var(--tv-surface-lift)',
@@ -2001,13 +1897,13 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                 }}
               >
                 <ArrowRightLeft className="w-4 h-4 shrink-0" strokeWidth={2} aria-hidden="true" />
-                <span className="md:hidden">{lang === 'ur' ? 'بدلیں' : 'Swap'}</span>
+                <span className="md:hidden">{tr(lang, "Swap", "بدلیں")}</span>
               </button>
             </div>
 
             <div className="md:col-span-3 space-y-2">
               <label htmlFor={toSelectId} className="block text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
-                {lang === 'ur' ? 'اس فارمیٹ میں' : 'To'}
+                {tr(lang, "To", "اس فارمیٹ میں")}
               </label>
               <select
                 id={toSelectId}
@@ -2062,12 +1958,10 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                   <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" strokeWidth={2} aria-hidden="true" />
                   <div>
                     <strong className="font-bold">
-                      {lang === 'ur' ? 'تخمینہ — قریب ترین رنگ' : 'Approximate — closest match'}
+                      {tr(lang, "Approximate — closest match", "تخمینہ — قریب ترین رنگ")}
                     </strong>
                     <span className="ms-1.5" style={{ color: 'var(--tv-ink-muted)' }}>
-                      {lang === 'ur'
-                        ? 'NCS، Pantone اور RAL رنگوں کا کوئی حتمی ریاضیاتی فارمولا نہیں ہوتا؛ یہ قریب ترین دستیاب سواچ دکھا رہا ہے۔'
-                        : 'NCS, Pantone, and RAL are proprietary swatch systems with no exact conversion formula — shown here as the closest CIELAB match.'}
+                      {tr(lang, "NCS, Pantone, and RAL are proprietary swatch systems with no exact conversion formula — shown here as the closest CIELAB match.", "NCS، Pantone اور RAL رنگوں کا کوئی حتمی ریاضیاتی فارمولا نہیں ہوتا؛ یہ قریب ترین دستیاب سواچ دکھا رہا ہے۔")}
                     </span>
                   </div>
                 </div>
@@ -2100,11 +1994,9 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
 
                   <div className="space-y-1 min-w-0">
                     <p className="tv-smallcaps text-xs m-0" style={{ color: 'var(--tv-gold-ink)' }}>
-                      {lang === 'ur' ? 'تبدیل شدہ رنگ' : 'Converted colour'}
+                      {tr(lang, "Converted colour", "تبدیل شدہ رنگ")}
                       {colorOutput.isApproximate
-                        ? lang === 'ur'
-                          ? ' · تخمینہ'
-                          : ' · Approximate'
+                        ? tr(lang, " · Approximate", " · تخمینہ")
                         : ''}
                     </p>
                     <div
@@ -2137,7 +2029,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                   ) : (
                     <Copy className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                   )}
-                  <span>{copied ? t.copiedSummary : lang === 'ur' ? 'نتیجہ کاپی کریں' : 'Copy result'}</span>
+                  <span>{copied ? t.copiedSummary : tr(lang, "Copy result", "نتیجہ کاپی کریں")}</span>
                 </button>
               </div>
 
@@ -2211,9 +2103,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                           : toolDef.layout === 'image-file' ? 'Click to choose an image file' : toolDef.layout === 'generic-file' ? 'Click to choose a file' : 'Click to choose a PDF file'}
                     </p>
                     <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>
-                      {lang === 'ur'
-                        ? 'فائل براؤزر میں ہی رہتی ہے — 0 بائٹس اپلوڈ'
-                        : 'Stays in your browser — 0 bytes uploaded'}
+                      {tr(lang, "Stays in your browser — 0 bytes uploaded", "فائل براؤزر میں ہی رہتی ہے — 0 بائٹس اپلوڈ")}
                     </p>
                   </label>
                 ) : field.kind === 'textarea' ? (
@@ -2255,7 +2145,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="space-y-1 min-w-0">
                       <p className="tv-smallcaps text-xs m-0" style={{ color: 'var(--tv-gold-ink)' }}>
-                        {lang === 'ur' ? 'نتیجہ' : 'Result'}
+                        {tr(lang, "Result", "نتیجہ")}
                       </p>
                       <div className="tv-mono text-xl sm:text-3xl font-bold break-words whitespace-pre-wrap" style={{ color: 'var(--tv-ink)' }} dir="ltr">
                         {genericOutput.formattedResult}
@@ -2268,7 +2158,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                       {genericOutput.downloadBase64 && genericOutput.downloadMime?.startsWith('image/') ? (
                         <img
                           src={`data:${genericOutput.downloadMime};base64,${genericOutput.downloadBase64}`}
-                          alt={lang === 'ur' ? 'نتیجہ تصویر' : 'Result image preview'}
+                          alt={tr(lang, "Result image preview", "نتیجہ تصویر")}
                           className="max-w-full max-h-80 rounded-lg border"
                           style={{ borderColor: 'var(--tv-hairline)' }}
                         />
@@ -2294,7 +2184,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                           className="tv-control min-h-[44px] px-5 inline-flex items-center justify-center gap-2 text-sm font-bold transition-opacity hover:opacity-90"
                           style={{ backgroundColor: 'var(--tv-sage)', color: 'var(--tv-sage-contrast)' }}
                         >
-                          <span>{lang === 'ur' ? 'ڈاؤن لوڈ کریں' : 'Download result'}</span>
+                          <span>{tr(lang, "Download result", "ڈاؤن لوڈ کریں")}</span>
                         </button>
                       ) : null}
                     </div>
@@ -2309,7 +2199,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                       ) : (
                         <Copy className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                       )}
-                      <span>{copied ? t.copiedSummary : lang === 'ur' ? 'نتیجہ کاپی کریں' : 'Copy result'}</span>
+                      <span>{copied ? t.copiedSummary : tr(lang, "Copy result", "نتیجہ کاپی کریں")}</span>
                     </button>
                   </div>
                   <div className="pt-3 border-t flex flex-wrap items-center justify-between gap-3 text-xs" style={{ borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink-muted)' }}>
@@ -2344,12 +2234,8 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
               <Sparkles className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} aria-hidden="true" />
               <h2 className="tv-display text-xl sm:text-2xl m-0" style={{ color: 'var(--tv-heading-ink)' }}>
                 {toolDef.categorySlug === 'colour'
-                  ? lang === 'ur'
-                    ? 'متعلقہ رنگ کنورٹرز'
-                    : 'Related colour converters'
-                  : lang === 'ur'
-                    ? 'متعلقہ کنورٹرز'
-                    : 'Related converters'}
+                  ? tr(lang, "Related colour converters", "متعلقہ رنگ کنورٹرز")
+                  : tr(lang, "Related converters", "متعلقہ کنورٹرز")}
               </h2>
             </div>
 
@@ -2414,9 +2300,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
             </h2>
           </div>
           <p className="text-sm m-0 leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
-            {lang === 'ur'
-              ? 'تمام اکائیوں کی تبدیلی خالص ریاضیاتی فارمولے کے تحت براہِ راست آپ کے براؤزر میں ہوتی ہے — صفر بائٹس اپلوڈ کے ساتھ۔'
-              : 'Every conversion computes directly inside your browser from exact mathematical factors — zero server calls and zero bytes uploaded.'}
+            {tr(lang, "Every conversion computes directly inside your browser from exact mathematical factors — zero server calls and zero bytes uploaded.", "تمام اکائیوں کی تبدیلی خالص ریاضیاتی فارمولے کے تحت براہِ راست آپ کے براؤزر میں ہوتی ہے — صفر بائٹس اپلوڈ کے ساتھ۔")}
           </p>
         </div>
         <div className="shrink-0">

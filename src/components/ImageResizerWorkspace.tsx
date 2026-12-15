@@ -9,7 +9,7 @@ import {
   Trash2,
   Upload,
 } from 'lucide-react';
-import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
+import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang, tr } from '../data/benchData';
 import { TrustGauge } from './TrustGauge';
 
 interface ImageResizerWorkspaceProps {
@@ -40,14 +40,14 @@ export const ImageResizerWorkspace: React.FC<ImageResizerWorkspaceProps> = ({
   const [resizedDataUrl, setResizedDataUrl] = useState<string | null>(null);
   const [processing, setProcessing] = useState<boolean>(false);
 
-  const toolTitle = loc(tool.title, lang) || (lang === 'ur' ? 'براؤزر امیج ری سائزر' : 'Browser Image Resizer & Dimension Adjuster');
+  const toolTitle = loc(tool.title, lang) || (tr(lang, "Browser Image Resizer & Dimension Adjuster", "براؤزر امیج ری سائزر"));
   const toolSummary = loc(tool.summary, lang) || 'Resize image dimensions locally in your browser with zero file uploads.';
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     if (!file.type.startsWith('image/')) {
-      alert(lang === 'ur' ? 'براہِ کرم تصویر کی درست فائل منتخب کریں' : 'Please select a valid image file');
+      alert(tr(lang, "Please select a valid image file", "براہِ کرم تصویر کی درست فائل منتخب کریں"));
       return;
     }
     setImageName(file.name);
@@ -190,7 +190,7 @@ export const ImageResizerWorkspace: React.FC<ImageResizerWorkspaceProps> = ({
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
         <div className="lg:col-span-6 tv-stage p-5 sm:p-6 space-y-5">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{lang === 'ur' ? 'تصویر منتخب کریں' : 'Select Image'}</h2>
+            <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Select Image", "تصویر منتخب کریں")}</h2>
             {imageSrc && (
               <button type="button" onClick={handleClear} className="tv-control px-3 py-1.5 border text-xs" style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}>
                 <Trash2 className="w-3.5 h-3.5 inline mr-1" /> {t.clearText}
@@ -204,7 +204,7 @@ export const ImageResizerWorkspace: React.FC<ImageResizerWorkspaceProps> = ({
               <div className="w-12 h-12 rounded-full flex items-center justify-center mb-4" style={{ backgroundColor: 'var(--tv-surface-lift)', color: 'var(--tv-gold-ink)' }}>
                 <Upload className="w-6 h-6" />
               </div>
-              <p className="text-sm font-medium mb-1" style={{ color: 'var(--tv-ink)' }}>{lang === 'ur' ? 'تصویر یہاں ڈراپ کریں' : 'Drop image here to resize'}</p>
+              <p className="text-sm font-medium mb-1" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Drop image here to resize", "تصویر یہاں ڈراپ کریں")}</p>
               <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>100% private browser resize</p>
             </label>
           ) : (
@@ -212,10 +212,10 @@ export const ImageResizerWorkspace: React.FC<ImageResizerWorkspaceProps> = ({
               <div className="tv-recess p-3 rounded-xl flex items-center justify-between gap-3 text-xs">
                 <div className="min-w-0 flex-1">
                   <span className="font-semibold block truncate" style={{ color: 'var(--tv-ink)' }}>{imageName}</span>
-                  <span style={{ color: 'var(--tv-ink-muted)' }}>{lang === 'ur' ? 'اصل ابعاد: ' : 'Original size: '} {origWidth} × {origHeight} px</span>
+                  <span style={{ color: 'var(--tv-ink-muted)' }}>{tr(lang, "Original size: ", "اصل ابعاد: ")} {origWidth} × {origHeight} px</span>
                 </div>
                 <label className="tv-control min-h-[44px] px-3.5 inline-flex items-center border text-xs cursor-pointer rounded-lg shrink-0" style={{ backgroundColor: 'var(--tv-surface)', borderColor: 'var(--tv-hairline)' }}>
-                  <span>{lang === 'ur' ? 'بدلیں' : 'Change'}</span>
+                  <span>{tr(lang, "Change", "بدلیں")}</span>
                   <input type="file" accept="image/*" onChange={handleFileSelect} className="sr-only" />
                 </label>
               </div>
@@ -223,7 +223,7 @@ export const ImageResizerWorkspace: React.FC<ImageResizerWorkspaceProps> = ({
               <div className="space-y-3 pt-2">
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-medium mb-1" style={{ color: 'var(--tv-ink)' }}>{lang === 'ur' ? 'چوڑائی (px)' : 'Width (px)'}</label>
+                    <label className="block text-xs font-medium mb-1" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Width (px)", "چوڑائی (px)")}</label>
                     <input
                       type="number"
                       min={1}
@@ -234,7 +234,7 @@ export const ImageResizerWorkspace: React.FC<ImageResizerWorkspaceProps> = ({
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium mb-1" style={{ color: 'var(--tv-ink)' }}>{lang === 'ur' ? 'اونچائی (px)' : 'Height (px)'}</label>
+                    <label className="block text-xs font-medium mb-1" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Height (px)", "اونچائی (px)")}</label>
                     <input
                       type="number"
                       min={1}
@@ -254,7 +254,7 @@ export const ImageResizerWorkspace: React.FC<ImageResizerWorkspaceProps> = ({
                     className="w-4 h-4 rounded"
                     style={{ accentColor: 'var(--tv-sage)' }}
                   />
-                  <span style={{ color: 'var(--tv-ink)' }}>{lang === 'ur' ? 'تناسب (Aspect Ratio) برقرار رکھیں' : 'Lock aspect ratio'}</span>
+                  <span style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Lock aspect ratio", "تناسب (Aspect Ratio) برقرار رکھیں")}</span>
                 </label>
               </div>
             </div>
@@ -262,7 +262,7 @@ export const ImageResizerWorkspace: React.FC<ImageResizerWorkspaceProps> = ({
         </div>
 
         <div className="lg:col-span-6 tv-stage p-5 sm:p-6 space-y-4">
-          <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{lang === 'ur' ? 'ری سائز شدہ پیش منظر' : 'Resized Preview'}</h2>
+          <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Resized Preview", "ری سائز شدہ پیش منظر")}</h2>
 
           <div className="tv-recess p-4 rounded-xl flex flex-col items-center justify-center min-h-[220px] text-center" style={{ backgroundColor: 'var(--tv-surface-lift)' }}>
             {processing ? (
@@ -275,7 +275,7 @@ export const ImageResizerWorkspace: React.FC<ImageResizerWorkspaceProps> = ({
                 <p className="tv-mono text-xs font-semibold" style={{ color: 'var(--tv-ink)' }}>{targetWidth} × {targetHeight} px</p>
               </div>
             ) : (
-              <p className="text-xs py-12" style={{ color: 'var(--tv-ink-muted)' }}>{lang === 'ur' ? 'ری سائز کے لیے تصویر منتخب کریں' : 'Select an image to view resized dimensions'}</p>
+              <p className="text-xs py-12" style={{ color: 'var(--tv-ink-muted)' }}>{tr(lang, "Select an image to view resized dimensions", "ری سائز کے لیے تصویر منتخب کریں")}</p>
             )}
           </div>
 
@@ -288,7 +288,7 @@ export const ImageResizerWorkspace: React.FC<ImageResizerWorkspaceProps> = ({
               style={{ backgroundColor: 'var(--tv-sage)', color: 'var(--tv-sage-contrast)' }}
             >
               <Download className="w-4 h-4" />
-              <span>{lang === 'ur' ? 'ری سائز تصویر ڈاؤن لوڈ کریں' : 'Download Resized Image'}</span>
+              <span>{tr(lang, "Download Resized Image", "ری سائز تصویر ڈاؤن لوڈ کریں")}</span>
             </button>
           </div>
         </div>

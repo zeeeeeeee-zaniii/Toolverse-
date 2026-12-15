@@ -9,7 +9,7 @@ import {
   FileText,
   Trash2,
 } from 'lucide-react';
-import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
+import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang, tr } from '../data/benchData';
 import { TrustGauge } from './TrustGauge';
 
 interface TextDiffCheckerWorkspaceProps {
@@ -34,7 +34,7 @@ export const TextDiffCheckerWorkspace: React.FC<TextDiffCheckerWorkspaceProps> =
   const [textB, setTextB] = useState('');
   const [copied, setCopied] = useState(false);
 
-  const toolTitle = loc(tool.title, lang) || (lang === 'ur' ? 'متن کا موازنہ اور فرق جانچنے والا' : 'Side-by-Side Text Diff & Comparison');
+  const toolTitle = loc(tool.title, lang) || (tr(lang, "Side-by-Side Text Diff & Comparison", "متن کا موازنہ اور فرق جانچنے والا"));
   const toolSummary = loc(tool.summary, lang);
 
   const diffLines = useMemo(() => {
@@ -114,15 +114,13 @@ export const TextDiffCheckerWorkspace: React.FC<TextDiffCheckerWorkspaceProps> =
       <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-12 pb-16 space-y-6">
         <div className="tv-stage p-6 sm:p-8 space-y-4">
           <p className="tv-smallcaps text-xs" style={{ color: 'var(--tv-gold-ink)' }}>
-            {lang === 'ur' ? 'ادارتی جائزہ' : 'Editorial review'}
+            {tr(lang, "Editorial review", "ادارتی جائزہ")}
           </p>
           <h1 className="tv-display text-3xl sm:text-4xl" style={{ color: 'var(--tv-ink)' }}>
             {toolTitle}
           </h1>
           <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
-            {lang === 'ur'
-              ? 'یہ آلہ اس وقت مرکزی بینچ پر عارضی طور پر بند ہے اور دوبارہ اشاعت سے قبل جانچ کے مرحلے میں ہے۔'
-              : 'This instrument is temporarily paused from the public bench while an editorial update is under review.'}
+            {tr(lang, "This instrument is temporarily paused from the public bench while an editorial update is under review.", "یہ آلہ اس وقت مرکزی بینچ پر عارضی طور پر بند ہے اور دوبارہ اشاعت سے قبل جانچ کے مرحلے میں ہے۔")}
           </p>
           <div className="pt-2">
             <button
@@ -207,7 +205,7 @@ export const TextDiffCheckerWorkspace: React.FC<TextDiffCheckerWorkspaceProps> =
               <span aria-hidden="true" style={{ color: 'var(--tv-ink-faint)' }}>·</span>
               <span style={{ color: 'var(--tv-sage-ink)' }}>{t.freeForever}</span>
               <span aria-hidden="true" style={{ color: 'var(--tv-ink-faint)' }}>·</span>
-              <span style={{ color: 'var(--tv-ink-muted)' }}>{lang === 'ur' ? 'بغیر لاگ ان' : 'No login'}</span>
+              <span style={{ color: 'var(--tv-ink-muted)' }}>{tr(lang, "No login", "بغیر لاگ ان")}</span>
             </div>
             <h1 className="tv-display text-3xl sm:text-4xl text-balance" style={{ color: 'var(--tv-ink)' }}>
               {toolTitle}
@@ -225,7 +223,7 @@ export const TextDiffCheckerWorkspace: React.FC<TextDiffCheckerWorkspaceProps> =
         <div className="tv-stage p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between gap-2">
             <label htmlFor="diff-a" className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
-              {lang === 'ur' ? 'اصل متن (متن A)' : 'Original Text (Text A)'}
+              {tr(lang, "Original Text (Text A)", "اصل متن (متن A)")}
             </label>
             {textA.length > 0 && (
               <button
@@ -249,7 +247,7 @@ export const TextDiffCheckerWorkspace: React.FC<TextDiffCheckerWorkspaceProps> =
             dir="auto"
             value={textA}
             onChange={(e) => setTextA(e.target.value)}
-            placeholder={lang === 'ur' ? 'پہلا متن یہاں درج کریں...' : 'Paste original text version here...'}
+            placeholder={tr(lang, "Paste original text version here...", "پہلا متن یہاں درج کریں...")}
             className="tv-control w-full p-4 border text-base leading-relaxed bg-transparent resize-y min-h-[180px]"
             style={{
               backgroundColor: 'var(--tv-ground)',
@@ -262,7 +260,7 @@ export const TextDiffCheckerWorkspace: React.FC<TextDiffCheckerWorkspaceProps> =
         <div className="tv-stage p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between gap-2">
             <label htmlFor="diff-b" className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
-              {lang === 'ur' ? 'نظرثانی شدہ متن (متن B)' : 'Modified Text (Text B)'}
+              {tr(lang, "Modified Text (Text B)", "نظرثانی شدہ متن (متن B)")}
             </label>
             {textB.length > 0 && (
               <button
@@ -286,7 +284,7 @@ export const TextDiffCheckerWorkspace: React.FC<TextDiffCheckerWorkspaceProps> =
             dir="auto"
             value={textB}
             onChange={(e) => setTextB(e.target.value)}
-            placeholder={lang === 'ur' ? 'دوسرا متن یہاں درج کریں...' : 'Paste modified text version here...'}
+            placeholder={tr(lang, "Paste modified text version here...", "دوسرا متن یہاں درج کریں...")}
             className="tv-control w-full p-4 border text-base leading-relaxed bg-transparent resize-y min-h-[180px]"
             style={{
               backgroundColor: 'var(--tv-ground)',
@@ -302,16 +300,16 @@ export const TextDiffCheckerWorkspace: React.FC<TextDiffCheckerWorkspaceProps> =
         <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b" style={{ borderColor: 'var(--tv-hairline)' }}>
           <div className="flex flex-wrap items-center gap-3 text-xs">
             <span className="tv-mono px-2.5 py-1 rounded border font-semibold" style={{ backgroundColor: 'var(--tv-surface-lift)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}>
-              {stats.added} {lang === 'ur' ? 'اضافہ' : 'added'}
+              {stats.added} {tr(lang, "added", "اضافہ")}
             </span>
             <span className="tv-mono px-2.5 py-1 rounded border font-semibold" style={{ backgroundColor: 'var(--tv-surface-lift)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}>
-              {stats.removed} {lang === 'ur' ? 'خارج' : 'removed'}
+              {stats.removed} {tr(lang, "removed", "خارج")}
             </span>
             <span className="tv-mono px-2.5 py-1 rounded border font-semibold" style={{ backgroundColor: 'var(--tv-surface-lift)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}>
-              {stats.modified} {lang === 'ur' ? 'تبدیل شدہ' : 'modified'}
+              {stats.modified} {tr(lang, "modified", "تبدیل شدہ")}
             </span>
             <span className="tv-mono px-2.5 py-1 rounded border font-semibold" style={{ backgroundColor: 'var(--tv-surface-lift)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}>
-              {stats.same} {lang === 'ur' ? 'یکساں' : 'unchanged'}
+              {stats.same} {tr(lang, "unchanged", "یکساں")}
             </span>
           </div>
 

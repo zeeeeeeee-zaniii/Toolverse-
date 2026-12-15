@@ -10,7 +10,7 @@ import {
   Trash2,
   Upload,
 } from 'lucide-react';
-import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
+import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang, tr } from '../data/benchData';
 import { TrustGauge } from './TrustGauge';
 
 interface PdfToImageWorkspaceProps {
@@ -39,7 +39,7 @@ export const PdfToImageWorkspace: React.FC<PdfToImageWorkspaceProps> = ({
   const [error, setError] = useState<string>('');
   const [isZip, setIsZip] = useState<boolean>(false);
 
-  const toolTitle = loc(tool.title, lang) || (lang === 'ur' ? 'پی ڈی ایف سے تصویر کنورٹر' : 'Browser PDF to Image Converter');
+  const toolTitle = loc(tool.title, lang) || (tr(lang, "Browser PDF to Image Converter", "پی ڈی ایف سے تصویر کنورٹر"));
   const toolSummary = loc(tool.summary, lang) || 'Convert PDF pages into high-resolution PNG or JPG images locally in your browser.';
 
   const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -167,7 +167,7 @@ export const PdfToImageWorkspace: React.FC<PdfToImageWorkspaceProps> = ({
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
         <div className="lg:col-span-6 tv-stage p-5 sm:p-6 space-y-5">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{lang === 'ur' ? 'پی ڈی ایف فائل' : 'Source PDF'}</h2>
+            <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Source PDF", "پی ڈی ایف فائل")}</h2>
             {fileName && (
               <button type="button" onClick={() => { setFileName(''); setImageResultUrl(null); }} className="tv-control px-3 py-1.5 border text-xs" style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}>
                 <Trash2 className="w-3.5 h-3.5 inline mr-1" /> {t.clearText}
@@ -181,7 +181,7 @@ export const PdfToImageWorkspace: React.FC<PdfToImageWorkspaceProps> = ({
               <div className="w-12 h-12 rounded-full flex items-center justify-center mb-3" style={{ backgroundColor: 'var(--tv-surface-lift)', color: 'var(--tv-gold-ink)' }}>
                 <Upload className="w-6 h-6" />
               </div>
-              <p className="text-sm font-medium mb-1" style={{ color: 'var(--tv-ink)' }}>{lang === 'ur' ? 'پی ڈی ایف یہاں ڈراپ کریں' : 'Drop PDF here to convert to image'}</p>
+              <p className="text-sm font-medium mb-1" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Drop PDF here to convert to image", "پی ڈی ایف یہاں ڈراپ کریں")}</p>
               <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>100% browser-side rendering</p>
             </label>
           ) : (
@@ -195,13 +195,13 @@ export const PdfToImageWorkspace: React.FC<PdfToImageWorkspaceProps> = ({
         </div>
 
         <div className="lg:col-span-6 tv-stage p-5 sm:p-6 space-y-4">
-          <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{lang === 'ur' ? 'تصویر کا نتیجہ' : 'Converted Image'}</h2>
+          <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Converted Image", "تصویر کا نتیجہ")}</h2>
 
           <div className="tv-recess p-4 rounded-xl flex flex-col items-center justify-center min-h-[240px] text-center space-y-4" style={{ backgroundColor: 'var(--tv-surface-lift)' }}>
             {converting ? (
               <div className="space-y-2">
                 <RefreshCw className="w-6 h-6 animate-spin mx-auto" style={{ color: 'var(--tv-gold-ink)' }} />
-                <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>{lang === 'ur' ? 'تصویر میں تبدیل ہو رہا ہے...' : 'Rendering PDF page to image...'}</p>
+                <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>{tr(lang, "Rendering PDF page to image...", "تصویر میں تبدیل ہو رہا ہے...")}</p>
               </div>
             ) : imageResultUrl ? (
               <div className="space-y-3 w-full">
@@ -219,13 +219,13 @@ export const PdfToImageWorkspace: React.FC<PdfToImageWorkspaceProps> = ({
                   style={{ backgroundColor: 'var(--tv-sage)', color: 'var(--tv-sage-contrast)' }}
                 >
                   <Download className="w-4 h-4" />
-                  <span>{isZip ? 'Download ZIP of PNG pages' : lang === 'ur' ? 'تصویر ڈاؤن لوڈ کریں (PNG)' : 'Download Image (PNG)'}</span>
+                  <span>{isZip ? 'Download ZIP of PNG pages' : tr(lang, "Download Image (PNG)", "تصویر ڈاؤن لوڈ کریں (PNG)")}</span>
                 </button>
               </div>
             ) : (
               <div className="space-y-2">
                 {error ? <p className="text-xs" style={{ color: 'var(--tv-alarm)' }}>{error}</p> : null}
-                <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>{!fileName ? (lang === 'ur' ? 'کنورٹ کرنے کے لیے پی ڈی ایف منتخب کریں' : 'Select a PDF to convert') : `Ready — ${pageCount} page(s) will render as PNG`}</p>
+                <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>{!fileName ? (tr(lang, "Select a PDF to convert", "کنورٹ کرنے کے لیے پی ڈی ایف منتخب کریں")) : `Ready — ${pageCount} page(s) will render as PNG`}</p>
                 {fileName && (
                   <button
                     type="button"
@@ -233,7 +233,7 @@ export const PdfToImageWorkspace: React.FC<PdfToImageWorkspaceProps> = ({
                     className="tv-control min-h-[44px] px-6 text-xs font-semibold inline-flex items-center gap-2"
                     style={{ backgroundColor: 'var(--tv-ink)', color: 'var(--tv-ground)' }}
                   >
-                    <span>{lang === 'ur' ? 'تصویر میں تبدیل کریں' : 'Convert PDF to Image'}</span>
+                    <span>{tr(lang, "Convert PDF to Image", "تصویر میں تبدیل کریں")}</span>
                   </button>
                 )}
               </div>

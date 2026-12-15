@@ -7,8 +7,7 @@ import {
   loc,
   searchTools,
   type BenchToolItem,
-  type Lang,
-} from '../data/benchData';
+  type Lang, tr, localeForLang } from '../data/benchData';
 import { ToolIconBadge } from './ToolIconBadge';
 
 interface CommandSearchModalProps {
@@ -39,15 +38,7 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
   const t = UI_COPY[lang];
   const rtl = isRtlLang(lang);
   const fmt = new Intl.NumberFormat(
-    lang === 'ur'
-      ? 'ur-PK'
-      : lang === 'hi'
-        ? 'hi-IN'
-        : lang === 'ar'
-          ? 'ar'
-          : lang === 'bn'
-            ? 'bn-BD'
-            : 'en-US',
+    localeForLang(lang),
   );
 
   useEffect(() => {
@@ -75,7 +66,7 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
 
   if (!open) return null;
 
-  const matches = searchTools(query, tools);
+  const matches = searchTools(query, tools, lang);
   const chips = POPULAR_SEARCH_CHIPS[lang];
   const fallbackLiveTool = tools.find((item) => item.status === 'live') ?? tools[0];
 

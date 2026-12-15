@@ -10,7 +10,7 @@ import {
   Trash2,
   Upload,
 } from 'lucide-react';
-import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
+import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang, tr } from '../data/benchData';
 import { TrustGauge } from './TrustGauge';
 
 interface PdfSplitterWorkspaceProps {
@@ -42,7 +42,7 @@ export const PdfSplitterWorkspace: React.FC<PdfSplitterWorkspaceProps> = ({
   const [error, setError] = useState<string>('');
   const [isZip, setIsZip] = useState<boolean>(false);
 
-  const toolTitle = loc(tool.title, lang) || (lang === 'ur' ? 'براؤزر پی ڈی ایف اسپلٹر' : 'Browser PDF Splitter');
+  const toolTitle = loc(tool.title, lang) || (tr(lang, "Browser PDF Splitter", "براؤزر پی ڈی ایف اسپلٹر"));
   const toolSummary = loc(tool.summary, lang) || 'Split PDF pages locally in your browser with zero server uploads.';
 
   const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -154,7 +154,7 @@ export const PdfSplitterWorkspace: React.FC<PdfSplitterWorkspaceProps> = ({
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
         <div className="lg:col-span-6 tv-stage p-5 sm:p-6 space-y-5">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{lang === 'ur' ? 'پی ڈی ایف فائل' : 'Source PDF'}</h2>
+            <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Source PDF", "پی ڈی ایف فائل")}</h2>
             {fileName && (
               <button type="button" onClick={() => { setFileName(''); setSplitUrl(null); }} className="tv-control px-3 py-1.5 border text-xs" style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}>
                 <Trash2 className="w-3.5 h-3.5 inline mr-1" /> {t.clearText}
@@ -168,7 +168,7 @@ export const PdfSplitterWorkspace: React.FC<PdfSplitterWorkspaceProps> = ({
               <div className="w-12 h-12 rounded-full flex items-center justify-center mb-3" style={{ backgroundColor: 'var(--tv-surface-lift)', color: 'var(--tv-gold-ink)' }}>
                 <Upload className="w-6 h-6" />
               </div>
-              <p className="text-sm font-medium mb-1" style={{ color: 'var(--tv-ink)' }}>{lang === 'ur' ? 'پی ڈی ایف یہاں ڈراپ کریں' : 'Drop PDF here to split'}</p>
+              <p className="text-sm font-medium mb-1" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Drop PDF here to split", "پی ڈی ایف یہاں ڈراپ کریں")}</p>
               <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>100% browser-side splitting</p>
             </label>
           ) : (
@@ -181,11 +181,11 @@ export const PdfSplitterWorkspace: React.FC<PdfSplitterWorkspaceProps> = ({
               </div>
 
               <div className="space-y-3 pt-2">
-                <label className="block text-xs font-medium" style={{ color: 'var(--tv-ink)' }}>{lang === 'ur' ? 'اسپلٹ طریقہ' : 'Split Mode'}</label>
+                <label className="block text-xs font-medium" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Split Mode", "اسپلٹ طریقہ")}</label>
                 <div className="grid grid-cols-2 gap-2">
                   {[
-                    { label: lang === 'ur' ? 'تمام صفحات الگ کریں' : 'All pages separately', val: 'all' },
-                    { label: lang === 'ur' ? 'صفحات کی حد (Range)' : 'Page range', val: 'range' },
+                    { label: tr(lang, "All pages separately", "تمام صفحات الگ کریں"), val: 'all' },
+                    { label: tr(lang, "Page range", "صفحات کی حد (Range)"), val: 'range' },
                   ].map((m) => (
                     <button
                       key={m.val}
@@ -207,7 +207,7 @@ export const PdfSplitterWorkspace: React.FC<PdfSplitterWorkspaceProps> = ({
 
                 {splitMode === 'range' && (
                   <div>
-                    <label className="block text-xs font-medium mb-1" style={{ color: 'var(--tv-ink)' }}>{lang === 'ur' ? 'رینج (مثلاً 1-3)' : 'Page Range (e.g. 1-3)'}</label>
+                    <label className="block text-xs font-medium mb-1" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Page Range (e.g. 1-3)", "رینج (مثلاً 1-3)")}</label>
                     <input
                       type="text"
                       value={rangeStr}
@@ -223,18 +223,18 @@ export const PdfSplitterWorkspace: React.FC<PdfSplitterWorkspaceProps> = ({
         </div>
 
         <div className="lg:col-span-6 tv-stage p-5 sm:p-6 space-y-4">
-          <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{lang === 'ur' ? 'اسپلٹ نتیجہ' : 'Split Result'}</h2>
+          <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Split Result", "اسپلٹ نتیجہ")}</h2>
 
           <div className="tv-recess p-5 rounded-xl flex flex-col items-center justify-center min-h-[240px] text-center space-y-4" style={{ backgroundColor: 'var(--tv-surface-lift)' }}>
             {splitting ? (
               <div className="space-y-2">
                 <RefreshCw className="w-6 h-6 animate-spin mx-auto" style={{ color: 'var(--tv-gold-ink)' }} />
-                <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>{lang === 'ur' ? 'پی ڈی ایف اسپلٹ ہو رہی ہے...' : 'Splitting PDF locally...'}</p>
+                <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>{tr(lang, "Splitting PDF locally...", "پی ڈی ایف اسپلٹ ہو رہی ہے...")}</p>
               </div>
             ) : splitUrl ? (
               <div className="space-y-3">
                 <Scissors className="w-10 h-10 mx-auto" style={{ color: 'var(--tv-sage-ink)' }} />
-                <p className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{lang === 'ur' ? 'صفحات کامیابی سے الگ ہو گئے!' : 'PDF split successfully!'}</p>
+                <p className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "PDF split successfully!", "صفحات کامیابی سے الگ ہو گئے!")}</p>
                 <button
                   type="button"
                   onClick={handleDownload}
@@ -242,13 +242,13 @@ export const PdfSplitterWorkspace: React.FC<PdfSplitterWorkspaceProps> = ({
                   style={{ backgroundColor: 'var(--tv-sage)', color: 'var(--tv-sage-contrast)' }}
                 >
                   <Download className="w-4 h-4" />
-                  <span>{isZip ? 'Download ZIP of pages' : lang === 'ur' ? 'اسپلٹ پی ڈی ایف ڈاؤن لوڈ کریں' : 'Download Split PDF'}</span>
+                  <span>{isZip ? 'Download ZIP of pages' : tr(lang, "Download Split PDF", "اسپلٹ پی ڈی ایف ڈاؤن لوڈ کریں")}</span>
                 </button>
               </div>
             ) : (
               <div className="space-y-2">
                 {error ? <p className="text-xs" style={{ color: 'var(--tv-alarm)' }}>{error}</p> : null}
-                <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>{!fileName ? (lang === 'ur' ? 'شروع کرنے کے لیے پی ڈی ایف منتخب کریں' : 'Select a PDF to begin splitting') : `Ready — ${pageCount} pages`}</p>
+                <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>{!fileName ? (tr(lang, "Select a PDF to begin splitting", "شروع کرنے کے لیے پی ڈی ایف منتخب کریں")) : `Ready — ${pageCount} pages`}</p>
                 {fileName && (
                   <button
                     type="button"
@@ -256,7 +256,7 @@ export const PdfSplitterWorkspace: React.FC<PdfSplitterWorkspaceProps> = ({
                     className="tv-control min-h-[44px] px-6 text-xs font-semibold inline-flex items-center gap-2"
                     style={{ backgroundColor: 'var(--tv-ink)', color: 'var(--tv-ground)' }}
                   >
-                    <span>{lang === 'ur' ? 'پی ڈی ایف اسپلٹ کریں' : 'Split PDF'}</span>
+                    <span>{tr(lang, "Split PDF", "پی ڈی ایف اسپلٹ کریں")}</span>
                   </button>
                 )}
               </div>

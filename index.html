@@ -15,17 +15,17 @@
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://toolkorahub.pages.dev/" />
-    <meta property="og:image" content="https://toolkorahub.pages.dev/og-image.jpg?v=124" />
+    <meta property="og:image" content="https://toolkorahub.pages.dev/og-image.jpg?v=125" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="ToolKoraHub — Free Browser Tools" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://toolkorahub.pages.dev/og-image.jpg?v=124" />
-    <link rel="icon" href="/favicon.ico?v=124" sizes="16x16 32x32 48x48" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=124" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=124" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=124" />
-    <link rel="manifest" href="/site.webmanifest?v=124" />
+    <meta name="twitter:image" content="https://toolkorahub.pages.dev/og-image.jpg?v=125" />
+    <link rel="icon" href="/favicon.ico?v=125" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=125" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=125" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=125" />
+    <link rel="manifest" href="/site.webmanifest?v=125" />
     <meta name="theme-color" content="#1f5138" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -97,22 +97,18 @@
           } catch (eTheme) {}
 
           var pathname = window.location.pathname || '/';
-          var pathLang =
-            pathname === '/ur' || pathname.indexOf('/ur/') === 0
-              ? 'ur'
-              : pathname === '/hi' || pathname.indexOf('/hi/') === 0
-                ? 'hi'
-                : pathname === '/ar' || pathname.indexOf('/ar/') === 0
-                  ? 'ar'
-                  : pathname === '/bn' || pathname.indexOf('/bn/') === 0
-                    ? 'bn'
-                    : pathname === '/en' || pathname.indexOf('/en/') === 0
-                      ? 'en'
-                      : null;
+          // DEC-125: all 30 languages live; detect any locale prefix.
+          var validLangs = {
+            en: 1, ur: 1, hi: 1, ar: 1, bn: 1, es: 1, fr: 1, pt: 1, id: 1,
+            ru: 1, de: 1, ja: 1, vi: 1, tr: 1, ko: 1, zh: 1, th: 1, fa: 1,
+            tl: 1, sw: 1, pa: 1, ps: 1, sd: 1, ms: 1, it: 1, nl: 1, pl: 1,
+            uk: 1, ta: 1, te: 1,
+          };
+          var firstSegment = pathname.split('/')[1] || '';
+          var pathLang = validLangs[firstSegment] ? firstSegment : null;
           var params = new URLSearchParams(window.location.search);
           var urlLang = params.get('lang');
           var savedLang = localStorage.getItem('tv-lang');
-          var validLangs = { en: true, ur: true, hi: true, ar: true, bn: true };
           var lang = pathLang
             ? pathLang
             : urlLang && validLangs[urlLang]
@@ -121,16 +117,11 @@
                 ? savedLang
                 : 'en';
           root.lang = lang;
-          root.dir = lang === 'ur' || lang === 'ar' ? 'rtl' : 'ltr';
-          if (lang === 'ar' || lang === 'hi' || lang === 'bn') {
-            var robotsMeta = document.querySelector('meta[name="robots"]');
-            if (!robotsMeta) {
-              robotsMeta = document.createElement('meta');
-              robotsMeta.setAttribute('name', 'robots');
-              document.head.appendChild(robotsMeta);
-            }
-            robotsMeta.setAttribute('content', 'noindex, nofollow');
-          }
+          root.dir =
+            lang === 'ur' || lang === 'ar' || lang === 'fa' ||
+            lang === 'pa' || lang === 'ps' || lang === 'sd'
+              ? 'rtl'
+              : 'ltr';
 
           if (
             'serviceWorker' in navigator &&

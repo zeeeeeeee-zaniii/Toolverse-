@@ -10,7 +10,7 @@ import {
   RotateCcw,
   Trash2,
 } from 'lucide-react';
-import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
+import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang, tr } from '../data/benchData';
 import { TrustGauge } from './TrustGauge';
 
 interface CalculatorWorkspaceProps {
@@ -60,7 +60,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
   const [copiedPercent, setCopiedPercent] = useState(false);
 
   const toolTitle =
-    loc(tool.title, lang) || (lang === 'ur' ? 'کیلکولیٹر اور فیصد حساب کار' : 'Calculator (Standard & Percentage)');
+    loc(tool.title, lang) || (tr(lang, "Calculator (Standard & Percentage)", "کیلکولیٹر اور فیصد حساب کار"));
   const toolSummary =
     loc(tool.summary, lang) ||
     'Perform standard arithmetic and calculate percentages locally in your browser with zero server uploads.';
@@ -94,7 +94,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
     else if (op === '×' || op === '*') res = num1 * num2;
     else if (op === '÷' || op === '/') {
       if (num2 === 0) {
-        setDisplay(lang === 'ur' ? 'نا ممکن' : 'Cannot divide by 0');
+        setDisplay(tr(lang, "Cannot divide by 0", "نا ممکن"));
         setEquation('');
         return;
       }
@@ -278,7 +278,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
           }}
         >
           <CalcIcon className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} />
-          <span>{lang === 'ur' ? 'معیاری کیلکولیٹر' : 'Standard Calculator'}</span>
+          <span>{tr(lang, "Standard Calculator", "معیاری کیلکولیٹر")}</span>
         </button>
         <button
           type="button"
@@ -293,7 +293,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
           }}
         >
           <Percent className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} />
-          <span>{lang === 'ur' ? 'فیصد کے حسابات' : 'Percentage Calculations'}</span>
+          <span>{tr(lang, "Percentage Calculations", "فیصد کے حسابات")}</span>
         </button>
       </div>
 
@@ -326,7 +326,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                 <span>{copiedStandard ? t.copiedSummary : t.copySummary}</span>
               </button>
               <span className="text-xs font-mono" style={{ color: 'var(--tv-ink-muted)' }}>
-                {lang === 'ur' ? 'کی بورڈ سے بھی ان پٹ دے سکتے ہیں' : 'Keyboard enabled'}
+                {tr(lang, "Keyboard enabled", "کی بورڈ سے بھی ان پٹ دے سکتے ہیں")}
               </span>
             </div>
 
@@ -458,7 +458,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
               <div className="flex items-center gap-2">
                 <RotateCcw className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} />
                 <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
-                  {lang === 'ur' ? 'حالیہ حسابات' : 'Recent Calculations'}
+                  {tr(lang, "Recent Calculations", "حالیہ حسابات")}
                 </h2>
               </div>
               {history.length > 0 && (
@@ -469,15 +469,15 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                   style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}
                 >
                   <Trash2 className="w-3 h-3" />
-                  <span>{lang === 'ur' ? 'صاف کریں' : 'Clear'}</span>
+                  <span>{tr(lang, "Clear", "صاف کریں")}</span>
                 </button>
               )}
             </div>
 
             {history.length === 0 ? (
               <div className="p-8 text-center text-xs font-mono space-y-2" style={{ color: 'var(--tv-ink-muted)' }}>
-                <p>{lang === 'ur' ? 'ابھی کوئی حساب نہیں کیا گیا' : 'No calculations yet in this session.'}</p>
-                <p className="text-[11px] opacity-75">{lang === 'ur' ? 'تمام حسابات مقامی رہتے ہیں' : 'All history stays in your browser memory.'}</p>
+                <p>{tr(lang, "No calculations yet in this session.", "ابھی کوئی حساب نہیں کیا گیا")}</p>
+                <p className="text-[11px] opacity-75">{tr(lang, "All history stays in your browser memory.", "تمام حسابات مقامی رہتے ہیں")}</p>
               </div>
             ) : (
               <div className="space-y-2.5 max-h-[380px] overflow-y-auto pr-1">
@@ -507,17 +507,17 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
             <div className="space-y-4">
               <div className="space-y-1">
                 <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--tv-gold-ink)' }}>
-                  {lang === 'ur' ? 'طریقہ 1' : 'Scenario 1'}
+                  {tr(lang, "Scenario 1", "طریقہ 1")}
                 </span>
                 <h3 className="text-base font-semibold" style={{ color: 'var(--tv-ink)' }}>
-                  {lang === 'ur' ? 'کسی عدد کا فیصد معلوم کریں' : 'What is X% of Y?'}
+                  {tr(lang, "What is X% of Y?", "کسی عدد کا فیصد معلوم کریں")}
                 </h3>
               </div>
 
               <div className="space-y-3">
                 <div>
                   <label className="text-xs block mb-1 font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
-                    {lang === 'ur' ? 'فیصد شرح (%)' : 'Percentage (%)'}
+                    {tr(lang, "Percentage (%)", "فیصد شرح (%)")}
                   </label>
                   <input
                     type="number"
@@ -529,7 +529,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                 </div>
                 <div>
                   <label className="text-xs block mb-1 font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
-                    {lang === 'ur' ? 'کل مقدار (Y)' : 'Base Number (Y)'}
+                    {tr(lang, "Base Number (Y)", "کل مقدار (Y)")}
                   </label>
                   <input
                     type="number"
@@ -544,7 +544,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
 
             <div className="tv-recess p-4 rounded-xl space-y-2">
               <span className="text-xs font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
-                {lang === 'ur' ? 'نتیجہ:' : 'Result:'}
+                {tr(lang, "Result:", "نتیجہ:")}
               </span>
               <div className="flex items-center justify-between">
                 <span className="text-2xl font-mono font-bold" style={{ color: 'var(--tv-ink)' }}>
@@ -573,17 +573,17 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
             <div className="space-y-4">
               <div className="space-y-1">
                 <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--tv-gold-ink)' }}>
-                  {lang === 'ur' ? 'طریقہ 2' : 'Scenario 2'}
+                  {tr(lang, "Scenario 2", "طریقہ 2")}
                 </span>
                 <h3 className="text-base font-semibold" style={{ color: 'var(--tv-ink)' }}>
-                  {lang === 'ur' ? 'حصہ کل کا کتنے فیصد ہے؟' : 'X is what % of Y?'}
+                  {tr(lang, "X is what % of Y?", "حصہ کل کا کتنے فیصد ہے؟")}
                 </h3>
               </div>
 
               <div className="space-y-3">
                 <div>
                   <label className="text-xs block mb-1 font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
-                    {lang === 'ur' ? 'جزوی حصہ (X)' : 'Part Value (X)'}
+                    {tr(lang, "Part Value (X)", "جزوی حصہ (X)")}
                   </label>
                   <input
                     type="number"
@@ -595,7 +595,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                 </div>
                 <div>
                   <label className="text-xs block mb-1 font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
-                    {lang === 'ur' ? 'کل رقم (Y)' : 'Total Value (Y)'}
+                    {tr(lang, "Total Value (Y)", "کل رقم (Y)")}
                   </label>
                   <input
                     type="number"
@@ -610,7 +610,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
 
             <div className="tv-recess p-4 rounded-xl space-y-2">
               <span className="text-xs font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
-                {lang === 'ur' ? 'شرح فیصد:' : 'Percentage:'}
+                {tr(lang, "Percentage:", "شرح فیصد:")}
               </span>
               <div className="flex items-center justify-between">
                 <span className="text-2xl font-mono font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
@@ -639,17 +639,17 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
             <div className="space-y-4">
               <div className="space-y-1">
                 <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--tv-gold-ink)' }}>
-                  {lang === 'ur' ? 'طریقہ 3' : 'Scenario 3'}
+                  {tr(lang, "Scenario 3", "طریقہ 3")}
                 </span>
                 <h3 className="text-base font-semibold" style={{ color: 'var(--tv-ink)' }}>
-                  {lang === 'ur' ? 'فیصد اضافہ یا کمی' : '% Increase / Decrease'}
+                  {tr(lang, "% Increase / Decrease", "فیصد اضافہ یا کمی")}
                 </h3>
               </div>
 
               <div className="space-y-3">
                 <div>
                   <label className="text-xs block mb-1 font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
-                    {lang === 'ur' ? 'ابتدائی قیمت (X)' : 'Initial Value (X)'}
+                    {tr(lang, "Initial Value (X)", "ابتدائی قیمت (X)")}
                   </label>
                   <input
                     type="number"
@@ -661,7 +661,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                 </div>
                 <div>
                   <label className="text-xs block mb-1 font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
-                    {lang === 'ur' ? 'نئی قیمت (Y)' : 'Final Value (Y)'}
+                    {tr(lang, "Final Value (Y)", "نئی قیمت (Y)")}
                   </label>
                   <input
                     type="number"
@@ -676,7 +676,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
 
             <div className="tv-recess p-4 rounded-xl space-y-2">
               <span className="text-xs font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
-                {lang === 'ur' ? 'تبدیلی:' : 'Change:'}
+                {tr(lang, "Change:", "تبدیلی:")}
               </span>
               <div className="flex items-center justify-between">
                 <span

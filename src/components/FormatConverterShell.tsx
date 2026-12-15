@@ -15,7 +15,7 @@ import {
   Trash2,
   Upload,
 } from 'lucide-react';
-import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang } from '../data/benchData';
+import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang, tr } from '../data/benchData';
 import { runEngineTool } from '../engine/defineTool';
 import type { EngineToolDefinition, ToolResult } from '../engine/types';
 import {
@@ -187,9 +187,7 @@ export const FormatConverterShell: React.FC<FormatConverterShellProps> = ({
     };
     reader.onerror = () => {
       setFileReadError(
-        lang === 'ur'
-          ? 'فائل براؤزر میں پڑھی نہیں جا سکی۔ براہِ کرم سادہ ٹیکسٹ یا UTF-8 فائل آزمائیں۔'
-          : 'Could not read this file inside your browser. Try a plain UTF-8 text or data file.',
+        tr(lang, "Could not read this file inside your browser. Try a plain UTF-8 text or data file.", "فائل براؤزر میں پڑھی نہیں جا سکی۔ براہِ کرم سادہ ٹیکسٹ یا UTF-8 فائل آزمائیں۔"),
       );
     };
     reader.readAsText(file);
@@ -232,15 +230,13 @@ export const FormatConverterShell: React.FC<FormatConverterShellProps> = ({
       <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-12 pb-16 space-y-6">
         <div className="tv-stage p-6 sm:p-8 space-y-4">
           <p className="tv-smallcaps text-xs" style={{ color: 'var(--tv-gold-ink)' }}>
-            {lang === 'ur' ? 'ادارتی جائزہ' : 'Editorial review'}
+            {tr(lang, "Editorial review", "ادارتی جائزہ")}
           </p>
           <h1 className="tv-display text-3xl sm:text-4xl" style={{ color: 'var(--tv-heading-ink)' }}>
             {loc(benchTool.title, lang)}
           </h1>
           <p className="text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
-            {lang === 'ur'
-              ? 'یہ فارمیٹ کنورٹر اس وقت عارضی جائزے کے تحت موقوف ہے۔'
-              : 'This format converter is temporarily paused for editorial review.'}
+            {tr(lang, "This format converter is temporarily paused for editorial review.", "یہ فارمیٹ کنورٹر اس وقت عارضی جائزے کے تحت موقوف ہے۔")}
           </p>
           <button
             type="button"
@@ -305,7 +301,7 @@ export const FormatConverterShell: React.FC<FormatConverterShellProps> = ({
           </span>
           <span aria-hidden="true" style={{ color: 'var(--tv-hairline-strong)' }}>·</span>
           <span className="tv-mono text-xs font-semibold" style={{ color: 'var(--tv-sage-ink)' }}>
-            0 B {lang === 'ur' ? 'اپلوڈ' : 'uploaded'}
+            0 B {tr(lang, "uploaded", "اپلوڈ")}
           </span>
         </div>
         <h1 className="tv-display text-3xl sm:text-4xl leading-tight" style={{ color: 'var(--tv-heading-ink)' }}>
@@ -326,7 +322,7 @@ export const FormatConverterShell: React.FC<FormatConverterShellProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-11 gap-4 items-end">
           <div className="md:col-span-5 space-y-2">
             <label htmlFor={fromSelectId} className="block text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
-              {lang === 'ur' ? 'بنیادی فارمیٹ (Source)' : 'From format'}
+              {tr(lang, "From format", "بنیادی فارمیٹ (Source)")}
             </label>
             <select
               id={fromSelectId}
@@ -351,7 +347,7 @@ export const FormatConverterShell: React.FC<FormatConverterShellProps> = ({
             <button
               type="button"
               onClick={handleSwap}
-              aria-label={lang === 'ur' ? 'فارمیٹ آپس میں بدلیں' : 'Swap formats'}
+              aria-label={tr(lang, "Swap formats", "فارمیٹ آپس میں بدلیں")}
               className="tv-control w-full min-h-[48px] px-3 border inline-flex items-center justify-center gap-2 text-sm font-semibold transition-colors hover:border-[var(--tv-gold)]"
               style={{
                 backgroundColor: 'var(--tv-surface-lift)',
@@ -365,7 +361,7 @@ export const FormatConverterShell: React.FC<FormatConverterShellProps> = ({
 
           <div className="md:col-span-5 space-y-2">
             <label htmlFor={toSelectId} className="block text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
-              {lang === 'ur' ? 'مطلوبہ فارمیٹ (Target)' : 'To format'}
+              {tr(lang, "To format", "مطلوبہ فارمیٹ (Target)")}
             </label>
             <select
               id={toSelectId}
@@ -431,7 +427,7 @@ export const FormatConverterShell: React.FC<FormatConverterShellProps> = ({
               }}
             >
               <FileCode2 className="w-3.5 h-3.5" style={{ color: 'var(--tv-accent-ink)' }} aria-hidden="true" />
-              <span>{lang === 'ur' ? 'نمونہ لوڈ کریں' : 'Load sample'}</span>
+              <span>{tr(lang, "Load sample", "نمونہ لوڈ کریں")}</span>
             </button>
 
             <button
@@ -532,7 +528,7 @@ export const FormatConverterShell: React.FC<FormatConverterShellProps> = ({
                   ) : (
                     <Copy className="w-3.5 h-3.5" aria-hidden="true" />
                   )}
-                  <span>{copied ? t.copiedSummary : lang === 'ur' ? 'کاپی' : 'Copy'}</span>
+                  <span>{copied ? t.copiedSummary : tr(lang, "Copy", "کاپی")}</span>
                 </button>
 
                 <button
@@ -605,12 +601,10 @@ export const FormatConverterShell: React.FC<FormatConverterShellProps> = ({
         >
           <div className="space-y-1 min-w-0">
             <span className="font-semibold block" style={{ color: 'var(--tv-ink)' }}>
-              {lang === 'ur' ? 'فارمیٹ قواعد:' : 'Format rules applied:'}
+              {tr(lang, "Format rules applied:", "فارمیٹ قواعد:")}
             </span>
             <span className="block leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
-              {lang === 'ur'
-                ? 'XML میں <root>، SQL میں INSERT INTO data (...) VALUES (...);، YAML میں 2-اسپیس انڈینٹ، CSV/TSV قدریں سٹرنگ رہتی ہیں، اور TXT ↔ MD متن جوں کا توں رہتا ہے۔'
-                : 'XML root is <root>; SQL generates INSERT INTO data (...); YAML uses 2-space indent; CSV & TSV values remain strings in JSON; TXT ↔ MD keeps exact text.'}
+              {tr(lang, "XML root is <root>; SQL generates INSERT INTO data (...); YAML uses 2-space indent; CSV & TSV values remain strings in JSON; TXT ↔ MD keeps exact text.", "XML میں <root>، SQL میں INSERT INTO data (...) VALUES (...);، YAML میں 2-اسپیس انڈینٹ، CSV/TSV قدریں سٹرنگ رہتی ہیں، اور TXT ↔ MD متن جوں کا توں رہتا ہے۔")}
             </span>
           </div>
 
@@ -634,7 +628,7 @@ export const FormatConverterShell: React.FC<FormatConverterShellProps> = ({
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} aria-hidden="true" />
               <h2 className="tv-display text-xl sm:text-2xl m-0" style={{ color: 'var(--tv-heading-ink)' }}>
-                {lang === 'ur' ? 'متعلقہ فارمیٹ کنورٹرز' : 'Related format converters'}
+                {tr(lang, "Related format converters", "متعلقہ فارمیٹ کنورٹرز")}
               </h2>
             </div>
 
@@ -699,9 +693,7 @@ export const FormatConverterShell: React.FC<FormatConverterShellProps> = ({
             </h2>
           </div>
           <p className="text-sm m-0 leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
-            {lang === 'ur'
-              ? 'فائل اور متن صرف آپ کے براؤزر کی مقامی میموری میں پڑھے اور تبدیل کیے جاتے ہیں — صفر سرور کالز اور صفر بائٹس اپلوڈ۔'
-              : 'Your text and local files are parsed and serialized strictly inside your browser — zero server calls and zero bytes uploaded.'}
+            {tr(lang, "Your text and local files are parsed and serialized strictly inside your browser — zero server calls and zero bytes uploaded.", "فائل اور متن صرف آپ کے براؤزر کی مقامی میموری میں پڑھے اور تبدیل کیے جاتے ہیں — صفر سرور کالز اور صفر بائٹس اپلوڈ۔")}
           </p>
         </div>
         <div className="shrink-0">

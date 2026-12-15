@@ -22,8 +22,7 @@ import {
   type BenchToolItem,
   type Lang,
   type PageView,
-  type ToolFilterGroup,
-} from '../data/benchData';
+  type ToolFilterGroup, tr, localeForLang } from '../data/benchData';
 import { benchMotionLoop } from '../lib/motionLoop';
 import { ToolIconBadge } from './ToolIconBadge';
 
@@ -36,7 +35,6 @@ interface HeaderProps {
   onSelectCategory: (category: 'all' | ToolFilterGroup) => void;
   onOpenTool: (tool: BenchToolItem) => void;
   onOpenSearch: () => void;
-  onOpenShortcuts: () => void;
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
 }
@@ -431,7 +429,6 @@ export const Header: React.FC<HeaderProps> = ({
   onSelectCategory,
   onOpenTool,
   onOpenSearch,
-  onOpenShortcuts,
   theme,
   onToggleTheme,
 }) => {
@@ -452,15 +449,7 @@ export const Header: React.FC<HeaderProps> = ({
   const fmt = useMemo(
     () =>
       new Intl.NumberFormat(
-        lang === 'ur'
-          ? 'ur-PK'
-          : lang === 'hi'
-            ? 'hi-IN'
-            : lang === 'ar'
-              ? 'ar'
-              : lang === 'bn'
-                ? 'bn-BD'
-                : 'en-US',
+        localeForLang(lang),
       ),
     [lang],
   );
@@ -504,7 +493,7 @@ export const Header: React.FC<HeaderProps> = ({
   const activeCategoryTools = categoryCounts[activeCatId] ?? [];
   const filteredCategoryTools = useMemo(() => {
     if (!catSearchQuery.trim()) return activeCategoryTools;
-    return searchTools(catSearchQuery, activeCategoryTools);
+    return searchTools(catSearchQuery, activeCategoryTools, lang);
   }, [activeCategoryTools, catSearchQuery]);
 
   // Shared rAF scroll progress bar directly under header
@@ -588,7 +577,7 @@ export const Header: React.FC<HeaderProps> = ({
           aria-label={t.brand}
         >
           <img
-            src="/logo.webp?v=124"
+            src="/logo.webp?v=125"
             alt=""
             width={40}
             height={40}
@@ -654,26 +643,10 @@ export const Header: React.FC<HeaderProps> = ({
                   style={{ borderColor: 'var(--tv-hairline)' }}
                 >
                   <span className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--tv-accent-ink)' }}>
-                    {lang === 'ur'
-                      ? 'مقبول اوزار زمرے کے لحاظ سے'
-                      : lang === 'hi'
-                        ? 'श्रेणी के अनुसार लोकप्रिय टूल'
-                        : lang === 'ar'
-                          ? 'الأدوات الشائعة حسب القسم'
-                          : lang === 'bn'
-                            ? 'বিভাগ অনুযায়ী জনপ্রিয় টুল'
-                            : 'Popular Tools by Category'}
+                    {tr(lang, "Popular Tools by Category", { ur: "مقبول اوزار زمرے کے لحاظ سے", hi: "श्रेणी के अनुसार लोकप्रिय टूल", ar: "الأدوات الشائعة حسب القسم", bn: "বিভাগ অনুযায়ী জনপ্রিয় টুল" })}
                   </span>
                   <span className="tv-mono text-xs" style={{ color: 'var(--tv-sage-ink)' }}>
-                    {lang === 'ur'
-                      ? '0 B اپلوڈ · مکمل مفت'
-                      : lang === 'hi'
-                        ? '0 बाइट अपलोड · हमेशा मुफ़्त'
-                        : lang === 'ar'
-                          ? '0 بايت مرفوع · مجاني للأبد'
-                          : lang === 'bn'
-                            ? '0 B আপলোড · চিরকাল ফ্রি'
-                            : '0 B Uploaded · Always Free'}
+                    {tr(lang, "0 B Uploaded · Always Free", { ur: "0 B اپلوڈ · مکمل مفت", hi: "0 बाइट अपलोड · हमेशा मुफ़्त", ar: "0 بايت مرفوع · مجاني للأبد", bn: "0 B আপলোড · চিরকাল ফ্রি" })}
                   </span>
                 </div>
 
@@ -758,15 +731,7 @@ export const Header: React.FC<HeaderProps> = ({
                   >
                     <LayoutGrid className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
                     <span>
-                      {lang === 'ur'
-                        ? 'تمام اوزار دیکھیں'
-                        : lang === 'hi'
-                          ? 'सभी टूल देखें'
-                          : lang === 'ar'
-                            ? 'عرض جميع الأدوات'
-                            : lang === 'bn'
-                              ? 'সব টুল দেখুন'
-                              : 'View all tools'}
+                      {tr(lang, "View all tools", { ur: "تمام اوزار دیکھیں", hi: "सभी टूल देखें", ar: "عرض جميع الأدوات", bn: "সব টুল দেখুন" })}
                     </span>
                     <ArrowRight className={`w-4 h-4 ${rtl ? 'rotate-180' : ''}`} aria-hidden="true" />
                   </button>
@@ -835,15 +800,7 @@ export const Header: React.FC<HeaderProps> = ({
                     style={{ backgroundColor: 'var(--tv-surface-lift)', color: 'var(--tv-accent-ink)' }}
                   >
                     <span className="truncate">
-                      {lang === 'ur'
-                        ? 'تمام زمرے'
-                        : lang === 'hi'
-                          ? 'सभी श्रेणियाँ'
-                          : lang === 'ar'
-                            ? 'جميع الفئات'
-                            : lang === 'bn'
-                              ? 'সব বিভাগ'
-                              : 'All categories'}
+                      {tr(lang, "All categories", { ur: "تمام زمرے", hi: "सभी श्रेणियाँ", ar: "جميع الفئات", bn: "সব বিভাগ" })}
                     </span>
                     <ArrowRight className={`w-3.5 h-3.5 shrink-0 ${rtl ? 'rotate-180' : ''}`} aria-hidden="true" />
                   </button>
@@ -917,15 +874,7 @@ export const Header: React.FC<HeaderProps> = ({
                         color: 'var(--tv-accent-ink)',
                       }}
                     >
-                      {lang === 'ur'
-                        ? 'مکمل زمرہ دیکھیں'
-                        : lang === 'hi'
-                          ? 'श्रेणी देखें'
-                          : lang === 'ar'
-                            ? 'عرض القسم'
-                            : lang === 'bn'
-                              ? 'বিভাগ দেখুন'
-                              : 'View category'}
+                      {tr(lang, "View category", { ur: "مکمل زمرہ دیکھیں", hi: "श्रेणी देखें", ar: "عرض القسم", bn: "বিভাগ দেখুন" })}
                     </button>
                   </div>
 
@@ -1009,15 +958,7 @@ export const Header: React.FC<HeaderProps> = ({
                       })
                     ) : (
                       <p className="text-xs py-6 text-center" style={{ color: 'var(--tv-ink-muted)' }}>
-                        {lang === 'ur'
-                          ? 'اس زمرے میں کوئی آلہ نہیں ملا۔'
-                          : lang === 'hi'
-                            ? 'इस श्रेणी में कोई टूल नहीं मिला।'
-                            : lang === 'ar'
-                              ? 'لم يتم العثور على أدوات مطابقة في هذا القسم.'
-                              : lang === 'bn'
-                                ? 'এই বিভাগে কোনো মিল পাওয়া যায়নি।'
-                                : 'No tools matched that filter.'}
+                        {tr(lang, "No tools matched that filter.", { ur: "اس زمرے میں کوئی آلہ نہیں ملا۔", hi: "इस श्रेणी में कोई टूल नहीं मिला।", ar: "لم يتم العثور على أدوات مطابقة في هذا القسم.", bn: "এই বিভাগে কোনো মিল পাওয়া যায়নি।" })}
                       </p>
                     )}
                   </div>
@@ -1042,7 +983,7 @@ export const Header: React.FC<HeaderProps> = ({
           </a>
         </nav>
 
-        {/* Zone 3: Search | Shortcuts | Languages | Mobile Menu (Deep Espresso Embossed Tiles) */}
+        {/* Zone 3: Search | Languages | Mobile Menu (Deep Espresso Embossed Tiles) */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           {/* Light / Dark Theme Switch */}
           <button
@@ -1095,37 +1036,6 @@ export const Header: React.FC<HeaderProps> = ({
             </kbd>
           </button>
 
-          {/* Keyboard Shortcuts Help Button (?) */}
-          <button
-            type="button"
-            onClick={() => {
-              closeAllMenus();
-              onOpenShortcuts();
-            }}
-            aria-label={
-              lang === 'ur'
-                ? 'کی بورڈ شارٹ کٹس'
-                : lang === 'bn'
-                  ? 'কীবোর্ড শর্টকাট'
-                  : 'Keyboard Shortcuts'
-            }
-            title={
-              lang === 'ur'
-                ? 'کی بورڈ شارٹ کٹس (?)'
-                : lang === 'bn'
-                  ? 'কীবোর্ড শর্টকাট (?)'
-                  : 'Keyboard Shortcuts (?)'
-            }
-            className="tv-control tv-shortcut-chip inline-flex items-center justify-center min-h-[40px] w-10 min-w-[40px] border text-xs font-bold"
-            style={{
-              backgroundColor: 'var(--tv-espresso-card)',
-              borderColor: 'var(--tv-espresso-border)',
-              color: 'var(--tv-espresso-ink)',
-            }}
-          >
-            ?
-          </button>
-
           {/* Languages Menu */}
           <div className="relative">
             <button
@@ -1167,11 +1077,10 @@ export const Header: React.FC<HeaderProps> = ({
                   </span>
                 </div>
 
-                {/* Live & Draft Languages (English, اردو, हिन्दी, العربية) */}
+                {/* All 30 live languages (DEC-125) */}
                 <div className="grid grid-cols-2 gap-2 max-h-[62vh] overflow-y-auto pe-1">
-                  {PLANNED_LANGUAGES.filter((l) => l.status === 'live' || l.status === 'draft').map((item) => {
+                  {PLANNED_LANGUAGES.filter((l) => l.status === 'live').map((item) => {
                     const active = lang === item.code;
-                    const isDraft = item.status === 'draft';
                     return (
                       <button
                         key={item.code}
@@ -1189,17 +1098,6 @@ export const Header: React.FC<HeaderProps> = ({
                       >
                         <span className="text-xs font-bold flex items-center gap-1.5" dir={item.dir ?? 'ltr'}>
                           {item.endonym}
-                          {isDraft && (
-                            <span
-                              className="text-[9px] font-semibold uppercase tracking-wider px-1 py-0.2 rounded"
-                              style={{
-                                backgroundColor: active ? 'rgba(255,255,255,0.2)' : 'var(--tv-surface-lift)',
-                                color: active ? 'var(--tv-primary-contrast)' : 'var(--tv-gold-ink)',
-                              }}
-                            >
-                              {t.langDraftBadge}
-                            </span>
-                          )}
                         </span>
                         {active && <Check className="w-3.5 h-3.5 shrink-0" strokeWidth={2.5} aria-hidden="true" />}
                       </button>
@@ -1207,35 +1105,6 @@ export const Header: React.FC<HeaderProps> = ({
                   })}
                 </div>
 
-                {/* Honest 26 Planned Languages ("Soon") */}
-                <div className="max-h-52 overflow-y-auto pe-1 mt-2">
-                  <div className="grid grid-cols-2 gap-1.5">
-                    {PLANNED_LANGUAGES.filter((l) => l.status === 'soon').map((item) => (
-                      <div
-                        key={item.code}
-                        className="tv-control px-2.5 py-2 border flex items-center justify-between gap-1.5 text-xs"
-                        style={{
-                          backgroundColor: 'var(--tv-surface-lift)',
-                          borderColor: 'var(--tv-hairline)',
-                          color: 'var(--tv-ink-muted)',
-                        }}
-                      >
-                        <span className="truncate font-medium" dir={item.dir ?? 'ltr'}>
-                          {item.endonym}
-                        </span>
-                        <span
-                          className="text-[10px] font-semibold uppercase tracking-wider shrink-0 px-1.5 py-0.5 rounded"
-                          style={{
-                            backgroundColor: 'var(--tv-surface)',
-                            color: 'var(--tv-ink-faint)',
-                          }}
-                        >
-                          {t.langSoonBadge}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
               </div>
             )}
           </div>
@@ -1330,15 +1199,7 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Mobile Popular Picks */}
           <div className="space-y-1.5">
             <div className="text-[11px] font-bold uppercase tracking-wider" style={{ color: 'var(--tv-accent-ink)' }}>
-              {lang === 'ur'
-                ? 'مقبول اوزار'
-                : lang === 'hi'
-                  ? 'लोकप्रिय टूल'
-                  : lang === 'ar'
-                    ? 'الأدوات الشائعة'
-                    : lang === 'bn'
-                      ? 'জনপ্রিয় টুল'
-                      : 'Popular Tools'}
+              {tr(lang, "Popular Tools", { ur: "مقبول اوزار", hi: "लोकप्रिय टूल", ar: "الأدوات الشائعة", bn: "জনপ্রিয় টুল" })}
             </div>
             <div className="grid grid-cols-2 gap-1.5">
               {['pdf-merger', 'image-compressor', 'json-formatter', 'calculator'].map((id) => {
@@ -1383,15 +1244,7 @@ export const Header: React.FC<HeaderProps> = ({
                 className="text-xs font-semibold underline"
                 style={{ color: 'var(--tv-accent-ink)' }}
               >
-                {lang === 'ur'
-                  ? 'زمرہ کھولیں'
-                  : lang === 'hi'
-                    ? 'श्रेणी देखें'
-                    : lang === 'ar'
-                      ? 'عرض القسم'
-                      : lang === 'bn'
-                        ? 'বিভাগ দেখুন'
-                        : 'View category'}
+                {tr(lang, "View category", { ur: "زمرہ کھولیں", hi: "श्रेणी देखें", ar: "عرض القسم", bn: "বিভাগ দেখুন" })}
               </button>
             </div>
 
