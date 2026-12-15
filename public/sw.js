@@ -1,11 +1,10 @@
-const CACHE_NAME = 'toolverse-slice1-v10';
+const CACHE_NAME = 'toolkorahub-v11';
 const APP_SHELL_URLS = [
   '/',
   '/en/',
   '/ur/',
   '/en/word-counter/',
   '/ur/word-counter/',
-  '/slice1-manifest.json',
 ];
 
 function isDevOrDynamicPath(url) {

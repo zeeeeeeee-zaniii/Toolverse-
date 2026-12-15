@@ -122,8 +122,8 @@ export function createColorConverterTool(options: ColorPairToolOptions) {
       title: { en: titleEn, ur: titleUr },
       summary: { en: summaryEn, ur: summaryUr },
       seoTitle: {
-        en: `${titleEn} (${fromFormat.shortName} → ${toFormat.shortName}) — ToolVerse`,
-        ur: `${titleUr} — ToolVerse`,
+        en: `${titleEn} (${fromFormat.shortName} → ${toFormat.shortName}) — ToolKoraHub`,
+        ur: `${titleUr} — ToolKoraHub`,
       },
       seoDescription: { en: summaryEn, ur: summaryUr },
       categoryName: { en: 'Colour Converters', ur: 'رنگ کنورٹرز' },

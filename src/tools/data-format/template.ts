@@ -149,8 +149,8 @@ export function createDataFormatConverterTool(options: DataFormatToolOptions) {
       title: { en: titleEn, ur: titleUr },
       summary: { en: summaryEn, ur: summaryUr },
       seoTitle: {
-        en: `${titleEn} (${fromFormat.ext} to ${toFormat.ext}) — ToolVerse`,
-        ur: `${titleUr} (${fromFormat.ext} → ${toFormat.ext}) — ToolVerse`,
+        en: `${titleEn} (${fromFormat.ext} to ${toFormat.ext}) — ToolKoraHub`,
+        ur: `${titleUr} (${fromFormat.ext} → ${toFormat.ext}) — ToolKoraHub`,
       },
       seoDescription: { en: summaryEn, ur: summaryUr },
       categoryName: {

@@ -134,7 +134,7 @@ export const specsBatch2: TextToolSpec[] = [
   mk('logo-maker', 'Logo Maker', 'لوگو میکر (Logo Maker)',
     'Create a clean text logo as SVG code.',
     ['logo maker', 'text logo generator', 'logo banao'],
-    [txt('brand', 'Brand name', 'ToolVerse'), txt('colour', 'Colour (HEX)', '#0F766E')],
+    [txt('brand', 'Brand name', 'ToolKoraHub'), txt('colour', 'Colour (HEX)', '#0F766E')],
     ({ brand, colour }) => {
       const b = requireText(brand, 'Brand name').trim();
       const c = hex(colour);
@@ -238,7 +238,7 @@ export const specsBatch2: TextToolSpec[] = [
   mk('mind-map-maker', 'Mind Map Maker', 'مائنڈ میپ میکر (Mind Map Maker)',
     'Make a mind map with a centre and branches as SVG.',
     ['mind map maker', 'mindmap generator'],
-    [txt('centre', 'Centre idea', 'ToolVerse'), area('branches', 'Branches, one per line', 'PDF tools\nImage tools\nLanguages\nSEO')],
+    [txt('centre', 'Centre idea', 'ToolKoraHub'), area('branches', 'Branches, one per line', 'PDF tools\nImage tools\nLanguages\nSEO')],
     ({ centre, branches }) => {
       const c = requireText(centre, 'Centre idea').trim();
       const bs = lines(branches, 'Branches').slice(0, 8);
@@ -268,7 +268,7 @@ export const specsBatch2: TextToolSpec[] = [
   mk('mockup-generator', 'Mockup Generator', 'موک اپ جنریٹر (Mockup Generator)',
     'Put your app name in a phone mockup as SVG.',
     ['mockup generator', 'phone mockup maker'],
-    [txt('app', 'App name', 'ToolVerse'), txt('colour', 'Colour (HEX)', '#0F766E')],
+    [txt('app', 'App name', 'ToolKoraHub'), txt('colour', 'Colour (HEX)', '#0F766E')],
     ({ app, colour }) => {
       const a = esc(requireText(app, 'App name').trim());
       const c = hex(colour);
@@ -396,7 +396,7 @@ export const specsBatch2: TextToolSpec[] = [
   mk('certificate-maker', 'Certificate Maker', 'سرٹیفکیٹ میکر (Certificate Maker)',
     'Create a certificate of achievement as SVG.',
     ['certificate maker', 'certificate generator'],
-    [txt('name', 'Recipient name', 'Ali Hassan'), txt('award', 'For what?', 'Best Student'), txt('issuer', 'Issued by', 'ToolVerse Academy')],
+    [txt('name', 'Recipient name', 'Ali Hassan'), txt('award', 'For what?', 'Best Student'), txt('issuer', 'Issued by', 'ToolKoraHub Academy')],
     ({ name, award, issuer }) => ({
       formattedResult: `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850">\n  <rect width="1200" height="850" fill="#FFFBEB"/>\n  <rect x="40" y="40" width="1120" height="770" fill="none" stroke="#B45309" stroke-width="6"/>\n  <text x="600" y="190" font-family="Georgia, serif" font-size="64" text-anchor="middle">Certificate of Achievement</text>\n  <text x="600" y="300" font-family="Arial" font-size="34" text-anchor="middle">This is proudly presented to</text>\n  <text x="600" y="420" font-family="Georgia, serif" font-size="84" font-weight="700" text-anchor="middle">${esc(title(name))}</text>\n  <text x="600" y="520" font-family="Arial" font-size="38" text-anchor="middle">for ${esc(requireText(award, 'Award').trim())}</text>\n  <text x="600" y="700" font-family="Arial" font-size="34" text-anchor="middle">${esc(title(issuer))}</text>\n</svg>`,
       detailText: 'Landscape certificate SVG — print at A4',

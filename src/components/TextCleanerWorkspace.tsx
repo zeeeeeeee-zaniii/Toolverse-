@@ -91,7 +91,7 @@ export const TextCleanerWorkspace: React.FC<TextCleanerWorkspaceProps> = ({
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'toolverse-cleaned-text.txt';
+    link.download = 'toolkorahub-cleaned-text.txt';
     document.body.appendChild(link);
     link.click();
     link.remove();

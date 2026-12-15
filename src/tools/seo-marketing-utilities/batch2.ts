@@ -48,7 +48,7 @@ const specs: TextToolSpec[] = [
       packed.set(salt); packed.set(iv, salt.length); packed.set(cipher, salt.length + iv.length);
       return out(b64(packed), 'AES-256-GCM with 100k PBKDF2 rounds. Decrypt with the same password in Decryption Tool'); }, 'AES-256-GCM + PBKDF2'),
   mk('decryption-tool', 'Decryption Tool', 'Decrypt text encrypted with the Encryption Tool.', ['decryption tool', 'decrypt text'],
-    [ta('cipher', 'Encrypted base64 text', ''), t('password', 'Password', 'correct horse battery')],
+    [ta('cipher', 'Encrypted base64 text', '7a00BU5vyRAcE/YdxYBXrgaGx+QecbQuYMNiBhmza34f+SxilDeQecgCfBDivrgh9RNfIpeILSfttpq1amRUOTo='), t('password', 'Password', 'correct horse battery')],
     async ({ cipher, password }) => { let packed: Uint8Array;
       try { packed = unb64(req(cipher, 'Encrypted text')); } catch { throw new Error('That is not valid base64 encrypted text.'); }
       if (packed.length < 29) throw new Error('Encrypted text is too short — paste the full output.');
@@ -74,7 +74,7 @@ const specs: TextToolSpec[] = [
       return out(`From: ${get('From')}\nSubject: ${get('Subject')}\nDate: ${get('Date')}\nSPF: ${auth('spf')} · DKIM: ${auth('dkim')} · DMARC: ${auth('dmarc')}`,
         'All three “pass” is a good sign; fails can mean spoofing or misconfiguration'); }, 'header field + auth parsing'),
   mk('checksum-generator', 'Checksum Generator', 'SHA-256 checksum of any text to verify copies match.', ['checksum generator', 'sha256 checksum'],
-    [ta('text', 'Text to checksum', 'Hello ToolVerse')],
+    [ta('text', 'Text to checksum', 'Hello ToolKoraHub')],
     async ({ text }) => { const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(req(text, 'Text'))));
       return out([...digest].map((b) => b.toString(16).padStart(2, '0')).join(''), 'Same text always gives the same checksum — one changed letter changes everything'); }, 'SHA-256 digest'),
   mk('qr-code-safety-checker', 'QR Code Safety Checker', 'Check a scanned QR link for common scam patterns before opening.', ['qr code safety checker', 'qr link check'],

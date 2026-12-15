@@ -77,8 +77,8 @@ export function createCalculatorTool(spec: CalculatorSpec): EngineToolDefinition
       title: { en: spec.titleEn, ur: spec.titleUr },
       summary: { en: spec.summaryEn, ur: spec.summaryUr },
       seoTitle: {
-        en: `${spec.titleEn} — Free Online — ToolVerse`,
-        ur: `${spec.titleUr} — مفت آن لائن — ToolVerse`,
+        en: `${spec.titleEn} — Free Online — ToolKoraHub`,
+        ur: `${spec.titleUr} — مفت آن لائن — ToolKoraHub`,
       },
       seoDescription: { en: spec.summaryEn, ur: spec.summaryUr },
       categoryName: CALCULATOR_MATH_CATEGORY,
@@ -150,8 +150,8 @@ export function createMixedCalculatorTool(spec: MixedCalculatorSpec): EngineTool
       title: { en: spec.titleEn, ur: spec.titleUr },
       summary: { en: spec.summaryEn, ur: spec.summaryUr },
       seoTitle: {
-        en: `${spec.titleEn} — Free Online — ToolVerse`,
-        ur: `${spec.titleUr} — مفت آن لائن — ToolVerse`,
+        en: `${spec.titleEn} — Free Online — ToolKoraHub`,
+        ur: `${spec.titleUr} — مفت آن لائن — ToolKoraHub`,
       },
       seoDescription: { en: spec.summaryEn, ur: spec.summaryUr },
       categoryName: CALCULATOR_MATH_CATEGORY,

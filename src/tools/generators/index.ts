@@ -367,7 +367,7 @@ const specs: TextToolSpec[] = [
     summaryUr: 'ہاں/نہ کا سوال پوچھیں اور جادوئی گیند ہلائیں۔',
     methodText: 'One of the classic 20 answers, crypto-random',
     keywords: ['magic 8 ball', 'magic eight ball online'],
-    fields: [{ name: 'question', labelEn: 'Your question', labelUr: 'آپ کا سوال', kind: 'text', defaultValue: 'Will ToolVerse launch this year?' }],
+    fields: [{ name: 'question', labelEn: 'Your question', labelUr: 'آپ کا سوال', kind: 'text', defaultValue: 'Will ToolKoraHub launch this year?' }],
     compute: ({ question }) => {
       const answers = [
         'It is certain', 'It is decidedly so', 'Without a doubt', 'Yes definitely',
@@ -431,7 +431,7 @@ const specs: TextToolSpec[] = [
     summaryUr: 'اپنے کلیدی لفظ سے ڈومین نام کے خیالات بنائیں۔',
     methodText: 'Keyword combined with prefixes, suffixes and common endings',
     keywords: ['domain name generator', 'domain ideas'],
-    fields: [{ name: 'keyword', labelEn: 'Keyword', labelUr: 'کلیدی لفظ', kind: 'text', defaultValue: 'toolverse' }],
+    fields: [{ name: 'keyword', labelEn: 'Keyword', labelUr: 'کلیدی لفظ', kind: 'text', defaultValue: 'toolkorahub' }],
     compute: ({ keyword }) => {
       const base = String(keyword ?? '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '');
       if (!base) throw new Error('Enter a keyword using letters A–Z.');
@@ -523,7 +523,7 @@ const specs: TextToolSpec[] = [
     summaryUr: 'اپنے برانڈ کے لیے مختصر ٹیگ لائن کے خیالات بنائیں۔',
     methodText: 'Your keyword placed into short tagline patterns',
     keywords: ['tagline generator', 'brand tagline ideas'],
-    fields: [{ name: 'keyword', labelEn: 'Brand or keyword', labelUr: 'برانڈ یا کلیدی لفظ', kind: 'text', defaultValue: 'ToolVerse' }],
+    fields: [{ name: 'keyword', labelEn: 'Brand or keyword', labelUr: 'برانڈ یا کلیدی لفظ', kind: 'text', defaultValue: 'ToolKoraHub' }],
     compute: ({ keyword }) => {
       const value = requireText(keyword, 'Keyword').trim();
       const patterns = [

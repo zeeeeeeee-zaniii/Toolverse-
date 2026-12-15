@@ -81,7 +81,7 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
           }}
         >
           <ArrowLeft className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} strokeWidth={1.5} />
-          <span>Public ToolVerse</span>
+          <span>Public ToolKoraHub</span>
         </a>
 
         <button
@@ -109,7 +109,7 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
           <div className="flex items-center gap-2 mb-3">
             <ShieldCheck className="w-4 h-4" style={{ color: 'var(--tv-sage-ink)' }} strokeWidth={1.5} />
             <p className="tv-smallcaps text-xs m-0" style={{ color: 'var(--tv-gold-ink)' }}>
-              ToolVerse Private Workbench · Zainab Fatima Only
+              ToolKoraHub Private Workbench · Zainab Fatima Only
             </p>
           </div>
 

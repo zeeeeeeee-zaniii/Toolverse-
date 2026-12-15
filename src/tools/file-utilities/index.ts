@@ -297,7 +297,7 @@ const specs: FileToolSpec[] = [
       return dl(enc.encode(doc), 'cover-letter.txt', 'text/plain', doc, 'Personalise one line about the company before sending'); },
     { noFile: true }),
   mk('quote-maker', 'Quote Maker', 'Make a clean business quote/invoice summary.', ['quote maker', 'quotation banao'],
-    [field('business', 'Your business', 'ToolVerse Studio'), field('client', 'Client', 'Client Name'),
+    [field('business', 'Your business', 'ToolKoraHub Studio'), field('client', 'Client', 'Client Name'),
      area('items', 'Items (name = price, one per line)', 'Website landing page = 15000\nGoogle profile setup = 3000')],
     (c) => { const v = c.values; let total = 0; const lines: string[] = [];
       for (const raw of String(v.items).split('\n')) { const m = raw.match(/^(.+?)=\s*([\d,]+)/); if (!m) continue;
@@ -314,7 +314,7 @@ const specs: FileToolSpec[] = [
       return dl(enc.encode(doc), 'service-agreement.txt', 'text/plain', doc, 'Simple draft — for big deals, get a lawyer to review'); },
     { noFile: true }),
   mk('barcode-generator', 'Barcode Generator', 'Generate a Code 39 barcode as SVG.', ['barcode generator', 'barcode banao'],
-    [field('text', 'Barcode text (letters/numbers)', 'TOOLVERSE-2026')],
+    [field('text', 'Barcode text (letters/numbers)', 'TOOLKORAHUB-2026')],
     (c) => { const svg = barcodeSvg(String(c.values.text));
       return dl(enc.encode(svg), 'barcode.svg', 'image/svg+xml', `Barcode for "${String(c.values.text).toUpperCase()}"`, 'Code 39 SVG — print or embed anywhere'); },
     { noFile: true }),

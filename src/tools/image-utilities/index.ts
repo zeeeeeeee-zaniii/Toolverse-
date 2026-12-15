@@ -33,7 +33,7 @@ const specs: ImageToolSpec[] = [
   simple('image-rotator', 'Image Rotator', 'Rotate an image by any angle, free in your browser.', ['rotate image', 'tasveer ghumao'], [num('angle', 'Angle (degrees)', 90)], (r, v) => rotateAngle(r, +v.angle), 'rotation, transparent corners for non-90° angles'),
   simple('image-flipper', 'Image Flipper', 'Flip an image horizontally or vertically, free in your browser.', ['flip image', 'mirror image'], [text('mode', 'Mode: horizontal, vertical or both', 'horizontal')], (r, v) => flip(r, String(v.mode)), 'exact mirror flip'),
   { slug: 'watermark-adder', titleEn: 'Watermark Adder', summaryEn: 'Add a text watermark to an image, free in your browser.', keywords: ['watermark image', 'tasveer par naam'], methodText: 'bitmap text watermark, chosen opacity',
-    fields: [text('watermark', 'Watermark text', 'TOOLVERSE'), num('opacity', 'Opacity % (5-100)', 45), num('size', 'Text size (1-20)', 4)],
+    fields: [text('watermark', 'Watermark text', 'TOOLKORAHUB'), num('opacity', 'Opacity % (5-100)', 45), num('size', 'Text size (1-20)', 4)],
     run: async (ctx) => { const r = await ctx.raster(); const out = drawText(r, String(ctx.values.watermark), r.width / 2, r.height / 2, Math.max(1, Math.min(20, Math.floor(+ctx.values.size))), [255, 255, 255], Math.max(0.05, Math.min(1, +ctx.values.opacity / 100))); return png(out, ctx.fileName, 'watermarked', 'Watermark added'); } },
   { slug: 'meme-maker', titleEn: 'Meme Maker', summaryEn: 'Add top and bottom meme text to an image, free in your browser.', keywords: ['meme maker', 'meme banao'], methodText: 'bold bitmap top/bottom text with dark outline pass',
     fields: [text('top', 'Top text', 'WHEN THE CODE'), text('bottom', 'Bottom text', 'WORKS FIRST TRY'), num('size', 'Text size (1-20)', 5)],
@@ -124,7 +124,7 @@ specs.push(
       const uri = `data:${mime};base64,${bytesToBase64(ctx.bytes)}`;
       return { formattedResult: uri, detailText: `${formatBytes(ctx.bytes.length)} ${ctx.format} → ${uri.length} characters.` }; } },
   { slug: 'base64-to-image-converter', titleEn: 'Base64 to Image Converter', summaryEn: 'Turn Base64 text back into a downloadable image file.', keywords: ['base64 to image'], methodText: 'exact Base64 decode', noFile: true,
-    fields: [area('base64', 'Base64 or data URI', '')],
+    fields: [area('base64', 'Base64 or data URI', 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAwMCAO+ip1sAAAAASUVORK5CYII=')],
     run: async (ctx) => { const raw = String(ctx.values.base64).trim(); if (!raw) throw new Error('Paste Base64 text first.');
       const bytes = base64ToBytes(raw); const fmt = bytes[0] === 137 ? 'png' : bytes[0] === 0xff ? 'jpg' : bytes[0] === 0x47 ? 'gif' : 'bin';
       return { formattedResult: `Image ready — ${formatBytes(bytes.length)} (${fmt.toUpperCase()})`, detailText: 'Decoded locally, 0 bytes uploaded.',
@@ -137,7 +137,7 @@ specs.push(
       return { formattedResult: art, detailText: `${w}×${h} characters.` }; } },
   { slug: 'image-to-css-converter', titleEn: 'Image to CSS Converter', summaryEn: 'Get CSS background code with your image embedded as a data URI.', keywords: ['image to css'], methodText: 'data URI background CSS', fields: [],
     run: async (ctx) => { const r = await ctx.raster(); const mime = ctx.format === 'JPEG' ? 'image/jpeg' : `image/${ctx.format.toLowerCase()}`;
-      return { formattedResult: `.toolverse-image {\n  width: ${r.width}px;\n  height: ${r.height}px;\n  background-image: url("data:${mime};base64,${bytesToBase64(ctx.bytes)}");\n  background-size: cover;\n}`,
+      return { formattedResult: `.toolkorahub-image {\n  width: ${r.width}px;\n  height: ${r.height}px;\n  background-image: url("data:${mime};base64,${bytesToBase64(ctx.bytes)}");\n  background-size: cover;\n}`,
         detailText: 'Self-contained CSS; large images make large CSS.' }; } },
   simple('image-to-pixel-art-converter', 'Image to Pixel Art Converter', 'Turn an image into pixel art, free in your browser.', ['pixel art'], [num('pixels', 'Pixel art width', 48)], (r, v) => { const w = Math.max(8, Math.floor(+v.pixels)); const h = Math.max(1, Math.round(w * r.height / r.width)); return resizeNearest(resizeBilinear(r, w, h), w * 8, h * 8); }, 'downscale then nearest-neighbour upscale'),
   { slug: 'image-to-emoji-converter', titleEn: 'Image to Emoji Converter', summaryEn: 'Turn an image into emoji art, free in your browser.', keywords: ['emoji art'], methodText: 'nearest emoji colour blocks', fields: [num('width', 'Width (emoji)', 32)],

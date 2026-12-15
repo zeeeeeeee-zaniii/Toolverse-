@@ -147,7 +147,7 @@ export const specsBatch2: TextToolSpec[] = [
   mk('serp-preview', 'SERP Preview', 'سرپ پریویو (SERP Preview)',
     'Preview how your title, URL and description may look in Google results.',
     ['google serp preview', 'search result preview'],
-    [field('title', 'Page title', 'Free Online Tools — ToolVerse'),
+    [field('title', 'Page title', 'Free Online Tools — ToolKoraHub'),
      field('url', 'Page URL', 'https://example.com/tools'),
      field('description', 'Meta description', 'Free PDF, image and text tools that run in your browser.')],
     ({ title, url, description }) => {
@@ -163,7 +163,7 @@ export const specsBatch2: TextToolSpec[] = [
   mk('schema-markup-generator', 'Schema Markup Generator', 'اسکیما مارک اپ جنریٹر (Schema Markup)',
     'Generate Organization JSON-LD schema markup.',
     ['json-ld generator', 'organization schema'],
-    [field('name', 'Organization name', 'ToolVerse'),
+    [field('name', 'Organization name', 'ToolKoraHub'),
      field('url', 'Website URL', 'https://example.com/'),
      field('logo', 'Logo URL', 'https://example.com/logo.png')],
     ({ name, url, logo }) => {

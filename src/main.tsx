@@ -27,7 +27,7 @@ class AppErrorBoundary extends React.Component<
           <div className="max-w-md w-full rounded-2xl border p-6 space-y-4 text-center" style={{ backgroundColor: 'var(--tv-surface, #ffffff)', borderColor: 'var(--tv-hairline, rgba(182,139,58,0.28))' }}>
             <h1 className="text-xl font-bold">Unable to open this page cleanly</h1>
             <p className="text-sm opacity-80">
-              Please refresh once to clear saved page files and reload Toolverse on this device.
+              Please refresh once to clear saved page files and reload ToolKoraHub on this device.
             </p>
             <button
               type="button"
@@ -35,7 +35,7 @@ class AppErrorBoundary extends React.Component<
               className="px-4 py-2.5 rounded-xl text-sm font-semibold"
               style={{ backgroundColor: 'var(--tv-burgundy, #731a2f)', color: '#fffdf9' }}
             >
-              Reload Toolverse
+              Reload ToolKoraHub
             </button>
           </div>
         </main>

@@ -102,7 +102,7 @@ export const TextDiffCheckerWorkspace: React.FC<TextDiffCheckerWorkspaceProps> =
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'toolverse-diff-report.txt';
+    link.download = 'toolkorahub-diff-report.txt';
     document.body.appendChild(link);
     link.click();
     link.remove();

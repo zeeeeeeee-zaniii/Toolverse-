@@ -193,7 +193,7 @@ const specs: TextToolSpec[] = [
     summaryUr: 'کسی بھی متن کو حرف بہ حرف الٹا کریں، مفت براؤزر میں۔',
     methodText: 'Characters reversed in order (Unicode-safe)',
     keywords: ['text reverser', 'reverse text', 'ulta text', 'text ulta karo'],
-    fields: [textField('ToolVerse makes free tools')],
+    fields: [textField('ToolKoraHub makes free tools')],
     compute: ({ text }) => {
       const value = requireText(text);
       const result = [...value].reverse().join('');

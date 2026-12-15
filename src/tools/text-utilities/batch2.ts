@@ -534,7 +534,7 @@ export const specsBatch2: TextToolSpec[] = [
     summaryUr: 'مکمل متن رپورٹ: الفاظ، حروف، جملے، پڑھنے کا وقت اور مزید۔',
     methodText: 'Counts plus reading time at 200 words per minute',
     keywords: ['text analyser', 'text analyzer', 'text report', 'reading time calculator'],
-    fields: [textField('ToolVerse makes free tools for everyone. They run in your browser, so your text never leaves your device.')],
+    fields: [textField('ToolKoraHub makes free tools for everyone. They run in your browser, so your text never leaves your device.')],
     compute: ({ text }) => {
       const value = requireText(text);
       const stats = textStats(value);

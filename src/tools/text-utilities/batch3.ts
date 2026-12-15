@@ -429,7 +429,7 @@ export const specsBatch3: TextToolSpec[] = [
   mk('text-decryptor', 'Text Decryptor', 'متن ڈیکرپٹر (Text Decryptor)',
     'Decrypt AES-256-GCM text encrypted with the Text Encryptor.',
     ['decrypt text password', 'aes text decryption'],
-    [textField('Paste encrypted text here'), keyField('my-password', 'Password')],
+    [textField('iJnAto8xMJdEVkEs7rdObT+UbOWH6QPlGOnYTXS4jVleS8YMN8KDPyqqDpTnOp3FkpvyCFY9/Tjs8A=='), keyField('my-password', 'Password')],
     async ({ text, key }) => {
       let packed: Uint8Array;
       try { packed = b64decode(requireText(text, 'Encrypted text')); }

@@ -327,7 +327,7 @@ export default function AdminApp() {
               </span>
               <div className="min-w-0">
                 <span className="tv-display text-lg sm:text-xl block truncate" style={{ color: 'var(--tv-ink)' }}>
-                  Toolverse Workbench
+                  ToolKoraHub Workbench
                 </span>
                 <span className="tv-smallcaps text-[10px] block" style={{ color: 'var(--tv-gold-ink)' }}>
                   FREE BROWSER TOOLS · {authStatus.actor ?? 'Zainab Fatima'}

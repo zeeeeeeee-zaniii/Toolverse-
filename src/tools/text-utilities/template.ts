@@ -263,8 +263,8 @@ export function createTextTool(
       title: { en: spec.titleEn, ur: spec.titleUr },
       summary: { en: spec.summaryEn, ur: spec.summaryUr },
       seoTitle: {
-        en: `${spec.titleEn} — Free Online — ToolVerse`,
-        ur: `${spec.titleUr} — مفت آن لائن — ToolVerse`,
+        en: `${spec.titleEn} — Free Online — ToolKoraHub`,
+        ur: `${spec.titleUr} — مفت آن لائن — ToolKoraHub`,
       },
       seoDescription: { en: spec.summaryEn, ur: spec.summaryUr },
       categoryName: category.categoryName,

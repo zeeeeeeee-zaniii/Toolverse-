@@ -38,7 +38,7 @@ export function createFileTool(spec: FileToolSpec): EngineToolDefinition {
     metadata: {
       title: { en: spec.titleEn, ur: `${spec.titleEn} (File)` },
       summary: { en: spec.summaryEn, ur: 'فائل براؤزر میں ہی پروسیس ہوتی ہے — کوئی فائل اپلوڈ نہیں ہوتی، 0 بائٹس۔' },
-      seoTitle: { en: `${spec.titleEn} — Free Online — ToolVerse`, ur: `${spec.titleEn} — مفت آن لائن — ToolVerse` },
+      seoTitle: { en: `${spec.titleEn} — Free Online — ToolKoraHub`, ur: `${spec.titleEn} — مفت آن لائن — ToolKoraHub` },
       seoDescription: { en: spec.summaryEn, ur: 'فائل براؤزر میں ہی پروسیس ہوتی ہے — 0 بائٹس اپلوڈ۔' },
       categoryName: spec.category?.categoryName ?? FILE_UTILITIES_CATEGORY,
       keywords: Array.from(new Set([spec.slug, spec.titleEn.toLowerCase(), 'file', 'online', ...spec.keywords])),

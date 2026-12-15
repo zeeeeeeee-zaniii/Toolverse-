@@ -132,13 +132,13 @@ export const developerMega2: TextToolSpec[] = [
     }, 'First row header, pipes escaped'),
   mk('json-to-properties-converter', 'JSON to Properties Converter', 'Flatten JSON into Java .properties key=value lines.',
     ['json to properties', 'properties file'],
-    [a('json', 'JSON', '{\n  "app": { "name": "Toolverse", "port": 8080 },\n  "debug": true\n}')],
+    [a('json', 'JSON', '{\n  "app": { "name": "ToolKoraHub", "port": 8080 },\n  "debug": true\n}')],
     ({ json }) => out(flatJson(json).map(([k, v]) => `${k}=${v}`).join('\n'),
       'Nested keys flattened with dots — arrays use numeric suffixes'),
     'JSON flattened to dotted keys'),
   mk('properties-to-json-converter', 'Properties to JSON Converter', 'Turn .properties lines back into nested JSON.',
     ['properties to json', 'properties file json'],
-    [a('props', '.properties content', 'app.name=Toolverse\napp.port=8080\ndebug=true')],
+    [a('props', '.properties content', 'app.name=ToolKoraHub\napp.port=8080\ndebug=true')],
     ({ props }) => {
       const pairs: [string, string][] = lines(props, 'Properties')
         .filter((l) => !l.startsWith('#') && !l.startsWith('!'))
@@ -171,7 +171,7 @@ export const developerMega2: TextToolSpec[] = [
     'Keys upper-snaked, values quoted when needed'),
   mk('json-to-plist-converter', 'JSON to Plist Converter', 'Convert JSON to an Apple XML property list.',
     ['json to plist', 'plist generator'],
-    [a('json', 'JSON', '{\n  "name": "Toolverse",\n  "version": 3,\n  "free": true,\n  "tags": ["tools", "urdu"]\n}')],
+    [a('json', 'JSON', '{\n  "name": "ToolKoraHub",\n  "version": 3,\n  "free": true,\n  "tags": ["tools", "urdu"]\n}')],
     ({ json }) => {
       const render = (v: unknown, ind: string): string => {
         if (Array.isArray(v)) return `${ind}<array>\n${v.map((x) => render(x, ind + '  ')).join('\n')}\n${ind}</array>`;
@@ -187,7 +187,7 @@ export const developerMega2: TextToolSpec[] = [
     }, 'JSON types mapped to plist types'),
   mk('plist-to-json-converter', 'Plist to JSON Converter', 'Parse an XML plist (dict/array/string/number/bool) into JSON.',
     ['plist to json', 'plist parser'],
-    [a('plist', 'XML plist', '<?xml version="1.0" encoding="UTF-8"?>\n<plist version="1.0">\n<dict>\n  <key>name</key>\n  <string>Toolverse</string>\n  <key>version</key>\n  <integer>3</integer>\n  <key>free</key>\n  <true/>\n</dict>\n</plist>')],
+    [a('plist', 'XML plist', '<?xml version="1.0" encoding="UTF-8"?>\n<plist version="1.0">\n<dict>\n  <key>name</key>\n  <string>ToolKoraHub</string>\n  <key>version</key>\n  <integer>3</integer>\n  <key>free</key>\n  <true/>\n</dict>\n</plist>')],
     ({ plist }) => {
       const src = req(plist, 'Plist');
       let pos = src.indexOf('<dict>'); const arrPos = src.indexOf('<array>');
@@ -308,7 +308,7 @@ export const developerMega2: TextToolSpec[] = [
     }, 'Crypto-random test addresses'),
   mk('openapi-validator', 'OpenAPI Validator', 'Check an OpenAPI 3.x JSON document for required structure.',
     ['openapi validator', 'swagger validator'],
-    [a('doc', 'OpenAPI JSON', '{\n  "openapi": "3.0.3",\n  "info": { "title": "Toolverse API", "version": "1.0.0" },\n  "paths": {\n    "/tools": { "get": { "responses": { "200": { "description": "OK" } } } }\n  }\n}')],
+    [a('doc', 'OpenAPI JSON', '{\n  "openapi": "3.0.3",\n  "info": { "title": "ToolKoraHub API", "version": "1.0.0" },\n  "paths": {\n    "/tools": { "get": { "responses": { "200": { "description": "OK" } } } }\n  }\n}')],
     ({ doc }) => {
       const data = parseJson(doc, 'OpenAPI JSON') as Record<string, unknown>;
       const errors: string[] = [], warnings: string[] = [];
@@ -428,7 +428,7 @@ function rtfToText(rtf: string): string {
   if (!s) throw new Error('No readable text found in that RTF.');
   return s;
 }
-const SAMPLE_RTF = '{\\rtf1\\ansi\\deff0 {\\fonttbl {\\f0 Arial;}}\\f0\\fs24 Hello from Toolverse\\par\\par Made by Zainab Fatima}';
+const SAMPLE_RTF = '{\\rtf1\\ansi\\deff0 {\\fonttbl {\\f0 Arial;}}\\f0\\fs24 Hello from ToolKoraHub\\par\\par Made by Zainab Fatima}';
 const rtfInput = (slug: string, title: string, ext: string, mime: string,
   convert: (text: string) => string, note: string): FileToolSpec =>
   fmk(slug, title, `Convert RTF content to ${ext.toUpperCase()} in your browser.`,
@@ -476,26 +476,26 @@ export const fileMega2: FileToolSpec[] = [
         `Extracted ${entries.length} file(s):\n${entries.map((e) => `${e.name} (${e.bytes.length.toLocaleString()} bytes)`).join('\n')}`,
         'Download is a ZIP containing every file from the tar'); }),
   toRtfTool('txt-to-rtf-converter', 'TXT to RTF Converter', 'Plain text',
-    'Hello from Toolverse\n\nMade by Zainab Fatima', (s) => s, 'Arial 12pt RTF — opens in Word/WordPad/LibreOffice'),
+    'Hello from ToolKoraHub\n\nMade by Zainab Fatima', (s) => s, 'Arial 12pt RTF — opens in Word/WordPad/LibreOffice'),
   rtfInput('rtf-to-txt-converter', 'RTF to TXT Converter', 'txt', 'text/plain', (x) => x, 'Plain text extracted, formatting removed'),
   rtfInput('rtf-to-html-converter', 'RTF to HTML Converter', 'html', 'text/html',
     (x) => `<!DOCTYPE html>\n<html lang="en">\n<head><meta charset="utf-8"><title>Converted document</title></head>\n<body>\n${x.split(/\n{2,}/).map((p) => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('\n')}\n</body>\n</html>`,
     'Paragraphs preserved — rich RTF styling is simplified'),
   rtfInput('rtf-to-md-converter', 'RTF to MD Converter', 'md', 'text/markdown', (x) => x, 'Markdown text — paragraphs preserved'),
   toRtfTool('md-to-rtf-converter', 'MD to RTF Converter', 'Markdown',
-    '# Hello Toolverse\n\nThis is **bold** text.\n\n- First point\n- Second point',
+    '# Hello ToolKoraHub\n\nThis is **bold** text.\n\n- First point\n- Second point',
     (s) => s.replace(/^#{1,6}\s+/gm, '').replace(/\*\*([^*]+)\*\*/g, '$1').replace(/\*([^*]+)\*/g, '$1')
       .replace(/`([^`]+)`/g, '$1').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1'),
     'Markdown markers stripped, text kept in RTF'),
   toRtfTool('html-to-rtf-converter', 'HTML to RTF Converter', 'HTML',
-    '<h1>Hello Toolverse</h1><p>Made by <b>Zainab Fatima</b>.</p>',
+    '<h1>Hello ToolKoraHub</h1><p>Made by <b>Zainab Fatima</b>.</p>',
     (s) => unesc(s.replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|h[1-6]|li|div)>/gi, '\n').replace(/<[^>]+>/g, ''))
       .split('\n').map((l) => l.trim()).filter(Boolean).join('\n'),
     'Tags stripped, block breaks kept'),
   toRtfTool('csv-to-rtf-converter', 'CSV to RTF Converter', 'CSV data', SAMPLE_CSV,
     (s) => parseCsv(s).map((r) => r.join('\t')).join('\n'), 'Rows tab-separated in RTF — paste into a table if needed'),
   toRtfTool('json-to-rtf-converter', 'JSON to RTF Converter', 'JSON',
-    '{\n  "name": "Toolverse",\n  "owner": "Zainab Fatima",\n  "free": true\n}',
+    '{\n  "name": "ToolKoraHub",\n  "owner": "Zainab Fatima",\n  "free": true\n}',
     (s) => JSON.stringify(parseJson(s), null, 2), 'Pretty-printed JSON inside RTF'),
   fmk('file-organizer', 'File Organizer', 'Plan folders for a list of file names, grouped by type.',
     ['file organizer', 'organize files'],
@@ -602,14 +602,14 @@ function parseTtml(src: string): Cue[] {
 const toSrt = (cues: Cue[]) => cues.map((c, i) => `${i + 1}\n${fmtClock(c.start, ',')} --> ${fmtClock(c.end, ',')}\n${c.text}`).join('\n\n') + '\n';
 const toVtt = (cues: Cue[]) => 'WEBVTT\n\n' + cues.map((c) => `${fmtClock(c.start, '.')} --> ${fmtClock(c.end, '.')}\n${c.text}`).join('\n\n') + '\n';
 const assClock = (sec: number) => fmtClock(sec, '.').slice(1, -1);
-const toAss = (cues: Cue[]) => `[Script Info]\nTitle: Toolverse subtitles\nScriptType: v4.00+\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Default,Arial,20,&H00FFFFFF,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,2,0,2,10,10,10,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n${cues.map((c) => `Dialogue: 0,${assClock(c.start)},${assClock(c.end)},Default,,0,0,0,,${c.text.replace(/\n/g, '\\N')}`).join('\n')}\n`;
+const toAss = (cues: Cue[]) => `[Script Info]\nTitle: ToolKoraHub subtitles\nScriptType: v4.00+\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Default,Arial,20,&H00FFFFFF,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,2,0,2,10,10,10,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n${cues.map((c) => `Dialogue: 0,${assClock(c.start)},${assClock(c.end)},Default,,0,0,0,,${c.text.replace(/\n/g, '\\N')}`).join('\n')}\n`;
 const toSbv = (cues: Cue[]) => cues.map((c) => `${fmtClock(c.start, '.')},${fmtClock(c.end, '.')}\n${c.text}`).join('\n\n') + '\n';
 const toTtml = (cues: Cue[]) => `<?xml version="1.0" encoding="UTF-8"?>\n<tt xmlns="http://www.w3.org/ns/ttml"><body><div>\n${cues.map((c) => `<p begin="${fmtClock(c.start, '.')}" end="${fmtClock(c.end, '.')}">${esc(c.text).replace(/\n/g, '<br/>')}</p>`).join('\n')}\n</div></body></tt>\n`;
-const SAMPLE_SRT = '1\n00:00:01,000 --> 00:00:04,000\nAssalam-o-Alaikum, welcome to Toolverse.\n\n2\n00:00:05,000 --> 00:00:08,500\nToday we convert subtitles.\n';
-const SAMPLE_VTT = 'WEBVTT\n\n00:00:01.000 --> 00:00:04.000\nAssalam-o-Alaikum, welcome to Toolverse.\n\n00:00:05.000 --> 00:00:08.500\nToday we convert subtitles.\n';
-const SAMPLE_ASS = '[Script Info]\nTitle: Sample\nScriptType: v4.00+\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 0,0:00:01.00,0:00:04.00,Default,,0,0,0,,Assalam-o-Alaikum, welcome to Toolverse.\nDialogue: 0,0:00:05.00,0:00:08.50,Default,,0,0,0,,Today we convert subtitles.\n';
-const SAMPLE_SBV = '0:00:01.000,0:00:04.000\nAssalam-o-Alaikum, welcome to Toolverse.\n\n0:00:05.000,0:00:08.500\nToday we convert subtitles.\n';
-const SAMPLE_TTML = '<?xml version="1.0" encoding="UTF-8"?>\n<tt xmlns="http://www.w3.org/ns/ttml"><body><div>\n<p begin="00:00:01.000" end="00:00:04.000">Assalam-o-Alaikum, welcome to Toolverse.</p>\n<p begin="00:00:05.000" end="00:00:08.500">Today we convert subtitles.</p>\n</div></body></tt>';
+const SAMPLE_SRT = '1\n00:00:01,000 --> 00:00:04,000\nAssalam-o-Alaikum, welcome to ToolKoraHub.\n\n2\n00:00:05,000 --> 00:00:08,500\nToday we convert subtitles.\n';
+const SAMPLE_VTT = 'WEBVTT\n\n00:00:01.000 --> 00:00:04.000\nAssalam-o-Alaikum, welcome to ToolKoraHub.\n\n00:00:05.000 --> 00:00:08.500\nToday we convert subtitles.\n';
+const SAMPLE_ASS = '[Script Info]\nTitle: Sample\nScriptType: v4.00+\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 0,0:00:01.00,0:00:04.00,Default,,0,0,0,,Assalam-o-Alaikum, welcome to ToolKoraHub.\nDialogue: 0,0:00:05.00,0:00:08.50,Default,,0,0,0,,Today we convert subtitles.\n';
+const SAMPLE_SBV = '0:00:01.000,0:00:04.000\nAssalam-o-Alaikum, welcome to ToolKoraHub.\n\n0:00:05.000,0:00:08.500\nToday we convert subtitles.\n';
+const SAMPLE_TTML = '<?xml version="1.0" encoding="UTF-8"?>\n<tt xmlns="http://www.w3.org/ns/ttml"><body><div>\n<p begin="00:00:01.000" end="00:00:04.000">Assalam-o-Alaikum, welcome to ToolKoraHub.</p>\n<p begin="00:00:05.000" end="00:00:08.500">Today we convert subtitles.</p>\n</div></body></tt>';
 function subTool(slug: string, title: string, fromLabel: string, sample: string,
   parse: (src: string) => Cue[], render: (cues: Cue[]) => string, ext: string, mime: string): FileToolSpec {
   return fmk(slug, title, `Convert ${title.replace(' Converter', '')} subtitles with timings preserved.`,
@@ -631,7 +631,7 @@ export const subtitleMega: FileToolSpec[] = [
   subTool('ttml-to-srt-converter', 'TTML to SRT Converter', 'TTML subtitles', SAMPLE_TTML, parseTtml, toSrt, 'srt', 'application/x-subrip'),
   fmk('sub-to-srt-converter', 'SUB to SRT Converter', 'Convert MicroDVD .sub frame timings to SRT using your frame rate.',
     ['sub to srt', 'microdvd converter', 'subtitle converter'],
-    [fa('subs', 'MicroDVD SUB content', '{25}{100}Assalam-o-Alaikum, welcome to Toolverse.\n{125}{212}Today we convert subtitles.'),
+    [fa('subs', 'MicroDVD SUB content', '{25}{100}Assalam-o-Alaikum, welcome to ToolKoraHub.\n{125}{212}Today we convert subtitles.'),
      { name: 'fps', labelEn: 'Frame rate (fps)', kind: 'number', defaultValue: 25 }],
     (c) => {
       const fps = Number(c.values.fps);
@@ -715,7 +715,7 @@ export const marketingMega: TextToolSpec[] = [
       `Main piece: the problem, the tool/method, exact steps, one screenshot or example.`,
       `Quick wins: 3 one-line tips readers can apply in 5 minutes.`,
       `Question of the week: reply and tell me your biggest struggle — I read every reply.`,
-      `Sign-off: — Zainab Fatima, Toolverse`,
+      `Sign-off: — Zainab Fatima, ToolKoraHub`,
     ].join('\n\n'), 'One main idea per issue keeps readers opening'),
     'Newsletter section structure'),
   mk('landing-page-copy-generator', 'Landing Page Copy Generator', 'Write landing page sections: hero, benefits, proof, FAQ, CTA.',

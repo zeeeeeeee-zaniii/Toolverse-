@@ -35,7 +35,7 @@ function parseJson(v: string | number, label = 'JSON'): unknown {
   try { return JSON.parse(req(v, label)); }
   catch { throw new Error(`That is not valid ${label} — check commas and quotes.`); }
 }
-const SAMPLE_JSON = '{\n  "name": "Toolverse",\n  "owner": "Zainab Fatima",\n  "tools": 4800,\n  "free": true,\n  "languages": ["en", "ur"]\n}';
+const SAMPLE_JSON = '{\n  "name": "ToolKoraHub",\n  "owner": "Zainab Fatima",\n  "tools": 4800,\n  "free": true,\n  "languages": ["en", "ur"]\n}';
 const enc = new TextEncoder(); const dec = new TextDecoder();
 const toHex = (b: Uint8Array) => [...b].map((x) => x.toString(16).padStart(2, '0')).join('');
 function fromHexOrB64(v: string | number, label: string): Uint8Array {
@@ -287,7 +287,7 @@ function jsonToConfig(lang: string): Compute {
         .map(([k, x]) => `${identKey(k) ? k : JSON.stringify(k)}${sep}${emitLiteral(x, lang, 0)}`)
         .join('\n');
     } else if (lang === 'Rego' || lang === 'OPA') {
-      text = `package toolverse\n\nconfig := ${emitLiteral(data, lang, 0)}`;
+      text = `package toolkorahub\n\nconfig := ${emitLiteral(data, lang, 0)}`;
     } else {
       text = emitLiteral(data, lang, 0);
     }
@@ -305,15 +305,15 @@ function configToJson(lang: string, mode: 'value' | 'top' | 'rego', sample: stri
   void sample;
 }
 const CONFIG_SAMPLES: Record<string, string> = {
-  Dhall: '{\n  name = "Toolverse",\n  owner = "Zainab Fatima",\n  tools = 4800,\n  free = True,\n  languages = [ "en", "ur" ]\n}',
-  Nickel: '{\n  name = "Toolverse",\n  owner = "Zainab Fatima",\n  tools = 4800,\n  free = true,\n  languages = ["en", "ur"]\n}',
-  Cue: 'name: "Toolverse"\nowner: "Zainab Fatima"\ntools: 4800\nfree: true\nlanguages: ["en", "ur"]',
-  Jsonnet: "{\n  name: 'Toolverse',\n  owner: 'Zainab Fatima',\n  tools: 4800,\n  free: true,\n  languages: ['en', 'ur'],\n}",
-  Starlark: '{\n  "name": "Toolverse",\n  "owner": "Zainab Fatima",\n  "tools": 4800,\n  "free": True,\n  "languages": ["en", "ur"]\n}',
-  Rego: 'package toolverse\n\nconfig := {\n  "name": "Toolverse",\n  "owner": "Zainab Fatima",\n  "tools": 4800,\n  "free": true,\n  "languages": ["en", "ur"]\n}',
-  OPA: 'package toolverse\n\nconfig := {\n  "name": "Toolverse",\n  "owner": "Zainab Fatima",\n  "tools": 4800,\n  "free": true,\n  "languages": ["en", "ur"]\n}',
-  Pkl: 'name = "Toolverse"\nowner = "Zainab Fatima"\ntools = 4800\nfree = true\nlanguages = List("en", "ur")',
-  Ion: '{\n  name: "Toolverse",\n  owner: "Zainab Fatima",\n  tools: 4800,\n  free: true,\n  languages: ["en", "ur"]\n}',
+  Dhall: '{\n  name = "ToolKoraHub",\n  owner = "Zainab Fatima",\n  tools = 4800,\n  free = True,\n  languages = [ "en", "ur" ]\n}',
+  Nickel: '{\n  name = "ToolKoraHub",\n  owner = "Zainab Fatima",\n  tools = 4800,\n  free = true,\n  languages = ["en", "ur"]\n}',
+  Cue: 'name: "ToolKoraHub"\nowner: "Zainab Fatima"\ntools: 4800\nfree: true\nlanguages: ["en", "ur"]',
+  Jsonnet: "{\n  name: 'ToolKoraHub',\n  owner: 'Zainab Fatima',\n  tools: 4800,\n  free: true,\n  languages: ['en', 'ur'],\n}",
+  Starlark: '{\n  "name": "ToolKoraHub",\n  "owner": "Zainab Fatima",\n  "tools": 4800,\n  "free": True,\n  "languages": ["en", "ur"]\n}',
+  Rego: 'package toolkorahub\n\nconfig := {\n  "name": "ToolKoraHub",\n  "owner": "Zainab Fatima",\n  "tools": 4800,\n  "free": true,\n  "languages": ["en", "ur"]\n}',
+  OPA: 'package toolkorahub\n\nconfig := {\n  "name": "ToolKoraHub",\n  "owner": "Zainab Fatima",\n  "tools": 4800,\n  "free": true,\n  "languages": ["en", "ur"]\n}',
+  Pkl: 'name = "ToolKoraHub"\nowner = "Zainab Fatima"\ntools = 4800\nfree = true\nlanguages = List("en", "ur")',
+  Ion: '{\n  name: "ToolKoraHub",\n  owner: "Zainab Fatima",\n  tools: 4800,\n  free: true,\n  languages: ["en", "ur"]\n}',
 };
 function configPair(lang: string, mode: 'value' | 'top' | 'rego'): TextToolSpec[] {
   const slug = lang.toLowerCase();
@@ -343,7 +343,7 @@ const cedarTools: TextToolSpec[] = [
   mk('json-to-cedar-converter', 'JSON to Cedar Converter',
     'Convert a JSON policy description into Cedar policy language.',
     ['json to cedar', 'cedar policy banao'],
-    [a('json', 'JSON policy', '{\n  "effect": "permit",\n  "principal": {"type": "User", "id": "zainab"},\n  "action": {"type": "Action", "id": "view"},\n  "resource": {"type": "Photo", "id": "toolverse-1"},\n  "conditions": [{"kind": "when", "expr": "context.mfa == true"}]\n}')],
+    [a('json', 'JSON policy', '{\n  "effect": "permit",\n  "principal": {"type": "User", "id": "zainab"},\n  "action": {"type": "Action", "id": "view"},\n  "resource": {"type": "Photo", "id": "toolkorahub-1"},\n  "conditions": [{"kind": "when", "expr": "context.mfa == true"}]\n}')],
     ({ json }) => {
       const p = parseJson(json, 'JSON policy');
       if (!isObj(p)) throw new Error('JSON policy must be an object with effect/principal/action/resource.');
@@ -362,7 +362,7 @@ const cedarTools: TextToolSpec[] = [
   mk('cedar-to-json-converter', 'Cedar to JSON Converter',
     'Convert a Cedar policy into a JSON policy description.',
     ['cedar to json', 'cedar policy parho'],
-    [a('code', 'Cedar policy', 'permit(\n  principal == User::"zainab",\n  action == Action::"view",\n  resource == Photo::"toolverse-1"\n)\nwhen { context.mfa == true };')],
+    [a('code', 'Cedar policy', 'permit(\n  principal == User::"zainab",\n  action == Action::"view",\n  resource == Photo::"toolkorahub-1"\n)\nwhen { context.mfa == true };')],
     ({ code }) => {
       const src = req(code, 'Cedar policy');
       const head = /^\s*(permit|forbid)\s*\(([\s\S]*?)\)\s*(when|unless|;|$)/.exec(src);
@@ -1028,7 +1028,7 @@ function rtfToText4(rtf: string): string {
   if (!s) throw new Error('No readable text found in that RTF.');
   return s;
 }
-const SAMPLE_RTF4 = '{\\rtf1\\ansi\\deff0 {\\fonttbl {\\f0 Arial;}}\\f0\\fs24 Name,City,Tools\\par Zainab,Mandi Bahauddin,4800\\par Toolverse,Pakistan,30 languages}';
+const SAMPLE_RTF4 = '{\\rtf1\\ansi\\deff0 {\\fonttbl {\\f0 Arial;}}\\f0\\fs24 Name,City,Tools\\par Zainab,Mandi Bahauddin,4800\\par ToolKoraHub,Pakistan,30 languages}';
 const csvCell4 = (v: string) => /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
 
 function fileVersion(bytes: Uint8Array, fileName: string): { format: string; version: string; extra: string } {
@@ -1165,7 +1165,7 @@ export const fileMega4: FileToolSpec[] = [
   fmk('yaml-to-pdf-converter', 'YAML to PDF Converter',
     'Convert YAML config into a formatted A4 PDF.',
     ['yaml to pdf', 'pdf banao'],
-    [fa('yaml', 'YAML', 'name: Toolverse\nowner: Zainab Fatima\ntools: 4800\nfree: true\nlanguages:\n  - en\n  - ur')],
+    [fa('yaml', 'YAML', 'name: ToolKoraHub\nowner: Zainab Fatima\ntools: 4800\nfree: true\nlanguages:\n  - en\n  - ur')],
     async (c) => {
       const { load } = await import('js-yaml');
       let parsed: unknown;
@@ -1178,7 +1178,7 @@ export const fileMega4: FileToolSpec[] = [
   fmk('toml-to-pdf-converter', 'TOML to PDF Converter',
     'Convert TOML config into a formatted A4 PDF.',
     ['toml to pdf', 'pdf banao'],
-    [fa('toml', 'TOML', 'name = "Toolverse"\nowner = "Zainab Fatima"\ntools = 4800\nfree = true\nlanguages = ["en", "ur"]')],
+    [fa('toml', 'TOML', 'name = "ToolKoraHub"\nowner = "Zainab Fatima"\ntools = 4800\nfree = true\nlanguages = ["en", "ur"]')],
     async (c) => {
       const { parse } = await import('smol-toml');
       let parsed: unknown;
@@ -1191,7 +1191,7 @@ export const fileMega4: FileToolSpec[] = [
   fmk('toml-to-rtf-converter', 'TOML to RTF Converter',
     'Convert TOML config into an RTF document for Word.',
     ['toml to rtf'],
-    [fa('toml', 'TOML', 'name = "Toolverse"\nowner = "Zainab Fatima"\ntools = 4800\nfree = true\nlanguages = ["en", "ur"]')],
+    [fa('toml', 'TOML', 'name = "ToolKoraHub"\nowner = "Zainab Fatima"\ntools = 4800\nfree = true\nlanguages = ["en", "ur"]')],
     async (c) => {
       const { parse } = await import('smol-toml');
       let parsed: unknown;

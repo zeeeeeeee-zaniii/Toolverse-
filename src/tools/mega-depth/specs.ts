@@ -211,7 +211,7 @@ export const creatorMega: TextToolSpec[] = [
     'Bio lines assembled from your channel details'),
   mk('discord-bio-generator', 'Discord Bio Generator', 'Write a Discord About Me from your interests and status.',
     ['discord bio generator', 'discord about me'],
-    [t('name', 'Display name', 'Zainab'), t('interests', 'Interests (comma separated)', 'AI tools, web design, chai'), t('status', 'Status line', 'Building Toolverse')],
+    [t('name', 'Display name', 'Zainab'), t('interests', 'Interests (comma separated)', 'AI tools, web design, chai'), t('status', 'Status line', 'Building ToolKoraHub')],
     ({ name, interests, status }) => out([
       `✨ ${req(name, 'Name')} — ${req(status, 'Status')}`,
       `🌿 Into: ${req(interests, 'Interests')}`,
@@ -403,7 +403,7 @@ export const fileMega: FileToolSpec[] = [
   svgMaker('badge-maker', 'Badge Maker', 600, 600, 'VIP', 'Guest Pass'),
   svgMaker('ticket-maker', 'Ticket Maker', 1200, 500, 'Tech Meetup 2027', 'Admit One · Row A Seat 12'),
   svgMaker('voucher-maker', 'Voucher Maker', 1200, 500, 'Rs 500 OFF', 'Valid till 31 Dec 2026'),
-  svgMaker('coupon-maker', 'Coupon Maker', 1200, 500, '20% OFF', 'Code: TOOLVERSE20'),
+  svgMaker('coupon-maker', 'Coupon Maker', 1200, 500, '20% OFF', 'Code: TOOLKORAHUB20'),
   fmk('nda-generator', 'NDA Generator', 'Draft a mutual non-disclosure agreement as a text download.',
     ['nda generator', 'non disclosure agreement'],
     [ft('partyA', 'Party A (name/company)', 'Zainab Fatima'), ft('partyB', 'Party B (name/company)', 'ABC Traders'), ft('purpose', 'Purpose of sharing', 'discussing a website project'), ft('years', 'Confidentiality years', '2')],
@@ -427,7 +427,7 @@ export const fileMega: FileToolSpec[] = [
     }),
   fmk('certificate-generator', 'Certificate Generator', 'Design an achievement certificate and download it as SVG.',
     ['certificate generator', 'certificate banao'],
-    [ft('name', 'Recipient name', 'Ali Raza'), ft('course', 'Achievement / course', 'Web Design Basics'), ft('org', 'Issuing organisation', 'Toolverse Academy')],
+    [ft('name', 'Recipient name', 'Ali Raza'), ft('course', 'Achievement / course', 'Web Design Basics'), ft('org', 'Issuing organisation', 'ToolKoraHub Academy')],
     (c) => {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="990" viewBox="0 0 1400 990">\n  <rect width="1400" height="990" fill="#fffdf5"/>\n  <rect x="40" y="40" width="1320" height="910" fill="none" stroke="#14532d" stroke-width="6"/>\n  <text x="50%" y="220" text-anchor="middle" font-family="Georgia, serif" font-size="72" fill="#14532d">Certificate of Achievement</text>\n  <text x="50%" y="360" text-anchor="middle" font-family="Arial" font-size="34" fill="#444">This is proudly presented to</text>\n  <text x="50%" y="470" text-anchor="middle" font-family="Georgia, serif" font-size="84" font-weight="bold" fill="#111">${esc(req(c.values.name, 'Name'))}</text>\n  <text x="50%" y="590" text-anchor="middle" font-family="Arial" font-size="36" fill="#444">for successfully completing ${esc(req(c.values.course, 'Course'))}</text>\n  <text x="50%" y="820" text-anchor="middle" font-family="Arial" font-size="32" fill="#14532d">${esc(req(c.values.org, 'Organisation'))}</text>\n</svg>`;
       return dlText(svg, 'certificate.svg', 'image/svg+xml', 'Certificate ready — SVG download below', 'Print-ready A4 landscape proportions');
@@ -472,7 +472,7 @@ export const fileMega: FileToolSpec[] = [
     }),
   fmk('doi-generator', 'DOI Generator', 'Format a DOI from your registrant prefix and suffix.',
     ['doi generator', 'doi format'],
-    [ft('prefix', 'Registrant prefix (10.xxxx)', '10.1234'), ft('suffix', 'Suffix (your article id)', 'toolverse.2026.001')],
+    [ft('prefix', 'Registrant prefix (10.xxxx)', '10.1234'), ft('suffix', 'Suffix (your article id)', 'toolkorahub.2026.001')],
     (c) => {
       const prefix = req(c.values.prefix, 'Prefix');
       if (!/^10\.\d{4,9}$/.test(prefix)) throw new Error('Prefix must look like 10.1234 (your Crossref/DataCite prefix).');

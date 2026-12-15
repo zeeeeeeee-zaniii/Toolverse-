@@ -45,7 +45,7 @@ export function createImageTool(spec: ImageToolSpec): EngineToolDefinition {
     metadata: {
       title: { en: spec.titleEn, ur: `${spec.titleEn} (Image)` },
       summary: { en: spec.summaryEn, ur: 'تصویر براؤزر میں ہی پروسیس ہوتی ہے — کوئی فائل اپلوڈ نہیں ہوتی، 0 بائٹس۔' },
-      seoTitle: { en: `${spec.titleEn} — Free Online — ToolVerse`, ur: `${spec.titleEn} — مفت آن لائن — ToolVerse` },
+      seoTitle: { en: `${spec.titleEn} — Free Online — ToolKoraHub`, ur: `${spec.titleEn} — مفت آن لائن — ToolKoraHub` },
       seoDescription: { en: spec.summaryEn, ur: 'تصویر براؤزر میں ہی پروسیس ہوتی ہے — 0 بائٹس اپلوڈ۔' },
       categoryName: IMAGE_UTILITIES_CATEGORY,
       keywords: Array.from(new Set([spec.slug, spec.titleEn.toLowerCase(), 'image', 'tasveer', 'photo', ...spec.keywords])),

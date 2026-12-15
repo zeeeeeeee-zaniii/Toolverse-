@@ -150,7 +150,7 @@ const specs: TextToolSpec[] = [
     summaryUr: 'جے سن سے تمام خالی جگہ ختم کر کے اسے چھوٹا کریں۔',
     methodText: 'Parsed then re-serialised with no spaces — invalid JSON is reported',
     keywords: ['json minifier', 'minify json', 'compress json', 'json chhota karo'],
-    fields: [textField('{\n  "name": "ToolVerse",\n  "free": true\n}', 'JSON', 'جے سن')],
+    fields: [textField('{\n  "name": "ToolKoraHub",\n  "free": true\n}', 'JSON', 'جے سن')],
     compute: ({ text }) => {
       const value = requireText(text, 'JSON');
       const result = JSON.stringify(parseJson(value));
@@ -165,7 +165,7 @@ const specs: TextToolSpec[] = [
     summaryUr: 'جے سن کو صاف ترتیب کے ساتھ خوبصورت بنائیں۔',
     methodText: 'Parsed then printed with 2-space indent — invalid JSON is reported',
     keywords: ['json beautifier', 'pretty print json', 'format json', 'json format karo'],
-    fields: [textField('{"name":"ToolVerse","tools":["pdf","image","text"],"free":true}', 'JSON', 'جے سن')],
+    fields: [textField('{"name":"ToolKoraHub","tools":["pdf","image","text"],"free":true}', 'JSON', 'جے سن')],
     compute: ({ text }) => {
       const value = requireText(text, 'JSON');
       const result = JSON.stringify(parseJson(value), null, 2);
@@ -180,7 +180,7 @@ const specs: TextToolSpec[] = [
     summaryUr: 'جانچیں کہ جے سن درست ہے یا کہاں ٹوٹا ہے۔',
     methodText: 'Full parse with the browser JSON parser; error position reported',
     keywords: ['json validator', 'validate json', 'json check karo', 'json lint'],
-    fields: [textField('{"name": "ToolVerse", "free": true}', 'JSON', 'جے سن')],
+    fields: [textField('{"name": "ToolKoraHub", "free": true}', 'JSON', 'جے سن')],
     compute: ({ text }) => {
       const value = requireText(text, 'JSON');
       try {
@@ -242,7 +242,7 @@ const specs: TextToolSpec[] = [
     summaryUr: 'یامل کو یکساں ترتیب کے ساتھ دوبارہ لکھیں۔',
     methodText: 'Parsed with js-yaml and dumped back — invalid YAML is reported',
     keywords: ['yaml formatter', 'format yaml', 'yaml beautifier'],
-    fields: [textField('name: ToolVerse\ntools:\n    - pdf\n    - image\nfree: true', 'YAML', 'یامل')],
+    fields: [textField('name: ToolKoraHub\ntools:\n    - pdf\n    - image\nfree: true', 'YAML', 'یامل')],
     compute: ({ text }) => {
       const value = requireText(text, 'YAML');
       let parsed: unknown;
@@ -263,7 +263,7 @@ const specs: TextToolSpec[] = [
     summaryUr: 'ٹومل کنفیگریشن کو صاف ترتیب سے دوبارہ لکھیں۔',
     methodText: 'Parsed with smol-toml and serialised back — invalid TOML is reported',
     keywords: ['toml formatter', 'format toml'],
-    fields: [textField('title = "ToolVerse"\n[owner]\nname = "Zainab Fatima"\nfree = true', 'TOML', 'ٹومل')],
+    fields: [textField('title = "ToolKoraHub"\n[owner]\nname = "Zainab Fatima"\nfree = true', 'TOML', 'ٹومل')],
     compute: ({ text }) => {
       const value = requireText(text, 'TOML');
       let parsed: Record<string, unknown>;
@@ -330,7 +330,7 @@ const specs: TextToolSpec[] = [
     keywords: ['regex tester', 'regular expression tester', 'regex check karo'],
     fields: [
       { name: 'pattern', labelEn: 'Pattern', labelUr: 'پیٹرن', kind: 'text', defaultValue: '\\b\\w+@\\w+\\.com\\b' },
-      textField('Mail me at hello@example.com or support@toolverse.com today.', 'Test text', 'آزمائشی متن'),
+      textField('Mail me at hello@example.com or support@toolkorahub.com today.', 'Test text', 'آزمائشی متن'),
     ],
     compute: ({ pattern, text }) => {
       const value = requireText(text, 'Test text');
@@ -671,7 +671,7 @@ const specs: TextToolSpec[] = [
     summaryUr: 'ایچ ٹی ایم ایل ٹیگ ہٹا کر صاف متن باقی رکھیں۔',
     methodText: 'Block tags become line breaks; entities decoded; scripts removed',
     keywords: ['html to text', 'strip html tags', 'html se text'],
-    fields: [textField('<h1>Hello</h1><p>Welcome to <b>ToolVerse</b> &amp; friends.</p>', 'HTML', 'ایچ ٹی ایم ایل')],
+    fields: [textField('<h1>Hello</h1><p>Welcome to <b>ToolKoraHub</b> &amp; friends.</p>', 'HTML', 'ایچ ٹی ایم ایل')],
     compute: ({ text }) => {
       const value = requireText(text, 'HTML');
       const result = value

@@ -2248,36 +2248,36 @@ export const BENCH_TOOLS: BenchToolItem[] = [
       te: "పదాలు, అక్షరాలు, వాక్యాలు, చదివే సమయం మరియు UTF-8 బైట్‌లను బ్రౌజర్‌లో వెంటనే లెక్కించండి, అప్‌లోడ్ లేదు.",
     },
     seoTitle: {
-      en: 'Combined Word & Character Counter — ToolVerse',
-      ur: 'لفظ اور حرف شمار کنندہ — ToolVerse',
-      hi: 'शब्द और अक्षर काउंटर — ToolVerse',
-      ar: 'عداد الكلمات والحروف المشترك — ToolVerse',
-      bn: 'যৌথ শব্দ ও অক্ষর গণনাকারী — ToolVerse',
-      es: "Contador de palabras y caracteres — ToolVerse",
-      fr: "Compteur de mots et de caractères — ToolVerse",
-      pt: "Contador de palavras e caracteres — ToolVerse",
-      id: "Penghitung kata dan karakter — ToolVerse",
-      ru: "Счётчик слов и символов — ToolVerse",
-      de: "Wörter- und Zeichenzähler — ToolVerse",
-      ja: "単語数・文字数カウンター — ToolVerse",
-      vi: "Bộ đếm từ và ký tự — ToolVerse",
-      tr: "Kelime ve Karakter Sayacı — ToolVerse",
-      ko: "단어 및 글자 수 카운터 — ToolVerse",
-      zh: "字数与字符统计 — ToolVerse",
-      th: "เครื่องมือนับคำและตัวอักษร — ToolVerse",
-      fa: "شمارنده کلمات و نویسه‌ها — ToolVerse",
-      tl: "Tagabilang ng Salita at Karakter — ToolVerse",
-      sw: "Kihesabu Maneno na Herufi — ToolVerse",
-      pa: "لفظ تے حرف گنتی — ToolVerse",
-      ps: "د کلمو او تورو شمېرونکی — ToolVerse",
-      sd: "لفظ ۽ حرف ڳڻپيندڙ — ToolVerse",
-      ms: "Pengira Perkataan dan Aksara — ToolVerse",
-      it: "Contaparole e Caratteri — ToolVerse",
-      nl: "Woorden- en Tekenteller — ToolVerse",
-      pl: "Licznik Słów i Znaków — ToolVerse",
-      uk: "Лічильник Слів і Символів — ToolVerse",
-      ta: "சொல் மற்றும் எழுத்து எண்ணி — ToolVerse",
-      te: "పదాలు మరియు అక్షరాల లెక్కింపు — ToolVerse",
+      en: 'Combined Word & Character Counter — ToolKoraHub',
+      ur: 'لفظ اور حرف شمار کنندہ — ToolKoraHub',
+      hi: 'शब्द और अक्षर काउंटर — ToolKoraHub',
+      ar: 'عداد الكلمات والحروف المشترك — ToolKoraHub',
+      bn: 'যৌথ শব্দ ও অক্ষর গণনাকারী — ToolKoraHub',
+      es: "Contador de palabras y caracteres — ToolKoraHub",
+      fr: "Compteur de mots et de caractères — ToolKoraHub",
+      pt: "Contador de palavras e caracteres — ToolKoraHub",
+      id: "Penghitung kata dan karakter — ToolKoraHub",
+      ru: "Счётчик слов и символов — ToolKoraHub",
+      de: "Wörter- und Zeichenzähler — ToolKoraHub",
+      ja: "単語数・文字数カウンター — ToolKoraHub",
+      vi: "Bộ đếm từ và ký tự — ToolKoraHub",
+      tr: "Kelime ve Karakter Sayacı — ToolKoraHub",
+      ko: "단어 및 글자 수 카운터 — ToolKoraHub",
+      zh: "字数与字符统计 — ToolKoraHub",
+      th: "เครื่องมือนับคำและตัวอักษร — ToolKoraHub",
+      fa: "شمارنده کلمات و نویسه‌ها — ToolKoraHub",
+      tl: "Tagabilang ng Salita at Karakter — ToolKoraHub",
+      sw: "Kihesabu Maneno na Herufi — ToolKoraHub",
+      pa: "لفظ تے حرف گنتی — ToolKoraHub",
+      ps: "د کلمو او تورو شمېرونکی — ToolKoraHub",
+      sd: "لفظ ۽ حرف ڳڻپيندڙ — ToolKoraHub",
+      ms: "Pengira Perkataan dan Aksara — ToolKoraHub",
+      it: "Contaparole e Caratteri — ToolKoraHub",
+      nl: "Woorden- en Tekenteller — ToolKoraHub",
+      pl: "Licznik Słów i Znaków — ToolKoraHub",
+      uk: "Лічильник Слів і Символів — ToolKoraHub",
+      ta: "சொல் மற்றும் எழுத்து எண்ணி — ToolKoraHub",
+      te: "పదాలు మరియు అక్షరాల లెక్కింపు — ToolKoraHub",
     },
     seoDescription: {
       en: 'Count words and characters across English and Urdu with zero uploads and instant browser-side metrics.',
@@ -2467,8 +2467,8 @@ export const BENCH_TOOLS: BenchToolItem[] = [
       ur: 'متعدد پی ڈی ایف فائلوں کو ایک دستاویز میں براؤزر کے اندر ضم کریں۔',
     },
     seoTitle: {
-      en: 'Browser PDF Merger — ToolVerse',
-      ur: 'پی ڈی ایف مرجر — ToolVerse',
+      en: 'Browser PDF Merger — ToolKoraHub',
+      ur: 'پی ڈی ایف مرجر — ToolKoraHub',
     },
     seoDescription: {
       en: 'Merge PDF documents securely inside your browser without uploading files.',
@@ -2505,8 +2505,8 @@ export const BENCH_TOOLS: BenchToolItem[] = [
       ur: 'پی ڈی ایف کے صفحات کو الگ کریں یا مخصوص صفحات نکالیں۔',
     },
     seoTitle: {
-      en: 'Browser PDF Splitter — ToolVerse',
-      ur: 'براؤزر پی ڈی ایف اسپلٹر — ToolVerse',
+      en: 'Browser PDF Splitter — ToolKoraHub',
+      ur: 'براؤزر پی ڈی ایف اسپلٹر — ToolKoraHub',
     },
     seoDescription: {
       en: 'Extract and split PDF pages privately on your device.',
@@ -2543,8 +2543,8 @@ export const BENCH_TOOLS: BenchToolItem[] = [
       ur: 'پی ڈی ایف کے صفحات کو پی این جی تصاویر میں تبدیل کریں۔',
     },
     seoTitle: {
-      en: 'Browser PDF to Image Converter — ToolVerse',
-      ur: 'پی ڈی ایف سے تصویر کنورٹر — ToolVerse',
+      en: 'Browser PDF to Image Converter — ToolKoraHub',
+      ur: 'پی ڈی ایف سے تصویر کنورٹر — ToolKoraHub',
     },
     seoDescription: {
       en: 'Render PDF pages as crisp images directly inside your browser.',
@@ -2581,8 +2581,8 @@ export const BENCH_TOOLS: BenchToolItem[] = [
       ur: 'تصاویر کو ایک منظم پی ڈی ایف دستاویز میں تبدیل کریں۔',
     },
     seoTitle: {
-      en: 'Browser Image to PDF Converter — ToolVerse',
-      ur: 'تصویر سے پی ڈی ایف کنورٹر — ToolVerse',
+      en: 'Browser Image to PDF Converter — ToolKoraHub',
+      ur: 'تصویر سے پی ڈی ایف کنورٹر — ToolKoraHub',
     },
     seoDescription: {
       en: 'Create professional PDF documents from photos and scans directly in your browser.',
@@ -2619,8 +2619,8 @@ export const BENCH_TOOLS: BenchToolItem[] = [
       ur: 'اپنے براؤزر میں ساختہ متن کو صاف کریں اور املائی غلطیاں فوراً شناخت کریں۔',
     },
     seoTitle: {
-      en: 'JSON Formatter & Validator — ToolVerse',
-      ur: 'جے سون فارمیٹر — ToolVerse',
+      en: 'JSON Formatter & Validator — ToolKoraHub',
+      ur: 'جے سون فارمیٹر — ToolKoraHub',
     },
     seoDescription: {
       en: 'Format and validate JSON cleanly in your browser with line diagnostics.',
@@ -2657,8 +2657,8 @@ export const BENCH_TOOLS: BenchToolItem[] = [
       ur: 'متن کو بیس 64 میں انکوڈ کریں یا ڈیکوڈ کریں، بغیر کسی سرور اپ لوڈ کے۔',
     },
     seoTitle: {
-      en: 'Base64 Encoder & Decoder — ToolVerse',
-      ur: 'بیس 64 انکوڈر — ToolVerse',
+      en: 'Base64 Encoder & Decoder — ToolKoraHub',
+      ur: 'بیس 64 انکوڈر — ToolKoraHub',
     },
     seoDescription: {
       en: 'Encode and decode Base64 strings privately in your browser.',
@@ -2695,8 +2695,8 @@ export const BENCH_TOOLS: BenchToolItem[] = [
       ur: 'براؤزر میں محفوظ اور بے ترتیب UUID v4 شناختی نمبر تیار کریں۔',
     },
     seoTitle: {
-      en: 'UUID v4 Generator — ToolVerse',
-      ur: 'UUID v4 جنریٹر — ToolVerse',
+      en: 'UUID v4 Generator — ToolKoraHub',
+      ur: 'UUID v4 جنریٹر — ToolKoraHub',
     },
     seoDescription: {
       en: 'Generate secure random UUID v4 strings instantly.',
@@ -2733,8 +2733,8 @@ export const BENCH_TOOLS: BenchToolItem[] = [
       ur: 'معیاری ریاضی کے حسابات اور فیصد کی تبدیلیاں براؤزر میں فوری حل کریں۔',
     },
     seoTitle: {
-      en: 'Online Calculator & Percentage Tool — ToolVerse',
-      ur: 'کیلکولیٹر اور فیصد ٹول — ToolVerse',
+      en: 'Online Calculator & Percentage Tool — ToolKoraHub',
+      ur: 'کیلکولیٹر اور فیصد ٹول — ToolKoraHub',
     },
     seoDescription: {
       en: 'Free browser-based standard calculator and percentage increase/decrease utility.',
@@ -2771,8 +2771,8 @@ export const BENCH_TOOLS: BenchToolItem[] = [
       ur: 'دو تاریخوں کے درمیان کل دن معلوم کریں یا کسی تاریخ میں دن جمع یا منہا کریں۔',
     },
     seoTitle: {
-      en: 'Date Calculator — Days Between Dates & Date Math — ToolVerse',
-      ur: 'تاریخ اور دنوں کا کیلکولیٹر — ToolVerse',
+      en: 'Date Calculator — Days Between Dates & Date Math — ToolKoraHub',
+      ur: 'تاریخ اور دنوں کا کیلکولیٹر — ToolKoraHub',
     },
     seoDescription: {
       en: 'Calculate days between dates and add or subtract days locally in your browser.',
@@ -2809,8 +2809,8 @@ export const BENCH_TOOLS: BenchToolItem[] = [
       ur: 'لمبائی، وزن اور درجہ حرارت کی پیمائشیں مقامی طور پر براؤزر میں تبدیل کریں۔',
     },
     seoTitle: {
-      en: 'Unit Converter — Length, Weight & Temperature — ToolVerse',
-      ur: 'یونٹ کنورٹر — ToolVerse',
+      en: 'Unit Converter — Length, Weight & Temperature — ToolKoraHub',
+      ur: 'یونٹ کنورٹر — ToolKoraHub',
     },
     seoDescription: {
       en: 'Fast, private browser unit conversion for meters, feet, kilograms, pounds, Celsius, Fahrenheit and more.',
@@ -2847,8 +2847,8 @@ export const BENCH_TOOLS: BenchToolItem[] = [
       ur: 'براؤزر میں جے پی جی، پی این جی اور ویب پی تصویر کا حجم بغیر اپ لوڈ کے کم کریں۔',
     },
     seoTitle: {
-      en: 'Browser Image Compressor — ToolVerse',
-      ur: 'براؤزر امیج کمپریسر — ToolVerse',
+      en: 'Browser Image Compressor — ToolKoraHub',
+      ur: 'براؤزر امیج کمپریسر — ToolKoraHub',
     },
     seoDescription: {
       en: 'Shrink image file size directly in your browser without uploading private photos.',
@@ -2885,8 +2885,8 @@ export const BENCH_TOOLS: BenchToolItem[] = [
       ur: 'تصویر کی چوڑائی اور اونچائی پکسلز میں تبدیل کریں، بغیر کسی سرور اپ لوڈ کے۔',
     },
     seoTitle: {
-      en: 'Browser Image Resizer & Dimension Adjuster — ToolVerse',
-      ur: 'براؤزر امیج ری سائزر — ToolVerse',
+      en: 'Browser Image Resizer & Dimension Adjuster — ToolKoraHub',
+      ur: 'براؤزر امیج ری سائزر — ToolKoraHub',
     },
     seoDescription: {
       en: 'Change image width and height privately in your browser with zero file uploads.',
@@ -2923,8 +2923,8 @@ export const BENCH_TOOLS: BenchToolItem[] = [
       ur: 'تصاویر کے فارمیٹ کو پی این جی، جے پی جی اور ویب پی میں فوری تبدیل کریں۔',
     },
     seoTitle: {
-      en: 'Browser Image Format Converter — ToolVerse',
-      ur: 'براؤزر امیج فارمیٹ کنورٹر — ToolVerse',
+      en: 'Browser Image Format Converter — ToolKoraHub',
+      ur: 'براؤزر امیج فارمیٹ کنورٹر — ToolKoraHub',
     },
     seoDescription: {
       en: 'Switch image formats between WebP, PNG, and JPEG locally with zero uploads.',
@@ -2961,8 +2961,8 @@ export const BENCH_TOOLS: BenchToolItem[] = [
       ur: 'عنوانات اور تحریر کو بڑے، چھوٹے، ٹائٹل کیس یا سلیگ فارمیٹ میں تبدیل کریں۔',
     },
     seoTitle: {
-      en: 'Text Case Converter & Slug Formatter — ToolVerse',
-      ur: 'حروف کی ترتیب اور سلیگ کنورٹر — ToolVerse',
+      en: 'Text Case Converter & Slug Formatter — ToolKoraHub',
+      ur: 'حروف کی ترتیب اور سلیگ کنورٹر — ToolKoraHub',
     },
     seoDescription: {
       en: 'Convert text casing and format clean URL slugs right inside your browser with zero uploads.',
@@ -3000,8 +3000,8 @@ export const BENCH_TOOLS: BenchToolItem[] = [
       ur: 'اضافی فاصلے، خالی سطریں اور فالتو علامات فوری طور پر صاف کریں۔',
     },
     seoTitle: {
-      en: 'Text Cleaner & Whitespace Remover — ToolVerse',
-      ur: 'متن صاف کرنے والا — ToolVerse',
+      en: 'Text Cleaner & Whitespace Remover — ToolKoraHub',
+      ur: 'متن صاف کرنے والا — ToolKoraHub',
     },
     seoDescription: {
       en: 'Clean raw text, trim whitespace, and remove redundant line breaks instantly in your browser.',
@@ -3039,8 +3039,8 @@ export const BENCH_TOOLS: BenchToolItem[] = [
       ur: 'دو مختلف متون کا آپس میں موازنہ کریں اور تبدیلیاں نمایاں دیکھیں۔',
     },
     seoTitle: {
-      en: 'Side-by-Side Text Diff & Comparison — ToolVerse',
-      ur: 'متن کا موازنہ اور فرق — ToolVerse',
+      en: 'Side-by-Side Text Diff & Comparison — ToolKoraHub',
+      ur: 'متن کا موازنہ اور فرق — ToolKoraHub',
     },
     seoDescription: {
       en: 'Compare text versions locally in your browser with clear diff highlighting and zero server uploads.',
@@ -3215,7 +3215,7 @@ Whether you are trimming an application answer to two hundred words, checking re
 
 const UI_COPY_BASE = {
   en: {
-    brand: 'Toolverse',
+    brand: 'ToolKoraHub',
     brandTagline: 'FREE BROWSER TOOLS',
     navHome: 'Tools',
     navAllTools: 'ALL TOOLS',
@@ -3261,7 +3261,7 @@ const UI_COPY_BASE = {
     liveBenchHint: 'Try typing right here or open the full workspace:',
     openFullInstrument: 'Open Word Counter',
     urduBannerText: 'Prefer Urdu with full right-to-left Nastaliq script?',
-    urduBannerAction: 'View Toolverse in اردو',
+    urduBannerAction: 'View ToolKoraHub in اردو',
     dismissLabel: 'Dismiss',
     guidedEyebrow: 'Browse by category',
     guidedHeading: 'All browser tools',
@@ -3340,7 +3340,7 @@ const UI_COPY_BASE = {
     faqTitle: 'How to use & common questions',
     faqs: [
       {
-        q: 'Does ToolVerse upload or store my text?',
+        q: 'Does ToolKoraHub upload or store my text?',
         a: 'No. Every calculation runs directly in your browser. Nothing is sent over the network, and it continues working if you turn Wi-Fi off after loading.',
       },
       {
@@ -3349,7 +3349,7 @@ const UI_COPY_BASE = {
       },
       {
         q: 'Is there any daily limit or paid tier?',
-        a: 'Never. Every ToolVerse utility is free forever without login, watermarks, or character caps.',
+        a: 'Never. Every ToolKoraHub utility is free forever without login, watermarks, or character caps.',
       },
     ],
     reportErrorTitle: 'Report an issue with this instrument',
@@ -3361,7 +3361,7 @@ const UI_COPY_BASE = {
     postLaunchAdNote: 'Post-launch sponsor slot reserved here — never placed between input and result.',
   },
   ur: {
-    brand: 'Toolverse',
+    brand: 'ToolKoraHub',
     brandTagline: 'FREE BROWSER TOOLS',
     navHome: 'اوزار',
     navAllTools: 'تمام اوزار',
@@ -3407,7 +3407,7 @@ const UI_COPY_BASE = {
     liveBenchHint: 'یہیں لکھ کر آزمائیں یا مکمل آلہ کھولیں:',
     openFullInstrument: 'لفظ شمار کھولیں',
     urduBannerText: 'انگریزی انٹرفیس دیکھنا چاہتے ہیں؟',
-    urduBannerAction: 'Toolverse انگریزی میں دیکھیں',
+    urduBannerAction: 'ToolKoraHub انگریزی میں دیکھیں',
     dismissLabel: 'بند کریں',
     guidedEyebrow: 'زمرے کے لحاظ سے',
     guidedHeading: 'تمام براؤزر اوزار',
@@ -3507,7 +3507,7 @@ const UI_COPY_BASE = {
     postLaunchAdNote: 'لانچ کے بعد اسپانسر یا اشتہار کی جگہ صرف یہاں نتیجے کے نیچے مخصوص ہے۔',
   },
   hi: {
-    brand: 'Toolverse',
+    brand: 'ToolKoraHub',
     brandTagline: 'मुफ़्त ब्राउज़र टूल',
     navHome: 'उपकरण',
     navAllTools: 'सभी टूल',
@@ -3621,7 +3621,7 @@ const UI_COPY_BASE = {
     faqTitle: 'उपयोग कैसे करें और सामान्य प्रश्न',
     faqs: [
       {
-        q: 'क्या Toolverse मेरा पाठ अपलोड या सहेजता है?',
+        q: 'क्या ToolKoraHub मेरा पाठ अपलोड या सहेजता है?',
         a: 'नहीं। हर गणना सीधे आपके ब्राउज़र में चलती है। नेटवर्क पर कुछ नहीं भेजा जाता और यह ऑफ़लाइन भी काम करता है।',
       },
       {
@@ -3642,7 +3642,7 @@ const UI_COPY_BASE = {
     postLaunchAdNote: 'लॉन्च के बाद प्रायोजक स्थान यहाँ आरक्षित है — कभी इनपुट और परिणाम के बीच नहीं।',
   },
   ar: {
-    brand: 'Toolverse',
+    brand: 'ToolKoraHub',
     brandTagline: 'أدوات متصفح مجانية',
     navHome: 'الأدوات',
     navAllTools: 'جميع الأدوات',
@@ -3687,7 +3687,7 @@ const UI_COPY_BASE = {
     liveBenchHint: 'جرب الكتابة هنا مباشرة أو افتح مساحة العمل الكاملة:',
     openFullInstrument: 'فتح عداد الكلمات',
     urduBannerText: 'هل تفضل واجهة اللغة الإنجليزية؟',
-    urduBannerAction: 'عرض Toolverse بالإنجليزية',
+    urduBannerAction: 'عرض ToolKoraHub بالإنجليزية',
     dismissLabel: 'إغلاق',
     guidedEyebrow: 'تصفح حسب الفئة',
     guidedHeading: 'جميع أدوات المتصفح',
@@ -3765,7 +3765,7 @@ const UI_COPY_BASE = {
     faqTitle: 'الأسئلة الشائعة وكيفية الاستخدام',
     faqs: [
       {
-        q: 'هل يقوم Toolverse برفع أو تخزين نصي؟',
+        q: 'هل يقوم ToolKoraHub برفع أو تخزين نصي؟',
         a: 'لا. كل عملية حسابية تعمل مباشرة في متصفحك. لا يُرسل أي شيء عبر الشبكة، وتستمر في العمل إذا أغلقت الإنترنت.',
       },
       {
@@ -3774,7 +3774,7 @@ const UI_COPY_BASE = {
       },
       {
         q: 'هل هناك أي حد يومي أو اشتراك مدفوع؟',
-        a: 'أبداً. كل أداة في Toolverse مجانية للأبد بدون تسجيل دخول أو علامات مائية.',
+        a: 'أبداً. كل أداة في ToolKoraHub مجانية للأبد بدون تسجيل دخول أو علامات مائية.',
       },
     ],
     reportErrorTitle: 'الإبلاغ عن مشكلة في هذه الأداة',
@@ -3786,7 +3786,7 @@ const UI_COPY_BASE = {
     postLaunchAdNote: 'مساحة إعلانية محجوزة هنا — لا توضع أبداً بين المدخلات والنتائج.',
   },
   bn: {
-    brand: 'Toolverse',
+    brand: 'ToolKoraHub',
     brandTagline: 'বিনামূল্যে ব্রাউজার টুল',
     navHome: 'টুলস',
     navAllTools: 'সব টুলস',
@@ -3832,7 +3832,7 @@ const UI_COPY_BASE = {
     liveBenchHint: 'এখানেই লিখে পরীক্ষা করুন অথবা সম্পূর্ণ টুল খুলুন:',
     openFullInstrument: 'শব্দ গণনাকারী খুলুন',
     urduBannerText: 'ইংরেজি ইন্টারফেস দেখতে চান?',
-    urduBannerAction: 'Toolverse ইংরেজিতে দেখুন',
+    urduBannerAction: 'ToolKoraHub ইংরেজিতে দেখুন',
     dismissLabel: 'বন্ধ করুন',
     guidedEyebrow: 'বিভাগ অনুযায়ী ব্রাউজ করুন',
     guidedHeading: 'সব ব্রাউজার টুল',
@@ -3910,7 +3910,7 @@ const UI_COPY_BASE = {
     faqTitle: 'ব্যবহারের নিয়ম ও সাধারণ প্রশ্ন',
     faqs: [
       {
-        q: 'ToolVerse কি আমার লেখা আপলোড বা সংরক্ষণ করে?',
+        q: 'ToolKoraHub কি আমার লেখা আপলোড বা সংরক্ষণ করে?',
         a: 'না। প্রতিটি হিসাব সরাসরি আপনার ব্রাউজারে হয়। নেটওয়ার্কে কিছুই পাঠানো হয় না এবং ওয়াই-ফাই বন্ধ রাখলেও এটি কাজ করে।',
       },
       {
@@ -3919,7 +3919,7 @@ const UI_COPY_BASE = {
       },
       {
         q: 'এতে কি কোনো দৈনিক সীমা বা পেইড প্ল্যান আছে?',
-        a: 'কখনোই না। প্রতিটি ToolVerse টুল লগইন, ওয়াটারমার্ক বা অক্ষর সীমা ছাড়াই চিরকাল ফ্রি।',
+        a: 'কখনোই না। প্রতিটি ToolKoraHub টুল লগইন, ওয়াটারমার্ক বা অক্ষর সীমা ছাড়াই চিরকাল ফ্রি।',
       },
     ],
     reportErrorTitle: 'এই টুলে কোনো সমস্যার রিপোর্ট করুন',
@@ -4044,7 +4044,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorThanks: "Gracias. Informe guardado localmente con referencia",
     postLaunchAdNote: "Espacio de patrocinador tras el lanzamiento — nunca entre entrada y resultado.",
     privacyPoints: [{ title: "0 bytes subidos", body: "Todo funciona en tu navegador, incluso sin Wi-Fi." }, { title: "Gratis siempre, sin registro", body: "Sin cuentas, límites ni marcas de agua. Zainab Fatima mantiene todo abierto." }, { title: "Solo cifras honestas", body: "Los idiomas en borrador se marcan hasta su revisión humana." }],
-    faqs: [{ q: "¿Toolverse sube mi texto?", a: "No. Todo se calcula en tu navegador." }, { q: "¿Cuenta bien mi idioma?", a: "Sí, reconoce letras y puntuación Unicode." }, { q: "¿Hay límite o pago?", a: "Nunca. Gratis siempre, sin registro." }],
+    faqs: [{ q: "¿ToolKoraHub sube mi texto?", a: "No. Todo se calcula en tu navegador." }, { q: "¿Cuenta bien mi idioma?", a: "Sí, reconoce letras y puntuación Unicode." }, { q: "¿Hay límite o pago?", a: "Nunca. Gratis siempre, sin registro." }],
   }),
   fr: draftUiCopy({
     brandTagline: "OUTILS GRATUITS",
@@ -4152,7 +4152,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorThanks: "Merci. Rapport enregistré localement, référence",
     postLaunchAdNote: "Espace sponsor après lancement — jamais entre saisie et résultat.",
     privacyPoints: [{ title: "0 octet envoyé", body: "Tout fonctionne dans votre navigateur, même sans Wi-Fi." }, { title: "Gratuit pour toujours", body: "Sans compte, limite ni filigrane. Zainab Fatima garde tout ouvert." }, { title: "Chiffres honnêtes", body: "Les langues brouillon sont signalées jusqu’à révision humaine." }],
-    faqs: [{ q: "Toolverse envoie-t-il mon texte ?", a: "Non. Tout est calculé dans votre navigateur." }, { q: "Compte-t-il bien ma langue ?", a: "Oui, il reconnaît les lettres et la ponctuation Unicode." }, { q: "Y a-t-il une limite ou un paiement ?", a: "Jamais. Gratuit pour toujours, sans connexion." }],
+    faqs: [{ q: "ToolKoraHub envoie-t-il mon texte ?", a: "Non. Tout est calculé dans votre navigateur." }, { q: "Compte-t-il bien ma langue ?", a: "Oui, il reconnaît les lettres et la ponctuation Unicode." }, { q: "Y a-t-il une limite ou un paiement ?", a: "Jamais. Gratuit pour toujours, sans connexion." }],
   }),
   pt: draftUiCopy({
     brandTagline: "FERRAMENTAS GRATUITAS",
@@ -4260,7 +4260,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorThanks: "Obrigado. Relatório salvo localmente, referência",
     postLaunchAdNote: "Espaço de patrocinador após lançamento — nunca entre entrada e resultado.",
     privacyPoints: [{ title: "0 bytes enviados", body: "Tudo funciona no navegador, mesmo sem Wi-Fi." }, { title: "Grátis para sempre", body: "Sem contas, limites ou marcas d’água. Zainab Fatima mantém tudo aberto." }, { title: "Números honestos", body: "Idiomas em rascunho são marcados até revisão humana." }],
-    faqs: [{ q: "O Toolverse envia meu texto?", a: "Não. Tudo é calculado no navegador." }, { q: "Conta bem meu idioma?", a: "Sim, reconhece letras e pontuação Unicode." }, { q: "Há limite ou pagamento?", a: "Nunca. Grátis para sempre, sem login." }],
+    faqs: [{ q: "O ToolKoraHub envia meu texto?", a: "Não. Tudo é calculado no navegador." }, { q: "Conta bem meu idioma?", a: "Sim, reconhece letras e pontuação Unicode." }, { q: "Há limite ou pagamento?", a: "Nunca. Grátis para sempre, sem login." }],
   }),
   id: draftUiCopy({
     brandTagline: "ALAT GRATIS",
@@ -4368,7 +4368,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorThanks: "Terima kasih. Laporan tersimpan lokal dengan referensi",
     postLaunchAdNote: "Ruang sponsor setelah peluncuran — tidak pernah di antara masukan dan hasil.",
     privacyPoints: [{ title: "0 byte diunggah", body: "Semua berjalan di browser, bahkan tanpa Wi-Fi." }, { title: "Gratis selamanya", body: "Tanpa akun, batas, atau tanda air. Zainab Fatima menjaga semuanya terbuka." }, { title: "Angka yang jujur", body: "Bahasa draf ditandai hingga ditinjau manusia." }],
-    faqs: [{ q: "Apakah Toolverse mengunggah teks saya?", a: "Tidak. Semua dihitung di browser Anda." }, { q: "Apakah bahasa saya dihitung akurat?", a: "Ya, huruf dan tanda baca Unicode dikenali." }, { q: "Ada batas atau biaya?", a: "Tidak pernah. Gratis selamanya, tanpa login." }],
+    faqs: [{ q: "Apakah ToolKoraHub mengunggah teks saya?", a: "Tidak. Semua dihitung di browser Anda." }, { q: "Apakah bahasa saya dihitung akurat?", a: "Ya, huruf dan tanda baca Unicode dikenali." }, { q: "Ada batas atau biaya?", a: "Tidak pernah. Gratis selamanya, tanpa login." }],
   }),
   ru: draftUiCopy({
     brandTagline: "БЕСПЛАТНЫЕ ИНСТРУМЕНТЫ",
@@ -4476,7 +4476,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorThanks: "Спасибо. Отчёт сохранён локально, номер",
     postLaunchAdNote: "Место спонсора после запуска — никогда между вводом и результатом.",
     privacyPoints: [{ title: "0 байт загружено", body: "Всё работает в браузере, даже без Wi-Fi." }, { title: "Бесплатно навсегда", body: "Без аккаунтов, лимитов и водяных знаков. Zainab Fatima сохраняет доступ открытым." }, { title: "Честные цифры", body: "Черновые языки отмечены до человеческой проверки." }],
-    faqs: [{ q: "Toolverse загружает мой текст?", a: "Нет. Всё считается в вашем браузере." }, { q: "Точно ли считается мой язык?", a: "Да, распознаются буквы и пунктуация Unicode." }, { q: "Есть лимит или оплата?", a: "Никогда. Бесплатно навсегда, без входа." }],
+    faqs: [{ q: "ToolKoraHub загружает мой текст?", a: "Нет. Всё считается в вашем браузере." }, { q: "Точно ли считается мой язык?", a: "Да, распознаются буквы и пунктуация Unicode." }, { q: "Есть лимит или оплата?", a: "Никогда. Бесплатно навсегда, без входа." }],
   }),
   de: draftUiCopy({
     brandTagline: "KOSTENLOSE WERKZEUGE",
@@ -4584,7 +4584,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorThanks: "Danke. Bericht lokal gespeichert, Referenz",
     postLaunchAdNote: "Sponsorplatz nach dem Start — nie zwischen Eingabe und Ergebnis.",
     privacyPoints: [{"title": "0 Byte hochgeladen", "body": "Alles läuft in deinem Browser, auch ohne WLAN."}, {"title": "Immer kostenlos", "body": "Keine Konten, Limits oder Wasserzeichen. Zainab Fatima hält alles offen."}, {"title": "Ehrliche Zahlen", "body": "Entwurfssprachen sind bis zur menschlichen Prüfung markiert."}],
-    faqs: [{"q": "Lädt Toolverse meinen Text hoch?", "a": "Nein. Alles wird in deinem Browser berechnet."}, {"q": "Zählt es meine Sprache genau?", "a": "Ja, Unicode-Buchstaben und Satzzeichen werden erkannt."}, {"q": "Gibt es ein Limit oder Zahlung?", "a": "Nie. Immer kostenlos, keine Anmeldung."}],
+    faqs: [{"q": "Lädt ToolKoraHub meinen Text hoch?", "a": "Nein. Alles wird in deinem Browser berechnet."}, {"q": "Zählt es meine Sprache genau?", "a": "Ja, Unicode-Buchstaben und Satzzeichen werden erkannt."}, {"q": "Gibt es ein Limit oder Zahlung?", "a": "Nie. Immer kostenlos, keine Anmeldung."}],
   }),
   ja: draftUiCopy({
     brandTagline: "無料ツール",
@@ -4692,7 +4692,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorThanks: "ありがとう。レポートは参照番号付きでローカル保存されました",
     postLaunchAdNote: "公開後のスポンサー枠 — 入力と結果の間には決して置きません。",
     privacyPoints: [{"title": "アップロード0バイト", "body": "すべてブラウザで動作し、Wi-Fiなしでも使えます。"}, {"title": "常に無料", "body": "アカウント、制限、透かしなし。Zainab Fatima がすべて開いています。"}, {"title": "正直な数字", "body": "下書き言語は人による確認まで表示されます。"}],
-    faqs: [{"q": "Toolverseはテキストをアップロードしますか？", "a": "いいえ。すべてブラウザで計算されます。"}, {"q": "私の言語を正確に数えますか？", "a": "はい、Unicodeの文字と句読点を認識します。"}, {"q": "制限や支払いはありますか？", "a": "決してありません。常に無料、ログイン不要です。"}],
+    faqs: [{"q": "ToolKoraHubはテキストをアップロードしますか？", "a": "いいえ。すべてブラウザで計算されます。"}, {"q": "私の言語を正確に数えますか？", "a": "はい、Unicodeの文字と句読点を認識します。"}, {"q": "制限や支払いはありますか？", "a": "決してありません。常に無料、ログイン不要です。"}],
   }),
   vi: draftUiCopy({
     brandTagline: "CÔNG CỤ MIỄN PHÍ",
@@ -4800,7 +4800,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorThanks: "Cảm ơn. Báo cáo đã lưu cục bộ với mã tham chiếu",
     postLaunchAdNote: "Vị trí nhà tài trợ sau ra mắt — không bao giờ giữa đầu vào và kết quả.",
     privacyPoints: [{"title": "0 byte tải lên", "body": "Mọi thứ chạy trong trình duyệt, kể cả không có Wi-Fi."}, {"title": "Miễn phí mãi mãi", "body": "Không tài khoản, giới hạn hay hình mờ. Zainab Fatima giữ mọi thứ mở."}, {"title": "Con số trung thực", "body": "Ngôn ngữ bản nháp được đánh dấu tới khi người kiểm tra."}],
-    faqs: [{"q": "Toolverse có tải văn bản của tôi lên không?", "a": "Không. Mọi thứ tính trong trình duyệt."}, {"q": "Có đếm đúng ngôn ngữ của tôi không?", "a": "Có, nhận diện chữ và dấu câu Unicode."}, {"q": "Có giới hạn hoặc thanh toán không?", "a": "Không bao giờ. Miễn phí mãi mãi, không đăng nhập."}],
+    faqs: [{"q": "ToolKoraHub có tải văn bản của tôi lên không?", "a": "Không. Mọi thứ tính trong trình duyệt."}, {"q": "Có đếm đúng ngôn ngữ của tôi không?", "a": "Có, nhận diện chữ và dấu câu Unicode."}, {"q": "Có giới hạn hoặc thanh toán không?", "a": "Không bao giờ. Miễn phí mãi mãi, không đăng nhập."}],
   }),
   tr: draftUiCopy({
     brandTagline: "ÜCRETSİZ ARAÇLAR",
@@ -4908,7 +4908,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorThanks: "Teşekkürler. Rapor referansla yerel kaydedildi",
     postLaunchAdNote: "Lansman sonrası sponsor alanı — asla giriş ile sonuç arasında değil.",
     privacyPoints: [{"title": "0 bayt yüklendi", "body": "Her şey tarayıcında çalışır, Wi-Fi olmadan bile."}, {"title": "Her zaman ücretsiz", "body": "Hesap, limit veya filigran yok. Zainab Fatima her şeyi açık tutuyor."}, {"title": "Dürüst sayılar", "body": "Taslak diller insan kontrolüne kadar işaretlidir."}],
-    faqs: [{"q": "Toolverse metnimi yükler mi?", "a": "Hayır. Her şey tarayıcında hesaplanır."}, {"q": "Dilimi doğru sayar mı?", "a": "Evet, Unicode harf ve noktalama tanınır."}, {"q": "Limit veya ödeme var mı?", "a": "Asla. Her zaman ücretsiz, giriş yok."}],
+    faqs: [{"q": "ToolKoraHub metnimi yükler mi?", "a": "Hayır. Her şey tarayıcında hesaplanır."}, {"q": "Dilimi doğru sayar mı?", "a": "Evet, Unicode harf ve noktalama tanınır."}, {"q": "Limit veya ödeme var mı?", "a": "Asla. Her zaman ücretsiz, giriş yok."}],
   }),
   ko: draftUiCopy({
     brandTagline: "무료 도구",
@@ -5016,7 +5016,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorThanks: "감사합니다. 보고서가 참조 번호와 함께 로컬에 저장되었습니다",
     postLaunchAdNote: "출시 후 후원 공간 — 입력과 결과 사이에는 절대 없습니다.",
     privacyPoints: [{"title": "업로드 0바이트", "body": "모든 것이 브라우저에서 실행되며 Wi-Fi 없이도 됩니다."}, {"title": "항상 무료", "body": "계정, 제한, 워터마크 없음. Zainab Fatima가 모두 열어 둡니다."}, {"title": "정직한 숫자", "body": "초안 언어는 사람이 검토할 때까지 표시됩니다."}],
-    faqs: [{"q": "Toolverse가 내 텍스트를 업로드하나요?", "a": "아니요. 모든 것은 브라우저에서 계산됩니다."}, {"q": "내 언어를 정확히 세나요?", "a": "네, 유니코드 문자와 구두점을 인식합니다."}, {"q": "제한이나 결제가 있나요?", "a": "절대 없습니다. 항상 무료, 로그인 없음."}],
+    faqs: [{"q": "ToolKoraHub가 내 텍스트를 업로드하나요?", "a": "아니요. 모든 것은 브라우저에서 계산됩니다."}, {"q": "내 언어를 정확히 세나요?", "a": "네, 유니코드 문자와 구두점을 인식합니다."}, {"q": "제한이나 결제가 있나요?", "a": "절대 없습니다. 항상 무료, 로그인 없음."}],
   }),  zh: draftUiCopy({
     brandTagline: "免费工具",
     navHome: "工具",
@@ -5123,7 +5123,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorThanks: "谢谢。报告已保存在本地，参考编号为",
     postLaunchAdNote: "发布后赞助位 — 绝不在输入与结果之间。",
     privacyPoints: [{"title": "上传 0 字节", "body": "一切都在浏览器中运行，无 Wi-Fi 也能用。"}, {"title": "永远免费", "body": "无账号、无限制、无水印。Zainab Fatima 让一切保持开放。"}, {"title": "诚实数字", "body": "草稿语言在人工审核前会明确标注。"}],
-    faqs: [{"q": "Toolverse 会上传我的文本吗？", "a": "不会。一切都在浏览器中计算。"}, {"q": "它能准确统计我的语言吗？", "a": "能，它能识别 Unicode 字符和标点。"}, {"q": "有限制或付费吗？", "a": "绝不。永远免费，无需登录。"}],
+    faqs: [{"q": "ToolKoraHub 会上传我的文本吗？", "a": "不会。一切都在浏览器中计算。"}, {"q": "它能准确统计我的语言吗？", "a": "能，它能识别 Unicode 字符和标点。"}, {"q": "有限制或付费吗？", "a": "绝不。永远免费，无需登录。"}],
   }),
   th: draftUiCopy({
     brandTagline: "เครื่องมือฟรี",
@@ -5231,7 +5231,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorThanks: "ขอบคุณ รายงานถูกบันทึกในเครื่องพร้อมหมายเลขอ้างอิง",
     postLaunchAdNote: "พื้นที่ผู้สนับสนุนหลังเปิดตัว — ไม่เคยอยู่ระหว่างข้อมูลเข้าและผลลัพธ์",
     privacyPoints: [{"title": "อัปโหลด 0 ไบต์", "body": "ทุกอย่างทำงานในเบราว์เซอร์และใช้ได้โดยไม่มี Wi-Fi"}, {"title": "ฟรีเสมอ", "body": "ไม่มีบัญชี ไม่มีขีดจำกัด ไม่มีลายน้ำ Zainab Fatima เปิดให้ทุกคนใช้"}, {"title": "ตัวเลขที่ซื่อสัตย์", "body": "ภาษาฉบับร่างจะถูกระบุจนกว่าจะมีการตรวจโดยมนุษย์"}],
-    faqs: [{"q": "Toolverse อัปโหลดข้อความของฉันไหม?", "a": "ไม่ ทุกอย่างคำนวณในเบราว์เซอร์"}, {"q": "นับภาษาของฉันได้ถูกต้องไหม?", "a": "ได้ ระบบรู้จักอักษรและเครื่องหมายวรรคตอน Unicode"}, {"q": "มีขีดจำกัดหรือค่าใช้จ่ายไหม?", "a": "ไม่มีเลย ฟรีเสมอ ไม่ต้องเข้าสู่ระบบ"}],
+    faqs: [{"q": "ToolKoraHub อัปโหลดข้อความของฉันไหม?", "a": "ไม่ ทุกอย่างคำนวณในเบราว์เซอร์"}, {"q": "นับภาษาของฉันได้ถูกต้องไหม?", "a": "ได้ ระบบรู้จักอักษรและเครื่องหมายวรรคตอน Unicode"}, {"q": "มีขีดจำกัดหรือค่าใช้จ่ายไหม?", "a": "ไม่มีเลย ฟรีเสมอ ไม่ต้องเข้าสู่ระบบ"}],
   }),
   fa: draftUiCopy({
     brandTagline: "ابزارهای رایگان",
@@ -5339,7 +5339,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorThanks: "ممنون. گزارش با شماره مرجع به‌صورت محلی ذخیره شد",
     postLaunchAdNote: "فضای حامی پس از انتشار — هرگز میان ورودی و نتیجه نیست.",
     privacyPoints: [{"title": "بارگذاری ۰ بایت", "body": "همه‌چیز در مرورگر اجرا می‌شود و بدون Wi-Fi هم کار می‌کند."}, {"title": "همیشه رایگان", "body": "بدون حساب، محدودیت یا واترمارک. Zainab Fatima همه را باز نگه می‌دارد."}, {"title": "اعداد صادقانه", "body": "زبان‌های پیش‌نویس تا بازبینی انسانی مشخص می‌شوند."}],
-    faqs: [{"q": "آیا Toolverse متن من را بارگذاری می‌کند؟", "a": "نه. همه‌چیز در مرورگر محاسبه می‌شود."}, {"q": "آیا زبان من را درست می‌شمارد؟", "a": "بله، نویسه‌ها و نشانه‌گذاری یونیکد را می‌شناسد."}, {"q": "محدودیت یا پرداختی هست؟", "a": "هرگز. همیشه رایگان، بدون ورود."}],
+    faqs: [{"q": "آیا ToolKoraHub متن من را بارگذاری می‌کند؟", "a": "نه. همه‌چیز در مرورگر محاسبه می‌شود."}, {"q": "آیا زبان من را درست می‌شمارد؟", "a": "بله، نویسه‌ها و نشانه‌گذاری یونیکد را می‌شناسد."}, {"q": "محدودیت یا پرداختی هست؟", "a": "هرگز. همیشه رایگان، بدون ورود."}],
   }),
   tl: draftUiCopy({
     brandTagline: "LIBRENG TOOLS",
@@ -5447,7 +5447,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorThanks: "Salamat. Na-save nang lokal ang report na may reference number",
     postLaunchAdNote: "Espasyo ng sponsor pagkatapos ng launch — hindi kailanman sa pagitan ng input at resulta.",
     privacyPoints: [{"title": "0 bytes upload", "body": "Lahat ay tumatakbo sa browser at gumagana kahit walang Wi-Fi."}, {"title": "Laging libre", "body": "Walang account, limitasyon o watermark. Pinananatiling bukas ni Zainab Fatima ang lahat."}, {"title": "Tapat na numero", "body": "Minamarkahan ang draft na wika hanggang ma-review ng tao."}],
-    faqs: [{"q": "Ina-upload ba ng Toolverse ang teksto ko?", "a": "Hindi. Lahat ay kinukuwenta sa browser."}, {"q": "Tama ba nitong binibilang ang wika ko?", "a": "Oo, nakikilala nito ang Unicode na karakter at bantas."}, {"q": "May limitasyon o bayad ba?", "a": "Wala kailanman. Laging libre, walang login."}],
+    faqs: [{"q": "Ina-upload ba ng ToolKoraHub ang teksto ko?", "a": "Hindi. Lahat ay kinukuwenta sa browser."}, {"q": "Tama ba nitong binibilang ang wika ko?", "a": "Oo, nakikilala nito ang Unicode na karakter at bantas."}, {"q": "May limitasyon o bayad ba?", "a": "Wala kailanman. Laging libre, walang login."}],
   }),
   sw: draftUiCopy({
     brandTagline: "ZANA BURE",
@@ -5555,7 +5555,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorThanks: "Asante. Ripoti imehifadhiwa ndani na nambari ya kumbukumbu",
     postLaunchAdNote: "Nafasi ya mdhamini baada ya uzinduzi — kamwe kati ya ingizo na matokeo.",
     privacyPoints: [{"title": "Upakiaji baiti 0", "body": "Kila kitu hufanya kazi kwenye kivinjari na bila Wi-Fi."}, {"title": "Bure kila wakati", "body": "Hakuna akaunti, mipaka wala alama. Zainab Fatima huweka kila kitu wazi."}, {"title": "Nambari za uaminifu", "body": "Lugha za rasimu huwekwa alama hadi zikaguliwe na binadamu."}],
-    faqs: [{"q": "Je, Toolverse hupakia maandishi yangu?", "a": "Hapana. Kila kitu huhesabiwa kwenye kivinjari."}, {"q": "Je, huhesabu lugha yangu kwa usahihi?", "a": "Ndiyo, hutambua herufi na alama za Unicode."}, {"q": "Je, kuna mipaka au malipo?", "a": "Kamwe. Bure kila wakati, hakuna kuingia."}],
+    faqs: [{"q": "Je, ToolKoraHub hupakia maandishi yangu?", "a": "Hapana. Kila kitu huhesabiwa kwenye kivinjari."}, {"q": "Je, huhesabu lugha yangu kwa usahihi?", "a": "Ndiyo, hutambua herufi na alama za Unicode."}, {"q": "Je, kuna mipaka au malipo?", "a": "Kamwe. Bure kila wakati, hakuna kuingia."}],
   }),
   pa: draftUiCopy({
     brandTagline: "مفت اوزار",
@@ -5663,7 +5663,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorThanks: "شکریہ۔ رپورٹ مقامی محفوظ ہو گئی، حوالہ نمبر",
     postLaunchAdNote: "لانچ مگروں سپانسر تھاں — ان پٹ تے نتیجے دے وچکار کدی نہیں۔",
     privacyPoints: [{"title": "0 بائٹ اپلوڈ", "body": "سب کجھ براؤزر وچ چلدا اے تے Wi-Fi بغیر وی کم کردا اے۔"}, {"title": "ہمیشہ مفت", "body": "کوئی اکاؤنٹ، حد یا واٹر مارک نہیں۔ Zainab Fatima سب کھلا رکھدی اے۔"}, {"title": "سچے نمبر", "body": "مسودہ بولیاں انسانی جانچ تیکر نشان زد نیں۔"}],
-    faqs: [{"q": "کی Toolverse میری لکھت اپلوڈ کردا اے؟", "a": "نہیں۔ سب حساب براؤزر وچ ہوندا اے۔"}, {"q": "کی ایہ میری بولی ٹھیک گندا اے؟", "a": "ہاں، ایہ یونیکوڈ حرف تے نشانیاں پچھاندا اے۔"}, {"q": "کوئی حد یا فیس اے؟", "a": "کدی نہیں۔ ہمیشہ مفت، لاگ ان نہیں۔"}],
+    faqs: [{"q": "کی ToolKoraHub میری لکھت اپلوڈ کردا اے؟", "a": "نہیں۔ سب حساب براؤزر وچ ہوندا اے۔"}, {"q": "کی ایہ میری بولی ٹھیک گندا اے؟", "a": "ہاں، ایہ یونیکوڈ حرف تے نشانیاں پچھاندا اے۔"}, {"q": "کوئی حد یا فیس اے؟", "a": "کدی نہیں۔ ہمیشہ مفت، لاگ ان نہیں۔"}],
   }),
   ps: draftUiCopy({
     brandTagline: "وړیا وسایل",
@@ -5771,7 +5771,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorThanks: "مننه. راپور په ځایي ډول له حوالې شمېرې سره خوندي شو",
     postLaunchAdNote: "له پیل وروسته د ملاتړي ځای — هېڅکله د ننوتلو او پایلې ترمنځ نه.",
     privacyPoints: [{"title": "0 بایټه پورته کول", "body": "هر څه په براوزر کې کار کوي او بې له Wi-Fi هم کار کوي."}, {"title": "تل وړیا", "body": "حساب، حد یا نښه نشته. Zainab Fatima هر څه پرانیستي ساتي."}, {"title": "رښتیني شمېرې", "body": "مسوده ژبې تر انساني کتنې نښه شوې دي."}],
-    faqs: [{"q": "ایا Toolverse زما متن پورته کوي؟", "a": "نه. هر څه په براوزر کې شمېرل کېږي."}, {"q": "ایا زما ژبه سمه شمېري؟", "a": "هو، د یونیکوډ توري او نښې پېژني."}, {"q": "حد یا فیس شته؟", "a": "هېڅکله نه. تل وړیا، ننوتل نشته."}],
+    faqs: [{"q": "ایا ToolKoraHub زما متن پورته کوي؟", "a": "نه. هر څه په براوزر کې شمېرل کېږي."}, {"q": "ایا زما ژبه سمه شمېري؟", "a": "هو، د یونیکوډ توري او نښې پېژني."}, {"q": "حد یا فیس شته؟", "a": "هېڅکله نه. تل وړیا، ننوتل نشته."}],
   }),
   sd: draftUiCopy({
     brandTagline: "مفت اوزار",
@@ -5879,7 +5879,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorThanks: "مهرباني. رپورٽ مقامي محفوظ ٿي، حوالي نمبر سان",
     postLaunchAdNote: "لانچ کان پوءِ اسپانسر جاءِ — ان پٽ ۽ نتيجي جي وچ ۾ ڪڏهن به نه.",
     privacyPoints: [{"title": "0 بائيٽ اپلوڊ", "body": "سڀ ڪجهه برائوزر ۾ هلي ٿو ۽ Wi-Fi کان سواءِ به ڪم ڪري ٿو."}, {"title": "هميشه مفت", "body": "ڪو اڪائونٽ، حد يا واٽر مارڪ ناهي. Zainab Fatima سڀ کليل رکي ٿي."}, {"title": "سچا نمبر", "body": "مسودو ٻوليون انساني جانچ تائين نشان زد آهن."}],
-    faqs: [{"q": "ڇا Toolverse منهنجي لکت اپلوڊ ڪري ٿو؟", "a": "نه. سڀ حساب برائوزر ۾ ٿئي ٿو."}, {"q": "ڇا هي منهنجي ٻولي صحيح ڳڻي ٿو؟", "a": "ها، يونيڪوڊ حرف ۽ نشانيون سڃاڻي ٿو."}, {"q": "ڪا حد يا فيس آهي؟", "a": "ڪڏهن به نه. هميشه مفت، لاگ ان ناهي."}],
+    faqs: [{"q": "ڇا ToolKoraHub منهنجي لکت اپلوڊ ڪري ٿو؟", "a": "نه. سڀ حساب برائوزر ۾ ٿئي ٿو."}, {"q": "ڇا هي منهنجي ٻولي صحيح ڳڻي ٿو؟", "a": "ها، يونيڪوڊ حرف ۽ نشانيون سڃاڻي ٿو."}, {"q": "ڪا حد يا فيس آهي؟", "a": "ڪڏهن به نه. هميشه مفت، لاگ ان ناهي."}],
   }),
   ms: draftUiCopy({
     brandTagline: "ALAT PERCUMA",
@@ -5987,7 +5987,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorThanks: "Terima kasih. Laporan disimpan setempat dengan nombor rujukan",
     postLaunchAdNote: "Ruang penaja selepas pelancaran — tidak sekali-kali antara input dan hasil.",
     privacyPoints: [{"title": "Muat naik 0 bait", "body": "Semua berjalan dalam pelayar dan berfungsi tanpa Wi-Fi."}, {"title": "Percuma selamanya", "body": "Tiada akaun, had atau tera air. Zainab Fatima memastikan semua terbuka."}, {"title": "Nombor jujur", "body": "Bahasa draf ditanda sehingga disemak manusia."}],
-    faqs: [{"q": "Adakah Toolverse memuat naik teks saya?", "a": "Tidak. Semua dikira dalam pelayar."}, {"q": "Adakah ia mengira bahasa saya dengan betul?", "a": "Ya, ia mengenali aksara dan tanda baca Unicode."}, {"q": "Ada had atau bayaran?", "a": "Tidak sekali-kali. Percuma selamanya, tiada log masuk."}],
+    faqs: [{"q": "Adakah ToolKoraHub memuat naik teks saya?", "a": "Tidak. Semua dikira dalam pelayar."}, {"q": "Adakah ia mengira bahasa saya dengan betul?", "a": "Ya, ia mengenali aksara dan tanda baca Unicode."}, {"q": "Ada had atau bayaran?", "a": "Tidak sekali-kali. Percuma selamanya, tiada log masuk."}],
   }),
   it: draftUiCopy({
     brandTagline: "STRUMENTI GRATUITI",
@@ -6095,7 +6095,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorThanks: "Grazie. Rapporto salvato localmente con numero di riferimento",
     postLaunchAdNote: "Spazio sponsor dopo il lancio — mai tra input e risultato.",
     privacyPoints: [{"title": "Caricamento 0 byte", "body": "Tutto funziona nel browser e anche senza Wi-Fi."}, {"title": "Gratis per sempre", "body": "Nessun account, limite o filigrana. Zainab Fatima tiene tutto aperto."}, {"title": "Numeri onesti", "body": "Le lingue bozza sono contrassegnate fino a revisione umana."}],
-    faqs: [{"q": "Toolverse carica il mio testo?", "a": "No. Tutto è calcolato nel browser."}, {"q": "Conta correttamente la mia lingua?", "a": "Sì, riconosce caratteri e punteggiatura Unicode."}, {"q": "Ci sono limiti o costi?", "a": "Mai. Gratis per sempre, nessun accesso."}],
+    faqs: [{"q": "ToolKoraHub carica il mio testo?", "a": "No. Tutto è calcolato nel browser."}, {"q": "Conta correttamente la mia lingua?", "a": "Sì, riconosce caratteri e punteggiatura Unicode."}, {"q": "Ci sono limiti o costi?", "a": "Mai. Gratis per sempre, nessun accesso."}],
   }),
   nl: draftUiCopy({
     brandTagline: "GRATIS BROWSERTOOLS",
@@ -6203,7 +6203,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorThanks: "Bedankt. Rapport lokaal opgeslagen met referentienummer",
     postLaunchAdNote: "Sponsorruimte na lancering — nooit tussen invoer en resultaat.",
     privacyPoints: [{"title": "Upload 0 byte", "body": "Alles werkt in de browser en ook zonder Wi-Fi."}, {"title": "Altijd gratis", "body": "Geen account, limiet of watermerk. Zainab Fatima houdt alles open."}, {"title": "Eerlijke cijfers", "body": "Concepttalen zijn gemarkeerd tot menselijke controle."}],
-    faqs: [{"q": "Uploadt Toolverse mijn tekst?", "a": "Nee. Alles wordt in de browser berekend."}, {"q": "Telt het mijn taal correct?", "a": "Ja, het herkent Unicode-tekens en leestekens."}, {"q": "Zijn er limieten of kosten?", "a": "Nooit. Altijd gratis, geen login."}],
+    faqs: [{"q": "Uploadt ToolKoraHub mijn tekst?", "a": "Nee. Alles wordt in de browser berekend."}, {"q": "Telt het mijn taal correct?", "a": "Ja, het herkent Unicode-tekens en leestekens."}, {"q": "Zijn er limieten of kosten?", "a": "Nooit. Altijd gratis, geen login."}],
   }),
   pl: draftUiCopy({
     brandTagline: "DARMOWE NARZĘDZIA",
@@ -6311,7 +6311,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorThanks: "Dziękujemy. Raport zapisano lokalnie z numerem referencyjnym",
     postLaunchAdNote: "Miejsce sponsora po uruchomieniu — nigdy między danymi a wynikiem.",
     privacyPoints: [{"title": "Wysyłka 0 bajtów", "body": "Wszystko działa w przeglądarce i bez Wi-Fi."}, {"title": "Zawsze za darmo", "body": "Bez konta, limitu ani znaku wodnego. Zainab Fatima trzyma wszystko otwarte."}, {"title": "Uczciwe liczby", "body": "Języki szkicowe są oznaczone do ludzkiej weryfikacji."}],
-    faqs: [{"q": "Czy Toolverse wysyła mój tekst?", "a": "Nie. Wszystko jest obliczane w przeglądarce."}, {"q": "Czy poprawnie liczy mój język?", "a": "Tak, rozpoznaje znaki Unicode i interpunkcję."}, {"q": "Czy są limity lub opłaty?", "a": "Nigdy. Zawsze za darmo, bez logowania."}],
+    faqs: [{"q": "Czy ToolKoraHub wysyła mój tekst?", "a": "Nie. Wszystko jest obliczane w przeglądarce."}, {"q": "Czy poprawnie liczy mój język?", "a": "Tak, rozpoznaje znaki Unicode i interpunkcję."}, {"q": "Czy są limity lub opłaty?", "a": "Nigdy. Zawsze za darmo, bez logowania."}],
   }),
   uk: draftUiCopy({
     brandTagline: "БЕЗКОШТОВНІ ІНСТРУМЕНТИ",
@@ -6419,7 +6419,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorThanks: "Дякуємо. Звіт збережено локально з номером",
     postLaunchAdNote: "Місце спонсора після запуску — ніколи між введенням і результатом.",
     privacyPoints: [{"title": "Завантаження 0 байтів", "body": "Все працює в браузері та без Wi-Fi."}, {"title": "Завжди безкоштовно", "body": "Без облікового запису, ліміту чи водяного знака. Zainab Fatima тримає все відкритим."}, {"title": "Чесні цифри", "body": "Чернеткові мови позначено до людської перевірки."}],
-    faqs: [{"q": "Чи завантажує Toolverse мій текст?", "a": "Ні. Все обчислюється в браузері."}, {"q": "Чи правильно рахує мою мову?", "a": "Так, розпізнає символи Unicode та пунктуацію."}, {"q": "Чи є ліміти або оплата?", "a": "Ніколи. Завжди безкоштовно, без входу."}],
+    faqs: [{"q": "Чи завантажує ToolKoraHub мій текст?", "a": "Ні. Все обчислюється в браузері."}, {"q": "Чи правильно рахує мою мову?", "a": "Так, розпізнає символи Unicode та пунктуацію."}, {"q": "Чи є ліміти або оплата?", "a": "Ніколи. Завжди безкоштовно, без входу."}],
   }),
   ta: draftUiCopy({
     brandTagline: "இலவச உலாவி கருவிகள்",
@@ -6527,7 +6527,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorThanks: "நன்றி. அறிக்கை குறிப்பு எண்ணுடன் உள்ளூரில் சேமிக்கப்பட்டது",
     postLaunchAdNote: "தொடக்கத்திற்குப் பிறகு ஸ்பான்சர் இடம் — உள்ளீட்டிற்கும் முடிவிற்கும் இடையில் ஒருபோதும் இல்லை.",
     privacyPoints: [{"title": "பதிவேற்றம் 0 பைட்", "body": "அனைத்தும் உலாவியிலும் Wi-Fi இல்லாமலும் இயங்கும்."}, {"title": "எப்போதும் இலவசம்", "body": "கணக்கு, வரம்பு அல்லது வாட்டர்மார்க் இல்லை. Zainab Fatima அனைத்தையும் திறந்து வைக்கிறார்."}, {"title": "நேர்மையான எண்கள்", "body": "வரைவு மொழிகள் மனித சரிபார்ப்பு வரை குறிக்கப்பட்டுள்ளன."}],
-    faqs: [{"q": "Toolverse என் உரையைப் பதிவேற்றுமா?", "a": "இல்லை. அனைத்தும் உலாவியில் கணக்கிடப்படும்."}, {"q": "என் மொழியைச் சரியாக எண்ணுமா?", "a": "ஆம், Unicode எழுத்துகள் மற்றும் நிறுத்தக்குறிகளை அறியும்."}, {"q": "வரம்புகள் அல்லது கட்டணம் உள்ளதா?", "a": "ஒருபோதும் இல்லை. எப்போதும் இலவசம், உள்நுழைவு இல்லை."}],
+    faqs: [{"q": "ToolKoraHub என் உரையைப் பதிவேற்றுமா?", "a": "இல்லை. அனைத்தும் உலாவியில் கணக்கிடப்படும்."}, {"q": "என் மொழியைச் சரியாக எண்ணுமா?", "a": "ஆம், Unicode எழுத்துகள் மற்றும் நிறுத்தக்குறிகளை அறியும்."}, {"q": "வரம்புகள் அல்லது கட்டணம் உள்ளதா?", "a": "ஒருபோதும் இல்லை. எப்போதும் இலவசம், உள்நுழைவு இல்லை."}],
   }),
   te: draftUiCopy({
     brandTagline: "ఉచిత బ్రౌజర్ సాధనాలు",
@@ -6635,7 +6635,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorThanks: "ధన్యవాదాలు. నివేదిక సూచన సంఖ్యతో స్థానికంగా సేవ్ చేయబడింది",
     postLaunchAdNote: "ప్రారంభం తర్వాత స్పాన్సర్ స్థలం — ఇన్‌పుట్ మరియు ఫలితం మధ్య ఎప్పుడూ కాదు.",
     privacyPoints: [{"title": "అప్‌లోడ్ 0 బైట్", "body": "అన్నీ బ్రౌజర్‌లో మరియు Wi-Fi లేకుండా పనిచేస్తాయి."}, {"title": "ఎల్లప్పుడూ ఉచితం", "body": "ఖాతా, పరిమితి లేదా వాటర్‌మార్క్ లేదు. Zainab Fatima అన్నీ తెరిచి ఉంచుతారు."}, {"title": "నిజాయితీ సంఖ్యలు", "body": "ముసాయిదా భాషలు మానవ తనిఖీ వరకు గుర్తించబడ్డాయి."}],
-    faqs: [{"q": "Toolverse నా వచనాన్ని అప్‌లోడ్ చేస్తుందా?", "a": "లేదు. అన్నీ బ్రౌజర్‌లో లెక్కించబడతాయి."}, {"q": "నా భాషను సరిగ్గా లెక్కిస్తుందా?", "a": "అవును, Unicode అక్షరాలు మరియు విరామ చిహ్నాలను గుర్తిస్తుంది."}, {"q": "పరిమితులు లేదా రుసుము ఉన్నాయా?", "a": "ఎప్పుడూ లేదు. ఎల్లప్పుడూ ఉచితం, లాగిన్ లేదు."}],
+    faqs: [{"q": "ToolKoraHub నా వచనాన్ని అప్‌లోడ్ చేస్తుందా?", "a": "లేదు. అన్నీ బ్రౌజర్‌లో లెక్కించబడతాయి."}, {"q": "నా భాషను సరిగ్గా లెక్కిస్తుందా?", "a": "అవును, Unicode అక్షరాలు మరియు విరామ చిహ్నాలను గుర్తిస్తుంది."}, {"q": "పరిమితులు లేదా రుసుము ఉన్నాయా?", "a": "ఎప్పుడూ లేదు. ఎల్లప్పుడూ ఉచితం, లాగిన్ లేదు."}],
   }),
 };
 
@@ -6653,16 +6653,10 @@ export function buildBenchToolsFromManifest(
   return baseCatalog.map((tool) => {
     const publishedMatch = publishedBySlug.get(tool.slug);
     if (!publishedMatch) {
-      if (tool.status === 'live') {
-        return {
-          ...tool,
-          status: 'planned',
-          processingLabel: {
-            en: 'Under editorial review',
-            ur: 'ادارتی جائزے میں ہے',
-          },
-        };
-      }
+      // DEC-114: the code catalog is the source of truth for what is live.
+      // The manifest only enriches titles/summaries; a stale or partial
+      // manifest must never hide tools that ship in the bundle (the static
+      // Cloudflare build has no server to regenerate the manifest).
       return tool;
     }
 

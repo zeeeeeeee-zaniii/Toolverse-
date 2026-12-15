@@ -254,7 +254,7 @@ export const specsBatch4: TextToolSpec[] = [
   mk('glitch-text-generator', 'Glitch Text Generator', 'گلچ متن جنریٹر (Glitch Text Generator)',
     'Turn text into glitchy Zalgo-style text.',
     ['glitch text generator', 'zalgo glitch text'],
-    [textField('ToolVerse')],
+    [textField('ToolKoraHub')],
     ({ text }) => {
       const value = requireText(text).trim();
       const marks = ['\u0301', '\u0300', '\u0302', '\u0303', '\u0304', '\u0306', '\u0307', '\u0308', '\u030a', '\u030b', '\u030c', '\u0313', '\u0314', '\u0334', '\u0335', '\u0336'];
@@ -293,8 +293,8 @@ export const specsBatch4: TextToolSpec[] = [
   mk('text-replacer', 'Text Replacer', 'متن بدلنے والا (Text Replacer)',
     'Replace every occurrence of a word or phrase in your text.',
     ['text replacer', 'replace word in text', 'lafz badlo'],
-    [textField('ToolVerse is free. ToolVerse is fast.'),
-     txt('find', 'Find', 'ToolVerse'), txt('replace', 'Replace with', 'MySite')],
+    [textField('ToolKoraHub is free. ToolKoraHub is fast.'),
+     txt('find', 'Find', 'ToolKoraHub'), txt('replace', 'Replace with', 'MySite')],
     ({ text, find, replace }) => {
       const value = requireText(text);
       const f = requireText(find, 'Find text');
@@ -307,7 +307,7 @@ export const specsBatch4: TextToolSpec[] = [
   mk('text-to-image-converter', 'Text to Image Converter', 'متن سے تصویر (Text to Image Converter)',
     'Turn text into an SVG image you can save and share.',
     ['text to image converter', 'text image maker'],
-    [textField('ToolVerse'), txt('bg', 'Background (HEX)', '#123332')],
+    [textField('ToolKoraHub'), txt('bg', 'Background (HEX)', '#123332')],
     ({ text, bg }) => {
       const value = requireText(text).trim().slice(0, 60);
       const raw = String(bg).trim();

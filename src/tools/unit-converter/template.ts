@@ -144,8 +144,8 @@ export function createUnitConverterTool(options: UnitPairToolOptions): EngineToo
         title: { en: titleEn, ur: titleUr },
         summary: { en: summaryEn, ur: summaryUr },
         seoTitle: {
-          en: `${titleEn} (${fromUnit.symbol} to ${toUnit.symbol}) — ToolVerse`,
-          ur: `${titleUr} (${fromUnit.symbol} → ${toUnit.symbol}) — ToolVerse`,
+          en: `${titleEn} (${fromUnit.symbol} to ${toUnit.symbol}) — ToolKoraHub`,
+          ur: `${titleUr} (${fromUnit.symbol} → ${toUnit.symbol}) — ToolKoraHub`,
         },
         seoDescription: { en: summaryEn, ur: summaryUr },
         categoryName: table.title,
@@ -297,8 +297,8 @@ export function createUnitConverterTool(options: UnitPairToolOptions): EngineToo
         title: { en: titleEn, ur: titleUr },
         summary: { en: summaryEn, ur: summaryUr },
         seoTitle: {
-          en: `${titleEn} — Live Rate — ToolVerse`,
-          ur: `${titleUr} — لائیو ریٹ — ToolVerse`,
+          en: `${titleEn} — Live Rate — ToolKoraHub`,
+          ur: `${titleUr} — لائیو ریٹ — ToolKoraHub`,
         },
         seoDescription: { en: summaryEn, ur: summaryUr },
         categoryName: table.title,
@@ -911,8 +911,8 @@ export function createUnitConverterTool(options: UnitPairToolOptions): EngineToo
       title: { en: titleEn, ur: titleUr },
       summary: { en: summaryEn, ur: summaryUr },
       seoTitle: {
-        en: `${titleEn} (${fromUnit.symbol} to ${toUnit.symbol}) — ToolVerse`,
-        ur: `${titleUr} (${fromUnit.symbol} → ${toUnit.symbol}) — ToolVerse`,
+        en: `${titleEn} (${fromUnit.symbol} to ${toUnit.symbol}) — ToolKoraHub`,
+        ur: `${titleUr} (${fromUnit.symbol} → ${toUnit.symbol}) — ToolKoraHub`,
       },
       seoDescription: { en: summaryEn, ur: summaryUr },
       categoryName: table.title,

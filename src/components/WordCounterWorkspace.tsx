@@ -158,7 +158,7 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'toolverse-word-count.txt';
+    link.download = 'toolkorahub-word-count.txt';
     document.body.appendChild(link);
     link.click();
     link.remove();

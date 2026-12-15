@@ -207,7 +207,7 @@ const specs: PdfToolSpec[] = [
   mk('pdf-header-adder', 'PDF Header Adder',
     'Add a header line to the top of every PDF page.',
     ['pdf header', 'add header pdf'],
-    [text('header', 'Header text', 'ToolVerse Document')],
+    [text('header', 'Header text', 'ToolKoraHub Document')],
     async (lib, bytes, v, name) => {
       const r = await lib.addHeaderFooter(bytes, String(v.header), 'header');
       return done(`Header added to ${r.pages} page(s)`, 'Centred at the top of every page.',
@@ -216,7 +216,7 @@ const specs: PdfToolSpec[] = [
   mk('pdf-footer-adder', 'PDF Footer Adder',
     'Add a footer line to the bottom of every PDF page.',
     ['pdf footer', 'add footer pdf'],
-    [text('footer', 'Footer text', 'Made with ToolVerse')],
+    [text('footer', 'Footer text', 'Made with ToolKoraHub')],
     async (lib, bytes, v, name) => {
       const r = await lib.addHeaderFooter(bytes, String(v.footer), 'footer');
       return done(`Footer added to ${r.pages} page(s)`, 'Centred at the bottom of every page.',

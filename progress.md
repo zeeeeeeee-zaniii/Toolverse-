@@ -1964,3 +1964,10 @@
 | `ENG-95` Spot-Checks | PASS with caveats | Discovery 5,313 engine unique slugs; electric-field-calculator exact 120 V/m networkBytes=0; pdf-compressor/qr-code-generator routes present (empty-input validation rejects as expected). |
 | `G-FE-187` Zero Architecture Leaks | PASS (0 leaks) | Secret-pattern scan 0; "Zainab Fatima" preserved. |
 | `G-FE-164` Typecheck, Build & Lint | PASS | Lint exit 0, build exit 0 (main ~2,320 kB gzip ~725 kB). Live browser DOM/Wi-Fi-off not executed. |
+
+## Phase 110 — Full Audit, Bug Fixes & ToolKoraHub Rename (`DEC-114`)
+- Audit: 5,313 engine + 17 core = 5,330 tracker exact, 0 duplicates, all tools run on defaults/fixtures, search OK, lint/build exit 0.
+- Fixed: stale manifest hiding 3,642 tools (deleted, catalog is source of truth), 225 shell file-key wiring fails, 7 invalid default samples, public aistudio leak (6.8 MB) removed, admin headers.
+- Rename Toolverse -> ToolKoraHub user-facing everywhere; origin toolkorahub.pages.dev; sitemap 10,662 URLs; dist 13 MB; main 2,321 kB gzip 725 kB.
+- Preview deep links all 200 (/, /en/, /ur/word-counter/, pdf-compressor, qr-code-generator, /admin, sitemap, robots); title ToolKoraHub.
+- Caveats: canvas/audio browser-only tools verify live; admin API needs server post-launch; currency API absent on Pages (manual rate fallback).

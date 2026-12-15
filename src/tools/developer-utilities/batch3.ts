@@ -363,7 +363,7 @@ export const specsBatch3: TextToolSpec[] = [
       return { formattedResult: result, detailText: 'Attributes camelCased (stroke-width → strokeWidth), props spread on <svg>' };
     }),
   mk('ini-to-json-converter', 'INI to JSON Converter', 'Parse INI config sections and keys into JSON.',
-    ['ini to json', 'config converter'], [textField('[server]\nhost = localhost\nport = 8080\n\n[database]\nname = toolverse\ndebug = true')],
+    ['ini to json', 'config converter'], [textField('[server]\nhost = localhost\nport = 8080\n\n[database]\nname = toolkorahub\ndebug = true')],
     ({ text }) => {
       const root: Record<string, Record<string, unknown>> = {}; let section = 'default'; root[section] = {};
       for (const raw of requireText(text, 'INI').split('\n')) {
@@ -377,7 +377,7 @@ export const specsBatch3: TextToolSpec[] = [
       return { formattedResult: JSON.stringify(root, null, 2), detailText: `${Object.keys(root).length} section(s) parsed` };
     }),
   mk('env-to-json-converter', 'ENV to JSON Converter', 'Parse .env KEY=value lines into JSON.',
-    ['env to json', 'dotenv converter'], [textField('DATABASE_URL=postgres://localhost/db\nPORT=8080\nDEBUG=true\n# comment\nAPP_NAME="ToolVerse"')],
+    ['env to json', 'dotenv converter'], [textField('DATABASE_URL=postgres://localhost/db\nPORT=8080\nDEBUG=true\n# comment\nAPP_NAME="ToolKoraHub"')],
     ({ text }) => {
       const obj: Record<string, unknown> = {};
       for (const raw of requireText(text, 'ENV').split('\n')) {

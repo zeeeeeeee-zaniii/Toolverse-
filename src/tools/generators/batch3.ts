@@ -181,7 +181,7 @@ export const specsBatch3: TextToolSpec[] = [
   mk('value-proposition-generator', 'Value Proposition Generator', 'قدر تجویز جنریٹر (Value Proposition Generator)',
     'State clearly why customers should choose you.',
     ['value proposition generator', 'unique selling point'],
-    [txt('product', 'Product or service', 'ToolVerse'), txt('audience', 'For whom?', 'students and small businesses'), txt('benefit', 'Main benefit', 'free tools in their own language')],
+    [txt('product', 'Product or service', 'ToolKoraHub'), txt('audience', 'For whom?', 'students and small businesses'), txt('benefit', 'Main benefit', 'free tools in their own language')],
     ({ product, audience, benefit }) => {
       const p = title(requireText(product, 'Product'));
       const a = requireText(audience, 'Audience').trim();
@@ -194,7 +194,7 @@ export const specsBatch3: TextToolSpec[] = [
   mk('elevator-pitch-generator', 'Elevator Pitch Generator', 'مختصر تعارف جنریٹر (Elevator Pitch Generator)',
     'A 30-second pitch for your idea or business.',
     ['elevator pitch generator', '30 second pitch'],
-    [txt('product', 'Product or idea', 'ToolVerse'), txt('audience', 'For whom?', 'anyone who needs online tools'), txt('benefit', 'Main benefit', 'hundreds of free tools in 30 languages')],
+    [txt('product', 'Product or idea', 'ToolKoraHub'), txt('audience', 'For whom?', 'anyone who needs online tools'), txt('benefit', 'Main benefit', 'hundreds of free tools in 30 languages')],
     ({ product, audience, benefit }) => {
       const p = title(requireText(product, 'Product'));
       const a = requireText(audience, 'Audience').trim();
@@ -207,7 +207,7 @@ export const specsBatch3: TextToolSpec[] = [
   mk('press-release-generator', 'Press Release Generator', 'پریس ریلیز جنریٹر (Press Release Generator)',
     'Draft a press release for your launch or announcement.',
     ['press release generator', 'press release template'],
-    [txt('company', 'Company / project', 'ToolVerse'), txt('news', 'The news', 'launches free tools in 30 languages'), txt('city', 'City', 'Mandi Bahauddin')],
+    [txt('company', 'Company / project', 'ToolKoraHub'), txt('news', 'The news', 'launches free tools in 30 languages'), txt('city', 'City', 'Mandi Bahauddin')],
     ({ company, news, city }) => {
       const c = title(requireText(company, 'Company'));
       const n = requireText(news, 'News').trim();

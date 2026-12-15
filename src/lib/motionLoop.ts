@@ -1,5 +1,5 @@
 /**
- * Shared single requestAnimationFrame motion loop for ToolVerse.
+ * Shared single requestAnimationFrame motion loop for ToolKoraHub.
  * Combines:
  * 1) Underdamped spring physics (for the 0 B Trust Gauge needle)
  * 2) Smoothed lerped scroll progress + scrollY (for homepage CSS-3D parallax, gold cube, card lift)

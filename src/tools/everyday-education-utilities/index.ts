@@ -257,7 +257,7 @@ const specs: TextToolSpec[] = [
         'Derangement shuffle: nobody draws themselves. Send each line privately');
     }, 'derangement (no self-draw) shuffle'),
   mk('privacy-policy-generator', 'Privacy Policy Generator', 'A starter privacy policy draft for a website or app.', ['privacy policy generator', 'privacy policy'],
-    [t('site', 'Website / app name', 'ToolVerse'), t('email', 'Contact email', 'hello@example.com'), t('collects', 'What you collect', 'basic analytics only; tools run in the browser')],
+    [t('site', 'Website / app name', 'ToolKoraHub'), t('email', 'Contact email', 'hello@example.com'), t('collects', 'What you collect', 'basic analytics only; tools run in the browser')],
     ({ site, email, collects }) => {
       const s = req(site, 'Site name'), e = req(email, 'Email'), c = req(collects, 'What you collect');
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) throw new Error('Enter a valid contact email.');
@@ -266,7 +266,7 @@ const specs: TextToolSpec[] = [
         'Starter draft only — not legal advice. Have a professional review it for your country and data use');
     }, 'privacy policy template draft'),
   mk('terms-generator', 'Terms Generator', 'Starter terms of service draft for a website.', ['terms generator', 'terms and conditions generator'],
-    [t('site', 'Website name', 'ToolVerse'), t('email', 'Contact email', 'hello@example.com')],
+    [t('site', 'Website name', 'ToolKoraHub'), t('email', 'Contact email', 'hello@example.com')],
     ({ site, email }) => {
       const s = req(site, 'Site name'), e = req(email, 'Email');
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) throw new Error('Enter a valid contact email.');
@@ -275,7 +275,7 @@ const specs: TextToolSpec[] = [
         'Starter draft only — not legal advice; get professional review before relying on it');
     }, 'terms template draft'),
   mk('cookie-policy-generator', 'Cookie Policy Generator', 'Cookie policy draft listing cookie types you use.', ['cookie policy generator'],
-    [t('site', 'Website name', 'ToolVerse'), t('types', 'Cookie types used', 'essential and analytics')],
+    [t('site', 'Website name', 'ToolKoraHub'), t('types', 'Cookie types used', 'essential and analytics')],
     ({ site, types }) => {
       const s = req(site, 'Site name'), ty = req(types, 'Cookie types');
       return out(

@@ -151,7 +151,15 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
     setInputColorText(COLOR_FORMAT_MAP[nextFrom as ColorFormatId]?.example ?? '#FF0000');
     setCopied(false);
 
-    const defaults: Record<string, string> = {};
+    // DEC-114: file templates validate all four file keys even when the
+    // tool only shows one (or no) file field; initialise them empty so
+    // single-file and no-file tools do not fail schema validation.
+    const defaults: Record<string, string> = {
+      fileBase64: '',
+      fileName: '',
+      file2Base64: '',
+      file2Name: '',
+    };
     for (const field of toolDef.fields) {
       defaults[field.name] = String(field.defaultValue ?? '');
     }
@@ -2270,7 +2278,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                             );
                             const link = document.createElement('a');
                             link.href = url;
-                            link.download = genericOutput.downloadName || 'toolverse.pdf';
+                            link.download = genericOutput.downloadName || 'toolkorahub.pdf';
                             document.body.appendChild(link);
                             link.click();
                             link.remove();

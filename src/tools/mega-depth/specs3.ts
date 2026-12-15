@@ -44,7 +44,7 @@ function parseJson(v: string | number, label = 'JSON'): unknown {
   try { return JSON.parse(req(v, label)); }
   catch { throw new Error(`That is not valid ${label} — check commas and quotes.`); }
 }
-const SAMPLE_JSON = '{\n  "name": "Toolverse",\n  "owner": "Zainab Fatima",\n  "tools": 4721,\n  "free": true,\n  "languages": ["en", "ur"]\n}';
+const SAMPLE_JSON = '{\n  "name": "ToolKoraHub",\n  "owner": "Zainab Fatima",\n  "tools": 4721,\n  "free": true,\n  "languages": ["en", "ur"]\n}';
 const enc = new TextEncoder(); const dec = new TextDecoder();
 const toHex = (b: Uint8Array) => [...b].map((x) => x.toString(16).padStart(2, '0')).join('');
 function fromHexOrB64(v: string | number, label: string): Uint8Array {
@@ -433,7 +433,7 @@ export const developerMega3: TextToolSpec[] = [
     'JSON object → HCL attributes/blocks'),
   mk('hcl-to-json-converter', 'HCL to JSON Converter', 'Parse HCL attributes and blocks back into JSON.',
     ['hcl to json', 'terraform json'],
-    [a('hcl', 'HCL', 'name = "Toolverse"\nfree = true\nserver {\n  port = 8080\n  host = "localhost"\n}')],
+    [a('hcl', 'HCL', 'name = "ToolKoraHub"\nfree = true\nserver {\n  port = 8080\n  host = "localhost"\n}')],
     ({ hcl }) => out(JSON.stringify(fromHcl(req(hcl, 'HCL')), null, 2), 'Blocks became nested objects; labelled blocks use "type.label" keys'),
     'HCL attribute/block parser'),
   mk('json-to-hocon-converter', 'JSON to HOCON Converter', 'Convert JSON into HOCON config format.',
@@ -443,7 +443,7 @@ export const developerMega3: TextToolSpec[] = [
     'JSON object → HOCON'),
   mk('hocon-to-json-converter', 'HOCON to JSON Converter', 'Parse HOCON config (blocks, = or : separators) into JSON.',
     ['hocon to json'],
-    [a('hocon', 'HOCON', 'name = "Toolverse"\nfree = true\nserver {\n  port: 8080\n  host = "localhost"\n}')],
+    [a('hocon', 'HOCON', 'name = "ToolKoraHub"\nfree = true\nserver {\n  port: 8080\n  host = "localhost"\n}')],
     ({ hocon }) => {
       const normalised = req(hocon, 'HOCON').split('\n')
         .map((l) => l.replace(/^(\s*[\w.-]+)\s*:\s*/, '$1 = ')).join('\n');
@@ -456,7 +456,7 @@ export const developerMega3: TextToolSpec[] = [
     'BSON document encoder (string/int/double/bool/null/array/object)'),
   mk('bson-to-json-converter', 'BSON to JSON Converter', 'Decode BSON bytes (hex or base64) back into JSON.',
     ['bson to json', 'bson decode'],
-    [a('bytes', 'BSON hex or base64', 'paste BSON hex from the JSON to BSON tool')],
+    [a('bytes', 'BSON hex or base64', '6a000000026e616d65000c000000546f6f6c4b6f726148756200026f776e6572000e0000005a61696e616220466174696d610010746f6f6c73007112000008667265650001046c616e677561676573001900000002300003000000656e00023100030000007572000000')],
     ({ bytes }) => out(JSON.stringify(bsonDecode(fromHexOrB64(bytes, 'BSON')), null, 2), 'BSON document decoded'),
     'BSON document decoder'),
   mk('json-to-messagepack-converter', 'JSON to MessagePack Converter', 'Encode JSON as compact MessagePack bytes.',
@@ -466,7 +466,7 @@ export const developerMega3: TextToolSpec[] = [
     'MessagePack encoder'),
   mk('messagepack-to-json-converter', 'MessagePack to JSON Converter', 'Decode MessagePack bytes (hex or base64) into JSON.',
     ['messagepack to json', 'msgpack decode'],
-    [a('bytes', 'MessagePack hex or base64', 'paste MessagePack hex here')],
+    [a('bytes', 'MessagePack hex or base64', '85a46e616d65ab546f6f6c4b6f7261487562a56f776e6572ad5a61696e616220466174696d61a5746f6f6c73cd1271a466726565c3a96c616e67756167657392a2656ea27572')],
     ({ bytes }) => out(JSON.stringify(msgpackDecode(fromHexOrB64(bytes, 'MessagePack')), null, 2), 'MessagePack decoded'),
     'MessagePack decoder'),
   mk('json-to-cbor-converter', 'JSON to CBOR Converter', 'Encode JSON as CBOR bytes (RFC 8949).',
@@ -476,17 +476,17 @@ export const developerMega3: TextToolSpec[] = [
     'CBOR encoder (major types 0/1/3/4/5 + float64/bool/null)'),
   mk('cbor-to-json-converter', 'CBOR to JSON Converter', 'Decode CBOR bytes (hex or base64) into JSON.',
     ['cbor to json', 'cbor decode'],
-    [a('bytes', 'CBOR hex or base64', 'paste CBOR hex here')],
+    [a('bytes', 'CBOR hex or base64', 'a5646e616d656b546f6f6c4b6f7261487562656f776e65726d5a61696e616220466174696d6165746f6f6c731912716466726565f5696c616e6775616765738262656e627572')],
     ({ bytes }) => out(JSON.stringify(cborDecode(fromHexOrB64(bytes, 'CBOR')), null, 2), 'CBOR decoded'),
     'CBOR decoder'),
   mk('json-to-bencode-converter', 'JSON to Bencode Converter', 'Encode JSON in BitTorrent bencode format.',
     ['json to bencode', 'bencode encode', 'torrent bencode'],
-    [a('json', 'JSON (integers/strings/arrays/objects)', '{\n  "name": "Toolverse",\n  "tools": 4721,\n  "tags": ["free", "urdu"]\n}')],
+    [a('json', 'JSON (integers/strings/arrays/objects)', '{\n  "name": "ToolKoraHub",\n  "tools": 4721,\n  "tags": ["free", "urdu"]\n}')],
     ({ json }) => out(bencode(parseJson(json)), 'Dictionary keys sorted as the bencode spec requires'),
     'Bencode encoder (no floats/booleans in the format)'),
   mk('bencode-to-json-converter', 'Bencode to JSON Converter', 'Decode bencode (torrent metadata format) into JSON.',
     ['bencode to json', 'bencode decode'],
-    [a('data', 'Bencode data', 'd4:name9:Toolverse5:toolsi4721ee')],
+    [a('data', 'Bencode data', 'd4:name9:ToolKoraHub5:toolsi4721ee')],
     ({ data }) => out(JSON.stringify(bdecode(req(data, 'Bencode')), null, 2), 'Bencode decoded'),
     'Bencode parser'),
   mk('json-to-ubjson-converter', 'JSON to UBJSON Converter', 'Encode JSON as UBJSON bytes.',
@@ -496,12 +496,12 @@ export const developerMega3: TextToolSpec[] = [
     'UBJSON encoder'),
   mk('ubjson-to-json-converter', 'UBJSON to JSON Converter', 'Decode UBJSON bytes (hex or base64) into JSON.',
     ['ubjson to json', 'ubjson decode'],
-    [a('bytes', 'UBJSON hex or base64', 'paste UBJSON hex here')],
+    [a('bytes', 'UBJSON hex or base64', '7b69046e616d6553690b546f6f6c4b6f726148756269056f776e657253690d5a61696e616220466174696d616905746f6f6c736c000012716904667265655469096c616e6775616765735b536902656e53690275725d7d')],
     ({ bytes }) => out(JSON.stringify(ubjsonDecode(fromHexOrB64(bytes, 'UBJSON')), null, 2), 'UBJSON decoded'),
     'UBJSON decoder'),
   mk('openapi-generator', 'OpenAPI Generator', 'Generate an OpenAPI 3.0 spec from a list of endpoints.',
     ['openapi generator', 'swagger generator', 'api spec banao'],
-    [t('title', 'API title', 'Toolverse API'), t('version', 'Version', '1.0.0'),
+    [t('title', 'API title', 'ToolKoraHub API'), t('version', 'Version', '1.0.0'),
      a('endpoints', 'Endpoints (METHOD /path — summary)', 'GET /tools — List all tools\nPOST /tools — Create a tool\nGET /tools/{id} — Get one tool\nDELETE /tools/{id} — Delete a tool')],
     ({ title, version, endpoints }) => {
       const paths: Record<string, Record<string, unknown>> = {};
@@ -522,7 +522,7 @@ export const developerMega3: TextToolSpec[] = [
     }, 'endpoint list → OpenAPI 3.0.3 paths/operations/parameters'),
   mk('ssh-key-generator', 'SSH Key Generator', 'Generate a real ECDSA P-256 SSH key pair in your browser.',
     ['ssh key generator', 'ssh key banao'],
-    [t('comment', 'Key comment (email/label)', 'zainab@toolverse')],
+    [t('comment', 'Key comment (email/label)', 'zainab@toolkorahub')],
     async ({ comment }) => {
       const pair = await crypto.subtle.generateKey(
         { name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
@@ -866,7 +866,7 @@ function rtfToText3(rtf: string): string {
   if (!s) throw new Error('No readable text found in that RTF.');
   return s;
 }
-const SAMPLE_RTF3 = '{\\rtf1\\ansi\\deff0 {\\fonttbl {\\f0 Arial;}}\\f0\\fs24 Hello from Toolverse\\par\\par Made by Zainab Fatima}';
+const SAMPLE_RTF3 = '{\\rtf1\\ansi\\deff0 {\\fonttbl {\\f0 Arial;}}\\f0\\fs24 Hello from ToolKoraHub\\par\\par Made by Zainab Fatima}';
 
 export const fileMega3: FileToolSpec[] = [
   fmk('zip-to-tar-converter', 'ZIP to TAR Converter', 'Convert a ZIP archive into a real ustar TAR archive.',
@@ -935,14 +935,14 @@ export const fileMega3: FileToolSpec[] = [
   fmk('text-to-pdf-converter', 'Text to PDF Converter', 'Turn plain text into a clean A4 PDF document.',
     ['text to pdf', 'pdf banao'],
     [ft('title', 'Document title', 'My Document'),
-     fa('body', 'Text', 'Assalam-o-Alaikum, welcome to Toolverse.\n\nThis PDF was made free in the browser by Zainab Fatima\'s Toolverse — nothing was uploaded.')],
+     fa('body', 'Text', 'Assalam-o-Alaikum, welcome to ToolKoraHub.\n\nThis PDF was made free in the browser by Zainab Fatima\'s ToolKoraHub — nothing was uploaded.')],
     async (c) => { const bytes = await textToPdfBytes(req(c.values.title, 'Title'), req(c.values.body, 'Text'));
       return dlBytes(bytes, `${baseName(req(c.values.title, 'Title'))}.pdf`, 'application/pdf',
         `PDF ready — ${formatBytes(bytes.length)}`, 'A4, wrapped text, automatic page breaks'); },
     { noFile: true }),
   fmk('md-to-pdf-converter', 'MD to PDF Converter', 'Convert Markdown into a formatted A4 PDF.',
     ['md to pdf', 'markdown to pdf', 'pdf banao'],
-    [fa('md', 'Markdown', '# Hello Toolverse\n\nThis is **bold** text with a [link](https://example.com).\n\n- First point\n- Second point\n\n## Next section\n\nMore text here.')],
+    [fa('md', 'Markdown', '# Hello ToolKoraHub\n\nThis is **bold** text with a [link](https://example.com).\n\n- First point\n- Second point\n\n## Next section\n\nMore text here.')],
     async (c) => {
       const md = req(c.values.md, 'Markdown');
       const titleMatch = md.match(/^#\s+(.+)$/m);
@@ -975,7 +975,7 @@ export const fileMega3: FileToolSpec[] = [
         'Opens in Word/LibreOffice; layout is simplified to flowing text'); }),
   fmk('xml-to-rtf-converter', 'XML to RTF Converter', 'Convert XML content into an RTF document.',
     ['xml to rtf'],
-    [fa('xml', 'XML', '<note>\n  <to>Zainab</to>\n  <from>Toolverse</from>\n  <body>Your tools are ready.</body>\n</note>')],
+    [fa('xml', 'XML', '<note>\n  <to>Zainab</to>\n  <from>ToolKoraHub</from>\n  <body>Your tools are ready.</body>\n</note>')],
     (c) => { const xml = req(c.values.xml, 'XML');
       const text = xml.replace(/<\?xml[^>]*\?>/g, '')
         .replace(/<(\w+)[^>]*>([^<]+)<\/\1>/g, '$1: $2\n')
@@ -986,7 +986,7 @@ export const fileMega3: FileToolSpec[] = [
     { noFile: true }),
   fmk('yaml-to-rtf-converter', 'YAML to RTF Converter', 'Convert YAML config into an RTF document.',
     ['yaml to rtf'],
-    [fa('yaml', 'YAML', 'name: Toolverse\nowner: Zainab Fatima\nfree: true\nlanguages:\n  - en\n  - ur')],
+    [fa('yaml', 'YAML', 'name: ToolKoraHub\nowner: Zainab Fatima\nfree: true\nlanguages:\n  - en\n  - ur')],
     async (c) => { const { load } = await import('js-yaml');
       let parsed: unknown;
       try { parsed = load(req(c.values.yaml, 'YAML')); }
@@ -1204,7 +1204,7 @@ export const imageMega3: ImageToolSpec[] = [
 export const designMega3: TextToolSpec[] = [
   mk('svg-editor', 'SVG Editor', 'Edit SVG code: change size, colours and text, with validation.',
     ['svg editor', 'svg edit karo'],
-    [a('svg', 'SVG code', '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="#14532d"/><text x="100" y="108" text-anchor="middle" fill="#ffffff" font-family="Arial" font-size="24">Toolverse</text></svg>'),
+    [a('svg', 'SVG code', '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="#14532d"/><text x="100" y="108" text-anchor="middle" fill="#ffffff" font-family="Arial" font-size="24">ToolKoraHub</text></svg>'),
      f('width', 'New width (px, 0 = keep)', 400),
      t('fromColour', 'Replace colour (hex, blank = none)', '#14532d'),
      t('toColour', 'With colour (hex)', '#b45309'),
@@ -1241,7 +1241,7 @@ export const designMega3: TextToolSpec[] = [
 export const marketingMega3: TextToolSpec[] = [
   mk('content-readability-checker', 'Content Readability Checker', 'Flesch reading ease, grade level and sentence stats for your content.',
     ['readability checker', 'flesch score', 'content asaan hai'],
-    [a('text', 'Your content', 'Toolverse gives you free tools in your browser. Nothing is uploaded. You can merge PDF files, compress images and write better content in seconds. It works in Urdu and English, so everyone can use it with ease.')],
+    [a('text', 'Your content', 'ToolKoraHub gives you free tools in your browser. Nothing is uploaded. You can merge PDF files, compress images and write better content in seconds. It works in Urdu and English, so everyone can use it with ease.')],
     ({ text }) => {
       const src = req(text, 'Content');
       const sentences = Math.max(1, (src.match(/[.!?]+/g) ?? []).length);
@@ -1558,7 +1558,7 @@ export const everydayMega3: TextToolSpec[] = [
 export const textMega3: TextToolSpec[] = [
   mk('text-to-speech', 'Text to Speech', 'Listen to text spoken aloud by your browser voice.',
     ['text to speech', 'text sunao', 'bol kar sunao'],
-    [a('text', 'Text to speak', 'Assalam-o-Alaikum, welcome to Toolverse. Free tools, in your browser.'),
+    [a('text', 'Text to speak', 'Assalam-o-Alaikum, welcome to ToolKoraHub. Free tools, in your browser.'),
      f('rate', 'Speed (0.5 slow – 2 fast)', 1)],
     ({ text, rate }) => {
       const src = req(text, 'Text');
