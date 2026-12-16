@@ -2021,3 +2021,7 @@
 
 ## Phase 126 — Step 95: 16 Strong Mega Traffic Tools (DEC-126)
 - Tracker 5,330 -> 5,346 (engine 5,329 + 17 core), locales 30 all live. Added: background-remover, image-upscaler, image-enhancer, heic-to-jpg-converter, ocr-image-to-text, pdf-cropper, pdf-grayscale-converter, pdf-ocr-converter, pdf-compare-tool, mp4-to-mp3-converter, video-to-gif-converter, video-trimmer, video-compressor, video-frame-extractor, grammar-checker, paraphrasing-tool. Heavy libs lazy: tesseract.js, heic2any. See DEC-126 for limits/skips/verification.
+
+## Phase 127 — Custom Domain Origin Switch (DEC-127)
+- Zara claimed toolkorahub.app free 1 year (Name.com Student Pack, $0.00, expiry 16 Dec 2027), auto-renew OFF, card deleted, Cloudflare zone + nameservers + Pages custom domain Active with SSL, site confirmed opening on new domain. Origin switched pages.dev -> toolkorahub.app in site.config.json (sitemap/robots/hreflang), index.html OG/Twitter absolute URLs, .env.example example. No UI/tools/languages touched; tracker 5,346 unchanged, locales 30 live. Remaining: logo QR still encodes pages.dev (still resolves), www not attached yet, Search Console + sitemap submission next with Zara's Gmail.
+- Verification: lint/build exit 0; sitemap 11,254 URLs all toolkorahub.app, 0 pages.dev; robots sitemap on .app.
