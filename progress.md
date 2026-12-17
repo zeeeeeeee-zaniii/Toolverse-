@@ -2039,3 +2039,9 @@
 - Build-time prerender (scripts/prerender.ts naya + scripts/generate-seo.ts wiring): 42 priority tools (7 core + 35 engine) x 30 locales + 30 locale homes = 1,290 static HTML pages, har page apna title/description/canonical/hreflang all 30 + x-default/OG/Twitter/JSON-LD/lang-dir/visible text; 35 engine tools ki Urdu description haath se likhi. Sitemap 11,254 -> 12,178 URLs (priority pages saari languages mein listed), sab toolkorahub.app.
 - Untouched: UI/mobile/logic/routes/auth/CSP; GA4 GTM-PW97MBJN + Search Console meta har page mein mehfooz. Tracker 5,346 unchanged, locales 30 live, owner Zainab Fatima.
 - Verification: lint/build exit 0; prerender missing=none; dist 1,349 files; EN/UR/ES spot checks title/description/canonical/hreflang sahi; preview deep links sab 200. Ranking guarantee nahi.
+
+## Phase 131 — SEO Batch 2 + Strong Keywords (DEC-131)
+- Zara: SEO aage barhao strong keywords ke saath, code/UI/auth mehfooz, mobile UI sirf analyze fix nahi. Fresh confirmation system warning ke bawajood.
+- Prerender 42 -> 175 tools (+10 core, saaray 17 core cover; +123 engine: PDF/image/file/video/text/Pakistan/creator/developer/tests), 5,280 static pages (175x30 + 30 homes), 123 nayi haath likhi Urdu descriptions. Strong keywords har tool par: meta keywords + JSON-LD + visible Popular searches line, EN description free/no-login intent line. Sitemap 12,178 -> 15,622 URLs toolkorahub.app, ~23.9 MiB (25 MiB limit ke qareeb, agla batch sitemap split mange ga). dist 5,339 files.
+- Untouched: UI/mobile/logic/routes/auth/CSP; GA4 GTM-PW97MBJN + Search Console meta mehfooz. Tracker 5,346 unchanged, locales 30 live, owner Zainab Fatima.
+- Verification: lint/build exit 0; prerender missing=none; EN/UR/ES spot checks title/keywords/description/hreflang sahi; preview deep links sab 200. Mobile UI code/layout audit report owner ko, fix approval ke baad; screenshot check is machine par untested. Ranking guarantee nahi.

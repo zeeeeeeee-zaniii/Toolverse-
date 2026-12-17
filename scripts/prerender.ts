@@ -1,4 +1,4 @@
-// DEC-130: build-time prerender for priority tool pages (+ locale homes).
+// DEC-130/DEC-131: build-time prerender for priority tool pages (+ locale homes).
 //
 // Problem: every tool URL served the same generic homepage shell; the
 // tool's own title/description/canonical were only set by JavaScript
@@ -41,6 +41,17 @@ const PRIORITY_CORE_SLUGS = [
   'pdf-to-image',
   'image-to-pdf',
   'json-formatter',
+  // DEC-131 batch 2: remaining core workspaces (all 17 core now prerendered).
+  'case-converter',
+  'text-cleaner',
+  'text-diff-checker',
+  'image-resizer',
+  'image-format-converter',
+  'base64-encoder',
+  'uuid-generator',
+  'calculator',
+  'date-calculator',
+  'unit-converter',
 ];
 
 // Priority engine tools (route = /<lang>/<categorySlug>/<slug>/).
@@ -83,6 +94,130 @@ const PRIORITY_ENGINE_TOOLS: Array<{ slug: string; urDescription: string }> = [
   { slug: 'cnic-formatter', urDescription: 'CNIC نمبر کو درست فارمیٹ (XXXXX-XXXXXXX-X) میں لکھیں — مفت۔' },
   { slug: 'hijri-calendar-converter', urDescription: 'ہجری اور عیسوی تاریخ کو ایک دوسرے میں بدلیں — مفت اسلامی کیلنڈر ٹول۔' },
   { slug: 'prayer-times-any-city', urDescription: 'کسی بھی شہر کے نماز کے اوقات دیکھیں — مفت، براؤزر میں۔' },
+  // DEC-131 batch 2: next high-demand tools (PDF/image/file/video/text/Pakistan).
+  { slug: 'pdf-rotator', urDescription: 'PDF صفحات کو 90، 180 یا 270 ڈگری گھمائیں — مفت، براؤزر میں، بغیر اپلوڈ کے۔' },
+  { slug: 'pdf-watermark-adder', urDescription: 'PDF پر واٹر مارک متن شامل کریں — مفت، براؤزر میں، بغیر اپلوڈ کے۔' },
+  { slug: 'pdf-unlocker', urDescription: 'اپنی PDF کی پابندیاں ختم کریں تاکہ پرنٹ اور کاپی ہو سکے — مفت، براؤزر میں۔' },
+  { slug: 'pdf-page-deleter', urDescription: 'PDF سے غیر ضروری صفحات حذف کریں — مفت، براؤزر میں، بغیر اپلوڈ کے۔' },
+  { slug: 'pdf-page-extractor', urDescription: 'PDF سے منتخب صفحات الگ فائل میں نکالیں — مفت، براؤزر میں۔' },
+  { slug: 'pdf-page-reorderer', urDescription: 'PDF صفحات کی ترتیب بدلیں — مفت، براؤزر میں، بغیر اپلوڈ کے۔' },
+  { slug: 'pdf-signature-adder', urDescription: 'PDF دستاویز پر دستخط شامل کریں — مفت، براؤزر میں۔' },
+  { slug: 'pdf-form-filler', urDescription: 'PDF فارم کے خانے بھریں اور ڈاؤن لوڈ کریں — مفت، براؤزر میں۔' },
+  { slug: 'pdf-editor', urDescription: 'PDF پر متن اور نوٹ شامل کر کے ایڈٹ کریں — مفت، براؤزر میں، بغیر اپلوڈ کے۔' },
+  { slug: 'pdf-to-excel-converter', urDescription: 'PDF کا متن Excel فائل میں بدلیں — مفت، براؤزر میں۔' },
+  { slug: 'pdf-to-powerpoint-converter', urDescription: 'PDF کو PowerPoint سلائیڈز میں بدلیں — مفت، براؤزر میں۔' },
+  { slug: 'compress-pdf-to-100kb', urDescription: 'PDF کو 100KB سے کم سائز میں کمپریس کریں — آن لائن فارم کے لیے مفت۔' },
+  { slug: 'compress-pdf-to-200kb', urDescription: 'PDF کو 200KB سے کم سائز میں کمپریس کریں — آن لائن فارم کے لیے مفت۔' },
+  { slug: 'compress-pdf-to-500kb', urDescription: 'PDF کو 500KB سے کم سائز میں کمپریس کریں — مفت، براؤزر میں۔' },
+  { slug: 'compress-pdf-to-1mb', urDescription: 'PDF کو 1MB سے کم سائز میں کمپریس کریں — مفت، براؤزر میں۔' },
+  { slug: 'pdf-cropper', urDescription: 'PDF صفحات کے کنارے کاٹ کر سائز درست کریں — مفت، براؤزر میں۔' },
+  { slug: 'pdf-grayscale-converter', urDescription: 'PDF کو سیاہ و سفید (گرے اسکیل) میں بدلیں — سستے پرنٹ کے لیے مفت۔' },
+  { slug: 'pdf-ocr-converter', urDescription: 'اسکین شدہ PDF سے متن نکالیں (OCR) — مفت، براؤزر میں۔' },
+  { slug: 'pdf-compare-tool', urDescription: 'دو PDF فائلوں کا موازنہ کریں اور بدلے ہوئے صفحات دیکھیں — مفت۔' },
+  { slug: 'pdf-page-number-adder', urDescription: 'PDF کے ہر صفحے پر صفحہ نمبر شامل کریں — مفت، براؤزر میں۔' },
+  { slug: 'image-cropper', urDescription: 'تصویر کو مطلوبہ سائز میں کاٹیں (کراپ) — مفت، براؤزر میں، بغیر اپلوڈ کے۔' },
+  { slug: 'image-rotator', urDescription: 'تصویر کو گھمائیں اور سیدھا کریں — مفت، براؤزر میں۔' },
+  { slug: 'image-flipper', urDescription: 'تصویر کو افقی یا عمودی الٹائیں (فلپ) — مفت، براؤزر میں۔' },
+  { slug: 'watermark-adder', urDescription: 'تصویر پر واٹر مارک متن شامل کریں — مفت، براؤزر میں۔' },
+  { slug: 'meme-maker', urDescription: 'تصویر پر متن لکھ کر میم بنائیں — مفت، براؤزر میں۔' },
+  { slug: 'image-blur-tool', urDescription: 'تصویر یا اس کے حصے کو دھندلا (بلر) کریں — مفت، براؤزر میں۔' },
+  { slug: 'image-grayscale-converter', urDescription: 'رنگین تصویر کو سیاہ و سفید میں بدلیں — مفت، براؤزر میں۔' },
+  { slug: 'image-collage-maker', urDescription: 'کئی تصویروں کو جوڑ کر کولاج بنائیں — مفت، براؤزر میں۔' },
+  { slug: 'image-metadata-remover', urDescription: 'تصویر سے مقام اور کیمرہ معلومات (EXIF) ختم کریں — مفت، پرائیویسی کے لیے۔' },
+  { slug: 'image-colour-picker', urDescription: 'تصویر کے کسی بھی رنگ کا کوڈ معلوم کریں — مفت، براؤزر میں۔' },
+  { slug: 'jpg-to-png-converter', urDescription: 'JPG تصویر کو PNG میں بدلیں — مفت، براؤزر میں، بغیر اپلوڈ کے۔' },
+  { slug: 'png-to-jpg-converter', urDescription: 'PNG تصویر کو JPG میں بدلیں — مفت، براؤزر میں، بغیر اپلوڈ کے۔' },
+  { slug: 'webp-to-jpg-converter', urDescription: 'WebP تصویر کو JPG میں بدلیں — مفت، براؤزر میں۔' },
+  { slug: 'webp-converter', urDescription: 'تصویر کو WebP فارمیٹ میں بدلیں تاکہ سائز کم ہو — مفت، براؤزر میں۔' },
+  { slug: 'svg-converter', urDescription: 'SVG کو PNG یا PNG کو SVG میں بدلیں — مفت، براؤزر میں۔' },
+  { slug: 'image-upscaler', urDescription: 'چھوٹی تصویر کو 2x یا 4x بڑا کریں — مفت، براؤزر میں۔' },
+  { slug: 'image-enhancer', urDescription: 'دھندلی تصویر کی روشنی، رنگ اور وضاحت بہتر کریں — مفت، ایک کلک میں۔' },
+  { slug: 'qr-code-scanner', urDescription: 'تصویر سے QR کوڈ اسکین کر کے لنک یا متن پڑھیں — مفت، براؤزر میں۔' },
+  { slug: 'id-photo-maker', urDescription: 'شناختی کارڈ اور فارم کے لیے ID سائز تصویر بنائیں — مفت، براؤزر میں۔' },
+  { slug: 'image-background-changer', urDescription: 'تصویر کا پس منظر بدل کر نیا رنگ لگائیں — مفت، براؤزر میں۔' },
+  { slug: 'word-to-pdf-converter', urDescription: 'Word (.docx) فائل کو PDF میں بدلیں — مفت، براؤزر میں، بغیر اپلوڈ کے۔' },
+  { slug: 'excel-to-pdf-converter', urDescription: 'Excel فائل کو PDF میں بدلیں — مفت، براؤزر میں۔' },
+  { slug: 'powerpoint-to-pdf-converter', urDescription: 'PowerPoint سلائیڈز کو PDF میں بدلیں — مفت، براؤزر میں۔' },
+  { slug: 'pdf-to-text-converter', urDescription: 'PDF سے سادہ متن نکالیں — مفت، براؤزر میں، بغیر اپلوڈ کے۔' },
+  { slug: 'text-to-pdf-converter', urDescription: 'متن کو PDF فائل میں بدلیں — مفت، براؤزر میں۔' },
+  { slug: 'zip-creator', urDescription: 'کئی فائلوں کو ایک ZIP فائل میں بند کریں — مفت، براؤزر میں۔' },
+  { slug: 'zip-extractor', urDescription: 'ZIP فائل کھول کر اندر کی فائلیں نکالیں — مفت، براؤزر میں۔' },
+  { slug: 'resume-builder', urDescription: 'اپنی معلومات سے صاف ستھرا ریزیومے (CV) بنائیں — مفت، براؤزر میں۔' },
+  { slug: 'cv-maker', urDescription: 'نوکری کے لیے CV بنائیں اور ڈاؤن لوڈ کریں — مفت، براؤزر میں۔' },
+  { slug: 'barcode-generator', urDescription: 'کسی بھی نمبر یا متن کا بارکوڈ بنائیں — مفت، براؤزر میں۔' },
+  { slug: 'certificate-generator', urDescription: 'نام اور کورس کے ساتھ سرٹیفکیٹ بنائیں — مفت، براؤزر میں۔' },
+  { slug: 'wifi-qr-code-generator', urDescription: 'وائی فائی پاس ورڈ کا QR کوڈ بنائیں، مہمان اسکین کر کے جڑ جائیں — مفت۔' },
+  { slug: 'vcard-qr-code-generator', urDescription: 'اپنے رابطے کا vCard QR کوڈ بنائیں — مفت، براؤزر میں۔' },
+  { slug: 'whatsapp-qr-code-generator', urDescription: 'واٹس ایپ چیٹ کا QR کوڈ بنائیں — مفت، براؤزر میں۔' },
+  { slug: 'mp3-cutter', urDescription: 'MP3 گانے کا مطلوبہ حصہ کاٹیں — مفت، براؤزر میں، بغیر اپلوڈ کے۔' },
+  { slug: 'ringtone-maker', urDescription: 'گانے سے موبائل رنگ ٹون بنائیں — مفت، براؤزر میں۔' },
+  { slug: 'wav-to-mp3-converter', urDescription: 'WAV آڈیو کو MP3 میں بدلیں — مفت، براؤزر میں۔' },
+  { slug: 'mp3-to-wav-converter', urDescription: 'MP3 آڈیو کو WAV میں بدلیں — مفت، براؤزر میں۔' },
+  { slug: 'voice-changer', urDescription: 'اپنی آواز کا انداز بدلیں — مفت، براؤزر میں۔' },
+  { slug: 'video-to-gif-converter', urDescription: 'چھوٹی ویڈیو کو متحرک GIF میں بدلیں — مفت، براؤزر میں۔' },
+  { slug: 'video-trimmer', urDescription: 'ویڈیو کا مطلوبہ حصہ کاٹیں — مفت، براؤزر میں، بغیر اپلوڈ کے۔' },
+  { slug: 'video-frame-extractor', urDescription: 'ویڈیو سے تصویری فریم نکالیں — مفت، براؤزر میں۔' },
+  { slug: 'audio-cutter', urDescription: 'آڈیو فائل کا مطلوبہ حصہ کاٹیں — مفت، براؤزر میں۔' },
+  { slug: 'audio-joiner', urDescription: 'کئی آڈیو فائلوں کو جوڑ کر ایک بنائیں — مفت، براؤزر میں۔' },
+  { slug: 'text-to-speech', urDescription: 'متن لکھیں اور براؤزر کی آواز میں سنیں — مفت، براؤزر میں۔' },
+  { slug: 'font-changer', urDescription: 'متن کا فونٹ انداز بدلیں اور کاپی کریں — مفت۔' },
+  { slug: 'stylish-name-generator', urDescription: 'اپنے نام کو اسٹائلش انداز میں لکھیں — مفت، کاپی کر کے استعمال کریں۔' },
+  { slug: 'urdu-typing-pad', urDescription: 'آن لائن اردو کی بورڈ سے اردو لکھیں اور کاپی کریں — مفت۔' },
+  { slug: 'text-summariser', urDescription: 'لمبے متن کا خلاصہ نکالیں — مفت، براؤزر میں۔' },
+  { slug: 'bold-text-generator', urDescription: 'متن کو بولڈ اسٹائل میں بدلیں اور کاپی کریں — مفت۔' },
+  { slug: 'cursive-text-generator', urDescription: 'متن کو خوبصورت کرسیو انداز میں بدلیں — مفت۔' },
+  { slug: 'remove-duplicate-lines', urDescription: 'متن سے دہرائی گئی سطریں ختم کریں — مفت، براؤزر میں۔' },
+  { slug: 'slug-generator', urDescription: 'عنوان سے ویب سائٹ کے لیے صاف URL slug بنائیں — مفت۔' },
+  { slug: 'word-frequency-counter', urDescription: 'متن میں ہر لفظ کتنی بار آیا، گنتی دیکھیں — مفت۔' },
+  { slug: 'lorem-ipsum-generator', urDescription: 'ڈیزائن اور ٹیسٹ کے لیے نمونہ متن بنائیں — مفت۔' },
+  { slug: 'rupees-in-words-urdu', urDescription: 'رقم کو اردو الفاظ میں لکھیں، چیک اور فارم کے لیے — مفت۔' },
+  { slug: 'lakh-crore-formatter', urDescription: 'بڑی رقم کو لاکھ اور کروڑ کے انداز میں لکھیں — مفت۔' },
+  { slug: 'qibla-direction-calculator', urDescription: 'اپنے مقام سے قبلے کی سمت معلوم کریں — مفت۔' },
+  { slug: 'hijri-to-gregorian-converter', urDescription: 'ہجری تاریخ کو عیسوی تاریخ میں بدلیں — مفت اسلامی کیلنڈر ٹول۔' },
+  { slug: 'gregorian-to-hijri-converter', urDescription: 'عیسوی تاریخ کو ہجری تاریخ میں بدلیں — مفت اسلامی کیلنڈر ٹول۔' },
+  { slug: 'pta-mobile-tax-calculator', urDescription: 'پاکستان میں موبائل فون پر PTA ٹیکس کا حساب لگائیں — مفت۔' },
+  { slug: 'tola-masha-ratti-converter', urDescription: 'تولہ، ماشہ اور رتی کو گرام میں بدلیں، سونے کے وزن کے لیے — مفت۔' },
+  { slug: 'gold-price-calculator', urDescription: 'سونے کے وزن اور فی تولہ قیمت سے کل قیمت معلوم کریں — مفت۔' },
+  { slug: 'nust-aggregate-calculator', urDescription: 'NUST داخلے کا ایگریگیٹ فیصد حساب لگائیں — مفت۔' },
+  { slug: 'uet-aggregate-calculator', urDescription: 'UET داخلے کا ایگریگیٹ فیصد حساب لگائیں — مفت۔' },
+  { slug: 'income-tax-calculator', urDescription: 'آمدنی پر انکم ٹیکس کا حساب لگائیں — مفت، آسان اور فوری۔' },
+  { slug: 'emi-calculator', urDescription: 'قرض کی ماہانہ قسط (EMI) کا حساب لگائیں — مفت۔' },
+  { slug: 'loan-calculator', urDescription: 'قرض، سود اور ماہانہ قسط کا حساب لگائیں — مفت۔' },
+  { slug: 'compound-interest-calculator', urDescription: 'مرکب سود کے ساتھ بچت کی بڑھوتری معلوم کریں — مفت۔' },
+  { slug: 'discount-calculator', urDescription: 'رعایت کے بعد اصل قیمت معلوم کریں — مفت، خریداری کے لیے۔' },
+  { slug: 'age-calculator', urDescription: 'تاریخ پیدائش سے درست عمر سال، مہینے اور دن میں معلوم کریں — مفت۔' },
+  { slug: 'bmi-calculator', urDescription: 'قد اور وزن سے BMI معلوم کریں — مفت صحت کیلکولیٹر۔' },
+  { slug: 'grade-calculator', urDescription: 'نمبروں سے فیصد اور گریڈ معلوم کریں — مفت، طلبہ کے لیے۔' },
+  { slug: 'gpa-calculator', urDescription: 'مضامین کے نمبروں سے GPA حساب لگائیں — مفت، طلبہ کے لیے۔' },
+  { slug: 'date-difference-calculator', urDescription: 'دو تاریخوں کے درمیان دنوں کا فرق معلوم کریں — مفت۔' },
+  { slug: 'attendance-calculator', urDescription: 'حاضری کا فیصد معلوم کریں اور کتنی کلاسیں چھوڑ سکتے ہیں — مفت۔' },
+  { slug: 'typing-speed-calculator', urDescription: 'اپنی ٹائپنگ رفتار الفاظ فی منٹ میں جانچیں — مفت۔' },
+  { slug: 'electricity-bill-calculator', urDescription: 'یونٹس کے حساب سے بجلی بل کا اندازہ لگائیں — مفت۔' },
+  { slug: 'instagram-caption-generator', urDescription: 'انسٹاگرام پوسٹ کے لیے کیپشن بنائیں — مفت۔' },
+  { slug: 'youtube-title-generator', urDescription: 'یوٹیوب ویڈیو کے لیے پرکشش عنوان بنائیں — مفت۔' },
+  { slug: 'youtube-tag-generator', urDescription: 'یوٹیوب ویڈیو کے لیے ٹیگز بنائیں — مفت۔' },
+  { slug: 'bio-generator', urDescription: 'انسٹاگرام اور سوشل میڈیا کے لیے بائیو لکھیں — مفت۔' },
+  { slug: 'business-name-generator', urDescription: 'اپنے کاروبار کے لیے اچھے نام کے خیالات حاصل کریں — مفت۔' },
+  { slug: 'instagram-username-generator', urDescription: 'انسٹاگرام کے لیے منفرد یوزر نام بنائیں — مفت۔' },
+  { slug: 'spin-the-wheel', urDescription: 'نام لکھیں اور پہیہ گھما کر فاتح چنیں — مفت، قرعہ اندازی کے لیے۔' },
+  { slug: 'random-picker', urDescription: 'فہرست میں سے بے ترتیب نام یا چیز چنیں — مفت۔' },
+  { slug: 'team-name-generator', urDescription: 'اپنی ٹیم کے لیے دلچسپ نام بنائیں — مفت۔' },
+  { slug: 'json-validator', urDescription: 'JSON کوڈ درست ہے یا نہیں، جانچیں اور غلطی دیکھیں — مفت۔' },
+  { slug: 'yaml-formatter', urDescription: 'YAML کوڈ کو صاف اور درست انداز میں لکھیں — مفت، براؤزر میں۔' },
+  { slug: 'jwt-decoder', urDescription: 'JWT ٹوکن کو کھول کر اندر کی معلومات دیکھیں — مفت، براؤزر میں۔' },
+  { slug: 'regex-tester', urDescription: 'ریجیکس پیٹرن کو متن پر آزما کر نتیجہ دیکھیں — مفت۔' },
+  { slug: 'csv-to-json-converter', urDescription: 'CSV فائل کو JSON میں بدلیں — مفت، براؤزر میں۔' },
+  { slug: 'json-to-csv-converter', urDescription: 'JSON ڈیٹا کو CSV فائل میں بدلیں — مفت، براؤزر میں۔' },
+  { slug: 'xml-to-json-converter', urDescription: 'XML کو JSON میں بدلیں — مفت، براؤزر میں۔' },
+  { slug: 'timestamp-converter', urDescription: 'یونکس ٹائم اسٹیمپ کو تاریخ اور وقت میں بدلیں — مفت۔' },
+  { slug: 'password-strength-checker', urDescription: 'اپنے پاس ورڈ کی مضبوطی جانچیں — مفت، براؤزر میں۔' },
+  { slug: 'cps-test', urDescription: 'ایک سیکنڈ میں کتنے کلک کر سکتے ہیں، CPS جانچیں — مفت۔' },
+  { slug: 'reaction-time-test', urDescription: 'اپنی ردعمل کی رفتار ملی سیکنڈ میں جانچیں — مفت۔' },
+  { slug: 'keyboard-tester', urDescription: 'کی بورڈ کی ہر کلید چل رہی ہے یا نہیں، جانچیں — مفت۔' },
+  { slug: 'mic-test', urDescription: 'اپنا مائیکروفون جانچیں کہ آواز آ رہی ہے یا نہیں — مفت۔' },
+  { slug: 'webcam-test', urDescription: 'اپنا ویب کیم جانچیں کہ تصویر آ رہی ہے یا نہیں — مفت۔' },
+  { slug: 'cgpa-calculator', urDescription: 'سمیسٹر کے GPA سے CGPA حساب لگائیں — مفت، طلبہ کے لیے۔' },
+  { slug: 'typing-test', urDescription: 'ٹائپنگ کی رفتار اور درستگی جانچیں — مفت۔' },
 ];
 
 export const PRIORITY_ENGINE_SLUGS = PRIORITY_ENGINE_TOOLS.map((t) => t.slug);
@@ -97,6 +232,7 @@ interface PrerenderPage {
   category?: LocalizedText;
   urDescriptionOverride?: string;
   isHome?: boolean;
+  slug?: string;
 }
 
 const escAttr = (s: string) =>
@@ -106,6 +242,34 @@ const escText = (s: string) =>
 
 /** Engine Urdu titles carry a category suffix like "(Image)"; drop it in SEO copy. */
 const cleanTitle = (s: string) => s.replace(/\s*\((?:Tool|Image|File|PDF|Text|Video|Audio)\)\s*/g, ' ').trim();
+
+/**
+ * DEC-131: strong, natural search keywords for every prerendered tool —
+ * the phrases people actually type into Google ("compress image to 50kb
+ * online free", "pdf to word converter online"), plus Roman Urdu intent
+ * words. Used in the meta keywords tag, JSON-LD and one visible
+ * "Popular searches" line. No stuffing: one short phrase set per tool.
+ */
+function toolKeywords(page: PrerenderPage): string {
+  if (page.isHome || !page.slug) return '';
+  const title = cleanTitle(loc(page.title, 'en')).toLowerCase();
+  const slugWords = page.slug.replace(/-/g, ' ');
+  const parts = [
+    `${title} online free`,
+    slugWords,
+    `${slugWords} online`,
+    'free online tool',
+    'no login',
+    'online muft tool',
+  ];
+  return [...new Set(parts)].join(', ');
+}
+
+function popularSearchesLine(page: PrerenderPage, lang: Lang): string {
+  const kw = toolKeywords(page);
+  if (!kw) return '';
+  return `${tr(lang, 'Popular searches', 'مقبول تلاشیں')}: ${kw}.`;
+}
 
 function pageTitle(page: PrerenderPage, lang: Lang): string {
   if (page.isHome) return `${UI_COPY[lang].brand} — ${UI_COPY[lang].heroHeadline}`;
@@ -117,7 +281,11 @@ function pageDescription(page: PrerenderPage, lang: Lang): string {
   if (page.isHome) return UI_COPY[lang].heroSubhead;
   if (lang === 'ur' && page.urDescriptionOverride) return page.urDescriptionOverride;
   const seo = page.seoDescription ? loc(page.seoDescription, lang) : '';
-  return seo || loc(page.summary, lang);
+  const base = seo || loc(page.summary, lang);
+  if (lang === 'en' && !/no login/i.test(base)) {
+    return `${base.replace(/\.?\s*$/, '.')} Free online, no login, runs in your browser — 0 bytes uploaded.`;
+  }
+  return base;
 }
 
 function howToLine(lang: Lang): string {
@@ -170,6 +338,7 @@ function renderPage(
           operatingSystem: 'Any',
           offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
         }),
+    ...(toolKeywords(page) ? { keywords: toolKeywords(page) } : {}),
     author: { '@type': 'Person', name: 'Zainab Fatima' },
   });
 
@@ -191,6 +360,9 @@ function renderPage(
     `<h1 style="font-size:32px;margin:0 0 12px">${escText(heading)}</h1>` +
     `<p style="line-height:1.65;margin:0 0 12px">${escText(description)}</p>` +
     (page.isHome ? '' : `<p style="line-height:1.65;margin:0 0 12px">${escText(howToLine(lang))}</p>`) +
+    (popularSearchesLine(page, lang)
+      ? `<p style="font-size:14px;line-height:1.65;margin:0 0 12px">${escText(popularSearchesLine(page, lang))}</p>`
+      : '') +
     `<p style="font-size:14px;margin:0 0 12px">${escText(ownerLine(lang))}</p>` +
     (relatedLinks ? `<ul style="line-height:1.9;margin:0;padding-inline-start:20px">${relatedLinks}</ul>` : '') +
     `</main>`;
@@ -220,6 +392,9 @@ function renderPage(
   html = html.replace(
     '</head>',
     `    <meta name="robots" content="index, follow" />\n` +
+      (toolKeywords(page)
+        ? `    <meta name="keywords" content="${escAttr(toolKeywords(page))}" />\n`
+        : '') +
       `    <link rel="canonical" href="${escAttr(canonical)}" />\n` +
       `${hreflang}\n` +
       `    <link rel="alternate" hreflang="x-default" href="${escAttr(urlFor('en'))}" />\n` +
@@ -261,6 +436,7 @@ export function prerenderPriorityPages(
     }
     pages.push({
       routePath: slug,
+      slug,
       title: core.title,
       summary: core.summary,
       seoTitle: core.seoTitle,
@@ -277,6 +453,7 @@ export function prerenderPriorityPages(
     }
     pages.push({
       routePath: `${tool.categorySlug}/${tool.slug}`,
+      slug: tool.slug,
       title: tool.metadata.title,
       summary: tool.metadata.summary,
       seoTitle: tool.metadata.seoTitle,
