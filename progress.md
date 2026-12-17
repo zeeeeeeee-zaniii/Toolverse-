@@ -2029,3 +2029,7 @@
 ## Phase 128 — Google Search Console Verification Tag (DEC-128)
 - Zara ne URL-prefix property https://toolkorahub.app/ banayi, HTML tag bheja; tag index.html head mein lagaya. No UI/tools/languages/sitemap/robots touched; tracker 5,346 unchanged, locales 30 live, owner Zainab Fatima.
 - Verification: lint/build exit 0; dist tag exact; sitemap 11,254 URLs toolkorahub.app. Live tag confirm ke baad Zara Verify dabayegi, phir sitemap.xml submit; GA4 next.
+
+## Phase 129 — Google Analytics Google Tag (DEC-129)
+- Search Console verify + sitemap submit ke baad Zara ne GA4 property/stream ToolKoraHub (https://toolkorahub.app) banaya; Google tag GTM-PW97MBJN index.html head mein lagaya, Measurement ID G-45DLPJ06YC record. CSP (public/_headers) mein sirf googletagmanager script + google-analytics/region1 connect domains allow kiye. No UI/tools/languages/sitemap/robots touched; tracker 5,346 unchanged, locales 30 live, owner Zainab Fatima.
+- Verification: lint/build exit 0; dist tag exact; sitemap 11,254 URLs toolkorahub.app, pages.dev 0. Live tag confirm ke baad Zara Analytics Test installation / realtime check karegi.
