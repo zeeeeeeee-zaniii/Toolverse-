@@ -14,6 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { discoverServerEngineTools } from '../src/server/toolDiscovery.ts';
+import { PRIORITY_ENGINE_SLUGS, prerenderPriorityPages } from './prerender.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const config = JSON.parse(fs.readFileSync(path.join(root, 'site.config.json'), 'utf8')) as {
@@ -52,7 +53,14 @@ async function main(): Promise<void> {
     .map((slug) => engine.find((t) => t.slug === slug))
     .filter((t): t is NonNullable<typeof t> => Boolean(t))
     .map((t) => `${t.categorySlug}/${t.slug}`);
-  const extraPaths = [...new Set(['', ...CORE_VIEWS, ...featuredPaths])];
+  // DEC-130: priority tool pages are prerendered for every locale, so
+  // they are also listed in the sitemap for the machine-translated
+  // locales (not just EN+UR).
+  const priorityPaths = PRIORITY_ENGINE_SLUGS
+    .map((slug) => engine.find((t) => t.slug === slug))
+    .filter((t): t is NonNullable<typeof t> => Boolean(t))
+    .map((t) => `${t.categorySlug}/${t.slug}`);
+  const extraPaths = [...new Set(['', ...CORE_VIEWS, ...featuredPaths, ...priorityPaths])];
 
   const urls: string[] = [];
   const addUrl = (p: string, loc: string, alternates: string[]) => {
@@ -98,6 +106,12 @@ async function main(): Promise<void> {
   console.log(
     `[seo] origin=${origin} engine=${engine.length} core=${CORE_VIEWS.length} paths=${uniqueAll.length} urls=${urls.length} (full ${fullLocales.length} locales x ${uniqueAll.length} paths + ${extraLocales.length} locales x ${extraPaths.length} paths)`,
   );
+
+  // DEC-130: static HTML for priority tool pages + locale homes.
+  const prerender = prerenderPriorityPages(dist, origin, engine);
+  if (prerender.missing.length > 0) {
+    throw new Error(`[prerender] priority tools missing from catalog: ${prerender.missing.join(', ')}`);
+  }
 }
 
 main().catch((err) => {
