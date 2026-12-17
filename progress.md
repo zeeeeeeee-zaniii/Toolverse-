@@ -2025,3 +2025,7 @@
 ## Phase 127 — Custom Domain Origin Switch (DEC-127)
 - Zara claimed toolkorahub.app free 1 year (Name.com Student Pack, $0.00, expiry 16 Dec 2027), auto-renew OFF, card deleted, Cloudflare zone + nameservers + Pages custom domain Active with SSL, site confirmed opening on new domain. Origin switched pages.dev -> toolkorahub.app in site.config.json (sitemap/robots/hreflang), index.html OG/Twitter absolute URLs, .env.example example. No UI/tools/languages touched; tracker 5,346 unchanged, locales 30 live. Remaining: logo QR still encodes pages.dev (still resolves), www not attached yet, Search Console + sitemap submission next with Zara's Gmail.
 - Verification: lint/build exit 0; sitemap 11,254 URLs all toolkorahub.app, 0 pages.dev; robots sitemap on .app.
+
+## Phase 128 — Google Search Console Verification Tag (DEC-128)
+- Zara ne URL-prefix property https://toolkorahub.app/ banayi, HTML tag bheja; tag index.html head mein lagaya. No UI/tools/languages/sitemap/robots touched; tracker 5,346 unchanged, locales 30 live, owner Zainab Fatima.
+- Verification: lint/build exit 0; dist tag exact; sitemap 11,254 URLs toolkorahub.app. Live tag confirm ke baad Zara Verify dabayegi, phir sitemap.xml submit; GA4 next.
