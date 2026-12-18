@@ -581,12 +581,12 @@ export const Header: React.FC<HeaderProps> = ({
             alt=""
             width={40}
             height={40}
-            className="w-10 h-10 rounded-[10px] shrink-0 object-cover"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-[10px] shrink-0 object-cover"
             dir="ltr"
             aria-hidden="true"
           />
           <span
-            className="hidden min-[420px]:inline text-lg sm:text-[1.2rem] font-bold tracking-tight transition-opacity group-hover:opacity-85"
+            className="inline truncate text-[15px] min-[420px]:text-lg sm:text-[1.2rem] font-bold tracking-tight transition-opacity group-hover:opacity-85"
             style={{ fontFamily: 'var(--tv-font-display)', color: 'var(--tv-heading-ink)' }}
             dir="ltr"
           >
@@ -992,7 +992,7 @@ export const Header: React.FC<HeaderProps> = ({
             aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
             title={theme === 'dark' ? 'Light theme' : 'Dark theme'}
             aria-pressed={theme === 'dark'}
-            className="tv-control tv-shortcut-chip inline-flex items-center justify-center min-h-[40px] w-10 min-w-[40px] border text-xs font-bold"
+            className="tv-control tv-shortcut-chip inline-flex items-center justify-center min-h-[44px] w-11 min-w-[44px] md:min-h-[40px] md:w-10 md:min-w-[40px] border text-xs font-bold"
             style={{
               backgroundColor: 'var(--tv-espresso-card)',
               borderColor: 'var(--tv-espresso-border)',
@@ -1014,7 +1014,7 @@ export const Header: React.FC<HeaderProps> = ({
               onOpenSearch();
             }}
             aria-label={t.searchTriggerLabel}
-            className="tv-control tv-shortcut-chip inline-flex items-center justify-center gap-1.5 min-h-[40px] w-10 sm:w-auto sm:min-w-[40px] px-0 sm:px-3 border text-xs font-semibold whitespace-nowrap shrink-0"
+            className="tv-control tv-shortcut-chip inline-flex items-center justify-center gap-1.5 min-h-[44px] w-11 md:min-h-[40px] md:w-auto md:min-w-[40px] px-0 md:px-3 border text-xs font-semibold whitespace-nowrap shrink-0"
             style={{
               backgroundColor: 'var(--tv-espresso-card)',
               borderColor: 'var(--tv-espresso-border)',
@@ -1048,7 +1048,7 @@ export const Header: React.FC<HeaderProps> = ({
               aria-expanded={langMenuOpen}
               aria-haspopup="true"
               aria-label={t.switchLangAria}
-              className="tv-control tv-shortcut-chip inline-flex items-center justify-center gap-1.5 min-h-[40px] w-10 sm:w-auto sm:min-w-[40px] px-0 sm:px-3 border text-xs font-semibold whitespace-nowrap shrink-0"
+              className="tv-control tv-shortcut-chip inline-flex items-center justify-center gap-1.5 min-h-[44px] w-11 md:min-h-[40px] md:w-auto md:min-w-[40px] px-0 md:px-3 border text-xs font-semibold whitespace-nowrap shrink-0"
               style={{
                 backgroundColor: langMenuOpen ? 'var(--tv-espresso-box)' : 'var(--tv-espresso-card)',
                 borderColor: 'var(--tv-espresso-border)',
@@ -1056,7 +1056,7 @@ export const Header: React.FC<HeaderProps> = ({
               }}
             >
               <Globe className="w-4 h-4 shrink-0" style={{ color: 'var(--tv-espresso-muted)' }} strokeWidth={2} aria-hidden="true" />
-              <span className="hidden sm:inline">{t.langName}</span>
+              <span className="hidden md:inline">{t.langName}</span>
             </button>
 
             {langMenuOpen && (
@@ -1089,14 +1089,14 @@ export const Header: React.FC<HeaderProps> = ({
                           onSetLang(item.code as Lang);
                           setLangMenuOpen(false);
                         }}
-                        className="tv-control min-h-[44px] px-3 py-2 border text-start flex items-center justify-between gap-2 transition-colors"
+                        className="tv-control min-h-[52px] md:min-h-[44px] px-3 py-2 border text-start flex items-center justify-between gap-2 transition-colors"
                         style={{
                           backgroundColor: active ? 'var(--tv-primary)' : 'var(--tv-ground)',
                           borderColor: active ? 'var(--tv-primary)' : 'var(--tv-hairline)',
                           color: active ? 'var(--tv-primary-contrast)' : 'var(--tv-ink)',
                         }}
                       >
-                        <span className="text-xs font-bold flex items-center gap-1.5" dir={item.dir ?? 'ltr'}>
+                        <span className="text-sm md:text-xs font-bold flex items-center gap-1.5" dir={item.dir ?? 'ltr'}>
                           {item.endonym}
                         </span>
                         {active && <Check className="w-3.5 h-3.5 shrink-0" strokeWidth={2.5} aria-hidden="true" />}
@@ -1120,7 +1120,7 @@ export const Header: React.FC<HeaderProps> = ({
             }}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="tv-control tv-shortcut-chip md:hidden inline-flex items-center justify-center min-h-[40px] w-10 border shrink-0"
+            className="tv-control tv-shortcut-chip md:hidden inline-flex items-center justify-center min-h-[44px] w-11 border shrink-0"
             style={{
               backgroundColor: mobileOpen ? 'var(--tv-espresso-box)' : 'var(--tv-espresso-card)',
               borderColor: 'var(--tv-espresso-border)',
@@ -1169,7 +1169,7 @@ export const Header: React.FC<HeaderProps> = ({
                 e.preventDefault();
                 handleLink('home');
               }}
-              className="tv-control min-h-[44px] px-3 text-xs font-semibold border flex items-center justify-center gap-1.5"
+              className="tv-control min-h-[52px] px-3 text-sm font-semibold border flex items-center justify-center gap-1.5"
               style={{
                 backgroundColor: view === 'home' ? 'var(--tv-surface-lift)' : 'var(--tv-ground)',
                 borderColor: 'var(--tv-hairline)',
@@ -1185,7 +1185,7 @@ export const Header: React.FC<HeaderProps> = ({
                 e.preventDefault();
                 handleLink('word-counter');
               }}
-              className="tv-control min-h-[44px] px-3 text-xs font-semibold border flex items-center justify-center"
+              className="tv-control min-h-[52px] px-3 text-sm font-semibold border flex items-center justify-center"
               style={{
                 backgroundColor: view === 'word-counter' ? 'var(--tv-surface-lift)' : 'var(--tv-ground)',
                 borderColor: 'var(--tv-hairline)',
@@ -1213,7 +1213,7 @@ export const Header: React.FC<HeaderProps> = ({
                       closeAllMenus();
                       onOpenTool(tool);
                     }}
-                    className="tv-control min-h-[40px] px-2.5 border flex items-center gap-2 text-xs font-medium text-start"
+                    className="tv-control min-h-[52px] px-3 border flex items-center gap-2 text-sm font-medium text-start"
                     style={{
                       backgroundColor: 'var(--tv-ground)',
                       borderColor: 'var(--tv-hairline)',
@@ -1255,7 +1255,7 @@ export const Header: React.FC<HeaderProps> = ({
                 setActiveCatId(e.target.value as ToolFilterGroup);
                 setCatSearchQuery('');
               }}
-              className="tv-control w-full min-h-[42px] px-3 border text-xs font-semibold"
+              className="tv-control w-full min-h-[52px] px-3 border text-base font-semibold"
               style={{
                 backgroundColor: 'var(--tv-ground)',
                 borderColor: 'var(--tv-hairline-strong)',
@@ -1294,7 +1294,7 @@ export const Header: React.FC<HeaderProps> = ({
                             ? `${loc(activeCategoryMeta.label, lang)}-এ খুঁজুন...`
                             : `Filter ${loc(activeCategoryMeta.label, lang).toLowerCase()}...`
                   }
-                  className="tv-control w-full min-h-[38px] ps-8 pe-3 border text-xs bg-transparent"
+                  className="tv-control w-full min-h-[48px] ps-8 pe-3 border text-base bg-transparent"
                   style={{
                     backgroundColor: 'var(--tv-ground)',
                     borderColor: 'var(--tv-hairline)',
@@ -1318,7 +1318,7 @@ export const Header: React.FC<HeaderProps> = ({
                       closeAllMenus();
                       onOpenTool(tool);
                     }}
-                    className="tv-control min-h-[42px] px-2.5 py-2 border flex items-center justify-between gap-2 text-xs font-medium"
+                    className="tv-control min-h-[52px] px-3 py-2 border flex items-center justify-between gap-2 text-sm font-medium"
                     style={{
                       backgroundColor: 'var(--tv-ground)',
                       borderColor: 'var(--tv-hairline)',

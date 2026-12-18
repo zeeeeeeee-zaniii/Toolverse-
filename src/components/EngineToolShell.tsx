@@ -457,7 +457,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
   }
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-16 space-y-8">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-5 sm:pt-8 pb-16 space-y-5 sm:space-y-8">
       {/* Top Bar: Back + Save */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button
@@ -2095,12 +2095,14 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                         reader.readAsDataURL(file);
                       }}
                     />
-                    <p className="text-sm font-medium mb-1" style={{ color: 'var(--tv-ink)' }}>
+                    <p className="text-base sm:text-sm font-semibold sm:font-medium mb-1" style={{ color: 'var(--tv-ink)' }}>
                       {(field.name === 'file2Base64' ? genericFields.file2Name : genericFields.fileName)
                         ? (field.name === 'file2Base64' ? genericFields.file2Name : genericFields.fileName)
-                        : lang === 'ur'
-                          ? 'فائل منتخب کریں'
-                          : toolDef.layout === 'image-file' ? 'Click to choose an image file' : toolDef.layout === 'generic-file' ? 'Click to choose a file' : 'Click to choose a PDF file'}
+                        : toolDef.layout === 'image-file'
+                          ? tr(lang, 'Step 1: Choose an image file', 'مرحلہ 1: تصویر والی فائل منتخب کریں')
+                          : toolDef.layout === 'generic-file'
+                            ? tr(lang, 'Step 1: Choose a file', 'مرحلہ 1: فائل منتخب کریں')
+                            : tr(lang, 'Step 1: Choose a PDF file', 'مرحلہ 1: پی ڈی ایف فائل منتخب کریں')}
                     </p>
                     <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>
                       {tr(lang, "Stays in your browser — 0 bytes uploaded", "فائل براؤزر میں ہی رہتی ہے — 0 بائٹس اپلوڈ")}

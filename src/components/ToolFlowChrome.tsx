@@ -93,6 +93,49 @@ export const ToolBreadcrumbBar: React.FC<ToolBreadcrumbBarProps> = ({
   );
 };
 
+interface MobileToolStepsProps {
+  lang: Lang;
+}
+
+/**
+ * DEC-132: mobile-only Step 1/2/3 guide shown under the breadcrumb on every
+ * tool page, so a first-time mobile user immediately sees what to do.
+ * Hidden from md up, so the desktop tool page is unchanged.
+ */
+export const MobileToolSteps: React.FC<MobileToolStepsProps> = ({ lang }) => {
+  const steps = [
+    tr(lang, 'Step 1: Choose file / write', 'مرحلہ 1: فائل منتخب کریں / لکھیں'),
+    tr(lang, 'Step 2: Setting', 'مرحلہ 2: سیٹنگ'),
+    tr(lang, 'Step 3: Download', 'مرحلہ 3: ڈاؤن لوڈ'),
+  ];
+  return (
+    <div className="md:hidden border-b" style={{ borderColor: 'var(--tv-hairline)', backgroundColor: 'var(--tv-surface)' }}>
+      <ol
+        aria-label={tr(lang, 'How to use this tool', 'یہ آلہ کیسے استعمال کریں')}
+        className="max-w-7xl mx-auto px-4 py-2.5 flex items-center gap-1.5 list-none m-0"
+      >
+        {steps.map((label, index) => (
+          <li key={label} className="flex items-center gap-1.5 min-w-0">
+            <span
+              className="inline-flex items-center min-h-[36px] px-2.5 rounded-full border text-[12px] font-bold whitespace-nowrap"
+              style={{
+                borderColor: index === 0 ? 'var(--tv-accent)' : 'var(--tv-hairline-strong)',
+                backgroundColor: index === 0 ? 'var(--tv-surface-lift)' : 'var(--tv-ground)',
+                color: 'var(--tv-ink)',
+              }}
+            >
+              {label}
+            </span>
+            {index < steps.length - 1 && (
+              <ArrowRight className={`w-3.5 h-3.5 shrink-0 ${isRtlLang(lang) ? 'rotate-180' : ''}`} style={{ color: 'var(--tv-accent-ink)' }} aria-hidden="true" />
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+};
+
 interface ToolRelatedStripProps {
   lang: Lang;
   currentTool: BenchToolItem;

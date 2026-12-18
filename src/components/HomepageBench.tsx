@@ -187,6 +187,15 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
   const rtl = isRtlLang(lang);
 
   const [heroQuery, setHeroQuery] = useState('');
+  // DEC-132: mobile-only search hint; desktop placeholder stays exactly as before.
+  const [isMobileViewport, setIsMobileViewport] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const update = () => setIsMobileViewport(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
   const [placeholderIdx, setPlaceholderIdx] = useState(0);
   const [expandedCategories, setExpandedCategories] = useState<Partial<Record<ToolFilterGroup, boolean>>>({});
   const [previewText, setPreviewText] = useState(DEFAULT_PREVIEW[lang]);
@@ -432,7 +441,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
         {/* SECTION 1: Prototype dark forest hero — left copy/search, right floating cards */}
         <section className="tv-proto-hero relative overflow-hidden">
           <BackgroundToolIcons variant="hero" />
-          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 lg:pt-16 pb-12 lg:pb-20">
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-6 sm:pt-12 lg:pt-16 pb-8 sm:pb-12 lg:pb-20">
             {showUrduBanner && (
               <div className="tv-proto-urdu-banner max-w-2xl mb-8 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-sm">
                 <div className="flex items-center gap-2 min-w-0">
@@ -451,8 +460,8 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
             )}
 
             <div className="tv-proto-hero-grid">
-              <div className="min-w-0 space-y-7">
-                <div className="space-y-5 max-w-2xl">
+              <div className="min-w-0 space-y-5 sm:space-y-7">
+                <div className="space-y-3 sm:space-y-5 max-w-2xl">
                   <p className="tv-proto-eyebrow"><span aria-hidden="true" />{t.heroEyebrow}</p>
                   <h1 className="tv-display tv-hero-title tv-proto-hero-title">
                     <span className="tv-proto-title-cream">{t.heroHeadlineStart}</span>
@@ -470,7 +479,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                         type="search"
                         value={heroQuery}
                         onChange={(e) => setHeroQuery(e.target.value)}
-                        placeholder={lang === 'en' ? 'Try "merge pdf" or "qr code"...' : activePlaceholder}
+                        placeholder={lang === 'en' ? (isMobileViewport ? 'Tool ka naam likhein — masalan pdf merge' : 'Try "merge pdf" or "qr code"...') : activePlaceholder}
                         aria-label={t.searchPlaceholder}
                         className="w-full min-h-[48px] bg-transparent text-base outline-none"
                       />
@@ -577,7 +586,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
 
         {/* Featured mega tools on cream, prototype large visual cards */}
         <section className="tv-proto-featured-section">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-16">
             <div className="space-y-6">
               <div className="flex flex-wrap items-end justify-between gap-2">
                 <div>
@@ -670,7 +679,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
         </section>
 
         {/* SECTION 3: Category-Wise Tool Sections (No top category filter pill wall, 6-8 tools initially + View all per category) */}
-        <section id="all-tools-grid" className="max-w-7xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 space-y-12 scroll-mt-20">
+        <section id="all-tools-grid" className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 sm:pt-16 space-y-8 sm:space-y-12 scroll-mt-20">
           {selectedCategory !== 'all' && (
             <div
               className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b text-xs sm:text-sm"

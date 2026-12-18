@@ -4,7 +4,7 @@ import { BackgroundToolIcons } from './components/BackgroundToolIcons';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HomepageBench } from './components/HomepageBench';
-import { ToolBreadcrumbBar, ToolRelatedStrip } from './components/ToolFlowChrome';
+import { MobileToolSteps, ToolBreadcrumbBar, ToolRelatedStrip } from './components/ToolFlowChrome';
 import { ToolErrorBoundary } from './components/ToolErrorBoundary';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 import {
@@ -735,6 +735,7 @@ export default function App() {
             onSelectCategory={handleSelectCategory}
           />
         )}
+        {view !== 'home' && activeToolItem && <MobileToolSteps lang={lang} />}
         <ToolErrorBoundary key={`${view}-${lang}`} onBackHome={() => handleNavigate('home')}>
         <Suspense fallback={null}>
         {view === 'word-counter' ? (
