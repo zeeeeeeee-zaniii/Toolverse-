@@ -2050,3 +2050,8 @@
 - Zara ne mobile prototype approve kiya (styling wohi colours/logo, laptop screen change nahi, language sirf chhota globe button, lamba Urdu/EN label nahi). Mobile-only fix live lagaya: header naam + 44px icon buttons, language list 52px, drawer items 52px, compact hero, mobile search placeholder Roman Urdu, floating cards 2-column tappable grid QR label ke saath, mega/category visuals chhote, tool pages par mobile Step 1/2/3 strip, file-choose label Step 1 wording Urdu/English. SW cache v20.
 - Untouched: desktop layout, tool logic/routes/auth/CSP/SEO, GA4 GTM-PW97MBJN + Search Console meta. Tracker 5,346 unchanged, locales 30 live, owner Zainab Fatima.
 - Verification: lint/build exit 0; sitemap 15,622 toolkorahub.app, pages.dev 0; prerender 175 tools missing=none; preview deep links 200; screenshot visual check is machine par untested (headless Chrome nahi), owner mobile live confirm karegi.
+
+## Phase 133 — Mobile Hero Cut-Off Bug Fix (DEC-133)
+- Zara ne live mobile screenshots bheje: hero ka right side kata hua tha. Root cause: mobile card grid `1fr 1fr` ki min-content width ne hero ko screen se chaura kar diya tha.
+- Fix sirf mobile CSS (max-width 767px): hero/card/category grids `minmax(0, 1fr)`, min-width 0 + max-width 100% guards, card titles wrap (poora naam), QR card full row, SW cache v21. Desktop/colours/logo/tools/SEO untouched. Tracker 5,346 unchanged, locales 30 live.
+- Verification: lint/build exit 0, sitemap 15,622, prerender missing=none, built CSS rules confirm; visual check Zara ke phone par.

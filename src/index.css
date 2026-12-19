@@ -688,27 +688,38 @@ html.dark .tv-proto-category-chip{background:rgba(16,35,26,.45);color:var(--tv-i
    max-width media query, so laptop/desktop layout is unchanged.
    Same forest green + sage + cream + copper styling and logo. */
 @media (max-width: 767px) {
-  /* Compact hero: search and popular tools on the first screen */
-  .tv-proto-hero-grid { gap: 1.25rem; }
+  /* Compact hero: search and popular tools on the first screen.
+     DEC-133: minmax(0, 1fr) everywhere below — plain 1fr let the card
+     grid's min-content widen the whole hero past the phone screen, so
+     the right side (hero text, search, cards) was cut off. */
+  .tv-proto-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .tv-proto-hero-grid > * { min-width: 0; max-width: 100%; }
   .tv-proto-hero-title { font-size: 2.1rem; line-height: 1.08; }
   html[lang="ur"] .tv-proto-hero-title { line-height: 1.55; }
-  .tv-proto-hero-sub { font-size: .95rem; line-height: 1.55; }
-  .tv-proto-eyebrow { font-size: .65rem; padding: .35rem .75rem; }
+  .tv-proto-hero-sub { font-size: .95rem; line-height: 1.55; max-width: 100%; overflow-wrap: break-word; }
+  .tv-proto-eyebrow { font-size: .65rem; padding: .35rem .75rem; max-width: 100%; letter-spacing: .08em; line-height: 1.4; }
+  .tv-proto-search { max-width: 100%; }
+  .tv-proto-search input { min-width: 0; }
   .tv-proto-search-button { min-height: 48px; }
-  .tv-proto-chip { min-height: 42px; padding: .45rem .9rem; font-size: .85rem; }
+  .tv-proto-chip { min-height: 42px; padding: .45rem .9rem; font-size: .85rem; max-width: 100%; white-space: normal; }
 
   /* Floating cards become a clear 2-column tappable grid with labels */
   .tv-proto-floating-stage {
-    display: grid; grid-template-columns: 1fr 1fr; gap: .6rem;
-    min-height: 0; margin-top: 0;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem;
+    width: 100%; min-width: 0; min-height: 0; margin-top: 0;
   }
   .tv-proto-orbit { display: none; }
   .tv-proto-float-card {
-    position: static; width: auto !important; min-height: 64px;
-    padding: .6rem .75rem; border-radius: 16px; animation: none;
+    position: static; width: auto !important; min-width: 0; max-width: 100%;
+    min-height: 64px; gap: .55rem; overflow: hidden;
+    padding: .6rem .7rem; border-radius: 16px; animation: none;
+  }
+  .tv-proto-float-icon > * { width: 38px; height: 38px; }
+  .tv-proto-float-card .truncate {
+    white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: break-word;
   }
   .tv-proto-float-5 { height: 64px; }
-  .tv-proto-float-qr { justify-content: flex-start; gap: .6rem; }
+  .tv-proto-float-qr { grid-column: 1 / -1; justify-content: flex-start; gap: .6rem; }
   .tv-proto-float-qr .tv-proto-qr-visual { width: 44px; height: 44px; flex-shrink: 0; }
   .tv-proto-float-qr::after {
     content: "QR Code"; font-weight: 700; color: #173b2a; white-space: nowrap;
@@ -720,7 +731,8 @@ html.dark .tv-proto-category-chip{background:rgba(16,35,26,.45);color:var(--tv-i
   .tv-proto-mega-body { padding: 1rem 1.1rem 1.1rem; }
   .tv-proto-mega-body > span:first-child > span:first-child { font-size: 1.05rem; }
   .tv-proto-mega-badge { top: .6rem; padding: .3rem .6rem; font-size: .65rem; }
-  .tv-proto-category-banner { padding: 1rem; border-radius: 22px; gap: .75rem; }
+  .tv-proto-category-banner { grid-template-columns: minmax(0, 1fr); padding: 1rem; border-radius: 22px; gap: .75rem; }
+  .tv-proto-category-banner > * { min-width: 0; max-width: 100%; }
   .tv-proto-category-title { font-size: 1.55rem; }
   .tv-proto-category-desc { font-size: .92rem; line-height: 1.55; }
   .tv-proto-category-chip { min-height: 32px; font-size: .78rem; padding: .25rem .65rem; }
