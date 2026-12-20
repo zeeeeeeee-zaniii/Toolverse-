@@ -21,6 +21,11 @@ import {
   type Slice1PublicManifest,
   type ToolFilterGroup,
 } from './data/benchData';
+import {
+  FORM_PHOTO_HUB_SEO_DESCRIPTION,
+  FORM_PHOTO_HUB_SEO_TITLE,
+  FORM_PHOTO_HUB_VIEW,
+} from './data/formPhotoHub';
 import { benchMotionLoop } from './lib/motionLoop';
 import {
   getAllEngineTools,
@@ -67,6 +72,7 @@ const CaseConverterWorkspace = lazyWithRetry(() => import('./components/CaseConv
 const CommandSearchModal = lazyWithRetry(() => import('./components/CommandSearchModal').then((m) => ({ default: m.CommandSearchModal })));
 const DateCalculatorWorkspace = lazyWithRetry(() => import('./components/DateCalculatorWorkspace').then((m) => ({ default: m.DateCalculatorWorkspace })));
 const EngineToolShell = lazyWithRetry(() => import('./components/EngineToolShell').then((m) => ({ default: m.EngineToolShell })));
+const FormPhotoHub = lazyWithRetry(() => import('./components/FormPhotoHub').then((m) => ({ default: m.FormPhotoHub })));
 const FormatConverterShell = lazyWithRetry(() => import('./components/FormatConverterShell').then((m) => ({ default: m.FormatConverterShell })));
 const ImageCompressorWorkspace = lazyWithRetry(() => import('./components/ImageCompressorWorkspace').then((m) => ({ default: m.ImageCompressorWorkspace })));
 const ImageFormatConverterWorkspace = lazyWithRetry(() => import('./components/ImageFormatConverterWorkspace').then((m) => ({ default: m.ImageFormatConverterWorkspace })));
@@ -92,6 +98,8 @@ const STORAGE_KEYS = {
 } as const;
 
 const ALL_VIEWS: PageView[] = [
+  // DEC-134: hub page (gathers existing photo tools; not a core workspace).
+  FORM_PHOTO_HUB_VIEW,
   'word-counter',
   'case-converter',
   'text-cleaner',
@@ -446,12 +454,17 @@ export default function App() {
 
     const activeTool =
       activeEngineBenchItem ?? catalogTools.find((item) => item.id === view);
-    const pageTitle = activeTool
-      ? loc(activeTool.seoTitle, lang) || `${loc(activeTool.title, lang)} — ${t.brand}`
-      : `${t.brand} — ${t.heroHeadline}`;
-    const pageDesc = activeTool
-      ? loc(activeTool.seoDescription, lang) || loc(activeTool.summary, lang)
-      : t.heroSubhead;
+    const isFormPhotoHub = view === FORM_PHOTO_HUB_VIEW;
+    const pageTitle = isFormPhotoHub
+      ? loc(FORM_PHOTO_HUB_SEO_TITLE, lang)
+      : activeTool
+        ? loc(activeTool.seoTitle, lang) || `${loc(activeTool.title, lang)} — ${t.brand}`
+        : `${t.brand} — ${t.heroHeadline}`;
+    const pageDesc = isFormPhotoHub
+      ? loc(FORM_PHOTO_HUB_SEO_DESCRIPTION, lang)
+      : activeTool
+        ? loc(activeTool.seoDescription, lang) || loc(activeTool.summary, lang)
+        : t.heroSubhead;
 
     window.document.title = pageTitle;
 
@@ -607,7 +620,7 @@ export default function App() {
     (targetView: PageView, sectionId?: string) => {
       setView(targetView);
       syncLocaleUrl(lang, targetView);
-      if (targetView !== 'home') {
+      if (targetView !== 'home' && targetView !== FORM_PHOTO_HUB_VIEW) {
         setRecentIds((prev) => {
           const next = [targetView, ...prev.filter((id) => id !== targetView)].slice(0, 6);
           try {
@@ -891,6 +904,8 @@ export default function App() {
             onBackHome={() => handleNavigate('home')}
             onToggleSave={() => handleToggleSave('unit-converter')}
           />
+        ) : view === FORM_PHOTO_HUB_VIEW ? (
+          <FormPhotoHub lang={lang} tools={catalogTools} onOpenTool={handleOpenTool} />
         ) : activeEngineTool && activeEngineBenchItem ? (
           activeEngineTool.layout === 'format-converter' ? (
             <FormatConverterShell
@@ -939,6 +954,7 @@ export default function App() {
             onClearHistory={handleClearHistory}
             onOpenSearchModal={handleOpenSearchModal}
             onSaveRequest={handleSaveRequest}
+            onOpenFormPhotoHub={() => handleNavigate(FORM_PHOTO_HUB_VIEW)}
           />
         )}
         </Suspense>

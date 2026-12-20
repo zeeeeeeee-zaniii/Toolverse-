@@ -31,6 +31,15 @@ import {
   type Lang,
   type LocalizedText,
 } from '../src/data/benchData.ts';
+import {
+  FORM_PHOTO_HUB_KEYWORDS,
+  FORM_PHOTO_HUB_SECTIONS,
+  FORM_PHOTO_HUB_SEO_DESCRIPTION,
+  FORM_PHOTO_HUB_SEO_TITLE,
+  FORM_PHOTO_HUB_SUMMARY,
+  FORM_PHOTO_HUB_TITLE,
+  FORM_PHOTO_HUB_VIEW,
+} from '../src/data/formPhotoHub.ts';
 
 // Priority core workspaces (route = /<lang>/<slug>/).
 const PRIORITY_CORE_SLUGS = [
@@ -233,6 +242,14 @@ interface PrerenderPage {
   urDescriptionOverride?: string;
   isHome?: boolean;
   slug?: string;
+  /** DEC-134 hub page: hand-written keywords + full tool link list. */
+  keywordsOverride?: string;
+  isHub?: boolean;
+  hubSections?: Array<{
+    heading: LocalizedText;
+    description: LocalizedText;
+    tools: PrerenderPage[];
+  }>;
 }
 
 const escAttr = (s: string) =>
@@ -251,6 +268,7 @@ const cleanTitle = (s: string) => s.replace(/\s*\((?:Tool|Image|File|PDF|Text|Vi
  * "Popular searches" line. No stuffing: one short phrase set per tool.
  */
 function toolKeywords(page: PrerenderPage): string {
+  if (page.keywordsOverride) return page.keywordsOverride;
   if (page.isHome || !page.slug) return '';
   const title = cleanTitle(loc(page.title, 'en')).toLowerCase();
   const slugWords = page.slug.replace(/-/g, ' ');
@@ -351,6 +369,26 @@ function renderPage(
     )
     .join('');
 
+  // DEC-134: hub static body lists every gathered tool, grouped by
+  // section, so crawlers and no-JS visitors reach each real tool page.
+  const hubBody = page.hubSections
+    ? page.hubSections
+        .map(
+          (section) =>
+            `<h2 style="font-size:22px;margin:24px 0 8px">${escText(loc(section.heading, lang))}</h2>` +
+            `<p style="line-height:1.65;margin:0 0 8px">${escText(loc(section.description, lang))}</p>` +
+            `<ul style="line-height:1.9;margin:0;padding-inline-start:20px">` +
+            section.tools
+              .map(
+                (r) =>
+                  `<li><a href="/${lang}/${r.routePath}/">${escText(cleanTitle(loc(r.title, lang)))}</a></li>`,
+              )
+              .join('') +
+            `</ul>`,
+        )
+        .join('')
+    : '';
+
   const staticBody =
     `<main style="max-width:820px;margin:48px auto;padding:32px;font-family:system-ui,sans-serif;color:#14301f;background:#f7f3e8;border:1px solid #cfe0d2;border-radius:16px">` +
     `<p style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin:0 0 8px">` +
@@ -364,7 +402,8 @@ function renderPage(
       ? `<p style="font-size:14px;line-height:1.65;margin:0 0 12px">${escText(popularSearchesLine(page, lang))}</p>`
       : '') +
     `<p style="font-size:14px;margin:0 0 12px">${escText(ownerLine(lang))}</p>` +
-    (relatedLinks ? `<ul style="line-height:1.9;margin:0;padding-inline-start:20px">${relatedLinks}</ul>` : '') +
+    (hubBody ||
+      (relatedLinks ? `<ul style="line-height:1.9;margin:0;padding-inline-start:20px">${relatedLinks}</ul>` : '')) +
     `</main>`;
 
   let html = template;
@@ -462,6 +501,42 @@ export function prerenderPriorityPages(
       urDescriptionOverride: urDescription,
     });
   }
+
+  // DEC-134: Form Photo Hub page, prerendered for every locale like the
+  // priority tools. Its 19 gathered tools must all exist in the catalog;
+  // a missing slug fails the build instead of shipping a dead link.
+  const hubToolPage = (slug: string): PrerenderPage | undefined => {
+    const tool = engine.find((t) => t.slug === slug);
+    if (!tool) {
+      missing.push(`hub:${slug}`);
+      return undefined;
+    }
+    return {
+      routePath: `${tool.categorySlug}/${tool.slug}`,
+      slug: tool.slug,
+      title: tool.metadata.title,
+      summary: tool.metadata.summary,
+      category: tool.metadata.categoryName,
+    };
+  };
+  pages.push({
+    routePath: FORM_PHOTO_HUB_VIEW,
+    slug: FORM_PHOTO_HUB_VIEW,
+    isHub: true,
+    title: FORM_PHOTO_HUB_TITLE,
+    summary: FORM_PHOTO_HUB_SUMMARY,
+    seoTitle: FORM_PHOTO_HUB_SEO_TITLE,
+    seoDescription: FORM_PHOTO_HUB_SEO_DESCRIPTION,
+    category: { en: 'Photo tools', ur: 'تصویری ٹولز' },
+    keywordsOverride: FORM_PHOTO_HUB_KEYWORDS,
+    hubSections: FORM_PHOTO_HUB_SECTIONS.map((section) => ({
+      heading: section.heading,
+      description: section.description,
+      tools: section.slugs
+        .map(hubToolPage)
+        .filter((p): p is PrerenderPage => Boolean(p)),
+    })),
+  });
 
   const toolPages = pages.filter((p) => !p.isHome);
   let written = 0;

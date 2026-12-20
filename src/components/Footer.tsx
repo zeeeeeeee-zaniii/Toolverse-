@@ -3,9 +3,11 @@ import { Globe } from 'lucide-react';
 import {
   PLANNED_LANGUAGES,
   UI_COPY,
+  tr,
   type Lang,
   type PageView,
 } from '../data/benchData';
+import { FORM_PHOTO_HUB_VIEW } from '../data/formPhotoHub';
 
 interface FooterProps {
   lang: Lang;
@@ -98,6 +100,19 @@ export const Footer: React.FC<FooterProps> = ({
                   style={{ color: 'var(--tv-ink)' }}
                 >
                   {t.navCounter}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`/${lang}/${FORM_PHOTO_HUB_VIEW}/`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(FORM_PHOTO_HUB_VIEW);
+                  }}
+                  className="min-h-[44px] inline-flex items-center hover:underline"
+                  style={{ color: 'var(--tv-ink)' }}
+                >
+                  {tr(lang, 'Form Photo Hub', 'فارم فوٹو ہب')}
                 </a>
               </li>
               <li>

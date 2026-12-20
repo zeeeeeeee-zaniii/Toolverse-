@@ -46,6 +46,7 @@ interface HomepageBenchProps {
   onClearHistory: () => void;
   onOpenSearchModal: (query?: string) => void;
   onSaveRequest: (note: string) => void;
+  onOpenFormPhotoHub: () => void;
 }
 
 const DEFAULT_PREVIEW: Record<Lang, string> = {
@@ -182,6 +183,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
   onClearHistory,
   onOpenSearchModal,
   onSaveRequest,
+  onOpenFormPhotoHub,
 }) => {
   const t = UI_COPY[lang];
   const rtl = isRtlLang(lang);
@@ -546,6 +548,14 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                         {chip.label}
                       </button>
                     ))}
+                    {/* DEC-134: one chip to the Form Photo Hub; no new homepage section. */}
+                    <button
+                      type="button"
+                      onClick={onOpenFormPhotoHub}
+                      className="tv-proto-chip"
+                    >
+                      {tr(lang, 'Form Photo Hub', 'فارم فوٹو ہب')}
+                    </button>
                   </div>
                 </div>
               </div>

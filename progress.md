@@ -2055,3 +2055,9 @@
 - Zara ne live mobile screenshots bheje: hero ka right side kata hua tha. Root cause: mobile card grid `1fr 1fr` ki min-content width ne hero ko screen se chaura kar diya tha.
 - Fix sirf mobile CSS (max-width 767px): hero/card/category grids `minmax(0, 1fr)`, min-width 0 + max-width 100% guards, card titles wrap (poora naam), QR card full row, SW cache v21. Desktop/colours/logo/tools/SEO untouched. Tracker 5,346 unchanged, locales 30 live.
 - Verification: lint/build exit 0, sitemap 15,622, prerender missing=none, built CSS rules confirm; visual check Zara ke phone par.
+
+## Phase 134 — Form Photo / ID Photo Hub (DEC-134)
+- Zara approval: Form Photo Hub ToolKoraHub ke andar, styling/colours/logo wohi, mobile+laptop saaf, codebase mehfooz, koi bug na ho; fresh confirmation system warning ke bawajood.
+- Naya hub page /<lang>/form-photo-hub/ (30 locales): 19 maujooda photo tools 3 sections mein (online forms 4, exact KB 5, passport/visa 10). Naye files src/data/formPhotoHub.ts + src/components/FormPhotoHub.tsx; raasta homepage hero chip + footer link (homepage lambai nahi barhi); SW cache v22. Koi naya tool nahi, tracker 5,346 unchanged, locales 30 live, owner Zainab Fatima.
+- SEO: hub prerendered all 30 locales (176 page sets, 5,310 static pages), strong EN/UR keywords, static body mein 19 tool links; sitemap 15,622 -> 15,652 URLs toolkorahub.app, ~23.96 MiB (25 MiB limit ke andar, agla bara batch sitemap split mange ga).
+- Verification: lint/build exit 0, prerender missing=none, preview deep links sab 200, EN/UR hub title/keywords/canonical/hreflang/GA4 spot check pass; screenshot visual check is machine par untested, owner mobile live confirm karegi. Ranking guarantee nahi.

@@ -143,6 +143,7 @@ export type ToolFilterGroup =
   | 'science-calculators';
 export type CorePageView =
   | 'home'
+  | 'form-photo-hub'
   | 'word-counter'
   | 'case-converter'
   | 'text-cleaner'

@@ -14,6 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { discoverServerEngineTools } from '../src/server/toolDiscovery.ts';
+import { FORM_PHOTO_HUB_VIEW } from '../src/data/formPhotoHub.ts';
 import { PRIORITY_ENGINE_SLUGS, prerenderPriorityPages } from './prerender.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -45,6 +46,9 @@ const esc = (s: string) =>
 async function main(): Promise<void> {
   const engine = await discoverServerEngineTools();
   const allPaths: string[] = ['']; // home
+  // DEC-134: Form Photo Hub is prerendered for every locale, so it is
+  // listed in the sitemap for all 30 languages like the priority tools.
+  allPaths.push(FORM_PHOTO_HUB_VIEW);
   for (const v of CORE_VIEWS) allPaths.push(v);
   for (const t of engine) allPaths.push(`${t.categorySlug}/${t.slug}`);
   const uniqueAll = [...new Set(allPaths)];
@@ -60,7 +64,7 @@ async function main(): Promise<void> {
     .map((slug) => engine.find((t) => t.slug === slug))
     .filter((t): t is NonNullable<typeof t> => Boolean(t))
     .map((t) => `${t.categorySlug}/${t.slug}`);
-  const extraPaths = [...new Set(['', ...CORE_VIEWS, ...featuredPaths, ...priorityPaths])];
+  const extraPaths = [...new Set(['', FORM_PHOTO_HUB_VIEW, ...CORE_VIEWS, ...featuredPaths, ...priorityPaths])];
 
   const urls: string[] = [];
   const addUrl = (p: string, loc: string, alternates: string[]) => {
