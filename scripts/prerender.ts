@@ -40,6 +40,15 @@ import {
   FORM_PHOTO_HUB_TITLE,
   FORM_PHOTO_HUB_VIEW,
 } from '../src/data/formPhotoHub.ts';
+import {
+  INVOICE_HUB_KEYWORDS,
+  INVOICE_HUB_SECTIONS,
+  INVOICE_HUB_SEO_DESCRIPTION,
+  INVOICE_HUB_SEO_TITLE,
+  INVOICE_HUB_SUMMARY,
+  INVOICE_HUB_TITLE,
+  INVOICE_HUB_VIEW,
+} from '../src/data/invoiceHub.ts';
 
 // Priority core workspaces (route = /<lang>/<slug>/).
 const PRIORITY_CORE_SLUGS = [
@@ -502,8 +511,8 @@ export function prerenderPriorityPages(
     });
   }
 
-  // DEC-134: Form Photo Hub page, prerendered for every locale like the
-  // priority tools. Its 19 gathered tools must all exist in the catalog;
+  // DEC-134/DEC-135: hub pages, prerendered for every locale like the
+  // priority tools. Their gathered tools must all exist in the catalog;
   // a missing slug fails the build instead of shipping a dead link.
   const hubToolPage = (slug: string): PrerenderPage | undefined => {
     const tool = engine.find((t) => t.slug === slug);
@@ -519,24 +528,49 @@ export function prerenderPriorityPages(
       category: tool.metadata.categoryName,
     };
   };
-  pages.push({
-    routePath: FORM_PHOTO_HUB_VIEW,
-    slug: FORM_PHOTO_HUB_VIEW,
-    isHub: true,
-    title: FORM_PHOTO_HUB_TITLE,
-    summary: FORM_PHOTO_HUB_SUMMARY,
-    seoTitle: FORM_PHOTO_HUB_SEO_TITLE,
-    seoDescription: FORM_PHOTO_HUB_SEO_DESCRIPTION,
-    category: { en: 'Photo tools', ur: 'تصویری ٹولز' },
-    keywordsOverride: FORM_PHOTO_HUB_KEYWORDS,
-    hubSections: FORM_PHOTO_HUB_SECTIONS.map((section) => ({
-      heading: section.heading,
-      description: section.description,
-      tools: section.slugs
-        .map(hubToolPage)
-        .filter((p): p is PrerenderPage => Boolean(p)),
-    })),
-  });
+  const hubPages = [
+    {
+      view: FORM_PHOTO_HUB_VIEW,
+      title: FORM_PHOTO_HUB_TITLE,
+      summary: FORM_PHOTO_HUB_SUMMARY,
+      seoTitle: FORM_PHOTO_HUB_SEO_TITLE,
+      seoDescription: FORM_PHOTO_HUB_SEO_DESCRIPTION,
+      category: { en: 'Photo tools', ur: 'تصویری ٹولز' },
+      keywords: FORM_PHOTO_HUB_KEYWORDS,
+      sections: FORM_PHOTO_HUB_SECTIONS,
+    },
+    // DEC-135: Invoice Generator Hub, same pattern.
+    {
+      view: INVOICE_HUB_VIEW,
+      title: INVOICE_HUB_TITLE,
+      summary: INVOICE_HUB_SUMMARY,
+      seoTitle: INVOICE_HUB_SEO_TITLE,
+      seoDescription: INVOICE_HUB_SEO_DESCRIPTION,
+      category: { en: 'Business tools', ur: 'کاروباری ٹولز' },
+      keywords: INVOICE_HUB_KEYWORDS,
+      sections: INVOICE_HUB_SECTIONS,
+    },
+  ];
+  for (const hub of hubPages) {
+    pages.push({
+      routePath: hub.view,
+      slug: hub.view,
+      isHub: true,
+      title: hub.title,
+      summary: hub.summary,
+      seoTitle: hub.seoTitle,
+      seoDescription: hub.seoDescription,
+      category: hub.category,
+      keywordsOverride: hub.keywords,
+      hubSections: hub.sections.map((section) => ({
+        heading: section.heading,
+        description: section.description,
+        tools: section.slugs
+          .map(hubToolPage)
+          .filter((p): p is PrerenderPage => Boolean(p)),
+      })),
+    });
+  }
 
   const toolPages = pages.filter((p) => !p.isHome);
   let written = 0;

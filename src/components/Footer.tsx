@@ -8,6 +8,7 @@ import {
   type PageView,
 } from '../data/benchData';
 import { FORM_PHOTO_HUB_VIEW } from '../data/formPhotoHub';
+import { INVOICE_HUB_VIEW } from '../data/invoiceHub';
 
 interface FooterProps {
   lang: Lang;
@@ -113,6 +114,19 @@ export const Footer: React.FC<FooterProps> = ({
                   style={{ color: 'var(--tv-ink)' }}
                 >
                   {tr(lang, 'Form Photo Hub', 'فارم فوٹو ہب')}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`/${lang}/${INVOICE_HUB_VIEW}/`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(INVOICE_HUB_VIEW);
+                  }}
+                  className="min-h-[44px] inline-flex items-center hover:underline"
+                  style={{ color: 'var(--tv-ink)' }}
+                >
+                  {tr(lang, 'Invoice Generator Hub', 'انوائس جنریٹر ہب')}
                 </a>
               </li>
               <li>

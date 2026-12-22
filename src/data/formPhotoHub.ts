@@ -5,18 +5,11 @@
 // the hub only gathers them on one page. No new tool is added here, so
 // the tracker total does not change.
 import type { LocalizedText } from './benchData';
+import type { HubSection } from './hubTypes';
 
 export const FORM_PHOTO_HUB_VIEW = 'form-photo-hub' as const;
 
-export interface FormPhotoHubSection {
-  id: string;
-  heading: LocalizedText;
-  description: LocalizedText;
-  /** Engine tool slugs (all in image-utilities). */
-  slugs: string[];
-}
-
-export const FORM_PHOTO_HUB_SECTIONS: FormPhotoHubSection[] = [
+export const FORM_PHOTO_HUB_SECTIONS: HubSection[] = [
   {
     id: 'form-photo',
     heading: { en: 'Photo for online forms', ur: 'آن لائن فارم کے لیے تصویر' },

@@ -15,6 +15,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { discoverServerEngineTools } from '../src/server/toolDiscovery.ts';
 import { FORM_PHOTO_HUB_VIEW } from '../src/data/formPhotoHub.ts';
+import { INVOICE_HUB_VIEW } from '../src/data/invoiceHub.ts';
 import { PRIORITY_ENGINE_SLUGS, prerenderPriorityPages } from './prerender.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -46,9 +47,11 @@ const esc = (s: string) =>
 async function main(): Promise<void> {
   const engine = await discoverServerEngineTools();
   const allPaths: string[] = ['']; // home
-  // DEC-134: Form Photo Hub is prerendered for every locale, so it is
-  // listed in the sitemap for all 30 languages like the priority tools.
+  // DEC-134/DEC-135: hub pages are prerendered for every locale, so
+  // they are listed in the sitemap for all 30 languages like the
+  // priority tools.
   allPaths.push(FORM_PHOTO_HUB_VIEW);
+  allPaths.push(INVOICE_HUB_VIEW);
   for (const v of CORE_VIEWS) allPaths.push(v);
   for (const t of engine) allPaths.push(`${t.categorySlug}/${t.slug}`);
   const uniqueAll = [...new Set(allPaths)];
@@ -64,7 +67,7 @@ async function main(): Promise<void> {
     .map((slug) => engine.find((t) => t.slug === slug))
     .filter((t): t is NonNullable<typeof t> => Boolean(t))
     .map((t) => `${t.categorySlug}/${t.slug}`);
-  const extraPaths = [...new Set(['', FORM_PHOTO_HUB_VIEW, ...CORE_VIEWS, ...featuredPaths, ...priorityPaths])];
+  const extraPaths = [...new Set(['', FORM_PHOTO_HUB_VIEW, INVOICE_HUB_VIEW, ...CORE_VIEWS, ...featuredPaths, ...priorityPaths])];
 
   const urls: string[] = [];
   const addUrl = (p: string, loc: string, alternates: string[]) => {
@@ -93,11 +96,32 @@ async function main(): Promise<void> {
     for (const loc of extraLocales) addUrl(p, loc, liveLocales);
   }
 
-  const sitemap =
+  // DEC-136: split the sitemap into an index + child sitemaps. One file
+  // had reached ~24 MiB, close to Cloudflare's 25 MiB single-file limit;
+  // 3,000 URLs per child keeps even the hreflang-heavy last child near 10 MiB.
+  // sitemap.xml stays the entry point (robots.txt and Search Console
+  // already point at it), now as a sitemap index.
+  const URLS_PER_SITEMAP = 3000;
+  const childCount = Math.ceil(urls.length / URLS_PER_SITEMAP);
+  const childSitemaps: { name: string; xml: string }[] = [];
+  for (let i = 0; i < childCount; i++) {
+    const chunk = urls.slice(i * URLS_PER_SITEMAP, (i + 1) * URLS_PER_SITEMAP);
+    childSitemaps.push({
+      name: `sitemap-${i + 1}.xml`,
+      xml:
+        `<?xml version="1.0" encoding="UTF-8"?>\n` +
+        `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
+        chunk.join('\n') +
+        `\n</urlset>\n`,
+    });
+  }
+  const sitemapIndex =
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
-    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
-    urls.join('\n') +
-    `\n</urlset>\n`;
+    `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+    childSitemaps
+      .map((c) => `  <sitemap>\n    <loc>${esc(origin)}/${c.name}</loc>\n  </sitemap>`)
+      .join('\n') +
+    `\n</sitemapindex>\n`;
 
   const robots =
     `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /admin.html\n` +
@@ -105,8 +129,14 @@ async function main(): Promise<void> {
 
   const dist = path.join(root, 'dist');
   fs.mkdirSync(dist, { recursive: true });
-  fs.writeFileSync(path.join(dist, 'sitemap.xml'), sitemap);
+  fs.writeFileSync(path.join(dist, 'sitemap.xml'), sitemapIndex);
+  for (const child of childSitemaps) {
+    fs.writeFileSync(path.join(dist, child.name), child.xml);
+  }
   fs.writeFileSync(path.join(dist, 'robots.txt'), robots);
+  console.log(
+    `[seo] sitemap index + ${childCount} child sitemaps (${URLS_PER_SITEMAP} urls each max)`,
+  );
   console.log(
     `[seo] origin=${origin} engine=${engine.length} core=${CORE_VIEWS.length} paths=${uniqueAll.length} urls=${urls.length} (full ${fullLocales.length} locales x ${uniqueAll.length} paths + ${extraLocales.length} locales x ${extraPaths.length} paths)`,
   );

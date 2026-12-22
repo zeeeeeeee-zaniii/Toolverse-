@@ -2061,3 +2061,12 @@
 - Naya hub page /<lang>/form-photo-hub/ (30 locales): 19 maujooda photo tools 3 sections mein (online forms 4, exact KB 5, passport/visa 10). Naye files src/data/formPhotoHub.ts + src/components/FormPhotoHub.tsx; raasta homepage hero chip + footer link (homepage lambai nahi barhi); SW cache v22. Koi naya tool nahi, tracker 5,346 unchanged, locales 30 live, owner Zainab Fatima.
 - SEO: hub prerendered all 30 locales (176 page sets, 5,310 static pages), strong EN/UR keywords, static body mein 19 tool links; sitemap 15,622 -> 15,652 URLs toolkorahub.app, ~23.96 MiB (25 MiB limit ke andar, agla bara batch sitemap split mange ga).
 - Verification: lint/build exit 0, prerender missing=none, preview deep links sab 200, EN/UR hub title/keywords/canonical/hreflang/GA4 spot check pass; screenshot visual check is machine par untested, owner mobile live confirm karegi. Ranking guarantee nahi.
+
+## Phase 135 — Invoice Generator Hub (DEC-135)
+- Zara approval: Invoice Generator hub ToolKoraHub ke andar, Form Photo Hub ki tarah, styling/colours/logo wohi, mobile+laptop saaf, codebase mehfooz, koi bug na ho, homepage lambai na barhe.
+- Naya hub page /<lang>/invoice-generator-hub/ (30 locales): 17 maujooda asal bill tools 3 sections mein (documents 4, totals/tax 8, words/rates 5). Naye files src/data/invoiceHub.ts + src/data/hubTypes.ts + src/components/HubPage.tsx (shared hub layout, FormPhotoHub thin wrapper) + src/components/InvoiceHub.tsx; raasta homepage hero chip + footer link; SW cache v23. Koi naya tool nahi, tracker 5,346 unchanged, locales 30 live, owner Zainab Fatima. Invoice tool text invoice hai, PDF ka dawa nahi.
+- SEO: hub prerendered all 30 locales (177 page sets, 5,340 static pages), strong EN/UR keywords, static body mein 17 tool links; sitemap 15,652 -> 15,682 URLs toolkorahub.app, ~24.06 MiB (25 MiB limit ke andar, headroom ~0.94 MiB, agla bara batch sitemap split mange ga).
+- Verification: lint/build exit 0, prerender missing=none, preview deep links sab 200, EN/UR hub title/keywords/hreflang/GA4 spot check pass; screenshot visual check is machine par untested, owner mobile live confirm karegi. Ranking guarantee nahi.
+
+## Phase 136 — Sitemap Split Into Index (DEC-136)
+- Zara ne Invoice Generator Hub (DEC-135) live push approve kiya (2026-12-22). Sitemap ~24.06 MiB thi, Cloudflare 25 MiB limit ke qareeb, is liye usi push mein sitemap index + child sitemaps (3,000 URLs each) kar diya. Robots/Search Console entry point wohi sitemap.xml hai. Koi UI/tool change nahi, tracker 5,346 unchanged.

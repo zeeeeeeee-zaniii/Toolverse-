@@ -144,6 +144,7 @@ export type ToolFilterGroup =
 export type CorePageView =
   | 'home'
   | 'form-photo-hub'
+  | 'invoice-generator-hub'
   | 'word-counter'
   | 'case-converter'
   | 'text-cleaner'
