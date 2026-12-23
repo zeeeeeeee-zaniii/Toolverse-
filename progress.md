@@ -2070,3 +2070,8 @@
 
 ## Phase 136 — Sitemap Split Into Index (DEC-136)
 - Zara ne Invoice Generator Hub (DEC-135) live push approve kiya (2026-12-22). Sitemap ~24.06 MiB thi, Cloudflare 25 MiB limit ke qareeb, is liye usi push mein sitemap index + child sitemaps (3,000 URLs each) kar diya. Robots/Search Console entry point wohi sitemap.xml hai. Koi UI/tool change nahi, tracker 5,346 unchanged.
+
+## Phase 137 — AIO/AEO/GEO Batch (DEC-137)
+- Zara ka roz ka hukm (2026-12-22): SEO + AIO + AEO/GEO roz, maujooda tools pehle rank, UI approval ke baghair nahi. Aaj ka batch build-time only (scripts/prerender.ts + scripts/generate-seo.ts).
+- Har prerendered page (5,340) par visible FAQ + FAQPage JSON-LD (free/no-login/files upload nahi/30 languages Urdu-first; EN/UR haath se, baaki machine), JSON-LD @graph mein BreadcrumbList bhi. Naya llms.txt catalog se generate hota hai (hubs + 158 priority tools EN+UR). robots.txt mein 16 AI crawlers explicit Allow, /admin har group mein Disallow.
+- Verification: lint/build exit 0, sitemap 15,682 unchanged, prerender missing=none, 5,340/5,340 pages JSON-LD parse + FAQ present, placeholder leak 0. Tracker 5,346 unchanged, locales 30 live, UI untouched. Ranking/AI-mention guarantee nahi.

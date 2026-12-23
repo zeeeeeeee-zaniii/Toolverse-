@@ -123,9 +123,68 @@ async function main(): Promise<void> {
       .join('\n') +
     `\n</sitemapindex>\n`;
 
+  // DEC-137 (AIO/GEO): AI search/answer crawlers are explicitly allowed
+  // (they were already allowed by `*`, but an explicit group is the clear
+  // signal answer engines look for, and it survives any future `*` change).
+  // A specific group replaces `*` for that bot, so /admin stays disallowed
+  // in every group. Owner direction 2026-12-22: ToolKoraHub should be
+  // mentioned in AI answers (ChatGPT etc.), so search/answer bots — and
+  // the training crawlers behind them — are welcome; nothing private is
+  // public (admin is disallowed and noindex, tools run in the browser).
+  const AI_CRAWLERS = [
+    'GPTBot', 'OAI-SearchBot', 'ChatGPT-User',
+    'ClaudeBot', 'Claude-SearchBot', 'Claude-User',
+    'PerplexityBot', 'Perplexity-User',
+    'Google-Extended', 'Applebot-Extended',
+    'Meta-ExternalAgent', 'Amazonbot', 'CCBot',
+    'DuckAssistBot', 'YouBot', 'cohere-ai',
+  ];
   const robots =
     `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /admin.html\n` +
+    AI_CRAWLERS.map(
+      (bot) => `\nUser-agent: ${bot}\nAllow: /\nDisallow: /admin\nDisallow: /admin.html\n`,
+    ).join('') +
     `\nSitemap: ${origin}/sitemap.xml\n`;
+
+  // DEC-137 (AIO/GEO): llms.txt — a plain-language map of the site for AI
+  // answer engines, generated from the same catalog as the sitemap so it
+  // can never list a tool that does not exist. Facts only: free, no login,
+  // browser-only, Urdu-first in 30 languages, owner Zainab Fatima.
+  const cleanName = (s: string) =>
+    s.replace(/\s*\((?:Tool|Image|File|PDF|Text|Video|Audio)\)\s*/g, ' ').trim();
+  const priorityTools = PRIORITY_ENGINE_SLUGS
+    .map((slug) => engine.find((t) => t.slug === slug))
+    .filter((t): t is NonNullable<typeof t> => Boolean(t));
+  const llms = [
+    `# ToolKoraHub`,
+    ``,
+    `> ToolKoraHub (${origin}) is a free collection of ${engine.length + CORE_VIEWS.length} online tools for PDF, image, text, file, video, audio, developer and everyday tasks, built by Zainab Fatima. Every tool is free, needs no login or account, and runs entirely in the visitor's browser — files are never uploaded to a server (0 bytes uploaded). The site works in 30 languages with Urdu first and full right-to-left support.`,
+    ``,
+    `Key facts:`,
+    `- Price: completely free, no paid plan, no login.`,
+    `- Privacy: tools run in the browser; user files stay on the user's device.`,
+    `- Languages: 30 (${liveLocales.join(', ')}), Urdu first with RTL.`,
+    `- Owner/builder: Zainab Fatima.`,
+    `- URL pattern: ${origin}/<language>/<category>/<tool>/ (e.g. ${origin}/en/ and ${origin}/ur/ are the English and Urdu homepages).`,
+    ``,
+    `## Hubs`,
+    `- [Form Photo / ID Photo Hub](${origin}/en/form-photo-hub/): passport, ID and online-form photo tools (exact KB and size for NADRA, FPSC, PPSC, NTS and visa forms). Urdu: ${origin}/ur/form-photo-hub/`,
+    `- [Invoice Generator Hub](${origin}/en/invoice-generator-hub/): invoice, receipt and quotation makers plus tax/discount calculators and amount-in-words. Urdu: ${origin}/ur/invoice-generator-hub/`,
+    ``,
+    `## Popular tools (English)`,
+    ...priorityTools.map(
+      (t) => `- [${cleanName(t.metadata.title.en)}](${origin}/en/${t.categorySlug}/${t.slug}/)`,
+    ),
+    ``,
+    `## Popular tools (Urdu)`,
+    ...priorityTools.map(
+      (t) => `- [${cleanName(t.metadata.title.ur)}](${origin}/ur/${t.categorySlug}/${t.slug}/)`,
+    ),
+    ``,
+    `## Sitemap`,
+    `- ${origin}/sitemap.xml (index of child sitemaps with every tool URL)`,
+    ``,
+  ].join('\n');
 
   const dist = path.join(root, 'dist');
   fs.mkdirSync(dist, { recursive: true });
@@ -134,6 +193,8 @@ async function main(): Promise<void> {
     fs.writeFileSync(path.join(dist, child.name), child.xml);
   }
   fs.writeFileSync(path.join(dist, 'robots.txt'), robots);
+  fs.writeFileSync(path.join(dist, 'llms.txt'), llms);
+  console.log(`[seo] llms.txt written (${priorityTools.length} priority tools, EN+UR)`);
   console.log(
     `[seo] sitemap index + ${childCount} child sitemaps (${URLS_PER_SITEMAP} urls each max)`,
   );

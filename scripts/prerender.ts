@@ -331,6 +331,72 @@ function ownerLine(lang: Lang): string {
   );
 }
 
+/**
+ * DEC-137 (AEO/AIO): short, truthful question-and-answer pairs on every
+ * prerendered page, visible in the static body and mirrored in FAQPage
+ * JSON-LD (schema must match visible content). Answers only state facts
+ * true for the whole site: free, no login, browser-only (files are not
+ * uploaded), 30 languages with Urdu first. EN/UR are hand-written; the
+ * other 28 locales go through the same machine translation as the rest
+ * of the prerendered copy. `{0}` is replaced after translation so the
+ * tool name is never mangled.
+ */
+function faqFor(page: PrerenderPage, lang: Lang): Array<{ q: string; a: string }> {
+  const name = page.isHome ? 'ToolKoraHub' : cleanTitle(loc(page.title, lang));
+  const fill = (s: string) => s.replaceAll('{0}', name);
+  const pairs: Array<[string, string, string, string]> = page.isHome
+    ? [
+        [
+          'What is ToolKoraHub?',
+          'ToolKoraHub is a free collection of online tools for PDF, image, text, file, video and everyday tasks, built by Zainab Fatima. Every tool runs in your browser.',
+          'ToolKoraHub کیا ہے؟',
+          'ToolKoraHub مفت آن لائن ٹولز کا مجموعہ ہے — PDF، تصویر، متن، فائل، ویڈیو اور روزمرہ کاموں کے لیے، Zainab Fatima نے بنایا ہے۔ ہر ٹول آپ کے براؤزر میں چلتا ہے۔',
+        ],
+        [
+          'Is ToolKoraHub free? Do I need an account?',
+          'Yes, ToolKoraHub is completely free and no login or account is needed to use any tool.',
+          'کیا ToolKoraHub مفت ہے؟ کیا اکاؤنٹ چاہیے؟',
+          'جی ہاں، ToolKoraHub بالکل مفت ہے اور کسی ٹول کے لیے لاگ ان یا اکاؤنٹ کی ضرورت نہیں۔',
+        ],
+        [
+          'Are my files uploaded to a server?',
+          'No. Tools run in your browser, so your files stay on your device — 0 bytes are uploaded.',
+          'کیا میری فائلیں سرور پر اپلوڈ ہوتی ہیں؟',
+          'نہیں۔ ٹولز آپ کے براؤزر میں چلتے ہیں، اس لیے آپ کی فائلیں آپ کے آلے پر ہی رہتی ہیں — 0 بائٹس اپلوڈ ہوتے ہیں۔',
+        ],
+        [
+          'Which languages does ToolKoraHub support?',
+          'ToolKoraHub works in 30 languages, with Urdu first and full right-to-left support, alongside English and 28 other languages.',
+          'ToolKoraHub کن زبانوں میں ہے؟',
+          'ToolKoraHub 30 زبانوں میں کام کرتا ہے، اردو سب سے پہلے اور مکمل دائیں سے بائیں سپورٹ کے ساتھ، انگریزی اور 28 دیگر زبانوں سمیت۔',
+        ],
+      ]
+    : [
+        [
+          'Is {0} free to use?',
+          'Yes. {0} on ToolKoraHub is completely free, with no login and no paid plan.',
+          'کیا {0} مفت ہے؟',
+          'جی ہاں۔ ToolKoraHub پر {0} بالکل مفت ہے، بغیر لاگ ان اور بغیر کسی پیڈ پلان کے۔',
+        ],
+        [
+          'Are my files uploaded when I use {0}?',
+          'No. {0} runs in your browser, so your files stay on your device — 0 bytes are uploaded.',
+          'کیا {0} استعمال کرتے وقت میری فائلیں اپلوڈ ہوتی ہیں؟',
+          'نہیں۔ {0} آپ کے براؤزر میں چلتا ہے، اس لیے آپ کی فائلیں آپ کے آلے پر ہی رہتی ہیں — 0 بائٹس اپلوڈ ہوتے ہیں۔',
+        ],
+        [
+          'Do I need to install anything or create an account for {0}?',
+          'No. Open {0} in your browser and use it straight away — no installation, no login. It works in 30 languages, including Urdu.',
+          'کیا {0} کے لیے کچھ انسٹال کرنا یا اکاؤنٹ بنانا پڑتا ہے؟',
+          'نہیں۔ {0} براؤزر میں کھولیں اور فوراً استعمال کریں — نہ انسٹال، نہ لاگ ان۔ یہ اردو سمیت 30 زبانوں میں کام کرتا ہے۔',
+        ],
+      ];
+  return pairs.map(([qEn, aEn, qUr, aUr]) => ({
+    q: fill(tr(lang, qEn, qUr)),
+    a: fill(tr(lang, aEn, aUr)),
+  }));
+}
+
 function renderPage(
   template: string,
   origin: string,
@@ -351,22 +417,55 @@ function renderPage(
     (l) => `    <link rel="alternate" hreflang="${l}" href="${escAttr(urlFor(l))}" />`,
   ).join('\n');
 
+  // DEC-137: one @graph — the page entity, FAQPage (mirrors the visible
+  // Q&A below) and, for tool/hub pages, a BreadcrumbList (Home > page;
+  // categories have no own URL, so no invented middle level).
+  const faqs = faqFor(page, lang);
   const jsonLd = JSON.stringify({
     '@context': 'https://schema.org',
-    '@type': page.isHome ? 'WebSite' : 'WebApplication',
-    name: heading,
-    url: canonical,
-    description,
-    inLanguage: lang,
-    ...(page.isHome
-      ? {}
-      : {
-          applicationCategory: 'UtilitiesApplication',
-          operatingSystem: 'Any',
-          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-        }),
-    ...(toolKeywords(page) ? { keywords: toolKeywords(page) } : {}),
-    author: { '@type': 'Person', name: 'Zainab Fatima' },
+    '@graph': [
+      {
+        '@type': page.isHome ? 'WebSite' : 'WebApplication',
+        name: heading,
+        url: canonical,
+        description,
+        inLanguage: lang,
+        ...(page.isHome
+          ? {}
+          : {
+              applicationCategory: 'UtilitiesApplication',
+              operatingSystem: 'Any',
+              offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+            }),
+        ...(toolKeywords(page) ? { keywords: toolKeywords(page) } : {}),
+        author: { '@type': 'Person', name: 'Zainab Fatima' },
+      },
+      {
+        '@type': 'FAQPage',
+        inLanguage: lang,
+        mainEntity: faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      },
+      ...(page.isHome
+        ? []
+        : [
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                {
+                  '@type': 'ListItem',
+                  position: 1,
+                  name: 'ToolKoraHub',
+                  item: `${origin}/${lang}/`,
+                },
+                { '@type': 'ListItem', position: 2, name: heading, item: canonical },
+              ],
+            },
+          ]),
+    ],
   });
 
   const relatedLinks = related
@@ -411,6 +510,17 @@ function renderPage(
       ? `<p style="font-size:14px;line-height:1.65;margin:0 0 12px">${escText(popularSearchesLine(page, lang))}</p>`
       : '') +
     `<p style="font-size:14px;margin:0 0 12px">${escText(ownerLine(lang))}</p>` +
+    // DEC-137: visible Q&A mirroring the FAQPage JSON-LD exactly.
+    `<h2 style="font-size:22px;margin:24px 0 8px">${escText(
+      tr(lang, 'Frequently asked questions', 'اکثر پوچھے جانے والے سوالات'),
+    )}</h2>` +
+    faqs
+      .map(
+        (f) =>
+          `<h3 style="font-size:17px;margin:16px 0 4px">${escText(f.q)}</h3>` +
+          `<p style="line-height:1.65;margin:0 0 8px">${escText(f.a)}</p>`,
+      )
+      .join('') +
     (hubBody ||
       (relatedLinks ? `<ul style="line-height:1.9;margin:0;padding-inline-start:20px">${relatedLinks}</ul>` : '')) +
     `</main>`;
