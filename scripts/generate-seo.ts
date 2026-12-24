@@ -2,14 +2,21 @@
 // Origin lives in ONE place: site.config.json (SITE_ORIGIN env overrides it,
 // e.g. when the paid domain arrives).
 //
-// DEC-125: all 30 languages are live and indexable (robots allows every
-// locale; in-app hreflang covers all 30). The sitemap lists the full
-// 5,331-path catalog for the human-written locales (EN+UR) and home + core
-// + featured mega tools for the other 28 machine-translated locales.
-// Listing all 5,331 paths x 30 locales would create ~160k near-duplicate
-// machine-translated URLs and a >200 MB sitemap, which would hurt SEO and
-// break the Cloudflare 25 MiB single-file limit, so it is deliberately
-// not done. Every localized page is still reachable and indexable.
+// DEC-125: all 30 languages are live (robots allows every locale; in-app
+// hreflang covers all 30).
+//
+// DEC-138 (quality gate, owner-approved 2026-12-24): the sitemap lists
+// ONLY prerendered pages (home + 2 hubs + 17 core + priority engine
+// tools, x 30 locales = 5,340 URLs). Before this, EN+UR listed the full
+// catalog, so ~10,342 sitemap URLs were non-prerendered shell pages that
+// all served the identical homepage title with no canonical — Google saw
+// ten thousand near-duplicate pages and crawl effort never reached the
+// real tools (zero pages indexed after 8 days). Gated tools (mostly the
+// ~3,252 unit converters and other non-priority tools) still work on-site
+// for visitors; they are simply out of the sitemap, and categories with
+// no priority tool also get an X-Robots-Tag: noindex header (below).
+// When a prerender batch grows the priority list, those pages enter the
+// sitemap automatically — the gate is "prerendered = in search".
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -26,8 +33,8 @@ const config = JSON.parse(fs.readFileSync(path.join(root, 'site.config.json'), '
 };
 const origin = (process.env.SITE_ORIGIN || config.origin).replace(/\/+$/, '');
 const liveLocales = config.liveLocales;
-const fullLocales = config.sitemapFullLocales ?? ['en', 'ur'];
-const extraLocales = liveLocales.filter((l) => !fullLocales.includes(l));
+// (DEC-138: sitemapFullLocales no longer used — every locale lists the
+// same prerendered paths; config key kept for compatibility.)
 
 // 17 core workspaces (kept in sync with ALL_VIEWS in src/App.tsx).
 const CORE_VIEWS = [
@@ -83,18 +90,13 @@ async function main(): Promise<void> {
     );
   };
 
-  // Full catalog for human-written locales. Home/core/featured pages get
-  // hreflang alternates for all 30 live locales; engine-only pages get
-  // alternates for the full-catalog locales listed in the sitemap.
-  const extraPathSet = new Set(extraPaths);
-  for (const p of uniqueAll) {
-    const alternates = extraPathSet.has(p) ? liveLocales : fullLocales;
-    for (const loc of fullLocales) addUrl(p, loc, alternates);
-  }
-  // Home + core + featured for the machine-translated locales.
+  // DEC-138 quality gate: only prerendered paths, in every live locale,
+  // each with hreflang alternates for all 30 locales. uniqueAll (the full
+  // catalog) is still computed for the gated-count log below.
   for (const p of extraPaths) {
-    for (const loc of extraLocales) addUrl(p, loc, liveLocales);
+    for (const loc of liveLocales) addUrl(p, loc, liveLocales);
   }
+  const gatedPaths = uniqueAll.filter((p) => !extraPaths.includes(p));
 
   // DEC-136: split the sitemap into an index + child sitemaps. One file
   // had reached ~24 MiB, close to Cloudflare's 25 MiB single-file limit;
@@ -186,8 +188,41 @@ async function main(): Promise<void> {
     ``,
   ].join('\n');
 
+  // DEC-138: noindex header for gated categories. A category is gated
+  // only when NONE of its tools is a priority (prerendered) tool, so a
+  // header rule can never noindex a real search page; mixed categories
+  // rely on the sitemap gate alone. Rules are generated from the catalog
+  // so a future priority addition un-gates its category automatically.
+  // Cloudflare Pages allows 100 header rules; public/_headers has 6.
+  const prioritySlugSet = new Set(PRIORITY_ENGINE_SLUGS);
+  const categoryHasPriority = new Map<string, boolean>();
+  for (const t of engine) {
+    categoryHasPriority.set(
+      t.categorySlug,
+      (categoryHasPriority.get(t.categorySlug) ?? false) || prioritySlugSet.has(t.slug),
+    );
+  }
+  const gatedCategories = [...categoryHasPriority.entries()]
+    .filter(([, hasPriority]) => !hasPriority)
+    .map(([cat]) => cat)
+    .sort();
+  const gatedTools = engine.filter(
+    (t) => gatedCategories.includes(t.categorySlug),
+  ).length;
+
   const dist = path.join(root, 'dist');
   fs.mkdirSync(dist, { recursive: true });
+  const headersPath = path.join(dist, '_headers');
+  const baseHeaders = fs.existsSync(headersPath)
+    ? fs.readFileSync(headersPath, 'utf8')
+    : '';
+  const gateHeaders =
+    `\n# DEC-138 quality gate: thin converter/shell categories stay usable\n` +
+    `# on-site but out of search (generated; do not edit by hand).\n` +
+    gatedCategories
+      .map((cat) => `/:lang/${cat}/*\n  X-Robots-Tag: noindex, follow\n`)
+      .join('\n');
+  fs.writeFileSync(headersPath, baseHeaders.replace(/\n*$/, '\n') + gateHeaders);
   fs.writeFileSync(path.join(dist, 'sitemap.xml'), sitemapIndex);
   for (const child of childSitemaps) {
     fs.writeFileSync(path.join(dist, child.name), child.xml);
@@ -199,7 +234,7 @@ async function main(): Promise<void> {
     `[seo] sitemap index + ${childCount} child sitemaps (${URLS_PER_SITEMAP} urls each max)`,
   );
   console.log(
-    `[seo] origin=${origin} engine=${engine.length} core=${CORE_VIEWS.length} paths=${uniqueAll.length} urls=${urls.length} (full ${fullLocales.length} locales x ${uniqueAll.length} paths + ${extraLocales.length} locales x ${extraPaths.length} paths)`,
+    `[seo] origin=${origin} engine=${engine.length} core=${CORE_VIEWS.length} catalogPaths=${uniqueAll.length} sitemapPaths=${extraPaths.length} urls=${urls.length} (${liveLocales.length} locales x ${extraPaths.length} prerendered paths; DEC-138 gate: ${gatedPaths.length} shell paths out of sitemap, ${gatedCategories.length} categories / ${gatedTools} tools noindex-header)`,
   );
 
   // DEC-130: static HTML for priority tool pages + locale homes.

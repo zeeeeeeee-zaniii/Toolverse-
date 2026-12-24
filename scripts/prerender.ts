@@ -526,6 +526,11 @@ function renderPage(
     `</main>`;
 
   let html = template;
+  // Root template carries homepage canonical/hreflang/schema; strip them so
+  // prerendered pages keep exactly one of each (their own, inserted below).
+  html = html.replace(/\s*<link rel="canonical"[^>]*\/>/, '');
+  html = html.replace(/\s*<link rel="alternate" hreflang="[^"]*"[^>]*\/>/g, '');
+  html = html.replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/, '');
   html = html.replace(
     /<html lang="[^"]*" dir="[^"]*"/,
     `<html lang="${lang}" dir="${isRtlLang(lang) ? 'rtl' : 'ltr'}"`,
