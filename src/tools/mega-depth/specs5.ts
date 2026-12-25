@@ -150,7 +150,35 @@ export const everydayResearch: TextToolSpec[] = [
 
 export const financeResearch: TextToolSpec[] = [
   mk('pakistan-salary-tax-calculator', 'Pakistan Salary Tax Calculator', 'Estimate monthly salary tax in Pakistan from annual income slabs you can edit.', ['salary tax calculator pakistan', 'income tax pakistan', 'tankhwah tax'], [f('monthly', 'Monthly salary (Rs)', 150000), f('exemptPct', 'Tax-free allowance % (editable)', 0)], (v) => { const monthly = num(v.monthly, 'Salary'); const annual = monthly * 12 * (1 - num(v.exemptPct, 'Allowance') / 100); const slabs: Array<[number, number, number]> = [[600000, 0, 0], [1200000, 0, 0.01], [2200000, 6000, 0.11], [3200000, 116000, 0.23], [4100000, 346000, 0.30], [Infinity, 616000, 0.35]]; let prev = 0, tax = 0; for (const [cap, base, rate] of slabs) { if (annual <= cap) { tax = base + (annual - prev) * rate; break; } prev = cap; } return out(`Annual income: ${rs(annual)}\nEstimated annual tax: ${rs(tax)}\nMonthly tax: ${rs(tax / 12)}\nTake-home: ${rs(monthly - tax / 12)} / month`, 'Assumption: salaried slabs 0% to 6 lakh, then 1%, 11%, 23%, 30%, 35% (recent FBR structure). Rates change every budget — confirm on fbr.gov.pk before filing. Estimate only, not tax advice.'); }, 'editable slab estimate, not official'),
-  mk('bijli-bill-calculator-pakistan', 'Bijli Bill Calculator Pakistan', 'Estimate a Pakistan electricity bill from units with editable per-unit rates.', ['bijli bill calculator', 'electricity bill pakistan', 'units bill'], [f('units', 'Units used (kWh)', 300), f('rate', 'Average rate per unit (Rs, editable)', 45), f('fixed', 'Fixed charges + taxes (Rs, editable)', 1500)], (v) => { const u = num(v.units, 'Units'), rate = num(v.rate, 'Rate'), fixed = num(v.fixed, 'Fixed charges'); const energy = u * rate; return out(`Energy charges: ${rs(energy)} (${u} units × Rs ${rate})\nFixed/taxes: ${rs(fixed)}\nEstimated bill: ${rs(energy + fixed)}`, 'Assumption: your editable average rate. Real DISCO bills use slab rates, fuel adjustment, GST and TV fee that change often — check your bill for the exact rate. Estimate only.'); }, 'units × editable rate + fixed'),
+  mk('bijli-bill-calculator-pakistan', 'Bijli Bill Calculator Pakistan', 'Estimate a Pakistan electricity bill from units using residential slab rates (protected and unprotected), with editable charges.', ['bijli bill calculator', 'electricity bill pakistan', 'units bill', 'bijli ka bill'], [f('units', 'Units used (kWh)', 300), t('consumer', 'Consumer: protected or unprotected', 'unprotected'), f('fixed', 'Fixed charges (Rs, editable)', 500), f('taxPct', 'Taxes on energy+fixed % (editable)', 18), f('adjustments', 'FPA/QTA/other adjustments (Rs, editable)', 0)], (v) => {
+    const u = num(v.units, 'Units');
+    const consumer = req(v.consumer, 'Consumer type').toLowerCase();
+    if (consumer !== 'protected' && consumer !== 'unprotected') throw new Error('Consumer must be protected or unprotected.');
+    // DEC-142: real slab structure. Default per-unit rates are the
+    // commonly published residential slabs; tariffs are revised by
+    // NEPRA/government, so the result is an estimate and every other
+    // charge stays editable. Protected status needs <=200 units in
+    // recent months; above 200 the unprotected slabs apply.
+    const slabs: Array<[number, number]> = consumer === 'protected' && u <= 200
+      ? [[50, 3.95], [100, 7.74], [200, 10.06]]
+      : [[100, 22.44], [200, 28.91], [300, 33.1], [400, 36.46], [500, 38.95], [600, 40.22], [700, 41.85], [Infinity, 47.69]];
+    let remaining = u; let prev = 0; let energy = 0; const lines: string[] = [];
+    for (const [cap, rate] of slabs) {
+      if (remaining <= 0) break;
+      const inSlab = Math.min(remaining, cap - prev);
+      energy += inSlab * rate;
+      lines.push(`${prev + 1}-${cap === Infinity ? 'above' : cap} units: ${inSlab} x Rs ${rate} = ${rs(inSlab * rate)}`);
+      remaining -= inSlab; prev = cap;
+    }
+    const fixed = num(v.fixed, 'Fixed charges');
+    const tax = (energy + fixed) * num(v.taxPct, 'Tax %') / 100;
+    const adj = Number(v.adjustments) || 0;
+    const total = energy + fixed + tax + adj;
+    const note = consumer === 'protected' && u > 200
+      ? 'Note: above 200 units protected status is lost, so unprotected slabs were applied. '
+      : '';
+    return out(`Slab breakdown (${consumer}):\n${lines.join('\n')}\nEnergy charges: ${rs(energy)}\nFixed charges: ${rs(fixed)}\nTaxes: ${rs(tax)}\nAdjustments: ${rs(adj)}\nEstimated bill: ${rs(total)}`, `${note}Estimate only: default slab rates are commonly published residential rates and tariffs change (NEPRA/DISCO, FPA, QTA, duty, GST, TV fee). Edit fixed/tax/adjustments to match your bill; the official bill amount is authoritative.`);
+  }, 'residential slab rates (protected/unprotected) + editable fixed/tax/adjustments'),
   mk('marla-kanal-acre-converter', 'Marla Kanal Acre Converter', 'Convert marla, kanal, acre, square feet and square yards (Pakistan land units).', ['marla to kanal', 'kanal converter', 'zameen converter'], [f('value', 'Value', 10), t('from', 'From: marla, kanal, acre, sqft or sqyd', 'marla')], (v) => { const value = num(v.value, 'Value'); const from = req(v.from, 'Unit').toLowerCase(); const sqftPer: Record<string, number> = { marla: 272.25, kanal: 5445, acre: 43560, sqft: 1, sqyd: 9 }; if (!(from in sqftPer)) throw new Error('From must be marla, kanal, acre, sqft or sqyd.'); const sqft = value * sqftPer[from]; return out(`${value} ${from} =\n${r2(sqft / 272.25)} marla\n${r2(sqft / 5445)} kanal\n${r2(sqft / 43560)} acre\n${lakhFormat(Math.round(sqft))} sq ft\n${r2(sqft / 9)} sq yd`, 'Assumption: 1 marla = 272.25 sq ft (standard Punjab), 1 kanal = 20 marla, 1 acre = 8 kanal. Some areas use 225 sq ft marla — confirm locally.'); }, '272.25 sq ft marla standard'),
   mk('mdcat-aggregate-calculator', 'MDCAT Aggregate Calculator', 'Calculate MDCAT aggregate: matric 10%, FSc 40%, MDCAT 50%.', ['mdcat aggregate', 'medical aggregate calculator'], [f('matric', 'Matric %', 90), f('fsc', 'FSc %', 88), f('mdcat', 'MDCAT %', 82)], (v) => { const m = num(v.matric, 'Matric'), fs = num(v.fsc, 'FSc'), md = num(v.mdcat, 'MDCAT'); for (const [x, l] of [[m, 'Matric'], [fs, 'FSc'], [md, 'MDCAT']] as const) if (x > 100) throw new Error(`${l} % cannot be over 100.`); const agg = m * 0.10 + fs * 0.40 + md * 0.50; return out(`Aggregate: ${r2(agg)}%\nMatric part: ${r2(m * 0.10)} · FSc part: ${r2(fs * 0.40)} · MDCAT part: ${r2(md * 0.50)}`, 'Assumption: PMDC formula matric 10% + FSc 40% + MDCAT 50%. Confirm the current year policy before applying.'); }, '10/40/50 formula'),
   mk('nust-aggregate-calculator', 'NUST Aggregate Calculator', 'Calculate NUST aggregate: NET 75%, FSc 15%, matric 10%.', ['nust aggregate', 'net aggregate calculator'], [f('net', 'NET %', 78), f('fsc', 'FSc %', 88), f('matric', 'Matric %', 90)], (v) => { const net = num(v.net, 'NET'), fs = num(v.fsc, 'FSc'), m = num(v.matric, 'Matric'); const agg = net * 0.75 + fs * 0.15 + m * 0.10; return out(`Aggregate: ${r2(agg)}%`, 'Assumption: NET 75% + FSc/A-level 15% + matric/O-level 10%. Confirm on nust.edu.pk for the current session.'); }, '75/15/10 formula'),
