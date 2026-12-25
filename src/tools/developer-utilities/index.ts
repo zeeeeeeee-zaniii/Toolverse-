@@ -271,7 +271,7 @@ const specs: TextToolSpec[] = [
       try {
         parsed = parseYaml(value);
       } catch (err) {
-        throw new Error(`Invalid YAML: ${err instanceof Error ? err.message.split('\n')[0] : 'parse error'}`);
+        throw new Error(`Invalid YAML: ${err instanceof Error ? err.message : 'parse error'}`);
       }
       if (parsed === undefined || parsed === null) throw new Error('That YAML is empty.');
       return { formattedResult: dumpYaml(parsed).trimEnd(), detailText: 'Valid YAML, re-printed consistently. Note: comments and anchors are not preserved when re-printing.' };

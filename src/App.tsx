@@ -1148,7 +1148,7 @@ export default function App() {
         )}
         </Suspense>
         </ToolErrorBoundary>
-        {view !== 'home' && !activeEngineTool && activeToolItem && activeToolItem.status === 'live' && (
+        {view !== 'home' && activeToolItem && activeToolItem.status === 'live' && (
           <ToolRelatedStrip
             lang={lang}
             currentTool={activeToolItem}
@@ -1174,7 +1174,7 @@ export default function App() {
       <CommandSearchModal
         open={searchModalOpen}
         lang={lang}
-        tools={catalogTools}
+        tools={catalogTools.filter((t) => t.status === 'live')}
         initialQuery={searchModalQuery}
         onClose={() => setSearchModalOpen(false)}
         onSelectTool={handleOpenTool}
