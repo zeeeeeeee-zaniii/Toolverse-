@@ -1,4 +1,4 @@
-// DEC-142 (report F-40/F-44/F-45/F-48/F-85): hand-written unique
+// DEC-142/143 (report F-19/F-40/F-44/F-45/F-48/F-85): hand-written unique
 // content for the top prerendered tool pages (EN + UR), plus calculator
 // methodology lines. Before this, every tool page carried the same
 // templated description + how-to + FAQ (~15-20 unique words), which is
@@ -315,6 +315,137 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       s('تصویر کو درست پکسل سائز میں کریں',
         'مطلوبہ چوڑائی اور اونچائی لکھیں اور بدلی ہوئی تصویر ڈاؤن لوڈ کریں۔ تناسب برقرار رکھنے سے چہرہ بگڑتا نہیں۔',
         'چھوٹا کرنا کوالٹی برقرار رکھتا ہے، اصل سے بڑا کرنے سے تفصیل نہیں بنتی اور تصویر دھندلی لگے گی۔ سب کچھ براؤزر میں ہوتا ہے، اپلوڈ نہیں ہوتا۔'),
+    ],
+  },
+  // DEC-143 batch 2 (F-19/F-40): next 10 priority tools.
+  'pdf-to-image': {
+    en: [
+      s('Turn PDF pages into images',
+        'Choose a PDF and download its pages as images you can insert into slides, share on WhatsApp, or attach where a portal accepts pictures but not PDF. Each page is rendered in your browser; the document is not uploaded, so certificates, bills and ID scans stay on your device.'),
+      s('Resolution and readability',
+        'A page image is a picture of the page: text in it is not selectable or searchable, and zooming in beyond the rendered resolution will look soft. For print or close reading, keep and share the original PDF instead. Very long documents produce many images and depend on device memory, so convert a few pages at a time if a large file stalls. If you only need the words, the OCR tool extracts text from a page image.'),
+    ],
+    ur: [
+      s('PDF صفحات کو تصویر میں بدلیں',
+        'PDF منتخب کریں اور اس کے صفحات تصویروں کی صورت میں ڈاؤن لوڈ کریں — سلائیڈ، واٹس ایپ یا ایسے پورٹل کے لیے جہاں صرف تصویر چلتی ہے۔ دستاویز اپلوڈ نہیں ہوتی، سب براؤزر میں ہوتا ہے۔',
+        'تصویر میں متن منتخب یا تلاش نہیں ہو سکتا اور زیادہ بڑا کرنے سے دھندلا لگے گا؛ پڑھنے کے لیے اصل PDF رکھیں۔ لمبی دستاویز آلے کی میموری پر منحصر ہے۔'),
+    ],
+  },
+  'image-to-pdf': {
+    en: [
+      s('Combine photos into one PDF',
+        'Add one or more images — scanned pages, CNIC front and back, receipts, assignment photos — arrange them in order, and download a single PDF that portals and offices accept as one attachment. Images are processed locally and never uploaded.'),
+      s('Order, size and quality checks',
+        'Check page order and orientation before downloading; a sideways scan stays sideways in the PDF. Very large photos make a heavy PDF, so if the result must fit a size limit (for example under 2MB), compress the images first or run the finished PDF through the PDF Compressor. Keep your original photos: the PDF is a copy for submission, not a replacement archive.'),
+    ],
+    ur: [
+      s('تصویروں کو ایک PDF میں جوڑیں',
+        'ایک یا زیادہ تصاویر شامل کریں — اسکین شدہ صفحات، شناختی کارڈ کے دونوں رخ یا رسیدیں — ترتیب درست کریں اور ایک PDF ڈاؤن لوڈ کریں۔ تصاویر اپلوڈ نہیں ہوتیں۔',
+        'ڈاؤن لوڈ سے پہلے ترتیب اور رخ دیکھ لیں۔ فائل بڑی ہو تو پہلے تصاویر کمپریس کریں۔ اصل تصاویر اپنے پاس رکھیں۔'),
+    ],
+  },
+  'case-converter': {
+    en: [
+      s('Change text case and make clean slugs',
+        'Paste a heading or paragraph and convert it between UPPERCASE, lowercase, Title Case, camelCase, snake_case and kebab-case, or turn a title into a clean URL slug. Writers fix headings typed in caps lock, students format assignment titles, and developers prepare variable names and page URLs. Conversion is instant and local; your text is not sent anywhere.'),
+      s('What case conversion cannot decide',
+        'Title Case here capitalises words mechanically; style guides differ on small words like "of" and "the", and proper names (McDonald, iPhone, Urdu names in Roman script) may need a manual fix afterwards. Slugs remove spaces and punctuation, so check that the result still reads clearly and does not collide with an existing page name.'),
+    ],
+    ur: [
+      s('حروف کی ترتیب بدلیں اور سلیگ بنائیں',
+        'عنوان یا متن لکھیں اور اسے بڑے حروف، چھوٹے حروف، ٹائٹل کیس یا URL سلیگ میں بدلیں۔ سب کچھ براؤزر میں فوراً ہوتا ہے، متن کہیں نہیں جاتا۔',
+        'خاص نام (جیسے iPhone) خود درست کرنے پڑ سکتے ہیں، اور سلیگ بنانے کے بعد پڑھ کر ضرور دیکھ لیں کہ مطلب واضح ہے۔'),
+    ],
+  },
+  'compress-image-to-100kb': {
+    en: [
+      s('Photo under 100KB for forms and portals',
+        'When a portal allows 100KB instead of 50KB, this tool searches JPEG quality automatically until your photo fits under 100KB, keeping more detail than the stricter limit. It suits admission forms, job applications and profile uploads where a clearer face matters. Processing is local; the photo is not uploaded.'),
+      s('Getting a clear result under the limit',
+        'Start from a sharp, well-lit photo cropped close to the subject — background detail spends the KB budget that your face needs. If the portal also demands exact pixels, resize to those dimensions first, then compress. Re-encoding removes EXIF/GPS metadata, and the original should be kept unchanged. Always confirm the current advertisement requirement, because KB limits differ between portals and change between rounds.'),
+    ],
+    ur: [
+      s('فارم کے لیے 100KB سے کم تصویر',
+        'یہ ٹول خود کوالٹی تلاش کر کے تصویر 100KB سے کم کر دیتا ہے، 50KB والی حد سے زیادہ تفصیل برقرار رہتی ہے۔ تصویر اپلوڈ نہیں ہوتی۔',
+        'صاف اور روشن تصویر سے شروع کریں۔ پورٹل پکسل بھی مانگے تو پہلے سائز درست کریں۔ موجودہ اشتہار کی شرط ضرور تصدیق کریں۔'),
+    ],
+  },
+  'signature-resizer-for-online-forms': {
+    en: [
+      s('Signature image at exact pixels and KB',
+        'Online job and admission forms often ask for a signature image at exact dimensions under a small KB limit. This tool resizes your signature scan to the width and height you enter (600×200 pixels and 50KB by default) and compresses it under your KB target, ready to upload. The image is processed in your browser and never uploaded — important for a signature.'),
+      s('A clean scan works best',
+        'Sign with a dark pen on plain white paper, photograph or scan it straight-on in good light, and crop tightly around the signature before resizing. Shadows, ruled lines and a grey background waste the KB budget and can make the signature look faint. Every portal sets its own size, so copy the exact pixels and KB from the current form instead of relying on the defaults.'),
+    ],
+    ur: [
+      s('دستخط کی تصویر درست پکسل اور KB میں',
+        'آن لائن فارم اکثر دستخط کی تصویر مخصوص سائز اور کم KB میں مانگتے ہیں۔ یہ ٹول آپ کی لکھی چوڑائی، اونچائی اور KB کے مطابق تصویر تیار کر دیتا ہے۔ تصویر اپلوڈ نہیں ہوتی۔',
+        'سفید کاغذ پر گہرے قلم سے دستخط کریں اور سیدھی، روشن تصویر لیں۔ ہر پورٹل کا سائز الگ ہوتا ہے، فارم سے درست پکسل اور KB لکھیں۔'),
+    ],
+  },
+  'pdf-to-word-converter': {
+    en: [
+      s('PDF text into an editable Word file — honestly partial',
+        'This converter extracts the selectable text from your PDF, page by page, and saves it as a Word (.docx) file you can edit. It is a partial conversion by design: text and page breaks are kept, while fonts, tables, columns and images are simplified. That is enough to recover and rework the words of a document, but it will not recreate a complex layout. Everything runs locally; the PDF is not uploaded.'),
+      s('Scanned PDFs need OCR first',
+        'If a PDF is a scanned image with no selectable text, there is nothing to extract and the tool will say so. Run a page image through the OCR tool to get editable text instead. After converting, proofread names, numbers and tables against the original before using the Word file officially.'),
+    ],
+    ur: [
+      s('PDF کا متن Word فائل میں — جزوی تبدیلی',
+        'یہ ٹول PDF کا منتخب ہونے والا متن نکال کر Word (.docx) فائل بنا دیتا ہے جس میں ترمیم ہو سکتی ہے۔ یہ جزوی تبدیلی ہے: متن اور صفحات رہتے ہیں، فونٹ، جدول اور تصاویر سادہ ہو جاتے ہیں۔ فائل اپلوڈ نہیں ہوتی۔',
+        'اسکین شدہ PDF میں متن نہیں ہوتا، اس کے لیے پہلے OCR استعمال کریں۔ تبدیلی کے بعد نام اور اعداد اصل سے ملا کر دیکھ لیں۔'),
+    ],
+  },
+  'password-generator': {
+    en: [
+      s('Strong random passwords, generated on your device',
+        'Choose a length between 8 and 64 characters and generate a random password using your browser cryptographic randomness, with every character class guaranteed to appear at least once. Nothing is uploaded or stored by this site; the password exists only on your screen until you copy it into your password manager.'),
+      s('Length beats cleverness',
+        'A longer password is far harder to guess than a short complicated one, so use 16 characters or more wherever a site allows it, and a different password for every account — reuse is how one leaked site unlocks others. Save it in a password manager rather than a screenshot or chat message, and turn on two-factor authentication for email and banking.'),
+    ],
+    ur: [
+      s('مضبوط بے ترتیب پاس ورڈ، آپ کے آلے پر',
+        '8 سے 64 حروف کی لمبائی منتخب کریں اور براؤزر کی محفوظ بے ترتیبی سے پاس ورڈ بنائیں۔ کچھ بھی اپلوڈ یا محفوظ نہیں ہوتا؛ پاس ورڈ صرف آپ کی اسکرین پر ہوتا ہے۔',
+        'لمبا پاس ورڈ چھوٹے پیچیدہ پاس ورڈ سے زیادہ محفوظ ہے؛ جہاں ممکن ہو 16 یا زیادہ حروف رکھیں اور ہر اکاؤنٹ کا پاس ورڈ الگ رکھیں۔ اسے پاس ورڈ مینیجر میں محفوظ کریں۔'),
+    ],
+  },
+  'mp4-to-mp3-converter': {
+    en: [
+      s('Extract MP3 audio from a video',
+        'Choose an MP4 or WebM video with sound and download just its audio as an MP3, at a bitrate you pick between 64 and 320 kbps. Lectures, recorded classes and voice notes become small audio files you can replay on any phone. Decoding and encoding happen in your browser; the video is not uploaded.'),
+      s('Bitrate, size and limits',
+        'Higher bitrate means clearer sound and a larger file; 128–192 kbps is a good balance for speech, while music benefits from more. Only use audio you have the right to copy. Long videos are bounded by device memory and decoding time, and a video with no audio track, or a format your browser cannot decode, will fail with a clear message instead of a broken file.'),
+    ],
+    ur: [
+      s('ویڈیو سے MP3 آڈیو نکالیں',
+        'آواز والی MP4 یا WebM ویڈیو منتخب کریں اور صرف اس کی آواز MP3 میں ڈاؤن لوڈ کریں، بٹ ریٹ 64 سے 320 kbps تک منتخب کیا جا سکتا ہے۔ ویڈیو اپلوڈ نہیں ہوتی۔',
+        'زیادہ بٹ ریٹ سے آواز صاف اور فائل بڑی ہوتی ہے؛ تقریر کے لیے 128–192 kbps مناسب ہے۔ صرف وہی آڈیو استعمال کریں جس کا آپ کو حق ہو۔ لمبی ویڈیو آلے کی میموری پر منحصر ہے۔'),
+    ],
+  },
+  'video-compressor': {
+    en: [
+      s('Shrink a video for WhatsApp and email',
+        'Pick a video, choose an output width (320–1280 pixels) and bitrate, and the tool re-encodes a smaller copy in your browser — nothing is uploaded. It is made for clips that are too large to send: class recordings, family videos and screen captures. Output is WebM, which plays in modern browsers and players.'),
+      s('Real-time encoding and quality trade-offs',
+        'Compression re-encodes in real time, so a one-minute clip takes about a minute, and clips are kept under 90 seconds for reliability. Lower width and bitrate make a much smaller file but softer picture and sound; 640 pixels wide at about 1 Mbps is a sensible starting point for phone viewing. Keep your original video — compression discards detail that cannot be recovered.'),
+    ],
+    ur: [
+      s('واٹس ایپ اور ای میل کے لیے ویڈیو چھوٹی کریں',
+        'ویڈیو منتخب کریں، چوڑائی اور بٹ ریٹ لکھیں، ٹول براؤزر میں چھوٹی کاپی بنا دیتا ہے۔ کچھ اپلوڈ نہیں ہوتا۔ نتیجہ WebM ہوتا ہے جو جدید پلیئرز میں چلتا ہے۔',
+        'یہ عمل اصل وقت میں ہوتا ہے، ایک منٹ کی کلپ کو تقریباً ایک منٹ لگتا ہے اور کلپ 90 سیکنڈ سے کم رکھی جاتی ہے۔ اصل ویڈیو اپنے پاس رکھیں۔'),
+    ],
+  },
+  'youtube-thumbnail-downloader': {
+    en: [
+      s('Get a YouTube thumbnail in every available size',
+        'Paste a YouTube video link or its 11-character video ID and the tool lists the thumbnail image links YouTube itself publishes: maxresdefault (1280×720), sddefault (640×480), hqdefault (480×360) and mqdefault (320×180). Open a link, then save the image. Creators use it to study thumbnail design and to recover their own video artwork.'),
+      s('Availability and fair use',
+        'Older or low-resolution videos may not have a maxres thumbnail; if that link shows a placeholder, use hqdefault instead. A thumbnail is the creator artwork: studying it is fine, but re-uploading someone else thumbnail as your own can violate copyright and YouTube policy. For your own videos, the same links give you a clean copy of the artwork you published.'),
+    ],
+    ur: [
+      s('یوٹیوب تھمب نیل ہر دستیاب سائز میں',
+        'یوٹیوب ویڈیو کا لنک یا اس کی 11 حروف والی ID لکھیں، ٹول تھمب نیل کے تمام سائز کے لنک دے دیتا ہے: 1280×720 سے 320×180 تک۔ لنک کھول کر تصویر محفوظ کر لیں۔',
+        'پرانی ویڈیوز میں بڑا سائز موجود نہیں ہوتا، تب hqdefault استعمال کریں۔ کسی اور کا تھمب نیل اپنا بنا کر لگانا کاپی رائٹ کے خلاف ہو سکتا ہے۔'),
     ],
   },
 };
