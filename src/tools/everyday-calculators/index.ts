@@ -273,8 +273,8 @@ const specs: TextToolSpec[] = [
     'Litres = distance / mileage; cost = litres × price'),
 
   mk('electricity-bill-calculator', 'Electricity Bill Calculator', 'بجلی بل کیلکولیٹر (Electricity Bill)',
-    'Estimate your electricity bill from units and rate.',
-    ['electricity bill calculator', 'bijli bill calculator', 'units bill'],
+    'Estimate an electricity bill anywhere from units and a flat rate. For Pakistan slab rates, use the Bijli Bill Calculator Pakistan.',
+    ['electricity bill calculator', 'electric bill estimate', 'kwh cost calculator'],
     [f('units', 'Units used (kWh)', 320), f('rate', 'Rate per unit', 42), f('fixed', 'Fixed charges + taxes', 850)],
     ({ units, rate, fixed }) => {
       const energy = num(units, 'Units', 0) * num(rate, 'Rate', 0);

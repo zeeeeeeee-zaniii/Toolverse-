@@ -442,6 +442,12 @@ export function createUnitConverterTool(options: UnitPairToolOptions): EngineToo
             : 13;
 
   const oneForward = formatConvertedNumber(convertUnitValue(1, fromUnit, toUnit), sigDigits);
+  // DEC-142 (F-49): summaries showed 13-17 significant digits and
+  // lowercased acronyms ("us gallons", "hpa"). Display only: internal
+  // conversion precision above is unchanged.
+  const displayForward = formatConvertedNumber(convertUnitValue(1, fromUnit, toUnit), 6);
+  const lowerPlural = (s: string) =>
+    s.split(' ').map((w) => (/^[A-Z][A-Z0-9]*$/.test(w) || /[A-Z]/.test(w.slice(1)) ? w : w.toLowerCase())).join(' ');
   const oneInverse = formatConvertedNumber(convertUnitValue(1, toUnit, fromUnit), sigDigits);
 
   const hasPace = fromUnit.paceNumerator !== undefined || toUnit.paceNumerator !== undefined;
@@ -760,16 +766,16 @@ export function createUnitConverterTool(options: UnitPairToolOptions): EngineToo
     : `${fromUnit.name.ur} سے ${toUnit.name.ur} کنورٹر`;
 
   const summaryEn = isFuelEconomy
-    ? `Convert ${fromUnit.pluralName.en.toLowerCase()} (${fromUnit.symbol}) to ${toUnit.pluralName.en.toLowerCase()} (${toUnit.symbol}) in your browser with the exact reciprocal formula via Kilometers per Liter.${fuelNoteEn}`
+    ? `Convert ${lowerPlural(fromUnit.pluralName.en)} (${fromUnit.symbol}) to ${lowerPlural(toUnit.pluralName.en)} (${toUnit.symbol}) in your browser with the exact reciprocal formula via Kilometers per Liter.${fuelNoteEn}`
     : hasPace
-    ? `Convert ${fromUnit.pluralName.en.toLowerCase()} (${fromUnit.symbol}) to ${toUnit.pluralName.en.toLowerCase()} (${toUnit.symbol}) in your browser — at 1 ${fromUnit.symbol} = ${oneForward} ${toUnit.symbol}.${paceNoteEn}${machNoteEn}`
+    ? `Convert ${lowerPlural(fromUnit.pluralName.en)} (${fromUnit.symbol}) to ${lowerPlural(toUnit.pluralName.en)} (${toUnit.symbol}) in your browser — at 1 ${fromUnit.symbol} = ${displayForward} ${toUnit.symbol}.${paceNoteEn}${machNoteEn}`
     : isPaperSize
-      ? `Convert ${fromUnit.name.en} to ${toUnit.name.en} paper area in your browser (1 ${fromUnit.symbol} = ${oneForward} ${toUnit.symbol}).${paperDimEn}`
+      ? `Convert ${fromUnit.name.en} to ${toUnit.name.en} paper area in your browser (1 ${fromUnit.symbol} = ${displayForward} ${toUnit.symbol}).${paperDimEn}`
       : isTemperature && tempFormulaPair
         ? `Convert ${fromUnit.name.en} (${fromUnit.symbol}) to ${toUnit.name.en} (${toUnit.symbol}) in your browser using formula mode (${tempFormulaPair.forwardFormula}).${tempNoteEn}`
-        : `Convert ${fromUnit.pluralName.en.toLowerCase()} (${fromUnit.symbol}) to ${toUnit.pluralName.en.toLowerCase()} (${toUnit.symbol}) in your browser with exact factors — 1 ${fromUnit.symbol} = ${oneForward} ${toUnit.symbol}.${machNoteEn}${hpNoteEn}${electricNoteEn}${freqNoteEn}${forceNoteEn}${densityNoteEn}${flowRateNoteEn}${screenSizeNoteEn}${viscosityNoteEn}${chargeNoteEn}${magneticFluxNoteEn}${radiationNoteEn}${typographyNoteEn}${fuelNoteEn}${medicalNoteEn}`;
+        : `Convert ${lowerPlural(fromUnit.pluralName.en)} (${fromUnit.symbol}) to ${lowerPlural(toUnit.pluralName.en)} (${toUnit.symbol}) in your browser with exact factors — 1 ${fromUnit.symbol} = ${displayForward} ${toUnit.symbol}.${machNoteEn}${hpNoteEn}${electricNoteEn}${freqNoteEn}${forceNoteEn}${densityNoteEn}${flowRateNoteEn}${screenSizeNoteEn}${viscosityNoteEn}${chargeNoteEn}${magneticFluxNoteEn}${radiationNoteEn}${typographyNoteEn}${fuelNoteEn}${medicalNoteEn}`;
   const summaryUr = isPaperSize
-    ? `${fromUnit.name.ur} (${fromUnit.symbol}) کو ${toUnit.name.ur} (${toUnit.symbol}) کے رقبے میں تبدیل کریں (1 ${fromUnit.symbol} = ${oneForward} ${toUnit.symbol})۔${paperDimUr}`
+    ? `${fromUnit.name.ur} (${fromUnit.symbol}) کو ${toUnit.name.ur} (${toUnit.symbol}) کے رقبے میں تبدیل کریں (1 ${fromUnit.symbol} = ${displayForward} ${toUnit.symbol})۔${paperDimUr}`
     : isTemperature && tempFormulaPair
       ? `${fromUnit.name.ur} (${fromUnit.symbol}) کو ${toUnit.name.ur} (${toUnit.symbol}) میں درست فارمولے (${tempFormulaPair.forwardFormula}) کے ساتھ براہِ راست براؤزر میں تبدیل کریں۔${tempNoteUr}`
       : `${fromUnit.name.ur} (${fromUnit.symbol}) کو ${toUnit.name.ur} (${toUnit.symbol}) میں درست حساب کے ساتھ براہِ راست براؤزر میں تبدیل کریں۔${paceNoteUr}${machNoteUr}${hpNoteUr}${electricNoteUr}${freqNoteUr}${forceNoteUr}${densityNoteUr}${flowRateNoteUr}${screenSizeNoteUr}${viscosityNoteUr}${chargeNoteUr}${magneticFluxNoteUr}${radiationNoteUr}${typographyNoteUr}${fuelNoteUr}${medicalNoteUr}`;

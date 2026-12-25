@@ -2668,11 +2668,11 @@ export const BENCH_TOOLS: BenchToolItem[] = [
       ur: 'اپنے براؤزر میں ساختہ متن کو صاف کریں اور املائی غلطیاں فوراً شناخت کریں۔',
     },
     seoTitle: {
-      en: 'JSON Formatter & Validator — ToolKoraHub',
+      en: 'JSON Formatter Online Free — Pretty Print JSON | ToolKoraHub',
       ur: 'جے سون فارمیٹر — ToolKoraHub',
     },
     seoDescription: {
-      en: 'Format and validate JSON cleanly in your browser with line diagnostics.',
+      en: 'Pretty-print and format JSON cleanly in your browser with line diagnostics. To only check validity, use the JSON Validator.',
       ur: 'براؤزر میں محفوظ طریقے سے ڈیٹا کو ترتیب دیں اور غلطیاں تلاش کریں۔',
     },
     category: {

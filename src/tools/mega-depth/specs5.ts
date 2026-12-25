@@ -278,7 +278,7 @@ function pdfSpec(slug: string, title: string, summary: string, kw: string[], fie
   return { slug, titleEn: title, titleUr: `${title} (PDF)`, summaryEn: summary, summaryUr: 'فائل براؤزر میں ہی پروسیس ہوتی ہے — 0 بائٹس اپلوڈ۔', methodText: method, keywords: kw, fields, run };
 }
 export const pdfResearch: PdfToolSpec[] = [
-  pdfSpec('compress-pdf-to-exact-size', 'Compress PDF to Exact Size', 'Compress a PDF under an exact size like 100KB, 1MB or 2MB for online forms.', ['compress pdf to 100kb', 'pdf size kam karo', 'pdf compress exact size'], [pnum('targetKb', 'Target size (KB)', 100)], async (bytes, v, name) => {
+  pdfSpec('compress-pdf-to-exact-size', 'Compress PDF to Exact Size', 'Compress a PDF under an exact size like 100KB, 1MB or 2MB for online forms.', ['compress pdf to exact size', 'pdf size kam karo', 'pdf target kb'], [pnum('targetKb', 'Target size (KB)', 100)], async (bytes, v, name) => {
     const target = num(v.targetKb, 'Target KB', 10) * 1024;
     const { compressPdf } = await import('../../lib/pdfTools.ts');
     let res = await compressPdf(bytes);
