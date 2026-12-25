@@ -7,6 +7,7 @@ import {
   ArrowRightLeft,
   Bookmark,
   BookmarkCheck,
+  Share2,
   Check,
   Clock,
   Copy,
@@ -478,6 +479,24 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
           <span>{t.backToBench}</span>
         </button>
 
+        <div className="flex items-center gap-2">
+        <button
+          type="button"
+          onClick={async () => {
+            const url = window.location.href;
+            const title = loc(benchTool.title, lang);
+            try {
+              if (navigator.share) await navigator.share({ title, url });
+              else await navigator.clipboard.writeText(url);
+            } catch { /* user cancelled */ }
+          }}
+          aria-label={tr(lang, 'Share this tool', 'یہ ٹول شیئر کریں')}
+          className="tv-control inline-flex items-center gap-2 min-h-[44px] px-4 border text-sm font-medium transition-colors"
+          style={{ backgroundColor: 'var(--tv-surface)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}
+        >
+          <Share2 className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+          <span>{tr(lang, 'Share', 'شیئر')}</span>
+        </button>
         <button
           type="button"
           onClick={onToggleSave}
@@ -496,6 +515,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
           )}
           <span>{isSaved ? t.savedLabel : t.saveLabel}</span>
         </button>
+        </div>
       </div>
 
       {/* Hero Header (Dial 1 Still) */}

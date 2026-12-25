@@ -460,6 +460,18 @@ export default function App() {
     }
   }, [initialRoute]);
 
+  // DEC-140 (F-61): static homepage search form lands with ?q=...
+  useEffect(() => {
+    try {
+      const q = new URLSearchParams(window.location.search).get('q');
+      if (q) {
+        setSearchModalQuery(q);
+        setSearchModalOpen(true);
+      }
+    } catch { /* ignore */ }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // Single read-only manifest sync on mount (cached cleanly for offline Wi-Fi-off use; zero user data sent)
   useEffect(() => {
     let cancelled = false;

@@ -590,7 +590,9 @@ function renderPage(
     `</p>` +
     `<h1 style="font-size:32px;margin:0 0 12px">${escText(heading)}</h1>` +
     `<p style="line-height:1.65;margin:0 0 12px">${escText(description)}</p>` +
-    (page.isHome || page.bodySections ? '' : `<p style="line-height:1.65;margin:0 0 12px">${escText(howToLine(page, lang))}</p>`) +
+    (page.isHome
+      ? `<form action="/${lang}/" method="get" role="search" style="margin:0 0 12px"><label for="tkh-search" style="display:block;font-weight:600;margin:0 0 6px">${escText(tr(lang, 'Search tools', 'ٹول تلاش کریں'))}</label><input id="tkh-search" name="q" type="search" placeholder="${escAttr(tr(lang, 'Try pdf merge, photo 50kb, zakat', 'مثلاً pdf merge، photo 50kb، zakat'))}" style="padding:10px 12px;border:1px solid #cfe0d2;border-radius:10px;min-width:min(320px,80%)" /> <button type="submit" style="padding:10px 16px;border:0;border-radius:10px;background:#1f5138;color:#faf6ee;font-weight:600">${escText(tr(lang, 'Search', 'تلاش'))}</button></form>`
+      : page.bodySections ? '' : `<p style="line-height:1.65;margin:0 0 12px">${escText(howToLine(page, lang))}</p>`) +
     (page.bodySections
       ? page.bodySections.map((sec) => `<h2 style="font-size:22px;margin:24px 0 8px">${escText(sec.heading)}</h2>` + sec.body.map((para) => `<p style="line-height:1.65;margin:0 0 8px">${escText(para)}</p>`).join('')).join('')
       : '') +
