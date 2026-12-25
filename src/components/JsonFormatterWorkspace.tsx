@@ -47,7 +47,17 @@ export const JsonFormatterWorkspace: React.FC<JsonFormatterWorkspaceProps> = ({
       const formatted = JSON.stringify(parsed, null, indent);
       return { formatted, error: null, isValid: true };
     } catch (err: any) {
-      return { formatted: '', error: err.message || 'Invalid JSON syntax', isValid: false };
+      const message = err.message || 'Invalid JSON syntax';
+      const posMatch = /position (\d+)/i.exec(message);
+      let detail = message;
+      if (posMatch) {
+        const pos = Math.min(Number(posMatch[1]), input.length);
+        const before = input.slice(0, pos);
+        const line = before.split('\n').length;
+        const column = pos - before.lastIndexOf('\n');
+        detail = `${message} — line ${line}, column ${column}`;
+      }
+      return { formatted: '', error: detail, isValid: false };
     }
   }, [input, indent]);
 

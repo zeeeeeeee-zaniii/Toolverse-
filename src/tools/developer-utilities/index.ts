@@ -19,11 +19,33 @@ import { specsBatch3 } from './batch3.ts';
 // (TV-T-8471–8478, 8492, 8497–8499, 8505–8511, 8513–8515, 8523–8524,
 // 8552, 8554–8557). All real browser-side tools, 0 bytes uploaded.
 
+// DEC-140 (F-47): real line/column diagnostics for JSON errors.
+export function jsonErrorDetail(value: string, err: unknown): string {
+  const message = err instanceof Error ? err.message : 'parse error';
+  const posMatch = /position (\d+)/i.exec(message);
+  const lineColMatch = /line (\d+) column (\d+)/i.exec(message);
+  let line = 1;
+  let column = 1;
+  if (posMatch) {
+    const pos = Math.min(Number(posMatch[1]), value.length);
+    const before = value.slice(0, pos);
+    line = before.split('\n').length;
+    column = pos - before.lastIndexOf('\n');
+  } else if (lineColMatch) {
+    line = Number(lineColMatch[1]);
+    column = Number(lineColMatch[2]);
+  } else {
+    return message;
+  }
+  const lineText = value.split('\n')[line - 1] ?? '';
+  return `${message} — line ${line}, column ${column}:\n${lineText}\n${' '.repeat(Math.max(0, column - 1))}^`;
+}
+
 function parseJson(value: string): unknown {
   try {
     return JSON.parse(value);
   } catch (err) {
-    throw new Error(`Invalid JSON: ${err instanceof Error ? err.message : 'parse error'}`);
+    throw new Error(`Invalid JSON: ${jsonErrorDetail(value, err)}`);
   }
 }
 
@@ -191,7 +213,7 @@ const specs: TextToolSpec[] = [
       } catch (err) {
         return {
           formattedResult: '✗ Invalid JSON',
-          detailText: err instanceof Error ? err.message : 'Parse error',
+          detailText: jsonErrorDetail(value, err),
         };
       }
     },
@@ -252,7 +274,7 @@ const specs: TextToolSpec[] = [
         throw new Error(`Invalid YAML: ${err instanceof Error ? err.message.split('\n')[0] : 'parse error'}`);
       }
       if (parsed === undefined || parsed === null) throw new Error('That YAML is empty.');
-      return { formattedResult: dumpYaml(parsed).trimEnd(), detailText: 'Valid YAML, re-printed consistently' };
+      return { formattedResult: dumpYaml(parsed).trimEnd(), detailText: 'Valid YAML, re-printed consistently. Note: comments and anchors are not preserved when re-printing.' };
     },
   },
   {
@@ -334,13 +356,21 @@ const specs: TextToolSpec[] = [
     ],
     compute: ({ pattern, text }) => {
       const value = requireText(text, 'Test text');
+      // DEC-140 (F-47): refuse patterns known to hang the tab
+      // (nested quantifiers) and cap input/match size.
+      const patternText = String(pattern ?? '');
+      if (patternText.length > 500) throw new Error('Pattern is too long (500 characters max).');
+      if (value.length > 20000) throw new Error('Test text is too long (20,000 characters max).');
+      if (/\([^)]*[+*][^)]*\)[+*]/.test(patternText)) {
+        throw new Error('This pattern has a nested quantifier like (a+)+ which can freeze the browser. Simplify it and try again.');
+      }
       let regex: RegExp;
       try {
         regex = new RegExp(String(pattern ?? ''), 'g');
       } catch (err) {
         throw new Error(`Invalid pattern: ${err instanceof Error ? err.message : 'syntax error'}`);
       }
-      const matches = [...value.matchAll(regex)];
+      const matches = [...value.matchAll(regex)].slice(0, 500);
       if (matches.length === 0) {
         return { formattedResult: 'No matches', detailText: 'The pattern matched nothing in that text' };
       }

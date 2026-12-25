@@ -258,6 +258,7 @@ interface PrerenderPage {
   /** DEC-140 trust page body (Privacy/About/Terms/Contact/DMCA). */
   bodySections?: Array<{ heading: string; body: string[] }>;
   bodySectionsUr?: Array<{ heading: string; body: string[] }>;
+  categorySlug?: string;
   hubSections?: Array<{
     heading: LocalizedText;
     description: LocalizedText;
@@ -301,7 +302,22 @@ function pageTitle(page: PrerenderPage, lang: Lang): string {
     return `${UI_COPY[lang].brand} — ${UI_COPY[lang].heroHeadline}`;
   }
   const seo = page.seoTitle ? loc(page.seoTitle, lang) : '';
-  return cleanTitle(seo || `${loc(page.title, lang)} — ${UI_COPY[lang].brand}`);
+  if (seo) {
+    const clean = cleanTitle(seo);
+    if (lang === 'en' && /^(Browser|Combined)\s+/i.test(clean)) {
+      const name = clean.replace(/^(Browser|Combined)\s+/i, '').replace(/\s*—\s*ToolKoraHub$/, '');
+      return `${name} Online Free — No Login | ToolKoraHub`;
+    }
+    return clean;
+  }
+  // DEC-140 (F-09): search-language titles — drop "Browser/Combined"
+  // prefixes nobody searches, add the intent words people do type.
+  const raw = cleanTitle(loc(page.title, lang));
+  if (lang === 'en') {
+    const name = raw.replace(/^(Browser|Combined)\s+/i, '');
+    return `${name} Online Free — No Login | ToolKoraHub`;
+  }
+  return `${raw} — ${UI_COPY[lang].brand}`;
 }
 
 function pageDescription(page: PrerenderPage, lang: Lang): string {
@@ -570,7 +586,7 @@ function renderPage(
     `<main style="max-width:820px;margin:48px auto;padding:32px;font-family:system-ui,sans-serif;color:#14301f;background:#f7f3e8;border:1px solid #cfe0d2;border-radius:16px">` +
     `<p style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin:0 0 8px">` +
     `<a href="/${lang}/" style="color:#1f5138;text-decoration:none">ToolKoraHub</a>` +
-    (page.category ? ` · <a href="/${lang}/#all-tools-grid" style="color:#1f5138">${escText(loc(page.category, lang))}</a>` : '') +
+    (page.category ? ` · <a href="/${lang}/${page.categorySlug ? `${page.categorySlug}/` : '#all-tools-grid'}" style="color:#1f5138">${escText(loc(page.category, lang))}</a>` : '') +
     `</p>` +
     `<h1 style="font-size:32px;margin:0 0 12px">${escText(heading)}</h1>` +
     `<p style="line-height:1.65;margin:0 0 12px">${escText(description)}</p>` +
@@ -691,6 +707,7 @@ export function prerenderPriorityPages(
       seoTitle: tool.metadata.seoTitle,
       seoDescription: tool.metadata.seoDescription,
       category: tool.metadata.categoryName,
+      categorySlug: tool.categorySlug,
       urDescriptionOverride: urDescription,
     });
   }
@@ -753,6 +770,55 @@ export function prerenderPriorityPages(
           .map(hubToolPage)
           .filter((p): p is PrerenderPage => Boolean(p)),
       })),
+    });
+  }
+
+  // DEC-140 (F-07): category hub pages for categories with priority
+  // tools (gated converter categories stay noindex/out of sitemap).
+  // Breadcrumb category text becomes a real link to these hubs.
+  const prioritySlugSet = new Set(PRIORITY_ENGINE_SLUGS);
+  const categories = new Map<string, { name: LocalizedText; tools: PrerenderPage[]; total: number }>();
+  for (const tool of engine) {
+    const entry = categories.get(tool.categorySlug) ?? { name: tool.metadata.categoryName, tools: [], total: 0 };
+    entry.total += 1;
+    if (prioritySlugSet.has(tool.slug)) {
+      entry.tools.push({
+        routePath: `${tool.categorySlug}/${tool.slug}`,
+        slug: tool.slug,
+        title: tool.metadata.title,
+        summary: tool.metadata.summary,
+        category: tool.metadata.categoryName,
+        categorySlug: tool.categorySlug,
+      });
+    }
+    categories.set(tool.categorySlug, entry);
+  }
+  for (const [categorySlug, entry] of categories) {
+    if (entry.tools.length === 0) continue;
+    const cleanName = cleanTitle(entry.name.en);
+    pages.push({
+      routePath: categorySlug,
+      slug: categorySlug,
+      isHub: true,
+      categorySlug,
+      title: { en: cleanName, ur: cleanTitle(entry.name.ur) },
+      summary: {
+        en: `${cleanName} on ToolKoraHub: free online tools that run in your browser, no login and your files are not uploaded. ${entry.total} tools in this category.`,
+        ur: `ToolKoraHub پر ${cleanTitle(entry.name.ur)}: مفت آن لائن ٹولز جو براؤزر میں چلتے ہیں، بغیر لاگ ان اور فائلیں اپلوڈ نہیں ہوتیں۔ اس زمرے میں ${entry.total} ٹولز ہیں۔`,
+      },
+      seoTitle: {
+        en: `${cleanName} Online Free — No Login | ToolKoraHub`,
+        ur: `${cleanTitle(entry.name.ur)} آن لائن مفت — بغیر لاگ ان | ToolKoraHub`,
+      },
+      category: entry.name,
+      hubSections: [{
+        heading: { en: `Popular ${cleanName}`, ur: `مقبول ${cleanTitle(entry.name.ur)}` },
+        description: {
+          en: 'Start with these popular tools. Every tool is free, needs no login, and runs in your browser.',
+          ur: 'ان مقبول ٹولز سے شروع کریں۔ ہر ٹول مفت ہے، لاگ ان نہیں چاہیے، اور براؤزر میں چلتا ہے۔',
+        },
+        tools: entry.tools.slice(0, 40),
+      }],
     });
   }
 

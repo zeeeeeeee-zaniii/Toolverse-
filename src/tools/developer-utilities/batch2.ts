@@ -334,7 +334,15 @@ export const specsBatch2: TextToolSpec[] = [
       if (/[A-Z]/.test(pw)) pool += 26;
       if (/[0-9]/.test(pw)) pool += 10;
       if (/[^a-zA-Z0-9]/.test(pw)) pool += 32;
-      const entropy = Math.round(pw.length * Math.log2(pool || 1));
+      // DEC-140 (F-47): penalise repeats/sequences so "aaaaaaaa1!" is
+      // not rated like a random password of the same length.
+      const uniqueRatio = new Set(pw).size / pw.length;
+      let sequencePenalty = 0;
+      for (let i = 2; i < pw.length; i += 1) {
+        const a = pw.charCodeAt(i - 2), b = pw.charCodeAt(i - 1), c = pw.charCodeAt(i);
+        if ((b === a + 1 && c === b + 1) || (b === a - 1 && c === b - 1)) sequencePenalty += 4;
+      }
+      const entropy = Math.max(0, Math.round(pw.length * Math.log2(pool || 1) * (0.35 + 0.65 * uniqueRatio)) - sequencePenalty);
       const label = entropy < 40 ? 'Weak' : entropy < 60 ? 'Fair' : entropy < 80 ? 'Strong' : 'Very strong';
       const guesses = 2 ** (entropy - 1);
       const years = guesses / 1e10 / 31557600;
@@ -359,12 +367,20 @@ export const specsBatch2: TextToolSpec[] = [
       const decode = (part: string) => {
         const b64 = part.replace(/-/g, '+').replace(/_/g, '/');
         const padded = b64 + '='.repeat((4 - (b64.length % 4)) % 4);
-        return JSON.stringify(JSON.parse(atob(padded)), null, 2);
+        // DEC-140 (F-47): UTF-8 decode so Urdu/emoji payloads are not mojibake.
+        const bytes = Uint8Array.from(atob(padded), (c) => c.charCodeAt(0));
+        return JSON.parse(new TextDecoder().decode(bytes)) as Record<string, unknown>;
       };
       try {
+        const header = decode(parts[0]);
+        const payload = decode(parts[1]);
+        const timeNote = (label: string, value: unknown) =>
+          typeof value === 'number'
+            ? `\n${label}: ${new Date(value * 1000).toISOString()}`
+            : '';
         return {
-          formattedResult: `Header:\n${decode(parts[0])}\n\nPayload:\n${decode(parts[1])}`,
-          detailText: 'Decoded locally. Signature is NOT verified — do not trust contents without verification.',
+          formattedResult: `Header:\n${JSON.stringify(header, null, 2)}\n\nPayload:\n${JSON.stringify(payload, null, 2)}${timeNote('Issued (iat)', payload.iat)}${timeNote('Expires (exp)', payload.exp)}`,
+          detailText: 'Decoded locally (UTF-8). Signature is NOT verified — do not trust contents without verification.',
         };
       } catch {
         throw new Error('Could not decode that token — header/payload are not valid Base64url JSON.');

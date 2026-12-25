@@ -159,10 +159,16 @@ function parseLocaleRouteFromLocation(): { lang: Lang; view: PageView; needsNorm
       if (viewLang) return { lang: viewLang, view: viewName, needsNormalize: !pathname.endsWith('/') };
     }
 
-    // DEC-140 (F-20): a locale-prefixed URL that matches no tool/view is
-    // a real not-found, not a silent homepage (soft 404).
+    // DEC-140 (F-20/F-07): a locale-prefixed single segment may be a
+    // category hub (/en/pdf-utilities/); the app validates it against
+    // categories.json and shows not-found for anything else. Deeper
+    // unknown paths are a real not-found, not a silent homepage.
     const localePrefix = SUPPORTED_LANGS.find((l) => clean.startsWith(`/${l}/`));
     if (localePrefix) {
+      const segment = clean.slice(localePrefix.length + 2);
+      if (/^[a-z0-9-]+$/.test(segment)) {
+        return { lang: localePrefix, view: segment as PageView, needsNormalize: !pathname.endsWith('/') };
+      }
       return { lang: localePrefix, view: 'not-found', needsNormalize: false };
     }
 
@@ -284,6 +290,16 @@ export default function App() {
   const [engineBenchItems, setEngineBenchItems] = useState<BenchToolItem[]>([]);
   const [catalogLoaded, setCatalogLoaded] = useState(false);
   const [registryLoaded, setRegistryLoaded] = useState(false);
+  const [categories, setCategories] = useState<Array<{ slug: string; nameEn: string; nameUr: string; count: number }>>([]);
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/categories.json')
+      .then((res) => (res.ok ? res.json() : []))
+      .then((data) => { if (!cancelled && Array.isArray(data)) setCategories(data); })
+      .catch(() => undefined);
+    return () => { cancelled = true; };
+  }, []);
+  const activeCategory = categories.find((c) => c.slug === view);
 
   // Metadata catalog for homepage/search/hubs (no compute code).
   useEffect(() => {
@@ -1038,6 +1054,44 @@ export default function App() {
             <p className="text-base" style={{ color: 'var(--tv-ink-muted)' }}>
               {lang === 'ur' ? 'ٹول لوڈ ہو رہا ہے…' : 'Loading tool…'}
             </p>
+          </section>
+        ) : activeCategory ? (
+          <section className="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight" style={{ fontFamily: 'var(--tv-font-display)', color: 'var(--tv-ink)' }}>
+              {lang === 'ur' ? activeCategory.nameUr.replace(/\s*\([^)]*\)\s*$/, '') : activeCategory.nameEn}
+            </h1>
+            <p className="mt-4 text-base leading-relaxed max-w-3xl" style={{ color: 'var(--tv-ink-muted)' }}>
+              {lang === 'ur'
+                ? `اس زمرے میں ${activeCategory.count} مفت ٹولز ہیں۔ سب براؤزر میں چلتے ہیں، بغیر لاگ ان، اور آپ کی فائلیں اپلوڈ نہیں ہوتیں۔`
+                : `${activeCategory.count} free tools in this category. Every tool runs in your browser, needs no login, and your files are not uploaded.`}
+            </p>
+            <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {catalogTools.filter((t) => t.categorySlug === activeCategory.slug && t.status === 'live').slice(0, 60).map((tool) => (
+                <li key={tool.id}>
+                  <a
+                    href={`/${lang}/${tool.categorySlug}/${tool.slug}/`}
+                    onClick={(e) => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) { e.preventDefault(); handleOpenTool(tool); } }}
+                    className="tv-control block border px-4 py-3 min-h-[44px] hover:underline"
+                    style={{ borderColor: 'var(--tv-hairline)', backgroundColor: 'var(--tv-surface)', color: 'var(--tv-ink)' }}
+                  >
+                    <span className="font-semibold text-sm">{loc(tool.title, lang)}</span>
+                    <span className="block text-xs mt-1 line-clamp-1" style={{ color: 'var(--tv-ink-muted)' }}>{loc(tool.summary, lang)}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : view !== 'home' && !view.includes('/') && !ALL_VIEWS.includes(view) && catalogLoaded && categories.length > 0 ? (
+          <section className="max-w-3xl mx-auto px-4 sm:px-6 py-14 text-center">
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight" style={{ fontFamily: 'var(--tv-font-display)', color: 'var(--tv-ink)' }}>
+              {lang === 'ur' ? 'صفحہ نہیں ملا' : 'Page not found'}
+            </h1>
+            <p className="mt-4 text-base" style={{ color: 'var(--tv-ink-muted)' }}>
+              {lang === 'ur' ? 'یہ صفحہ موجود نہیں۔ ہوم پیج سے اپنا ٹول تلاش کریں۔' : 'This page does not exist. Find your tool from the homepage.'}
+            </p>
+            <a href={`/${lang}/`} onClick={(e) => { e.preventDefault(); handleNavigate('home'); }} className="mt-6 inline-flex min-h-[44px] items-center px-5 rounded-xl font-semibold hover:underline" style={{ backgroundColor: 'var(--tv-primary)', color: 'var(--tv-primary-contrast)' }}>
+              {lang === 'ur' ? 'ہوم پیج پر جائیں' : 'Go to homepage'}
+            </a>
           </section>
         ) : getTrustPage(view) ? (
           <TrustPage lang={lang} slug={view as TrustPageSlug} onNavigate={handleNavigate} />

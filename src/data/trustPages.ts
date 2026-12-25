@@ -3,7 +3,7 @@
 // build-time prerender, so static HTML and the app never disagree.
 // English and Urdu are hand-written; other locales fall back to English
 // and are noindex under the EN+UR indexing tier until human quality.
-export type TrustPageSlug = 'privacy' | 'about' | 'terms' | 'contact' | 'dmca';
+export type TrustPageSlug = 'privacy' | 'about' | 'terms' | 'contact' | 'dmca' | 'privacy-proof' | 'guide-form-photo-sizes' | 'guide-urdu-tools';
 
 export interface TrustSection {
   heading: string;
@@ -375,6 +375,82 @@ export const TRUST_PAGES: TrustPage[] = [
       },
     ],
   },
+  {
+    slug: 'privacy-proof',
+    titleEn: 'Verify It Yourself: Files Stay on Your Device',
+    titleUr: 'خود جانچیں: فائلیں آپ کے آلے پر رہتی ہیں',
+    descriptionEn: 'How to verify with browser DevTools that ToolKoraHub tools process your files locally and do not upload them.',
+    descriptionUr: 'براؤزر DevTools سے خود جانچیں کہ ToolKoraHub ٹولز آپ کی فائلیں مقامی طور پر پراسیس کرتے ہیں اور اپلوڈ نہیں کرتے۔',
+    sectionsEn: [
+      { heading: 'The 1-minute check', body: [
+        'Open any file tool, for example the PDF Merger or Image Compressor. Press F12 (or right-click, Inspect) and open the Network tab. Clear it, then choose a file and run the tool.',
+        'You will see the page, fonts and analytics requests that loaded the site, but no request carrying your file. The result is created in the page and downloaded from your own browser.',
+        'Stronger check: load the tool once, turn on airplane mode, and run it again. Tools that need no live data keep working because the work is local. Currency tools are the exception: they fetch public exchange rates, never your amounts.',
+      ]},
+      { heading: 'What still leaves your device', body: [
+        'Honest list: Google Analytics (aggregate visits), Google Fonts, exchange-rate requests, and normal hosting request data. All of it is named in the Privacy Policy. Your file contents and tool text are not part of any of it.',
+      ]},
+    ],
+    sectionsUr: [
+      { heading: 'ایک منٹ کی جانچ', body: [
+        'کوئی فائل ٹول کھولیں، مثلاً PDF مرجر یا تصویر کمپریسر۔ F12 دبائیں اور Network ٹیب کھولیں۔ اسے صاف کریں، پھر فائل منتخب کر کے ٹول چلائیں۔',
+        'آپ کو صفحہ، فونٹس اور اینالٹکس کی درخواستیں نظر آئیں گی، لیکن آپ کی فائل لے جانے والی کوئی درخواست نہیں۔ نتیجہ صفحے کے اندر بنتا ہے اور آپ کے براؤزر سے ڈاؤن لوڈ ہوتا ہے۔',
+        'مزید مضبوط جانچ: ٹول ایک بار لوڈ کریں، ایئرپلین موڈ آن کریں اور دوبارہ چلائیں۔ جن ٹولز کو لائیو ڈیٹا نہیں چاہیے وہ چلتے رہیں گے کیونکہ کام مقامی ہے۔ کرنسی ٹولز استثنا ہیں: وہ عوامی شرحیں منگواتے ہیں، آپ کی رقم نہیں۔',
+      ]},
+      { heading: 'پھر بھی کیا جاتا ہے', body: [
+        'ایماندارانہ فہرست: Google Analytics (مجموعی وزٹ)، Google Fonts، کرنسی شرح کی درخواستیں، اور ہوسٹنگ کی معمول کی درخواست معلومات۔ یہ سب پرائیویسی پالیسی میں لکھا ہے۔ آپ کی فائل کا مواد اور ٹول کا متن اس میں شامل نہیں۔',
+      ]},
+    ],
+  },
+  {
+    slug: 'guide-form-photo-sizes',
+    titleEn: 'Pakistan Form Photo Sizes: PPSC, FPSC, NADRA, Passport',
+    titleUr: 'پاکستان فارم فوٹو سائز: PPSC، FPSC، NADRA، پاسپورٹ',
+    descriptionEn: 'Photo size and KB limits commonly required by PPSC, FPSC, NADRA and passport forms, and how to make an exact-KB photo free in your browser.',
+    descriptionUr: 'PPSC، FPSC، NADRA اور پاسپورٹ فارموں کے عام فوٹو سائز اور KB حدود، اور براؤزر میں مفت درست KB تصویر بنانے کا طریقہ۔',
+    sectionsEn: [
+      { heading: 'Common requirements', body: [
+        'Online forms in Pakistan commonly ask for a small JPG photo. Typical limits people meet: PPSC applications under about 25KB, FPSC under about 30KB, passport/DGIP photos around 35x45mm and under about 20KB, NADRA-style ID photos around 350x467 pixels, and signatures around 10-20KB.',
+        'These limits change and each portal is the final authority. Always read the size written on the form you are filling, then make the photo to that exact KB.',
+      ]},
+      { heading: 'Make it in one minute', body: [
+        'Open the Form Photo Hub, pick the exact-KB tool for your limit (20KB, 50KB, 100KB), choose your photo, and download the result. The photo is processed in your browser and is not uploaded, which matters for CNIC and passport pictures.',
+        'Tips: use a plain background, face the camera straight, avoid shadows and filters, and check the downloaded file size before submitting. If the portal rejects it, try the next lower KB size.',
+      ]},
+    ],
+    sectionsUr: [
+      { heading: 'عام شرائط', body: [
+        'پاکستان کے آن لائن فارم عام طور پر چھوٹی JPG تصویر مانگتے ہیں۔ عام حدود: PPSC درخواست تقریباً 25KB سے کم، FPSC تقریباً 30KB سے کم، پاسپورٹ/DGIP تصویر تقریباً 35x45mm اور 20KB سے کم، NADRA طرز کی شناختی تصویر تقریباً 350x467 پکسل، اور دستخط تقریباً 10-20KB۔',
+        'یہ حدود بدلتی رہتی ہیں اور ہر پورٹل ہی حتمی اختیار ہے۔ جو فارم بھر رہے ہیں اس پر لکھا سائز ضرور پڑھیں، پھر تصویر اسی درست KB پر بنائیں۔',
+      ]},
+      { heading: 'ایک منٹ میں بنائیں', body: [
+        'Form Photo Hub کھولیں، اپنی حد کے درست KB والا ٹول چنیں (20KB، 50KB، 100KB)، تصویر منتخب کریں اور نتیجہ ڈاؤن لوڈ کریں۔ تصویر براؤزر میں پراسیس ہوتی ہے اور اپلوڈ نہیں ہوتی، جو CNIC اور پاسپورٹ تصویر کے لیے اہم ہے۔',
+        'مشورے: سادہ پس منظر رکھیں، چہرہ سیدھا کیمرے کی طرف ہو، سائے اور فلٹر سے بچیں، اور جمع کرانے سے پہلے ڈاؤن لوڈ شدہ فائل کا سائز جانچ لیں۔ پورٹل رد کرے تو اس سے کم KB آزمائیں۔',
+      ]},
+    ],
+  },
+  {
+    slug: 'guide-urdu-tools',
+    titleEn: 'Urdu Tools Guide: Word Counter, Roman Urdu, Typing',
+    titleUr: 'اردو ٹولز گائیڈ: ورڈ کاؤنٹر، رومن اردو، ٹائپنگ',
+    descriptionEn: 'Free Urdu tools in your browser: Urdu word counter, Roman Urdu to Urdu converter, Urdu typing pad, rupees in Urdu words and Hijri calendar.',
+    descriptionUr: 'براؤزر میں مفت اردو ٹولز: اردو ورڈ کاؤنٹر، رومن اردو سے اردو کنورٹر، اردو ٹائپنگ پیڈ، رقم اردو الفاظ میں اور ہجری کیلنڈر۔',
+    sectionsEn: [
+      { heading: 'Start here', body: [
+        'For essays and assignments, the Word Counter counts Urdu words and characters as you type. The Roman Urdu to Urdu Converter turns Roman Urdu text into Urdu script. The Urdu Typing Pad gives an on-screen Urdu keyboard when your device has none.',
+        'For forms and cheques, Rupees in Words (Urdu) writes an amount in Urdu words. The Hijri Calendar Converter switches between Hijri and Gregorian dates. Zakat, bijli bill and PTA mobile tax calculators cover common Pakistan calculations.',
+        'Everything is free, needs no login, and your text stays in your browser. Switch the site language to Urdu for a full right-to-left interface.',
+      ]},
+    ],
+    sectionsUr: [
+      { heading: 'یہاں سے شروع کریں', body: [
+        'مضمون اور اسائنمنٹ کے لیے ورڈ کاؤنٹر لکھتے وقت اردو الفاظ اور حروف گنتا ہے۔ رومن اردو سے اردو کنورٹر رومن متن کو اردو رسم الخط میں بدلتا ہے۔ اردو ٹائپنگ پیڈ اسکرین پر اردو کی بورڈ دیتا ہے جب آلے میں نہ ہو۔',
+        'فارم اور چیک کے لیے رقم اردو الفاظ میں لکھنے والا ٹول موجود ہے۔ ہجری کیلنڈر کنورٹر ہجری اور عیسوی تاریخ بدلتا ہے۔ زکوٰۃ، بجلی بل اور PTA موبائل ٹیکس کیلکولیٹر پاکستان کے عام حساب کے لیے ہیں۔',
+        'سب مفت ہے، لاگ ان نہیں چاہیے، اور آپ کا متن براؤزر میں رہتا ہے۔ مکمل دائیں سے بائیں انٹرفیس کے لیے سائٹ کی زبان اردو کر لیں۔',
+      ]},
+    ],
+  },
+
 ];
 
 export const TRUST_PAGE_SLUGS = TRUST_PAGES.map((p) => p.slug);

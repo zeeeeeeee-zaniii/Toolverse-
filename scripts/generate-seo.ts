@@ -75,7 +75,10 @@ async function main(): Promise<void> {
     .map((slug) => engine.find((t) => t.slug === slug))
     .filter((t): t is NonNullable<typeof t> => Boolean(t))
     .map((t) => `${t.categorySlug}/${t.slug}`);
-  const extraPaths = [...new Set(['', FORM_PHOTO_HUB_VIEW, INVOICE_HUB_VIEW, ...CORE_VIEWS, ...featuredPaths, ...priorityPaths, ...TRUST_PAGE_SLUGS])];
+  const priorityCategoryPaths = [...new Set(
+    engine.filter((t) => PRIORITY_ENGINE_SLUGS.includes(t.slug)).map((t) => t.categorySlug),
+  )];
+  const extraPaths = [...new Set(['', FORM_PHOTO_HUB_VIEW, INVOICE_HUB_VIEW, ...CORE_VIEWS, ...featuredPaths, ...priorityPaths, ...priorityCategoryPaths, ...TRUST_PAGE_SLUGS])];
 
   const urls: string[] = [];
   const addUrl = (p: string, loc: string, alternates: string[]) => {
@@ -251,6 +254,18 @@ async function main(): Promise<void> {
   }));
   fs.writeFileSync(path.join(dist, 'catalog.json'), JSON.stringify(catalog));
   console.log(`[seo] catalog.json written (${catalog.length} tools, metadata only)`);
+  const categoryMap = new Map<string, { slug: string; nameEn: string; nameUr: string; count: number }>();
+  for (const t of engine) {
+    const entry = categoryMap.get(t.categorySlug) ?? {
+      slug: t.categorySlug,
+      nameEn: t.metadata.categoryName.en,
+      nameUr: t.metadata.categoryName.ur,
+      count: 0,
+    };
+    entry.count += 1;
+    categoryMap.set(t.categorySlug, entry);
+  }
+  fs.writeFileSync(path.join(dist, 'categories.json'), JSON.stringify([...categoryMap.values()]));
   console.log(`[seo] llms.txt written (${priorityTools.length} priority tools, EN+UR)`);
   console.log(
     `[seo] sitemap index + ${childCount} child sitemaps (${URLS_PER_SITEMAP} urls each max)`,

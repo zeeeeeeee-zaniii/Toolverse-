@@ -168,6 +168,9 @@ export type CorePageView =
   | 'terms'
   | 'contact'
   | 'dmca'
+  | 'privacy-proof'
+  | 'guide-form-photo-sizes'
+  | 'guide-urdu-tools'
   | 'not-found';
 export type PageView = CorePageView | `${string}/${string}`;
 
