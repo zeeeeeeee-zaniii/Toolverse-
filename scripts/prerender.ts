@@ -438,7 +438,11 @@ function renderPage(
   const title = pageTitle(page, lang);
   const description = pageDescription(page, lang);
   const heading = page.isHome
-    ? UI_COPY[lang].heroHeadline
+    ? lang === 'en'
+      ? 'Free PDF, Image & Text Tools Online'
+      : lang === 'ur'
+        ? 'مفت PDF، تصویر اور متن ٹولز آن لائن'
+        : UI_COPY[lang].heroHeadline
     : cleanTitle(loc(page.title, lang));
   const urlFor = (l: Lang) =>
     page.routePath ? `${origin}/${l}/${page.routePath}/` : `${origin}/${l}/`;
