@@ -9,7 +9,6 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=125" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=125" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=125" />
-    <link rel="manifest" href="/site.webmanifest?v=125" />
     <meta name="theme-color" content="#1f5138" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,82 +16,7 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Nastaliq+Urdu:wght@400;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script>
-      (function () {
-        // Prevent extension error: "TypeError: Cannot set property fetch of #<Window> which has only a getter"
-        try {
-          var originalFetch = window.fetch;
-          var activeFetch = typeof originalFetch === 'function' ? originalFetch.bind(window) : originalFetch;
-          Object.defineProperty(window, 'fetch', {
-            configurable: true,
-            enumerable: true,
-            get: function () {
-              return activeFetch;
-            },
-            set: function (fn) {
-              activeFetch = fn;
-            },
-          });
-        } catch (e1) {
-          try {
-            var proto = Object.getPrototypeOf(window);
-            if (proto) {
-              var protoFetch = proto.fetch || window.fetch;
-              var activeProtoFetch = typeof protoFetch === 'function' ? protoFetch.bind(window) : protoFetch;
-              Object.defineProperty(proto, 'fetch', {
-                configurable: true,
-                enumerable: true,
-                get: function () {
-                  return activeProtoFetch;
-                },
-                set: function (fn) {
-                  activeProtoFetch = fn;
-                },
-              });
-            }
-          } catch (e2) {}
-        }
-
-        // Suppress external extension errors (e.g. requests.js / executors.js) so they do not trigger runtime error overlays
-        window.addEventListener(
-          'error',
-          function (e) {
-            if (!e) return;
-            var msg = e.message || '';
-            var fn = e.filename || '';
-            if (
-              (msg.indexOf('fetch') !== -1 && msg.indexOf('getter') !== -1) ||
-              fn.indexOf('chrome-extension://') !== -1 ||
-              fn.indexOf('moz-extension://') !== -1
-            ) {
-              if (e.stopImmediatePropagation) e.stopImmediatePropagation();
-              if (e.preventDefault) e.preventDefault();
-              return true;
-            }
-          },
-          true
-        );
-
-        try {
-          var root = document.documentElement;
-          var savedTheme = localStorage.getItem('tv-theme');
-          var prefersDark =
-            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-            root.classList.add('dark');
-          } else {
-            root.classList.remove('dark');
-          }
-          var savedPalette = localStorage.getItem('tv-palette');
-          var validPalettes = ['slate-blue', 'forest-emerald'];
-          if (savedPalette && validPalettes.indexOf(savedPalette) !== -1) {
-            root.setAttribute('data-tv-palette', savedPalette);
-          } else {
-            root.setAttribute('data-tv-palette', 'forest-cream');
-          }
-        } catch (e) {}
-      })();
-    </script>
+    <script src="/admin-boot.js"></script>
   </head>
   <body>
     <div id="admin-root"></div>

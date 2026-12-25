@@ -745,3 +745,11 @@ html.dark .tv-proto-category-chip{background:rgba(16,35,26,.45);color:var(--tv-i
   /* Very small phones: keep header on one line without overflow */
   header .tv-shortcut-chip { min-width: 40px !important; width: 40px !important; }
 }
+
+/* DEC-142 (F-34/F-69): homepage has ~91 category sections; let the
+   browser skip layout/paint of off-screen sections. Visual layout,
+   anchors and find-in-page are unchanged. */
+.tv-category-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
+}

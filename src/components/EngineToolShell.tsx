@@ -25,6 +25,7 @@ import {
   Waves,
 } from 'lucide-react';
 import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang, tr, localeForLang } from '../data/benchData';
+import { dropFileProps } from '../lib/dropFiles';
 import { runEngineTool } from '../engine/defineTool';
 import type { EngineToolDefinition, ToolResult } from '../engine/types';
 import {
@@ -2093,6 +2094,20 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                 </label>
                 {field.kind === 'file' ? (
                   <label
+                    {...dropFileProps((e) => {
+                      const file = e.target.files?.[0];
+                      if (!file) return;
+                      const reader = new FileReader();
+                      reader.onload = () => {
+                        const result = String(reader.result ?? '');
+                        setGenericFields((prev) => ({
+                          ...prev,
+                          [field.name]: result.replace(/^data:[^;]+;base64,/, ''),
+                          [field.name === 'file2Base64' ? 'file2Name' : 'fileName']: file.name,
+                        }));
+                      };
+                      reader.readAsDataURL(file);
+                    })}
                     className="border-2 border-dashed rounded-xl p-8 flex flex-col items-center justify-center text-center cursor-pointer min-h-[180px]"
                     style={{ borderColor: 'var(--tv-hairline-strong)', backgroundColor: 'var(--tv-ground)' }}
                   >
@@ -2125,7 +2140,11 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                             : tr(lang, 'Step 1: Choose a PDF file', 'مرحلہ 1: پی ڈی ایف فائل منتخب کریں')}
                     </p>
                     <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>
-                      {tr(lang, "Stays in your browser — 0 bytes uploaded", "فائل براؤزر میں ہی رہتی ہے — 0 بائٹس اپلوڈ")}
+                      {toolDef.layout === 'image-file'
+                        ? tr(lang, "JPG, PNG, WebP, GIF, SVG or BMP · up to 30 MB · stays in your browser, not uploaded", "JPG، PNG، WebP، GIF، SVG یا BMP · 30 MB تک · براؤزر میں رہتی ہے، اپلوڈ نہیں ہوتی")
+                        : toolDef.layout === 'generic-file'
+                          ? tr(lang, "Up to 30 MB · stays in your browser, not uploaded", "30 MB تک · براؤزر میں رہتی ہے، اپلوڈ نہیں ہوتی")
+                          : tr(lang, "PDF · up to 30 MB · stays in your browser, not uploaded", "PDF · 30 MB تک · براؤزر میں رہتی ہے، اپلوڈ نہیں ہوتی")}
                     </p>
                   </label>
                 ) : field.kind === 'textarea' ? (

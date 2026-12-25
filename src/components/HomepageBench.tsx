@@ -499,7 +499,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                         onChange={(e) => setHeroQuery(e.target.value)}
                         placeholder={lang === 'en' ? (isMobileViewport ? 'Tool ka naam likhein — masalan pdf merge' : 'Try "merge pdf" or "qr code"...') : activePlaceholder}
                         aria-label={t.searchPlaceholder}
-                        className="w-full min-h-[48px] bg-transparent text-base outline-none"
+                        className="w-full min-h-[48px] bg-transparent text-base"
                       />
                     </div>
                     <button type="submit" className="tv-proto-search-button">{t.searchButton}</button>
@@ -755,7 +755,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
               <section
                 key={cat.id}
                 id={`cat-${cat.id}`}
-                className="space-y-6 scroll-mt-20"
+                className="space-y-6 scroll-mt-20 tv-category-section"
               >
                 {/* Prototype category banner: copy + chips left, large visual right */}
                 <div className="tv-proto-category-banner" style={{ '--tv-cat-primary': cardTheme.primary, '--tv-cat-bg': cardTheme.badgeBg, '--tv-cat-border': cardTheme.cardBorder } as React.CSSProperties}>

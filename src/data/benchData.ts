@@ -171,6 +171,8 @@ export type CorePageView =
   | 'privacy-proof'
   | 'guide-form-photo-sizes'
   | 'guide-urdu-tools'
+  | 'guide-bijli-bill-slab'
+  | 'guide-zakat-calculation'
   | 'not-found';
 export type PageView = CorePageView | `${string}/${string}`;
 
@@ -3300,7 +3302,7 @@ const UI_COPY_BASE = {
     statsUploadedLabel: 'uploaded ever',
     statsLanguagesLabel: 'languages planned',
     trustCardBadge: 'Running on this device only — 0 B',
-    trustCardSub: 'Every tool executes inside your own browser memory. Even offline.',
+    trustCardSub: 'Every tool executes inside your own browser memory. Tools you have opened can keep working offline after your first visit.',
     marqueeAriaLabel: 'Featured browser tools ticker',
     filterAllLabel: 'All',
     openToolCta: 'Open tool',
@@ -3329,7 +3331,7 @@ const UI_COPY_BASE = {
     privacyPoints: [
       {
         title: '0 bytes uploaded',
-        body: 'Text checks, image compression, PDF edits, and conversions execute strictly inside your browser memory — even with Wi-Fi switched off.',
+        body: 'Text checks, image compression, PDF edits, and conversions execute strictly inside your browser memory. After your first visit, tools you have opened can keep working with Wi-Fi switched off.',
       },
       {
         title: 'Free forever, no login',
@@ -3446,7 +3448,7 @@ const UI_COPY_BASE = {
     statsUploadedLabel: 'اپلوڈ کبھی نہیں',
     statsLanguagesLabel: 'زبانوں کا منصوبہ',
     trustCardBadge: 'صرف اس آلے پر چل رہا ہے — 0 B',
-    trustCardSub: 'ہر آلہ براہِ راست آپ کے براؤزر میں کام کرتا ہے، حتیٰ کہ وائی فائی بند ہونے پر بھی۔',
+    trustCardSub: 'ہر ٹول آپ کے براؤزر میں چلتا ہے۔ پہلی بار آنے کے بعد کھولے گئے ٹولز وائی فائی بند ہونے پر بھی کام کر سکتے ہیں۔',
     marqueeAriaLabel: 'نمایاں براؤزر اوزاروں کی پٹی',
     filterAllLabel: 'سب',
     openToolCta: 'آلہ کھولیں',
@@ -3475,7 +3477,7 @@ const UI_COPY_BASE = {
     privacyPoints: [
       {
         title: '0 بائٹس اپلوڈ',
-        body: 'متن کا حساب، تصویر کی کمپریشن، پی ڈی ایف ترمیم اور تمام تبدیلیاں صرف آپ کے براؤزر میں ہوتی ہیں — وائی فائی بند ہونے پر بھی۔',
+        body: 'متن کا حساب، تصویر کی کمپریشن، پی ڈی ایف ترمیم اور تبدیلیاں صرف آپ کے براؤزر میں ہوتی ہیں۔ پہلی بار آنے کے بعد کھولے گئے ٹولز وائی فائی بند ہونے پر بھی کام کر سکتے ہیں۔',
       },
       {
         title: 'ہمیشہ مفت، بغیر اکاؤنٹ',

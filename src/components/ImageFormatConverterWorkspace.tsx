@@ -10,6 +10,7 @@ import {
   Upload,
 } from 'lucide-react';
 import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang, tr } from '../data/benchData';
+import { dropFileProps } from '../lib/dropFiles';
 import { TrustGauge } from './TrustGauge';
 
 interface ImageFormatConverterWorkspaceProps {
@@ -167,13 +168,13 @@ export const ImageFormatConverterWorkspace: React.FC<ImageFormatConverterWorkspa
           </div>
 
           {!imageSrc ? (
-            <label className="border-2 border-dashed rounded-xl p-8 flex flex-col items-center justify-center text-center cursor-pointer min-h-[260px]" style={{ borderColor: 'var(--tv-hairline-strong)', backgroundColor: 'var(--tv-ground)' }}>
+            <label {...dropFileProps(handleFileSelect)} className="border-2 border-dashed rounded-xl p-8 flex flex-col items-center justify-center text-center cursor-pointer min-h-[260px]" style={{ borderColor: 'var(--tv-hairline-strong)', backgroundColor: 'var(--tv-ground)' }}>
               <input type="file" accept="image/*" onChange={handleFileSelect} className="sr-only" />
               <div className="w-12 h-12 rounded-full flex items-center justify-center mb-4" style={{ backgroundColor: 'var(--tv-surface-lift)', color: 'var(--tv-gold-ink)' }}>
                 <Upload className="w-6 h-6" />
               </div>
               <p className="text-sm font-medium mb-1" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Drop image here to convert", "تصویر یہاں ڈراپ کریں")}</p>
-              <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>Convert PNG, JPG, WebP instantly</p>
+              <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>{tr(lang, "PNG, JPG or WebP · processed in your browser, not uploaded", "PNG، JPG یا WebP · براؤزر میں پراسیس ہوتی ہے، اپلوڈ نہیں ہوتی")}</p>
             </label>
           ) : (
             <div className="space-y-4">

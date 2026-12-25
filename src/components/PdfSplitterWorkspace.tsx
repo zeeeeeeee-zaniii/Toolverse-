@@ -11,6 +11,7 @@ import {
   Upload,
 } from 'lucide-react';
 import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang, tr } from '../data/benchData';
+import { dropFileProps } from '../lib/dropFiles';
 import { TrustGauge } from './TrustGauge';
 
 interface PdfSplitterWorkspaceProps {
@@ -163,13 +164,13 @@ export const PdfSplitterWorkspace: React.FC<PdfSplitterWorkspaceProps> = ({
           </div>
 
           {!fileName ? (
-            <label className="border-2 border-dashed rounded-xl p-8 flex flex-col items-center justify-center text-center cursor-pointer min-h-[220px]" style={{ borderColor: 'var(--tv-hairline-strong)', backgroundColor: 'var(--tv-ground)' }}>
+            <label {...dropFileProps(handleFileSelect)} className="border-2 border-dashed rounded-xl p-8 flex flex-col items-center justify-center text-center cursor-pointer min-h-[220px]" style={{ borderColor: 'var(--tv-hairline-strong)', backgroundColor: 'var(--tv-ground)' }}>
               <input type="file" accept=".pdf" onChange={handleFileSelect} className="sr-only" />
               <div className="w-12 h-12 rounded-full flex items-center justify-center mb-3" style={{ backgroundColor: 'var(--tv-surface-lift)', color: 'var(--tv-gold-ink)' }}>
                 <Upload className="w-6 h-6" />
               </div>
               <p className="text-sm font-medium mb-1" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Drop PDF here to split", "پی ڈی ایف یہاں ڈراپ کریں")}</p>
-              <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>100% browser-side splitting</p>
+              <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>{tr(lang, "PDF · processed in your browser, not uploaded · keep the original file", "PDF · براؤزر میں پراسیس ہوتی ہے، اپلوڈ نہیں ہوتی · اصل فائل رکھیں")}</p>
             </label>
           ) : (
             <div className="space-y-4">

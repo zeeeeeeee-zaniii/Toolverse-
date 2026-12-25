@@ -11,6 +11,7 @@ import {
   Upload,
 } from 'lucide-react';
 import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang, tr } from '../data/benchData';
+import { dropFileProps } from '../lib/dropFiles';
 import { TrustGauge } from './TrustGauge';
 
 interface ImageCompressorWorkspaceProps {
@@ -268,6 +269,7 @@ export const ImageCompressorWorkspace: React.FC<ImageCompressorWorkspaceProps> =
 
           {!imageSrc ? (
             <label
+              {...dropFileProps(handleFileSelect)}
               className="border-2 border-dashed rounded-xl p-8 flex flex-col items-center justify-center text-center cursor-pointer transition-colors hover:border-[var(--tv-gold)] min-h-[260px]"
               style={{
                 borderColor: 'var(--tv-hairline-strong)',
@@ -290,7 +292,7 @@ export const ImageCompressorWorkspace: React.FC<ImageCompressorWorkspaceProps> =
                 {tr(lang, "Drop image here or click to browse", "تصویر یہاں ڈراپ کریں یا براؤز کریں")}
               </p>
               <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>
-                {tr(lang, "PNG, JPG, WebP — 100% private in browser", "JPG, PNG, WebP (براؤزر سے باہر نہیں جاتی)")}
+                {tr(lang, "PNG, JPG or WebP · processed in your browser, not uploaded · very large photos depend on device memory", "PNG، JPG یا WebP · براؤزر میں پراسیس ہوتی ہے، اپلوڈ نہیں ہوتی")}
               </p>
             </label>
           ) : (

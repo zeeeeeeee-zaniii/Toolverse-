@@ -33,6 +33,7 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
   const [requestNote, setRequestNote] = useState('');
   const [requestSaved, setRequestSaved] = useState(false);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const requestInputId = useId();
   const t = UI_COPY[lang];
@@ -59,6 +60,22 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
       if (e.key === 'Escape') {
         onClose();
       }
+      // DEC-142 (F-70): keep Tab focus inside the modal dialog.
+      if (e.key === 'Tab' && dialogRef.current) {
+        const focusable = dialogRef.current.querySelectorAll<HTMLElement>(
+          'button, input, [href], select, textarea, [tabindex]:not([tabindex="-1"])',
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
@@ -83,6 +100,7 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
     <div
       className="fixed inset-0 z-50 flex items-start justify-center p-4 pt-12 sm:pt-20 backdrop-blur-xs"
       style={{ backgroundColor: 'var(--tv-backdrop)' }}
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label={t.searchTriggerLabel}
@@ -108,7 +126,7 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t.searchPlaceholder}
             aria-label={t.searchPlaceholder}
-            className="w-full bg-transparent text-base outline-none min-h-[44px]"
+            className="w-full bg-transparent text-base min-h-[44px]"
             style={{ color: 'var(--tv-ink)' }}
           />
           <button
@@ -121,6 +139,12 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
             <X className="w-5 h-5" strokeWidth={1.5} aria-hidden="true" />
           </button>
         </div>
+
+        <p className="sr-only" role="status" aria-live="polite">
+          {query.trim()
+            ? tr(lang, `${matches.length} tools found`, `${matches.length} ٹولز ملے`)
+            : ''}
+        </p>
 
         {/* Popular Query Chips */}
         <div

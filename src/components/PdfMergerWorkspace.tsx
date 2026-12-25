@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang, tr } from '../data/benchData';
+import { dropFileProps } from '../lib/dropFiles';
 import { TrustGauge } from './TrustGauge';
 
 interface PdfMergerWorkspaceProps {
@@ -175,13 +176,13 @@ export const PdfMergerWorkspace: React.FC<PdfMergerWorkspaceProps> = ({
             )}
           </div>
 
-          <label className="border-2 border-dashed rounded-xl p-8 flex flex-col items-center justify-center text-center cursor-pointer min-h-[220px]" style={{ borderColor: 'var(--tv-hairline-strong)', backgroundColor: 'var(--tv-ground)' }}>
+          <label {...dropFileProps(handleFilesSelect)} className="border-2 border-dashed rounded-xl p-8 flex flex-col items-center justify-center text-center cursor-pointer min-h-[220px]" style={{ borderColor: 'var(--tv-hairline-strong)', backgroundColor: 'var(--tv-ground)' }}>
             <input type="file" multiple accept=".pdf,application/pdf" onChange={handleFilesSelect} className="sr-only" />
             <div className="w-12 h-12 rounded-full flex items-center justify-center mb-3" style={{ backgroundColor: 'var(--tv-surface-lift)', color: 'var(--tv-gold-ink)' }}>
               <Upload className="w-6 h-6" />
             </div>
             <p className="text-sm font-medium mb-1" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Click to add files to merge", "مزید فائلیں شامل کرنے کے لیے کلک کریں")}</p>
-            <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>PDF — processed in your browser, file not uploaded</p>
+            <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>{tr(lang, "Two or more PDF files · processed in your browser, not uploaded · very large files depend on device memory", "دو یا زیادہ PDF فائلیں · براؤزر میں پراسیس ہوتی ہیں، اپلوڈ نہیں ہوتیں")}</p>
           </label>
 
           {files.length > 0 && (

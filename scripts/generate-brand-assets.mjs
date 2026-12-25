@@ -14,3 +14,11 @@ for (const [name, base64] of Object.entries(assets)) {
   fs.writeFileSync(path.join(root, 'public', name), Buffer.from(base64, 'base64'));
 }
 console.log(`[brand] wrote ${Object.keys(assets).length} logo/icon files to public/`);
+// DEC-142 (F-12): per-category OG images, same base64 pattern.
+const ogAssets = JSON.parse(
+  fs.readFileSync(path.join(root, 'scripts', 'og-assets.base64.json'), 'utf8'),
+);
+for (const [name, base64] of Object.entries(ogAssets)) {
+  fs.writeFileSync(path.join(root, 'public', name), Buffer.from(base64, 'base64'));
+}
+console.log(`[brand] wrote ${Object.keys(ogAssets).length} category OG images to public/`);

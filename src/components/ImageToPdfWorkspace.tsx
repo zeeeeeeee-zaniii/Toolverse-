@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { jsPDF } from 'jspdf';
 import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang, tr } from '../data/benchData';
+import { dropFileProps } from '../lib/dropFiles';
 import { TrustGauge } from './TrustGauge';
 
 interface ImageToPdfWorkspaceProps {
@@ -169,13 +170,13 @@ export const ImageToPdfWorkspace: React.FC<ImageToPdfWorkspaceProps> = ({
             )}
           </div>
 
-          <label className="border-2 border-dashed rounded-xl p-8 flex flex-col items-center justify-center text-center cursor-pointer min-h-[200px]" style={{ borderColor: 'var(--tv-hairline-strong)', backgroundColor: 'var(--tv-ground)' }}>
+          <label {...dropFileProps(handleImagesSelect)} className="border-2 border-dashed rounded-xl p-8 flex flex-col items-center justify-center text-center cursor-pointer min-h-[200px]" style={{ borderColor: 'var(--tv-hairline-strong)', backgroundColor: 'var(--tv-ground)' }}>
             <input type="file" multiple accept="image/*" onChange={handleImagesSelect} className="sr-only" />
             <div className="w-12 h-12 rounded-full flex items-center justify-center mb-3" style={{ backgroundColor: 'var(--tv-surface-lift)', color: 'var(--tv-gold-ink)' }}>
               <Upload className="w-6 h-6" />
             </div>
             <p className="text-sm font-medium mb-1" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Drop images here to convert to PDF", "تصاویر یہاں ڈراپ کریں")}</p>
-            <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>PNG, JPG, WebP — 100% browser-side</p>
+            <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>{tr(lang, "One or more JPG, PNG or WebP images · processed in your browser, not uploaded", "ایک یا زیادہ JPG، PNG یا WebP تصاویر · براؤزر میں پراسیس ہوتی ہیں، اپلوڈ نہیں ہوتیں")}</p>
           </label>
 
           {images.length > 0 && (

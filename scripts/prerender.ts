@@ -50,6 +50,12 @@ import {
   INVOICE_HUB_VIEW,
 } from '../src/data/invoiceHub.ts';
 import { TRUST_PAGES } from '../src/data/trustPages.ts';
+import {
+  CALCULATOR_METHOD,
+  CATEGORY_GUIDANCE,
+  TOOL_CONTENT,
+  type ToolContentSection,
+} from '../src/data/toolContent.ts';
 
 // Priority core workspaces (route = /<lang>/<slug>/).
 const PRIORITY_CORE_SLUGS = [
@@ -237,6 +243,25 @@ const PRIORITY_ENGINE_TOOLS: Array<{ slug: string; urDescription: string }> = [
   { slug: 'webcam-test', urDescription: 'اپنا ویب کیم جانچیں کہ تصویر آ رہی ہے یا نہیں — مفت۔' },
   { slug: 'cgpa-calculator', urDescription: 'سمیسٹر کے GPA سے CGPA حساب لگائیں — مفت، طلبہ کے لیے۔' },
   { slug: 'typing-test', urDescription: 'ٹائپنگ کی رفتار اور درستگی جانچیں — مفت۔' },
+  // DEC-142 (F-28): dev suite existed in the catalog but was not
+  // prerendered, so its URLs served the shell and stayed out of search.
+  { slug: 'hash-generator', urDescription: 'کسی بھی متن کا ہیش (MD5، SHA) بنائیں — مفت، براؤزر میں۔' },
+  { slug: 'sha-256-generator', urDescription: 'متن کا SHA-256 ہیش بنائیں — مفت، براؤزر میں، کچھ اپلوڈ نہیں ہوتا۔' },
+  { slug: 'md5-generator', urDescription: 'متن کا MD5 ہیش بنائیں — مفت، براؤزر میں۔' },
+  { slug: 'hmac-generator', urDescription: 'خفیہ کلید کے ساتھ HMAC دستخط بنائیں — مفت، براؤزر میں۔' },
+  { slug: 'url-encoder', urDescription: 'URL کو انکوڈ کریں تاکہ لنک میں محفوظ چلے — مفت۔' },
+  { slug: 'url-decoder', urDescription: 'انکوڈ شدہ URL کو اصل شکل میں پڑھیں — مفت۔' },
+  { slug: 'html-formatter', urDescription: 'HTML کوڈ کو صاف اور پڑھنے کے قابل انداز میں لکھیں — مفت۔' },
+  { slug: 'css-formatter', urDescription: 'CSS کوڈ کو صاف انداز میں لکھیں — مفت، براؤزر میں۔' },
+  { slug: 'sql-formatter', urDescription: 'SQL کوئری کو صاف اور پڑھنے کے قابل بنائیں — مفت۔' },
+  { slug: 'xml-formatter', urDescription: 'XML کوڈ کو صاف انداز میں لکھیں — مفت، براؤزر میں۔' },
+  { slug: 'cron-expression-generator', urDescription: 'شیڈول کے لیے کرون ایکسپریشن بنائیں — مفت۔' },
+  { slug: 'cron-expression-explainer', urDescription: 'کرون ایکسپریشن کا مطلب آسان الفاظ میں سمجھیں — مفت۔' },
+  { slug: 'ulid-generator', urDescription: 'ULID منفرد شناخت کنندہ بنائیں — مفت، براؤزر میں۔' },
+  { slug: 'nanoid-generator', urDescription: 'NanoID منفرد شناخت کنندہ بنائیں — مفت، براؤزر میں۔' },
+  { slug: 'json-minifier', urDescription: 'JSON کو چھوٹا کریں، خالی جگہ ختم کر کے — مفت۔' },
+  { slug: 'meta-tag-generator', urDescription: 'ویب سائٹ کے لیے میٹا ٹیگز بنائیں — مفت۔' },
+  { slug: 'robots-txt-generator', urDescription: 'ویب سائٹ کے لیے robots.txt فائل بنائیں — مفت۔' },
 ];
 
 export const PRIORITY_ENGINE_SLUGS = PRIORITY_ENGINE_TOOLS.map((t) => t.slug);
@@ -586,6 +611,28 @@ function renderPage(
         .join('')
     : '';
 
+  // DEC-142 (F-40/F-44/F-45/F-48): unique hand-written EN+UR content
+  // for top tools, calculator methodology, and category guidance for
+  // the rest. Other locales are noindex tier; they keep the short
+  // how-to rather than English body text under a translated heading.
+  const sectionHtml = (sec: ToolContentSection) =>
+    `<h2 style="font-size:22px;margin:24px 0 8px">${escText(sec.heading)}</h2>` +
+    sec.body.map((para) => `<p style="line-height:1.65;margin:0 0 8px">${escText(para)}</p>`).join('');
+  let contentBlock = '';
+  if ((lang === 'en' || lang === 'ur') && page.slug && !page.isHome && !page.bodySections) {
+    const toolContent = TOOL_CONTENT[page.slug];
+    if (toolContent) contentBlock += toolContent[lang].map(sectionHtml).join('');
+    const method = CALCULATOR_METHOD[page.slug];
+    if (method && !toolContent) {
+      contentBlock += sectionHtml({
+        heading: lang === 'ur' ? 'حساب کا طریقہ' : 'How this is calculated',
+        body: [method[lang]],
+      });
+    }
+    const guidance = page.categorySlug ? CATEGORY_GUIDANCE[page.categorySlug] : undefined;
+    if (guidance && !toolContent) contentBlock += sectionHtml(guidance[lang]);
+  }
+
   const staticBody =
     `<main style="max-width:820px;margin:48px auto;padding:32px;font-family:system-ui,sans-serif;color:#14301f;background:#f7f3e8;border:1px solid #cfe0d2;border-radius:16px">` +
     `<p style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin:0 0 8px">` +
@@ -600,6 +647,7 @@ function renderPage(
     (page.bodySections
       ? page.bodySections.map((sec) => `<h2 style="font-size:22px;margin:24px 0 8px">${escText(sec.heading)}</h2>` + sec.body.map((para) => `<p style="line-height:1.65;margin:0 0 8px">${escText(para)}</p>`).join('')).join('')
       : '') +
+    contentBlock +
     `<p style="font-size:14px;margin:0 0 12px">${escText(ownerLine(lang))}</p>` +
     // Visible Q&A (DEC-140: no templated FAQPage schema, report F-11).
     (page.bodySections
@@ -645,10 +693,75 @@ function renderPage(
     /(<meta property="og:url" content=")[^"]*(")/,
     `$1${escAttr(canonical)}$2`,
   );
+  // DEC-142 (F-12): per-category OG image instead of one image for the
+  // whole site, so WhatsApp/X shares show what the tool category is.
+  const OG_BY_CATEGORY: Record<string, string> = {
+    'image-utilities': 'og-image-tools.jpg',
+    'pdf-utilities': 'og-pdf-tools.jpg',
+    'text-utilities': 'og-text-tools.jpg',
+    'file-utilities': 'og-file-tools.jpg',
+    'developer-utilities': 'og-developer-tools.jpg',
+    'data-format': 'og-developer-tools.jpg',
+    'audio-video-utilities': 'og-audio-video-tools.jpg',
+    'finance-calculators': 'og-calculators.jpg',
+    'everyday-calculators': 'og-calculators.jpg',
+    'everyday-education-utilities': 'og-everyday-tools.jpg',
+    'creator-utilities': 'og-creator-tools.jpg',
+    generators: 'og-generators.jpg',
+  };
+  const OG_BY_CORE_SLUG: Record<string, string> = {
+    'word-counter': 'og-text-tools.jpg',
+    'case-converter': 'og-text-tools.jpg',
+    'text-cleaner': 'og-text-tools.jpg',
+    'text-diff-checker': 'og-text-tools.jpg',
+    'image-compressor': 'og-image-tools.jpg',
+    'image-resizer': 'og-image-tools.jpg',
+    'image-format-converter': 'og-image-tools.jpg',
+    'pdf-merger': 'og-pdf-tools.jpg',
+    'pdf-splitter': 'og-pdf-tools.jpg',
+    'pdf-to-image': 'og-pdf-tools.jpg',
+    'image-to-pdf': 'og-pdf-tools.jpg',
+    'json-formatter': 'og-developer-tools.jpg',
+    'base64-encoder': 'og-developer-tools.jpg',
+    'uuid-generator': 'og-developer-tools.jpg',
+    calculator: 'og-calculators.jpg',
+    'date-calculator': 'og-calculators.jpg',
+    'unit-converter': 'og-calculators.jpg',
+    'form-photo-hub': 'og-image-tools.jpg',
+    'invoice-generator-hub': 'og-calculators.jpg',
+  };
+  const ogFile =
+    (page.categorySlug && OG_BY_CATEGORY[page.categorySlug]) ||
+    (page.slug && OG_BY_CORE_SLUG[page.slug]) ||
+    '';
+  if (ogFile) {
+    html = html.replace(
+      /(<meta property="og:image" content=")[^"]*(")/,
+      `$1${origin}/${ogFile}$2`,
+    );
+    html = html.replace(
+      /(<meta property="og:image:alt" content=")[^"]*(")/,
+      `$1${escAttr(title)}$2`,
+    );
+    html = html.replace(
+      /(<meta name="twitter:image" content=")[^"]*(")/,
+      `$1${origin}/${ogFile}$2`,
+    );
+  }
+  // DEC-142 (F-29): Urdu pages install with the Urdu manifest
+  // (start_url /ur/, lang ur, dir rtl) instead of the English one.
+  if (lang === 'ur') {
+    html = html.replace('/site.webmanifest?v=125', '/site-ur.webmanifest');
+  }
   html = html.replace(
     '</head>',
     `    <meta name="robots" content="${lang === 'en' || lang === 'ur' ? 'index, follow' : 'noindex, follow'}" />\n` +
       `    <meta property="og:locale" content="${lang === 'ur' ? 'ur_PK' : lang === 'en' ? 'en_US' : lang}" />\n` +
+      (lang === 'en'
+        ? `    <meta property="og:locale:alternate" content="ur_PK" />\n`
+        : lang === 'ur'
+          ? `    <meta property="og:locale:alternate" content="en_US" />\n`
+          : '') +
       `    <link rel="canonical" href="${escAttr(canonical)}" />\n` +
       `${hreflang}\n` +
       `    <link rel="alternate" hreflang="x-default" href="${escAttr(urlFor('en'))}" />\n` +

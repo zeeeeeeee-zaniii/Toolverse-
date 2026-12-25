@@ -3,7 +3,7 @@
 // build-time prerender, so static HTML and the app never disagree.
 // English and Urdu are hand-written; other locales fall back to English
 // and are noindex under the EN+UR indexing tier until human quality.
-export type TrustPageSlug = 'privacy' | 'about' | 'terms' | 'contact' | 'dmca' | 'privacy-proof' | 'guide-form-photo-sizes' | 'guide-urdu-tools';
+export type TrustPageSlug = 'privacy' | 'about' | 'terms' | 'contact' | 'dmca' | 'privacy-proof' | 'guide-form-photo-sizes' | 'guide-urdu-tools' | 'guide-bijli-bill-slab' | 'guide-zakat-calculation';
 
 export interface TrustSection {
   heading: string;
@@ -451,6 +451,74 @@ export const TRUST_PAGES: TrustPage[] = [
     ],
   },
 
+  {
+    slug: 'guide-bijli-bill-slab',
+    titleEn: 'Pakistan Bijli Bill Slab Guide: Why 201 Units Cost So Much More',
+    titleUr: 'پاکستان بجلی بل سلیب گائیڈ: 201 یونٹ اتنے مہنگے کیوں',
+    descriptionEn: 'How residential electricity slabs and protected-consumer status work in Pakistan, why crossing 200 units jumps the bill, and how to estimate your bill from units.',
+    descriptionUr: 'پاکستان میں گھریلو بجلی سلیب اور محفوظ صارف کی حیثیت کیسے کام کرتی ہے، 200 یونٹ سے اوپر بل کیوں اچانک بڑھتا ہے، اور یونٹس سے بل کا اندازہ کیسے لگائیں۔',
+    sectionsEn: [
+      { heading: 'Slabs: price rises in steps', body: [
+        'Residential electricity in Pakistan is charged in slabs: the first block of units (for example up to 100) has one per-unit price, the next block (101-200) a higher one, then 201-300, 301-400 and above higher still. Because later units cost more, doubling your units more than doubles the energy charge.',
+        'On top of the energy charge come fixed charges, fuel price adjustment, quarterly tariff adjustment, electricity duty, GST and other levies. These change by month and by company (LESCO, K-Electric, IESCO, MEPCO and others), which is why two homes with the same units can receive different bills.',
+      ]},
+      { heading: 'Protected vs unprotected: the 200-unit line', body: [
+        'Consumers who stay at or below 200 units for several consecutive months are treated as protected and charged lower rates. Cross above 200 and you can lose that status, so the next bill is charged at unprotected rates — this is the jump people notice when 201 units cost far more than 199.',
+        'Practical saving follows from the structure: keep monthly use under the slab boundary you are near, shift heavy loads (iron, water pump, AC) out of the same billing period where possible, and read your meter near the reading date so an estimated reading does not push you over a boundary.',
+      ]},
+      { heading: 'Estimate before the bill arrives', body: [
+        'Use the Bijli Bill Calculator Pakistan on ToolKoraHub: enter your units to see the slab-based estimate and understand which slab you fall in. It is an estimate for planning — tariffs are revised by NEPRA and the government, and the amount payable is always the one printed on your official bill.',
+      ]},
+    ],
+    sectionsUr: [
+      { heading: 'سلیب: قیمت مرحلہ وار بڑھتی ہے', body: [
+        'پاکستان میں گھریلو بجلی سلیب کے حساب سے لگتی ہے: پہلے یونٹس کی قیمت کم، اگلے مرحلے (101-200) کی زیادہ، پھر 201-300 اور اس سے اوپر مزید زیادہ۔ اسی لیے یونٹس دوگنے ہونے پر بل دوگنے سے زیادہ بڑھتا ہے۔',
+        'انرجی چارج کے اوپر فکسڈ چارجز، فیول پرائس ایڈجسٹمنٹ، سہ ماہی ایڈجسٹمنٹ، ڈیوٹی اور ٹیکس بھی آتے ہیں جو ہر مہینے اور کمپنی کے مطابق بدلتے ہیں۔',
+      ]},
+      { heading: 'محفوظ اور غیر محفوظ: 200 یونٹ کی لکیر', body: [
+        'جو صارف کئی مہینے 200 یونٹ یا اس سے کم رہیں وہ محفوظ (protected) کہلاتے ہیں اور کم شرح دیتے ہیں۔ 200 سے اوپر جانے پر یہ حیثیت ختم ہو سکتی ہے، اسی لیے 201 یونٹ کا بل 199 سے کہیں زیادہ آتا ہے۔',
+        'بچت کا عملی طریقہ یہی ہے: ماہانہ استعمال قریبی سلیب حد سے نیچے رکھیں اور بھاری لوڈ ایک ہی بلنگ مدت میں جمع نہ کریں۔',
+      ]},
+      { heading: 'بل آنے سے پہلے اندازہ', body: [
+        'ToolKoraHub کا بجلی بل کیلکولیٹر استعمال کریں: یونٹس لکھیں اور سلیب کے مطابق اندازہ دیکھیں۔ یہ منصوبہ بندی کا اندازہ ہے؛ قابل ادائیگی رقم ہمیشہ اصل بل پر لکھی ہوتی ہے۔',
+      ]},
+    ],
+  },
+  {
+    slug: 'guide-zakat-calculation',
+    titleEn: 'How to Calculate Zakat in Pakistan: Nisab, 2.5%, Gold and Cash',
+    titleUr: 'پاکستان میں زکوٰۃ کا حساب: نصاب، 2.5 فیصد، سونا اور نقدی',
+    descriptionEn: 'Step-by-step zakat calculation: what counts as zakatable wealth, the nisab threshold for gold and silver, debts, and common mistakes.',
+    descriptionUr: 'زکوٰۃ کا مرحلہ وار حساب: کون سا مال شامل ہے، سونے چاندی کا نصاب، قرض، اور عام غلطیاں۔',
+    sectionsEn: [
+      { heading: 'The three questions', body: [
+        'Zakat calculation answers three questions: (1) What is my zakatable wealth? (2) Does it reach the nisab? (3) Has a lunar year passed while it stayed at or above nisab? If yes to all, zakat is 2.5% of the net amount.',
+        'Zakatable wealth normally includes cash, bank balances, gold, silver, trade goods/stock held for sale, and money owed to you that you expect to recover. Your home, car and personal belongings are not included. Debts that are due are subtracted.',
+      ]},
+      { heading: 'Nisab: gold or silver measure', body: [
+        'The nisab threshold is commonly measured as the value of 87.48 grams of gold or 612.36 grams of silver. Because silver is cheaper, the silver nisab is much lower, and many scholars advise using it so more wealth is purified and more reaches those in need; others use the gold measure. This choice changes whether zakat is due at all for smaller amounts, so follow the guidance you trust.',
+        'Value gold and silver at today\'s market rate on your zakat date. For jewellery, practice differs between schools of thought, especially for pieces in regular personal use.',
+      ]},
+      { heading: 'Worked example and tool', body: [
+        'Example: cash and bank Rs 400,000, gold worth Rs 600,000, trade goods Rs 200,000, debts due Rs 100,000. Net = Rs 1,100,000. If that is above your nisab, zakat = 2.5% of 1,100,000 = Rs 27,500.',
+        'The Zakat Calculator Pakistan on ToolKoraHub does this arithmetic for you in your browser. It is a calculator, not a fatwa: for pensions, business stock valuation, or joint family wealth, confirm with a qualified scholar.',
+      ]},
+    ],
+    sectionsUr: [
+      { heading: 'تین سوال', body: [
+        'زکوٰۃ کے حساب میں تین سوال ہیں: (1) میرا قابل زکوٰۃ مال کتنا ہے؟ (2) کیا وہ نصاب تک پہنچتا ہے؟ (3) کیا اس پر قمری سال گزرا ہے؟ تینوں کا جواب ہاں ہو تو زکوٰۃ خالص مال کا 2.5 فیصد ہے۔',
+        'قابل زکوٰۃ مال میں عام طور پر نقدی، بینک بیلنس، سونا، چاندی، فروخت کے لیے تجارتی مال اور وصول طلب رقم شامل ہے۔ گھر، گاڑی اور ذاتی استعمال کی چیزیں شامل نہیں۔ واجب الادا قرض گھٹایا جاتا ہے۔',
+      ]},
+      { heading: 'نصاب: سونا یا چاندی', body: [
+        'نصاب عام طور پر 87.48 گرام سونے یا 612.36 گرام چاندی کی قیمت سے ناپا جاتا ہے۔ چاندی سستی ہے اس لیے اس کا نصاب کم بنتا ہے اور بہت سے علماء اسی کی طرف رہنمائی کرتے ہیں۔ جس رہنمائی پر آپ کو اعتماد ہو اسی پر عمل کریں۔',
+        'سونے چاندی کی قیمت زکوٰۃ کی تاریخ کے بازار ریٹ سے لگائیں۔ زیورات کے بارے میں مسالک میں اختلاف ہے، خاص طور پر روزمرہ استعمال کے زیور پر۔',
+      ]},
+      { heading: 'مثال اور ٹول', body: [
+        'مثال: نقدی و بینک 400,000 روپے، سونا 600,000، تجارتی مال 200,000، قرض 100,000۔ خالص = 1,100,000 روپے۔ نصاب سے اوپر ہو تو زکوٰۃ = اس کا 2.5 فیصد = 27,500 روپے۔',
+        'ToolKoraHub کا زکوٰۃ کیلکولیٹر یہ حساب براؤزر میں کر دیتا ہے۔ یہ کیلکولیٹر ہے، فتویٰ نہیں؛ پنشن یا کاروباری مال جیسے معاملات میں مستند عالم سے تصدیق کریں۔',
+      ]},
+    ],
+  },
 ];
 
 export const TRUST_PAGE_SLUGS = TRUST_PAGES.map((p) => p.slug);
