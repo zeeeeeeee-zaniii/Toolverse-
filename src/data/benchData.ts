@@ -161,7 +161,14 @@ export type CorePageView =
   | 'uuid-generator'
   | 'calculator'
   | 'date-calculator'
-  | 'unit-converter';
+  | 'unit-converter'
+  // DEC-140 trust pages + SPA not-found (report F-83/F-20).
+  | 'privacy'
+  | 'about'
+  | 'terms'
+  | 'contact'
+  | 'dmca'
+  | 'not-found';
 export type PageView = CorePageView | `${string}/${string}`;
 
 export interface ThemeOption {
@@ -3308,7 +3315,7 @@ const UI_COPY_BASE = {
     ledgerLead: 'Jump straight into Word Counter or reopen tools you saved in this browser.',
     statusLive: 'Live & Verified',
     statusPlanned: 'Coming soon',
-    freeForever: 'Free forever',
+    freeForever: 'Free · No login',
     saveLabel: 'Save',
     savedLabel: 'Saved',
     savedHeading: 'Your saved & recent tools',
@@ -3454,7 +3461,7 @@ const UI_COPY_BASE = {
     ledgerLead: 'لفظ شمار کھولیں یا اپنے محفوظ کردہ اوزاروں تک فوراً پہنچیں۔',
     statusLive: 'لائیو اور تصدیق شدہ',
     statusPlanned: 'جلد آ رہا ہے',
-    freeForever: 'ہمیشہ مفت',
+    freeForever: 'مفت · بغیر لاگ ان',
     saveLabel: 'محفوظ کریں',
     savedLabel: 'محفوظ شدہ',
     savedHeading: 'آپ کے محفوظ اور حالیہ اوزار',
@@ -7868,6 +7875,34 @@ function normalizeSearchText(str: string): string {
     .trim();
 }
 
+// DEC-140 (F-62): plain-language + Roman Urdu synonyms, so
+// "tasveer 20kb karen" / "shrink photo" find the compressor.
+const SEARCH_SYNONYMS: Record<string, string[]> = {
+  shrink: ['compress', 'resize'],
+  smaller: ['compress', 'resize'],
+  tasveer: ['image', 'photo'],
+  photo: ['image', 'photo'],
+  kam: ['compress', 'reduce'],
+  karen: [],
+  karein: [],
+  karna: [],
+  banana: ['maker', 'generator'],
+  banayein: ['maker', 'generator'],
+  jorna: ['merge', 'join'],
+  jodein: ['merge', 'join'],
+  alag: ['split', 'extract'],
+  hisaab: ['calculator'],
+  hisab: ['calculator'],
+  gintee: ['counter'],
+  alfaz: ['word'],
+  muft: ['free'],
+  online: [],
+  tool: [],
+};
+// DEC-140 (F-36): normalized haystacks cached per tool+language so a
+// keystroke does not re-normalize the whole catalogue.
+const haystackCache = new Map<string, { haystack: string; haystackFolded: string; enTitle: string; urTitle: string; hiTitle: string; arTitle: string; bnTitle: string; localTitle: string; kwJoined: string }>();
+
 export function searchTools(query: string, catalog: BenchToolItem[] = BENCH_TOOLS, lang: Lang = 'en'): BenchToolItem[] {
   const q = normalizeSearchText(query);
   if (!q) return catalog;
@@ -7895,17 +7930,22 @@ export function searchTools(query: string, catalog: BenchToolItem[] = BENCH_TOOL
   const scored: Array<{ tool: BenchToolItem; score: number }> = [];
 
   for (const tool of catalog) {
-    const enTitle = normalizeSearchText(tool.title.en);
-    const urTitle = normalizeSearchText(tool.title.ur);
-    const hiTitle = normalizeSearchText(tool.title.hi ?? '');
-    const arTitle = normalizeSearchText(tool.title.ar ?? '');
-    const bnTitle = normalizeSearchText(tool.title.bn ?? '');
+    const cacheKey = `${lang}:${tool.id}`;
+    const cached = haystackCache.get(cacheKey);
+    if (cached) {
+      var { haystack, haystackFolded, enTitle, urTitle, hiTitle, arTitle, bnTitle, localTitle, kwJoined } = cached;
+    } else {
+    var enTitle = normalizeSearchText(tool.title.en);
+    var urTitle = normalizeSearchText(tool.title.ur);
+    var hiTitle = normalizeSearchText(tool.title.hi ?? '');
+    var arTitle = normalizeSearchText(tool.title.ar ?? '');
+    var bnTitle = normalizeSearchText(tool.title.bn ?? '');
     // DEC-125: search also matches the machine-translated title/category
     // shown in the current live language.
-    const localTitle = lang === 'en' ? '' : normalizeSearchText(loc(tool.title, lang));
-    const localCategory = lang === 'en' ? '' : normalizeSearchText(loc(tool.category, lang));
-    const kwJoined = normalizeSearchText(tool.keywords.join(' '));
-    const haystack = normalizeSearchText(
+    var localTitle = lang === 'en' ? '' : normalizeSearchText(loc(tool.title, lang));
+    var localCategory = lang === 'en' ? '' : normalizeSearchText(loc(tool.category, lang));
+    var kwJoined = normalizeSearchText(tool.keywords.join(' '));
+    var haystack = normalizeSearchText(
       [
         tool.slug,
         enTitle,
@@ -7929,12 +7969,19 @@ export function searchTools(query: string, catalog: BenchToolItem[] = BENCH_TOOL
         kwJoined,
       ].join(' '),
     );
-    const haystackFolded = haystack.replace(/[-'’]+/g, ' ');
+    var haystackFolded = haystack.replace(/[-'’]+/g, ' ');
+    if (haystackCache.size > 12000) haystackCache.clear();
+    haystackCache.set(cacheKey, { haystack, haystackFolded, enTitle, urTitle, hiTitle, arTitle, bnTitle, localTitle, kwJoined });
+    }
 
     if (
       !tokens.every((tok) => {
-        const tokFolded = tok.replace(/[-'’]+/g, ' ');
-        return haystack.includes(tok) || haystackFolded.includes(tokFolded);
+        const alts = [tok, ...(SEARCH_SYNONYMS[tok] ?? [])];
+        if (alts.length === 1 && SEARCH_SYNONYMS[tok] !== undefined && SEARCH_SYNONYMS[tok].length === 0) return true;
+        return alts.some((alt) => {
+          const altFolded = alt.replace(/[-'’]+/g, ' ');
+          return haystack.includes(alt) || haystackFolded.includes(altFolded);
+        });
       })
     ) {
       continue;

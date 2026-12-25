@@ -506,7 +506,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
           </span>
           <span aria-hidden="true" style={{ color: 'var(--tv-hairline-strong)' }}>·</span>
           <span className="tv-mono text-xs font-semibold" style={{ color: 'var(--tv-sage-ink)' }}>
-            0 B {tr(lang, "uploaded", "اپلوڈ")}
+            {tr(lang, "Files stay on your device", "فائلیں آپ کے آلے پر رہتی ہیں")}
           </span>
         </div>
         <h1 className="tv-display text-3xl sm:text-4xl leading-tight" style={{ color: 'var(--tv-heading-ink)' }}>

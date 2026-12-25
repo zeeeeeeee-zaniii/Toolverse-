@@ -1,13 +1,24 @@
 {
-  "name": "ToolKoraHub — Free Browser Tools",
+  "name": "ToolKoraHub \u2014 Free Browser Tools",
   "short_name": "ToolKoraHub",
-  "description": "Everyday browser tools — fast, clear, and always free.",
+  "description": "Free browser tools: PDF, image, text and everyday utilities. No login; your files stay on your device.",
   "start_url": "/en/",
   "display": "standalone",
   "background_color": "#faf6ee",
   "theme_color": "#1f5138",
   "icons": [
-    { "src": "/android-chrome-192x192.png?v=125", "sizes": "192x192", "type": "image/png" },
-    { "src": "/android-chrome-512x512.png?v=125", "sizes": "512x512", "type": "image/png" }
-  ]
+    {
+      "src": "/android-chrome-192x192.png?v=125",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png?v=125",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "id": "/en/",
+  "lang": "en",
+  "dir": "ltr"
 }

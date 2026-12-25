@@ -2075,3 +2075,11 @@
 - Zara ka roz ka hukm (2026-12-22): SEO + AIO + AEO/GEO roz, maujooda tools pehle rank, UI approval ke baghair nahi. Aaj ka batch build-time only (scripts/prerender.ts + scripts/generate-seo.ts).
 - Har prerendered page (5,340) par visible FAQ + FAQPage JSON-LD (free/no-login/files upload nahi/30 languages Urdu-first; EN/UR haath se, baaki machine), JSON-LD @graph mein BreadcrumbList bhi. Naya llms.txt catalog se generate hota hai (hubs + 158 priority tools EN+UR). robots.txt mein 16 AI crawlers explicit Allow, /admin har group mein Disallow.
 - Verification: lint/build exit 0, sitemap 15,682 unchanged, prerender missing=none, 5,340/5,340 pages JSON-LD parse + FAQ present, placeholder leak 0. Tracker 5,346 unchanged, locales 30 live, UI untouched. Ranking/AI-mention guarantee nahi.
+
+## Phase 139 — Internal Linking Batch (DEC-139)
+- Zara ka roz ka hukm (2026-12-22): SEO + AIO/AEO/GEO roz, maujooda tools pehle. Aaj ka batch build-time only (scripts/prerender.ts): har tool page ke static links ab wohi 6 core tools nahi — pehle apna hub (Form Photo/Invoice), phir same-category priority tools, phir popular tools (kul 8, "More free tools" heading, Urdu heading haath se). Locale home dono hubs + 10 popular tools; hubs ek dusre ko link karte hain. Sirf prerendered pages link hote hain.
+- Verification: lint/build exit 0, sitemap 5,340 unchanged, prerender missing=none, dist link spot checks (background-remover, compress-50kb, EN/UR home, hubs) pass, JSON-LD/FAQ saari pages par theek. Tracker 5,346 unchanged, locales 30 live, UI untouched. Ranking guarantee nahi.
+
+## Phase 140 — Report Audit Fix Batch 1+2a (DEC-140)
+- Zara ne 2026-12-25 complete detailed report (98 findings) de kar saari problems fix karne ka hukm diya. Batch 1+2a: trust pages EN+UR, EN+UR indexing tier (sitemap 5,340 -> 366, baaki languages noindex lekin chalte rahenge), DEC-139 internal linking, soft-404 scope + 404 page, robots admin leak khatam, security.txt/HSTS, claims qualify, keyword homepage title, stuffing/FAQ-schema khatam, lazy registry (main 2.47MB -> ~713KB) + catalog.json, cards links, search synonyms/cache, fonts per-language, SW fix.
+- Verification: lint/build exit 0, prerender missing=none, dist + local preview checks pass. Visual screenshot check nahi ho saka. Tracker 5,346 unchanged, koi tool/language delete nahi.

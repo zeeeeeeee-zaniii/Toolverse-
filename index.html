@@ -14,7 +14,7 @@
     <title>ToolKoraHub — Free Online Tools: PDF, Image, Text & Developer</title>
     <meta
       name="description"
-      content="Free online tools that run in your browser: PDF merger, image compressor, passport photo maker, invoice generator, word counter and more. No login, no upload, 0 bytes leave your device."
+      content="Free online tools that run in your browser: PDF merger, image compressor, passport photo maker, invoice generator, word counter and more. No login, and your files are not uploaded — tools run in your browser."
     />
     <link rel="canonical" href="https://toolkorahub.app/" />
     <link rel="alternate" hreflang="en" href="https://toolkorahub.app/en/" />
@@ -29,7 +29,7 @@
             "@id": "https://toolkorahub.app/#website",
             "url": "https://toolkorahub.app/",
             "name": "ToolKoraHub",
-            "description": "Free browser tools — PDF, image, text and developer utilities that run on your device with 0 bytes uploaded.",
+            "description": "Free browser tools — PDF, image, text and developer utilities that run in your browser; your files are not uploaded.",
             "inLanguage": ["en", "ur"]
           },
           {
@@ -47,7 +47,7 @@
     <meta property="og:title" content="ToolKoraHub — Free Browser Tools" />
     <meta
       property="og:description"
-      content="Everyday browser tools — fast, clear, and always free. Running strictly on this device with 0 bytes uploaded."
+      content="Everyday browser tools — fast, clear, and always free. Your files stay on your device; see the privacy policy for analytics and fonts."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://toolkorahub.app/" />
@@ -66,7 +66,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Nastaliq+Urdu:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <script>
@@ -153,6 +153,26 @@
                 ? savedLang
                 : 'en';
           root.lang = lang;
+          // DEC-140 (F-37): script fonts only for languages that need
+          // them; English pages no longer request Nastaliq/Devanagari.
+          try {
+            var fontFamilies = {
+              ur: 'Noto+Nastaliq+Urdu:wght@400;600&family=Noto+Naskh+Arabic:wght@400;600',
+              ar: 'Noto+Naskh+Arabic:wght@400;600',
+              fa: 'Noto+Naskh+Arabic:wght@400;600',
+              ps: 'Noto+Naskh+Arabic:wght@400;600',
+              sd: 'Noto+Naskh+Arabic:wght@400;600',
+              pa: 'Noto+Naskh+Arabic:wght@400;600',
+              hi: 'Noto+Sans+Devanagari:wght@400;600',
+              bn: 'Noto+Sans+Bengali:wght@400;600',
+            };
+            if (fontFamilies[lang]) {
+              var fontLink = document.createElement('link');
+              fontLink.rel = 'stylesheet';
+              fontLink.href = 'https://fonts.googleapis.com/css2?family=' + fontFamilies[lang] + '&display=swap';
+              document.head.appendChild(fontLink);
+            }
+          } catch (eFont) {}
           root.dir =
             lang === 'ur' || lang === 'ar' || lang === 'fa' ||
             lang === 'pa' || lang === 'ps' || lang === 'sd'
@@ -200,17 +220,17 @@
         "
       >
         <p style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #26364c; margin: 0 0 8px; font-weight: 700;">
-          TOOLKORAHUB · FREE BROWSER TOOLS · 0 B UPLOADED
+          TOOLKORAHUB · FREE BROWSER TOOLS · FILES STAY ON YOUR DEVICE
         </p>
-        <h1 style="font-size: 34px; margin: 0 0 12px; font-weight: 700; font-family: 'Outfit', system-ui, sans-serif;">
-          Everyday tools, clear, fast — and always free.
-        </h1>
+        <p style="font-size: 34px; margin: 0 0 12px; font-weight: 700; font-family: 'Outfit', system-ui, sans-serif;">
+          Everyday tools, clear, fast — and free.
+        </p>
         <p style="line-height: 1.65; color: #26364c; margin: 0 0 16px;">
-          Browser utilities built by Zainab Fatima running strictly on this device with 0 bytes uploaded and zero login.
+          Browser utilities built by Zainab Fatima running in your browser so your files are not uploaded, with no login.
           Direct tool links include English (<code>/en/word-counter/</code>) and Urdu RTL (<code>/ur/word-counter/</code>), plus Case Converter, Image Compressor, PDF Merger, JSON Formatter, and Calculator.
         </p>
         <p style="font-size: 14px; color: #4d6680; margin: 0;">
-          Enable scripting in your browser to run all interactive utilities offline.
+          Enable scripting in your browser to run the interactive tools.
         </p>
       </div>
     </noscript>

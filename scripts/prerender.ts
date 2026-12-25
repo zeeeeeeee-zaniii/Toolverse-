@@ -49,6 +49,7 @@ import {
   INVOICE_HUB_TITLE,
   INVOICE_HUB_VIEW,
 } from '../src/data/invoiceHub.ts';
+import { TRUST_PAGES } from '../src/data/trustPages.ts';
 
 // Priority core workspaces (route = /<lang>/<slug>/).
 const PRIORITY_CORE_SLUGS = [
@@ -254,6 +255,9 @@ interface PrerenderPage {
   /** DEC-134 hub page: hand-written keywords + full tool link list. */
   keywordsOverride?: string;
   isHub?: boolean;
+  /** DEC-140 trust page body (Privacy/About/Terms/Contact/DMCA). */
+  bodySections?: Array<{ heading: string; body: string[] }>;
+  bodySectionsUr?: Array<{ heading: string; body: string[] }>;
   hubSections?: Array<{
     heading: LocalizedText;
     description: LocalizedText;
@@ -285,41 +289,52 @@ function toolKeywords(page: PrerenderPage): string {
     `${title} online free`,
     slugWords,
     `${slugWords} online`,
-    'free online tool',
-    'no login',
-    'online muft tool',
   ];
   return [...new Set(parts)].join(', ');
 }
 
-function popularSearchesLine(page: PrerenderPage, lang: Lang): string {
-  const kw = toolKeywords(page);
-  if (!kw) return '';
-  return `${tr(lang, 'Popular searches', 'مقبول تلاشیں')}: ${kw}.`;
-}
-
 function pageTitle(page: PrerenderPage, lang: Lang): string {
-  if (page.isHome) return `${UI_COPY[lang].brand} — ${UI_COPY[lang].heroHeadline}`;
+  if (page.isHome) {
+    // DEC-140 (F-08): keyword title, brand last; slogan stays in the hero.
+    if (lang === 'en') return 'Free PDF, Image & Text Tools Online — No Login | ToolKoraHub';
+    if (lang === 'ur') return 'مفت PDF، تصویر اور متن ٹولز آن لائن — بغیر لاگ ان | ToolKoraHub';
+    return `${UI_COPY[lang].brand} — ${UI_COPY[lang].heroHeadline}`;
+  }
   const seo = page.seoTitle ? loc(page.seoTitle, lang) : '';
   return cleanTitle(seo || `${loc(page.title, lang)} — ${UI_COPY[lang].brand}`);
 }
 
 function pageDescription(page: PrerenderPage, lang: Lang): string {
-  if (page.isHome) return UI_COPY[lang].heroSubhead;
+  if (page.isHome) {
+    if (lang === 'en') return 'Free online PDF merger, image compressor, passport photo maker, invoice generator and word counter. No login; tools run in your browser and your files are not uploaded. Urdu-first, 30 languages.';
+    if (lang === 'ur') return 'مفت آن لائن PDF مرجر، تصویر کمپریسر، پاسپورٹ فوٹو میکر، انوائس جنریٹر اور ورڈ کاؤنٹر۔ بغیر لاگ ان؛ ٹولز براؤزر میں چلتے ہیں اور فائلیں اپلوڈ نہیں ہوتیں۔ اردو سب سے پہلے، 30 زبانیں۔';
+    return UI_COPY[lang].heroSubhead;
+  }
   if (lang === 'ur' && page.urDescriptionOverride) return page.urDescriptionOverride;
   const seo = page.seoDescription ? loc(page.seoDescription, lang) : '';
   const base = seo || loc(page.summary, lang);
   if (lang === 'en' && !/no login/i.test(base)) {
-    return `${base.replace(/\.?\s*$/, '.')} Free online, no login, runs in your browser — 0 bytes uploaded.`;
+    return `${base.replace(/\.?\s*$/, '.')} Free online, no login, runs in your browser — your files are not uploaded.`;
   }
   return base;
 }
 
-function howToLine(lang: Lang): string {
+function howToLine(page: PrerenderPage, lang: Lang): string {
+  // DEC-140 (F-41): the old generic "add your file or text" line was
+  // wrong for calculators/counters. Wording now follows the category.
+  const cat = (page.category?.en ?? '').toLowerCase();
+  const fileTool = /pdf|image|photo|file|video|audio/.test(cat);
+  if (fileTool) {
+    return tr(
+      lang,
+      'How to use: choose your file, pick the options, and download the result. The file is processed in your browser and is not uploaded. Free, no login. Keep your original file; editing can change signatures, bookmarks or metadata.',
+      'طریقہ: فائل منتخب کریں، اختیارات چنیں اور نتیجہ ڈاؤن لوڈ کریں۔ فائل آپ کے براؤزر میں پراسیس ہوتی ہے اور اپلوڈ نہیں ہوتی۔ مفت، بغیر لاگ ان۔ اصل فائل اپنے پاس رکھیں؛ تبدیلی سے دستخط، بک مارک یا میٹا ڈیٹا بدل سکتا ہے۔',
+    );
+  }
   return tr(
     lang,
-    'How to use: open the tool, add your file or text, and download the result. Everything runs in your browser — free, no login, 0 bytes uploaded.',
-    'طریقہ: ٹول کھولیں، اپنی فائل یا متن شامل کریں اور نتیجہ ڈاؤن لوڈ کریں۔ سب کچھ آپ کے براؤزر میں چلتا ہے — مفت، بغیر لاگ ان، 0 بائٹس اپلوڈ۔',
+    'How to use: enter your text or values, check the result, then copy or download it. Everything runs in your browser and your input is not uploaded. Free, no login. Calculator results are estimates — confirm important figures with the official source.',
+    'طریقہ: اپنا متن یا اقدار درج کریں، نتیجہ دیکھیں، پھر کاپی یا ڈاؤن لوڈ کریں۔ سب کچھ آپ کے براؤزر میں چلتا ہے اور آپ کا متن اپلوڈ نہیں ہوتا۔ مفت، بغیر لاگ ان۔ کیلکولیٹر نتائج اندازے ہیں — اہم اعداد سرکاری ذریعے سے تصدیق کریں۔',
   );
 }
 
@@ -360,9 +375,9 @@ function faqFor(page: PrerenderPage, lang: Lang): Array<{ q: string; a: string }
         ],
         [
           'Are my files uploaded to a server?',
-          'No. Tools run in your browser, so your files stay on your device — 0 bytes are uploaded.',
+          'No. Tools run in your browser, so your files stay on your device and are not uploaded.',
           'کیا میری فائلیں سرور پر اپلوڈ ہوتی ہیں؟',
-          'نہیں۔ ٹولز آپ کے براؤزر میں چلتے ہیں، اس لیے آپ کی فائلیں آپ کے آلے پر ہی رہتی ہیں — 0 بائٹس اپلوڈ ہوتے ہیں۔',
+          'نہیں۔ ٹولز آپ کے براؤزر میں چلتے ہیں، اس لیے آپ کی فائلیں آپ کے آلے پر ہی رہتی ہیں اور اپلوڈ نہیں ہوتیں۔',
         ],
         [
           'Which languages does ToolKoraHub support?',
@@ -380,9 +395,9 @@ function faqFor(page: PrerenderPage, lang: Lang): Array<{ q: string; a: string }
         ],
         [
           'Are my files uploaded when I use {0}?',
-          'No. {0} runs in your browser, so your files stay on your device — 0 bytes are uploaded.',
+          'No. {0} runs in your browser, so your files stay on your device and are not uploaded.',
           'کیا {0} استعمال کرتے وقت میری فائلیں اپلوڈ ہوتی ہیں؟',
-          'نہیں۔ {0} آپ کے براؤزر میں چلتا ہے، اس لیے آپ کی فائلیں آپ کے آلے پر ہی رہتی ہیں — 0 بائٹس اپلوڈ ہوتے ہیں۔',
+          'نہیں۔ {0} آپ کے براؤزر میں چلتا ہے، اس لیے آپ کی فائلیں آپ کے آلے پر ہی رہتی ہیں اور اپلوڈ نہیں ہوتیں۔',
         ],
         [
           'Do I need to install anything or create an account for {0}?',
@@ -413,7 +428,8 @@ function renderPage(
     page.routePath ? `${origin}/${l}/${page.routePath}/` : `${origin}/${l}/`;
   const canonical = urlFor(lang);
 
-  const hreflang = SUPPORTED_LANGS.map(
+  // DEC-140 tier: hreflang only for indexed EN+UR (+x-default below).
+  const hreflang = (['en', 'ur'] as Lang[]).map(
     (l) => `    <link rel="alternate" hreflang="${l}" href="${escAttr(urlFor(l))}" />`,
   ).join('\n');
 
@@ -441,13 +457,12 @@ function renderPage(
         author: { '@type': 'Person', name: 'Zainab Fatima' },
       },
       {
-        '@type': 'FAQPage',
-        inLanguage: lang,
-        mainEntity: faqs.map((f) => ({
-          '@type': 'Question',
-          name: f.q,
-          acceptedAnswer: { '@type': 'Answer', text: f.a },
-        })),
+        '@type': 'Organization',
+        name: 'ToolKoraHub',
+        url: `${origin}/`,
+        logo: `${origin}/logo.webp`,
+        founder: { '@type': 'Person', name: 'Zainab Fatima' },
+        sameAs: ['https://www.instagram.com/buildwithzainab_/'],
       },
       ...(page.isHome
         ? []
@@ -468,14 +483,68 @@ function renderPage(
     ],
   });
 
-  const relatedLinks = related
-    .filter((r) => r.routePath !== page.routePath)
-    .slice(0, 6)
+  // DEC-139: internal links that actually help crawlers and visitors.
+  // Before this, every page linked the same first six core tools, so a
+  // photo tool pointed at a word counter and hubs got no backlinks.
+  // Now: the hub this tool belongs to first, then same-category tools,
+  // then popular priority tools to fill. Home links both hubs plus the
+  // popular set. Only prerendered (real, indexable) pages are linked.
+  const POPULAR_SLUGS = [
+    'compress-image-to-50kb',
+    'passport-photo-maker',
+    'image-compressor',
+    'pdf-merger',
+    'word-counter',
+    'background-remover',
+    'qr-code-generator',
+    'bijli-bill-calculator-pakistan',
+    'roman-urdu-to-urdu-converter',
+    'whatsapp-link-generator',
+  ];
+  const hubs = related.filter((r) => r.isHub && r.routePath !== page.routePath);
+  const ownHub = page.slug
+    ? hubs.find((h) =>
+        h.hubSections?.some((s) => s.tools.some((t) => t.slug === page.slug)),
+      )
+    : undefined;
+  const sameCategory = page.category
+    ? related.filter(
+        (r) =>
+          !r.isHub &&
+          r.routePath !== page.routePath &&
+          r.category?.en === page.category?.en,
+      )
+    : [];
+  const popular = POPULAR_SLUGS.map((slug) => related.find((r) => r.slug === slug)).filter(
+    (r): r is PrerenderPage => Boolean(r) && r!.routePath !== page.routePath,
+  );
+  const linkPool = page.isHome
+    ? [...hubs, ...popular]
+    : page.isHub
+      ? hubs
+      : [...(ownHub ? [ownHub] : []), ...sameCategory, ...popular];
+  const seenRoutes = new Set<string>();
+  const relatedPages = linkPool
+    .filter((r) => {
+      if (seenRoutes.has(r.routePath)) return false;
+      seenRoutes.add(r.routePath);
+      return true;
+    })
+    .slice(0, page.isHome ? 12 : 8);
+  const relatedLinks = relatedPages
     .map(
       (r) =>
         `<li><a href="/${lang}/${r.routePath}/">${escText(cleanTitle(loc(r.title, lang)))}</a></li>`,
     )
     .join('');
+  const relatedBlock = relatedLinks
+    ? `<h2 style="font-size:22px;margin:24px 0 8px">${escText(
+        page.isHome
+          ? tr(lang, 'Popular free tools', 'مقبول مفت ٹولز')
+          : tr(lang, 'More free tools', 'مزید مفت ٹولز'),
+      )}</h2>` +
+      `<ul style="line-height:1.9;margin:0;padding-inline-start:20px">${relatedLinks}</ul>`
+    : '';
 
   // DEC-134: hub static body lists every gathered tool, grouped by
   // section, so crawlers and no-JS visitors reach each real tool page.
@@ -501,28 +570,30 @@ function renderPage(
     `<main style="max-width:820px;margin:48px auto;padding:32px;font-family:system-ui,sans-serif;color:#14301f;background:#f7f3e8;border:1px solid #cfe0d2;border-radius:16px">` +
     `<p style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin:0 0 8px">` +
     `<a href="/${lang}/" style="color:#1f5138;text-decoration:none">ToolKoraHub</a>` +
-    (page.category ? ` · ${escText(loc(page.category, lang))}` : '') +
+    (page.category ? ` · <a href="/${lang}/#all-tools-grid" style="color:#1f5138">${escText(loc(page.category, lang))}</a>` : '') +
     `</p>` +
     `<h1 style="font-size:32px;margin:0 0 12px">${escText(heading)}</h1>` +
     `<p style="line-height:1.65;margin:0 0 12px">${escText(description)}</p>` +
-    (page.isHome ? '' : `<p style="line-height:1.65;margin:0 0 12px">${escText(howToLine(lang))}</p>`) +
-    (popularSearchesLine(page, lang)
-      ? `<p style="font-size:14px;line-height:1.65;margin:0 0 12px">${escText(popularSearchesLine(page, lang))}</p>`
+    (page.isHome || page.bodySections ? '' : `<p style="line-height:1.65;margin:0 0 12px">${escText(howToLine(page, lang))}</p>`) +
+    (page.bodySections
+      ? page.bodySections.map((sec) => `<h2 style="font-size:22px;margin:24px 0 8px">${escText(sec.heading)}</h2>` + sec.body.map((para) => `<p style="line-height:1.65;margin:0 0 8px">${escText(para)}</p>`).join('')).join('')
       : '') +
     `<p style="font-size:14px;margin:0 0 12px">${escText(ownerLine(lang))}</p>` +
-    // DEC-137: visible Q&A mirroring the FAQPage JSON-LD exactly.
-    `<h2 style="font-size:22px;margin:24px 0 8px">${escText(
-      tr(lang, 'Frequently asked questions', 'اکثر پوچھے جانے والے سوالات'),
-    )}</h2>` +
-    faqs
-      .map(
-        (f) =>
-          `<h3 style="font-size:17px;margin:16px 0 4px">${escText(f.q)}</h3>` +
-          `<p style="line-height:1.65;margin:0 0 8px">${escText(f.a)}</p>`,
-      )
-      .join('') +
-    (hubBody ||
-      (relatedLinks ? `<ul style="line-height:1.9;margin:0;padding-inline-start:20px">${relatedLinks}</ul>` : '')) +
+    // Visible Q&A (DEC-140: no templated FAQPage schema, report F-11).
+    (page.bodySections
+      ? ''
+      : `<h2 style="font-size:22px;margin:24px 0 8px">${escText(
+          tr(lang, 'Frequently asked questions', 'اکثر پوچھے جانے والے سوالات'),
+        )}</h2>` +
+        faqs
+          .map(
+            (f) =>
+              `<h3 style="font-size:17px;margin:16px 0 4px">${escText(f.q)}</h3>` +
+              `<p style="line-height:1.65;margin:0 0 8px">${escText(f.a)}</p>`,
+          )
+          .join('')) +
+    hubBody +
+    relatedBlock +
     `</main>`;
 
   let html = template;
@@ -554,10 +625,8 @@ function renderPage(
   );
   html = html.replace(
     '</head>',
-    `    <meta name="robots" content="index, follow" />\n` +
-      (toolKeywords(page)
-        ? `    <meta name="keywords" content="${escAttr(toolKeywords(page))}" />\n`
-        : '') +
+    `    <meta name="robots" content="${lang === 'en' || lang === 'ur' ? 'index, follow' : 'noindex, follow'}" />\n` +
+      `    <meta property="og:locale" content="${lang === 'ur' ? 'ur_PK' : lang === 'en' ? 'en_US' : lang}" />\n` +
       `    <link rel="canonical" href="${escAttr(canonical)}" />\n` +
       `${hreflang}\n` +
       `    <link rel="alternate" hreflang="x-default" href="${escAttr(urlFor('en'))}" />\n` +
@@ -687,11 +756,29 @@ export function prerenderPriorityPages(
     });
   }
 
+  // DEC-140: trust pages prerendered for every locale (EN/UR content;
+  // other locales get English body + noindex tier). Sections are
+  // resolved per language at render time via bodySectionsEn/Ur below.
+  for (const trust of TRUST_PAGES) {
+    pages.push({
+      routePath: trust.slug,
+      slug: trust.slug,
+      title: { en: trust.titleEn, ur: trust.titleUr },
+      summary: { en: trust.descriptionEn, ur: trust.descriptionUr },
+      category: { en: 'ToolKoraHub', ur: 'ToolKoraHub' },
+      bodySections: trust.sectionsEn,
+      bodySectionsUr: trust.sectionsUr,
+    });
+  }
+
   const toolPages = pages.filter((p) => !p.isHome);
   let written = 0;
   for (const page of pages) {
     for (const lang of SUPPORTED_LANGS) {
-      const html = renderPage(template, origin, page, lang, toolPages);
+      const pageForLang = page.bodySectionsUr
+        ? { ...page, bodySections: lang === 'ur' ? page.bodySectionsUr : page.bodySections }
+        : page;
+      const html = renderPage(template, origin, pageForLang, lang, toolPages);
       const outDir = page.routePath
         ? path.join(dist, lang, ...page.routePath.split('/'))
         : path.join(dist, lang);

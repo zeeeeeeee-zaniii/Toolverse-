@@ -646,7 +646,7 @@ export const Header: React.FC<HeaderProps> = ({
                     {tr(lang, "Popular Tools by Category", { ur: "مقبول اوزار زمرے کے لحاظ سے", hi: "श्रेणी के अनुसार लोकप्रिय टूल", ar: "الأدوات الشائعة حسب القسم", bn: "বিভাগ অনুযায়ী জনপ্রিয় টুল" })}
                   </span>
                   <span className="tv-mono text-xs" style={{ color: 'var(--tv-sage-ink)' }}>
-                    {tr(lang, "0 B Uploaded · Always Free", { ur: "0 B اپلوڈ · مکمل مفت", hi: "0 बाइट अपलोड · हमेशा मुफ़्त", ar: "0 بايت مرفوع · مجاني للأبد", bn: "0 B আপলোড · চিরকাল ফ্রি" })}
+                    {tr(lang, "Files stay on your device · Free", { ur: "فائلیں آپ کے آلے پر · مفت" })}
                   </span>
                 </div>
 

@@ -2,6 +2,8 @@ import React, { Suspense, lazy, useCallback, useEffect, useMemo, useState } from
 import { BackToTopRing } from './components/BackToTopRing';
 import { BackgroundToolIcons } from './components/BackgroundToolIcons';
 import { Footer } from './components/Footer';
+import { TrustPage } from './components/TrustPage';
+import { TRUST_PAGE_SLUGS, getTrustPage, type TrustPageSlug } from './data/trustPages';
 import { Header } from './components/Header';
 import { HomepageBench } from './components/HomepageBench';
 import { MobileToolSteps, ToolBreadcrumbBar, ToolRelatedStrip } from './components/ToolFlowChrome';
@@ -32,11 +34,10 @@ import {
   INVOICE_HUB_VIEW,
 } from './data/invoiceHub';
 import { benchMotionLoop } from './lib/motionLoop';
-import {
-  getAllEngineTools,
-  getEngineBenchItems,
-  getEngineToolByRoute,
-} from './tools/registry';
+import type { EngineToolDefinition } from './engine/types';
+// DEC-140 (F-31): the engine registry (every tool's compute code) is
+// lazy-loaded only on engine-tool routes; homepage/search use the
+// metadata-only /catalog.json generated at build time.
 
 
 // DEC-113 launch speed: tool workspaces load on demand, homepage stays light.
@@ -124,6 +125,7 @@ const ALL_VIEWS: PageView[] = [
   'calculator',
   'date-calculator',
   'unit-converter',
+  ...TRUST_PAGE_SLUGS,
 ];
 
 export function buildLocalePath(lang: Lang, view: PageView): string {
@@ -145,19 +147,23 @@ function parseLocaleRouteFromLocation(): { lang: Lang; view: PageView; needsNorm
     // Match locale-prefixed engine routes: /<locale>/<category>/<tool-slug>/
     const engineMatch = /^\/(en|ur|hi|ar|bn|es|fr|pt|id|ru|de|ja|vi|tr|ko|zh|th|fa|tl|sw|pa|ps|sd|ms|it|nl|pl|uk|ta|te)\/([a-z0-9-]+)\/([a-z0-9-]+)$/.exec(clean);
     if (engineMatch) {
-      const matchedTool = getEngineToolByRoute(engineMatch[2], engineMatch[3]);
-      if (matchedTool) {
-        return {
-          lang: engineMatch[1] as Lang,
-          view: `${matchedTool.categorySlug}/${matchedTool.slug}` as PageView,
-          needsNormalize: !pathname.endsWith('/'),
-        };
-      }
+      return {
+        lang: engineMatch[1] as Lang,
+        view: `${engineMatch[2]}/${engineMatch[3]}` as PageView,
+        needsNormalize: !pathname.endsWith('/'),
+      };
     }
 
     for (const viewName of ALL_VIEWS) {
       const viewLang = SUPPORTED_LANGS.find((l) => clean === `/${l}/${viewName}`);
       if (viewLang) return { lang: viewLang, view: viewName, needsNormalize: !pathname.endsWith('/') };
+    }
+
+    // DEC-140 (F-20): a locale-prefixed URL that matches no tool/view is
+    // a real not-found, not a silent homepage (soft 404).
+    const localePrefix = SUPPORTED_LANGS.find((l) => clean.startsWith(`/${l}/`));
+    if (localePrefix) {
+      return { lang: localePrefix, view: 'not-found', needsNormalize: false };
     }
 
     const saved = window.localStorage.getItem(STORAGE_KEYS.lang);
@@ -170,11 +176,8 @@ function parseLocaleRouteFromLocation(): { lang: Lang; view: PageView; needsNorm
 
     let resolvedView: PageView = 'home';
     const bareEngineMatch = /^\/([a-z0-9-]+)\/([a-z0-9-]+)$/.exec(clean);
-    if (bareEngineMatch) {
-      const matchedBareTool = getEngineToolByRoute(bareEngineMatch[1], bareEngineMatch[2]);
-      if (matchedBareTool) {
-        resolvedView = `${matchedBareTool.categorySlug}/${matchedBareTool.slug}` as PageView;
-      }
+    if (bareEngineMatch && clean.split('/').length === 3) {
+      resolvedView = `${bareEngineMatch[1]}/${bareEngineMatch[2]}` as PageView;
     }
     if (resolvedView === 'home' && qTool && ALL_VIEWS.includes(qTool as PageView)) {
       resolvedView = qTool as PageView;
@@ -277,8 +280,54 @@ export default function App() {
   const [searchModalQuery, setSearchModalQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<'all' | ToolFilterGroup>('all');
 
-  const engineTools = useMemo(() => getAllEngineTools(), []);
-  const engineBenchItems = useMemo(() => getEngineBenchItems(), []);
+  const [engineTools, setEngineTools] = useState<EngineToolDefinition[]>([]);
+  const [engineBenchItems, setEngineBenchItems] = useState<BenchToolItem[]>([]);
+  const [catalogLoaded, setCatalogLoaded] = useState(false);
+  const [registryLoaded, setRegistryLoaded] = useState(false);
+
+  // Metadata catalog for homepage/search/hubs (no compute code).
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/catalog.json')
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error('catalog'))))
+      .then((data: Array<Partial<BenchToolItem> & { slug: string }>) => {
+        if (cancelled || !Array.isArray(data)) return;
+        setEngineBenchItems(data.map((item) => ({
+          id: item.slug,
+          isEngineTool: true,
+          status: 'live' as const,
+          clusterId: 'utilities' as const,
+          processingLabel: { en: 'Runs in your browser', ur: 'آپ کے براؤزر میں چلتا ہے' },
+          languagesLabel: { en: '30 languages', ur: '30 زبانیں' },
+          keywords: [],
+          ...item,
+        } as BenchToolItem)));
+        setCatalogLoaded(true);
+      })
+      .catch(() => {
+        // Dev / missing catalog: fall back to the full registry.
+        import('./tools/registry').then((reg) => {
+          if (cancelled) return;
+          setEngineTools(reg.getAllEngineTools());
+          setEngineBenchItems(reg.getEngineBenchItems());
+          setCatalogLoaded(true);
+          setRegistryLoaded(true);
+        }).catch(() => undefined);
+      });
+    return () => { cancelled = true; };
+  }, []);
+
+  // Full tool definitions only when an engine tool route is open.
+  useEffect(() => {
+    if (!view.includes('/') || registryLoaded) return;
+    let cancelled = false;
+    import('./tools/registry').then((reg) => {
+      if (cancelled) return;
+      setEngineTools(reg.getAllEngineTools());
+      setRegistryLoaded(true);
+    }).catch(() => undefined);
+    return () => { cancelled = true; };
+  }, [view, registryLoaded]);
   const catalogTools = useMemo(
     () => buildBenchToolsFromManifest(manifest, engineBenchItems),
     [manifest, engineBenchItems],
@@ -286,8 +335,10 @@ export default function App() {
   const activeEngineTool = useMemo(() => {
     if (!view.includes('/')) return undefined;
     const [catSlug, toolSlug] = view.split('/');
-    return getEngineToolByRoute(catSlug, toolSlug);
-  }, [view]);
+    return engineTools.find((t) => t.categorySlug === catSlug && t.slug === toolSlug);
+  }, [view, engineTools]);
+  const engineRouteMissing =
+    view.includes('/') && registryLoaded && catalogLoaded && !activeEngineTool;
   const activeEngineBenchItem = useMemo(() => {
     if (!activeEngineTool) return undefined;
     return catalogTools.find((item) => item.slug === activeEngineTool.slug);
@@ -452,9 +503,13 @@ export default function App() {
         return m;
       },
       (el) => {
+        // DEC-140 language tier (F-04/F-51/F-60): only EN+UR are indexed
+        // until other locales reach human quality; they keep working.
         el.setAttribute(
           'content',
-          'index, follow',
+          view === 'not-found' || engineRouteMissing || (lang !== 'en' && lang !== 'ur')
+            ? 'noindex, follow'
+            : 'index, follow',
         );
       }
     );
@@ -463,14 +518,23 @@ export default function App() {
       activeEngineBenchItem ?? catalogTools.find((item) => item.id === view);
     const isFormPhotoHub = view === FORM_PHOTO_HUB_VIEW;
     const isInvoiceHub = view === INVOICE_HUB_VIEW;
-    const pageTitle = isFormPhotoHub
+    const trustPage = getTrustPage(view);
+    const pageTitle = view === 'not-found'
+      ? `${lang === 'ur' ? 'صفحہ نہیں ملا' : 'Page not found'} — ${t.brand}`
+      : trustPage
+        ? `${lang === 'ur' ? trustPage.titleUr : trustPage.titleEn} — ${t.brand}`
+        : isFormPhotoHub
       ? loc(FORM_PHOTO_HUB_SEO_TITLE, lang)
       : isInvoiceHub
         ? loc(INVOICE_HUB_SEO_TITLE, lang)
       : activeTool
         ? loc(activeTool.seoTitle, lang) || `${loc(activeTool.title, lang)} — ${t.brand}`
         : `${t.brand} — ${t.heroHeadline}`;
-    const pageDesc = isFormPhotoHub
+    const pageDesc = view === 'not-found'
+      ? (lang === 'ur' ? 'یہ صفحہ موجود نہیں۔ ٹولز کی فہرست سے اپنا ٹول چنیں۔' : 'This page does not exist. Pick your tool from the list.')
+      : trustPage
+        ? (lang === 'ur' ? trustPage.descriptionUr : trustPage.descriptionEn)
+        : isFormPhotoHub
       ? loc(FORM_PHOTO_HUB_SEO_DESCRIPTION, lang)
       : isInvoiceHub
         ? loc(INVOICE_HUB_SEO_DESCRIPTION, lang)
@@ -520,8 +584,13 @@ export default function App() {
       },
       (el) => el.setAttribute('href', canonicalUrl),
     );
-    // DEC-125: reciprocal hreflang for all 30 live languages.
-    for (const altLang of SUPPORTED_LANGS) {
+    // DEC-140: hreflang only for the indexed tier (EN+UR); drop any
+    // stale alternates left by older prerendered HTML.
+    for (const stale of window.document.head.querySelectorAll('link[rel="alternate"][hreflang]')) {
+      const code = stale.getAttribute('hreflang');
+      if (code !== 'en' && code !== 'ur' && code !== 'x-default') stale.remove();
+    }
+    for (const altLang of ['en', 'ur'] as Lang[]) {
       upsertHeadMeta(
         `link[rel="alternate"][hreflang="${altLang}"]`,
         () => {
@@ -551,7 +620,7 @@ export default function App() {
     }
     const raf = window.requestAnimationFrame(() => benchMotionLoop.refreshScrollMetrics());
     return () => window.cancelAnimationFrame(raf);
-  }, [lang, view, catalogTools, activeEngineBenchItem]);
+  }, [lang, view, catalogTools, activeEngineBenchItem, engineRouteMissing]);
 
   // Listen to browser Back/Forward
   useEffect(() => {
@@ -632,7 +701,7 @@ export default function App() {
     (targetView: PageView, sectionId?: string) => {
       setView(targetView);
       syncLocaleUrl(lang, targetView);
-      if (targetView !== 'home' && targetView !== FORM_PHOTO_HUB_VIEW && targetView !== INVOICE_HUB_VIEW) {
+      if (targetView !== 'home' && targetView !== 'not-found' && !getTrustPage(targetView) && targetView !== FORM_PHOTO_HUB_VIEW && targetView !== INVOICE_HUB_VIEW) {
         setRecentIds((prev) => {
           const next = [targetView, ...prev.filter((id) => id !== targetView)].slice(0, 6);
           try {
@@ -952,6 +1021,45 @@ export default function App() {
               }
             />
           )
+        ) : engineRouteMissing ? (
+          <section className="max-w-3xl mx-auto px-4 sm:px-6 py-14 text-center">
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight" style={{ fontFamily: 'var(--tv-font-display)', color: 'var(--tv-ink)' }}>
+              {lang === 'ur' ? 'ٹول نہیں ملا' : 'Tool not found'}
+            </h1>
+            <p className="mt-4 text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
+              {lang === 'ur' ? 'یہ ٹول موجود نہیں۔ ہوم پیج سے تلاش کریں۔' : 'This tool does not exist. Search from the homepage.'}
+            </p>
+            <a href={`/${lang}/`} onClick={(e) => { e.preventDefault(); handleNavigate('home'); }} className="mt-6 inline-flex min-h-[44px] items-center px-5 rounded-xl font-semibold hover:underline" style={{ backgroundColor: 'var(--tv-primary)', color: 'var(--tv-primary-contrast)' }}>
+              {lang === 'ur' ? 'ہوم پیج پر جائیں' : 'Go to homepage'}
+            </a>
+          </section>
+        ) : view.includes('/') && !activeEngineTool ? (
+          <section className="max-w-3xl mx-auto px-4 sm:px-6 py-14 text-center" aria-live="polite">
+            <p className="text-base" style={{ color: 'var(--tv-ink-muted)' }}>
+              {lang === 'ur' ? 'ٹول لوڈ ہو رہا ہے…' : 'Loading tool…'}
+            </p>
+          </section>
+        ) : getTrustPage(view) ? (
+          <TrustPage lang={lang} slug={view as TrustPageSlug} onNavigate={handleNavigate} />
+        ) : view === 'not-found' ? (
+          <section className="max-w-3xl mx-auto px-4 sm:px-6 py-14 text-center">
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight" style={{ fontFamily: 'var(--tv-font-display)', color: 'var(--tv-ink)' }}>
+              {lang === 'ur' ? 'صفحہ نہیں ملا' : 'Page not found'}
+            </h1>
+            <p className="mt-4 text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
+              {lang === 'ur'
+                ? 'یہ لنک غلط ہے یا صفحہ ہٹا دیا گیا ہے۔ ہوم پیج سے اپنا ٹول تلاش کریں۔'
+                : 'This link is wrong or the page was removed. Find your tool from the homepage.'}
+            </p>
+            <a
+              href={`/${lang}/`}
+              onClick={(e) => { e.preventDefault(); handleNavigate('home'); }}
+              className="mt-6 inline-flex min-h-[44px] items-center px-5 rounded-xl font-semibold hover:underline"
+              style={{ backgroundColor: 'var(--tv-primary)', color: 'var(--tv-primary-contrast)' }}
+            >
+              {lang === 'ur' ? 'ہوم پیج پر جائیں' : 'Go to homepage'}
+            </a>
+          </section>
         ) : (
           <HomepageBench
             lang={lang}

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'toolkorahub-v23';
+const CACHE_NAME = 'toolkorahub-v24';
 const APP_SHELL_URLS = [
   '/',
   '/en/',
@@ -49,7 +49,11 @@ function hasExpectedType(url, res) {
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL_URLS)).catch(() => undefined),
+    // DEC-140 (F-66): precache resiliently — one missing URL must not
+    // discard the whole shell (cache.addAll is atomic).
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.allSettled(APP_SHELL_URLS.map((u) => cache.add(u))),
+    ),
   );
   self.skipWaiting();
 });
@@ -91,10 +95,12 @@ self.addEventListener('fetch', (event) => {
         .catch(async () => {
           const cachedExact = await caches.match(req);
           if (cachedExact) return cachedExact;
+          // DEC-140: offline fallback is the language homepage, never a
+          // different tool pretending to be the requested page.
           if (url.pathname.startsWith('/ur')) {
-            return (await caches.match('/ur/word-counter/')) || (await caches.match('/ur/')) || (await caches.match('/'));
+            return (await caches.match('/ur/')) || (await caches.match('/'));
           }
-          return (await caches.match('/en/word-counter/')) || (await caches.match('/en/')) || (await caches.match('/'));
+          return (await caches.match('/en/')) || (await caches.match('/'));
         }),
     );
     return;
@@ -104,8 +110,26 @@ self.addEventListener('fetch', (event) => {
   // Hashed /assets/ files bypass the HTTP cache so a poisoned immutable entry
   // from a deploy race can never be served again.
   const isHashedAsset = url.pathname.startsWith('/assets/');
+  if (isHashedAsset) {
+    // DEC-140: hashed filenames are immutable; cache-first is correct
+    // and makes repeat/offline loads fast. Type check still guards
+    // against caching SPA-fallback HTML under an asset URL.
+    event.respondWith(
+      caches.match(req).then((cached) => {
+        if (cached && hasExpectedType(url, cached)) return cached;
+        return fetch(req).then(async (res) => {
+          if (res.ok && hasExpectedType(url, res)) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          }
+          return res;
+        });
+      }),
+    );
+    return;
+  }
   event.respondWith(
-    fetch(req, isHashedAsset ? { cache: 'reload' } : undefined)
+    fetch(req)
       .then(async (res) => {
         if (res.ok && hasExpectedType(url, res)) {
           const copy = res.clone();

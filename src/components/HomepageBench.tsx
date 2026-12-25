@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
   Bookmark,
@@ -48,6 +48,19 @@ interface HomepageBenchProps {
   onSaveRequest: (note: string) => void;
   onOpenFormPhotoHub: () => void;
   onOpenInvoiceHub: () => void;
+}
+
+// DEC-140 (F-34/F-69): cards are real links (crawlable, open-in-new-tab)
+// with one keyboard tab stop per card; plain click keeps SPA navigation.
+export function toolHref(lang: Lang, tool: BenchToolItem): string {
+  return tool.isEngineTool && tool.categorySlug
+    ? `/${lang}/${tool.categorySlug}/${tool.slug}/`
+    : `/${lang}/${tool.id}/`;
+}
+function openToolClick(e: React.MouseEvent, open: () => void) {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+  e.preventDefault();
+  open();
 }
 
 const DEFAULT_PREVIEW: Record<Lang, string> = {
@@ -243,10 +256,11 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
     [lang],
   );
 
+  const deferredHeroQuery = useDeferredValue(heroQuery);
   const searchMatches = useMemo(() => {
-    if (!heroQuery.trim()) return [];
-    return searchTools(heroQuery, liveTools, lang);
-  }, [heroQuery, liveTools, lang]);
+    if (!deferredHeroQuery.trim()) return [];
+    return searchTools(deferredHeroQuery, liveTools, lang).slice(0, 24);
+  }, [deferredHeroQuery, liveTools, lang]);
 
   const featuredStrongTools = useMemo(() => {
     const map = new Map<string, BenchToolItem>();
@@ -493,6 +507,9 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
 
                   {heroQuery.trim() && (
                     <div className="tv-card p-3.5 space-y-2 text-start" style={{ boxShadow: 'var(--tv-shadow-lift)' }}>
+                      <span className="sr-only" role="status" aria-live="polite">
+                        {searchMatches.length} {tr(lang, 'tools found', 'ٹولز ملے')}
+                      </span>
                       {searchMatches.length > 0 ? (
                         searchMatches.slice(0, 6).map((tool) => (
                           <button key={tool.id} type="button" onClick={() => onOpenTool(tool)} className="tv-control w-full text-start p-2.5 border flex items-center justify-between gap-3 transition-colors hover:border-[var(--tv-accent)]" style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}>
@@ -783,9 +800,10 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                           <div className="flex items-start justify-between gap-3">
                             <button
                               type="button"
+                              tabIndex={-1}
+                              aria-hidden="true"
                               onClick={() => onOpenTool(tool)}
-                              className="inline-flex text-start focus-visible:outline-none"
-                              aria-label={titleText}
+                              className="inline-flex text-start"
                             >
                               <ToolIconBadge toolId={tool.id} size="md" />
                             </button>
@@ -811,9 +829,9 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                             </button>
                           </div>
 
-                          <button
-                            type="button"
-                            onClick={() => onOpenTool(tool)}
+                          <a
+                            href={toolHref(lang, tool)}
+                            onClick={(e) => openToolClick(e, () => onOpenTool(tool))}
                             className="w-full text-start space-y-1.5 min-w-0 block"
                           >
                             <h3 className="text-base font-bold leading-snug line-clamp-2" style={{ color: 'var(--tv-heading-ink)' }}>
@@ -826,7 +844,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                             >
                               {summaryText}
                             </p>
-                          </button>
+                          </a>
                         </div>
 
                         <div
@@ -842,9 +860,11 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                           >
                             {loc(cat.label, lang)}
                           </span>
-                          <button
-                            type="button"
-                            onClick={() => onOpenTool(tool)}
+                          <a
+                            href={toolHref(lang, tool)}
+                            tabIndex={-1}
+                            aria-hidden="true"
+                            onClick={(e) => openToolClick(e, () => onOpenTool(tool))}
                             className="inline-flex items-center gap-1 font-bold shrink-0 transition-colors"
                             style={{ color: cardTheme.primary }}
                           >
@@ -854,7 +874,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                               strokeWidth={2.2}
                               aria-hidden="true"
                             />
-                          </button>
+                          </a>
                         </div>
                       </article>
                     );

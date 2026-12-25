@@ -181,7 +181,7 @@ export const PdfMergerWorkspace: React.FC<PdfMergerWorkspaceProps> = ({
               <Upload className="w-6 h-6" />
             </div>
             <p className="text-sm font-medium mb-1" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Click to add files to merge", "مزید فائلیں شامل کرنے کے لیے کلک کریں")}</p>
-            <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>PDF — 100% browser-side, 0 bytes uploaded</p>
+            <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>PDF — processed in your browser, file not uploaded</p>
           </label>
 
           {files.length > 0 && (

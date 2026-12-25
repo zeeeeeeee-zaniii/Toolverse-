@@ -68,7 +68,7 @@ export const Footer: React.FC<FooterProps> = ({
               {t.footerTagline}
             </p>
             <div className="tv-mono text-xs pt-1" style={{ color: 'var(--tv-accent-ink)' }} dir="ltr">
-              0 B UPLOADED · FREE FOREVER · NO LOGIN REQUIRED
+              FILES STAY ON YOUR DEVICE · FREE · NO LOGIN REQUIRED
             </div>
           </div>
 
@@ -129,19 +129,29 @@ export const Footer: React.FC<FooterProps> = ({
                   {tr(lang, 'Invoice Generator Hub', 'انوائس جنریٹر ہب')}
                 </a>
               </li>
-              <li>
-                <a
-                  href={`/${lang}/#privacy-guarantees`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('home', 'privacy-guarantees');
-                  }}
-                  className="min-h-[44px] inline-flex items-center hover:underline"
-                  style={{ color: 'var(--tv-ink)' }}
-                >
-                  {t.navPrivacy}
-                </a>
-              </li>
+              {(
+                [
+                  ['privacy', tr(lang, 'Privacy Policy', 'پرائیویسی پالیسی')],
+                  ['about', tr(lang, 'About', 'ہمارے بارے میں')],
+                  ['terms', tr(lang, 'Terms of Use', 'استعمال کی شرائط')],
+                  ['contact', tr(lang, 'Contact', 'رابطہ')],
+                  ['dmca', tr(lang, 'Copyright / DMCA', 'کاپی رائٹ / DMCA')],
+                ] as const
+              ).map(([slug, label]) => (
+                <li key={slug}>
+                  <a
+                    href={`/${lang}/${slug}/`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(slug);
+                    }}
+                    className="min-h-[44px] inline-flex items-center hover:underline"
+                    style={{ color: 'var(--tv-ink)' }}
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 

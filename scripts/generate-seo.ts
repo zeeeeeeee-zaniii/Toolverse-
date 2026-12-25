@@ -24,6 +24,7 @@ import { discoverServerEngineTools } from '../src/server/toolDiscovery.ts';
 import { FORM_PHOTO_HUB_VIEW } from '../src/data/formPhotoHub.ts';
 import { INVOICE_HUB_VIEW } from '../src/data/invoiceHub.ts';
 import { PRIORITY_ENGINE_SLUGS, prerenderPriorityPages } from './prerender.ts';
+import { TRUST_PAGE_SLUGS } from '../src/data/trustPages.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const config = JSON.parse(fs.readFileSync(path.join(root, 'site.config.json'), 'utf8')) as {
@@ -74,7 +75,7 @@ async function main(): Promise<void> {
     .map((slug) => engine.find((t) => t.slug === slug))
     .filter((t): t is NonNullable<typeof t> => Boolean(t))
     .map((t) => `${t.categorySlug}/${t.slug}`);
-  const extraPaths = [...new Set(['', FORM_PHOTO_HUB_VIEW, INVOICE_HUB_VIEW, ...CORE_VIEWS, ...featuredPaths, ...priorityPaths])];
+  const extraPaths = [...new Set(['', FORM_PHOTO_HUB_VIEW, INVOICE_HUB_VIEW, ...CORE_VIEWS, ...featuredPaths, ...priorityPaths, ...TRUST_PAGE_SLUGS])];
 
   const urls: string[] = [];
   const addUrl = (p: string, loc: string, alternates: string[]) => {
@@ -85,16 +86,19 @@ async function main(): Promise<void> {
           `    <xhtml:link rel="alternate" hreflang="${a}" href="${esc(origin)}${p ? `/${a}/${p}/` : `/${a}/`}"/>`,
       )
       .join('\n');
+    const lastmod = new Date().toISOString().slice(0, 10);
     urls.push(
-      `  <url>\n    <loc>${esc(origin)}${locPath}</loc>\n${links}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${esc(origin)}/en/${p ? `${p}/` : ''}"/>${p ? '' : '\n    <priority>1.0</priority>'}\n  </url>`,
+      `  <url>\n    <loc>${esc(origin)}${locPath}</loc>\n    <lastmod>${lastmod}</lastmod>\n${links}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${esc(origin)}/en/${p ? `${p}/` : ''}"/>${p ? '' : '\n    <priority>1.0</priority>'}\n  </url>`,
     );
   };
 
-  // DEC-138 quality gate: only prerendered paths, in every live locale,
-  // each with hreflang alternates for all 30 locales. uniqueAll (the full
-  // catalog) is still computed for the gated-count log below.
+  // DEC-138 quality gate + DEC-140 language tier (report F-04/F-51/F-60):
+  // sitemap lists only prerendered paths in the indexed tier EN+UR.
+  // Other 28 locales keep working in the menu, are noindex (prerender
+  // meta + in-app head), and return to the sitemap when human quality.
+  const INDEXED_LOCALES = ['en', 'ur'];
   for (const p of extraPaths) {
-    for (const loc of liveLocales) addUrl(p, loc, liveLocales);
+    for (const loc of INDEXED_LOCALES) addUrl(p, loc, INDEXED_LOCALES);
   }
   const gatedPaths = uniqueAll.filter((p) => !extraPaths.includes(p));
 
@@ -141,11 +145,11 @@ async function main(): Promise<void> {
     'Meta-ExternalAgent', 'Amazonbot', 'CCBot',
     'DuckAssistBot', 'YouBot', 'cohere-ai',
   ];
+  // DEC-140 (F-27): /admin is protected by auth + X-Robots-Tag noindex
+  // headers; naming it in robots.txt only advertises it.
   const robots =
-    `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /admin.html\n` +
-    AI_CRAWLERS.map(
-      (bot) => `\nUser-agent: ${bot}\nAllow: /\nDisallow: /admin\nDisallow: /admin.html\n`,
-    ).join('') +
+    `User-agent: *\nAllow: /\n` +
+    AI_CRAWLERS.map((bot) => `\nUser-agent: ${bot}\nAllow: /\n`).join('') +
     `\nSitemap: ${origin}/sitemap.xml\n`;
 
   // DEC-137 (AIO/GEO): llms.txt — a plain-language map of the site for AI
@@ -160,7 +164,7 @@ async function main(): Promise<void> {
   const llms = [
     `# ToolKoraHub`,
     ``,
-    `> ToolKoraHub (${origin}) is a free collection of ${engine.length + CORE_VIEWS.length} online tools for PDF, image, text, file, video, audio, developer and everyday tasks, built by Zainab Fatima. Every tool is free, needs no login or account, and runs entirely in the visitor's browser — files are never uploaded to a server (0 bytes uploaded). The site works in 30 languages with Urdu first and full right-to-left support.`,
+    `> ToolKoraHub (${origin}) is a free collection of ${engine.length + CORE_VIEWS.length} online tools for PDF, image, text, file, video, audio, developer and everyday tasks, built by Zainab Fatima. Every tool is free, needs no login or account, and runs entirely in the visitor's browser — files are not uploaded to a server. Analytics (Google) and fonts (Google Fonts) are disclosed in the privacy policy. The site works in 30 languages with Urdu first and full right-to-left support.`,
     ``,
     `Key facts:`,
     `- Price: completely free, no paid plan, no login.`,
@@ -183,8 +187,11 @@ async function main(): Promise<void> {
       (t) => `- [${cleanName(t.metadata.title.ur)}](${origin}/ur/${t.categorySlug}/${t.slug}/)`,
     ),
     ``,
+    `## Trust pages`,
+    `- [Privacy Policy](${origin}/en/privacy/) · [About](${origin}/en/about/) · [Terms](${origin}/en/terms/) · [Contact](${origin}/en/contact/) · [Copyright/DMCA](${origin}/en/dmca/)`,
+    ``,
     `## Sitemap`,
-    `- ${origin}/sitemap.xml (index of child sitemaps with every tool URL)`,
+    `- ${origin}/sitemap.xml (English + Urdu prerendered pages; other languages work on-site and are added to search as translation quality improves)`,
     ``,
   ].join('\n');
 
@@ -229,12 +236,27 @@ async function main(): Promise<void> {
   }
   fs.writeFileSync(path.join(dist, 'robots.txt'), robots);
   fs.writeFileSync(path.join(dist, 'llms.txt'), llms);
+  // DEC-140 (F-31): metadata-only catalog for homepage/search. The app
+  // fetches this JSON instead of bundling every tool's compute code
+  // into the initial JS; full definitions lazy-load on tool routes.
+  const catalog = engine.map((t) => ({
+    slug: t.slug,
+    categorySlug: t.categorySlug,
+    title: { en: t.metadata.title.en, ur: t.metadata.title.ur },
+    summary: { en: t.metadata.summary.en, ur: t.metadata.summary.ur },
+    category: { en: t.metadata.categoryName.en, ur: t.metadata.categoryName.ur },
+    formats: t.metadata.formats,
+    // Keywords only for priority tools; the rest search by title/summary.
+    keywords: PRIORITY_ENGINE_SLUGS.includes(t.slug) ? t.metadata.keywords : [],
+  }));
+  fs.writeFileSync(path.join(dist, 'catalog.json'), JSON.stringify(catalog));
+  console.log(`[seo] catalog.json written (${catalog.length} tools, metadata only)`);
   console.log(`[seo] llms.txt written (${priorityTools.length} priority tools, EN+UR)`);
   console.log(
     `[seo] sitemap index + ${childCount} child sitemaps (${URLS_PER_SITEMAP} urls each max)`,
   );
   console.log(
-    `[seo] origin=${origin} engine=${engine.length} core=${CORE_VIEWS.length} catalogPaths=${uniqueAll.length} sitemapPaths=${extraPaths.length} urls=${urls.length} (${liveLocales.length} locales x ${extraPaths.length} prerendered paths; DEC-138 gate: ${gatedPaths.length} shell paths out of sitemap, ${gatedCategories.length} categories / ${gatedTools} tools noindex-header)`,
+    `[seo] origin=${origin} engine=${engine.length} core=${CORE_VIEWS.length} catalogPaths=${uniqueAll.length} sitemapPaths=${extraPaths.length} urls=${urls.length} (EN+UR tier x ${extraPaths.length} prerendered paths; DEC-138 gate: ${gatedPaths.length} shell paths out of sitemap, ${gatedCategories.length} categories / ${gatedTools} tools noindex-header)`,
   );
 
   // DEC-130: static HTML for priority tool pages + locale homes.
