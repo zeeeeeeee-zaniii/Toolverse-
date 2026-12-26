@@ -50,6 +50,7 @@ import {
   INVOICE_HUB_VIEW,
 } from '../src/data/invoiceHub.ts';
 import { TRUST_PAGES } from '../src/data/trustPages.ts';
+import { toolOgPng } from './ogImage.ts';
 import {
   CALCULATOR_METHOD,
   CATEGORY_GUIDANCE,
@@ -496,6 +497,8 @@ function renderPage(
           : {
               applicationCategory: 'UtilitiesApplication',
               operatingSystem: 'Any',
+              isAccessibleForFree: true,
+              ...(page.slug ? { image: `${origin}/og/${page.slug}.png` } : {}),
               offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
             }),
         ...(toolKeywords(page) ? { keywords: toolKeywords(page) } : {}),
@@ -730,10 +733,11 @@ function renderPage(
     'form-photo-hub': 'og-image-tools.jpg',
     'invoice-generator-hub': 'og-calculators.jpg',
   };
-  const ogFile =
-    (page.categorySlug && OG_BY_CATEGORY[page.categorySlug]) ||
-    (page.slug && OG_BY_CORE_SLUG[page.slug]) ||
-    '';
+  // DEC-146 (F-12): per-tool OG PNG generated at build time
+  // (dist/og/<slug>.png); category image is only a fallback.
+  const ogFile = page.slug
+    ? `og/${page.slug}.png`
+    : (page.categorySlug && OG_BY_CATEGORY[page.categorySlug]) || '';
   if (ogFile) {
     html = html.replace(
       /(<meta property="og:image" content=")[^"]*(")/,
@@ -957,6 +961,16 @@ export function prerenderPriorityPages(
   }
 
   const toolPages = pages.filter((p) => !p.isHome);
+  // DEC-146: one OG PNG per prerendered page slug (title in image).
+  const ogDir = path.join(dist, 'og');
+  fs.mkdirSync(ogDir, { recursive: true });
+  const ogDone = new Set<string>();
+  for (const page of toolPages) {
+    if (!page.slug || ogDone.has(page.slug)) continue;
+    ogDone.add(page.slug);
+    fs.writeFileSync(path.join(ogDir, `${page.slug}.png`), toolOgPng(cleanTitle(page.title.en)));
+  }
+  console.log(`[prerender] per-tool OG images=${ogDone.size}`);
   let written = 0;
   for (const page of pages) {
     for (const lang of SUPPORTED_LANGS) {

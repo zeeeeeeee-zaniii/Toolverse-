@@ -173,6 +173,9 @@ export type CorePageView =
   | 'guide-urdu-tools'
   | 'guide-bijli-bill-slab'
   | 'guide-zakat-calculation'
+  | 'guide-pdf-for-online-forms'
+  | 'guide-marla-kanal-acre'
+  | 'guide-salary-tax-pakistan'
   | 'not-found';
 export type PageView = CorePageView | `${string}/${string}`;
 

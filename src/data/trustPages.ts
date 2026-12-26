@@ -3,7 +3,7 @@
 // build-time prerender, so static HTML and the app never disagree.
 // English and Urdu are hand-written; other locales fall back to English
 // and are noindex under the EN+UR indexing tier until human quality.
-export type TrustPageSlug = 'privacy' | 'about' | 'terms' | 'contact' | 'dmca' | 'privacy-proof' | 'guide-form-photo-sizes' | 'guide-urdu-tools' | 'guide-bijli-bill-slab' | 'guide-zakat-calculation';
+export type TrustPageSlug = 'privacy' | 'about' | 'terms' | 'contact' | 'dmca' | 'privacy-proof' | 'guide-form-photo-sizes' | 'guide-urdu-tools' | 'guide-bijli-bill-slab' | 'guide-zakat-calculation' | 'guide-pdf-for-online-forms' | 'guide-marla-kanal-acre' | 'guide-salary-tax-pakistan';
 
 export interface TrustSection {
   heading: string;
@@ -519,6 +519,102 @@ export const TRUST_PAGES: TrustPage[] = [
       ]},
     ],
   },
+  {
+    slug: 'guide-pdf-for-online-forms',
+    titleEn: 'PDF for Online Forms: Merge, Compress to Exact KB and Submit',
+    titleUr: 'آن لائن فارم کے لیے PDF: جوڑیں، مطلوبہ KB تک کمپریس کریں اور جمع کرائیں',
+    descriptionEn: 'How to prepare one PDF under a portal size limit: merge documents in order, compress to 100KB/200KB/500KB, check readability, and avoid rejection.',
+    descriptionUr: 'پورٹل کی سائز حد کے اندر ایک PDF تیار کرنے کا طریقہ: دستاویزات ترتیب سے جوڑیں، 100KB/200KB/500KB تک کمپریس کریں اور پڑھنے کے قابل رکھیں۔',
+    sectionsEn: [
+      { heading: 'Order first, size second', body: [
+        'Portals usually ask for one PDF containing several documents. Put them in the order the advertisement lists them (typically CNIC, photo page, education certificates, experience), merge them, and only then compress. Compressing each file separately first wastes quality and makes the final size unpredictable.',
+        'Use PDF Merger on ToolKoraHub, then open the merged file and check every page is present, upright and readable before you shrink it.',
+      ]},
+      { heading: 'Exact KB limits', body: [
+        'If the portal says under 500KB, target a little below the limit, not exactly on it, because portals measure kilobytes slightly differently. The exact-size tools (Compress PDF to 100KB, 200KB, 500KB, 1MB) search quality automatically. Scanned pages compress far less than text PDFs; a blurry scan forced to 100KB can become unreadable and get the application rejected, so rescan in good light instead of crushing a bad scan.',
+        'Exact-size compression may rasterise pages, which removes selectable text and digital-signature validity. Keep your original merged PDF; submit the compressed copy only.',
+      ]},
+      { heading: 'Final check before submit', body: [
+        'Open the exact file you will upload. Check the first and last page, zoom to 100% on the smallest text, confirm the file name is simple (your name and document, no special characters), and keep a copy of what you submitted with the date.',
+      ]},
+    ],
+    sectionsUr: [
+      { heading: 'پہلے ترتیب، پھر سائز', body: [
+        'پورٹل عام طور پر ایک PDF مانگتا ہے جس میں کئی دستاویزات ہوں۔ انہیں اشتہار کی ترتیب میں رکھیں، پہلے جوڑیں، پھر کمپریس کریں۔ ہر فائل الگ کمپریس کرنے سے کوالٹی ضائع ہوتی ہے۔',
+        'ToolKoraHub کا PDF Merger استعمال کریں اور ملی ہوئی فائل کھول کر ہر صفحہ چیک کریں کہ موجود، سیدھا اور پڑھنے کے قابل ہے۔',
+      ]},
+      { heading: 'مطلوبہ KB حد', body: [
+        'اگر حد 500KB ہے تو اس سے کچھ کم رکھیں، بالکل حد پر نہیں۔ 100KB، 200KB، 500KB اور 1MB والے ٹول خود کوالٹی تلاش کرتے ہیں۔ دھندلا اسکین زبردستی چھوٹا کرنے سے ناقابل مطالعہ ہو سکتا ہے؛ بہتر ہے اچھی روشنی میں دوبارہ اسکین کریں۔',
+        'اصل ملی ہوئی PDF اپنے پاس رکھیں، جمع صرف کمپریس شدہ کاپی کرائیں۔',
+      ]},
+      { heading: 'جمع کرانے سے پہلے آخری جانچ', body: [
+        'وہی فائل کھولیں جو اپلوڈ کرنی ہے، پہلا اور آخری صفحہ دیکھیں، چھوٹا متن 100 فیصد پر پڑھیں، اور جمع کرائی گئی کاپی تاریخ کے ساتھ محفوظ رکھیں۔',
+      ]},
+    ],
+  },
+  {
+    slug: 'guide-marla-kanal-acre',
+    titleEn: 'Marla, Kanal and Acre in Pakistan: Conversion Guide with Examples',
+    titleUr: 'پاکستان میں مرلہ، کنال اور ایکڑ: مثالوں کے ساتھ تبدیلی گائیڈ',
+    descriptionEn: 'How marla, kanal and acre relate (1 kanal = 20 marla, 1 acre = 8 kanal), the 272.25 vs 225 sq ft marla difference, and worked examples.',
+    descriptionUr: 'مرلہ، کنال اور ایکڑ کا تعلق (1 کنال = 20 مرلہ، 1 ایکڑ = 8 کنال)، 272.25 اور 225 مربع فٹ مرلے کا فرق، اور مثالیں۔',
+    sectionsEn: [
+      { heading: 'The fixed relationships', body: [
+        'The relationships between the units do not change: 1 kanal = 20 marla, 1 acre = 8 kanal = 160 marla, and 1 murabba (square) = 25 acres in most of Punjab. So 10 marla is half a kanal, and 2 kanal is a quarter acre.',
+      ]},
+      { heading: 'Which marla? 272.25 or 225 sq ft', body: [
+        'The standard marla used in revenue records is 272.25 square feet (30.25 square yards), which makes 1 kanal = 5,445 sq ft and 1 acre = 43,560 sq ft. Some housing societies and older city plots use a 225 sq ft marla (25 square yards), making their kanal 4,500 sq ft. The difference is about 17%, enough to change a price negotiation, so always ask which marla the seller and the registry are using and confirm against the fard/registry document.',
+      ]},
+      { heading: 'Worked examples', body: [
+        'A 5 marla plot at the standard marla is 5 x 272.25 = 1,361.25 sq ft. A 1 kanal plot is 20 marla = 5,445 sq ft. Land of 3 kanal 10 marla is 70 marla, which is 70/160 = 0.4375 acre.',
+        'The Marla Kanal Acre Converter on ToolKoraHub does this arithmetic instantly. It converts units; it does not verify ownership, boundaries or the marla standard in a specific registry.',
+      ]},
+    ],
+    sectionsUr: [
+      { heading: 'مقررہ تعلق', body: [
+        'اکائیوں کا تعلق مقرر ہے: 1 کنال = 20 مرلہ، 1 ایکڑ = 8 کنال = 160 مرلہ، اور پنجاب کے بیشتر علاقوں میں 1 مربع = 25 ایکڑ۔ اس لیے 10 مرلہ آدھا کنال اور 2 کنال چوتھائی ایکڑ ہے۔',
+      ]},
+      { heading: 'کون سا مرلہ؟ 272.25 یا 225 مربع فٹ', body: [
+        'محکمہ مال کا معیاری مرلہ 272.25 مربع فٹ ہے، جس سے 1 کنال = 5,445 اور 1 ایکڑ = 43,560 مربع فٹ بنتا ہے۔ بعض سوسائٹیوں اور پرانے شہری پلاٹوں میں 225 مربع فٹ کا مرلہ چلتا ہے۔ فرق تقریباً 17 فیصد ہے، اس لیے ہمیشہ پوچھیں کہ بیچنے والا اور رجسٹری کون سا مرلہ استعمال کر رہے ہیں۔',
+      ]},
+      { heading: 'مثالیں', body: [
+        'معیاری مرلے سے 5 مرلہ پلاٹ = 1,361.25 مربع فٹ۔ 1 کنال = 20 مرلہ = 5,445 مربع فٹ۔ 3 کنال 10 مرلہ = 70 مرلہ = 0.4375 ایکڑ۔',
+        'ToolKoraHub کا مرلہ کنال ایکڑ کنورٹر یہ حساب فوراً کرتا ہے۔ یہ اکائیاں بدلتا ہے، ملکیت یا حد بندی کی تصدیق نہیں کرتا۔',
+      ]},
+    ],
+  },
+  {
+    slug: 'guide-salary-tax-pakistan',
+    titleEn: 'Salary Tax in Pakistan: How Monthly Withholding Is Calculated',
+    titleUr: 'پاکستان میں تنخواہ پر ٹیکس: ماہانہ کٹوتی کا حساب کیسے ہوتا ہے',
+    descriptionEn: 'How salary income tax slabs work in Pakistan, why monthly withholding is annual tax divided by 12, allowances, and why your payslip can differ from an estimate.',
+    descriptionUr: 'پاکستان میں تنخواہ کے ٹیکس سلیب کیسے کام کرتے ہیں، ماہانہ کٹوتی سالانہ ٹیکس کو 12 پر تقسیم کر کے کیوں بنتی ہے، اور پرچی اندازے سے مختلف کیوں ہو سکتی ہے۔',
+    sectionsEn: [
+      { heading: 'Slabs apply to annual salary', body: [
+        'Salary tax is calculated on total annual taxable salary, not month by month. Each slab taxes only the income inside it: the first slab may be taxed at 0%, the next at a small percentage, and higher slabs at higher rates. Your effective rate is therefore lower than the top slab rate that applies to your last rupee.',
+        'Employers estimate your annual salary, compute the annual tax, and withhold roughly one twelfth each month. A bonus, arrears, a mid-year raise or joining/leaving mid-year changes the estimate, so one month can show a larger deduction that settles the difference.',
+      ]},
+      { heading: 'What counts, what reduces tax', body: [
+        'Basic salary and most cash allowances are taxable. Some allowances and benefits have specific exemptions or reduced treatment under the Income Tax Ordinance, and approved provident fund, pension and certain investment/donation credits can reduce the final liability when claimed properly in the return. Filer versus non-filer status mainly affects withholding rates on many other transactions; for salary, the slab calculation is the core.',
+      ]},
+      { heading: 'Estimate, then verify', body: [
+        'The Pakistan Salary Tax Calculator on ToolKoraHub estimates monthly withholding from your monthly salary using current slabs. Slabs are revised in budgets, so treat the result as a planning estimate and verify against your payslip and the FBR slab table for the relevant tax year. This guide is general information, not tax advice for your specific case.',
+      ]},
+    ],
+    sectionsUr: [
+      { heading: 'سلیب سالانہ تنخواہ پر لگتا ہے', body: [
+        'تنخواہ کا ٹیکس کل سالانہ قابل ٹیکس تنخواہ پر بنتا ہے، مہینہ بہ مہینہ نہیں۔ ہر سلیب صرف اپنے اندر کی آمدن پر ٹیکس لگاتا ہے، اس لیے اصل اوسط شرح سب سے اوپر والے سلیب سے کم ہوتی ہے۔',
+        'آجر سالانہ تنخواہ کا اندازہ لگا کر سالانہ ٹیکس نکالتا ہے اور ہر مہینے تقریباً بارہواں حصہ کاٹتا ہے۔ بونس، بقایا جات یا سال کے درمیان اضافہ اس اندازے کو بدل دیتا ہے۔',
+      ]},
+      { heading: 'کیا شامل ہے، کیا کم کرتا ہے', body: [
+        'بنیادی تنخواہ اور بیشتر نقد الاؤنس قابل ٹیکس ہیں۔ بعض الاؤنس اور سہولتوں کو قانون میں مخصوص چھوٹ ہے، اور منظور شدہ پراویڈنٹ فنڈ، پنشن اور بعض سرمایہ کاری یا عطیات کے کریڈٹ ریٹرن میں درست دعوے سے ذمہ داری کم کر سکتے ہیں۔',
+      ]},
+      { heading: 'اندازہ لگائیں، پھر تصدیق کریں', body: [
+        'ToolKoraHub کا پاکستان تنخواہ ٹیکس کیلکولیٹر موجودہ سلیب سے ماہانہ کٹوتی کا اندازہ دیتا ہے۔ سلیب بجٹ میں بدلتے ہیں، اس لیے نتیجے کو منصوبہ بندی کا اندازہ سمجھیں اور اپنی پرچی اور FBR جدول سے تصدیق کریں۔ یہ عمومی معلومات ہے، آپ کے خاص معاملے کا مشورہ نہیں۔',
+      ]},
+    ],
+  },
+
 ];
 
 export const TRUST_PAGE_SLUGS = TRUST_PAGES.map((p) => p.slug);

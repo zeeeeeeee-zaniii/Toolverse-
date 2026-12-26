@@ -32,6 +32,8 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
   const [query, setQuery] = useState(initialQuery);
   const [requestNote, setRequestNote] = useState('');
   const [requestSaved, setRequestSaved] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
+  const listboxId = useId();
   const inputRef = useRef<HTMLInputElement | null>(null);
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
@@ -46,6 +48,7 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
     if (open) {
       previousFocusRef.current = window.document.activeElement as HTMLElement | null;
       setQuery(initialQuery);
+      setActiveIndex(-1);
       setRequestSaved(false);
       window.setTimeout(() => inputRef.current?.focus(), 20);
     } else if (previousFocusRef.current) {
@@ -123,7 +126,25 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
             ref={inputRef}
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => { setQuery(e.target.value); setActiveIndex(-1); }}
+            role="combobox"
+            aria-expanded={matches.length > 0}
+            aria-controls={listboxId}
+            aria-activedescendant={activeIndex >= 0 ? `${listboxId}-opt-${activeIndex}` : undefined}
+            aria-autocomplete="list"
+            onKeyDown={(e) => {
+              const visible = matches.slice(0, 24);
+              if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (visible.length === 0) return;
+                const delta = e.key === 'ArrowDown' ? 1 : -1;
+                setActiveIndex((prev) => (prev + delta + visible.length) % visible.length);
+              } else if (e.key === 'Enter' && activeIndex >= 0 && visible[activeIndex]?.status === 'live') {
+                e.preventDefault();
+                onSelectTool(visible[activeIndex]);
+                onClose();
+              }
+            }}
             placeholder={t.searchPlaceholder}
             aria-label={t.searchPlaceholder}
             className="w-full bg-transparent text-base min-h-[44px]"
@@ -172,7 +193,7 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
         </div>
 
         {/* Search Results or 4-Step Zero-Results State */}
-        <div className="max-h-[60vh] overflow-y-auto p-5 space-y-2.5">
+        <div className="max-h-[60vh] overflow-y-auto p-5 space-y-2.5" id={listboxId} role={matches.length > 0 ? 'listbox' : undefined} aria-label={t.searchTriggerLabel}>
           {matches.length > 0 ? (
             <>
               {matches.length > 24 && (
@@ -188,13 +209,16 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
                           : `Showing top 24 of ${matches.length} matches — type more to narrow`}
                 </p>
               )}
-              {matches.slice(0, 24).map((tool) => {
+              {matches.slice(0, 24).map((tool, index) => {
                 const isLive = tool.status === 'live';
                 return (
-                  <button
+                  <div
                     key={tool.id}
-                    type="button"
-                    disabled={!isLive}
+                    id={`${listboxId}-opt-${index}`}
+                    role="option"
+                    aria-selected={index === activeIndex}
+                    aria-disabled={!isLive}
+                    onMouseEnter={() => setActiveIndex(index)}
                     onClick={() => {
                       if (!isLive) return;
                       onSelectTool(tool);
@@ -207,6 +231,8 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
                       backgroundColor: 'var(--tv-ground)',
                       borderColor: isLive ? 'var(--tv-hairline)' : 'var(--tv-hairline-strong)',
                       cursor: isLive ? 'pointer' : 'default',
+                      outline: index === activeIndex ? '2px solid var(--tv-gold)' : undefined,
+                      outlineOffset: index === activeIndex ? '-2px' : undefined,
                     }}
                   >
                     <div className="flex items-start gap-3 min-w-0">
@@ -245,7 +271,7 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
                         aria-hidden="true"
                       />
                     )}
-                  </button>
+                  </div>
                 );
               })}
             </>
