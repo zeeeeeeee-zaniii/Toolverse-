@@ -1,4 +1,4 @@
-// DEC-142/143 (report F-19/F-40/F-44/F-45/F-48/F-85): hand-written unique
+// DEC-142/143/144 (report F-19/F-40/F-44/F-45/F-48/F-85): hand-written unique
 // content for the top prerendered tool pages (EN + UR), plus calculator
 // methodology lines. Before this, every tool page carried the same
 // templated description + how-to + FAQ (~15-20 unique words), which is
@@ -446,6 +446,146 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       s('یوٹیوب تھمب نیل ہر دستیاب سائز میں',
         'یوٹیوب ویڈیو کا لنک یا اس کی 11 حروف والی ID لکھیں، ٹول تھمب نیل کے تمام سائز کے لنک دے دیتا ہے: 1280×720 سے 320×180 تک۔ لنک کھول کر تصویر محفوظ کر لیں۔',
         'پرانی ویڈیوز میں بڑا سائز موجود نہیں ہوتا، تب hqdefault استعمال کریں۔ کسی اور کا تھمب نیل اپنا بنا کر لگانا کاپی رائٹ کے خلاف ہو سکتا ہے۔'),
+    ],
+  },
+  'compress-image-to-20kb': {
+    en: [
+      s('Photo under 20KB for strict form limits',
+        'Some portals allow only 20KB for a photo — the strictest common limit. This tool searches JPEG quality and dimensions automatically until your image fits under 20KB, entirely in your browser, so an ID or passport photo is never uploaded. At this size every pixel matters: the result is meant to be recognised, not admired.'),
+      s('How to keep the face clear at 20KB',
+        'Start from a sharp photo cropped tightly around the face with a plain background; busy backgrounds spend the tiny KB budget on detail the portal does not need. If the portal also fixes exact pixels, resize to those dimensions first, then compress. Re-encoding removes EXIF/GPS metadata. If 20KB makes the face unreadable, retake the photo in daylight rather than shrinking a blurry one, and confirm the current advertisement really demands 20KB — many portals accept 50KB.'),
+    ],
+    ur: [
+      s('سخت فارم حد کے لیے 20KB سے کم تصویر',
+        'کچھ پورٹل تصویر کے لیے صرف 20KB کی اجازت دیتے ہیں۔ یہ ٹول خود کوالٹی اور ابعاد تلاش کر کے تصویر 20KB سے کم کر دیتا ہے، سب براؤزر میں ہوتا ہے اور تصویر اپلوڈ نہیں ہوتی۔'),
+      s('چہرہ واضح کیسے رکھیں',
+        'صاف تصویر چہرے کے قریب سے کاٹیں اور پس منظر سادہ رکھیں۔ پورٹل پکسل بھی مقرر کرے تو پہلے سائز درست کریں۔ موجودہ اشتہار کی شرط تصدیق کریں، بہت سے پورٹل 50KB قبول کرتے ہیں۔'),
+    ],
+  },
+  'compress-image-to-200kb': {
+    en: [
+      s('Photo under 200KB with detail to spare',
+        'When a portal allows 200KB, this tool fits your photo under that limit while keeping noticeably more detail than the 20KB, 50KB or 100KB versions — good for scanned documents, certificates and clearer profile photos. Quality is searched automatically in your browser; nothing is uploaded.'),
+      s('Do not shrink more than the form asks',
+        'If the form allows 200KB, use the full budget: over-compressing to 50KB only makes text and faces harder to read. Check whether the limit is per file or for all attachments together, and whether exact pixels are also required. Re-encoding removes EXIF/GPS metadata, so keep your original photo unchanged.'),
+    ],
+    ur: [
+      s('200KB سے کم تصویر، زیادہ تفصیل کے ساتھ',
+        'پورٹل 200KB کی اجازت دے تو یہ ٹول تصویر اس حد سے کم کر دیتا ہے اور چھوٹی حدوں سے زیادہ تفصیل برقرار رہتی ہے۔ اسکین شدہ دستاویزات اور سرٹیفکیٹ کے لیے مفید ہے۔ تصویر اپلوڈ نہیں ہوتی۔'),
+      s('ضرورت سے زیادہ نہ گھٹائیں',
+        'حد 200KB ہو تو پورا بجٹ استعمال کریں؛ 50KB تک گھٹانے سے متن اور چہرہ پڑھنا مشکل ہو جاتا ہے۔ یہ بھی دیکھ لیں کہ حد فی فائل ہے یا تمام فائلوں کی مجموعی۔ اصل تصویر اپنے پاس رکھیں۔'),
+    ],
+  },
+  'image-resize-to-kb': {
+    en: [
+      s('Any KB target you type, not just presets',
+        'Forms do not always ask for a round number. Type your exact target — 30KB, 75KB, 150KB — and this tool searches JPEG quality and dimensions until the image fits under it. The result shows the before and after size, output dimensions and quality used. Processing is local; the image never leaves your device.'),
+      s('Choosing a sensible target',
+        'Aim a little under the stated limit, because portals measure kilobytes slightly differently and a file at exactly the limit can still be rejected. Very small targets force smaller dimensions, so text in a scanned document may become unreadable — in that case crop to the needed part first. The output is always JPEG, so transparency in a PNG is flattened onto a background.'),
+    ],
+    ur: [
+      s('اپنی مرضی کا KB ہدف لکھیں',
+        'ہر فارم کا سائز گول عدد نہیں ہوتا۔ اپنا درست ہدف لکھیں، مثلاً 30KB یا 75KB، ٹول خود کوالٹی تلاش کر کے تصویر اس سے کم کر دیتا ہے۔ تصویر آلے سے باہر نہیں جاتی۔'),
+      s('مناسب ہدف چنیں',
+        'حد سے تھوڑا کم رکھیں کیونکہ پورٹل KB کی پیمائش میں معمولی فرق کرتے ہیں۔ بہت چھوٹے ہدف پر ابعاد بھی کم ہو جاتے ہیں اور اسکین شدہ متن پڑھنا مشکل ہو سکتا ہے۔ نتیجہ ہمیشہ JPEG ہوتا ہے۔'),
+    ],
+  },
+  'pakistan-passport-photo-maker': {
+    en: [
+      s('Pakistan passport-size photo, 35×45 mm',
+        'This maker crops your photo to the Pakistan passport size — 35×45 mm, 413×531 pixels — and gives you a ready-to-download image for passport, CNIC-related and form use. Everything happens in your browser, so your face photo is never uploaded to a server.'),
+      s('Size is only half the requirement',
+        'A correct size does not guarantee acceptance: authorities also check plain light background, face centred and fully visible, neutral expression, no shadows, and recent photo rules that change between offices and advertisements. This tool crops to size; it does not remove or replace your background. Always compare the result with the current official instructions before submitting, and use the Form Photo Hub presets when a portal wants different pixels or a KB limit.'),
+    ],
+    ur: [
+      s('پاکستانی پاسپورٹ سائز تصویر، 35×45 ملی میٹر',
+        'یہ ٹول آپ کی تصویر کو پاکستانی پاسپورٹ سائز 35×45 ملی میٹر (413×531 پکسل) میں کاٹ کر ڈاؤن لوڈ کے لیے تیار کر دیتا ہے۔ سب براؤزر میں ہوتا ہے، تصویر اپلوڈ نہیں ہوتی۔'),
+      s('سائز آدھی شرط ہے',
+        'درست سائز قبولیت کی ضمانت نہیں: سادہ روشن پس منظر، چہرہ درمیان میں اور واضح، اور حالیہ تصویر کی شرائط بھی دیکھی جاتی ہیں۔ یہ ٹول پس منظر نہیں بدلتا۔ جمع کرانے سے پہلے موجودہ سرکاری ہدایات سے ضرور ملا لیں۔'),
+    ],
+  },
+  'font-generator': {
+    en: [
+      s('Stylish copy-paste text from Unicode characters',
+        'Type a name or short line and get it back in several decorative styles you can copy into Instagram, WhatsApp, games and bios. These are not installed fonts — each style is built from special Unicode characters that merely look like a different font, which is why the text pastes anywhere without a font file. Everything is generated locally.'),
+      s('Where stylish text can break',
+        'Because the characters are unusual, some apps show boxes or missing glyphs, screen readers may read the text strangely or skip it, and search engines cannot match a styled name to the plain spelling. Urdu script itself is not restyled by these maps; mainly English letters change. Use styled text for decoration, and keep important names and information in plain text as well.'),
+    ],
+    ur: [
+      s('یونیکوڈ حروف سے اسٹائلش متن',
+        'نام یا مختصر جملہ لکھیں اور کئی خوبصورت انداز حاصل کریں جنہیں انسٹاگرام، واٹس ایپ اور گیمز میں کاپی کر کے لگایا جا سکتا ہے۔ یہ انسٹال شدہ فونٹ نہیں بلکہ خاص یونیکوڈ حروف ہیں، اسی لیے ہر جگہ چل جاتے ہیں۔'),
+      s('احتیاط کہاں ہے',
+        'کچھ ایپس میں یہ حروف خانوں کی شکل میں نظر آ سکتے ہیں، اسکرین ریڈر انہیں درست نہیں پڑھتا اور تلاش میں سادہ نام سے میل نہیں کھاتا۔ اردو رسم الخط نہیں بدلتا، زیادہ تر انگریزی حروف بدلتے ہیں۔ اہم معلومات سادہ متن میں بھی رکھیں۔'),
+    ],
+  },
+  'grammar-checker': {
+    en: [
+      s('A rule-based first pass over English text',
+        'Paste English text and this checker flags common mistakes — repeated words, extra spaces, a/an mix-ups, capitalisation and frequent verb errors — and shows a corrected version with each fix listed. It runs entirely in your browser, so essays, emails and application drafts stay private.'),
+      s('What a rule-based checker cannot do',
+        'This is a pattern checker, not a human editor and not an AI model: it catches mechanical errors it has rules for, but it cannot judge meaning, tone, word choice in context, or complex sentence structure, and it can miss real errors or flag correct text. Treat its corrections as suggestions, read the final version yourself, and for important writing ask a person to proofread.'),
+    ],
+    ur: [
+      s('انگریزی متن کی اصول پر مبنی جانچ',
+        'انگریزی متن لکھیں، یہ ٹول عام غلطیاں پکڑتا ہے — دہرائے الفاظ، اضافی خالی جگہ، a/an کی غلطی اور بڑے حروف — اور درست شدہ شکل ہر تبدیلی کے ساتھ دکھاتا ہے۔ سب براؤزر میں ہوتا ہے، متن نجی رہتا ہے۔'),
+      s('اس کی حد کیا ہے',
+        'یہ اصولوں پر چلنے والا چیکر ہے، انسانی ایڈیٹر یا AI ماڈل نہیں: معنی، انداز اور پیچیدہ جملے نہیں پرکھ سکتا، کچھ غلطیاں رہ سکتی ہیں۔ تبدیلیاں تجویز سمجھیں اور حتمی متن خود پڑھ کر دیکھ لیں۔'),
+    ],
+  },
+  'paraphrasing-tool': {
+    en: [
+      s('Rewrite English sentences with synonyms',
+        'Paste an English sentence and common words are swapped for synonyms, giving you the same meaning in different words — a starting point when a sentence feels repetitive or you want a simpler phrasing. The rewrite happens locally in your browser and reports how many words changed.'),
+      s('Synonym rewriting needs your judgement',
+        'This is dictionary-based rewriting, not understanding: a synonym can shift meaning, break a technical term, or make a sentence sound unnatural, and sentences with no listed words come back unchanged. Always read the result and fix the flow yourself. Paraphrasing someone else\'s work still needs credit to the original source; changing words does not make copied ideas your own.'),
+    ],
+    ur: [
+      s('مترادف الفاظ سے جملہ دوبارہ لکھیں',
+        'انگریزی جملہ لکھیں، عام الفاظ مترادف سے بدل جاتے ہیں اور وہی مطلب دوسرے الفاظ میں مل جاتا ہے۔ یہ کام براؤزر میں ہوتا ہے اور بدلے گئے الفاظ کی تعداد بھی بتائی جاتی ہے۔'),
+      s('اپنی سمجھ ضروری ہے',
+        'یہ لغت پر مبنی تبدیلی ہے، سمجھ بوجھ نہیں: مترادف معنی بدل سکتا ہے یا جملہ غیر فطری لگ سکتا ہے۔ نتیجہ ہمیشہ پڑھ کر درست کریں۔ کسی اور کے کام کو بدل کر لکھنے پر بھی اصل ماخذ کا حوالہ دینا ضروری ہے۔'),
+    ],
+  },
+  'compress-pdf-to-exact-size': {
+    en: [
+      s('PDF under the exact KB or MB a form demands',
+        'Type a target size and this tool first re-saves the PDF efficiently; only if that is not enough does it render pages as images at gradually lower scale and quality until the file fits. Use it when a portal says the attachment must be under, for example, 100KB, 500KB or 1MB. The document is processed in your browser and never uploaded.'),
+      s('What exact-size compression costs',
+        'If pages have to be rasterised, selectable text, links and form fields are lost and small print can blur, so keep your original PDF and check the compressed copy page by page before submitting. A target far below the document\'s natural size may be unreachable without unreadable pages; in that case split the PDF or ask whether a larger limit is allowed instead of forcing it.'),
+    ],
+    ur: [
+      s('PDF فارم کی مقررہ KB یا MB حد سے کم',
+        'ہدف سائز لکھیں، ٹول پہلے PDF کو مؤثر انداز میں دوبارہ محفوظ کرتا ہے؛ ضرورت پڑے تو صفحات کو بتدریج کم معیار کی تصویر بنا کر فائل حد سے کم کر دیتا ہے۔ دستاویز اپلوڈ نہیں ہوتی۔'),
+      s('اس کی قیمت کیا ہے',
+        'صفحات تصویر بن جائیں تو منتخب ہونے والا متن، لنک اور فارم خانے ختم ہو جاتے ہیں اور چھوٹا متن دھندلا ہو سکتا ہے۔ اصل PDF رکھیں اور جمع کرانے سے پہلے ہر صفحہ دیکھ لیں۔'),
+    ],
+  },
+  'speech-to-text': {
+    en: [
+      s('Voice typing page you save and open yourself',
+        'Honestly stated: this tool generates a small standalone web page that uses your browser\'s built-in speech recognition. Copy the page, save it as an HTML file, open it in Chrome, allow the microphone, and speak in Urdu or English to see your words as text. ToolKoraHub itself does not record or receive your voice.'),
+      s('Browser and privacy limits',
+        'Speech recognition depends on the browser: Chrome supports it, several other browsers do not, and recognition quality drops with background noise, distance from the mic and mixed languages. In Chrome, recognition may be processed by the browser vendor service rather than fully on your device, so do not dictate passwords or sensitive information. Punctuation and spelling still need your own correction afterwards.'),
+    ],
+    ur: [
+      s('آواز سے لکھنے کا صفحہ، خود محفوظ کر کے کھولیں',
+        'واضح بات: یہ ٹول ایک چھوٹا ویب صفحہ بناتا ہے جو آپ کے براؤزر کی آواز پہچاننے کی سہولت استعمال کرتا ہے۔ صفحہ کاپی کر کے HTML فائل کے طور پر محفوظ کریں، Chrome میں کھولیں، مائیک کی اجازت دیں اور اردو یا انگریزی بول کر متن دیکھیں۔ ToolKoraHub آپ کی آواز ریکارڈ نہیں کرتا۔'),
+      s('براؤزر اور پرائیویسی کی حد',
+        'یہ سہولت براؤزر پر منحصر ہے: Chrome میں چلتی ہے، کئی دوسرے براؤزرز میں نہیں۔ شور اور فاصلے سے معیار گرتا ہے۔ Chrome میں پہچان براؤزر کمپنی کی سروس سے ہو سکتی ہے، اس لیے پاس ورڈ یا حساس بات نہ بولیں۔'),
+    ],
+  },
+  'screen-recorder': {
+    en: [
+      s('Screen recording page you save and open yourself',
+        'Honestly stated: this tool generates a small standalone recorder page. Copy it, save it as an HTML file, open it in a desktop browser, choose the screen or window to share, and download the recording as a WebM video. The recording is created on your device; ToolKoraHub does not receive it.'),
+      s('Permissions and practical limits',
+        'The browser asks permission every time and lets you pick exactly what is shared — check that choice before recording anything private, and remember notifications can appear on screen. Mobile browsers generally cannot record the whole screen this way. Long recordings grow large and depend on device memory, so record in shorter parts for tutorials, and test sound first if you need audio.'),
+    ],
+    ur: [
+      s('اسکرین ریکارڈنگ کا صفحہ، خود محفوظ کر کے کھولیں',
+        'واضح بات: یہ ٹول ایک چھوٹا ریکارڈر صفحہ بناتا ہے۔ اسے کاپی کر کے HTML فائل محفوظ کریں، کمپیوٹر کے براؤزر میں کھولیں، اسکرین یا ونڈو منتخب کریں اور ریکارڈنگ WebM ویڈیو کے طور پر ڈاؤن لوڈ کریں۔ ریکارڈنگ آپ کے آلے پر بنتی ہے۔'),
+      s('اجازت اور عملی حد',
+        'براؤزر ہر بار اجازت مانگتا ہے اور آپ منتخب کرتے ہیں کہ کیا دکھایا جائے؛ نجی چیز ریکارڈ کرنے سے پہلے یہ انتخاب دیکھ لیں، نوٹیفکیشن بھی اسکرین پر آ سکتے ہیں۔ موبائل براؤزر عام طور پر پوری اسکرین ریکارڈ نہیں کر سکتے۔ لمبی ریکارڈنگ بڑی ہو جاتی ہے، چھوٹے حصوں میں ریکارڈ کریں۔'),
     ],
   },
 };
