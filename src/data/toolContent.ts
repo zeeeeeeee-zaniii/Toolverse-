@@ -1,4 +1,4 @@
-// DEC-142/143/144 (report F-19/F-40/F-44/F-45/F-48/F-85): hand-written unique
+// DEC-142/143/144/145 (report F-19/F-40/F-44/F-45/F-48/F-85): hand-written unique
 // content for the top prerendered tool pages (EN + UR), plus calculator
 // methodology lines. Before this, every tool page carried the same
 // templated description + how-to + FAQ (~15-20 unique words), which is
@@ -586,6 +586,147 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
         'واضح بات: یہ ٹول ایک چھوٹا ریکارڈر صفحہ بناتا ہے۔ اسے کاپی کر کے HTML فائل محفوظ کریں، کمپیوٹر کے براؤزر میں کھولیں، اسکرین یا ونڈو منتخب کریں اور ریکارڈنگ WebM ویڈیو کے طور پر ڈاؤن لوڈ کریں۔ ریکارڈنگ آپ کے آلے پر بنتی ہے۔'),
       s('اجازت اور عملی حد',
         'براؤزر ہر بار اجازت مانگتا ہے اور آپ منتخب کرتے ہیں کہ کیا دکھایا جائے؛ نجی چیز ریکارڈ کرنے سے پہلے یہ انتخاب دیکھ لیں، نوٹیفکیشن بھی اسکرین پر آ سکتے ہیں۔ موبائل براؤزر عام طور پر پوری اسکرین ریکارڈ نہیں کر سکتے۔ لمبی ریکارڈنگ بڑی ہو جاتی ہے، چھوٹے حصوں میں ریکارڈ کریں۔'),
+    ],
+  },
+  // DEC-145 batch 4 (F-19/F-40): next 10 priority tools.
+  'marla-kanal-acre-converter': {
+    en: [
+      s('Marla, kanal and acre in one conversion',
+        'Enter a value in marla, kanal, acre, square feet or square yards and see it in all five units at once — the units plots and farmland are actually quoted in across Pakistan. Example: a 10 marla plot is 0.5 kanal, 2,722.5 sq ft and 302.5 sq yd; a 1 kanal plot is 20 marla and an acre is 8 kanal (160 marla, 43,560 sq ft).'),
+      s('Which marla? Confirm before you buy or sell',
+        'This converter uses the standard Punjab marla of 272.25 sq ft, so 1 kanal = 5,445 sq ft. Some areas and older records use a 225 sq ft marla, which changes every figure by about 17%. Before a purchase, sale or registry, confirm which marla the local record and the seller are using, and verify the plot dimensions on the ground — area conversion cannot detect an irregular plot shape or a short measurement.'),
+    ],
+    ur: [
+      s('مرلہ، کنال اور ایکڑ ایک ہی تبدیلی میں',
+        'مرلہ، کنال، ایکڑ، مربع فٹ یا مربع گز میں قیمت لکھیں اور پانچوں اکائیاں ایک ساتھ دیکھیں۔ مثال: 10 مرلہ پلاٹ 0.5 کنال، 2,722.5 مربع فٹ اور 302.5 مربع گز ہوتا ہے؛ 1 کنال 20 مرلہ اور 1 ایکڑ 8 کنال ہوتا ہے۔'),
+      s('کون سا مرلہ؟ خرید و فروخت سے پہلے تصدیق کریں',
+        'یہ ٹول پنجاب کا معیاری مرلہ 272.25 مربع فٹ لیتا ہے۔ کچھ علاقوں اور پرانے ریکارڈ میں 225 مربع فٹ کا مرلہ بھی چلتا ہے جس سے ہر عدد بدل جاتا ہے۔ سودے یا رجسٹری سے پہلے مقامی ریکارڈ سے مرلہ کی قسم اور زمین پر پیمائش ضرور تصدیق کریں۔'),
+    ],
+  },
+  'cnic-formatter': {
+    en: [
+      s('13 digits into the 5-7-1 CNIC format',
+        'Type or paste a 13-digit CNIC number with or without dashes or spaces, and the formatter returns it in the standard written form: five digits, dash, seven digits, dash, one digit — for example 35202-1234567-1. It is a typing aid for forms, records and documents where the dashed format is expected.'),
+      s('Formatting is not verification',
+        'This tool only arranges digits you provide; it does not check the number with NADRA, confirm that a card exists, or tell you whose number it is. Any 13 digits will format neatly, including a wrong or invented number, so read the digits back against the card itself. Formatting runs in your browser and nothing is sent anywhere — still, a CNIC number is sensitive personal data, so do not share it publicly or paste it into sites you do not trust.'),
+    ],
+    ur: [
+      s('13 ہندسے 5-7-1 شناختی کارڈ شکل میں',
+        'شناختی کارڈ کے 13 ہندسے ڈیش یا خالی جگہ سمیت یا بغیر لکھیں، ٹول انہیں معیاری شکل میں دے دیتا ہے: پانچ ہندسے، ڈیش، سات ہندسے، ڈیش، ایک ہندسہ — مثلاً 35202-1234567-1۔ فارم اور ریکارڈ میں لکھنے کے لیے مفید ہے۔'),
+      s('شکل دینا تصدیق نہیں ہے',
+        'یہ ٹول صرف ہندسے ترتیب دیتا ہے؛ NADRA سے جانچ نہیں کرتا اور نہ بتاتا ہے کہ کارڈ موجود ہے یا کس کا ہے۔ کوئی بھی 13 ہندسے صاف شکل میں آ جائیں گے، اس لیے اصل کارڈ سے ملا کر پڑھ لیں۔ سب براؤزر میں ہوتا ہے، کچھ کہیں نہیں جاتا — پھر بھی شناختی نمبر حساس معلومات ہے، عوامی طور پر نہ بانٹیں۔'),
+    ],
+  },
+  'hijri-calendar-converter': {
+    en: [
+      s('Gregorian date to Hijri date',
+        'Enter a Gregorian date as YYYY-MM-DD and the converter shows the corresponding Hijri (Islamic) date in English and Urdu, using the calculated Islamic calendar built into your browser. Use it to find the Hijri date of a birthday, a document date, or an upcoming Ramadan or Eid in planning terms.'),
+      s('Calculated calendar vs moon sighting',
+        'The Hijri month in Pakistan begins with the official moon sighting, which can differ from the calculated calendar by one day. Around Ramadan, Eid-ul-Fitr and Eid-ul-Adha, treat this result as a close estimate and follow the announcement of the Ruet-e-Hilal Committee and your local masjid for the actual first day, fasts and holidays.'),
+    ],
+    ur: [
+      s('عیسوی تاریخ سے ہجری تاریخ',
+        'عیسوی تاریخ YYYY-MM-DD کی شکل میں لکھیں، ٹول اس کے برابر ہجری تاریخ انگریزی اور اردو میں دکھا دیتا ہے۔ یہ براؤزر کے حسابی اسلامی کیلنڈر پر مبنی ہے۔'),
+      s('حسابی کیلنڈر اور چاند کی رویت',
+        'پاکستان میں ہجری مہینہ سرکاری رویت سے شروع ہوتا ہے جو حسابی کیلنڈر سے ایک دن آگے پیچھے ہو سکتا ہے۔ رمضان اور عیدین کے قریب اسے قریبی اندازہ سمجھیں اور اصل دن کے لیے رویت ہلال کمیٹی اور مقامی مسجد کے اعلان پر عمل کریں۔'),
+    ],
+  },
+  'prayer-times-any-city': {
+    en: [
+      s('Prayer times for major cities, or your own coordinates',
+        'Pick a city — Lahore, Karachi, Islamabad, Dubai, Riyadh, Makkah, London, New York, Toronto, Sydney, Delhi, Dhaka, Kuala Lumpur or Istanbul — or enter custom latitude, longitude and timezone offset, add the date, and the tool estimates Fajr, sunrise, Dhuhr, Asr, Maghrib and Isha from the position of the sun. Custom coordinates cover villages and towns with no published timetable.'),
+      s('Method, and why your masjid may differ',
+        'The estimate uses Fajr at 18 degrees and Isha at 17 degrees below the horizon, and Asr by the Shafi shadow rule; Hanafi Asr begins later, so Asr here will read earlier than a Hanafi timetable. City presets use the standard timezone without daylight saving, so in DST months abroad the clock times shift by an hour. Local masjid calendars also apply their own conventions and safety minutes, so differences of a few minutes are normal. Use this for planning and travel, and follow your masjid timetable for jamaat.'),
+    ],
+    ur: [
+      s('بڑے شہروں کے نماز اوقات، یا اپنے کوآرڈینیٹ سے',
+        'شہر منتخب کریں — لاہور، کراچی، اسلام آباد، دبئی، ریاض، مکہ، لندن، نیویارک اور دیگر — یا اپنا عرض بلد، طول بلد اور ٹائم زون لکھیں، تاریخ شامل کریں، ٹول سورج کی پوزیشن سے فجر، طلوع، ظہر، عصر، مغرب اور عشاء کا اندازہ لگا دیتا ہے۔'),
+      s('طریقہ، اور مسجد کے وقت سے فرق کیوں',
+        'اندازہ فجر 18 درجے اور عشاء 17 درجے پر، اور عصر شافعی اصول پر مبنی ہے؛ حنفی عصر بعد میں شروع ہوتی ہے اس لیے یہاں عصر پہلے آئے گی۔ شہروں کے لیے معیاری ٹائم زون ہے، ڈے لائٹ سیونگ شامل نہیں۔ جماعت کے لیے اپنی مسجد کے اوقات پر عمل کریں۔'),
+    ],
+  },
+  'pdf-rotator': {
+    en: [
+      s('Fix sideways scanned pages',
+        'Choose a PDF, say which pages to rotate (for example 1-3 or 2,5) and by 90, 180 or 270 degrees, and download a copy with those pages upright. It fixes the common scan problem where a landscape certificate or a phone-scanned page sits sideways in an otherwise correct document. Processing is local; the file is not uploaded.'),
+      s('Rotation flag, not re-drawn content',
+        'Rotation is saved in the page settings and the content itself is untouched, so quality does not change. A few older viewers ignore the rotation flag, so open the result once before submitting it. As with any PDF edit, the copy is a new file: digital signatures will not validate in it, so keep the original.'),
+    ],
+    ur: [
+      s('ترچھے اسکین شدہ صفحات سیدھے کریں',
+        'PDF منتخب کریں، بتائیں کن صفحات کو (مثلاً 1-3 یا 2,5) کتنے درجے (90، 180 یا 270) گھمانا ہے، اور سیدھی کاپی ڈاؤن لوڈ کریں۔ فائل اپلوڈ نہیں ہوتی، سب براؤزر میں ہوتا ہے۔'),
+      s('احتیاط',
+        'گھماؤ صفحے کی سیٹنگ میں محفوظ ہوتا ہے، مواد نہیں بدلتا اس لیے کوالٹی برقرار رہتی ہے۔ کچھ پرانے ویوئر اسے نہیں مانتے، جمع کرانے سے پہلے نتیجہ کھول کر دیکھ لیں۔ اصل فائل رکھیں، نئی کاپی میں ڈیجیٹل دستخط درست نہیں رہیں گے۔'),
+    ],
+  },
+  'pdf-watermark-adder': {
+    en: [
+      s('A diagonal text watermark on every page',
+        'Type your watermark text — CONFIDENTIAL, DRAFT, COPY, your business name — set opacity between 5 and 90 percent, and every page of the PDF gets the same diagonal centred watermark. Offices mark quotations and drafts this way so a printed copy is recognisable at a glance. The document stays in your browser.'),
+      s('A watermark is a label, not protection',
+        'A watermark does not lock the file: the text under it can still be copied, and a determined person can remove or cover the mark. Use low opacity (around 15–25%) so body text stays readable, and check one page before sending. For real access control you need password encryption, which this tool does not add. Keep the clean original.'),
+    ],
+    ur: [
+      s('ہر صفحے پر ترچھا واٹر مارک',
+        'واٹر مارک کا متن لکھیں — CONFIDENTIAL، DRAFT یا کاروبار کا نام — شفافیت 5 سے 90 فیصد رکھیں، اور PDF کے ہر صفحے پر ایک جیسا ترچھا واٹر مارک لگ جائے گا۔ دستاویز براؤزر میں رہتی ہے، اپلوڈ نہیں ہوتی۔'),
+      s('واٹر مارک نشان ہے، حفاظت نہیں',
+        'واٹر مارک فائل کو بند نہیں کرتا: نیچے کا متن کاپی ہو سکتا ہے اور نشان ہٹایا بھی جا سکتا ہے۔ کم شفافیت (15–25 فیصد) رکھیں تاکہ متن پڑھا جا سکے، اور بھیجنے سے پہلے ایک صفحہ دیکھ لیں۔ اصل صاف فائل اپنے پاس رکھیں۔'),
+    ],
+  },
+  'pdf-unlocker': {
+    en: [
+      s('Remove owner restrictions from your own PDF',
+        'Some PDFs open freely but block printing, copying or editing — those are owner restrictions. If your PDF opens without a password, this tool re-saves it without those restrictions so you can print or annotate your own document. Everything runs in your browser; the file is not uploaded.'),
+      s('What it cannot do, stated plainly',
+        'A PDF that asks for a password just to open cannot be unlocked here, and this tool does not guess or crack passwords. For such a file you need the password from whoever issued it; bank statements, for example, usually open with a password the bank tells you. Only remove restrictions from documents you own or have permission to use.'),
+    ],
+    ur: [
+      s('اپنی PDF سے مالک کی پابندیاں ہٹائیں',
+        'کچھ PDF کھل تو جاتی ہیں مگر چھپائی، کاپی یا ترمیم روکتی ہیں — یہ مالک کی پابندیاں ہیں۔ آپ کی PDF بغیر پاس ورڈ کھلتی ہو تو یہ ٹول ان پابندیوں کے بغیر نئی کاپی دے دیتا ہے۔ فائل اپلوڈ نہیں ہوتی۔'),
+      s('جو یہ نہیں کر سکتا، واضح بات',
+        'جو PDF کھلنے کے لیے ہی پاس ورڈ مانگے وہ یہاں نہیں کھلے گی، اور یہ ٹول پاس ورڈ توڑتا بھی نہیں۔ ایسے فائل کا پاس ورڈ جاری کرنے والے سے لیں۔ صرف اپنی یا اجازت والی دستاویز کی پابندی ہٹائیں۔'),
+    ],
+  },
+  'pdf-page-deleter': {
+    en: [
+      s('Remove the pages you do not want to send',
+        'Enter the pages to delete — for example 2 or 4-5 — and download the PDF with those pages gone and the rest in their original order. Typical uses: dropping a blank scanned page, removing an internal page before sharing, or cutting an extra form page a portal does not want. Processing is local.'),
+      s('Check page numbers before deleting',
+        'Page numbers count from 1 as the document opens, which may not match printed page numbers at the bottom of pages. Open the result and confirm the right pages went before you send it, and keep the original file — deletion in the copy cannot be undone, and digital signatures will not validate in the edited copy.'),
+    ],
+    ur: [
+      s('جو صفحات نہیں بھیجنے، وہ ہٹا دیں',
+        'حذف کرنے والے صفحات لکھیں، مثلاً 2 یا 4-5، اور باقی صفحات اصل ترتیب میں ڈاؤن لوڈ کریں۔ خالی اسکین صفحہ یا اندرونی صفحہ ہٹانے کے لیے مفید ہے۔ فائل اپلوڈ نہیں ہوتی۔'),
+      s('حذف سے پہلے صفحہ نمبر جانچیں',
+        'صفحہ نمبر دستاویز کے کھلنے کی ترتیب سے 1 سے شروع ہوتے ہیں، صفحے پر چھپے نمبر سے مختلف ہو سکتے ہیں۔ نتیجہ کھول کر تصدیق کریں اور اصل فائل رکھیں، کیونکہ کاپی میں حذف واپس نہیں ہوتا۔'),
+    ],
+  },
+  'pdf-page-extractor': {
+    en: [
+      s('Pull selected pages into a new PDF',
+        'Enter the pages you need — 1-3,5 style — and download just those pages as a separate PDF with their original content. Send one chapter instead of a whole book, one certificate from a combined scan, or the signed page on its own. This is the same job as the PDF Splitter; use whichever page you landed on. The file is processed locally.'),
+      s('Ranges and what carries over',
+        'A dash means through (3-7 is five pages) and commas separate pages or ranges; numbers beyond the document are ignored, so check the downloaded page count. Extracted pages are copies in a new file: digital signatures will not validate and bookmarks or form fields may not carry over. Keep the original document unchanged.'),
+    ],
+    ur: [
+      s('منتخب صفحات نئی PDF میں نکالیں',
+        'مطلوبہ صفحات لکھیں، مثلاً 1-3,5، اور صرف وہی صفحات الگ PDF میں ڈاؤن لوڈ کریں۔ پوری کتاب کی بجائے ایک باب یا ایک سرٹیفکیٹ بھیجنے کے لیے مفید ہے۔ فائل اپلوڈ نہیں ہوتی۔'),
+      s('احتیاط',
+        'ڈیش کا مطلب "سے تک" ہے اور کاما الگ صفحات کے لیے ہے۔ ڈاؤن لوڈ کے بعد صفحات کی تعداد دیکھ لیں۔ نئی فائل میں ڈیجیٹل دستخط درست نہیں رہیں گے، اصل دستاویز اپنے پاس رکھیں۔'),
+    ],
+  },
+  'pdf-page-reorderer': {
+    en: [
+      s('Put PDF pages in the right order',
+        'Type the new sequence — for example 3,1,2, or a range like 5-1 to reverse a document scanned back to front — and download the PDF rebuilt in that order. It fixes scans fed into a feeder in the wrong order and forms whose pages were merged out of sequence. Processing is local; nothing is uploaded.'),
+      s('Unlisted pages are left out',
+        'Only the pages you list appear in the result, in the order you list them, so list every page if you want to keep them all — a page can also be listed twice to duplicate it. Count the pages in the download against the original before sending, and keep the original file, since signatures will not validate in the rebuilt copy.'),
+    ],
+    ur: [
+      s('PDF صفحات درست ترتیب میں لائیں',
+        'نئی ترتیب لکھیں، مثلاً 3,1,2، یا الٹی اسکین شدہ دستاویز کے لیے 5-1، اور اسی ترتیب میں بنی PDF ڈاؤن لوڈ کریں۔ فائل اپلوڈ نہیں ہوتی، سب براؤزر میں ہوتا ہے۔'),
+      s('جو صفحہ نہیں لکھا، وہ رہ جائے گا',
+        'نتیجے میں صرف لکھے گئے صفحات اسی ترتیب میں آتے ہیں، اس لیے سب رکھنے ہوں تو سب لکھیں۔ ڈاؤن لوڈ کے صفحات اصل سے گن کر ملا لیں اور اصل فائل رکھیں۔'),
     ],
   },
 };
