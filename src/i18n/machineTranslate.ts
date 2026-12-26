@@ -366,6 +366,118 @@ Object.assign(WORDS, {
   review: ['جائزہ','समीक्षा','مراجعة','পর্যালোচনা','revisión','revue','revisão','ulasan','обзор','Überprüfung','レビュー','đánh giá','inceleme','검토','审查','รีวิว','بررسی','repaso','ukaguzi','جائزہ','بیاکتنه','جائزو','semakan','revisione','beoordeling','przegląd','огляд','மதிப்பாய்வு','సమీక్ష'],
 });
 
+// DEC-147: hand-reviewed exact strings, batch 1 (hi, ar, bn, es).
+// Checked line by line against the English; these win over the word
+// dictionary so core sentences and top tool titles read naturally.
+// A language joins the indexing tier only when its tool summaries are
+// reviewed too — until then it stays noindex (quality gate, DEC-140).
+const REVIEWED: Record<string, Record<string, string>> = {
+  hi: {
+    'How to use: choose your file, pick the options, and download the result. The file is processed in your browser and is not uploaded. Free, no login. Keep your original file; editing can change signatures, bookmarks or metadata.': 'उपयोग: अपनी फ़ाइल चुनें, विकल्प चुनें और परिणाम डाउनलोड करें। फ़ाइल आपके ब्राउज़र में प्रोसेस होती है और अपलोड नहीं होती। मुफ़्त, बिना लॉगिन। मूल फ़ाइल संभालकर रखें; संपादन से हस्ताक्षर, बुकमार्क या मेटाडेटा बदल सकता है।',
+    'How to use: enter your text or values, check the result, then copy or download it. Everything runs in your browser and your input is not uploaded. Free, no login. Calculator results are estimates — confirm important figures with the official source.': 'उपयोग: अपना टेक्स्ट या मान लिखें, परिणाम देखें, फिर कॉपी या डाउनलोड करें। सब कुछ आपके ब्राउज़र में चलता है और आपका इनपुट अपलोड नहीं होता। मुफ़्त, बिना लॉगिन। कैलकुलेटर के परिणाम अनुमान हैं — ज़रूरी आँकड़े आधिकारिक स्रोत से जाँचें।',
+    'Browser utilities built by Zainab Fatima.': 'Zainab Fatima द्वारा बनाए गए ब्राउज़र टूल।',
+    'Frequently asked questions': 'अक्सर पूछे जाने वाले सवाल',
+    'Popular free tools': 'लोकप्रिय मुफ़्त टूल',
+    'More free tools': 'और मुफ़्त टूल',
+    'Search tools': 'टूल खोजें',
+    'Is {0} free to use?': 'क्या {0} मुफ़्त है?',
+    'Yes. {0} on ToolKoraHub is completely free, with no login and no paid plan.': 'हाँ। ToolKoraHub पर {0} पूरी तरह मुफ़्त है, बिना लॉगिन और बिना किसी पेड प्लान के।',
+    'Are my files uploaded when I use {0}?': 'क्या {0} इस्तेमाल करने पर मेरी फ़ाइलें अपलोड होती हैं?',
+    'No. {0} runs in your browser, so your files stay on your device and are not uploaded.': 'नहीं। {0} आपके ब्राउज़र में चलता है, इसलिए फ़ाइलें आपके डिवाइस पर ही रहती हैं और अपलोड नहीं होतीं।',
+    'Do I need to install anything or create an account for {0}?': 'क्या {0} के लिए कुछ इंस्टॉल करना या अकाउंट बनाना पड़ता है?',
+    'No. Open {0} in your browser and use it straight away — no installation, no login. It works in 30 languages, including Urdu.': 'नहीं। {0} ब्राउज़र में खोलें और तुरंत इस्तेमाल करें — न इंस्टॉल, न लॉगिन। यह उर्दू समेत 30 भाषाओं में काम करता है।',
+    'PDF Merger': 'PDF मर्जर', 'PDF Splitter': 'PDF स्प्लिटर', 'Image Compressor': 'इमेज कंप्रेसर',
+    'Word Counter': 'शब्द काउंटर', 'Passport Photo Maker': 'पासपोर्ट फ़ोटो मेकर',
+    'Background Remover': 'बैकग्राउंड रिमूवर', 'QR Code Generator': 'QR कोड जनरेटर',
+    'Age Calculator': 'आयु कैलकुलेटर', 'Password Generator': 'पासवर्ड जनरेटर',
+    'Compress Image to 50KB': 'इमेज को 50KB तक कंप्रेस करें',
+    'Compress Image to 20KB': 'इमेज को 20KB तक कंप्रेस करें',
+    'Compress Image to 100KB': 'इमेज को 100KB तक कंप्रेस करें',
+    'Compress Image to 200KB': 'इमेज को 200KB तक कंप्रेस करें',
+    'that run in your browser': 'जो आपके ब्राउज़र में चलते हैं',
+    'files are not uploaded': 'फ़ाइलें अपलोड नहीं होतीं',
+    'No login': 'बिना लॉगिन',
+  },
+  ar: {
+    'How to use: choose your file, pick the options, and download the result. The file is processed in your browser and is not uploaded. Free, no login. Keep your original file; editing can change signatures, bookmarks or metadata.': 'طريقة الاستخدام: اختر ملفك، حدد الخيارات، ثم نزّل النتيجة. تتم معالجة الملف في متصفحك ولا يتم رفعه. مجاني، بدون تسجيل دخول. احتفظ بملفك الأصلي؛ فقد يغيّر التحرير التوقيعات أو الإشارات المرجعية أو البيانات الوصفية.',
+    'How to use: enter your text or values, check the result, then copy or download it. Everything runs in your browser and your input is not uploaded. Free, no login. Calculator results are estimates — confirm important figures with the official source.': 'طريقة الاستخدام: أدخل النص أو القيم، تحقق من النتيجة، ثم انسخها أو نزّلها. كل شيء يعمل في متصفحك ولا يتم رفع ما تدخله. مجاني، بدون تسجيل دخول. نتائج الحاسبات تقديرية — تأكد من الأرقام المهمة من المصدر الرسمي.',
+    'Browser utilities built by Zainab Fatima.': 'أدوات متصفح من صنع Zainab Fatima.',
+    'Frequently asked questions': 'الأسئلة الشائعة',
+    'Popular free tools': 'أدوات مجانية شائعة',
+    'More free tools': 'المزيد من الأدوات المجانية',
+    'Search tools': 'ابحث عن أداة',
+    'Is {0} free to use?': 'هل {0} مجاني؟',
+    'Yes. {0} on ToolKoraHub is completely free, with no login and no paid plan.': 'نعم. {0} على ToolKoraHub مجاني تمامًا، بدون تسجيل دخول وبدون أي خطة مدفوعة.',
+    'Are my files uploaded when I use {0}?': 'هل يتم رفع ملفاتي عند استخدام {0}؟',
+    'No. {0} runs in your browser, so your files stay on your device and are not uploaded.': 'لا. يعمل {0} في متصفحك، لذا تبقى ملفاتك على جهازك ولا يتم رفعها.',
+    'Do I need to install anything or create an account for {0}?': 'هل أحتاج إلى تثبيت شيء أو إنشاء حساب لاستخدام {0}؟',
+    'No. Open {0} in your browser and use it straight away — no installation, no login. It works in 30 languages, including Urdu.': 'لا. افتح {0} في متصفحك واستخدمه فورًا — بدون تثبيت وبدون تسجيل دخول. يعمل بـ30 لغة، منها الأردية.',
+    'PDF Merger': 'دمج PDF', 'PDF Splitter': 'تقسيم PDF', 'Image Compressor': 'ضغط الصور',
+    'Word Counter': 'عدّاد الكلمات', 'Passport Photo Maker': 'صانع صور جواز السفر',
+    'Background Remover': 'إزالة الخلفية', 'QR Code Generator': 'مولّد رمز QR',
+    'Age Calculator': 'حاسبة العمر', 'Password Generator': 'مولّد كلمات المرور',
+    'Compress Image to 50KB': 'ضغط الصورة إلى 50KB',
+    'Compress Image to 20KB': 'ضغط الصورة إلى 20KB',
+    'Compress Image to 100KB': 'ضغط الصورة إلى 100KB',
+    'Compress Image to 200KB': 'ضغط الصورة إلى 200KB',
+    'that run in your browser': 'تعمل في متصفحك',
+    'files are not uploaded': 'لا يتم رفع الملفات',
+    'No login': 'بدون تسجيل دخول',
+  },
+  bn: {
+    'How to use: choose your file, pick the options, and download the result. The file is processed in your browser and is not uploaded. Free, no login. Keep your original file; editing can change signatures, bookmarks or metadata.': 'ব্যবহার: আপনার ফাইল বেছে নিন, অপশন ঠিক করুন, তারপর ফলাফল ডাউনলোড করুন। ফাইলটি আপনার ব্রাউজারেই প্রসেস হয়, আপলোড হয় না। ফ্রি, লগইন ছাড়া। মূল ফাইলটি রেখে দিন; সম্পাদনায় স্বাক্ষর, বুকমার্ক বা মেটাডেটা বদলাতে পারে।',
+    'How to use: enter your text or values, check the result, then copy or download it. Everything runs in your browser and your input is not uploaded. Free, no login. Calculator results are estimates — confirm important figures with the official source.': 'ব্যবহার: আপনার টেক্সট বা মান লিখুন, ফলাফল দেখুন, তারপর কপি বা ডাউনলোড করুন। সবকিছু আপনার ব্রাউজারেই চলে এবং আপনার ইনপুট আপলোড হয় না। ফ্রি, লগইন ছাড়া। ক্যালকুলেটরের ফলাফল অনুমান — জরুরি সংখ্যা অফিসিয়াল উৎস থেকে যাচাই করুন।',
+    'Browser utilities built by Zainab Fatima.': 'Zainab Fatima-এর তৈরি ব্রাউজার টুল।',
+    'Frequently asked questions': 'সাধারণ জিজ্ঞাসা',
+    'Popular free tools': 'জনপ্রিয় ফ্রি টুল',
+    'More free tools': 'আরও ফ্রি টুল',
+    'Search tools': 'টুল খুঁজুন',
+    'Is {0} free to use?': '{0} কি ফ্রি?',
+    'Yes. {0} on ToolKoraHub is completely free, with no login and no paid plan.': 'হ্যাঁ। ToolKoraHub-এ {0} সম্পূর্ণ ফ্রি, লগইন বা পেইড প্ল্যান ছাড়া।',
+    'Are my files uploaded when I use {0}?': '{0} ব্যবহারে কি আমার ফাইল আপলোড হয়?',
+    'No. {0} runs in your browser, so your files stay on your device and are not uploaded.': 'না। {0} আপনার ব্রাউজারেই চলে, তাই ফাইল আপনার ডিভাইসেই থাকে, আপলোড হয় না।',
+    'Do I need to install anything or create an account for {0}?': '{0}-এর জন্য কি কিছু ইনস্টল বা অ্যাকাউন্ট খুলতে হয়?',
+    'No. Open {0} in your browser and use it straight away — no installation, no login. It works in 30 languages, including Urdu.': 'না। {0} ব্রাউজারে খুলেই ব্যবহার করুন — ইনস্টল বা লগইন লাগবে না। এটি উর্দুসহ 30টি ভাষায় কাজ করে।',
+    'PDF Merger': 'PDF মার্জার', 'PDF Splitter': 'PDF স্প্লিটার', 'Image Compressor': 'ইমেজ কম্প্রেসর',
+    'Word Counter': 'শব্দ গণনাকারী', 'Passport Photo Maker': 'পাসপোর্ট ছবি মেকার',
+    'Background Remover': 'ব্যাকগ্রাউন্ড রিমুভার', 'QR Code Generator': 'QR কোড জেনারেটর',
+    'Age Calculator': 'বয়স ক্যালকুলেটর', 'Password Generator': 'পাসওয়ার্ড জেনারেটর',
+    'Compress Image to 50KB': 'ছবি 50KB পর্যন্ত কম্প্রেস করুন',
+    'Compress Image to 20KB': 'ছবি 20KB পর্যন্ত কম্প্রেস করুন',
+    'Compress Image to 100KB': 'ছবি 100KB পর্যন্ত কম্প্রেস করুন',
+    'Compress Image to 200KB': 'ছবি 200KB পর্যন্ত কম্প্রেস করুন',
+    'that run in your browser': 'যা আপনার ব্রাউজারেই চলে',
+    'files are not uploaded': 'ফাইল আপলোড হয় না',
+    'No login': 'লগইন ছাড়া',
+  },
+  es: {
+    'How to use: choose your file, pick the options, and download the result. The file is processed in your browser and is not uploaded. Free, no login. Keep your original file; editing can change signatures, bookmarks or metadata.': 'Cómo usarlo: elige tu archivo, ajusta las opciones y descarga el resultado. El archivo se procesa en tu navegador y no se sube. Gratis, sin registro. Guarda tu archivo original; la edición puede cambiar firmas, marcadores o metadatos.',
+    'How to use: enter your text or values, check the result, then copy or download it. Everything runs in your browser and your input is not uploaded. Free, no login. Calculator results are estimates — confirm important figures with the official source.': 'Cómo usarlo: escribe tu texto o valores, revisa el resultado y cópialo o descárgalo. Todo funciona en tu navegador y lo que escribes no se sube. Gratis, sin registro. Los resultados de las calculadoras son estimaciones: confirma las cifras importantes en la fuente oficial.',
+    'Browser utilities built by Zainab Fatima.': 'Herramientas de navegador creadas por Zainab Fatima.',
+    'Frequently asked questions': 'Preguntas frecuentes',
+    'Popular free tools': 'Herramientas gratuitas populares',
+    'More free tools': 'Más herramientas gratuitas',
+    'Search tools': 'Buscar herramientas',
+    'Is {0} free to use?': '¿{0} es gratis?',
+    'Yes. {0} on ToolKoraHub is completely free, with no login and no paid plan.': 'Sí. {0} en ToolKoraHub es completamente gratis, sin registro y sin plan de pago.',
+    'Are my files uploaded when I use {0}?': '¿Se suben mis archivos al usar {0}?',
+    'No. {0} runs in your browser, so your files stay on your device and are not uploaded.': 'No. {0} funciona en tu navegador, así que tus archivos se quedan en tu dispositivo y no se suben.',
+    'Do I need to install anything or create an account for {0}?': '¿Necesito instalar algo o crear una cuenta para {0}?',
+    'No. Open {0} in your browser and use it straight away — no installation, no login. It works in 30 languages, including Urdu.': 'No. Abre {0} en tu navegador y úsalo al momento: sin instalación y sin registro. Funciona en 30 idiomas, incluido el urdu.',
+    'PDF Merger': 'Unir PDF', 'PDF Splitter': 'Dividir PDF', 'Image Compressor': 'Comprimir imágenes',
+    'Word Counter': 'Contador de palabras', 'Passport Photo Maker': 'Foto de pasaporte',
+    'Background Remover': 'Quitar fondo', 'QR Code Generator': 'Generador de códigos QR',
+    'Age Calculator': 'Calculadora de edad', 'Password Generator': 'Generador de contraseñas',
+    'Compress Image to 50KB': 'Comprimir imagen a 50KB',
+    'Compress Image to 20KB': 'Comprimir imagen a 20KB',
+    'Compress Image to 100KB': 'Comprimir imagen a 100KB',
+    'Compress Image to 200KB': 'Comprimir imagen a 200KB',
+    'that run in your browser': 'que funcionan en tu navegador',
+    'files are not uploaded': 'los archivos no se suben',
+    'No login': 'Sin registro',
+  },
+};
+
 const cache = new Map<string, string>();
 const phraseEntries = Object.entries(PHRASES).sort((a, b) => b[0].length - a[0].length);
 
@@ -409,6 +521,9 @@ export function machineTranslate(text: string, lang: string): string {
   const cached = cache.get(key);
   if (cached !== undefined) return cached;
 
+  const reviewed = REVIEWED[lang]?.[text];
+  if (reviewed) { cache.set(key, reviewed); return reviewed; }
+
   let out = text;
 
   // Converter titles get a natural per-language pattern first, so the
@@ -422,6 +537,13 @@ export function machineTranslate(text: string, lang: string): string {
     return out;
   }
 
+  const reviewedPhrases = REVIEWED[lang];
+  if (reviewedPhrases) {
+    for (const [phrase, replacement] of Object.entries(reviewedPhrases).sort((a, b) => b[0].length - a[0].length)) {
+      if (phrase.includes('{0}')) continue;
+      out = out.replace(new RegExp(escapeRegExp(phrase), 'gi'), replacement);
+    }
+  }
   for (const [phrase, translations] of phraseEntries) {
     const replacement = translations[idx];
     if (!replacement) continue;
