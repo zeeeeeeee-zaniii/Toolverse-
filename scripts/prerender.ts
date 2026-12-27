@@ -666,7 +666,7 @@ function renderPage(
     (r): r is PrerenderPage => Boolean(r) && r!.routePath !== page.routePath,
   );
   const linkPool = page.isHome
-    ? [...hubs, ...popular]
+    ? [...popular, ...hubs]
     : page.isHub
       ? hubs
       : [...(ownHub ? [ownHub] : []), ...sameCategory, ...popular];
@@ -677,7 +677,7 @@ function renderPage(
       seenRoutes.add(r.routePath);
       return true;
     })
-    .slice(0, page.isHome ? 12 : 8);
+    .slice(0, page.isHome ? 24 : 8);
   const relatedLinks = relatedPages
     .map(
       (r) =>

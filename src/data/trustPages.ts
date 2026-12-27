@@ -617,7 +617,7 @@ export const TRUST_PAGES: TrustPage[] = [
 
   {
     slug: 'guide-invoice-for-freelancers',
-    titleEn: 'How to Make a Professional Invoice as a Freelancer (Free, No Login)',
+    titleEn: 'How to Make a Professional Invoice as a Freelancer',
     titleUr: 'فری لانسر کے طور پر پیشہ ورانہ انوائس کیسے بنائیں (مفت، بغیر لاگ ان)',
     descriptionEn: 'What a freelancer invoice must contain, invoice numbering, due dates, tax and discount lines, and how to send it so clients pay on time.',
     descriptionUr: 'فری لانسر انوائس میں کیا ہونا چاہیے، نمبرنگ، ادائیگی کی تاریخ، ٹیکس اور رعایت کی سطریں، اور کلائنٹ سے وقت پر ادائیگی کیسے لی جائے۔',
