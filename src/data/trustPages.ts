@@ -467,7 +467,7 @@ export const TRUST_PAGES: TrustPage[] = [
         'Practical saving follows from the structure: keep monthly use under the slab boundary you are near, shift heavy loads (iron, water pump, AC) out of the same billing period where possible, and read your meter near the reading date so an estimated reading does not push you over a boundary.',
       ]},
       { heading: 'Estimate before the bill arrives', body: [
-        'Use the Bijli Bill Calculator Pakistan on ToolKoraHub: enter your units to see the slab-based estimate and understand which slab you fall in. It is an estimate for planning — tariffs are revised by NEPRA and the government, and the amount payable is always the one printed on your official bill.',
+        'Use the Bijli Bill Calculator Pakistan on ToolKoraHub: enter your units to see the slab-based estimate and understand which slab you fall in. It is an estimate for planning — the calculator uses the S.R.O. 279(I)/2026 domestic tariff (12 Feb 2026, last verified 2026-12-27), tariffs are revised by NEPRA and the government, and the amount payable is always the one printed on your official bill.',
       ]},
     ],
     sectionsUr: [
@@ -598,7 +598,7 @@ export const TRUST_PAGES: TrustPage[] = [
         'Basic salary and most cash allowances are taxable. Some allowances and benefits have specific exemptions or reduced treatment under the Income Tax Ordinance, and approved provident fund, pension and certain investment/donation credits can reduce the final liability when claimed properly in the return. Filer versus non-filer status mainly affects withholding rates on many other transactions; for salary, the slab calculation is the core.',
       ]},
       { heading: 'Estimate, then verify', body: [
-        'The Pakistan Salary Tax Calculator on ToolKoraHub estimates monthly withholding from your monthly salary using current slabs. Slabs are revised in budgets, so treat the result as a planning estimate and verify against your payslip and the FBR slab table for the relevant tax year. This guide is general information, not tax advice for your specific case.',
+        'The Pakistan Salary Tax Calculator on ToolKoraHub estimates monthly withholding from your monthly salary using the FY 2026-27 salaried slabs (Finance Act 2026, last verified 2026-12-27). Slabs are revised in budgets, so treat the result as a planning estimate and verify against your payslip and the FBR slab table for the relevant tax year. This guide is general information, not tax advice for your specific case.',
       ]},
     ],
     sectionsUr: [
