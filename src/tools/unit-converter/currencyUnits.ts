@@ -378,6 +378,115 @@ export function writeCachedCurrencyRates(snapshot: CurrencyRateSnapshot): void {
   }
 }
 
+export const OPEN_ER_API_USD_URL = 'https://open.er-api.com/v6/latest/USD';
+
+/**
+ * Parse an open.er-api.com /v6/latest/USD payload into a snapshot.
+ * Pure (no fetch/storage) so smoke tests can verify conversion math
+ * against a mocked payload. Returns null on any invalid shape —
+ * rates are never invented or partially filled.
+ */
+export function parseOpenErApiRates(
+  payload: unknown,
+  fetchedAtIso: string = new Date().toISOString(),
+): CurrencyRateSnapshot | null {
+  if (!payload || typeof payload !== 'object') return null;
+  const data = payload as {
+    result?: unknown;
+    base_code?: unknown;
+    time_last_update_unix?: unknown;
+    rates?: unknown;
+  };
+  if (data.result !== 'success' || data.base_code !== 'USD') return null;
+  if (!data.rates || typeof data.rates !== 'object') return null;
+  const raw = data.rates as Record<string, unknown>;
+  const rates: Record<string, number> = { USD: 1 };
+  for (const code of CURRENCY_CODES) {
+    if (code === 'USD') continue;
+    const val = raw[code];
+    if (typeof val !== 'number' || !Number.isFinite(val) || val <= 0) return null;
+    rates[code] = val;
+  }
+  if (!isValidCurrencyRatesMap(rates)) return null;
+  const updatedUnix =
+    typeof data.time_last_update_unix === 'number' && Number.isFinite(data.time_last_update_unix)
+      ? data.time_last_update_unix
+      : null;
+  const rateDate = updatedUnix
+    ? new Date(updatedUnix * 1000).toISOString().slice(0, 10)
+    : fetchedAtIso.slice(0, 10);
+  return {
+    base: 'USD',
+    rates,
+    rateDate,
+    fetchedAtIso,
+    sourceLabelEn: 'ExchangeRate-API daily rate (open.er-api.com)',
+    sourceLabelUr: 'ایکسچینج ریٹ API کا روزانہ ریٹ (open.er-api.com)',
+    providerKind: 'open-er-api',
+    isStale: false,
+  };
+}
+
+async function fetchBrowserDirectRates(): Promise<CurrencyRateSnapshot | null> {
+  // Browser-direct: the live site is static (Cloudflare Pages), so there
+  // is no /api server in production. CSP connect-src already allows
+  // https://open.er-api.com (public/_headers).
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    const response = await fetch(OPEN_ER_API_USD_URL, {
+      method: 'GET',
+      signal: controller.signal,
+      headers: { Accept: 'application/json' },
+    });
+    if (!response.ok) return null;
+    return parseOpenErApiRates(await response.json());
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function fetchServerRates(forceRefresh: boolean): Promise<CurrencyRateSnapshot | null> {
+  // Local-dev fallback only: server.ts exposes /api/currency/rates when
+  // running `npm run dev`. On the static live site this 404s/fails and
+  // the browser-direct result (or dated cache) is used instead.
+  try {
+    const url = forceRefresh ? '/api/currency/rates?refresh=1' : '/api/currency/rates';
+    const response = await fetch(url, {
+      method: 'GET',
+      cache: 'no-store',
+      headers: { Accept: 'application/json' },
+    });
+    if (!response.ok) return null;
+    const payload = (await response.json()) as Partial<CurrencyRateSnapshot>;
+    if (
+      payload.base !== 'USD' ||
+      !isValidCurrencyRatesMap(payload.rates) ||
+      typeof payload.rateDate !== 'string' ||
+      typeof payload.fetchedAtIso !== 'string' ||
+      typeof payload.sourceLabelEn !== 'string' ||
+      typeof payload.sourceLabelUr !== 'string' ||
+      (payload.providerKind !== 'gemini-search' && payload.providerKind !== 'open-er-api')
+    ) {
+      return null;
+    }
+    return {
+      base: 'USD',
+      rates: { ...payload.rates, USD: 1 },
+      rateDate: payload.rateDate,
+      fetchedAtIso: payload.fetchedAtIso,
+      sourceLabelEn: payload.sourceLabelEn,
+      sourceLabelUr: payload.sourceLabelUr,
+      providerKind: payload.providerKind,
+      isStale: false,
+    };
+  } catch {
+    return null;
+  }
+}
+
 export async function loadLiveOrCachedCurrencyRates(options?: {
   forceRefresh?: boolean;
 }): Promise<CurrencyRateSnapshot | null> {
@@ -395,56 +504,27 @@ export async function loadLiveOrCachedCurrencyRates(options?: {
     };
   }
 
+  // Daily cache: a snapshot fetched for today (UTC) is reused all day.
   if (!forceRefresh && cached && cached.rateDate === today && !cached.isStale) {
     return cached;
   }
 
-  try {
-    const url = forceRefresh ? '/api/currency/rates?refresh=1' : '/api/currency/rates';
-    const response = await fetch(url, {
-      method: 'GET',
-      cache: 'no-store',
-      headers: { Accept: 'application/json' },
-    });
-    if (!response.ok) {
-      throw new Error('Live rate feed unavailable');
-    }
-    const payload = (await response.json()) as Partial<CurrencyRateSnapshot>;
-    if (
-      payload.base !== 'USD' ||
-      !isValidCurrencyRatesMap(payload.rates) ||
-      typeof payload.rateDate !== 'string' ||
-      typeof payload.fetchedAtIso !== 'string' ||
-      typeof payload.sourceLabelEn !== 'string' ||
-      typeof payload.sourceLabelUr !== 'string' ||
-      (payload.providerKind !== 'gemini-search' && payload.providerKind !== 'open-er-api')
-    ) {
-      throw new Error('Invalid live rate payload');
-    }
-
-    const freshSnapshot: CurrencyRateSnapshot = {
-      base: 'USD',
-      rates: { ...payload.rates, USD: 1 },
-      rateDate: payload.rateDate,
-      fetchedAtIso: payload.fetchedAtIso,
-      sourceLabelEn: payload.sourceLabelEn,
-      sourceLabelUr: payload.sourceLabelUr,
-      providerKind: payload.providerKind,
-      isStale: false,
-    };
-    writeCachedCurrencyRates(freshSnapshot);
-    return freshSnapshot;
-  } catch {
-    if (cached) {
-      return {
-        ...cached,
-        isStale: true,
-        staleReason:
-          typeof navigator !== 'undefined' && navigator.onLine === false
-            ? 'offline'
-            : 'network-fallback',
-      };
-    }
-    return null;
+  const fresh =
+    (await fetchBrowserDirectRates()) ?? (await fetchServerRates(forceRefresh));
+  if (fresh) {
+    writeCachedCurrencyRates(fresh);
+    return fresh;
   }
+
+  if (cached) {
+    return {
+      ...cached,
+      isStale: true,
+      staleReason:
+        typeof navigator !== 'undefined' && navigator.onLine === false
+          ? 'offline'
+          : 'network-fallback',
+    };
+  }
+  return null;
 }

@@ -86,9 +86,17 @@ async function ocrBytes(bytes: Uint8Array, lang: string): Promise<string> {
   const code = lang || 'eng';
   // Single language: small best_int data (~3 MB) from jsDelivr instead of
   // the default ~11 MB file. The image itself never leaves the device.
-  const options = /^[a-z]{3}$/.test(code)
-    ? { langPath: `https://cdn.jsdelivr.net/npm/@tesseract.js-data/${code}@1.0.0/4.0.0_best_int` }
-    : {};
+  // DEC-149: worker/core paths pinned to the exact jsDelivr URLs the CSP
+  // in public/_headers allows in script-src. Without them the OCR worker
+  // (blob:) importScripts() jsDelivr and the browser blocks it, so OCR
+  // silently failed in production. Bump these and _headers together.
+  const options = {
+    workerPath: 'https://cdn.jsdelivr.net/npm/tesseract.js@v7.0.0/dist/worker.min.js',
+    corePath: 'https://cdn.jsdelivr.net/npm/tesseract.js-core@v7.0.0',
+    ...(/^[a-z]{3}$/.test(code)
+      ? { langPath: `https://cdn.jsdelivr.net/npm/@tesseract.js-data/${code}@1.0.0/4.0.0_best_int` }
+      : {}),
+  };
   const worker = await Tesseract.createWorker(code, undefined, options);
   try {
     const { data } = await worker.recognize(new Blob([bytes.slice().buffer as ArrayBuffer]));
