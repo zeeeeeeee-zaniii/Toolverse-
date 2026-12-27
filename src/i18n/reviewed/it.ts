@@ -92,7 +92,7 @@ const REVIEWED_IT: Record<string, string> = {
  "Zakat Calculator Pakistan": "Calcolatrice zakat Pakistan",
  "Calculate zakat at 2.5% on cash, gold and silver above nisab.": "Calcola la zakat al 2,5% su contanti, oro e argento oltre il nisab.",
  "Pakistan Salary Tax Calculator": "Tasse sullo stipendio in Pakistan",
- "Estimate monthly salary tax in Pakistan from annual income slabs you can edit.": "Stima le tasse mensili sullo stipendio in Pakistan in base a scaglioni di reddito annuo modificabili.",
+ "Estimate monthly salary tax in Pakistan using FY 2026-27 salaried slabs (Finance Act 2026).": "Stima le tasse mensili sullo stipendio in Pakistan con gli scaglioni salariali 2026-27 (Finance Act 2026).",
  "Bijli Bill Calculator Pakistan": "Bolletta elettrica Pakistan",
  "Estimate a Pakistan electricity bill from units using residential slab rates (protected and unprotected), with editable charges.": "Stima una bolletta elettrica in Pakistan dai kWh consumati con tariffe residenziali a scaglioni, protette e non protette, e costi modificabili.",
  "Marla Kanal Acre Converter": "Converti marla, kanal e acri",

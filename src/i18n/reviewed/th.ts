@@ -92,7 +92,7 @@ const REVIEWED_TH: Record<string, string> = {
  "Zakat Calculator Pakistan": "เครื่องคำนวณซะกาตปากีสถาน",
  "Calculate zakat at 2.5% on cash, gold and silver above nisab.": "คำนวณซะกาต 2.5% จากเงินสด ทอง และเงินที่เกินนิซาบ.",
  "Pakistan Salary Tax Calculator": "เครื่องคำนวณภาษีเงินเดือนปากีสถาน",
- "Estimate monthly salary tax in Pakistan from annual income slabs you can edit.": "ประมาณภาษีเงินเดือนรายเดือนในปากีสถานจากขั้นรายได้ต่อปีที่คุณแก้ไขได้.",
+ "Estimate monthly salary tax in Pakistan using FY 2026-27 salaried slabs (Finance Act 2026).": "ประมาณภาษีเงินเดือนรายเดือนในปากีสถานโดยใช้อัตราเงินเดือนปีงบประมาณ 2026-27 (Finance Act 2026)",
  "Bijli Bill Calculator Pakistan": "เครื่องคำนวณค่าไฟปากีสถาน",
  "Estimate a Pakistan electricity bill from units using residential slab rates (protected and unprotected), with editable charges.": "ประมาณค่าไฟในปากีสถานจากจำนวนหน่วยด้วยอัตราที่อยู่อาศัยแบบขั้นบันได (แบบคุ้มครองและไม่คุ้มครอง) พร้อมค่าธรรมเนียมที่แก้ไขได้.",
  "Marla Kanal Acre Converter": "แปลงมาร์ลา คานัล และเอเคอร์",

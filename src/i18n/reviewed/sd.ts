@@ -92,7 +92,7 @@ const REVIEWED_SD: Record<string, string> = {
  "Zakat Calculator Pakistan": "زڪوات ڪيلڪيوليٽر پاڪستان",
  "Calculate zakat at 2.5% on cash, gold and silver above nisab.": "نصاب کان مٿي نقدي، سون ۽ چانديءَ تي 2.5% جي حساب سان زڪوات معلوم ڪريو۔",
  "Pakistan Salary Tax Calculator": "پاڪستان پگهار ٽيڪس ڪيلڪيوليٽر",
- "Estimate monthly salary tax in Pakistan from annual income slabs you can edit.": "سالانه آمدني جي بدلائي سگهجندڙ سليبن مان پاڪستان ۾ مهيني پگهار ٽيڪس جو اندازو لڳايو۔",
+ "Estimate monthly salary tax in Pakistan using FY 2026-27 salaried slabs (Finance Act 2026).": "مالي سال 2026-27 جي پگهار سليبن (Finance Act 2026) سان پاڪستان ۾ مهيني پگهار ٽيڪس جو اندازو لڳايو۔",
  "Bijli Bill Calculator Pakistan": "بجلي بل ڪيلڪيوليٽر پاڪستان",
  "Estimate a Pakistan electricity bill from units using residential slab rates (protected and unprotected), with editable charges.": "يونٽن، گهراڻي سليب ريٽن (محفوظ ۽ غير محفوظ) ۽ بدلائي سگهجندڙ چارجن سان پاڪستان ۾ بجلي بل جو اندازو لڳايو۔",
  "Marla Kanal Acre Converter": "مرلا ڪنال ايڪڙ ڪنورٽر",

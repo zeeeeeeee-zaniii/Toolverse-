@@ -92,7 +92,7 @@ const REVIEWED_VI: Record<string, string> = {
  "Zakat Calculator Pakistan": "Tính zakat Pakistan",
  "Calculate zakat at 2.5% on cash, gold and silver above nisab.": "Tính zakat ở mức 2,5% trên tiền mặt, vàng và bạc vượt mức nisab.",
  "Pakistan Salary Tax Calculator": "Tính thuế lương Pakistan",
- "Estimate monthly salary tax in Pakistan from annual income slabs you can edit.": "Ước tính thuế lương hằng tháng ở Pakistan dựa trên các bậc thu nhập năm có thể chỉnh sửa.",
+ "Estimate monthly salary tax in Pakistan using FY 2026-27 salaried slabs (Finance Act 2026).": "Ước tính thuế lương hằng tháng ở Pakistan bằng các bậc lương năm tài chính 2026-27 (Finance Act 2026).",
  "Bijli Bill Calculator Pakistan": "Tính tiền điện Pakistan",
  "Estimate a Pakistan electricity bill from units using residential slab rates (protected and unprotected), with editable charges.": "Ước tính hóa đơn điện ở Pakistan theo số điện dùng, với giá điện sinh hoạt theo bậc (được bảo vệ và không được bảo vệ) và các khoản phí có thể chỉnh sửa.",
  "Marla Kanal Acre Converter": "Chuyển đổi marla, kanal và acre",

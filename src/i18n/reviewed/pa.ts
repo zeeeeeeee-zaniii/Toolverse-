@@ -92,7 +92,7 @@ const REVIEWED_PA: Record<string, string> = {
  "Zakat Calculator Pakistan": "پاکستان زکوٰۃ کیلکولیٹر",
  "Calculate zakat at 2.5% on cash, gold and silver above nisab.": "نصاب توں ودھ نقدی، سونے تے چاندی اتے 2.5% زکوٰۃ دا حساب لاؤ۔",
  "Pakistan Salary Tax Calculator": "پاکستان تنخواہ ٹیکس کیلکولیٹر",
- "Estimate monthly salary tax in Pakistan from annual income slabs you can edit.": "سالانہ آمدنی دے بدلن جوگے سلیب توں پاکستان وچ ماہانہ تنخواہ ٹیکس دا اندازہ لاؤ۔",
+ "Estimate monthly salary tax in Pakistan using FY 2026-27 salaried slabs (Finance Act 2026).": "مالی سال 2026-27 دے تنخواہ سلیب (فنانس ایکٹ 2026) نال پاکستان وچ ماہانہ تنخواہ ٹیکس دا اندازہ لاؤ۔",
  "Bijli Bill Calculator Pakistan": "پاکستان بجلی بل کیلکولیٹر",
  "Estimate a Pakistan electricity bill from units using residential slab rates (protected and unprotected), with editable charges.": "یونٹاں توں رہائشی سلیب ریٹ (محفوظ تے غیر محفوظ) تے بدلن جوگے خرچیاں نال پاکستان دے بجلی بل دا اندازہ لاؤ۔",
  "Marla Kanal Acre Converter": "مرلہ کنال ایکڑ کنورٹر",

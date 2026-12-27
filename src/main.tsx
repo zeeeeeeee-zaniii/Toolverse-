@@ -23,8 +23,8 @@ class AppErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <main className="min-h-screen flex items-center justify-center p-6" style={{ backgroundColor: 'var(--tv-ground, #fbf7ec)', color: 'var(--tv-ink, #17120e)' }}>
-          <div className="max-w-md w-full rounded-2xl border p-6 space-y-4 text-center" style={{ backgroundColor: 'var(--tv-surface, #ffffff)', borderColor: 'var(--tv-hairline, rgba(182,139,58,0.28))' }}>
+        <main className="min-h-screen flex items-center justify-center p-6 tv-bg-ground-fbf7ec tv-c-ink-17120e">
+          <div className="max-w-md w-full rounded-2xl border p-6 space-y-4 text-center tv-bg-surface-ffffff tv-bc-hairline-rgba-182-139-58-0p28">
             <h1 className="text-xl font-bold">Unable to open this page cleanly</h1>
             <p className="text-sm opacity-80">
               Please refresh once to clear saved page files and reload ToolKoraHub on this device.
@@ -32,8 +32,7 @@ class AppErrorBoundary extends React.Component<
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="px-4 py-2.5 rounded-xl text-sm font-semibold"
-              style={{ backgroundColor: 'var(--tv-burgundy, #731a2f)', color: '#fffdf9' }}
+              className="px-4 py-2.5 rounded-xl text-sm font-semibold tv-bg-burgundy-731a2f tv-c-fffdf9"
             >
               Reload ToolKoraHub
             </button>

@@ -92,7 +92,7 @@ const REVIEWED_SW: Record<string, string> = {
  "Zakat Calculator Pakistan": "Kikokotoo cha Zaka Pakistan",
  "Calculate zakat at 2.5% on cash, gold and silver above nisab.": "Kokotoa zaka kwa asilimia 2.5 kwenye fedha taslimu, dhahabu na fedha zilizo juu ya nisabu.",
  "Pakistan Salary Tax Calculator": "Kikokotoo Kodi ya Mshahara Pakistan",
- "Estimate monthly salary tax in Pakistan from annual income slabs you can edit.": "Kadiria kodi ya mshahara wa kila mwezi nchini Pakistan kutoka viwango vya mapato ya mwaka unavyoweza kuhariri.",
+ "Estimate monthly salary tax in Pakistan using FY 2026-27 salaried slabs (Finance Act 2026).": "Kadiria kodi ya mshahara wa kila mwezi nchini Pakistan kwa viwango vya mishahara 2026-27 (Finance Act 2026).",
  "Bijli Bill Calculator Pakistan": "Kikokotoo Bili ya Umeme Pakistan",
  "Estimate a Pakistan electricity bill from units using residential slab rates (protected and unprotected), with editable charges.": "Kadiria bili ya umeme ya Pakistan kutoka uniti kwa kutumia viwango vya makazi vilivyolindwa na visivyolindwa, pamoja na gharama unazoweza kuhariri.",
  "Marla Kanal Acre Converter": "Kubadili Marla, Kanal na Ekari",

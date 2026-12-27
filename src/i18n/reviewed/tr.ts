@@ -92,7 +92,7 @@ const REVIEWED_TR: Record<string, string> = {
  "Zakat Calculator Pakistan": "Pakistan Zekât Hesaplayıcı",
  "Calculate zakat at 2.5% on cash, gold and silver above nisab.": "Nisap miktarının üzerindeki nakit, altın ve gümüş üzerinden %2,5 zekât hesapla.",
  "Pakistan Salary Tax Calculator": "Pakistan Maaş Vergisi Hesaplayıcı",
- "Estimate monthly salary tax in Pakistan from annual income slabs you can edit.": "Pakistan'da aylık maaş vergisini düzenleyebileceğin yıllık gelir dilimlerinden tahmin et.",
+ "Estimate monthly salary tax in Pakistan using FY 2026-27 salaried slabs (Finance Act 2026).": "Pakistan'da aylık maaş vergisini 2026-27 maaş dilimleriyle (Finance Act 2026) tahmin et.",
  "Bijli Bill Calculator Pakistan": "Pakistan Elektrik Faturası Hesaplayıcı",
  "Estimate a Pakistan electricity bill from units using residential slab rates (protected and unprotected), with editable charges.": "Pakistan elektrik faturasını birimlere göre, korumalı ve korumasız konut dilim tarifeleri ve düzenlenebilir ücretlerle tahmin et.",
  "Marla Kanal Acre Converter": "Marla, Kanal ve Acre Dönüştürücü",

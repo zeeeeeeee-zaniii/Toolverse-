@@ -92,7 +92,7 @@ const REVIEWED_NL: Record<string, string> = {
  "Zakat Calculator Pakistan": "Zakatcalculator Pakistan",
  "Calculate zakat at 2.5% on cash, gold and silver above nisab.": "Bereken 2,5% zakat over contant geld, goud en zilver boven de nisab.",
  "Pakistan Salary Tax Calculator": "Pakistaanse loonbelastingcalculator",
- "Estimate monthly salary tax in Pakistan from annual income slabs you can edit.": "Schat de maandelijkse loonbelasting in Pakistan op basis van aanpasbare jaarinkomensschijven.",
+ "Estimate monthly salary tax in Pakistan using FY 2026-27 salaried slabs (Finance Act 2026).": "Schat de maandelijkse loonbelasting in Pakistan op basis van de loonschijven 2026-27 (Finance Act 2026).",
  "Bijli Bill Calculator Pakistan": "Bijli-rekeningcalculator Pakistan",
  "Estimate a Pakistan electricity bill from units using residential slab rates (protected and unprotected), with editable charges.": "Schat een Pakistaanse elektriciteitsrekening op basis van eenheden en residentiële schijftarieven (beschermd en onbeschermd), met aanpasbare kosten.",
  "Marla Kanal Acre Converter": "Marla, kanal en acre omzetten",

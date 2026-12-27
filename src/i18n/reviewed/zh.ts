@@ -92,7 +92,7 @@ const REVIEWED_ZH: Record<string, string> = {
  "Zakat Calculator Pakistan": "巴基斯坦天课计算器",
  "Calculate zakat at 2.5% on cash, gold and silver above nisab.": "按 2.5% 计算超过尼萨布（nisab）的现金、黄金和白银应缴的天课。",
  "Pakistan Salary Tax Calculator": "巴基斯坦工资税计算器",
- "Estimate monthly salary tax in Pakistan from annual income slabs you can edit.": "根据可编辑的年收入税级估算巴基斯坦的月工资税。",
+ "Estimate monthly salary tax in Pakistan using FY 2026-27 salaried slabs (Finance Act 2026).": "根据2026-27财年工资税级（Finance Act 2026）估算巴基斯坦的月工资税。",
  "Bijli Bill Calculator Pakistan": "巴基斯坦电费计算器",
  "Estimate a Pakistan electricity bill from units using residential slab rates (protected and unprotected), with editable charges.": "根据用电度数和住宅分档电价（受保护与不受保护）估算巴基斯坦电费，费用项目可编辑。",
  "Marla Kanal Acre Converter": "Marla、Kanal、Acre 转换",

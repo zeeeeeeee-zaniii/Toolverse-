@@ -92,7 +92,7 @@ const REVIEWED_TA: Record<string, string> = {
  "Zakat Calculator Pakistan": "பாகிஸ்தான் ஜகாத் கணிப்பான்",
  "Calculate zakat at 2.5% on cash, gold and silver above nisab.": "நிசாபுக்கு மேலுள்ள பணம், தங்கம் மற்றும் வெள்ளியின் மீது 2.5% ஜகாத்தைக் கணக்கிடுங்கள்.",
  "Pakistan Salary Tax Calculator": "பாகிஸ்தான் சம்பள வரி கணிப்பான்",
- "Estimate monthly salary tax in Pakistan from annual income slabs you can edit.": "நீங்கள் திருத்தக்கூடிய ஆண்டு வருமான அடுக்குகளிலிருந்து பாகிஸ்தானில் மாதாந்திர சம்பள வரியை மதிப்பிடுங்கள்.",
+ "Estimate monthly salary tax in Pakistan using FY 2026-27 salaried slabs (Finance Act 2026).": "2026-27 நிதியாண்டு சம்பள வரி அடுக்குகளை (Finance Act 2026) பயன்படுத்தி பாகிஸ்தானில் மாதாந்திர சம்பள வரியை மதிப்பிடுங்கள்.",
  "Bijli Bill Calculator Pakistan": "பாகிஸ்தான் மின்சாரக் கட்டணக் கணிப்பான்",
  "Estimate a Pakistan electricity bill from units using residential slab rates (protected and unprotected), with editable charges.": "திருத்தக்கூடிய கட்டணங்களுடன், குடியிருப்பு அடுக்கு விலைகளைப் (பாதுகாக்கப்பட்ட மற்றும் பாதுகாக்கப்படாத) பயன்படுத்தி அலகுகளிலிருந்து பாகிஸ்தான் மின்சாரக் கட்டணத்தை மதிப்பிடுங்கள்.",
  "Marla Kanal Acre Converter": "மர்லா கனால் ஏக்கர் மாற்றி",

@@ -92,7 +92,7 @@ const REVIEWED_TL: Record<string, string> = {
  "Zakat Calculator Pakistan": "Kalkulator ng Zakat sa Pakistan",
  "Calculate zakat at 2.5% on cash, gold and silver above nisab.": "Kalkulahin ang zakat na 2.5% sa cash, ginto, at pilak na higit sa nisab.",
  "Pakistan Salary Tax Calculator": "Kalkulator ng Buwis sa Suweldo sa Pakistan",
- "Estimate monthly salary tax in Pakistan from annual income slabs you can edit.": "Tantiyahin ang buwanang buwis sa suweldo sa Pakistan mula sa taunang income slab na maaari mong baguhin.",
+ "Estimate monthly salary tax in Pakistan using FY 2026-27 salaried slabs (Finance Act 2026).": "Tantiyahin ang buwanang buwis sa suweldo sa Pakistan gamit ang mga salary slab ng FY 2026-27 (Finance Act 2026).",
  "Bijli Bill Calculator Pakistan": "Kalkulator ng Bijli Bill sa Pakistan",
  "Estimate a Pakistan electricity bill from units using residential slab rates (protected and unprotected), with editable charges.": "Tantiyahin ang singil sa kuryente sa Pakistan mula sa unit gamit ang residential slab rate (protected at unprotected) na may nababagong singil.",
  "Marla Kanal Acre Converter": "Tagapalit ng Marla, Kanal, at Acre",

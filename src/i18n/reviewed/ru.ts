@@ -92,7 +92,7 @@ const REVIEWED_RU: Record<string, string> = {
  "Zakat Calculator Pakistan": "Калькулятор закята в Пакистане",
  "Calculate zakat at 2.5% on cash, gold and silver above nisab.": "Рассчитывайте закят в размере 2,5% с наличных денег, золота и серебра сверх нисаба.",
  "Pakistan Salary Tax Calculator": "Калькулятор налога на зарплату в Пакистане",
- "Estimate monthly salary tax in Pakistan from annual income slabs you can edit.": "Оценивайте ежемесячный налог на зарплату в Пакистане по редактируемым годовым шкалам дохода.",
+ "Estimate monthly salary tax in Pakistan using FY 2026-27 salaried slabs (Finance Act 2026).": "Оценивайте ежемесячный налог на зарплату в Пакистане по ставкам для наёмных работников на 2026-27 год (Finance Act 2026).",
  "Bijli Bill Calculator Pakistan": "Калькулятор счёта за электричество в Пакистане",
  "Estimate a Pakistan electricity bill from units using residential slab rates (protected and unprotected), with editable charges.": "Оценивайте счёт за электричество в Пакистане по числу потреблённых единиц, используя бытовые тарифы по шкалам (защищённые и незащищённые) и редактируемые сборы.",
  "Marla Kanal Acre Converter": "Конвертер marla, kanal и acre",

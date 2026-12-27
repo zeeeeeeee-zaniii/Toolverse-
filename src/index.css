@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @import "./styles/tokens.css";
+@import "./styles/inline-utilities.css";
+@import "./styles/static-fallback.css";
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
