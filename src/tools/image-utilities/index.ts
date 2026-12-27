@@ -90,7 +90,7 @@ const specs: ImageToolSpec[] = [
       return { formattedResult: `${hex} · rgb(${p[0]}, ${p[1]}, ${p[2]})`, detailText: `Pixel (${x}, ${y}) of ${r.width}×${r.height}, alpha ${p[3]}.` }; } },
 ];
 const paletteSpec = (slug: string, title: string, kw: string[]): ImageToolSpec => ({
-  slug, titleEn: title, summaryEn: 'Extract the dominant colour palette from an image, free in your browser.', keywords: kw,
+  slug, titleEn: title, summaryEn: `${title}: extract the dominant colours from an image, free in your browser.`, keywords: kw,
   methodText: 'sampled colour buckets, share %', fields: [num('count', 'Colours (2-12)', 6)],
   run: async (ctx) => { const r = await ctx.raster(); const cols = dominantColours(r, Math.max(2, Math.min(12, Math.floor(+ctx.values.count))));
     return { formattedResult: cols.map((c) => `${c.hex} (${c.share}%)`).join('\n'), detailText: `Dominant colours of ${r.width}×${r.height}, sampled locally.` }; },
@@ -102,7 +102,7 @@ specs.push(
   paletteSpec('colour-palette-from-image', 'Colour Palette From Image', ['colour palette image']),
 );
 const histSpec = (slug: string, title: string, kw: string[]): ImageToolSpec => ({
-  slug, titleEn: title, summaryEn: 'See the colour histogram of an image, free in your browser.', keywords: kw,
+  slug, titleEn: title, summaryEn: `${title}: see red, green, blue and luminance distribution of an image.`, keywords: kw,
   methodText: '16-bin per-channel histogram', fields: [],
   run: async (ctx) => { const r = await ctx.raster(); const h = histogram(r); const total = r.width * r.height;
     const line = (label: string, bins: number[]) => `${label}: ` + bins.map((n) => `${Math.round(n / total * 100)}%`).join(' ');
@@ -163,7 +163,7 @@ specs.push(
   { slug: 'ico-converter', titleEn: 'ICO Converter', summaryEn: 'Convert an image to ICO format, free in your browser.', keywords: ['ico converter'], methodText: 'PNG-embedded ICO', fields: [num('size', 'Icon size (16-256)', 64)],
     run: async (ctx) => { const r = await ctx.raster(); const bytes = encodeIco(r, +ctx.values.size);
       return { formattedResult: `ICO ready — ${formatBytes(bytes.length)}`, detailText: 'Centre-cropped square icon.', downloadBytes: bytes, downloadName: outName(ctx.fileName, 'converted', 'ico'), downloadMime: 'image/x-icon' }; } },
-  { slug: 'svg-optimizer', titleEn: 'SVG Optimizer', summaryEn: 'Shrink SVG code by removing comments, metadata and extra whitespace.', keywords: ['svg optimizer', 'optimize svg'], methodText: 'comment/metadata/whitespace removal, ids kept', fields: [],
+  { slug: 'svg-optimizer', titleEn: 'SVG Optimiser', summaryEn: 'Shrink SVG code by removing comments, metadata and extra whitespace.', keywords: ['svg optimizer', 'optimize svg'], methodText: 'comment/metadata/whitespace removal, ids kept', fields: [],
     run: async (ctx) => { if (ctx.format !== 'SVG') throw new Error('Choose an SVG file for the SVG optimizer.');
       const r = optimizeSvg(new TextDecoder().decode(ctx.bytes));
       return { formattedResult: `${formatBytes(r.before)} → ${formatBytes(r.after)} (${r.before ? Math.round((1 - r.after / r.before) * 100) : 0}% smaller)`,

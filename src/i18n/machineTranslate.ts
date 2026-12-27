@@ -479,6 +479,16 @@ const REVIEWED: Record<string, Record<string, string>> = {
 };
 
 const cache = new Map<string, string>();
+
+// DEC-148: reviewed priority titles/summaries (hi/ar/bn/es) live in a
+// lazy chunk so the main bundle stays small; registering merges them
+// into REVIEWED and clears cached machine translations for that lang.
+export function registerReviewed(lang: string, entries: Record<string, string>): void {
+  REVIEWED[lang] = { ...(REVIEWED[lang] ?? {}), ...entries };
+  for (const key of [...cache.keys()]) {
+    if (key.startsWith(`${lang}\u0000`)) cache.delete(key);
+  }
+}
 const phraseEntries = Object.entries(PHRASES).sort((a, b) => b[0].length - a[0].length);
 
 function escapeRegExp(s: string): string {

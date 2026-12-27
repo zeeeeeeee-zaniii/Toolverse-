@@ -245,10 +245,12 @@ function readBannerDismissed(): boolean {
 function syncLocaleUrl(nextLang: Lang, nextView: PageView, replace = false) {
   try {
     const targetPath = buildLocalePath(nextLang, nextView);
-    const params = new URLSearchParams(window.location.search);
-    if (replace) {
-      params.delete('lang');
-    }
+    // DEC-148 (F-23): canonical URLs carry no tracking/query duplicates;
+    // only the homepage search q survives normalisation.
+    const incoming = new URLSearchParams(window.location.search);
+    const params = new URLSearchParams();
+    const q = incoming.get('q');
+    if (q && nextView === 'home') params.set('q', q);
     const qs = params.toString();
     const search = qs ? `?${qs}` : '';
     const hash = window.location.hash || '';
@@ -277,6 +279,50 @@ function upsertHeadMeta(selector: string, createEl: () => HTMLElement, apply: (e
 export default function App() {
   const initialRoute = useMemo(() => parseLocaleRouteFromLocation(), []);
   const [lang, setLang] = useState<Lang>(initialRoute.lang);
+  // DEC-148: lazy-load hand-reviewed priority titles/summaries/core
+  // for the active language only (main bundle stays lean, 28 languages).
+  const [, setReviewedTick] = useState(0);
+  useEffect(() => {
+    const loaders: Record<string, () => Promise<{ default: Record<string, string> }>> = {
+      hi: () => import('./i18n/reviewed/hi'),
+      ar: () => import('./i18n/reviewed/ar'),
+      bn: () => import('./i18n/reviewed/bn'),
+      es: () => import('./i18n/reviewed/es'),
+      fr: () => import('./i18n/reviewed/fr'),
+      pt: () => import('./i18n/reviewed/pt'),
+      id: () => import('./i18n/reviewed/id'),
+      ru: () => import('./i18n/reviewed/ru'),
+      de: () => import('./i18n/reviewed/de'),
+      ja: () => import('./i18n/reviewed/ja'),
+      vi: () => import('./i18n/reviewed/vi'),
+      tr: () => import('./i18n/reviewed/tr'),
+      ko: () => import('./i18n/reviewed/ko'),
+      zh: () => import('./i18n/reviewed/zh'),
+      th: () => import('./i18n/reviewed/th'),
+      fa: () => import('./i18n/reviewed/fa'),
+      tl: () => import('./i18n/reviewed/tl'),
+      sw: () => import('./i18n/reviewed/sw'),
+      pa: () => import('./i18n/reviewed/pa'),
+      ps: () => import('./i18n/reviewed/ps'),
+      sd: () => import('./i18n/reviewed/sd'),
+      ms: () => import('./i18n/reviewed/ms'),
+      it: () => import('./i18n/reviewed/it'),
+      nl: () => import('./i18n/reviewed/nl'),
+      pl: () => import('./i18n/reviewed/pl'),
+      uk: () => import('./i18n/reviewed/uk'),
+      ta: () => import('./i18n/reviewed/ta'),
+      te: () => import('./i18n/reviewed/te'),
+    };
+    const load = loaders[lang];
+    if (!load) return;
+    let cancelled = false;
+    Promise.all([import('./i18n/machineTranslate'), load()]).then(([mt, rp]) => {
+      if (cancelled) return;
+      mt.registerReviewed(lang, rp.default);
+      setReviewedTick((t) => t + 1);
+    }).catch(() => undefined);
+    return () => { cancelled = true; };
+  }, [lang]);
   const [view, setView] = useState<PageView>(initialRoute.view);
   const [manifest, setManifest] = useState<Slice1PublicManifest | null>(readCachedManifest);
   const [savedIds, setSavedIds] = useState<string[]>(() => readStringArray(STORAGE_KEYS.saved));
@@ -573,8 +619,12 @@ export default function App() {
     window.document.title = pageTitle;
 
     const origin = window.location.origin;
-    const canonicalUrl = `${origin}${buildLocalePath(lang, view)}`;
-    const enUrl = `${origin}${buildLocalePath('en', view)}`;
+    // DEC-148 (F-20): a not-found page must not canonicalise to a
+    // made-up /not-found/ URL; point it at the locale home (noindex
+    // already set above).
+    const canonicalView = view === 'not-found' || engineRouteMissing ? 'home' : view;
+    const canonicalUrl = `${origin}${buildLocalePath(lang, canonicalView)}`;
+    const enUrl = `${origin}${buildLocalePath('en', canonicalView)}`;
 
     upsertHeadMeta(
       'meta[name="description"]',

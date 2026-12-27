@@ -2668,6 +2668,34 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
         'یہ صرف درخواست ہے، رسائی نہیں روکتی اور فائل ہر کوئی پڑھ سکتا ہے، خفیہ راستے نہ لکھیں۔ حفاظت کے لیے لاگ ان اور نتائج سے ہٹانے کے لیے noindex استعمال کریں۔'),
     ],
   },
+  'pdf-password-protect': {
+    en: [
+      s('Real AES-256 encryption, not a label',
+        'Choose a PDF, set a password, and download a copy encrypted with AES-256 (the ISO 32000-2 R=6 standard used by modern PDF readers). The file will not open in Chrome, Acrobat or any standard reader without your password. Everything runs in your browser; the PDF and password are never uploaded.',
+        'You can also set a separate owner password and permission flags for printing and copying. Permission flags are honoured by standard readers but are advisory — a determined person with the open password can strip them. The open password is the real protection.'),
+      s('Before you encrypt',
+        'Keep the original and store the password somewhere safe. A lost password cannot be recovered by us or anyone else — that is what real encryption means. Use a password you do not reuse elsewhere for sensitive documents, and test-open the encrypted copy once before deleting or sending anything. Encrypting a PDF that already carries a digital signature invalidates that signature, so sign after encrypting only if your reader workflow supports it; normally you choose one or the other.'),
+    ],
+    ur: [
+      s('اصل AES-256 انکرپشن', 'PDF منتخب کریں، پاس ورڈ لگائیں اور AES-256 سے محفوظ نقل ڈاؤن لوڈ کریں۔ فائل آپ کے پاس ورڈ کے بغیر کسی معیاری ریڈر میں نہیں کھلے گی۔ سب کچھ براؤزر میں ہوتا ہے، فائل اور پاس ورڈ اپلوڈ نہیں ہوتے۔',
+        'پرنٹ اور کاپی کی اجازت بھی مقرر کر سکتے ہیں، مگر یہ اجازتیں مشورتی ہیں؛ اصل حفاظت کھولنے والا پاس ورڈ ہے۔'),
+      s('احتیاط', 'اصل فائل اور پاس ورڈ محفوظ رکھیں۔ گم شدہ پاس ورڈ کوئی واپس نہیں لا سکتا، یہی اصل انکرپشن کا مطلب ہے۔ بھیجنے سے پہلے محفوظ نقل ایک بار کھول کر آزما لیں۔'),
+    ],
+  },
+  'pdf-digital-signature': {
+    en: [
+      s('A cryptographic signature that breaks if the document changes',
+        'Enter your name and reason, and the tool adds a real PKCS#7 digital signature to the PDF in your browser. If anyone changes even one byte afterwards, signature verification fails — that tamper-evidence is what a typed signature picture cannot give you. The RSA-2048 certificate is generated on your device; the private key never leaves browser memory and is not stored.',
+        'This is different from the PDF Signature Adder, which draws a visible typed signature. This tool signs cryptographically; combine both if you want a visible name and a verifiable signature.'),
+      s('Honest limit: self-signed means integrity, not identity',
+        'The certificate is self-signed, so readers such as Acrobat will show the signature as valid but the signer identity as untrusted or unknown. Anyone can generate a certificate with any name, so this proves the document was not altered after signing, not who signed it. For legally trusted identity you need a certificate issued by a recognised certificate authority. There is also no trusted timestamp; the signing time is your device clock. Already-signed or encrypted PDFs are refused rather than silently broken.'),
+    ],
+    ur: [
+      s('دستاویز بدلے تو دستخط ٹوٹ جاتا ہے', 'نام اور وجہ لکھیں، ٹول براؤزر میں اصل PKCS#7 ڈیجیٹل دستخط لگا دیتا ہے۔ بعد میں ایک بائٹ بھی بدلے تو تصدیق ناکام ہو جاتی ہے۔ سرٹیفکیٹ آپ کے آلے پر بنتا ہے اور نجی کلید براؤزر سے باہر نہیں جاتی۔'),
+      s('ایماندارانہ حد', 'سرٹیفکیٹ خود دستخط شدہ ہے، اس لیے یہ ثابت کرتا ہے کہ دستاویز بعد میں نہیں بدلی، یہ نہیں کہ دستخط کس نے کیے۔ قانونی شناخت کے لیے مستند ادارے کا سرٹیفکیٹ چاہیے۔ پہلے سے دستخط شدہ یا انکرپٹڈ PDF قبول نہیں کی جاتی تاکہ موجودہ دستخط نہ ٹوٹے۔'),
+    ],
+  },
+
 };
 
 // Calculator methodology (F-48/F-85): formula + source + disclaimer for

@@ -655,7 +655,7 @@ const specs: TextToolSpec[] = [
   },
   {
     slug: 'csv-to-markdown-converter',
-    titleEn: 'CSV to Markdown Converter',
+    titleEn: 'CSV to Markdown Table Converter',
     titleUr: 'سی ایس وی سے مارک ڈاؤن کنورٹر (CSV to Markdown Converter)',
     summaryEn: 'Convert CSV data into a Markdown table for docs and READMEs.',
     summaryUr: 'سی ایس وی ڈیٹا کو دستاویزات کے لیے مارک ڈاؤن جدول میں بدلیں۔',
@@ -669,7 +669,7 @@ const specs: TextToolSpec[] = [
   },
   {
     slug: 'json-to-markdown-converter',
-    titleEn: 'JSON to Markdown Converter',
+    titleEn: 'JSON to Markdown Table Converter',
     titleUr: 'جے سن سے مارک ڈاؤن کنورٹر (JSON to Markdown Converter)',
     summaryEn: 'Turn a JSON array of objects into a Markdown table.',
     summaryUr: 'جے سن اشیاء کی فہرست کو مارک ڈاؤن جدول میں بدلیں۔',

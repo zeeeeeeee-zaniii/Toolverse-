@@ -57,6 +57,65 @@ import {
   TOOL_CONTENT,
   type ToolContentSection,
 } from '../src/data/toolContent.ts';
+import { registerReviewed } from '../src/i18n/machineTranslate.ts';
+import REVIEWED_HI from '../src/i18n/reviewed/hi.ts';
+import REVIEWED_AR from '../src/i18n/reviewed/ar.ts';
+import REVIEWED_BN from '../src/i18n/reviewed/bn.ts';
+import REVIEWED_ES from '../src/i18n/reviewed/es.ts';
+import REVIEWED_FR from '../src/i18n/reviewed/fr.ts';
+import REVIEWED_PT from '../src/i18n/reviewed/pt.ts';
+import REVIEWED_ID from '../src/i18n/reviewed/id.ts';
+import REVIEWED_RU from '../src/i18n/reviewed/ru.ts';
+import REVIEWED_DE from '../src/i18n/reviewed/de.ts';
+import REVIEWED_JA from '../src/i18n/reviewed/ja.ts';
+import REVIEWED_VI from '../src/i18n/reviewed/vi.ts';
+import REVIEWED_TR from '../src/i18n/reviewed/tr.ts';
+import REVIEWED_KO from '../src/i18n/reviewed/ko.ts';
+import REVIEWED_ZH from '../src/i18n/reviewed/zh.ts';
+import REVIEWED_TH from '../src/i18n/reviewed/th.ts';
+import REVIEWED_FA from '../src/i18n/reviewed/fa.ts';
+import REVIEWED_TL from '../src/i18n/reviewed/tl.ts';
+import REVIEWED_SW from '../src/i18n/reviewed/sw.ts';
+import REVIEWED_PA from '../src/i18n/reviewed/pa.ts';
+import REVIEWED_PS from '../src/i18n/reviewed/ps.ts';
+import REVIEWED_SD from '../src/i18n/reviewed/sd.ts';
+import REVIEWED_MS from '../src/i18n/reviewed/ms.ts';
+import REVIEWED_IT from '../src/i18n/reviewed/it.ts';
+import REVIEWED_NL from '../src/i18n/reviewed/nl.ts';
+import REVIEWED_PL from '../src/i18n/reviewed/pl.ts';
+import REVIEWED_UK from '../src/i18n/reviewed/uk.ts';
+import REVIEWED_TA from '../src/i18n/reviewed/ta.ts';
+import REVIEWED_TE from '../src/i18n/reviewed/te.ts';
+
+// DEC-148: reviewed priority titles+summaries+core, all 28 languages.
+registerReviewed('hi', REVIEWED_HI);
+registerReviewed('ar', REVIEWED_AR);
+registerReviewed('bn', REVIEWED_BN);
+registerReviewed('es', REVIEWED_ES);
+registerReviewed('fr', REVIEWED_FR);
+registerReviewed('pt', REVIEWED_PT);
+registerReviewed('id', REVIEWED_ID);
+registerReviewed('ru', REVIEWED_RU);
+registerReviewed('de', REVIEWED_DE);
+registerReviewed('ja', REVIEWED_JA);
+registerReviewed('vi', REVIEWED_VI);
+registerReviewed('tr', REVIEWED_TR);
+registerReviewed('ko', REVIEWED_KO);
+registerReviewed('zh', REVIEWED_ZH);
+registerReviewed('th', REVIEWED_TH);
+registerReviewed('fa', REVIEWED_FA);
+registerReviewed('tl', REVIEWED_TL);
+registerReviewed('sw', REVIEWED_SW);
+registerReviewed('pa', REVIEWED_PA);
+registerReviewed('ps', REVIEWED_PS);
+registerReviewed('sd', REVIEWED_SD);
+registerReviewed('ms', REVIEWED_MS);
+registerReviewed('it', REVIEWED_IT);
+registerReviewed('nl', REVIEWED_NL);
+registerReviewed('pl', REVIEWED_PL);
+registerReviewed('uk', REVIEWED_UK);
+registerReviewed('ta', REVIEWED_TA);
+registerReviewed('te', REVIEWED_TE);
 
 // Priority core workspaces (route = /<lang>/<slug>/).
 const PRIORITY_CORE_SLUGS = [
@@ -128,6 +187,8 @@ const PRIORITY_ENGINE_TOOLS: Array<{ slug: string; urDescription: string }> = [
   { slug: 'pdf-page-extractor', urDescription: 'PDF سے منتخب صفحات الگ فائل میں نکالیں — مفت، براؤزر میں۔' },
   { slug: 'pdf-page-reorderer', urDescription: 'PDF صفحات کی ترتیب بدلیں — مفت، براؤزر میں، بغیر اپلوڈ کے۔' },
   { slug: 'pdf-signature-adder', urDescription: 'PDF دستاویز پر دستخط شامل کریں — مفت، براؤزر میں۔' },
+  { slug: 'pdf-password-protect', urDescription: 'PDF پر اصل AES-256 پاس ورڈ لگائیں — فائل بغیر پاس ورڈ نہیں کھلے گی، مفت اور بغیر اپلوڈ کے۔' },
+  { slug: 'pdf-digital-signature', urDescription: 'PDF پر اصل کرپٹوگرافک ڈیجیٹل دستخط لگائیں — تبدیلی پر دستخط ٹوٹ جاتا ہے، مفت اور براؤزر میں۔' },
   { slug: 'pdf-form-filler', urDescription: 'PDF فارم کے خانے بھریں اور ڈاؤن لوڈ کریں — مفت، براؤزر میں۔' },
   { slug: 'pdf-editor', urDescription: 'PDF پر متن اور نوٹ شامل کر کے ایڈٹ کریں — مفت، براؤزر میں، بغیر اپلوڈ کے۔' },
   { slug: 'pdf-to-excel-converter', urDescription: 'PDF کا متن Excel فائل میں بدلیں — مفت، براؤزر میں۔' },
@@ -475,8 +536,9 @@ function renderPage(
   const canonical = urlFor(lang);
 
   // DEC-140 tier: hreflang only for indexed EN+UR (+x-default below).
+  const hreflangTag = (l: Lang) => (l === 'ur' ? 'ur-PK' : l);
   const hreflang = (['en', 'ur'] as Lang[]).map(
-    (l) => `    <link rel="alternate" hreflang="${l}" href="${escAttr(urlFor(l))}" />`,
+    (l) => `    <link rel="alternate" hreflang="${hreflangTag(l)}" href="${escAttr(urlFor(l))}" />`,
   ).join('\n');
 
   // DEC-137: one @graph — the page entity, FAQPage (mirrors the visible
@@ -487,12 +549,48 @@ function renderPage(
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': page.isHome ? 'WebSite' : 'WebApplication',
+        '@type': page.isHome
+          ? 'WebSite'
+          : page.isHub
+            ? 'CollectionPage'
+            : page.bodySections
+              ? 'Article'
+              : 'WebApplication',
+        '@id': `${canonical}#webpage`,
         name: heading,
+        isPartOf: { '@id': `${origin}/#website` },
+        publisher: { '@id': `${origin}/#organization` },
+        ...(page.isHome
+          ? {
+              potentialAction: {
+                '@type': 'SearchAction',
+                target: {
+                  '@type': 'EntryPoint',
+                  urlTemplate: `${origin}/${lang}/?q={search_term_string}`,
+                },
+                'query-input': 'required name=search_term_string',
+              },
+            }
+          : {}),
+        ...(page.isHub && page.hubSections
+          ? {
+              mainEntity: {
+                '@type': 'ItemList',
+                itemListElement: page.hubSections
+                  .flatMap((sec) => sec.tools)
+                  .map((t, i) => ({
+                    '@type': 'ListItem',
+                    position: i + 1,
+                    name: cleanTitle(loc(t.title, lang)),
+                    url: `${origin}/${lang}/${t.routePath}/`,
+                  })),
+              },
+            }
+          : {}),
         url: canonical,
         description,
         inLanguage: lang,
-        ...(page.isHome
+        ...(page.isHome || page.isHub || page.bodySections
           ? {}
           : {
               applicationCategory: 'UtilitiesApplication',
@@ -506,6 +604,7 @@ function renderPage(
       },
       {
         '@type': 'Organization',
+        '@id': `${origin}/#organization`,
         name: 'ToolKoraHub',
         url: `${origin}/`,
         logo: `${origin}/logo.webp`,
@@ -633,7 +732,10 @@ function renderPage(
       });
     }
     const guidance = page.categorySlug ? CATEGORY_GUIDANCE[page.categorySlug] : undefined;
-    if (guidance && !toolContent) contentBlock += sectionHtml(guidance[lang]);
+    // DEC-148 (F-44/F-45): category guidance (PDF limits/signatures,
+    // image EXIF/formats) appends on every such page, not only when
+    // unique content is absent.
+    if (guidance) contentBlock += sectionHtml(guidance[lang]);
   }
 
   const staticBody =
@@ -677,7 +779,7 @@ function renderPage(
   html = html.replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/, '');
   html = html.replace(
     /<html lang="[^"]*" dir="[^"]*"/,
-    `<html lang="${lang}" dir="${isRtlLang(lang) ? 'rtl' : 'ltr'}"`,
+    `<html lang="${({ ur: 'ur-PK', pa: 'pa-PK', sd: 'sd-PK', zh: 'zh-Hans' } as Record<string, string>)[lang] ?? lang}" dir="${isRtlLang(lang) ? 'rtl' : 'ltr'}"`,
   );
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${escText(title)}</title>`);
   html = html.replace(
@@ -813,6 +915,12 @@ export function prerenderPriorityPages(
       seoTitle: core.seoTitle,
       seoDescription: core.seoDescription,
       category: core.category,
+      // DEC-148: core PDF/image pages get the same category guidance.
+      categorySlug: slug.startsWith('pdf-') || slug === 'image-to-pdf'
+        ? 'pdf-utilities'
+        : slug.startsWith('image-')
+          ? 'image-utilities'
+          : undefined,
     });
   }
 

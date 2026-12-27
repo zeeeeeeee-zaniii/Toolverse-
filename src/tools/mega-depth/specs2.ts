@@ -497,7 +497,7 @@ export const fileMega2: FileToolSpec[] = [
   toRtfTool('json-to-rtf-converter', 'JSON to RTF Converter', 'JSON',
     '{\n  "name": "ToolKoraHub",\n  "owner": "Zainab Fatima",\n  "free": true\n}',
     (s) => JSON.stringify(parseJson(s), null, 2), 'Pretty-printed JSON inside RTF'),
-  fmk('file-organizer', 'File Organizer', 'Plan folders for a list of file names, grouped by type.',
+  fmk('file-organizer', 'File Organiser', 'Plan folders for a list of file names, grouped by type.',
     ['file organizer', 'organize files'],
     [fa('names', 'File names, one per line', 'photo.jpg\ninvoice.pdf\nnotes.docx\nsong.mp3\nlogo.png\nbudget.xlsx\nvideo.mp4\nscript.js')],
     (c) => {

@@ -3,7 +3,7 @@
 // build-time prerender, so static HTML and the app never disagree.
 // English and Urdu are hand-written; other locales fall back to English
 // and are noindex under the EN+UR indexing tier until human quality.
-export type TrustPageSlug = 'privacy' | 'about' | 'terms' | 'contact' | 'dmca' | 'privacy-proof' | 'guide-form-photo-sizes' | 'guide-urdu-tools' | 'guide-bijli-bill-slab' | 'guide-zakat-calculation' | 'guide-pdf-for-online-forms' | 'guide-marla-kanal-acre' | 'guide-salary-tax-pakistan';
+export type TrustPageSlug = 'privacy' | 'about' | 'terms' | 'contact' | 'dmca' | 'privacy-proof' | 'guide-form-photo-sizes' | 'guide-urdu-tools' | 'guide-bijli-bill-slab' | 'guide-zakat-calculation' | 'guide-pdf-for-online-forms' | 'guide-marla-kanal-acre' | 'guide-salary-tax-pakistan' | 'guide-invoice-for-freelancers';
 
 export interface TrustSection {
   heading: string;
@@ -615,6 +615,37 @@ export const TRUST_PAGES: TrustPage[] = [
     ],
   },
 
+  {
+    slug: 'guide-invoice-for-freelancers',
+    titleEn: 'How to Make a Professional Invoice as a Freelancer (Free, No Login)',
+    titleUr: 'فری لانسر کے طور پر پیشہ ورانہ انوائس کیسے بنائیں (مفت، بغیر لاگ ان)',
+    descriptionEn: 'What a freelancer invoice must contain, invoice numbering, due dates, tax and discount lines, and how to send it so clients pay on time.',
+    descriptionUr: 'فری لانسر انوائس میں کیا ہونا چاہیے، نمبرنگ، ادائیگی کی تاریخ، ٹیکس اور رعایت کی سطریں، اور کلائنٹ سے وقت پر ادائیگی کیسے لی جائے۔',
+    sectionsEn: [
+      { heading: 'The five things every invoice needs', body: [
+        'A professional invoice contains: your name or business name and contact, the client name, a unique invoice number, the issue date and payment due date, and an itemised list of work with quantity, rate and amount for each line. Add the total, any tax or discount as its own line, and clear payment instructions (bank, wallet or payment link). Missing payment instructions are the most common reason a finished job is paid late.',
+        'Number invoices in sequence (for example INV-001, INV-002) and never reuse a number, even for a cancelled invoice. Sequential numbers make your records, tax filing and client follow-ups simple to audit.',
+      ]},
+      { heading: 'Due dates, deposits and late payment', body: [
+        'State the due date as a calendar date, not only "Net 30", so there is no argument about when the clock started. For new clients, a 50% advance before work starts is normal practice for freelancers in Pakistan and protects both sides. If payment is late, send a polite reminder with the invoice attached again; most late payments are forgetfulness, not refusal.',
+      ]},
+      { heading: 'Make it free in your browser', body: [
+        'The Invoice Generator Hub on ToolKoraHub gathers invoice, receipt and quotation tools that run in your browser with no login and no upload, so client names and amounts stay on your device. Check the total, tax line and bank details once before sending, and keep a copy of every invoice you issue. This guide is general information, not tax or legal advice; confirm tax treatment for your income with FBR guidance or an accountant.',
+      ]},
+    ],
+    sectionsUr: [
+      { heading: 'ہر انوائس کی پانچ ضروری چیزیں', body: [
+        'پیشہ ورانہ انوائس میں آپ کا نام اور رابطہ، کلائنٹ کا نام، منفرد انوائس نمبر، جاری ہونے اور ادائیگی کی تاریخ، اور کام کی تفصیل مقدار، شرح اور رقم کے ساتھ ہوتی ہے۔ کل رقم، ٹیکس یا رعایت الگ سطر میں اور ادائیگی کی واضح ہدایات ضرور لکھیں؛ یہی نہ ہونا ادائیگی میں تاخیر کی سب سے عام وجہ ہے۔',
+        'انوائس نمبر ترتیب سے رکھیں، مثلاً INV-001، INV-002، اور منسوخ انوائس کا نمبر بھی دوبارہ استعمال نہ کریں۔',
+      ]},
+      { heading: 'ادائیگی کی تاریخ اور ایڈوانس', body: [
+        'ادائیگی کی تاریخ کیلنڈر کی تاریخ کے طور پر لکھیں تاکہ کوئی ابہام نہ رہے۔ نئے کلائنٹ سے کام شروع کرنے سے پہلے 50 فیصد ایڈوانس پاکستان میں فری لانسرز کا عام معمول ہے اور دونوں فریقوں کی حفاظت کرتا ہے۔ تاخیر ہو تو انوائس دوبارہ منسلک کر کے شائستگی سے یاد دہانی بھیجیں۔',
+      ]},
+      { heading: 'براؤزر میں مفت بنائیں', body: [
+        'ToolKoraHub کا انوائس جنریٹر ہب انوائس، رسید اور کوٹیشن کے ٹولز ایک جگہ دیتا ہے، بغیر لاگ ان اور بغیر اپلوڈ کے، اس لیے کلائنٹ کی معلومات آپ کے آلے پر رہتی ہیں۔ بھیجنے سے پہلے کل رقم اور بینک تفصیل ایک بار دیکھ لیں اور ہر انوائس کی نقل اپنے پاس رکھیں۔ یہ عمومی معلومات ہے، ٹیکس مشورہ نہیں۔',
+      ]},
+    ],
+  },
 ];
 
 export const TRUST_PAGE_SLUGS = TRUST_PAGES.map((p) => p.slug);

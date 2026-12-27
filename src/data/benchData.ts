@@ -1,4 +1,5 @@
 import { machineTranslate } from '../i18n/machineTranslate';
+import { UI_FALLBACKS } from './uiFallbacks';
 
 export type Lang = 'en' | 'ur' | 'hi' | 'ar' | 'bn' | 'es' | 'fr' | 'pt' | 'id' | 'ru' | 'de' | 'ja' | 'vi' | 'tr' | 'ko' | 'zh' | 'th' | 'fa' | 'tl' | 'sw' | 'pa' | 'ps' | 'sd' | 'ms' | 'it' | 'nl' | 'pl' | 'uk' | 'ta' | 'te';
 export const SUPPORTED_LANGS: Lang[] = ['en', 'ur', 'hi', 'ar', 'bn', 'es', 'fr', 'pt', 'id', 'ru', 'de', 'ja', 'vi', 'tr', 'ko', 'zh', 'th', 'fa', 'tl', 'sw', 'pa', 'ps', 'sd', 'ms', 'it', 'nl', 'pl', 'uk', 'ta', 'te'];
@@ -40,8 +41,8 @@ export function localeForLang(lang: Lang): string {
   const map: Record<Lang, string> = {
     en: 'en-US', ur: 'ur-PK', hi: 'hi-IN', ar: 'ar', bn: 'bn-BD', es: 'es',
     fr: 'fr', pt: 'pt', id: 'id', ru: 'ru', de: 'de', ja: 'ja', vi: 'vi',
-    tr: 'tr', ko: 'ko', zh: 'zh-CN', th: 'th', fa: 'fa', tl: 'fil', sw: 'sw',
-    pa: 'pa-PK', ps: 'ps', sd: 'sd', ms: 'ms', it: 'it', nl: 'nl', pl: 'pl',
+    tr: 'tr', ko: 'ko', zh: 'zh-Hans', th: 'th', fa: 'fa', tl: 'fil', sw: 'sw',
+    pa: 'pa-PK', ps: 'ps', sd: 'sd-PK', ms: 'ms', it: 'it', nl: 'nl', pl: 'pl',
     uk: 'uk', ta: 'ta', te: 'te',
   };
   return map[lang];
@@ -176,6 +177,7 @@ export type CorePageView =
   | 'guide-pdf-for-online-forms'
   | 'guide-marla-kanal-acre'
   | 'guide-salary-tax-pakistan'
+  | 'guide-invoice-for-freelancers'
   | 'not-found';
 export type PageView = CorePageView | `${string}/${string}`;
 
@@ -3596,7 +3598,7 @@ const UI_COPY_BASE = {
     statsUploadedLabel: 'कभी अपलोड नहीं',
     statsLanguagesLabel: 'योजनाबद्ध भाषाएँ',
     trustCardBadge: 'केवल इस डिवाइस पर चल रहा है — 0 बाइट',
-    trustCardSub: 'हर टूल सीधे आपके ब्राउज़र की मेमोरी में चलता है। इंटरनेट बंद होने पर भी।',
+    trustCardSub: 'हर टूल आपके ब्राउज़र में चलता है। पहली बार आने के बाद खोले गए टूल ऑफ़लाइन भी काम कर सकते हैं।',
     marqueeAriaLabel: 'विशेष ब्राउज़र टूल टिकर',
     filterAllLabel: 'सभी',
     openToolCta: 'टूल खोलें',
@@ -3731,7 +3733,7 @@ const UI_COPY_BASE = {
     statsUploadedLabel: 'تم رفعها عبر التاريخ',
     statsLanguagesLabel: 'لغة مخططة',
     trustCardBadge: 'يعمل على هذا الجهاز فقط — 0 بايت',
-    trustCardSub: 'كل أداة تعمل داخل ذاكرة متصفحك مباشرة. حتى بدون إنترنت.',
+    trustCardSub: 'كل أداة تعمل داخل متصفحك. الأدوات التي فتحتها يمكن أن تواصل العمل دون إنترنت بعد زيارتك الأولى.',
     marqueeAriaLabel: 'شريط أدوات المتصفح المميزة',
     filterAllLabel: 'الكل',
     openToolCta: 'فتح الأداة',
@@ -3876,7 +3878,7 @@ const UI_COPY_BASE = {
     statsUploadedLabel: 'কখনও আপলোড হয়নি',
     statsLanguagesLabel: 'পরিকল্পিত ভাষা',
     trustCardBadge: 'শুধু এই ডিভাইসেই চলছে — 0 B',
-    trustCardSub: 'প্রতিটি টুল সরাসরি আপনার ব্রাউজার মেমোরিতে চলে। এমনকি অফলাইনেও।',
+    trustCardSub: 'প্রতিটি টুল আপনার ব্রাউজারে চলে। প্রথমবার আসার পর খোলা টুলগুলো অফলাইনেও কাজ করতে পারে।',
     marqueeAriaLabel: 'নির্বাচিত ব্রাউজার টুলগুলোর সারি',
     filterAllLabel: 'সব',
     openToolCta: 'টুল খুলুন',
@@ -4023,7 +4025,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     statsUploadedLabel: "subidos alguna vez",
     statsLanguagesLabel: "idiomas previstos",
     trustCardBadge: "Solo en este dispositivo — 0 B",
-    trustCardSub: "Cada herramienta funciona en la memoria de tu navegador, incluso sin conexión.",
+    trustCardSub: 'Cada herramienta funciona en tu navegador. Las que ya abriste pueden seguir funcionando sin conexión tras tu primera visita.',
     filterAllLabel: "Todo",
     openToolCta: "Abrir herramienta",
     liveBenchBadge: "Contador rápido",
@@ -4139,7 +4141,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     statsUploadedLabel: "envoyés",
     statsLanguagesLabel: "langues prévues",
     trustCardBadge: "Uniquement sur cet appareil — 0 B",
-    trustCardSub: "Chaque outil fonctionne dans la mémoire de votre navigateur, même hors ligne.",
+    trustCardSub: 'Chaque outil fonctionne dans votre navigateur. Ceux que vous avez ouverts peuvent continuer hors ligne après votre première visite.',
     filterAllLabel: "Tout",
     openToolCta: "Ouvrir l’outil",
     liveBenchBadge: "Compteur rapide",
@@ -4247,7 +4249,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     statsUploadedLabel: "enviados",
     statsLanguagesLabel: "idiomas planejados",
     trustCardBadge: "Só neste dispositivo — 0 B",
-    trustCardSub: "Cada ferramenta funciona na memória do seu navegador, mesmo offline.",
+    trustCardSub: 'Cada ferramenta funciona no seu navegador. As que você já abriu podem continuar funcionando offline após a primeira visita.',
     filterAllLabel: "Tudo",
     openToolCta: "Abrir ferramenta",
     liveBenchBadge: "Contador rápido",
@@ -4355,7 +4357,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     statsUploadedLabel: "pernah diunggah",
     statsLanguagesLabel: "bahasa direncanakan",
     trustCardBadge: "Hanya di perangkat ini — 0 B",
-    trustCardSub: "Setiap alat berjalan di memori browser Anda, bahkan offline.",
+    trustCardSub: 'Setiap alat berjalan di browser Anda. Alat yang sudah dibuka dapat tetap bekerja offline setelah kunjungan pertama.',
     filterAllLabel: "Semua",
     openToolCta: "Buka alat",
     liveBenchBadge: "Penghitung cepat",
@@ -4463,7 +4465,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     statsUploadedLabel: "загружено",
     statsLanguagesLabel: "языков запланировано",
     trustCardBadge: "Только на этом устройстве — 0 Б",
-    trustCardSub: "Каждый инструмент работает в памяти браузера, даже офлайн.",
+    trustCardSub: 'Каждый инструмент работает в вашем браузере. Открытые инструменты могут продолжать работать офлайн после первого визита.',
     filterAllLabel: "Все",
     openToolCta: "Открыть инструмент",
     liveBenchBadge: "Быстрый счётчик",
@@ -4571,7 +4573,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     statsUploadedLabel: "jemals hochgeladen",
     statsLanguagesLabel: "geplante Sprachen",
     trustCardBadge: "Nur auf diesem Gerät — 0 B",
-    trustCardSub: "Jedes Werkzeug läuft im Speicher deines Browsers, auch offline.",
+    trustCardSub: 'Jedes Werkzeug läuft in deinem Browser. Geöffnete Werkzeuge können nach dem ersten Besuch auch offline weiterarbeiten.',
     filterAllLabel: "Alle",
     openToolCta: "Werkzeug öffnen",
     liveBenchBadge: "Schnellzähler",
@@ -4679,7 +4681,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     statsUploadedLabel: "アップロード",
     statsLanguagesLabel: "予定言語",
     trustCardBadge: "この端末のみ — 0 B",
-    trustCardSub: "すべてのツールはブラウザのメモリで動作し、オフラインでも使えます。",
+    trustCardSub: 'すべてのツールはブラウザで動作します。開いたツールは初回訪問後、オフラインでも使える場合があります。',
     filterAllLabel: "すべて",
     openToolCta: "ツールを開く",
     liveBenchBadge: "クイックカウンター",
@@ -4787,7 +4789,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     statsUploadedLabel: "đã tải lên",
     statsLanguagesLabel: "ngôn ngữ dự kiến",
     trustCardBadge: "Chỉ trên thiết bị này — 0 B",
-    trustCardSub: "Mỗi công cụ chạy trong bộ nhớ trình duyệt, kể cả ngoại tuyến.",
+    trustCardSub: 'Mọi công cụ đều chạy trong trình duyệt của bạn. Công cụ đã mở có thể tiếp tục hoạt động ngoại tuyến sau lần truy cập đầu tiên.',
     filterAllLabel: "Tất cả",
     openToolCta: "Mở công cụ",
     liveBenchBadge: "Bộ đếm nhanh",
@@ -4895,7 +4897,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     statsUploadedLabel: "yüklenen",
     statsLanguagesLabel: "planlanan dil",
     trustCardBadge: "Yalnızca bu cihazda — 0 B",
-    trustCardSub: "Her araç tarayıcı belleğinde çalışır, çevrimdışı bile.",
+    trustCardSub: 'Her araç tarayıcınızda çalışır. Açtığınız araçlar ilk ziyaretinizden sonra çevrimdışı da çalışmaya devam edebilir.',
     filterAllLabel: "Tümü",
     openToolCta: "Aracı aç",
     liveBenchBadge: "Hızlı sayaç",
@@ -5003,7 +5005,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     statsUploadedLabel: "업로드됨",
     statsLanguagesLabel: "예정 언어",
     trustCardBadge: "이 기기에서만 — 0 B",
-    trustCardSub: "모든 도구는 브라우저 메모리에서 실행되며 오프라인에서도 됩니다.",
+    trustCardSub: '모든 도구는 브라우저에서 실행됩니다. 연 도구는 첫 방문 이후 오프라인에서도 계속 작동할 수 있습니다.',
     filterAllLabel: "전체",
     openToolCta: "도구 열기",
     liveBenchBadge: "빠른 카운터",
@@ -5110,7 +5112,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     statsUploadedLabel: "已上传",
     statsLanguagesLabel: "计划语言",
     trustCardBadge: "只在此设备 — 0 B",
-    trustCardSub: "所有工具都在浏览器内存中运行，离线也能用。",
+    trustCardSub: '所有工具都在您的浏览器中运行。打开过的工具在首次访问后可继续离线使用。',
     filterAllLabel: "全部",
     openToolCta: "打开工具",
     liveBenchBadge: "快速计数器",
@@ -5218,7 +5220,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     statsUploadedLabel: "อัปโหลดแล้ว",
     statsLanguagesLabel: "ภาษาที่วางแผน",
     trustCardBadge: "อุปกรณ์นี้เท่านั้น — 0 B",
-    trustCardSub: "ทุกเครื่องมือทำงานในหน่วยความจำเบราว์เซอร์และใช้แบบออฟไลน์ได้",
+    trustCardSub: 'ทุกเครื่องมือทำงานในเบราว์เซอร์ของคุณ เครื่องมือที่เปิดแล้วอาจทำงานออฟไลน์ต่อได้หลังการเข้าชมครั้งแรก',
     filterAllLabel: "ทั้งหมด",
     openToolCta: "เปิดเครื่องมือ",
     liveBenchBadge: "ตัวนับด่วน",
@@ -5326,7 +5328,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     statsUploadedLabel: "بارگذاری‌شده",
     statsLanguagesLabel: "زبان‌های برنامه‌ریزی‌شده",
     trustCardBadge: "فقط این دستگاه — ۰ B",
-    trustCardSub: "همه ابزارها در حافظه مرورگر اجرا می‌شوند و آفلاین هم کار می‌کنند.",
+    trustCardSub: 'همه ابزارها در مرورگر شما اجرا می‌شوند. ابزارهای بازشده پس از نخستین بازدید می‌توانند آفلاین هم کار کنند.',
     filterAllLabel: "همه",
     openToolCta: "باز کردن ابزار",
     liveBenchBadge: "شمارنده سریع",
@@ -5434,7 +5436,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     statsUploadedLabel: "Na-upload",
     statsLanguagesLabel: "Mga planong wika",
     trustCardBadge: "Device na ito lang — 0 B",
-    trustCardSub: "Lahat ng tool ay tumatakbo sa memorya ng browser at gumagana offline.",
+    trustCardSub: 'Lahat ng tool ay tumatakbo sa iyong browser. Ang mga nabuksan mo ay maaaring gumana offline pagkatapos ng unang pagbisita.',
     filterAllLabel: "Lahat",
     openToolCta: "Buksan ang tool",
     liveBenchBadge: "Mabilis na tagabilang",
@@ -5542,7 +5544,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     statsUploadedLabel: "Imepakiwa",
     statsLanguagesLabel: "Lugha zilizopangwa",
     trustCardBadge: "Kifaa hiki tu — 0 B",
-    trustCardSub: "Zana zote hufanya kazi kwenye kumbukumbu ya kivinjari na hufanya kazi nje ya mtandao.",
+    trustCardSub: 'Zana zote hufanya kazi kwenye kivinjari chako. Zana ulizofungua zinaweza kuendelea kufanya kazi nje ya mtandao baada ya ziara ya kwanza.',
     filterAllLabel: "Zote",
     openToolCta: "Fungua zana",
     liveBenchBadge: "Kihesabu cha haraka",
@@ -5650,7 +5652,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     statsUploadedLabel: "اپلوڈ",
     statsLanguagesLabel: "منصوبہ بولیاں",
     trustCardBadge: "صرف ایہ آلہ — 0 B",
-    trustCardSub: "سارے اوزار براؤزر دی یاد وچ چلدے نیں تے آف لائن وی کم کردے نیں۔",
+    trustCardSub: 'سارے اوزار تہاڈے براؤزر وچ چلدے نیں۔ کھولے گئے اوزار پہلی واری آن توں بعد آف لائن وی کم کر سکدے نیں۔',
     filterAllLabel: "سارے",
     openToolCta: "اوزار کھولو",
     liveBenchBadge: "فوری گنتی",
@@ -5758,7 +5760,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     statsUploadedLabel: "پورته شوي",
     statsLanguagesLabel: "پلان شوې ژبې",
     trustCardBadge: "یوازې دا وسیله — 0 B",
-    trustCardSub: "ټول وسایل د براوزر په حافظه کې کار کوي او آفلاین هم کار کوي.",
+    trustCardSub: 'ټول وسایل ستاسو په براوزر کې کار کوي. پرانیستل شوي وسایل له لومړۍ لیدنې وروسته آفلاین هم کار کولی شي.',
     filterAllLabel: "ټول",
     openToolCta: "وسیله پرانیزئ",
     liveBenchBadge: "چټک شمېر",
@@ -5866,7 +5868,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     statsUploadedLabel: "اپلوڊ ٿيل",
     statsLanguagesLabel: "منصوبي ٻوليون",
     trustCardBadge: "صرف هي اوزار — 0 B",
-    trustCardSub: "سڀ اوزار برائوزر جي ياد ۾ هلن ٿا ۽ آف لائن به ڪم ڪن ٿا.",
+    trustCardSub: 'سڀ اوزار توهان جي برائوزر ۾ هلن ٿا. کوليل اوزار پهرين دوري کان پوءِ آف لائن به ڪم ڪري سگهن ٿا.',
     filterAllLabel: "سڀ",
     openToolCta: "اوزار کوليو",
     liveBenchBadge: "فوري ڳڻپ",
@@ -5974,7 +5976,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     statsUploadedLabel: "Dimuat naik",
     statsLanguagesLabel: "Bahasa dirancang",
     trustCardBadge: "Peranti ini sahaja — 0 B",
-    trustCardSub: "Semua alat berjalan dalam memori pelayar dan berfungsi luar talian.",
+    trustCardSub: 'Semua alat berjalan dalam pelayar anda. Alat yang telah dibuka boleh terus berfungsi luar talian selepas lawatan pertama.',
     filterAllLabel: "Semua",
     openToolCta: "Buka alat",
     liveBenchBadge: "Kira pantas",
@@ -6082,7 +6084,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     statsUploadedLabel: "Caricato",
     statsLanguagesLabel: "Lingue pianificate",
     trustCardBadge: "Solo questo dispositivo — 0 B",
-    trustCardSub: "Tutti gli strumenti funzionano nella memoria del browser e anche offline.",
+    trustCardSub: 'Tutti gli strumenti funzionano nel tuo browser. Quelli aperti possono continuare a funzionare offline dopo la prima visita.',
     filterAllLabel: "Tutti",
     openToolCta: "Apri strumento",
     liveBenchBadge: "Conteggio rapido",
@@ -6190,7 +6192,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     statsUploadedLabel: "Geüpload",
     statsLanguagesLabel: "Geplande talen",
     trustCardBadge: "Alleen dit apparaat — 0 B",
-    trustCardSub: "Alle tools werken in het browsergeheugen en ook offline.",
+    trustCardSub: 'Alle tools werken in je browser. Geopende tools kunnen na je eerste bezoek ook offline blijven werken.',
     filterAllLabel: "Alle",
     openToolCta: "Tool openen",
     liveBenchBadge: "Snel tellen",
@@ -6298,7 +6300,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     statsUploadedLabel: "Wysłano",
     statsLanguagesLabel: "Planowane języki",
     trustCardBadge: "Tylko to urządzenie — 0 B",
-    trustCardSub: "Wszystkie narzędzia działają w pamięci przeglądarki i offline.",
+    trustCardSub: 'Wszystkie narzędzia działają w Twojej przeglądarce. Otwarte narzędzia mogą działać offline po pierwszej wizycie.',
     filterAllLabel: "Wszystkie",
     openToolCta: "Otwórz narzędzie",
     liveBenchBadge: "Szybkie liczenie",
@@ -6406,7 +6408,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     statsUploadedLabel: "Завантажено",
     statsLanguagesLabel: "Заплановані мови",
     trustCardBadge: "Лише цей пристрій — 0 B",
-    trustCardSub: "Усі інструменти працюють у пам'яті браузера та офлайн.",
+    trustCardSub: 'Усі інструменти працюють у вашому браузері. Відкриті інструменти можуть працювати офлайн після першого візиту.',
     filterAllLabel: "Всі",
     openToolCta: "Відкрити інструмент",
     liveBenchBadge: "Швидкий підрахунок",
@@ -6514,7 +6516,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     statsUploadedLabel: "பதிவேற்றப்பட்டது",
     statsLanguagesLabel: "திட்டமிடப்பட்ட மொழிகள்",
     trustCardBadge: "இந்த சாதனம் மட்டும் — 0 B",
-    trustCardSub: "அனைத்து கருவிகளும் உலாவி நினைவகத்திலும் ஆஃப்லைனிலும் இயங்கும்.",
+    trustCardSub: 'அனைத்து கருவிகளும் உங்கள் உலாவியில் இயங்கும். திறந்த கருவிகள் முதல் வருகைக்குப் பிறகு ஆஃப்லைனிலும் தொடர்ந்து இயங்கலாம்.',
     filterAllLabel: "அனைத்தும்",
     openToolCta: "கருவியைத் திற",
     liveBenchBadge: "விரைவு எண்ணிக்கை",
@@ -6622,7 +6624,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     statsUploadedLabel: "అప్‌లోడ్ చేయబడింది",
     statsLanguagesLabel: "ప్రణాళిక భాషలు",
     trustCardBadge: "ఈ పరికరం మాత్రమే — 0 B",
-    trustCardSub: "అన్ని సాధనాలు బ్రౌజర్ మెమరీలో మరియు ఆఫ్‌లైన్‌లో పనిచేస్తాయి.",
+    trustCardSub: 'అన్ని సాధనాలు మీ బ్రౌజర్‌లో పనిచేస్తాయి. తెరిచిన సాధనాలు మొదటి సందర్శన తర్వాత ఆఫ్‌లైన్‌లో కూడా పనిచేయవచ్చు.',
     filterAllLabel: "అన్నీ",
     openToolCta: "సాధనం తెరువు",
     liveBenchBadge: "త్వరిత లెక్క",
@@ -6698,6 +6700,11 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     faqs: [{"q": "ToolKoraHub నా వచనాన్ని అప్‌లోడ్ చేస్తుందా?", "a": "లేదు. అన్నీ బ్రౌజర్‌లో లెక్కించబడతాయి."}, {"q": "నా భాషను సరిగ్గా లెక్కిస్తుందా?", "a": "అవును, Unicode అక్షరాలు మరియు విరామ చిహ్నాలను గుర్తిస్తుంది."}, {"q": "పరిమితులు లేదా రుసుము ఉన్నాయా?", "a": "ఎప్పుడూ లేదు. ఎల్లప్పుడూ ఉచితం, లాగిన్ లేదు."}],
   }),
 };
+
+// DEC-148: reviewed UI strings that were English fallback in 24 languages.
+for (const [lang, strings] of Object.entries(UI_FALLBACKS)) {
+  Object.assign(UI_COPY[lang as Lang], strings);
+}
 
 export function buildBenchToolsFromManifest(
   manifest: Slice1PublicManifest | null,
@@ -7914,6 +7921,23 @@ const SEARCH_SYNONYMS: Record<string, string[]> = {
   muft: ['free'],
   online: [],
   tool: [],
+  // DEC-148 (F-62/F-15): Roman Urdu intent words people actually type.
+  dastakhat: ['signature'],
+  shanakhti: ['cnic', 'id'],
+  tankhwa: ['salary'],
+  tankhwah: ['salary'],
+  bijli: ['electricity', 'bill'],
+  zameen: ['land', 'marla', 'kanal'],
+  imtihan: ['exam'],
+  kagaz: ['document', 'pdf'],
+  awaz: ['audio', 'voice', 'speech'],
+  rang: ['colour', 'color'],
+  pasword: ['password'],
+  ginti: ['counter', 'calculator'],
+  tarjuma: ['translate', 'converter'],
+  dastaveez: ['document', 'pdf'],
+  faram: ['form'],
+  form: ['form', 'photo'],
 };
 // DEC-140 (F-36): normalized haystacks cached per tool+language so a
 // keystroke does not re-normalize the whole catalogue.
@@ -8060,6 +8084,9 @@ export function searchTools(query: string, catalog: BenchToolItem[] = BENCH_TOOL
     if (!tool.isEngineTool) {
       score += 5;
     }
+    // DEC-148: priority tools carry keywords in the catalog; boost them
+    // above the long converter tail for the same intent.
+    if (kwJoined) score += 15;
     scored.push({ tool, score });
   }
 

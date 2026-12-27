@@ -40,7 +40,16 @@ const values = [
   sizeOf(path.join(dist, 'en', 'index.html')),
 ];
 
+// DEC-148: a missing entry bundle/catalog/homepage is a FAIL, never a
+// false pass at 0 bytes.
 let failed = false;
+if (!largest.name || largest.raw === 0) { console.error('[budgets] FAIL entry JS bundle missing'); failed = true; }
+for (const rel of ['catalog.json', 'en/index.html']) {
+  if (!fs.existsSync(path.join(dist, rel))) { console.error(`[budgets] FAIL ${rel} missing`); failed = true; }
+}
+const allJs = fs.existsSync(assetsDir) ? fs.readdirSync(assetsDir).filter((f) => f.endsWith('.js')) : [];
+const totalJs = allJs.reduce((n, f) => n + fs.statSync(path.join(assetsDir, f)).size, 0);
+console.log(`[budgets] total JS assets: ${totalJs.toLocaleString()} B across ${allJs.length} files (lazy chunks included, report-only)`);
 BUDGETS.forEach((b, i) => {
   const v = values[i];
   const ok = v <= b.max;

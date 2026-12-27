@@ -81,9 +81,13 @@ async function xlsxToCsv(bytes: Uint8Array): Promise<string> {
   const rows: string[][] = [];
   for (const rowMatch of textOf(sheet.bytes).matchAll(/<row[^>]*>([\s\S]*?)<\/row>/g)) {
     const cells: string[] = [];
-    for (const c of rowMatch[1].matchAll(/<c[^>]*?(?:\st="(\w+)")?[^>]*>(?:<v>([\s\S]*?)<\/v>|<is><t[^>]*>([\s\S]*?)<\/t><\/is>)?<\/c>/g)) {
+    // DEC-148: parse cell attributes order-safely — Excel writes r="A1"
+    // before t="s", and a lazy regex skipped the type, emitting shared
+    // string indices instead of text (silent wrong output).
+    for (const c of rowMatch[1].matchAll(/<c\b([^>]*)>(?:<v>([\s\S]*?)<\/v>|<is><t[^>]*>([\s\S]*?)<\/t><\/is>)?<\/c>/g)) {
+      const type = /\st="([^"]+)"/.exec(c[1])?.[1];
       const val = c[3] ?? c[2] ?? '';
-      cells.push(c[1] === 's' ? (strings[Number(val)] ?? '') : val);
+      cells.push(type === 's' ? (strings[Number(val)] ?? '') : val);
     }
     rows.push(cells);
   }

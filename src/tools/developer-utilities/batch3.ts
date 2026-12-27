@@ -346,10 +346,10 @@ export const specsBatch3: TextToolSpec[] = [
       });
       return { formattedResult: s, detailText: 'class→className, for→htmlFor, void tags self-closed, styles camelCased' };
     }),
-  mk('markdown-to-html-converter', 'Markdown to HTML Converter', 'Convert Markdown headings, bold, italic, links, lists and code to HTML.',
+  mk('markdown-to-html-converter', 'Markdown to HTML Converter (Document)', 'Convert a Markdown document — headings, bold, italic, links, lists and code — to HTML.',
     ['markdown to html', 'md to html'], [textField('# Hello\n\nThis is **bold** and *italic* with a [link](https://example.com).\n\n- First\n- Second')],
     ({ text }) => ({ formattedResult: markdownToHtml(requireText(text, 'Markdown')), detailText: 'Headings, emphasis, links, lists and code blocks converted' })),
-  mk('html-to-markdown-converter', 'HTML to Markdown Converter', 'Convert HTML headings, bold, italic, links and lists back to Markdown.',
+  mk('html-to-markdown-converter', 'HTML to Markdown Converter (Document)', 'Convert an HTML document — headings, bold, italic, links and lists — back to Markdown.',
     ['html to markdown', 'html to md'], [textField('<h1>Hello</h1><p>This is <strong>bold</strong> and <a href="https://example.com">a link</a>.</p><ul><li>First</li><li>Second</li></ul>')],
     ({ text }) => ({ formattedResult: htmlToMarkdown(requireText(text, 'HTML')), detailText: 'Scripts and styles are stripped' })),
   mk('svg-to-jsx-converter', 'SVG to JSX Converter', 'Convert SVG markup to a React JSX component.',

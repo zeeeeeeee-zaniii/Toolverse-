@@ -1,4 +1,4 @@
-import React, { useDeferredValue, useEffect, useMemo, useState } from 'react';
+import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   Bookmark,
@@ -30,6 +30,33 @@ import { StrongToolVisual } from './StrongToolVisuals';
 import { BackgroundToolIcons } from './BackgroundToolIcons';
 import { CATEGORY_CARD_THEMES, CategoryDefiningVisual, ToolIconBadge } from './ToolIconBadge';
 import { TrustGauge } from './TrustGauge';
+
+
+// DEC-148 (F-34/F-63/F-69): homepage DOM size. ~91 category sections x
+// 8 cards were all in the initial DOM (~728 cards, thousands of tab
+// stops). Sections now render when they approach the viewport
+// (1200px ahead, so scrolling never sees a blank), first three and
+// filtered/anchored sections render immediately. Layout, colours,
+// cards and order are identical; placeholder keeps the same
+// intrinsic height the content-visibility rule already reserved.
+function LazyCategorySection({ eager, anchorId, children }: { eager: boolean; anchorId: string; children: React.ReactNode }) {
+  const [active, setActive] = useState(eager);
+  const ref = useRef<HTMLDivElement | null>(null);
+  useEffect(() => { if (eager) setActive(true); }, [eager]);
+  useEffect(() => {
+    if (active) return;
+    if (typeof window !== 'undefined' && window.location.hash === `#${anchorId}`) { setActive(true); return; }
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') { setActive(true); return; }
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { setActive(true); io.disconnect(); }
+    }, { rootMargin: '1200px 0px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [active, anchorId]);
+  if (active) return <>{children}</>;
+  return <div ref={ref} id={anchorId} className="tv-category-section" style={{ minHeight: 720 }} aria-hidden="true" />;
+}
 
 interface HomepageBenchProps {
   lang: Lang;
@@ -745,15 +772,15 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
             </div>
           )}
 
-          {categorySections.map(({ cat, tools: catTools }) => {
+          {categorySections.map(({ cat, tools: catTools }, sectionIndex) => {
             const isExpanded = Boolean(expandedCategories[cat.id]);
             const visibleTools = isExpanded ? catTools : catTools.slice(0, 8);
             const hasMore = catTools.length > 8;
             const cardTheme = CATEGORY_CARD_THEMES[cat.id] ?? CATEGORY_CARD_THEMES.text;
 
             return (
+              <LazyCategorySection key={cat.id} anchorId={`cat-${cat.id}`} eager={sectionIndex < 3 || selectedCategory !== 'all'}>
               <section
-                key={cat.id}
                 id={`cat-${cat.id}`}
                 className="space-y-6 scroll-mt-20 tv-category-section"
               >
@@ -896,6 +923,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                   </div>
                 )}
               </section>
+              </LazyCategorySection>
             );
           })}
         </section>

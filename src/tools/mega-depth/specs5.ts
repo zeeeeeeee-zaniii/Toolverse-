@@ -404,7 +404,7 @@ export const fileResearch: FileToolSpec[] = [
     const sheetName = [...entries.keys()].find((k) => /^xl\/worksheets\/sheet\d+\.xml$/.test(k));
     if (!sheetName) throw new Error('No worksheet found — choose a .xlsx file.');
     const sheet = entries.get(sheetName)!;
-    const rows = [...sheet.matchAll(/<row[^>]*>([\s\S]*?)<\/row>/g)].map((row) => [...row[1].matchAll(/<c[^>]*(?:t="(\w+)")?[^>]*>(?:<v>([^<]*)<\/v>)?/g)].map((cell) => cell[1] === 's' ? (strings[Number(cell[2])] ?? '') : (cell[2] ?? '')).join('   '));
+    const rows = [...sheet.matchAll(/<row[^>]*>([\s\S]*?)<\/row>/g)].map((row) => [...row[1].matchAll(/<c\b([^>]*)>(?:<v>([^<]*)<\/v>)?/g)].map((cell) => /\st="s"/.test(cell[1]) ? (strings[Number(cell[2])] ?? '') : (cell[2] ?? '')).join('   ')); // DEC-148 attr-order-safe
     const bytes = await textToPdfBytes(c.fileName, rows.join('\n'));
     return { formattedResult: `PDF ready — ${rows.length} row(s), ${formatBytes(bytes.length)}`, detailText: 'Partial conversion, honestly: first sheet cell text in rows; formatting and formulas are not carried over.', downloadBytes: bytes, downloadName: c.fileName.replace(/\.xlsx$/i, '') + '.pdf', downloadMime: 'application/pdf' };
   }, 'xlsx first sheet to PDF (partial)'),

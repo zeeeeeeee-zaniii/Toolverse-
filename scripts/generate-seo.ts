@@ -54,6 +54,15 @@ const esc = (s: string) =>
 
 async function main(): Promise<void> {
   const engine = await discoverServerEngineTools();
+  // DEC-148: duplicate slugs silently dropped a tool (first-wins in the
+  // registry). Fail the build loudly instead.
+  const slugCounts = new Map<string, number>();
+  for (const t of engine) slugCounts.set(t.slug, (slugCounts.get(t.slug) ?? 0) + 1);
+  const dupSlugs = [...slugCounts.entries()].filter(([, n]) => n > 1).map(([slug]) => slug);
+  if (dupSlugs.length) {
+    console.error(`[seo] duplicate tool slugs (${dupSlugs.length}): ${dupSlugs.join(', ')}`);
+    process.exit(1);
+  }
   const allPaths: string[] = ['']; // home
   // DEC-134/DEC-135: hub pages are prerendered for every locale, so
   // they are listed in the sitemap for all 30 languages like the
@@ -86,7 +95,7 @@ async function main(): Promise<void> {
     const links = alternates
       .map(
         (a) =>
-          `    <xhtml:link rel="alternate" hreflang="${a}" href="${esc(origin)}${p ? `/${a}/${p}/` : `/${a}/`}"/>`,
+          `    <xhtml:link rel="alternate" hreflang="${a === 'ur' ? 'ur-PK' : a}" href="${esc(origin)}${p ? `/${a}/${p}/` : `/${a}/`}"/>`,
       )
       .join('\n');
     const lastmod = new Date().toISOString().slice(0, 10);

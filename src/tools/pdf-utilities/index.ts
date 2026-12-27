@@ -12,10 +12,11 @@ type PdfLib = typeof import('../../lib/pdfTools.ts');
 const loadLib = (): Promise<PdfLib> => import('../../lib/pdfTools.ts');
 
 // Step 69 mega — real PDF suite, exact CSV TV-T-8618–8645 browser rows that
-// pdf-lib/pdf.js can genuinely do in-browser. PDF Locker (encryption),
-// PDF Redactor (true content removal) and PDF Grayscale Converter are NOT
-// built: pdf-lib cannot encrypt, overlay redaction would leave text
-// extractable, and grayscale needs rasterising — faking them is banned.
+// pdf-lib/pdf.js can genuinely do in-browser. DEC-148: PDF password
+// encryption (AES-256) and cryptographic digital signature are now real
+// via lazy-loaded @cantoo/pdf-lib + @signpdf (src/lib/pdfSecure.ts).
+// True redaction (content removal) is still NOT built — overlay
+// redaction would leave text extractable; faking it is banned.
 const text = (name: string, labelEn: string, def: string): PdfToolField => ({
   name, labelEn, labelUr: labelEn, kind: 'text', defaultValue: def,
 });
@@ -253,6 +254,45 @@ const specs: PdfToolSpec[] = [
         'Valid store-only ZIP archive containing your PDF unchanged.',
         zip, outName(name, 'archive', 'zip'), 'application/zip');
     }, 'store-only ZIP with CRC32, PDF unchanged inside'),
+  mk('pdf-password-protect', 'PDF Password Protect',
+    'Encrypt a PDF with a real AES-256 open password, free in your browser.',
+    ['pdf password protect', 'encrypt pdf', 'pdf lock', 'pdf password lagao'],
+    [text('password', 'Password to open the PDF', ''), text('confirm', 'Repeat the password', ''),
+     text('ownerPassword', 'Owner password (optional, different from open password)', ''),
+     text('printing', 'Allow printing: yes or no', 'yes'), text('copying', 'Allow copying text: yes or no', 'no')],
+    async (_lib, bytes, v, name) => {
+      const password = String(v.password ?? '');
+      if (!password) throw new Error('Enter a password to open the PDF.');
+      if (password !== String(v.confirm ?? '')) throw new Error('Passwords do not match. Type the same password twice.');
+      const { protectPdf } = await import('../../lib/pdfSecure.ts');
+      const out = await protectPdf(bytes, {
+        userPassword: password,
+        ownerPassword: String(v.ownerPassword ?? '') || undefined,
+        allowPrinting: String(v.printing).trim().toLowerCase() !== 'no',
+        allowCopying: String(v.copying).trim().toLowerCase() === 'yes',
+      });
+      return done('Encrypted PDF ready — AES-256 password protection',
+        'The file now needs your password to open in any PDF reader. Keep the password safe: a lost password cannot be recovered, by us or anyone. Permission flags (printing/copying) are honoured by standard readers but are advisory; the open password is the real protection. Processed locally, 0 bytes uploaded.',
+        out, outName(name, 'protected'));
+    }, 'AES-256 (ISO 32000-2 R=6) encryption in browser, lazy-loaded'),
+  mk('pdf-digital-signature', 'PDF Digital Signature',
+    'Add a real cryptographic digital signature (PKCS#7) to a PDF, free in your browser.',
+    ['pdf digital signature', 'sign pdf digitally', 'pdf sign online'],
+    [text('signerName', 'Signer name (on the certificate)', 'Zainab Fatima'),
+     text('reason', 'Reason for signing', 'I agree to this document'),
+     text('location', 'Location (optional)', '')],
+    async (_lib, bytes, v, name) => {
+      const { signPdf } = await import('../../lib/pdfSecure.ts');
+      const out = await signPdf(bytes, {
+        name: String(v.signerName ?? ''),
+        reason: String(v.reason ?? ''),
+        location: String(v.location ?? ''),
+      });
+      return done('Digitally signed PDF ready — PKCS#7 signature',
+        'Honest limit: the certificate is self-signed and generated on your device, so the signature proves the document was not changed after signing (tampering breaks it), but it does not prove identity to strangers — readers will show it as valid but untrusted. For legally trusted identity you need a certificate from a recognised certificate authority. Private key never left your browser.',
+        out, outName(name, 'digitally-signed'));
+    }, 'PKCS#7 detached signature, self-signed RSA-2048 cert generated locally'),
+
 ];
 
 export const tools = [...specs, ...pdfResearch, ...pdfPresets, ...pdfMega95].map(createPdfTool);

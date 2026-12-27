@@ -231,13 +231,28 @@ async function startServer(): Promise<void> {
   syncStaticPublicManifest();
   const app = express();
   app.disable('x-powered-by');
+  // DEC-148: Express serving gets the same baseline security headers as
+  // Cloudflare _headers (it previously had none).
+  app.use((_req: Request, res: Response, next: NextFunction) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
+    res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
+    res.setHeader('Permissions-Policy', 'camera=(self), microphone=(self), display-capture=(self), geolocation=(), payment=(), usb=(), bluetooth=(), serial=()');
+    if (isProduction) res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+    next();
+  });
   app.use(express.json({ limit: '1mb' }));
 
   // Live currency exchange rates endpoint (server-side Search grounding primary + open.er-api fallback)
   app.get('/api/currency/rates', async (req: Request, res: Response) => {
     res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
     try {
-      const forceRefresh = req.query.refresh === '1' || req.query.refresh === 'true';
+      // DEC-148: public force-refresh could trigger upstream/AI calls;
+      // only a signed-in admin may bypass the cache.
+      const forceRefresh = (req.query.refresh === '1' || req.query.refresh === 'true')
+        && Boolean(resolveSessionFromRequest(req));
       const snapshot = await fetchLiveCurrencyRates({ forceRefresh });
       res.status(200).json(snapshot);
     } catch {
@@ -274,6 +289,17 @@ async function startServer(): Promise<void> {
       return;
     }
 
+    // DEC-148: in production, first-run claim requires a bootstrap token
+    // from the environment, so the first visitor cannot claim admin on a
+    // backend deployed without ADMIN_PASSCODE.
+    if (isProduction) {
+      const expected = process.env.ADMIN_BOOTSTRAP_TOKEN ?? '';
+      const provided = String(req.headers['x-admin-bootstrap-token'] ?? '');
+      if (!expected || provided !== expected) {
+        res.status(403).json({ error: 'First-run setup is disabled in production. Set ADMIN_PASSCODE, or provide the bootstrap token.' });
+        return;
+      }
+    }
     const passcode = typeof req.body?.passcode === 'string' ? req.body.passcode : '';
     const result = bootstrapFirstRunPasscode(passcode);
     if (!result.ok) {
@@ -710,8 +736,12 @@ ${xmlEntries}
   }
 
   app.get('*', async (req: Request, res: Response, next: NextFunction) => {
-    if (req.path.startsWith('/api/')) {
+    if (req.path.startsWith('/api/') || /^\/(\.env|\.git|\.well-known\/security\.txt$)/.test(req.path) && req.path !== '/.well-known/security.txt') {
       res.status(404).json({ error: 'Requested resource could not be found.' });
+      return;
+    }
+    if (/\.(env|pem|key|sql|bak)$/i.test(req.path) || req.path.includes('/.')) {
+      res.status(404).type('text/plain').send('Not found');
       return;
     }
     if (/^\/(?:ar|hi|bn)(?:\/|$)/.test(req.path)) {

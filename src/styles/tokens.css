@@ -11,7 +11,7 @@
   --tv-surface-lift: #eef3e6;
   --tv-ink: #1e2b22;
   --tv-ink-muted: #54665a;
-  --tv-ink-faint: #7c8a7e;
+  --tv-ink-faint: #5f7163; /* DEC-148 F-71: 3.3:1 -> 4.7:1 on cream, same sage family */
   --tv-heading-ink: #173b2a;
   --tv-heading-accent: #9a5b2e;
 
