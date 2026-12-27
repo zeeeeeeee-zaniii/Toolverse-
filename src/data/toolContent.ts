@@ -15,6 +15,15 @@ export interface ToolContentSection {
 export interface ToolContent {
   en: ToolContentSection[];
   ur: ToolContentSection[];
+  // Spanish/Hindi/Bengali/Arabic inner content lives in
+  // src/data/toolContentEs.ts / toolContentHi.ts / toolContentBn.ts /
+  // toolContentAr.ts (imported only by scripts/prerender.ts so it
+  // stays out of the runtime bundle) and is merged at prerender time;
+  // these fields document the shape.
+  es?: ToolContentSection[];
+  hi?: ToolContentSection[];
+  bn?: ToolContentSection[];
+  ar?: ToolContentSection[];
 }
 
 const s = (heading: string, ...body: string[]): ToolContentSection => ({ heading, body });
@@ -56,6 +65,26 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
         'سب کچھ براؤزر میں ہوتا ہے، تصویر اپلوڈ نہیں ہوتی — شناختی کارڈ اور پاسپورٹ تصویر کے لیے یہی سب سے اہم بات ہے۔'),
       s('کوالٹی اور میٹا ڈیٹا',
         'JPEG کمپریشن میں جتنا سائز کم ہوگا اتنی باریک تفصیل کم ہوگی۔ دوبارہ انکوڈ کرنے سے EXIF معلومات (کیمرہ، مقام) بھی ختم ہو جاتی ہیں جو پرائیویسی کے لیے اچھا ہے، مگر اصل فائل اپنے پاس رکھیں۔ سرور کی کوئی حد نہیں کیونکہ اپلوڈ ہی نہیں ہوتا؛ بہت بڑی تصویر آلے کی میموری پر منحصر ہے۔'),
+    ],
+  },
+  'batch-image-processor': {
+    en: [
+      s('Compress, resize and convert many images in one go',
+        'Select up to 50 images at once, choose one output format (JPEG, WebP or PNG), one quality level and an optional maximum width or height, and every image is processed with the same settings. Download the results one by one, or take all of them together as a single ZIP. Typical uses: shrinking a whole folder of product photos for a shop or website, preparing a set of images for a form or email, or converting a batch of screenshots to one format.',
+        'Everything runs in your browser, one image at a time so phones do not stall. Nothing is uploaded — 0 bytes leave your device — which matters for ID scans, family photos and client work.'),
+      s('Settings, limits and honest trade-offs',
+        'JPEG and WebP shrink photographs the most; quality around 75–85% usually looks clean on screen at a fraction of the original size. PNG keeps transparency, but a re-encoded PNG can be larger than the original file, so choose PNG for logos and graphics, not for shrinking photos. Resize only ever shrinks: an image already smaller than your maximum keeps its size, and aspect ratio is always preserved, so nothing gets stretched.',
+        'The batch limits are 50 images, 30 MB per image and 200 MB in total — these are browser-memory limits, not a paywall, and the tool is free with no login. Very large photos on a low-memory phone can still fail one by one; the rest of the batch continues, and you can retry the failed image alone in the single-image compressor. Re-encoding removes EXIF metadata such as camera model and GPS location, which is good for privacy; keep your originals if you need that data. Animated GIFs become a single still frame, and transparent images saved as JPEG are flattened onto white.'),
+      s('Example',
+        'A seller has 30 product photos at 4 MB each and the shop needs images under 1600 pixels wide: select all 30, set JPEG at 80% quality and max width 1600, process once, and download the ZIP — typically a few hundred KB per photo instead of several MB.'),
+    ],
+    ur: [
+      s('کئی تصویریں ایک ساتھ کمپریس، ری سائز اور کنورٹ کریں',
+        'ایک ساتھ 50 تصویروں تک منتخب کریں، ایک آؤٹ پٹ فارمیٹ (JPEG، WebP یا PNG)، ایک کوالٹی اور اختیاری زیادہ سے زیادہ چوڑائی یا اونچائی چنیں — تمام تصویریں ایک ہی سیٹنگ سے پراسیس ہوں گی۔ نتائج ایک ایک کر کے ڈاؤن لوڈ کریں یا سب کو ایک ZIP میں لے لیں۔ دکان یا ویب سائٹ کے لیے پروڈکٹ فوٹوز، فارم یا ای میل کے لیے تصویروں کا سیٹ، یا اسکرین شاٹس کو ایک فارمیٹ میں بدلنے کے لیے مفید ہے۔',
+        'سب کچھ براؤزر میں ہوتا ہے، ایک وقت میں ایک تصویر تاکہ موبائل اٹکے نہیں۔ کچھ بھی اپ لوڈ نہیں ہوتا — 0 بائٹس — شناختی دستاویزات اور خاندانی تصویروں کے لیے یہی سب سے اہم بات ہے۔'),
+      s('سیٹنگ، حد اور ایماندارانہ بات',
+        'JPEG اور WebP سے فوٹو سب سے زیادہ چھوٹی ہوتی ہے؛ 75 سے 85 فیصد کوالٹی عام طور پر اسکرین پر صاف نظر آتی ہے۔ PNG شفافیت رکھتا ہے مگر دوبارہ بنائی گئی PNG اصل سے بڑی بھی ہو سکتی ہے، اس لیے PNG لوگو اور گرافکس کے لیے چنیں، فوٹو چھوٹی کرنے کے لیے نہیں۔ ری سائز صرف چھوٹا کرتا ہے، تناسب ہمیشہ برقرار رہتا ہے۔',
+        'حد یہ ہے: 50 تصویریں، ہر تصویر 30 MB تک، کل 200 MB — یہ براؤزر میموری کی حد ہے، کوئی پے وال نہیں، ٹول مفت اور بغیر لاگ ان ہے۔ دوبارہ انکوڈ کرنے سے EXIF معلومات (کیمرہ، مقام) ختم ہو جاتی ہیں جو پرائیویسی کے لیے اچھا ہے؛ اصل فائلیں اپنے پاس رکھیں۔ متحرک GIF ایک ساکن فریم بن جائے گی اور شفاف تصویر JPEG میں سفید پس منظر پر آئے گی۔'),
     ],
   },
   'pdf-merger': {
@@ -185,13 +214,13 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       s('Zakat at 2.5% above the nisab',
         'Enter your zakatable wealth — cash, bank balance, gold, silver, trade goods and money owed to you — minus debts due, and the calculator applies the standard 2.5% rate. Zakat is due when net wealth reaches the nisab threshold (the value of 87.48g of gold or 612.36g of silver, by the commonly used measures) and a lunar year has passed over it.'),
       s('Methodology and caution',
-        'Formula: zakat = 2.5% × (cash + gold value + silver value + trade goods + receivables − debts due), payable only if the net amount is at or above nisab. Gold and silver prices change daily, so value them at today\'s rate. Scholars differ on details such as jewellery in regular use, pension funds and business stock valuation.',
+        'Formula: zakat = 2.5% × (cash + gold value + silver value + trade goods + receivables − debts due), payable only if the net amount is at or above nisab. Gold and silver prices change daily, so value them at today\'s rate. The calculator\'s default rates (gold Rs 386,136/tola, silver Rs 4,752/tola, All Pakistan Sarafa Gems & Jewellers Association, 26–27 Dec 2026; last verified 2026-12-27) are an editable example only. Scholars differ on details such as jewellery in regular use, pension funds and business stock valuation.',
         'This is an estimate to help you calculate, not a fatwa. For your exact situation, confirm with a qualified scholar or your bank\'s zakat guidance.'),
     ],
     ur: [
       s('نصاب سے اوپر 2.5 فیصد زکوٰۃ',
         'نقدی، بینک بیلنس، سونا، چاندی، تجارتی مال اور وصول طلب رقم جمع کریں، واجب الادا قرض گھٹائیں، کیلکولیٹر 2.5 فیصد شرح لگا دیتا ہے۔ زکوٰۃ تب واجب ہے جب مال نصاب (عام پیمانے کے مطابق 87.48 گرام سونا یا 612.36 گرام چاندی کی قیمت) تک پہنچے اور اس پر قمری سال گزر جائے۔',
-        'فارمولا: زکوٰۃ = 2.5٪ × (نقدی + سونا + چاندی + تجارتی مال + وصول طلب − قرض)۔ سونے چاندی کی قیمت روز بدلتی ہے، آج کی قیمت لگائیں۔ یہ اندازہ ہے، فتویٰ نہیں؛ اپنی صورتحال کے لیے مستند عالم سے تصدیق کریں۔'),
+        'فارمولا: زکوٰۃ = 2.5٪ × (نقدی + سونا + چاندی + تجارتی مال + وصول طلب − قرض)۔ سونے چاندی کی قیمت روز بدلتی ہے، آج کی قیمت لگائیں۔ کیلکولیٹر کی طے شدہ قیمتیں (سونا 386,136 روپے فی تولہ، چاندی 4,752 روپے فی تولہ، آل پاکستان صرافہ ایسوسی ایشن، 26–27 دسمبر 2026؛ آخری تصدیق 2026-12-27) صرف قابلِ تبدیلی مثال ہیں۔ یہ اندازہ ہے، فتویٰ نہیں؛ اپنی صورتحال کے لیے مستند عالم سے تصدیق کریں۔'),
     ],
   },
   'bijli-bill-calculator-pakistan': {
@@ -199,13 +228,13 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       s('Estimate a Pakistan electricity bill from units',
         'Enter the units consumed and the calculator estimates the bill using the residential slab structure: the per-unit price rises in steps as consumption crosses thresholds (for example the first 100 units, then 101–200, 201–300 and above), so a bill grows faster than the unit count. Protected consumers — those staying at or below 200 units in recent months — are charged at lower protected rates, which is why crossing 200 units can make the next bill jump sharply.'),
       s('What the estimate includes, and what it cannot',
-        'A real bill also carries fixed charges, fuel price adjustment (FPA), quarterly tariff adjustment (QTA), electricity duty, GST and other taxes/levies that change by month, DISCO and consumer category. Tariffs are revised by NEPRA and the government, so any calculator can only estimate.',
+        'A real bill also carries fixed charges, fuel price adjustment (FPA), quarterly tariff adjustment (QTA), electricity duty, GST and other taxes/levies that change by month, DISCO and consumer category. Tariffs are revised by NEPRA and the government, so any calculator can only estimate. Slab rates used here: S.R.O. 279(I)/2026 domestic tariff (12 Feb 2026), last verified 2026-12-27 — protected Rs 10.54/unit (first 100) and Rs 13.01 (101–200); unprotected every unit at the slab rate reached (Rs 22.44 up to 100 units, rising to Rs 47.20 above 700).',
         'Use the result to understand your slab and plan usage; the amount payable is always the one printed on your official bill from your DISCO (LESCO, K-Electric, IESCO and others).'),
     ],
     ur: [
       s('یونٹس سے بجلی بل کا اندازہ',
         'استعمال شدہ یونٹس لکھیں، کیلکولیٹر گھریلو سلیب کے حساب سے اندازہ لگاتا ہے: یونٹس بڑھنے کے ساتھ فی یونٹ قیمت مرحلہ وار بڑھتی ہے، اس لیے بل یونٹس سے زیادہ تیزی سے بڑھتا ہے۔ محفوظ (protected) صارفین، جو حالیہ مہینوں میں 200 یونٹس یا اس سے کم رہے ہوں، کم شرح دیتے ہیں — اسی لیے 200 سے اوپر جانے پر بل اچانک بڑھ جاتا ہے۔',
-        'اصل بل میں فکسڈ چارجز، فیول پرائس ایڈجسٹمنٹ، سہ ماہی ایڈجسٹمنٹ، ڈیوٹی اور ٹیکس بھی ہوتے ہیں جو ہر مہینے بدلتے ہیں۔ یہ اندازہ ہے؛ قابل ادائیگی رقم ہمیشہ آپ کی کمپنی کے اصل بل پر لکھی ہوتی ہے۔'),
+        'اصل بل میں فکسڈ چارجز، فیول پرائس ایڈجسٹمنٹ، سہ ماہی ایڈجسٹمنٹ، ڈیوٹی اور ٹیکس بھی ہوتے ہیں جو ہر مہینے بدلتے ہیں۔ سلیب شرحیں S.R.O. 279(I)/2026 (12 فروری 2026) کے مطابق ہیں، آخری تصدیق 2026-12-27۔ یہ اندازہ ہے؛ قابل ادائیگی رقم ہمیشہ آپ کی کمپنی کے اصل بل پر لکھی ہوتی ہے۔'),
     ],
   },
   'pakistan-salary-tax-calculator': {
@@ -213,13 +242,13 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       s('Salary income tax in Pakistan, slab by slab',
         'Enter monthly salary and the calculator annualises it, applies the salaried-individual slab rates (tax rises in steps as annual income crosses each threshold), then divides back to a monthly withholding estimate. Allowances that are part of taxable salary, and any tax already deducted, affect the final figure.'),
       s('Methodology and caution',
-        'Formula: annual taxable salary = monthly salary × 12; tax = slab calculation on that annual amount; monthly deduction ≈ annual tax ÷ 12. Rates and thresholds are set in the Finance Act and can change each budget year; non-salary income, tax credits (for example on donations or investment) and adjustable withholding are not included.',
+        'Formula: annual taxable salary = monthly salary × 12; tax = slab calculation on that annual amount; monthly deduction ≈ annual tax ÷ 12. Rates used here are the FY 2026-27 salaried slabs from the Finance Act 2026 (effective 1 Jul 2026; last verified 2026-12-27): 0% up to Rs 600,000 a year, then 1%, 11%, 20%, 25%, 29%, 32% and 35% above Rs 7,000,000. Rates and thresholds are set in the Finance Act and can change each budget year; non-salary income, tax credits (for example on donations or investment) and adjustable withholding are not included.',
         'This is an estimate for planning. Your employer\'s payroll and the FBR return calculation are the authoritative figures.'),
     ],
     ur: [
       s('پاکستان میں تنخواہ پر انکم ٹیکس',
         'ماہانہ تنخواہ لکھیں، کیلکولیٹر اسے سالانہ بنا کر تنخواہ دار افراد کے سلیب لگاتا ہے اور ماہانہ کٹوتی کا اندازہ دیتا ہے۔ ٹیکس آمدنی کے مرحلوں کے ساتھ بڑھتا ہے۔',
-        'فارمولا: سالانہ تنخواہ = ماہانہ × 12، پھر سلیب کے مطابق ٹیکس، ماہانہ کٹوتی ≈ سالانہ ٹیکس ÷ 12۔ شرحیں ہر بجٹ میں بدل سکتی ہیں۔ یہ منصوبہ بندی کا اندازہ ہے؛ اصل رقم آپ کے ادارے کی پے رول اور FBR حساب سے ہوگی۔'),
+        'فارمولا: سالانہ تنخواہ = ماہانہ × 12، پھر سلیب کے مطابق ٹیکس، ماہانہ کٹوتی ≈ سالانہ ٹیکس ÷ 12۔ یہاں مالی سال 2026-27 کی شرحیں (فنانس ایکٹ 2026، یکم جولائی 2026 سے؛ آخری تصدیق 2026-12-27) استعمال ہوئی ہیں۔ شرحیں ہر بجٹ میں بدل سکتی ہیں۔ یہ منصوبہ بندی کا اندازہ ہے؛ اصل رقم آپ کے ادارے کی پے رول اور FBR حساب سے ہوگی۔'),
     ],
   },
   'roman-urdu-to-urdu-converter': {
@@ -2700,7 +2729,7 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
 
 // Calculator methodology (F-48/F-85): formula + source + disclaimer for
 // prerendered calculators that do not have full content above.
-export const CALCULATOR_METHOD: Record<string, { en: string; ur: string }> = {
+export const CALCULATOR_METHOD: Record<string, { en: string; ur: string; es?: string; hi?: string; bn?: string; ar?: string }> = {
   'bmi-calculator': {
     en: 'Method: BMI = weight (kg) ÷ height (m)². Categories follow the WHO adult bands: under 18.5 underweight, 18.5–24.9 normal, 25–29.9 overweight, 30+ obese. BMI is a screening estimate, not a diagnosis; muscle mass, age and pregnancy change its meaning. Confirm health decisions with a doctor.',
     ur: 'طریقہ: BMI = وزن (کلوگرام) ÷ قد (میٹر)²۔ درجے WHO کے بالغ معیار کے مطابق ہیں۔ یہ اندازہ ہے، تشخیص نہیں؛ صحت کے فیصلے ڈاکٹر سے تصدیق کریں۔',
@@ -2750,7 +2779,7 @@ export const CALCULATOR_METHOD: Record<string, { en: string; ur: string }> = {
     ur: 'طریقہ: ایگریگیٹ میٹرک، انٹر اور ECAT کو UET کے شائع شدہ وزن سے جوڑتا ہے۔ موجودہ سال کا فارمولا سرکاری نوٹس سے تصدیق کریں۔',
   },
   'pta-mobile-tax-calculator': {
-    en: 'Method: estimate based on the PTA/FBR duty slabs for the phone\'s value category and passport/CNIC registration type. Duties are revised in budgets and by SRO; the amount shown in the DIRBS portal at registration time is authoritative.',
+    en: 'Method: phone value × the editable tax rate you enter (25% default is an example only, last reviewed 2026-12-27 — not an official PTA/FBR slab). Actual duty depends on the phone\'s value category and passport/CNIC registration type and is revised in budgets and by SRO; the amount shown in the DIRBS portal at registration time is authoritative.',
     ur: 'طریقہ: فون کی قیمت کے درجے اور رجسٹریشن قسم کے مطابق PTA/FBR ڈیوٹی کا اندازہ۔ ڈیوٹی بجٹ میں بدلتی ہے؛ DIRBS پورٹل کی رقم حتمی ہے۔',
   },
   'gold-price-calculator': {
@@ -2777,7 +2806,7 @@ export const CALCULATOR_METHOD: Record<string, { en: string; ur: string }> = {
 
 // Category guidance appended to prerendered tool pages without full
 // content (F-44 PDF guidance, F-45 image/EXIF, F-46 dev labels).
-export const CATEGORY_GUIDANCE: Record<string, { en: ToolContentSection; ur: ToolContentSection }> = {
+export const CATEGORY_GUIDANCE: Record<string, { en: ToolContentSection; ur: ToolContentSection; es?: ToolContentSection; hi?: ToolContentSection; bn?: ToolContentSection; ar?: ToolContentSection }> = {
   'pdf-utilities': {
     en: s('PDF guidance: limits, signatures and safety',
       'This tool runs in your browser, so there is no upload size limit — very large PDFs are bounded by your device memory instead. Editing a PDF (merging, splitting, compressing, rotating) creates a new file: digital signatures will not validate in the copy, and bookmarks, form fields, links or attachments may be dropped, so always keep the original. Password-protected PDFs can only be processed after you unlock them with a password you own. Before submitting a processed PDF to a portal, open it once and check page order, readability and file size against the portal\'s stated limit.'),

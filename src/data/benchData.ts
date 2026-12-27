@@ -153,6 +153,7 @@ export type CorePageView =
   | 'image-compressor'
   | 'image-resizer'
   | 'image-format-converter'
+  | 'batch-image-processor'
   | 'pdf-merger'
   | 'pdf-splitter'
   | 'pdf-to-image'
@@ -3115,6 +3116,47 @@ export const BENCH_TOOLS: BenchToolItem[] = [
     formats: ['.txt', '.md', '.log', 'plain text'],
     keywords: [
       'diff', 'compare text', 'text diff', 'changes', 'text comparison', 'farq', 'mawazna', 'موازنہ', 'فرق', 'تبدیلی',
+    ],
+  },
+  {
+    // DEC-149 (F-96): batch image processing core workspace (18th core tool).
+    id: 'batch-image-processor',
+    slug: 'batch-image-processor',
+    status: 'live',
+    clusterId: 'create',
+    title: {
+      en: 'Batch Image Processor — Compress, Resize & Convert Multiple Images',
+      ur: 'بیچ امیج پروسیسر — کئی تصویریں ایک ساتھ کمپریس، ری سائز اور کنورٹ کریں',
+    },
+    summary: {
+      en: 'Compress, resize and convert up to 50 images at once to JPEG, WebP or PNG — download each file or all of them as one ZIP, locally in your browser with zero uploads.',
+      ur: 'ایک ساتھ 50 تصویروں تک کو JPEG، WebP یا PNG میں کمپریس، ری سائز اور کنورٹ کریں — ہر فائل الگ یا سب ایک ZIP میں ڈاؤن لوڈ کریں، بغیر اپ لوڈ کے براؤزر میں۔',
+    },
+    seoTitle: {
+      en: 'Batch Image Processor — Compress & Resize Multiple Images Free — ToolKoraHub',
+      ur: 'بیچ امیج پروسیسر — کئی تصویریں ایک ساتھ مفت کمپریس کریں — ToolKoraHub',
+    },
+    seoDescription: {
+      en: 'Bulk compress, resize and convert many photos at once in your browser. No login, no uploads — download individually or as a ZIP.',
+      ur: 'کئی تصویروں کو ایک ساتھ براؤزر میں کمپریس، ری سائز اور کنورٹ کریں۔ بغیر لاگ ان، بغیر اپ لوڈ — الگ الگ یا ZIP میں ڈاؤن لوڈ کریں۔',
+    },
+    category: {
+      en: 'Image & Visuals',
+      ur: 'تصاویر اور بصریات',
+    },
+    processingLabel: {
+      en: 'Runs in your browser',
+      ur: 'آپ کے براؤزر میں چلتا ہے',
+    },
+    languagesLabel: {
+      en: 'English · اردو',
+      ur: 'اردو · English',
+    },
+    formats: ['.jpg', '.jpeg', '.png', '.webp', '.gif', '.bmp', '.svg', '.zip'],
+    keywords: [
+      'batch image compressor', 'bulk image resizer', 'compress multiple images', 'batch convert images',
+      'bulk photo compressor', 'multiple image converter', 'tasveer batch', 'bohat si tasveerein compress',
+      'بیچ کمپریسر', 'کئی تصویریں', 'تصویر کمپریس',
     ],
   },
 ];
