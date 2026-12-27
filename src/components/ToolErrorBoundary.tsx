@@ -44,12 +44,7 @@ export class ToolErrorBoundary extends React.Component<
     return (
       <section
         role="alert"
-        className="max-w-md w-full mx-auto rounded-2xl border p-6 space-y-4 text-center my-10"
-        style={{
-          backgroundColor: 'var(--tv-surface, #ffffff)',
-          borderColor: 'var(--tv-hairline, rgba(182,139,58,0.28))',
-          color: 'var(--tv-ink, #17120e)',
-        }}
+        className="max-w-md w-full mx-auto rounded-2xl border p-6 space-y-4 text-center my-10 tv-bg-surface-ffffff tv-bc-hairline-rgba-182-139-58-0p28 tv-c-ink-17120e"
       >
         <h2 className="text-lg font-bold">This tool hit a problem</h2>
         <p className="text-sm opacity-80">
@@ -61,8 +56,7 @@ export class ToolErrorBoundary extends React.Component<
             <button
               type="button"
               onClick={this.props.onBackHome}
-              className="px-4 py-2.5 rounded-xl text-sm font-semibold"
-              style={{ backgroundColor: 'var(--tv-burgundy, #731a2f)', color: '#fffdf9' }}
+              className="px-4 py-2.5 rounded-xl text-sm font-semibold tv-bg-burgundy-731a2f tv-c-fffdf9"
             >
               Back to all tools
             </button>
@@ -70,8 +64,7 @@ export class ToolErrorBoundary extends React.Component<
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="px-4 py-2.5 rounded-xl text-sm font-semibold border"
-            style={{ borderColor: 'var(--tv-hairline, rgba(182,139,58,0.28))' }}
+            className="px-4 py-2.5 rounded-xl text-sm font-semibold border tv-bc-hairline-rgba-182-139-58-0p28"
           >
             Reload this tool
           </button>

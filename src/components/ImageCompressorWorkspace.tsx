@@ -138,24 +138,20 @@ export const ImageCompressorWorkspace: React.FC<ImageCompressorWorkspaceProps> =
     return (
       <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-12 pb-16 space-y-6">
         <div className="tv-stage p-6 sm:p-8 space-y-4">
-          <p className="tv-smallcaps text-xs" style={{ color: 'var(--tv-gold-ink)' }}>
+          <p className="tv-smallcaps text-xs tv-c-gold-ink">
             {tr(lang, "Editorial review", "ادارتی جائزہ")}
           </p>
-          <h1 className="tv-display text-3xl sm:text-4xl" style={{ color: 'var(--tv-ink)' }}>
+          <h1 className="tv-display text-3xl sm:text-4xl tv-c-ink">
             {toolTitle}
           </h1>
-          <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
+          <p className="text-sm sm:text-base leading-relaxed tv-c-ink-muted">
             {tr(lang, "This instrument is temporarily paused from the public bench while an editorial update is under review.", "یہ آلہ اس وقت مرکزی بینچ پر عارضی طور پر بند ہے اور دوبارہ اشاعت سے قبل جانچ کے مرحلے میں ہے۔")}
           </p>
           <div className="pt-2">
             <button
               type="button"
               onClick={onBackHome}
-              className="tv-control min-h-[44px] px-5 text-sm font-semibold inline-flex items-center gap-2"
-              style={{
-                backgroundColor: 'var(--tv-ink)',
-                color: 'var(--tv-ground)',
-              }}
+              className="tv-control min-h-[44px] px-5 text-sm font-semibold inline-flex items-center gap-2 tv-bg-ink tv-c-ground"
             >
               <ArrowLeft
                 className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''}`}
@@ -177,16 +173,10 @@ export const ImageCompressorWorkspace: React.FC<ImageCompressorWorkspaceProps> =
           <button
             type="button"
             onClick={onBackHome}
-            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2 transition-colors hover:border-[var(--tv-gold)]"
-            style={{
-              backgroundColor: 'var(--tv-surface)',
-              borderColor: 'var(--tv-hairline)',
-              color: 'var(--tv-ink)',
-            }}
+            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2 transition-colors hover:border-[var(--tv-gold)] tv-bg-surface tv-bc-hairline tv-c-ink"
           >
             <ArrowLeft
-              className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''}`}
-              style={{ color: 'var(--tv-gold-ink)' }}
+              className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''} tv-c-gold-ink`}
               strokeWidth={1.5}
               aria-hidden="true"
             />
@@ -197,17 +187,11 @@ export const ImageCompressorWorkspace: React.FC<ImageCompressorWorkspaceProps> =
             type="button"
             onClick={onToggleSave}
             aria-pressed={isSaved}
-            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2 transition-colors hover:border-[var(--tv-gold)]"
-            style={{
-              backgroundColor: 'var(--tv-surface)',
-              borderColor: 'var(--tv-hairline)',
-              color: 'var(--tv-ink)',
-            }}
+            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2 transition-colors hover:border-[var(--tv-gold)] tv-bg-surface tv-bc-hairline tv-c-ink"
           >
             {isSaved ? (
               <BookmarkCheck
-                className="w-4 h-4"
-                style={{ color: 'var(--tv-gold-ink)' }}
+                className="w-4 h-4 tv-c-gold-ink"
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
@@ -219,23 +203,22 @@ export const ImageCompressorWorkspace: React.FC<ImageCompressorWorkspaceProps> =
         </div>
 
         <div
-          className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-7 border-b"
-          style={{ borderColor: 'var(--tv-hairline)' }}
+          className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-7 border-b tv-bc-hairline"
         >
           <div className="space-y-2.5 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2.5 text-xs">
-              <span className="tv-smallcaps font-semibold" style={{ color: 'var(--tv-gold-ink)' }}>
+              <span className="tv-smallcaps font-semibold tv-c-gold-ink">
                 {t.statusLive}
               </span>
-              <span aria-hidden="true" style={{ color: 'var(--tv-ink-faint)' }}>·</span>
-              <span style={{ color: 'var(--tv-sage-ink)' }}>{t.freeForever}</span>
-              <span aria-hidden="true" style={{ color: 'var(--tv-ink-faint)' }}>·</span>
-              <span style={{ color: 'var(--tv-ink-muted)' }}>{tr(lang, "No login", "بغیر لاگ ان")}</span>
+              <span aria-hidden="true" className="tv-c-ink-faint">·</span>
+              <span className="tv-c-sage-ink">{t.freeForever}</span>
+              <span aria-hidden="true" className="tv-c-ink-faint">·</span>
+              <span className="tv-c-ink-muted">{tr(lang, "No login", "بغیر لاگ ان")}</span>
             </div>
-            <h1 className="tv-display text-3xl sm:text-4xl text-balance" style={{ color: 'var(--tv-ink)' }}>
+            <h1 className="tv-display text-3xl sm:text-4xl text-balance tv-c-ink">
               {toolTitle}
             </h1>
-            <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
+            <p className="text-sm sm:text-base leading-relaxed tv-c-ink-muted">
               {toolSummary}
             </p>
           </div>
@@ -247,19 +230,14 @@ export const ImageCompressorWorkspace: React.FC<ImageCompressorWorkspaceProps> =
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
         <div className="lg:col-span-6 tv-stage p-5 sm:p-6 space-y-5">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
+            <h2 className="text-sm font-semibold tv-c-ink">
               {tr(lang, "Select Source Image", "تصویر منتخب کریں")}
             </h2>
             {imageSrc && (
               <button
                 type="button"
                 onClick={handleClear}
-                className="tv-control min-h-[44px] px-3 border text-xs font-medium inline-flex items-center gap-1.5"
-                style={{
-                  backgroundColor: 'var(--tv-ground)',
-                  borderColor: 'var(--tv-hairline)',
-                  color: 'var(--tv-ink-muted)',
-                }}
+                className="tv-control min-h-[44px] px-3 border text-xs font-medium inline-flex items-center gap-1.5 tv-bg-ground tv-bc-hairline tv-c-ink-muted"
               >
                 <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
                 <span>{t.clearText}</span>
@@ -270,11 +248,7 @@ export const ImageCompressorWorkspace: React.FC<ImageCompressorWorkspaceProps> =
           {!imageSrc ? (
             <label
               {...dropFileProps(handleFileSelect)}
-              className="border-2 border-dashed rounded-xl p-8 flex flex-col items-center justify-center text-center cursor-pointer transition-colors hover:border-[var(--tv-gold)] min-h-[260px]"
-              style={{
-                borderColor: 'var(--tv-hairline-strong)',
-                backgroundColor: 'var(--tv-ground)',
-              }}
+              className="border-2 border-dashed rounded-xl p-8 flex flex-col items-center justify-center text-center cursor-pointer transition-colors hover:border-[var(--tv-gold)] min-h-[260px] tv-bc-hairline-strong tv-bg-ground"
             >
               <input
                 type="file"
@@ -283,15 +257,14 @@ export const ImageCompressorWorkspace: React.FC<ImageCompressorWorkspaceProps> =
                 className="sr-only"
               />
               <div
-                className="w-12 h-12 rounded-full flex items-center justify-center mb-4"
-                style={{ backgroundColor: 'var(--tv-surface-lift)', color: 'var(--tv-gold-ink)' }}
+                className="w-12 h-12 rounded-full flex items-center justify-center mb-4 tv-bg-surface-lift tv-c-gold-ink"
               >
                 <Upload className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" />
               </div>
-              <p className="text-sm font-medium mb-1" style={{ color: 'var(--tv-ink)' }}>
+              <p className="text-sm font-medium mb-1 tv-c-ink">
                 {tr(lang, "Drop image here or click to browse", "تصویر یہاں ڈراپ کریں یا براؤز کریں")}
               </p>
-              <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>
+              <p className="text-xs tv-c-ink-muted">
                 {tr(lang, "PNG, JPG or WebP · processed in your browser, not uploaded · very large photos depend on device memory", "PNG، JPG یا WebP · براؤزر میں پراسیس ہوتی ہے، اپلوڈ نہیں ہوتی")}
               </p>
             </label>
@@ -299,14 +272,14 @@ export const ImageCompressorWorkspace: React.FC<ImageCompressorWorkspaceProps> =
             <div className="space-y-4">
               <div className="tv-recess p-3 rounded-xl flex items-center justify-between gap-3 text-xs">
                 <div className="min-w-0 flex-1">
-                  <span className="font-semibold block truncate" style={{ color: 'var(--tv-ink)' }}>
+                  <span className="font-semibold block truncate tv-c-ink">
                     {imageName}
                   </span>
-                  <span style={{ color: 'var(--tv-ink-muted)' }}>
+                  <span className="tv-c-ink-muted">
                     {tr(lang, "Original: ", "اصل حجم: ")} {formatBytes(originalSize)}
                   </span>
                 </div>
-                <label className="tv-control min-h-[44px] px-3.5 inline-flex items-center border text-xs font-medium cursor-pointer rounded-lg shrink-0" style={{ backgroundColor: 'var(--tv-surface)', borderColor: 'var(--tv-hairline)' }}>
+                <label className="tv-control min-h-[44px] px-3.5 inline-flex items-center border text-xs font-medium cursor-pointer rounded-lg shrink-0 tv-bg-surface tv-bc-hairline">
                   <span>{tr(lang, "Change", "بدلیں")}</span>
                   <input type="file" accept="image/png,image/jpeg,image/webp" onChange={handleFileSelect} className="sr-only" />
                 </label>
@@ -314,9 +287,9 @@ export const ImageCompressorWorkspace: React.FC<ImageCompressorWorkspaceProps> =
 
               <div className="space-y-3 pt-2">
                 <div>
-                  <div className="flex justify-between text-xs mb-1.5" style={{ color: 'var(--tv-ink)' }}>
+                  <div className="flex justify-between text-xs mb-1.5 tv-c-ink">
                     <span className="font-medium">{tr(lang, "Compression Quality", "کمپریشن کوالٹی")}</span>
-                    <span className="tv-mono font-semibold" style={{ color: 'var(--tv-gold-ink)' }}>{quality}%</span>
+                    <span className="tv-mono font-semibold tv-c-gold-ink">{quality}%</span>
                   </div>
                   <input
                     type="range"
@@ -329,7 +302,7 @@ export const ImageCompressorWorkspace: React.FC<ImageCompressorWorkspaceProps> =
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium mb-1.5" style={{ color: 'var(--tv-ink)' }}>
+                  <label className="block text-xs font-medium mb-1.5 tv-c-ink">
                     {tr(lang, "Output Format", "آؤٹ پٹ فارمیٹ")}
                   </label>
                   <div className="grid grid-cols-3 gap-2">
@@ -344,12 +317,7 @@ export const ImageCompressorWorkspace: React.FC<ImageCompressorWorkspaceProps> =
                         onClick={() => handleFormatChange(fmt.val as any)}
                         className={`tv-control min-h-[44px] py-2 text-xs font-semibold border rounded-lg transition-colors ${
                           format === fmt.val ? 'border-[var(--tv-gold)]' : ''
-                        }`}
-                        style={{
-                          backgroundColor: format === fmt.val ? 'var(--tv-surface-lift)' : 'var(--tv-ground)',
-                          borderColor: format === fmt.val ? 'var(--tv-gold)' : 'var(--tv-hairline)',
-                          color: 'var(--tv-ink)',
-                        }}
+                        } tv-c-ink ${format === fmt.val ? 'tv-bg-surface-lift' : 'tv-bg-ground'} ${format === fmt.val ? 'tv-bc-gold' : 'tv-bc-hairline'}`}
                       >
                         {fmt.label}
                       </button>
@@ -363,46 +331,45 @@ export const ImageCompressorWorkspace: React.FC<ImageCompressorWorkspaceProps> =
 
         <div className="lg:col-span-6 tv-stage p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
+            <h2 className="text-sm font-semibold tv-c-ink">
               {tr(lang, "Compressed Result", "کمپریس شدہ نتیجہ")}
             </h2>
             {compressedSize > 0 && (
-              <span className="tv-mono text-xs font-semibold px-2.5 py-1 rounded" style={{ backgroundColor: 'var(--tv-sage)', color: 'var(--tv-sage-contrast)' }}>
+              <span className="tv-mono text-xs font-semibold px-2.5 py-1 rounded tv-bg-sage tv-c-sage-contrast">
                 {savingsPct}% {tr(lang, "smaller", "حجم کم ہوا")}
               </span>
             )}
           </div>
 
           <div
-            className="tv-recess p-4 rounded-xl flex flex-col items-center justify-center min-h-[220px] text-center"
-            style={{ backgroundColor: 'var(--tv-surface-lift)' }}
+            className="tv-recess p-4 rounded-xl flex flex-col items-center justify-center min-h-[220px] text-center tv-bg-surface-lift"
           >
             {processing ? (
               <div className="flex flex-col items-center gap-2 py-8">
-                <RefreshCw className="w-6 h-6 animate-spin" style={{ color: 'var(--tv-gold-ink)' }} strokeWidth={1.75} />
-                <span className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>
+                <RefreshCw className="w-6 h-6 animate-spin tv-c-gold-ink" strokeWidth={1.75} />
+                <span className="text-xs tv-c-ink-muted">
                   {tr(lang, "Compressing locally...", "مقامی طور پر کمپریس ہو رہا ہے...")}
                 </span>
               </div>
             ) : compressedDataUrl ? (
               <div className="space-y-4 w-full">
-                <div className="max-h-[200px] overflow-hidden rounded-lg border inline-block" style={{ borderColor: 'var(--tv-hairline)' }}>
+                <div className="max-h-[200px] overflow-hidden rounded-lg border inline-block tv-bc-hairline">
                   <img src={compressedDataUrl} alt="Compressed preview" className="max-h-[180px] object-contain mx-auto" />
                 </div>
                 <div className="flex flex-wrap items-center justify-center gap-4 text-xs">
                   <div>
-                    <span style={{ color: 'var(--tv-ink-muted)' }}>{tr(lang, "New size: ", "نیا حجم: ")}</span>
-                    <span className="tv-mono font-bold" style={{ color: 'var(--tv-ink)' }}>{formatBytes(compressedSize)}</span>
+                    <span className="tv-c-ink-muted">{tr(lang, "New size: ", "نیا حجم: ")}</span>
+                    <span className="tv-mono font-bold tv-c-ink">{formatBytes(compressedSize)}</span>
                   </div>
-                  <span aria-hidden="true" style={{ color: 'var(--tv-ink-faint)' }}>·</span>
+                  <span aria-hidden="true" className="tv-c-ink-faint">·</span>
                   <div>
-                    <span style={{ color: 'var(--tv-ink-muted)' }}>{tr(lang, "Saved: ", "بچت: ")}</span>
-                    <span className="tv-mono font-bold" style={{ color: 'var(--tv-sage-ink)' }}>{formatBytes(originalSize - compressedSize)}</span>
+                    <span className="tv-c-ink-muted">{tr(lang, "Saved: ", "بچت: ")}</span>
+                    <span className="tv-mono font-bold tv-c-sage-ink">{formatBytes(originalSize - compressedSize)}</span>
                   </div>
                 </div>
               </div>
             ) : (
-              <p className="text-xs py-12" style={{ color: 'var(--tv-ink-muted)' }}>
+              <p className="text-xs py-12 tv-c-ink-muted">
                 {tr(lang, "Select an image on the left to see compressed preview", "کمپریشن کے لیے تصویر منتخب کریں")}
               </p>
             )}
@@ -413,11 +380,7 @@ export const ImageCompressorWorkspace: React.FC<ImageCompressorWorkspaceProps> =
               type="button"
               disabled={!compressedDataUrl || processing}
               onClick={handleDownload}
-              className="tv-control min-h-[44px] px-5 text-xs font-semibold inline-flex items-center gap-2 disabled:opacity-50"
-              style={{
-                backgroundColor: 'var(--tv-sage)',
-                color: 'var(--tv-sage-contrast)',
-              }}
+              className="tv-control min-h-[44px] px-5 text-xs font-semibold inline-flex items-center gap-2 disabled:opacity-50 tv-bg-sage tv-c-sage-contrast"
             >
               <Download className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
               <span>{tr(lang, "Download Compressed Image", "کمپریس شدہ تصویر ڈاؤن لوڈ کریں")}</span>

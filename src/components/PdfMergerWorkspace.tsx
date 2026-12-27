@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang, tr } from '../data/benchData';
 import { dropFileProps } from '../lib/dropFiles';
+import { cssomStyle } from '../lib/cssomStyle';
 import { TrustGauge } from './TrustGauge';
 
 interface PdfMergerWorkspaceProps {
@@ -117,10 +118,10 @@ export const PdfMergerWorkspace: React.FC<PdfMergerWorkspaceProps> = ({
     return (
       <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-12 pb-16 space-y-6">
         <div className="tv-stage p-6 sm:p-8 space-y-4">
-          <p className="tv-smallcaps text-xs" style={{ color: 'var(--tv-gold-ink)' }}>Editorial review</p>
-          <h1 className="tv-display text-3xl sm:text-4xl" style={{ color: 'var(--tv-ink)' }}>{toolTitle}</h1>
-          <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>This instrument is temporarily paused under review.</p>
-          <button type="button" onClick={onBackHome} className="tv-control px-5 py-2.5 text-sm font-semibold" style={{ backgroundColor: 'var(--tv-ink)', color: 'var(--tv-ground)' }}>{t.backToBench}</button>
+          <p className="tv-smallcaps text-xs tv-c-gold-ink">Editorial review</p>
+          <h1 className="tv-display text-3xl sm:text-4xl tv-c-ink">{toolTitle}</h1>
+          <p className="text-sm sm:text-base leading-relaxed tv-c-ink-muted">This instrument is temporarily paused under review.</p>
+          <button type="button" onClick={onBackHome} className="tv-control px-5 py-2.5 text-sm font-semibold tv-bg-ink tv-c-ground">{t.backToBench}</button>
         </div>
       </div>
     );
@@ -133,33 +134,31 @@ export const PdfMergerWorkspace: React.FC<PdfMergerWorkspaceProps> = ({
           <button
             type="button"
             onClick={onBackHome}
-            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2"
-            style={{ backgroundColor: 'var(--tv-surface)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}
+            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2 tv-bg-surface tv-bc-hairline tv-c-ink"
           >
-            <ArrowLeft className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''}`} style={{ color: 'var(--tv-gold-ink)' }} />
+            <ArrowLeft className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''} tv-c-gold-ink`} />
             <span>{t.backToBench}</span>
           </button>
           <button
             type="button"
             onClick={onToggleSave}
             aria-pressed={isSaved}
-            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2"
-            style={{ backgroundColor: 'var(--tv-surface)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}
+            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2 tv-bg-surface tv-bc-hairline tv-c-ink"
           >
-            {isSaved ? <BookmarkCheck className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} /> : <Bookmark className="w-4 h-4" />}
+            {isSaved ? <BookmarkCheck className="w-4 h-4 tv-c-gold-ink" /> : <Bookmark className="w-4 h-4" />}
             <span>{isSaved ? t.savedLabel : t.saveLabel}</span>
           </button>
         </div>
 
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-7 border-b" style={{ borderColor: 'var(--tv-hairline)' }}>
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-7 border-b tv-bc-hairline">
           <div className="space-y-2.5 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2.5 text-xs">
-              <span className="tv-smallcaps font-semibold" style={{ color: 'var(--tv-gold-ink)' }}>{t.statusLive}</span>
+              <span className="tv-smallcaps font-semibold tv-c-gold-ink">{t.statusLive}</span>
               <span aria-hidden="true">·</span>
-              <span style={{ color: 'var(--tv-sage-ink)' }}>{t.freeForever}</span>
+              <span className="tv-c-sage-ink">{t.freeForever}</span>
             </div>
-            <h1 className="tv-display text-3xl sm:text-4xl text-balance" style={{ color: 'var(--tv-ink)' }}>{toolTitle}</h1>
-            <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>{toolSummary}</p>
+            <h1 className="tv-display text-3xl sm:text-4xl text-balance tv-c-ink">{toolTitle}</h1>
+            <p className="text-sm sm:text-base leading-relaxed tv-c-ink-muted">{toolSummary}</p>
           </div>
           <TrustGauge lang={lang} compact />
         </div>
@@ -168,21 +167,21 @@ export const PdfMergerWorkspace: React.FC<PdfMergerWorkspaceProps> = ({
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
         <div className="lg:col-span-6 tv-stage p-5 sm:p-6 space-y-5">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Select PDF Files", "فائلیں منتخب کریں")}</h2>
+            <h2 className="text-sm font-semibold tv-c-ink">{tr(lang, "Select PDF Files", "فائلیں منتخب کریں")}</h2>
             {files.length > 0 && (
-              <button type="button" onClick={handleClear} className="tv-control px-3 py-1.5 border text-xs" style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}>
+              <button type="button" onClick={handleClear} className="tv-control px-3 py-1.5 border text-xs tv-bg-ground tv-bc-hairline">
                 <Trash2 className="w-3.5 h-3.5 inline mr-1" /> {t.clearText}
               </button>
             )}
           </div>
 
-          <label {...dropFileProps(handleFilesSelect)} className="border-2 border-dashed rounded-xl p-8 flex flex-col items-center justify-center text-center cursor-pointer min-h-[220px]" style={{ borderColor: 'var(--tv-hairline-strong)', backgroundColor: 'var(--tv-ground)' }}>
+          <label {...dropFileProps(handleFilesSelect)} className="border-2 border-dashed rounded-xl p-8 flex flex-col items-center justify-center text-center cursor-pointer min-h-[220px] tv-bc-hairline-strong tv-bg-ground">
             <input type="file" multiple accept=".pdf,application/pdf" onChange={handleFilesSelect} className="sr-only" />
-            <div className="w-12 h-12 rounded-full flex items-center justify-center mb-3" style={{ backgroundColor: 'var(--tv-surface-lift)', color: 'var(--tv-gold-ink)' }}>
+            <div className="w-12 h-12 rounded-full flex items-center justify-center mb-3 tv-bg-surface-lift tv-c-gold-ink">
               <Upload className="w-6 h-6" />
             </div>
-            <p className="text-sm font-medium mb-1" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Click to add files to merge", "مزید فائلیں شامل کرنے کے لیے کلک کریں")}</p>
-            <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>{tr(lang, "Two or more PDF files · processed in your browser, not uploaded · very large files depend on device memory", "دو یا زیادہ PDF فائلیں · براؤزر میں پراسیس ہوتی ہیں، اپلوڈ نہیں ہوتیں")}</p>
+            <p className="text-sm font-medium mb-1 tv-c-ink">{tr(lang, "Click to add files to merge", "مزید فائلیں شامل کرنے کے لیے کلک کریں")}</p>
+            <p className="text-xs tv-c-ink-muted">{tr(lang, "Two or more PDF files · processed in your browser, not uploaded · very large files depend on device memory", "دو یا زیادہ PDF فائلیں · براؤزر میں پراسیس ہوتی ہیں، اپلوڈ نہیں ہوتیں")}</p>
           </label>
 
           {files.length > 0 && (
@@ -190,11 +189,11 @@ export const PdfMergerWorkspace: React.FC<PdfMergerWorkspaceProps> = ({
               {files.map((file, idx) => (
                 <div key={idx} className="tv-recess p-3 rounded-xl flex items-center justify-between text-xs">
                   <div className="flex items-center gap-2 truncate">
-                    <FileText className="w-4 h-4 shrink-0" style={{ color: 'var(--tv-gold-ink)' }} />
-                    <span className="truncate font-medium" style={{ color: 'var(--tv-ink)' }}>{file.name}</span>
+                    <FileText className="w-4 h-4 shrink-0 tv-c-gold-ink" />
+                    <span className="truncate font-medium tv-c-ink">{file.name}</span>
                     <span className="opacity-60">({formatBytes(file.size)})</span>
                   </div>
-                  <button type="button" onClick={() => handleRemoveFile(idx)} aria-label="Remove PDF" className="p-1.5 rounded transition-colors hover:text-[var(--tv-alarm)]" style={{ color: 'var(--tv-ink-muted)' }}>
+                  <button type="button" onClick={() => handleRemoveFile(idx)} aria-label="Remove PDF" className="p-1.5 rounded transition-colors hover:text-[var(--tv-alarm)] tv-c-ink-muted">
                     <X className="w-4 h-4" />
                   </button>
                 </div>
@@ -204,32 +203,31 @@ export const PdfMergerWorkspace: React.FC<PdfMergerWorkspaceProps> = ({
         </div>
 
         <div className="lg:col-span-6 tv-stage p-5 sm:p-6 space-y-4">
-          <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Merged Result", "مرج شدہ نتیجہ")}</h2>
+          <h2 className="text-sm font-semibold tv-c-ink">{tr(lang, "Merged Result", "مرج شدہ نتیجہ")}</h2>
 
-          <div className="tv-recess p-5 rounded-xl flex flex-col items-center justify-center min-h-[240px] text-center space-y-4" style={{ backgroundColor: 'var(--tv-surface-lift)' }}>
+          <div className="tv-recess p-5 rounded-xl flex flex-col items-center justify-center min-h-[240px] text-center space-y-4 tv-bg-surface-lift">
             {merging ? (
               <div className="w-full space-y-3 px-4">
-                <div className="flex justify-between text-xs font-medium" style={{ color: 'var(--tv-ink)' }}>
+                <div className="flex justify-between text-xs font-medium tv-c-ink">
                   <span>{tr(lang, "Merging documents locally...", "مرج ہو رہا ہے...")}</span>
                   <span>{progress}%</span>
                 </div>
                 <div className="w-full h-2 rounded-full overflow-hidden bg-black/10">
-                  <div className="h-full bg-[var(--tv-gold)] transition-all duration-300" style={{ width: `${progress}%` }} />
+                  <div className="h-full bg-[var(--tv-gold)] transition-all duration-300" ref={cssomStyle({ width: `${progress}%` })} />
                 </div>
-                <button type="button" onClick={handleCancelMerge} className="tv-control px-4 py-1.5 border text-xs" style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}>
+                <button type="button" onClick={handleCancelMerge} className="tv-control px-4 py-1.5 border text-xs tv-bg-ground tv-bc-hairline">
                   {tr(lang, "Cancel", "منسوخ کریں")}
                 </button>
               </div>
             ) : mergedUrl ? (
               <div className="space-y-3">
-                <Layers className="w-10 h-10 mx-auto" style={{ color: 'var(--tv-sage-ink)' }} />
-                <p className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Merged PDF is ready!", "مرج شدہ پی ڈی ایف تیار ہے!")}</p>
-                <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>{mergedPages} pages merged · input {formatBytes(totalSize)}</p>
+                <Layers className="w-10 h-10 mx-auto tv-c-sage-ink" />
+                <p className="text-sm font-semibold tv-c-ink">{tr(lang, "Merged PDF is ready!", "مرج شدہ پی ڈی ایف تیار ہے!")}</p>
+                <p className="text-xs tv-c-ink-muted">{mergedPages} pages merged · input {formatBytes(totalSize)}</p>
                 <button
                   type="button"
                   onClick={handleDownload}
-                  className="tv-control min-h-[44px] px-5 text-xs font-semibold inline-flex items-center gap-2"
-                  style={{ backgroundColor: 'var(--tv-sage)', color: 'var(--tv-sage-contrast)' }}
+                  className="tv-control min-h-[44px] px-5 text-xs font-semibold inline-flex items-center gap-2 tv-bg-sage tv-c-sage-contrast"
                 >
                   <Download className="w-4 h-4" />
                   <span>{tr(lang, "Download Merged PDF", "مرج شدہ پی ڈی ایف ڈاؤن لوڈ کریں")}</span>
@@ -237,14 +235,13 @@ export const PdfMergerWorkspace: React.FC<PdfMergerWorkspaceProps> = ({
               </div>
             ) : (
               <div className="space-y-2">
-                {error ? <p className="text-xs" style={{ color: 'var(--tv-alarm)' }}>{error}</p> : null}
-                <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>{files.length === 0 ? (tr(lang, "Select files to begin merging", "مرج کے لیے فائلیں منتخب کریں")) : `${files.length} files queued (${formatBytes(totalSize)})`}</p>
+                {error ? <p className="text-xs tv-c-alarm">{error}</p> : null}
+                <p className="text-xs tv-c-ink-muted">{files.length === 0 ? (tr(lang, "Select files to begin merging", "مرج کے لیے فائلیں منتخب کریں")) : `${files.length} files queued (${formatBytes(totalSize)})`}</p>
                 {files.length > 0 && (
                   <button
                     type="button"
                     onClick={handleStartMerge}
-                    className="tv-control min-h-[44px] px-6 text-xs font-semibold inline-flex items-center gap-2"
-                    style={{ backgroundColor: 'var(--tv-ink)', color: 'var(--tv-ground)' }}
+                    className="tv-control min-h-[44px] px-6 text-xs font-semibold inline-flex items-center gap-2 tv-bg-ink tv-c-ground"
                   >
                     <span>{tr(lang, "Start PDF Merge", "پی ڈی ایف مرج شروع کریں")}</span>
                   </button>

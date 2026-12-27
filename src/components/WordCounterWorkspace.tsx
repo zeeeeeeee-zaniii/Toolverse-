@@ -173,24 +173,20 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
     return (
       <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-12 pb-16 space-y-6">
         <div className="tv-stage p-6 sm:p-8 space-y-4">
-          <p className="tv-smallcaps text-xs" style={{ color: 'var(--tv-gold-ink)' }}>
+          <p className="tv-smallcaps text-xs tv-c-gold-ink">
             {tr(lang, "Editorial review", { ur: "ادارتی جائزہ", bn: "সম্পাদকীয় পর্যালোচনা" })}
           </p>
-          <h1 className="tv-display text-3xl sm:text-4xl" style={{ color: 'var(--tv-heading-ink)' }}>
+          <h1 className="tv-display text-3xl sm:text-4xl tv-c-heading-ink">
             {toolTitle}
           </h1>
-          <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
+          <p className="text-sm sm:text-base leading-relaxed tv-c-ink-muted">
             {tr(lang, "This instrument is temporarily paused from the public bench while an editorial update is under review.", { ur: "یہ آلہ اس وقت مرکزی بینچ پر عارضی طور پر بند ہے اور دوبارہ اشاعت سے قبل جانچ کے مرحلے میں ہے۔", bn: "সম্পাদকীয় পর্যালোচনার জন্য এই টুলটি সাময়িকভাবে মূল পাতা থেকে বিরত রাখা হয়েছে।" })}
           </p>
           <div className="pt-2">
             <button
               type="button"
               onClick={onBackHome}
-              className="tv-control min-h-[44px] px-5 text-sm font-semibold inline-flex items-center gap-2"
-              style={{
-                backgroundColor: 'var(--tv-ink)',
-                color: 'var(--tv-ground)',
-              }}
+              className="tv-control min-h-[44px] px-5 text-sm font-semibold inline-flex items-center gap-2 tv-bg-ink tv-c-ground"
             >
               <ArrowLeft
                 className={`w-4 h-4 ${rtl ? 'rotate-180' : ''}`}
@@ -213,16 +209,10 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
           <button
             type="button"
             onClick={onBackHome}
-            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2 transition-colors hover:border-[var(--tv-gold)]"
-            style={{
-              backgroundColor: 'var(--tv-surface)',
-              borderColor: 'var(--tv-hairline)',
-              color: 'var(--tv-ink)',
-            }}
+            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2 transition-colors hover:border-[var(--tv-gold)] tv-bg-surface tv-bc-hairline tv-c-ink"
           >
             <ArrowLeft
-              className={`w-4 h-4 ${rtl ? 'rotate-180' : ''}`}
-              style={{ color: 'var(--tv-gold-ink)' }}
+              className={`w-4 h-4 ${rtl ? 'rotate-180' : ''} tv-c-gold-ink`}
               strokeWidth={1.5}
               aria-hidden="true"
             />
@@ -233,17 +223,11 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
             type="button"
             onClick={onToggleSave}
             aria-pressed={isSaved}
-            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2 transition-colors hover:border-[var(--tv-gold)]"
-            style={{
-              backgroundColor: 'var(--tv-surface)',
-              borderColor: 'var(--tv-hairline)',
-              color: 'var(--tv-ink)',
-            }}
+            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2 transition-colors hover:border-[var(--tv-gold)] tv-bg-surface tv-bc-hairline tv-c-ink"
           >
             {isSaved ? (
               <BookmarkCheck
-                className="w-4 h-4"
-                style={{ color: 'var(--tv-gold-ink)' }}
+                className="w-4 h-4 tv-c-gold-ink"
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
@@ -255,39 +239,38 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
         </div>
 
         <div
-          className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-7 border-b"
-          style={{ borderColor: 'var(--tv-hairline)' }}
+          className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-7 border-b tv-bc-hairline"
         >
           <div className="space-y-2.5 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2.5 text-xs">
-              <span className="tv-smallcaps font-semibold" style={{ color: 'var(--tv-gold-ink)' }}>
+              <span className="tv-smallcaps font-semibold tv-c-gold-ink">
                 {t.statusLive}
               </span>
-              <span aria-hidden="true" style={{ color: 'var(--tv-ink-faint)' }}>
+              <span aria-hidden="true" className="tv-c-ink-faint">
                 ·
               </span>
-              <span style={{ color: 'var(--tv-sage-ink)' }}>{t.freeForever}</span>
-              <span aria-hidden="true" style={{ color: 'var(--tv-ink-faint)' }}>
+              <span className="tv-c-sage-ink">{t.freeForever}</span>
+              <span aria-hidden="true" className="tv-c-ink-faint">
                 ·
               </span>
-              <span style={{ color: 'var(--tv-ink-muted)' }}>
+              <span className="tv-c-ink-muted">
                 {tr(lang, "No login", { ur: "بغیر لاگ ان", hi: "लॉगिन की आवश्यकता नहीं", ar: "بدون تسجيل دخول", bn: "লগইন নেই" })}
               </span>
               {tool.formats && tool.formats.length > 0 && (
                 <>
-                  <span aria-hidden="true" style={{ color: 'var(--tv-ink-faint)' }}>
+                  <span aria-hidden="true" className="tv-c-ink-faint">
                     ·
                   </span>
-                  <span className="tv-mono text-[11px]" style={{ color: 'var(--tv-ink-muted)' }} dir="ltr">
+                  <span className="tv-mono text-[11px] tv-c-ink-muted" dir="ltr">
                     {tool.formats.slice(0, 4).join(' ')}
                   </span>
                 </>
               )}
             </div>
-            <h1 className="tv-display text-3xl sm:text-4xl text-balance" style={{ color: 'var(--tv-heading-ink)' }}>
+            <h1 className="tv-display text-3xl sm:text-4xl text-balance tv-c-heading-ink">
               {toolTitle}
             </h1>
-            <p className="text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
+            <p className="text-base leading-relaxed tv-c-ink-muted">
               {toolSummary}
             </p>
           </div>
@@ -303,7 +286,7 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
         {/* Input Column */}
         <div className="lg:col-span-7 min-w-0 tv-stage p-5 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <label htmlFor="word-counter-input" className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
+            <label htmlFor="word-counter-input" className="text-sm font-semibold tv-c-ink">
               {t.inputLabel}
             </label>
 
@@ -311,38 +294,23 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
               <button
                 type="button"
                 onClick={() => handleLoadSample('en')}
-                className="tv-control min-h-[44px] px-3 border text-xs font-medium"
-                style={{
-                  backgroundColor: 'var(--tv-surface-lift)',
-                  borderColor: 'var(--tv-hairline)',
-                  color: 'var(--tv-ink)',
-                }}
+                className="tv-control min-h-[44px] px-3 border text-xs font-medium tv-bg-surface-lift tv-bc-hairline tv-c-ink"
               >
                 {t.loadEnSample}
               </button>
               <button
                 type="button"
                 onClick={() => handleLoadSample(lang === 'en' ? 'ur' : lang)}
-                className="tv-control min-h-[44px] px-3 border text-xs font-medium"
-                style={{
-                  backgroundColor: 'var(--tv-surface-lift)',
-                  borderColor: 'var(--tv-hairline)',
-                  color: 'var(--tv-ink)',
-                }}
+                className="tv-control min-h-[44px] px-3 border text-xs font-medium tv-bg-surface-lift tv-bc-hairline tv-c-ink"
               >
                 {t.loadUrSample}
               </button>
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="tv-control min-h-[44px] px-3 border text-xs font-medium inline-flex items-center gap-1.5"
-                style={{
-                  backgroundColor: 'var(--tv-surface-lift)',
-                  borderColor: 'var(--tv-hairline)',
-                  color: 'var(--tv-ink)',
-                }}
+                className="tv-control min-h-[44px] px-3 border text-xs font-medium inline-flex items-center gap-1.5 tv-bg-surface-lift tv-bc-hairline tv-c-ink"
               >
-                <Upload className="w-3.5 h-3.5" style={{ color: 'var(--tv-gold-ink)' }} strokeWidth={1.5} aria-hidden="true" />
+                <Upload className="w-3.5 h-3.5 tv-c-gold-ink" strokeWidth={1.5} aria-hidden="true" />
                 <span>{t.loadLocalFile}</span>
               </button>
               <input
@@ -360,12 +328,7 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
                     setLoadedFileName(null);
                     setFileError(null);
                   }}
-                  className="tv-control min-h-[44px] px-3 border text-xs font-medium inline-flex items-center gap-1.5"
-                  style={{
-                    backgroundColor: 'var(--tv-ground)',
-                    borderColor: 'var(--tv-hairline)',
-                    color: 'var(--tv-ink-muted)',
-                  }}
+                  className="tv-control min-h-[44px] px-3 border text-xs font-medium inline-flex items-center gap-1.5 tv-bg-ground tv-bc-hairline tv-c-ink-muted"
                 >
                   <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
                   <span>{t.clearText}</span>
@@ -376,14 +339,9 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
 
           {loadedFileName && (
             <div
-              className="tv-control px-3 py-2 text-xs flex items-center gap-2 border"
-              style={{
-                backgroundColor: 'var(--tv-surface-lift)',
-                borderColor: 'var(--tv-hairline)',
-                color: 'var(--tv-ink)',
-              }}
+              className="tv-control px-3 py-2 text-xs flex items-center gap-2 border tv-bg-surface-lift tv-bc-hairline tv-c-ink"
             >
-              <FileText className="w-4 h-4 shrink-0" style={{ color: 'var(--tv-gold-ink)' }} strokeWidth={1.5} aria-hidden="true" />
+              <FileText className="w-4 h-4 shrink-0 tv-c-gold-ink" strokeWidth={1.5} aria-hidden="true" />
               <span className="truncate">{loadedFileName}</span>
             </div>
           )}
@@ -391,12 +349,7 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
           {fileError && (
             <div
               role="alert"
-              className="tv-control px-3 py-2 text-xs border font-medium"
-              style={{
-                backgroundColor: 'var(--tv-alarm-surface)',
-                borderColor: 'var(--tv-alarm)',
-                color: 'var(--tv-ink)',
-              }}
+              className="tv-control px-3 py-2 text-xs border font-medium tv-bg-alarm-surface tv-bc-alarm tv-c-ink"
             >
               {fileError}
             </div>
@@ -409,12 +362,7 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder={t.inputPlaceholder}
-            className="tv-control w-full p-4 border text-base leading-relaxed bg-transparent resize-y min-h-[260px]"
-            style={{
-              backgroundColor: 'var(--tv-ground)',
-              borderColor: 'var(--tv-hairline-strong)',
-              color: 'var(--tv-ink)',
-            }}
+            className="tv-control w-full p-4 border text-base leading-relaxed bg-transparent resize-y min-h-[260px] tv-bg-ground tv-bc-hairline-strong tv-c-ink"
           />
 
           {/* Calibration Controls */}
@@ -424,26 +372,20 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
                 type="checkbox"
                 checked={keepHyphenatedSingle}
                 onChange={(e) => setKeepHyphenatedSingle(e.target.checked)}
-                className="w-4 h-4"
-                style={{ accentColor: 'var(--tv-sage)' }}
+                className="w-4 h-4 tv-ac-sage"
               />
-              <span style={{ color: 'var(--tv-ink)' }}>{t.hyphenLabel}</span>
+              <span className="tv-c-ink">{t.hyphenLabel}</span>
             </label>
 
             <div className="flex items-center gap-2">
-              <label htmlFor="wpm-select" style={{ color: 'var(--tv-ink-muted)' }}>
+              <label htmlFor="wpm-select" className="tv-c-ink-muted">
                 {t.readingSpeedLabel}:
               </label>
               <select
                 id="wpm-select"
                 value={wpm}
                 onChange={(e) => setWpm(Number(e.target.value))}
-                className="tv-control min-h-[44px] px-3 border text-xs"
-                style={{
-                  backgroundColor: 'var(--tv-surface-lift)',
-                  borderColor: 'var(--tv-hairline)',
-                  color: 'var(--tv-ink)',
-                }}
+                className="tv-control min-h-[44px] px-3 border text-xs tv-bg-surface-lift tv-bc-hairline tv-c-ink"
               >
                 <option value={180}>{t.wpmSlow}</option>
                 <option value={220}>{t.wpmStandard}</option>
@@ -458,24 +400,22 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
           <div className="tv-stage p-5 sm:p-6 space-y-5">
             <div className="grid grid-cols-2 gap-3.5">
               <div className="tv-recess p-4 space-y-1">
-                <div className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>
+                <div className="text-xs tv-c-ink-muted">
                   {t.statWords}
                 </div>
                 <div
-                  className="tv-mono text-3xl sm:text-4xl font-medium"
-                  style={{ color: 'var(--tv-ink)' }}
+                  className="tv-mono text-3xl sm:text-4xl font-medium tv-c-ink"
                   aria-live="polite"
                 >
                   {fmt.format(metrics.words)}
                 </div>
               </div>
               <div className="tv-recess p-4 space-y-1">
-                <div className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>
+                <div className="text-xs tv-c-ink-muted">
                   {t.statCharsWith}
                 </div>
                 <div
-                  className="tv-mono text-3xl sm:text-4xl font-medium"
-                  style={{ color: 'var(--tv-ink)' }}
+                  className="tv-mono text-3xl sm:text-4xl font-medium tv-c-ink"
                   aria-live="polite"
                 >
                   {fmt.format(metrics.charactersWithSpaces)}
@@ -483,7 +423,7 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
               </div>
             </div>
 
-            <dl className="divide-y text-sm" style={{ borderColor: 'var(--tv-hairline)' }}>
+            <dl className="divide-y text-sm tv-bc-hairline">
               {[
                 { label: t.statCharsNo, val: fmt.format(metrics.charactersWithoutSpaces) },
                 { label: t.statSentences, val: fmt.format(metrics.sentences) },
@@ -494,8 +434,8 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
                 { label: t.statBytes, val: formatBytes(metrics.utf8Bytes, lang) },
               ].map((row) => (
                 <div key={row.label} className="py-2.5 flex items-center justify-between gap-4">
-                  <dt style={{ color: 'var(--tv-ink-muted)' }}>{row.label}</dt>
-                  <dd className="tv-mono font-medium" style={{ color: 'var(--tv-ink)' }}>
+                  <dt className="tv-c-ink-muted">{row.label}</dt>
+                  <dd className="tv-mono font-medium tv-c-ink">
                     {row.val}
                   </dd>
                 </div>
@@ -506,11 +446,7 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
               <button
                 type="button"
                 onClick={handleCopySummary}
-                className="tv-control min-h-[44px] px-4 text-sm font-semibold inline-flex items-center justify-center gap-2 transition-opacity hover:opacity-90"
-                style={{
-                  backgroundColor: 'var(--tv-sage)',
-                  color: 'var(--tv-sage-contrast)',
-                }}
+                className="tv-control min-h-[44px] px-4 text-sm font-semibold inline-flex items-center justify-center gap-2 transition-opacity hover:opacity-90 tv-bg-sage tv-c-sage-contrast"
               >
                 {copied ? (
                   <Check className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
@@ -523,38 +459,33 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
               <button
                 type="button"
                 onClick={handleDownloadReport}
-                className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center justify-center gap-2"
-                style={{
-                  backgroundColor: 'var(--tv-surface-lift)',
-                  borderColor: 'var(--tv-hairline)',
-                  color: 'var(--tv-ink)',
-                }}
+                className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center justify-center gap-2 tv-bg-surface-lift tv-bc-hairline tv-c-ink"
               >
-                <Download className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} strokeWidth={1.5} aria-hidden="true" />
+                <Download className="w-4 h-4 tv-c-gold-ink" strokeWidth={1.5} aria-hidden="true" />
                 <span>{t.downloadReport}</span>
               </button>
             </div>
           </div>
 
           <div className="tv-card p-5 space-y-3">
-            <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-heading-ink)' }}>
+            <h2 className="text-sm font-semibold tv-c-heading-ink">
               {t.topWordsTitle}
             </h2>
             {metrics.topWords.length > 0 ? (
-              <div className="divide-y text-sm" style={{ borderColor: 'var(--tv-hairline)' }}>
+              <div className="divide-y text-sm tv-bc-hairline">
                 {metrics.topWords.map((entry) => (
                   <div key={entry.word} className="py-2 flex items-center justify-between gap-3">
-                    <span dir="auto" style={{ color: 'var(--tv-ink)' }}>
+                    <span dir="auto" className="tv-c-ink">
                       {entry.word}
                     </span>
-                    <span className="tv-mono text-xs font-medium" style={{ color: 'var(--tv-gold-ink)' }}>
+                    <span className="tv-mono text-xs font-medium tv-c-gold-ink">
                       {fmt.format(entry.count)}×
                     </span>
                   </div>
                 ))}
               </div>
             ) : (
-              <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>
+              <p className="text-xs tv-c-ink-muted">
                 {t.topWordsEmpty}
               </p>
             )}
@@ -567,18 +498,18 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
         <div className="lg:col-span-7 space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="tv-card p-5 space-y-2">
-              <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-heading-ink)' }}>
+              <h2 className="text-sm font-semibold tv-c-heading-ink">
                 {t.limitsTitle}
               </h2>
-              <p className="text-xs leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
+              <p className="text-xs leading-relaxed tv-c-ink-muted">
                 {t.limitsBody}
               </p>
             </div>
             <div className="tv-card p-5 space-y-2">
-              <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-heading-ink)' }}>
+              <h2 className="text-sm font-semibold tv-c-heading-ink">
                 {t.privacyBoxTitle}
               </h2>
-              <p className="text-xs leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
+              <p className="text-xs leading-relaxed tv-c-ink-muted">
                 {t.privacyBoxBody}
               </p>
             </div>
@@ -586,16 +517,11 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
 
           <div className="tv-card overflow-hidden">
             <div
-              className="px-5 py-3.5 border-b text-sm font-semibold"
-              style={{
-                backgroundColor: 'var(--tv-surface-lift)',
-                borderColor: 'var(--tv-hairline)',
-                color: 'var(--tv-ink)',
-              }}
+              className="px-5 py-3.5 border-b text-sm font-semibold tv-bg-surface-lift tv-bc-hairline tv-c-ink"
             >
               {t.faqTitle}
             </div>
-            <div className="divide-y" style={{ borderColor: 'var(--tv-hairline)' }}>
+            <div className="divide-y tv-bc-hairline">
               {t.faqs.map((faq, idx) => {
                 const isOpen = openFaq === idx;
                 return (
@@ -604,19 +530,17 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
                       type="button"
                       onClick={() => setOpenFaq(isOpen ? null : idx)}
                       aria-expanded={isOpen}
-                      className="w-full text-start px-5 py-3.5 min-h-[48px] flex items-center justify-between gap-4 text-sm font-medium"
-                      style={{ color: 'var(--tv-ink)' }}
+                      className="w-full text-start px-5 py-3.5 min-h-[48px] flex items-center justify-between gap-4 text-sm font-medium tv-c-ink"
                     >
                       <span>{faq.q}</span>
                       <ChevronDown
-                        className={`w-4 h-4 shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`}
-                        style={{ color: 'var(--tv-gold-ink)' }}
+                        className={`w-4 h-4 shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''} tv-c-gold-ink`}
                         strokeWidth={1.5}
                         aria-hidden="true"
                       />
                     </button>
                     {isOpen && (
-                      <div className="px-5 pb-4 text-sm leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
+                      <div className="px-5 pb-4 text-sm leading-relaxed tv-c-ink-muted">
                         {faq.a}
                       </div>
                     )}
@@ -630,12 +554,12 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
         <div id="report" className="lg:col-span-5 scroll-mt-24">
           <div className="tv-card p-5 space-y-3">
             <div className="flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4 shrink-0" style={{ color: 'var(--tv-alarm)' }} strokeWidth={1.75} aria-hidden="true" />
-              <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-heading-ink)' }}>
+              <AlertTriangle className="w-4 h-4 shrink-0 tv-c-alarm" strokeWidth={1.75} aria-hidden="true" />
+              <h2 className="text-sm font-semibold tv-c-heading-ink">
                 {t.reportErrorTitle}
               </h2>
             </div>
-            <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>
+            <p className="text-xs tv-c-ink-muted">
               {t.reportErrorPrompt}
             </p>
             <form onSubmit={handleReportSubmit} className="space-y-3">
@@ -649,20 +573,15 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
                 }}
                 placeholder={t.reportErrorPlaceholder}
                 aria-label={t.reportErrorPrompt}
-                className="tv-control w-full p-3 border text-sm bg-transparent"
-                style={{
-                  backgroundColor: 'var(--tv-ground)',
-                  borderColor: reportError ? 'var(--tv-alarm)' : 'var(--tv-hairline-strong)',
-                  color: 'var(--tv-ink)',
-                }}
+                className={`tv-control w-full p-3 border text-sm bg-transparent tv-bg-ground tv-c-ink ${reportError ? 'tv-bc-alarm' : 'tv-bc-hairline-strong'}`}
               />
               {reportError && (
-                <p role="alert" className="text-xs font-medium" style={{ color: 'var(--tv-ink)' }}>
+                <p role="alert" className="text-xs font-medium tv-c-ink">
                   {reportError}
                 </p>
               )}
               {reportRef && (
-                <p role="status" className="text-xs font-medium" style={{ color: 'var(--tv-sage-ink)' }}>
+                <p role="status" className="text-xs font-medium tv-c-sage-ink">
                   {t.reportErrorThanks}{' '}
                   <span className="tv-mono font-semibold" dir="ltr">
                     {reportRef}
@@ -671,12 +590,7 @@ export const WordCounterWorkspace: React.FC<WordCounterWorkspaceProps> = ({
               )}
               <button
                 type="submit"
-                className="tv-control min-h-[44px] px-4 border text-xs font-semibold"
-                style={{
-                  backgroundColor: 'var(--tv-alarm-surface)',
-                  borderColor: 'var(--tv-alarm)',
-                  color: 'var(--tv-ink)',
-                }}
+                className="tv-control min-h-[44px] px-4 border text-xs font-semibold tv-bg-alarm-surface tv-bc-alarm tv-c-ink"
               >
                 {t.reportErrorSubmit}
               </button>

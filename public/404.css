@@ -1,0 +1,57 @@
+/* 404 page styles — formerly inline style attributes in 404.html,
+ * moved here so the page works under CSP style-src-attr 'none'.
+ * Declarations are copied exactly; do not add global element rules
+ * (the plain links at the bottom keep their default link colour). */
+.tv-404-body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #faf6ee;
+  color: #14301f;
+}
+
+.tv-404-main {
+  max-width: 720px;
+  margin: 64px auto;
+  padding: 32px;
+  text-align: center;
+}
+
+.tv-404-kicker {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #1f5138;
+}
+
+.tv-404-title {
+  font-size: 36px;
+  margin: 12px 0;
+}
+
+.tv-404-text {
+  line-height: 1.65;
+}
+
+.tv-404-action-primary {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: #1f5138;
+  color: #faf6ee;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.tv-404-action-secondary {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: 1px solid #1f5138;
+  color: #1f5138;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.tv-404-links {
+  line-height: 1.9;
+}

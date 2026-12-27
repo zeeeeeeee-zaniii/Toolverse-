@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang, tr } from '../data/benchData';
 import { TrustGauge } from './TrustGauge';
+import { cssomStyle } from '../lib/cssomStyle';
 
 interface TextDiffCheckerWorkspaceProps {
   lang: Lang;
@@ -113,24 +114,20 @@ export const TextDiffCheckerWorkspace: React.FC<TextDiffCheckerWorkspaceProps> =
     return (
       <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-12 pb-16 space-y-6">
         <div className="tv-stage p-6 sm:p-8 space-y-4">
-          <p className="tv-smallcaps text-xs" style={{ color: 'var(--tv-gold-ink)' }}>
+          <p className="tv-smallcaps text-xs tv-c-gold-ink">
             {tr(lang, "Editorial review", "ادارتی جائزہ")}
           </p>
-          <h1 className="tv-display text-3xl sm:text-4xl" style={{ color: 'var(--tv-ink)' }}>
+          <h1 className="tv-display text-3xl sm:text-4xl tv-c-ink">
             {toolTitle}
           </h1>
-          <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
+          <p className="text-sm sm:text-base leading-relaxed tv-c-ink-muted">
             {tr(lang, "This instrument is temporarily paused from the public bench while an editorial update is under review.", "یہ آلہ اس وقت مرکزی بینچ پر عارضی طور پر بند ہے اور دوبارہ اشاعت سے قبل جانچ کے مرحلے میں ہے۔")}
           </p>
           <div className="pt-2">
             <button
               type="button"
               onClick={onBackHome}
-              className="tv-control min-h-[44px] px-5 text-sm font-semibold inline-flex items-center gap-2"
-              style={{
-                backgroundColor: 'var(--tv-ink)',
-                color: 'var(--tv-ground)',
-              }}
+              className="tv-control min-h-[44px] px-5 text-sm font-semibold inline-flex items-center gap-2 tv-bg-ink tv-c-ground"
             >
               <ArrowLeft
                 className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''}`}
@@ -152,16 +149,10 @@ export const TextDiffCheckerWorkspace: React.FC<TextDiffCheckerWorkspaceProps> =
           <button
             type="button"
             onClick={onBackHome}
-            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2 transition-colors hover:border-[var(--tv-gold)]"
-            style={{
-              backgroundColor: 'var(--tv-surface)',
-              borderColor: 'var(--tv-hairline)',
-              color: 'var(--tv-ink)',
-            }}
+            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2 transition-colors hover:border-[var(--tv-gold)] tv-bg-surface tv-bc-hairline tv-c-ink"
           >
             <ArrowLeft
-              className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''}`}
-              style={{ color: 'var(--tv-gold-ink)' }}
+              className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''} tv-c-gold-ink`}
               strokeWidth={1.5}
               aria-hidden="true"
             />
@@ -172,17 +163,11 @@ export const TextDiffCheckerWorkspace: React.FC<TextDiffCheckerWorkspaceProps> =
             type="button"
             onClick={onToggleSave}
             aria-pressed={isSaved}
-            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2 transition-colors hover:border-[var(--tv-gold)]"
-            style={{
-              backgroundColor: 'var(--tv-surface)',
-              borderColor: 'var(--tv-hairline)',
-              color: 'var(--tv-ink)',
-            }}
+            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2 transition-colors hover:border-[var(--tv-gold)] tv-bg-surface tv-bc-hairline tv-c-ink"
           >
             {isSaved ? (
               <BookmarkCheck
-                className="w-4 h-4"
-                style={{ color: 'var(--tv-gold-ink)' }}
+                className="w-4 h-4 tv-c-gold-ink"
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
@@ -194,23 +179,22 @@ export const TextDiffCheckerWorkspace: React.FC<TextDiffCheckerWorkspaceProps> =
         </div>
 
         <div
-          className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-7 border-b"
-          style={{ borderColor: 'var(--tv-hairline)' }}
+          className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-7 border-b tv-bc-hairline"
         >
           <div className="space-y-2.5 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2.5 text-xs">
-              <span className="tv-smallcaps font-semibold" style={{ color: 'var(--tv-gold-ink)' }}>
+              <span className="tv-smallcaps font-semibold tv-c-gold-ink">
                 {t.statusLive}
               </span>
-              <span aria-hidden="true" style={{ color: 'var(--tv-ink-faint)' }}>·</span>
-              <span style={{ color: 'var(--tv-sage-ink)' }}>{t.freeForever}</span>
-              <span aria-hidden="true" style={{ color: 'var(--tv-ink-faint)' }}>·</span>
-              <span style={{ color: 'var(--tv-ink-muted)' }}>{tr(lang, "No login", "بغیر لاگ ان")}</span>
+              <span aria-hidden="true" className="tv-c-ink-faint">·</span>
+              <span className="tv-c-sage-ink">{t.freeForever}</span>
+              <span aria-hidden="true" className="tv-c-ink-faint">·</span>
+              <span className="tv-c-ink-muted">{tr(lang, "No login", "بغیر لاگ ان")}</span>
             </div>
-            <h1 className="tv-display text-3xl sm:text-4xl text-balance" style={{ color: 'var(--tv-ink)' }}>
+            <h1 className="tv-display text-3xl sm:text-4xl text-balance tv-c-ink">
               {toolTitle}
             </h1>
-            <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
+            <p className="text-sm sm:text-base leading-relaxed tv-c-ink-muted">
               {toolSummary}
             </p>
           </div>
@@ -222,19 +206,14 @@ export const TextDiffCheckerWorkspace: React.FC<TextDiffCheckerWorkspaceProps> =
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-7 items-start">
         <div className="tv-stage p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between gap-2">
-            <label htmlFor="diff-a" className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
+            <label htmlFor="diff-a" className="text-sm font-semibold tv-c-ink">
               {tr(lang, "Original Text (Text A)", "اصل متن (متن A)")}
             </label>
             {textA.length > 0 && (
               <button
                 type="button"
                 onClick={() => setTextA('')}
-                className="tv-control min-h-[44px] px-3 border text-xs font-medium inline-flex items-center gap-1.5"
-                style={{
-                  backgroundColor: 'var(--tv-ground)',
-                  borderColor: 'var(--tv-hairline)',
-                  color: 'var(--tv-ink-muted)',
-                }}
+                className="tv-control min-h-[44px] px-3 border text-xs font-medium inline-flex items-center gap-1.5 tv-bg-ground tv-bc-hairline tv-c-ink-muted"
               >
                 <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
                 <span>{t.clearText}</span>
@@ -248,30 +227,20 @@ export const TextDiffCheckerWorkspace: React.FC<TextDiffCheckerWorkspaceProps> =
             value={textA}
             onChange={(e) => setTextA(e.target.value)}
             placeholder={tr(lang, "Paste original text version here...", "پہلا متن یہاں درج کریں...")}
-            className="tv-control w-full p-4 border text-base leading-relaxed bg-transparent resize-y min-h-[180px]"
-            style={{
-              backgroundColor: 'var(--tv-ground)',
-              borderColor: 'var(--tv-hairline-strong)',
-              color: 'var(--tv-ink)',
-            }}
+            className="tv-control w-full p-4 border text-base leading-relaxed bg-transparent resize-y min-h-[180px] tv-bg-ground tv-bc-hairline-strong tv-c-ink"
           />
         </div>
 
         <div className="tv-stage p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between gap-2">
-            <label htmlFor="diff-b" className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
+            <label htmlFor="diff-b" className="text-sm font-semibold tv-c-ink">
               {tr(lang, "Modified Text (Text B)", "نظرثانی شدہ متن (متن B)")}
             </label>
             {textB.length > 0 && (
               <button
                 type="button"
                 onClick={() => setTextB('')}
-                className="tv-control min-h-[44px] px-3 border text-xs font-medium inline-flex items-center gap-1.5"
-                style={{
-                  backgroundColor: 'var(--tv-ground)',
-                  borderColor: 'var(--tv-hairline)',
-                  color: 'var(--tv-ink-muted)',
-                }}
+                className="tv-control min-h-[44px] px-3 border text-xs font-medium inline-flex items-center gap-1.5 tv-bg-ground tv-bc-hairline tv-c-ink-muted"
               >
                 <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
                 <span>{t.clearText}</span>
@@ -285,30 +254,25 @@ export const TextDiffCheckerWorkspace: React.FC<TextDiffCheckerWorkspaceProps> =
             value={textB}
             onChange={(e) => setTextB(e.target.value)}
             placeholder={tr(lang, "Paste modified text version here...", "دوسرا متن یہاں درج کریں...")}
-            className="tv-control w-full p-4 border text-base leading-relaxed bg-transparent resize-y min-h-[180px]"
-            style={{
-              backgroundColor: 'var(--tv-ground)',
-              borderColor: 'var(--tv-hairline-strong)',
-              color: 'var(--tv-ink)',
-            }}
+            className="tv-control w-full p-4 border text-base leading-relaxed bg-transparent resize-y min-h-[180px] tv-bg-ground tv-bc-hairline-strong tv-c-ink"
           />
         </div>
       </section>
 
       {/* Comparison Diff Readout */}
       <section className="tv-stage p-5 sm:p-7 space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b" style={{ borderColor: 'var(--tv-hairline)' }}>
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b tv-bc-hairline">
           <div className="flex flex-wrap items-center gap-3 text-xs">
-            <span className="tv-mono px-2.5 py-1 rounded border font-semibold" style={{ backgroundColor: 'var(--tv-surface-lift)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}>
+            <span className="tv-mono px-2.5 py-1 rounded border font-semibold tv-bg-surface-lift tv-bc-hairline tv-c-ink">
               {stats.added} {tr(lang, "added", "اضافہ")}
             </span>
-            <span className="tv-mono px-2.5 py-1 rounded border font-semibold" style={{ backgroundColor: 'var(--tv-surface-lift)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}>
+            <span className="tv-mono px-2.5 py-1 rounded border font-semibold tv-bg-surface-lift tv-bc-hairline tv-c-ink">
               {stats.removed} {tr(lang, "removed", "خارج")}
             </span>
-            <span className="tv-mono px-2.5 py-1 rounded border font-semibold" style={{ backgroundColor: 'var(--tv-surface-lift)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}>
+            <span className="tv-mono px-2.5 py-1 rounded border font-semibold tv-bg-surface-lift tv-bc-hairline tv-c-ink">
               {stats.modified} {tr(lang, "modified", "تبدیل شدہ")}
             </span>
-            <span className="tv-mono px-2.5 py-1 rounded border font-semibold" style={{ backgroundColor: 'var(--tv-surface-lift)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}>
+            <span className="tv-mono px-2.5 py-1 rounded border font-semibold tv-bg-surface-lift tv-bc-hairline tv-c-ink">
               {stats.same} {tr(lang, "unchanged", "یکساں")}
             </span>
           </div>
@@ -317,11 +281,7 @@ export const TextDiffCheckerWorkspace: React.FC<TextDiffCheckerWorkspaceProps> =
             <button
               type="button"
               onClick={handleCopy}
-              className="tv-control min-h-[44px] px-4 text-xs font-semibold inline-flex items-center gap-1.5"
-              style={{
-                backgroundColor: 'var(--tv-sage)',
-                color: 'var(--tv-sage-contrast)',
-              }}
+              className="tv-control min-h-[44px] px-4 text-xs font-semibold inline-flex items-center gap-1.5 tv-bg-sage tv-c-sage-contrast"
             >
               <Copy className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
               <span>{copied ? t.copiedSummary : t.copySummary}</span>
@@ -329,14 +289,9 @@ export const TextDiffCheckerWorkspace: React.FC<TextDiffCheckerWorkspaceProps> =
             <button
               type="button"
               onClick={handleDownload}
-              className="tv-control min-h-[44px] px-4 border text-xs font-medium inline-flex items-center gap-1.5"
-              style={{
-                backgroundColor: 'var(--tv-surface-lift)',
-                borderColor: 'var(--tv-hairline)',
-                color: 'var(--tv-ink)',
-              }}
+              className="tv-control min-h-[44px] px-4 border text-xs font-medium inline-flex items-center gap-1.5 tv-bg-surface-lift tv-bc-hairline tv-c-ink"
             >
-              <Download className="w-3.5 h-3.5" style={{ color: 'var(--tv-gold-ink)' }} strokeWidth={1.5} aria-hidden="true" />
+              <Download className="w-3.5 h-3.5 tv-c-gold-ink" strokeWidth={1.5} aria-hidden="true" />
               <span>{t.downloadReport}</span>
             </button>
           </div>
@@ -360,13 +315,13 @@ export const TextDiffCheckerWorkspace: React.FC<TextDiffCheckerWorkspaceProps> =
             return (
               <div
                 key={d.num}
-                className="p-2 rounded flex items-center justify-between gap-4 border"
-                style={{ backgroundColor: bg, borderColor: 'var(--tv-hairline)', color: fg }}
+                className="p-2 rounded flex items-center justify-between gap-4 border tv-bc-hairline"
+                ref={cssomStyle({ backgroundColor: bg, color: fg })}
               >
                 <span className="shrink-0 w-8 text-right opacity-60">{d.num}</span>
                 <div className="grid grid-cols-2 gap-4 flex-1 min-w-0">
                   <div className="truncate" dir="auto">{d.lineA || '(empty)'}</div>
-                  <div className="truncate border-s ps-3" style={{ borderColor: 'var(--tv-hairline)' }} dir="auto">
+                  <div className="truncate border-s ps-3 tv-bc-hairline" dir="auto">
                     {d.lineB || '(empty)'}
                   </div>
                 </div>

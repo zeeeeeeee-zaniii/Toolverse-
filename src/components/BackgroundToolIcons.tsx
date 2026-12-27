@@ -12,6 +12,7 @@ import {
   Palette,
 } from 'lucide-react';
 import { benchMotionLoop } from '../lib/motionLoop';
+import { cssomStyle } from '../lib/cssomStyle';
 
 export type BackgroundToolIconVariant = 'page' | 'hero';
 
@@ -106,8 +107,7 @@ export const BackgroundToolIcons: React.FC<BackgroundToolIconsProps> = ({
     <div
       ref={containerRef}
       aria-hidden="true"
-      className={`${wrapperClass} ${className}`}
-      style={{ willChange: 'transform' }}
+      className={`${wrapperClass} ${className} tv-wc-transform`}
     >
       {icons.map((item) => {
         const { Icon, id, top, left, right, size, blur, drift, color } = item;
@@ -118,14 +118,7 @@ export const BackgroundToolIcons: React.FC<BackgroundToolIconsProps> = ({
           <div
             key={id}
             className={`tv-bg-icon ${driftClass} ${blurClass}`}
-            style={{
-              top,
-              left,
-              right,
-              width: size,
-              height: size,
-              color,
-            }}
+            ref={cssomStyle({ top, left, right, width: size, height: size, color })}
           >
             <Icon
               size={size}

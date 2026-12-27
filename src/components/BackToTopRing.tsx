@@ -49,13 +49,7 @@ export const BackToTopRing: React.FC<BackToTopRingProps> = ({ lang }) => {
       title={backToTopLabel}
       className={`fixed bottom-5 end-5 z-40 w-12 h-12 rounded-full flex items-center justify-center transition-all ${
         visible ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-3 pointer-events-none'
-      }`}
-      style={{
-        backgroundColor: 'var(--tv-surface)',
-        color: 'var(--tv-ink)',
-        boxShadow: 'var(--tv-shadow-lift)',
-        border: '1px solid var(--tv-hairline-strong)',
-      }}
+      } tv-bg-surface tv-c-ink tv-bs-shadow-lift tv-bd-1px-solid-hairline-strong`}
     >
       <svg
         viewBox="0 0 48 48"

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Check, Languages } from 'lucide-react';
 import type { AdminTool, LocaleProgressItem, TranslationStatus } from './types';
 import { AdminRequestError, saveToolTranslation } from './apiClient';
+import { cssomStyle } from '../lib/cssomStyle';
 
 interface LocalesPanelProps {
   locales: LocaleProgressItem[];
@@ -75,13 +76,13 @@ export const LocalesPanel: React.FC<LocalesPanelProps> = ({
     <div className="space-y-6">
       {/* Locale Coverage Dashboard */}
       <div className="tv-stage p-5 sm:p-7">
-        <p className="tv-smallcaps text-xs mb-1" style={{ color: 'var(--tv-gold-ink)' }}>
+        <p className="tv-smallcaps text-xs mb-1 tv-c-gold-ink">
           Multilingual Readiness
         </p>
-        <h2 className="tv-display text-2xl mb-2" style={{ color: 'var(--tv-ink)' }}>
+        <h2 className="tv-display text-2xl mb-2 tv-c-ink">
           Language Coverage Dashboard
         </h2>
-        <p className="text-sm mb-5" style={{ color: 'var(--tv-ink-muted)' }}>
+        <p className="text-sm mb-5 tv-c-ink-muted">
           Completion percentages reflect live translation and human-review status across all test definitions.
         </p>
 
@@ -91,28 +92,22 @@ export const LocalesPanel: React.FC<LocalesPanelProps> = ({
               key={loc.code}
               type="button"
               onClick={() => setSelectedLocale(loc.code)}
-              className="tv-recess p-4 text-start transition-colors"
-              style={{
-                borderColor:
-                  selectedLocale === loc.code ? 'var(--tv-gold)' : 'var(--tv-hairline)',
-              }}
+              className={`tv-recess p-4 text-start transition-colors ${selectedLocale === loc.code ? 'tv-bc-gold' : 'tv-bc-hairline'}`}
             >
               <div className="flex items-center justify-between gap-2 mb-3">
                 <div>
                   <span
-                    className="text-base font-medium block"
+                    className="text-base font-medium block tv-c-ink"
                     dir={loc.direction}
-                    style={{ color: 'var(--tv-ink)' }}
                   >
                     {loc.endonym}
                   </span>
-                  <span className="tv-mono text-[11px]" style={{ color: 'var(--tv-ink-faint)' }}>
+                  <span className="tv-mono text-[11px] tv-c-ink-faint">
                     {loc.code.toUpperCase()} · Wave {loc.wave} · Level {loc.supportLevel}
                   </span>
                 </div>
                 <span
-                  className="tv-mono text-xs px-2 py-0.5 rounded border"
-                  style={{ borderColor: 'var(--tv-hairline)', color: 'var(--tv-gold-ink)' }}
+                  className="tv-mono text-xs px-2 py-0.5 rounded border tv-bc-hairline tv-c-gold-ink"
                 >
                   {loc.direction.toUpperCase()}
                 </span>
@@ -121,42 +116,34 @@ export const LocalesPanel: React.FC<LocalesPanelProps> = ({
               <div className="space-y-2.5">
                 <div>
                   <div className="flex items-center justify-between text-xs mb-1">
-                    <span style={{ color: 'var(--tv-ink-muted)' }}>Translated</span>
-                    <span className="tv-mono font-medium" style={{ color: 'var(--tv-ink)' }}>
+                    <span className="tv-c-ink-muted">Translated</span>
+                    <span className="tv-mono font-medium tv-c-ink">
                       {loc.translatedPct}% ({loc.translatedCount}/{loc.totalTools})
                     </span>
                   </div>
                   <div
-                    className="h-2 rounded-full overflow-hidden"
-                    style={{ backgroundColor: 'var(--tv-surface)' }}
+                    className="h-2 rounded-full overflow-hidden tv-bg-surface"
                   >
                     <div
-                      className="h-full rounded-full"
-                      style={{
-                        width: `${loc.translatedPct}%`,
-                        backgroundColor: 'var(--tv-gold)',
-                      }}
+                      className="h-full rounded-full tv-bg-gold"
+                      ref={cssomStyle({ width: `${loc.translatedPct}%` })}
                     />
                   </div>
                 </div>
 
                 <div>
                   <div className="flex items-center justify-between text-xs mb-1">
-                    <span style={{ color: 'var(--tv-ink-muted)' }}>Human-Reviewed</span>
-                    <span className="tv-mono font-medium" style={{ color: 'var(--tv-sage-ink)' }}>
+                    <span className="tv-c-ink-muted">Human-Reviewed</span>
+                    <span className="tv-mono font-medium tv-c-sage-ink">
                       {loc.reviewedPct}% ({loc.reviewedCount}/{loc.totalTools})
                     </span>
                   </div>
                   <div
-                    className="h-2 rounded-full overflow-hidden"
-                    style={{ backgroundColor: 'var(--tv-surface)' }}
+                    className="h-2 rounded-full overflow-hidden tv-bg-surface"
                   >
                     <div
-                      className="h-full rounded-full"
-                      style={{
-                        width: `${loc.reviewedPct}%`,
-                        backgroundColor: 'var(--tv-sage)',
-                      }}
+                      className="h-full rounded-full tv-bg-sage"
+                      ref={cssomStyle({ width: `${loc.reviewedPct}%` })}
                     />
                   </div>
                 </div>
@@ -171,8 +158,8 @@ export const LocalesPanel: React.FC<LocalesPanelProps> = ({
         <div className="tv-stage p-5 sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div className="flex items-center gap-2">
-              <Languages className="w-5 h-5" style={{ color: 'var(--tv-gold-ink)' }} />
-              <h3 className="tv-display text-xl m-0" style={{ color: 'var(--tv-ink)' }}>
+              <Languages className="w-5 h-5 tv-c-gold-ink" />
+              <h3 className="tv-display text-xl m-0 tv-c-ink">
                 Edit &amp; Review Locale Copy
               </h3>
             </div>
@@ -182,12 +169,7 @@ export const LocalesPanel: React.FC<LocalesPanelProps> = ({
                 aria-label="Select tool to translate"
                 value={activeTool.id}
                 onChange={(e) => setSelectedToolId(e.target.value)}
-                className="tv-control min-h-[44px] px-3 border text-xs"
-                style={{
-                  backgroundColor: 'var(--tv-surface-lift)',
-                  borderColor: 'var(--tv-hairline-strong)',
-                  color: 'var(--tv-ink)',
-                }}
+                className="tv-control min-h-[44px] px-3 border text-xs tv-bg-surface-lift tv-bc-hairline-strong tv-c-ink"
               >
                 {tools.map((t) => (
                   <option key={t.id} value={t.id}>
@@ -200,12 +182,7 @@ export const LocalesPanel: React.FC<LocalesPanelProps> = ({
                 aria-label="Select language to edit"
                 value={selectedLocale}
                 onChange={(e) => setSelectedLocale(e.target.value)}
-                className="tv-control min-h-[44px] px-3 border text-xs"
-                style={{
-                  backgroundColor: 'var(--tv-surface-lift)',
-                  borderColor: 'var(--tv-hairline-strong)',
-                  color: 'var(--tv-ink)',
-                }}
+                className="tv-control min-h-[44px] px-3 border text-xs tv-bg-surface-lift tv-bc-hairline-strong tv-c-ink"
               >
                 {locales.map((loc) => (
                   <option key={loc.code} value={loc.code}>
@@ -216,8 +193,8 @@ export const LocalesPanel: React.FC<LocalesPanelProps> = ({
             </div>
           </div>
 
-          <div className="tv-recess p-3.5 mb-4 text-xs" style={{ color: 'var(--tv-ink-muted)' }}>
-            <strong style={{ color: 'var(--tv-ink)' }}>English Reference:</strong>{' '}
+          <div className="tv-recess p-3.5 mb-4 text-xs tv-c-ink-muted">
+            <strong className="tv-c-ink">English Reference:</strong>{' '}
             {activeTool.translations.en?.title} — {activeTool.translations.en?.summary}
           </div>
 
@@ -236,12 +213,7 @@ export const LocalesPanel: React.FC<LocalesPanelProps> = ({
                   type="text"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="tv-control w-full min-h-[44px] px-3 border text-sm"
-                  style={{
-                    backgroundColor: 'var(--tv-surface-lift)',
-                    borderColor: 'var(--tv-hairline-strong)',
-                    color: 'var(--tv-ink)',
-                  }}
+                  className="tv-control w-full min-h-[44px] px-3 border text-sm tv-bg-surface-lift tv-bc-hairline-strong tv-c-ink"
                 />
               </div>
 
@@ -254,12 +226,7 @@ export const LocalesPanel: React.FC<LocalesPanelProps> = ({
                   dir="ltr"
                   value={translationStatus}
                   onChange={(e) => setTranslationStatus(e.target.value as TranslationStatus)}
-                  className="tv-control w-full min-h-[44px] px-3 border text-sm"
-                  style={{
-                    backgroundColor: 'var(--tv-surface-lift)',
-                    borderColor: 'var(--tv-hairline-strong)',
-                    color: 'var(--tv-ink)',
-                  }}
+                  className="tv-control w-full min-h-[44px] px-3 border text-sm tv-bg-surface-lift tv-bc-hairline-strong tv-c-ink"
                 >
                   <option value="missing">Missing</option>
                   <option value="draft">Draft</option>
@@ -278,12 +245,7 @@ export const LocalesPanel: React.FC<LocalesPanelProps> = ({
                 rows={2}
                 value={summary}
                 onChange={(e) => setSummary(e.target.value)}
-                className="tv-control w-full p-3 border text-sm"
-                style={{
-                  backgroundColor: 'var(--tv-surface-lift)',
-                  borderColor: 'var(--tv-hairline-strong)',
-                  color: 'var(--tv-ink)',
-                }}
+                className="tv-control w-full p-3 border text-sm tv-bg-surface-lift tv-bc-hairline-strong tv-c-ink"
               />
             </div>
 
@@ -297,12 +259,7 @@ export const LocalesPanel: React.FC<LocalesPanelProps> = ({
                   type="text"
                   value={seoTitle}
                   onChange={(e) => setSeoTitle(e.target.value)}
-                  className="tv-control w-full min-h-[44px] px-3 border text-sm"
-                  style={{
-                    backgroundColor: 'var(--tv-surface-lift)',
-                    borderColor: 'var(--tv-hairline-strong)',
-                    color: 'var(--tv-ink)',
-                  }}
+                  className="tv-control w-full min-h-[44px] px-3 border text-sm tv-bg-surface-lift tv-bc-hairline-strong tv-c-ink"
                 />
               </div>
               <div>
@@ -314,12 +271,7 @@ export const LocalesPanel: React.FC<LocalesPanelProps> = ({
                   type="text"
                   value={seoDescription}
                   onChange={(e) => setSeoDescription(e.target.value)}
-                  className="tv-control w-full min-h-[44px] px-3 border text-sm"
-                  style={{
-                    backgroundColor: 'var(--tv-surface-lift)',
-                    borderColor: 'var(--tv-hairline-strong)',
-                    color: 'var(--tv-ink)',
-                  }}
+                  className="tv-control w-full min-h-[44px] px-3 border text-sm tv-bg-surface-lift tv-bc-hairline-strong tv-c-ink"
                 />
               </div>
             </div>
@@ -328,12 +280,7 @@ export const LocalesPanel: React.FC<LocalesPanelProps> = ({
               <div
                 role="alert"
                 dir="ltr"
-                className="tv-control px-3.5 py-2.5 border text-xs"
-                style={{
-                  backgroundColor: 'var(--tv-alarm-surface)',
-                  borderColor: 'var(--tv-alarm)',
-                  color: 'var(--tv-alarm)',
-                }}
+                className="tv-control px-3.5 py-2.5 border text-xs tv-bg-alarm-surface tv-bc-alarm tv-c-alarm"
               >
                 {error}
               </div>
@@ -343,11 +290,7 @@ export const LocalesPanel: React.FC<LocalesPanelProps> = ({
               <button
                 type="submit"
                 disabled={saving}
-                className="tv-control inline-flex items-center gap-2 min-h-[44px] px-5 text-sm font-medium disabled:opacity-60"
-                style={{
-                  backgroundColor: 'var(--tv-sage)',
-                  color: 'var(--tv-sage-contrast)',
-                }}
+                className="tv-control inline-flex items-center gap-2 min-h-[44px] px-5 text-sm font-medium disabled:opacity-60 tv-bg-sage tv-c-sage-contrast"
               >
                 <Check className="w-4 h-4" />
                 <span>{saving ? 'Saving...' : 'Save Locale Copy'}</span>

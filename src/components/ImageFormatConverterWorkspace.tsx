@@ -108,10 +108,10 @@ export const ImageFormatConverterWorkspace: React.FC<ImageFormatConverterWorkspa
     return (
       <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-12 pb-16 space-y-6">
         <div className="tv-stage p-6 sm:p-8 space-y-4">
-          <p className="tv-smallcaps text-xs" style={{ color: 'var(--tv-gold-ink)' }}>Editorial review</p>
-          <h1 className="tv-display text-3xl sm:text-4xl" style={{ color: 'var(--tv-ink)' }}>{toolTitle}</h1>
-          <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>This instrument is temporarily paused under review.</p>
-          <button type="button" onClick={onBackHome} className="tv-control px-5 py-2.5 text-sm font-semibold" style={{ backgroundColor: 'var(--tv-ink)', color: 'var(--tv-ground)' }}>{t.backToBench}</button>
+          <p className="tv-smallcaps text-xs tv-c-gold-ink">Editorial review</p>
+          <h1 className="tv-display text-3xl sm:text-4xl tv-c-ink">{toolTitle}</h1>
+          <p className="text-sm sm:text-base leading-relaxed tv-c-ink-muted">This instrument is temporarily paused under review.</p>
+          <button type="button" onClick={onBackHome} className="tv-control px-5 py-2.5 text-sm font-semibold tv-bg-ink tv-c-ground">{t.backToBench}</button>
         </div>
       </div>
     );
@@ -124,33 +124,31 @@ export const ImageFormatConverterWorkspace: React.FC<ImageFormatConverterWorkspa
           <button
             type="button"
             onClick={onBackHome}
-            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2"
-            style={{ backgroundColor: 'var(--tv-surface)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}
+            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2 tv-bg-surface tv-bc-hairline tv-c-ink"
           >
-            <ArrowLeft className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''}`} style={{ color: 'var(--tv-gold-ink)' }} />
+            <ArrowLeft className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''} tv-c-gold-ink`} />
             <span>{t.backToBench}</span>
           </button>
           <button
             type="button"
             onClick={onToggleSave}
             aria-pressed={isSaved}
-            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2"
-            style={{ backgroundColor: 'var(--tv-surface)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}
+            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2 tv-bg-surface tv-bc-hairline tv-c-ink"
           >
-            {isSaved ? <BookmarkCheck className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} /> : <Bookmark className="w-4 h-4" />}
+            {isSaved ? <BookmarkCheck className="w-4 h-4 tv-c-gold-ink" /> : <Bookmark className="w-4 h-4" />}
             <span>{isSaved ? t.savedLabel : t.saveLabel}</span>
           </button>
         </div>
 
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-7 border-b" style={{ borderColor: 'var(--tv-hairline)' }}>
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-7 border-b tv-bc-hairline">
           <div className="space-y-2.5 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2.5 text-xs">
-              <span className="tv-smallcaps font-semibold" style={{ color: 'var(--tv-gold-ink)' }}>{t.statusLive}</span>
+              <span className="tv-smallcaps font-semibold tv-c-gold-ink">{t.statusLive}</span>
               <span aria-hidden="true">·</span>
-              <span style={{ color: 'var(--tv-sage-ink)' }}>{t.freeForever}</span>
+              <span className="tv-c-sage-ink">{t.freeForever}</span>
             </div>
-            <h1 className="tv-display text-3xl sm:text-4xl text-balance" style={{ color: 'var(--tv-ink)' }}>{toolTitle}</h1>
-            <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>{toolSummary}</p>
+            <h1 className="tv-display text-3xl sm:text-4xl text-balance tv-c-ink">{toolTitle}</h1>
+            <p className="text-sm sm:text-base leading-relaxed tv-c-ink-muted">{toolSummary}</p>
           </div>
           <TrustGauge lang={lang} compact />
         </div>
@@ -159,37 +157,37 @@ export const ImageFormatConverterWorkspace: React.FC<ImageFormatConverterWorkspa
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
         <div className="lg:col-span-6 tv-stage p-5 sm:p-6 space-y-5">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Select Image", "تصویر منتخب کریں")}</h2>
+            <h2 className="text-sm font-semibold tv-c-ink">{tr(lang, "Select Image", "تصویر منتخب کریں")}</h2>
             {imageSrc && (
-              <button type="button" onClick={handleClear} className="tv-control px-3 py-1.5 border text-xs" style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}>
+              <button type="button" onClick={handleClear} className="tv-control px-3 py-1.5 border text-xs tv-bg-ground tv-bc-hairline">
                 <Trash2 className="w-3.5 h-3.5 inline mr-1" /> {t.clearText}
               </button>
             )}
           </div>
 
           {!imageSrc ? (
-            <label {...dropFileProps(handleFileSelect)} className="border-2 border-dashed rounded-xl p-8 flex flex-col items-center justify-center text-center cursor-pointer min-h-[260px]" style={{ borderColor: 'var(--tv-hairline-strong)', backgroundColor: 'var(--tv-ground)' }}>
+            <label {...dropFileProps(handleFileSelect)} className="border-2 border-dashed rounded-xl p-8 flex flex-col items-center justify-center text-center cursor-pointer min-h-[260px] tv-bc-hairline-strong tv-bg-ground">
               <input type="file" accept="image/*" onChange={handleFileSelect} className="sr-only" />
-              <div className="w-12 h-12 rounded-full flex items-center justify-center mb-4" style={{ backgroundColor: 'var(--tv-surface-lift)', color: 'var(--tv-gold-ink)' }}>
+              <div className="w-12 h-12 rounded-full flex items-center justify-center mb-4 tv-bg-surface-lift tv-c-gold-ink">
                 <Upload className="w-6 h-6" />
               </div>
-              <p className="text-sm font-medium mb-1" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Drop image here to convert", "تصویر یہاں ڈراپ کریں")}</p>
-              <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>{tr(lang, "PNG, JPG or WebP · processed in your browser, not uploaded", "PNG، JPG یا WebP · براؤزر میں پراسیس ہوتی ہے، اپلوڈ نہیں ہوتی")}</p>
+              <p className="text-sm font-medium mb-1 tv-c-ink">{tr(lang, "Drop image here to convert", "تصویر یہاں ڈراپ کریں")}</p>
+              <p className="text-xs tv-c-ink-muted">{tr(lang, "PNG, JPG or WebP · processed in your browser, not uploaded", "PNG، JPG یا WebP · براؤزر میں پراسیس ہوتی ہے، اپلوڈ نہیں ہوتی")}</p>
             </label>
           ) : (
             <div className="space-y-4">
               <div className="tv-recess p-3 rounded-xl flex items-center justify-between gap-3 text-xs">
                 <div className="min-w-0 flex-1">
-                  <span className="font-semibold block truncate" style={{ color: 'var(--tv-ink)' }}>{imageName}</span>
+                  <span className="font-semibold block truncate tv-c-ink">{imageName}</span>
                 </div>
-                <label className="tv-control min-h-[44px] px-3.5 inline-flex items-center border text-xs cursor-pointer rounded-lg shrink-0" style={{ backgroundColor: 'var(--tv-surface)', borderColor: 'var(--tv-hairline)' }}>
+                <label className="tv-control min-h-[44px] px-3.5 inline-flex items-center border text-xs cursor-pointer rounded-lg shrink-0 tv-bg-surface tv-bc-hairline">
                   <span>{tr(lang, "Change", "بدلیں")}</span>
                   <input type="file" accept="image/*" onChange={handleFileSelect} className="sr-only" />
                 </label>
               </div>
 
               <div>
-                <label className="block text-xs font-medium mb-2" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Target Format", "ہدف فارمیٹ")}</label>
+                <label className="block text-xs font-medium mb-2 tv-c-ink">{tr(lang, "Target Format", "ہدف فارمیٹ")}</label>
                 <div className="grid grid-cols-3 gap-2">
                   {[
                     { label: 'WebP', val: 'image/webp' },
@@ -202,12 +200,7 @@ export const ImageFormatConverterWorkspace: React.FC<ImageFormatConverterWorkspa
                       onClick={() => handleFormatSelect(fmt.val as any)}
                       className={`tv-control min-h-[44px] py-2.5 text-xs font-semibold border rounded-lg transition-colors ${
                         targetFormat === fmt.val ? 'border-[var(--tv-gold)]' : ''
-                      }`}
-                      style={{
-                        backgroundColor: targetFormat === fmt.val ? 'var(--tv-surface-lift)' : 'var(--tv-ground)',
-                        borderColor: targetFormat === fmt.val ? 'var(--tv-gold)' : 'var(--tv-hairline)',
-                        color: 'var(--tv-ink)',
-                      }}
+                      } tv-c-ink ${targetFormat === fmt.val ? 'tv-bg-surface-lift' : 'tv-bg-ground'} ${targetFormat === fmt.val ? 'tv-bc-gold' : 'tv-bc-hairline'}`}
                     >
                       {fmt.label}
                     </button>
@@ -219,20 +212,20 @@ export const ImageFormatConverterWorkspace: React.FC<ImageFormatConverterWorkspa
         </div>
 
         <div className="lg:col-span-6 tv-stage p-5 sm:p-6 space-y-4">
-          <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Converted Preview", "متبادل فارمیٹ پیش منظر")}</h2>
+          <h2 className="text-sm font-semibold tv-c-ink">{tr(lang, "Converted Preview", "متبادل فارمیٹ پیش منظر")}</h2>
 
-          <div className="tv-recess p-4 rounded-xl flex flex-col items-center justify-center min-h-[220px] text-center" style={{ backgroundColor: 'var(--tv-surface-lift)' }}>
+          <div className="tv-recess p-4 rounded-xl flex flex-col items-center justify-center min-h-[220px] text-center tv-bg-surface-lift">
             {processing ? (
-              <RefreshCw className="w-6 h-6 animate-spin" style={{ color: 'var(--tv-gold-ink)' }} />
+              <RefreshCw className="w-6 h-6 animate-spin tv-c-gold-ink" />
             ) : convertedDataUrl ? (
               <div className="space-y-4 w-full">
-                <div className="max-h-[200px] overflow-hidden rounded-lg border inline-block" style={{ borderColor: 'var(--tv-hairline)' }}>
+                <div className="max-h-[200px] overflow-hidden rounded-lg border inline-block tv-bc-hairline">
                   <img src={convertedDataUrl} alt="Converted preview" className="max-h-[180px] object-contain mx-auto" />
                 </div>
-                <p className="tv-mono text-xs font-semibold uppercase" style={{ color: 'var(--tv-sage-ink)' }}>{targetFormat.replace('image/', '')} format ready</p>
+                <p className="tv-mono text-xs font-semibold uppercase tv-c-sage-ink">{targetFormat.replace('image/', '')} format ready</p>
               </div>
             ) : (
-              <p className="text-xs py-12" style={{ color: 'var(--tv-ink-muted)' }}>{tr(lang, "Select an image to convert format", "کنورژن کے لیے تصویر منتخب کریں")}</p>
+              <p className="text-xs py-12 tv-c-ink-muted">{tr(lang, "Select an image to convert format", "کنورژن کے لیے تصویر منتخب کریں")}</p>
             )}
           </div>
 
@@ -241,8 +234,7 @@ export const ImageFormatConverterWorkspace: React.FC<ImageFormatConverterWorkspa
               type="button"
               disabled={!convertedDataUrl || processing}
               onClick={handleDownload}
-              className="tv-control min-h-[44px] px-5 text-xs font-semibold inline-flex items-center gap-2 disabled:opacity-50"
-              style={{ backgroundColor: 'var(--tv-sage)', color: 'var(--tv-sage-contrast)' }}
+              className="tv-control min-h-[44px] px-5 text-xs font-semibold inline-flex items-center gap-2 disabled:opacity-50 tv-bg-sage tv-c-sage-contrast"
             >
               <Download className="w-4 h-4" />
               <span>{tr(lang, "Download Converted Image", "کنورٹ شدہ تصویر ڈاؤن لوڈ کریں")}</span>

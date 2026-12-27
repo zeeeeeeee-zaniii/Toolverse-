@@ -8,7 +8,7 @@
 // Fix: after `vite build`, write a static HTML file per priority tool
 // per live locale (dist/<lang>/<path>/index.html) based on the built
 // dist/index.html template, with that tool's own title, description,
-// canonical, reciprocal hreflang (all 30 locales + x-default), OG/
+// canonical, reciprocal hreflang (indexed EN + ur-PK + x-default), OG/
 // Twitter tags, JSON-LD, correct <html lang/dir>, and a small visible
 // text block (what the tool does + how to use it) inside #root that
 // React replaces on load. UI, tool logic, routes and data are
@@ -57,6 +57,93 @@ import {
   TOOL_CONTENT,
   type ToolContentSection,
 } from '../src/data/toolContent.ts';
+import {
+  CALCULATOR_METHOD_ES,
+  CATEGORY_GUIDANCE_ES,
+  TOOL_CONTENT_ES,
+} from '../src/data/toolContentEs.ts';
+import { ES_INDEXED_TOOL_SLUGS } from '../src/data/esIndexedSlugs.ts';
+import {
+  CALCULATOR_METHOD_HI,
+  CATEGORY_GUIDANCE_HI,
+  TOOL_CONTENT_HI,
+} from '../src/data/toolContentHi.ts';
+import { HI_INDEXED_TOOL_SLUGS } from '../src/data/hiIndexedSlugs.ts';
+import {
+  CALCULATOR_METHOD_BN,
+  CATEGORY_GUIDANCE_BN,
+  TOOL_CONTENT_BN,
+} from '../src/data/toolContentBn.ts';
+import { BN_INDEXED_TOOL_SLUGS } from '../src/data/bnIndexedSlugs.ts';
+import {
+  CALCULATOR_METHOD_AR,
+  CATEGORY_GUIDANCE_AR,
+  TOOL_CONTENT_AR,
+} from '../src/data/toolContentAr.ts';
+import { AR_INDEXED_TOOL_SLUGS } from '../src/data/arIndexedSlugs.ts';
+
+// Spanish indexing tier guard: the runtime slug list must exactly
+// match the translated inner-content keys, or /es/ robots/hreflang
+// would promise pages whose content is not translated (or hide ones
+// that are). Fail the build instead of drifting.
+{
+  const translated = new Set([
+    ...Object.keys(TOOL_CONTENT_ES),
+    ...Object.keys(CALCULATOR_METHOD_ES),
+  ]);
+  const drift = [
+    ...[...translated].filter((slug) => !ES_INDEXED_TOOL_SLUGS.has(slug)),
+    ...[...ES_INDEXED_TOOL_SLUGS].filter((slug) => !translated.has(slug)),
+  ];
+  if (drift.length) {
+    throw new Error(`[prerender] ES indexed slug drift: ${drift.join(', ')}`);
+  }
+}
+// Hindi indexing tier guard: same exact-match assert as Spanish above.
+{
+  const translated = new Set([
+    ...Object.keys(TOOL_CONTENT_HI),
+    ...Object.keys(CALCULATOR_METHOD_HI),
+  ]);
+  const drift = [
+    ...[...translated].filter((slug) => !HI_INDEXED_TOOL_SLUGS.has(slug)),
+    ...[...HI_INDEXED_TOOL_SLUGS].filter((slug) => !translated.has(slug)),
+  ];
+  if (drift.length) {
+    throw new Error(`[prerender] HI indexed slug drift: ${drift.join(', ')}`);
+  }
+}
+
+// Bengali indexing tier guard: same drift check as Spanish above.
+{
+  const translated = new Set([
+    ...Object.keys(TOOL_CONTENT_BN),
+    ...Object.keys(CALCULATOR_METHOD_BN),
+  ]);
+  const drift = [
+    ...[...translated].filter((slug) => !BN_INDEXED_TOOL_SLUGS.has(slug)),
+    ...[...BN_INDEXED_TOOL_SLUGS].filter((slug) => !translated.has(slug)),
+  ];
+  if (drift.length) {
+    throw new Error(`[prerender] BN indexed slug drift: ${drift.join(', ')}`);
+  }
+}
+
+
+// Arabic indexing tier guard: same drift check as Spanish above.
+{
+  const translated = new Set([
+    ...Object.keys(TOOL_CONTENT_AR),
+    ...Object.keys(CALCULATOR_METHOD_AR),
+  ]);
+  const drift = [
+    ...[...translated].filter((slug) => !AR_INDEXED_TOOL_SLUGS.has(slug)),
+    ...[...AR_INDEXED_TOOL_SLUGS].filter((slug) => !translated.has(slug)),
+  ];
+  if (drift.length) {
+    throw new Error(`[prerender] AR indexed slug drift: ${drift.join(', ')}`);
+  }
+}
 import { registerReviewed } from '../src/i18n/machineTranslate.ts';
 import REVIEWED_HI from '../src/i18n/reviewed/hi.ts';
 import REVIEWED_AR from '../src/i18n/reviewed/ar.ts';
@@ -132,6 +219,8 @@ const PRIORITY_CORE_SLUGS = [
   'text-diff-checker',
   'image-resizer',
   'image-format-converter',
+  // DEC-149 (F-96): batch image processor core workspace.
+  'batch-image-processor',
   'base64-encoder',
   'uuid-generator',
   'calculator',
@@ -388,6 +477,22 @@ function pageTitle(page: PrerenderPage, lang: Lang): string {
     if (lang === 'ur') return 'مفت PDF، تصویر اور متن ٹولز آن لائن — بغیر لاگ ان | ToolKoraHub';
     return `${UI_COPY[lang].brand} — ${UI_COPY[lang].heroHeadline}`;
   }
+  // Spanish/Hindi/Bengali indexed tools: seoTitle/seoDescription strings are
+  // not in the reviewed layer (core ones machine-translate into word
+  // salad), while title/summary are hand-reviewed — use those.
+  if (lang === 'es' && page.slug && ES_INDEXED_TOOL_SLUGS.has(page.slug)) {
+    return `${cleanTitle(loc(page.title, lang))} — Gratis en línea — ToolKoraHub`;
+  }
+  if (lang === 'hi' && page.slug && HI_INDEXED_TOOL_SLUGS.has(page.slug)) {
+    return `${cleanTitle(loc(page.title, lang))} — मुफ़्त ऑनलाइन — ToolKoraHub`;
+  }
+  if (lang === 'bn' && page.slug && BN_INDEXED_TOOL_SLUGS.has(page.slug)) {
+    return `${cleanTitle(loc(page.title, lang))} — অনলাইনে বিনামূল্যে — ToolKoraHub`;
+  }
+  // Arabic indexed tools: same reviewed title/summary rule as Spanish.
+  if (lang === 'ar' && page.slug && AR_INDEXED_TOOL_SLUGS.has(page.slug)) {
+    return `${cleanTitle(loc(page.title, lang))} — مجانًا عبر الإنترنت — ToolKoraHub`;
+  }
   const seo = page.seoTitle ? loc(page.seoTitle, lang) : '';
   if (seo) {
     const clean = cleanTitle(seo);
@@ -414,6 +519,18 @@ function pageDescription(page: PrerenderPage, lang: Lang): string {
     return UI_COPY[lang].heroSubhead;
   }
   if (lang === 'ur' && page.urDescriptionOverride) return page.urDescriptionOverride;
+  if (lang === 'es' && page.slug && ES_INDEXED_TOOL_SLUGS.has(page.slug)) {
+    return loc(page.summary, lang);
+  }
+  if (lang === 'hi' && page.slug && HI_INDEXED_TOOL_SLUGS.has(page.slug)) {
+    return loc(page.summary, lang);
+  }
+  if (lang === 'bn' && page.slug && BN_INDEXED_TOOL_SLUGS.has(page.slug)) {
+    return loc(page.summary, lang);
+  }
+  if (lang === 'ar' && page.slug && AR_INDEXED_TOOL_SLUGS.has(page.slug)) {
+    return loc(page.summary, lang);
+  }
   const seo = page.seoDescription ? loc(page.seoDescription, lang) : '';
   const base = seo || loc(page.summary, lang);
   if (lang === 'en' && !/no login/i.test(base)) {
@@ -535,9 +652,37 @@ function renderPage(
     page.routePath ? `${origin}/${l}/${page.routePath}/` : `${origin}/${l}/`;
   const canonical = urlFor(lang);
 
-  // DEC-140 tier: hreflang only for indexed EN+UR (+x-default below).
+  // DEC-140 tier: hreflang only for indexed locales (+x-default
+  // below). EN+UR index every prerendered page; ES/HI/BN/AR index only
+  // the priority tools with fully translated inner content
+  // (ES_/HI_/BN_/AR_INDEXED_TOOL_SLUGS) — es/hi/bn/ar home/hubs/categories/trust
+  // stay noindex until their copy is translated.
+  const esIndexable = Boolean(
+    page.slug && !page.isHome && !page.isHub && !page.bodySections
+    && ES_INDEXED_TOOL_SLUGS.has(page.slug),
+  );
+  const hiIndexable = Boolean(
+    page.slug && !page.isHome && !page.isHub && !page.bodySections
+    && HI_INDEXED_TOOL_SLUGS.has(page.slug),
+  );
+  const bnIndexable = Boolean(
+    page.slug && !page.isHome && !page.isHub && !page.bodySections
+    && BN_INDEXED_TOOL_SLUGS.has(page.slug),
+  );
+  const arIndexable = Boolean(
+    page.slug && !page.isHome && !page.isHub && !page.bodySections
+    && AR_INDEXED_TOOL_SLUGS.has(page.slug),
+  );
+  const indexedLangs = [
+    'en',
+    'ur',
+    ...(esIndexable ? ['es'] : []),
+    ...(hiIndexable ? ['hi'] : []),
+    ...(bnIndexable ? ['bn'] : []),
+    ...(arIndexable ? ['ar'] : []),
+  ] as Lang[];
   const hreflangTag = (l: Lang) => (l === 'ur' ? 'ur-PK' : l);
-  const hreflang = (['en', 'ur'] as Lang[]).map(
+  const hreflang = indexedLangs.map(
     (l) => `    <link rel="alternate" hreflang="${hreflangTag(l)}" href="${escAttr(urlFor(l))}" />`,
   ).join('\n');
 
@@ -685,12 +830,12 @@ function renderPage(
     )
     .join('');
   const relatedBlock = relatedLinks
-    ? `<h2 style="font-size:22px;margin:24px 0 8px">${escText(
+    ? `<h2 class="tv-static-h2">${escText(
         page.isHome
           ? tr(lang, 'Popular free tools', 'مقبول مفت ٹولز')
           : tr(lang, 'More free tools', 'مزید مفت ٹولز'),
       )}</h2>` +
-      `<ul style="line-height:1.9;margin:0;padding-inline-start:20px">${relatedLinks}</ul>`
+      `<ul class="tv-static-ul">${relatedLinks}</ul>`
     : '';
 
   // DEC-134: hub static body lists every gathered tool, grouped by
@@ -699,9 +844,9 @@ function renderPage(
     ? page.hubSections
         .map(
           (section) =>
-            `<h2 style="font-size:22px;margin:24px 0 8px">${escText(loc(section.heading, lang))}</h2>` +
-            `<p style="line-height:1.65;margin:0 0 8px">${escText(loc(section.description, lang))}</p>` +
-            `<ul style="line-height:1.9;margin:0;padding-inline-start:20px">` +
+            `<h2 class="tv-static-h2">${escText(loc(section.heading, lang))}</h2>` +
+            `<p class="tv-static-body-p">${escText(loc(section.description, lang))}</p>` +
+            `<ul class="tv-static-ul">` +
             section.tools
               .map(
                 (r) =>
@@ -715,56 +860,91 @@ function renderPage(
 
   // DEC-142 (F-40/F-44/F-45/F-48): unique hand-written EN+UR content
   // for top tools, calculator methodology, and category guidance for
-  // the rest. Other locales are noindex tier; they keep the short
+  // the rest. Spanish/Hindi/Bengali/Arabic inner content
+  // (toolContentEs/Hi/Bn/Ar.ts) is merged here for /es/, /hi/, /bn/ and
+  // /ar/ pages, falling back to the EN sections where a tool is not
+  // translated yet. Other locales are noindex tier; they keep the short
   // how-to rather than English body text under a translated heading.
+  // Spanish/Hindi/Bengali/Arabic priority tools are indexed (robots
+  // meta below, sitemap/hreflang in generate-seo.ts) now that inner
+  // content is complete for all 194 in each; other /es/, /hi/, /bn/ and
+  // /ar/ pages stay noindex.
   const sectionHtml = (sec: ToolContentSection) =>
-    `<h2 style="font-size:22px;margin:24px 0 8px">${escText(sec.heading)}</h2>` +
-    sec.body.map((para) => `<p style="line-height:1.65;margin:0 0 8px">${escText(para)}</p>`).join('');
+    `<h2 class="tv-static-h2">${escText(sec.heading)}</h2>` +
+    sec.body.map((para) => `<p class="tv-static-body-p">${escText(para)}</p>`).join('');
   let contentBlock = '';
-  if ((lang === 'en' || lang === 'ur') && page.slug && !page.isHome && !page.bodySections) {
+  if ((lang === 'en' || lang === 'ur' || lang === 'es' || lang === 'hi' || lang === 'bn' || lang === 'ar') && page.slug && !page.isHome && !page.bodySections) {
     const toolContent = TOOL_CONTENT[page.slug];
-    if (toolContent) contentBlock += toolContent[lang].map(sectionHtml).join('');
+    const sections = lang === 'es'
+      ? (TOOL_CONTENT_ES[page.slug] ?? toolContent?.en)
+      : lang === 'hi'
+        ? (TOOL_CONTENT_HI[page.slug] ?? toolContent?.en)
+        : lang === 'bn'
+          ? (TOOL_CONTENT_BN[page.slug] ?? toolContent?.en)
+          : lang === 'ar'
+            ? (TOOL_CONTENT_AR[page.slug] ?? toolContent?.en)
+        : toolContent?.[lang];
+    if (sections) contentBlock += sections.map(sectionHtml).join('');
     const method = CALCULATOR_METHOD[page.slug];
     if (method && !toolContent) {
       contentBlock += sectionHtml({
-        heading: lang === 'ur' ? 'حساب کا طریقہ' : 'How this is calculated',
-        body: [method[lang]],
+        heading: lang === 'ur' ? 'حساب کا طریقہ' : lang === 'es' ? 'Cómo se calcula' : lang === 'hi' ? 'इसकी गणना कैसे होती है' : lang === 'bn' ? 'কীভাবে হিসাব করা হয়' : lang === 'ar' ? 'طريقة الحساب' : 'How this is calculated',
+        body: [lang === 'es'
+          ? (CALCULATOR_METHOD_ES[page.slug] ?? method.en)
+          : lang === 'hi'
+            ? (CALCULATOR_METHOD_HI[page.slug] ?? method.en)
+            : lang === 'bn'
+              ? (CALCULATOR_METHOD_BN[page.slug] ?? method.en)
+              : lang === 'ar'
+                ? (CALCULATOR_METHOD_AR[page.slug] ?? method.en)
+                : method[lang]],
       });
     }
     const guidance = page.categorySlug ? CATEGORY_GUIDANCE[page.categorySlug] : undefined;
     // DEC-148 (F-44/F-45): category guidance (PDF limits/signatures,
     // image EXIF/formats) appends on every such page, not only when
     // unique content is absent.
-    if (guidance) contentBlock += sectionHtml(guidance[lang]);
+    if (guidance) {
+      const guidanceSection = lang === 'es'
+        ? (CATEGORY_GUIDANCE_ES[page.categorySlug as string] ?? guidance.en)
+        : lang === 'hi'
+          ? (CATEGORY_GUIDANCE_HI[page.categorySlug as string] ?? guidance.en)
+          : lang === 'bn'
+            ? (CATEGORY_GUIDANCE_BN[page.categorySlug as string] ?? guidance.en)
+            : lang === 'ar'
+              ? (CATEGORY_GUIDANCE_AR[page.categorySlug as string] ?? guidance.en)
+          : guidance[lang];
+      contentBlock += sectionHtml(guidanceSection);
+    }
   }
 
   const staticBody =
-    `<main style="max-width:820px;margin:48px auto;padding:32px;font-family:system-ui,sans-serif;color:#14301f;background:#f7f3e8;border:1px solid #cfe0d2;border-radius:16px">` +
-    `<p style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin:0 0 8px">` +
-    `<a href="/${lang}/" style="color:#1f5138;text-decoration:none">ToolKoraHub</a>` +
-    (page.category ? ` · <a href="/${lang}/${page.categorySlug ? `${page.categorySlug}/` : '#all-tools-grid'}" style="color:#1f5138">${escText(loc(page.category, lang))}</a>` : '') +
+    `<main class="tv-static-main">` +
+    `<p class="tv-static-kicker">` +
+    `<a href="/${lang}/" class="tv-static-brand">ToolKoraHub</a>` +
+    (page.category ? ` · <a href="/${lang}/${page.categorySlug ? `${page.categorySlug}/` : '#all-tools-grid'}" class="tv-static-cat">${escText(loc(page.category, lang))}</a>` : '') +
     `</p>` +
-    `<h1 style="font-size:32px;margin:0 0 12px">${escText(heading)}</h1>` +
-    `<p style="line-height:1.65;margin:0 0 12px">${escText(description)}</p>` +
+    `<h1 class="tv-static-h1">${escText(heading)}</h1>` +
+    `<p class="tv-static-p">${escText(description)}</p>` +
     (page.isHome
-      ? `<form action="/${lang}/" method="get" role="search" style="margin:0 0 12px"><label for="tkh-search" style="display:block;font-weight:600;margin:0 0 6px">${escText(tr(lang, 'Search tools', 'ٹول تلاش کریں'))}</label><input id="tkh-search" name="q" type="search" placeholder="${escAttr(tr(lang, 'Try pdf merge, photo 50kb, zakat', 'مثلاً pdf merge، photo 50kb، zakat'))}" style="padding:10px 12px;border:1px solid #cfe0d2;border-radius:10px;min-width:min(320px,80%)" /> <button type="submit" style="padding:10px 16px;border:0;border-radius:10px;background:#1f5138;color:#faf6ee;font-weight:600">${escText(tr(lang, 'Search', 'تلاش'))}</button></form>`
-      : page.bodySections ? '' : `<p style="line-height:1.65;margin:0 0 12px">${escText(howToLine(page, lang))}</p>`) +
+      ? `<form action="/${lang}/" method="get" role="search" class="tv-static-form"><label for="tkh-search" class="tv-static-label">${escText(tr(lang, 'Search tools', 'ٹول تلاش کریں'))}</label><input id="tkh-search" name="q" type="search" placeholder="${escAttr(tr(lang, 'Try pdf merge, photo 50kb, zakat', 'مثلاً pdf merge، photo 50kb، zakat'))}" class="tv-static-input" /> <button type="submit" class="tv-static-button">${escText(tr(lang, 'Search', 'تلاش'))}</button></form>`
+      : page.bodySections ? '' : `<p class="tv-static-p">${escText(howToLine(page, lang))}</p>`) +
     (page.bodySections
-      ? page.bodySections.map((sec) => `<h2 style="font-size:22px;margin:24px 0 8px">${escText(sec.heading)}</h2>` + sec.body.map((para) => `<p style="line-height:1.65;margin:0 0 8px">${escText(para)}</p>`).join('')).join('')
+      ? page.bodySections.map((sec) => `<h2 class="tv-static-h2">${escText(sec.heading)}</h2>` + sec.body.map((para) => `<p class="tv-static-body-p">${escText(para)}</p>`).join('')).join('')
       : '') +
     contentBlock +
-    `<p style="font-size:14px;margin:0 0 12px">${escText(ownerLine(lang))}</p>` +
+    `<p class="tv-static-small">${escText(ownerLine(lang))}</p>` +
     // Visible Q&A (DEC-140: no templated FAQPage schema, report F-11).
     (page.bodySections
       ? ''
-      : `<h2 style="font-size:22px;margin:24px 0 8px">${escText(
+      : `<h2 class="tv-static-h2">${escText(
           tr(lang, 'Frequently asked questions', 'اکثر پوچھے جانے والے سوالات'),
         )}</h2>` +
         faqs
           .map(
             (f) =>
-              `<h3 style="font-size:17px;margin:16px 0 4px">${escText(f.q)}</h3>` +
-              `<p style="line-height:1.65;margin:0 0 8px">${escText(f.a)}</p>`,
+              `<h3 class="tv-static-h3">${escText(f.q)}</h3>` +
+              `<p class="tv-static-body-p">${escText(f.a)}</p>`,
           )
           .join('')) +
     hubBody +
@@ -861,7 +1041,7 @@ function renderPage(
   }
   html = html.replace(
     '</head>',
-    `    <meta name="robots" content="${lang === 'en' || lang === 'ur' ? 'index, follow' : 'noindex, follow'}" />\n` +
+    `    <meta name="robots" content="${lang === 'en' || lang === 'ur' || (lang === 'es' && esIndexable) || (lang === 'hi' && hiIndexable) || (lang === 'bn' && bnIndexable) || (lang === 'ar' && arIndexable) ? 'index, follow' : 'noindex, follow'}" />\n` +
       `    <meta property="og:locale" content="${lang === 'ur' ? 'ur_PK' : lang === 'en' ? 'en_US' : lang}" />\n` +
       (lang === 'en'
         ? `    <meta property="og:locale:alternate" content="ur_PK" />\n`
@@ -918,7 +1098,7 @@ export function prerenderPriorityPages(
       // DEC-148: core PDF/image pages get the same category guidance.
       categorySlug: slug.startsWith('pdf-') || slug === 'image-to-pdf'
         ? 'pdf-utilities'
-        : slug.startsWith('image-')
+        : slug.startsWith('image-') || slug === 'batch-image-processor'
           ? 'image-utilities'
           : undefined,
     });

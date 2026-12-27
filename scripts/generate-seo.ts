@@ -2,8 +2,8 @@
 // Origin lives in ONE place: site.config.json (SITE_ORIGIN env overrides it,
 // e.g. when the paid domain arrives).
 //
-// DEC-125: all 30 languages are live (robots allows every locale; in-app
-// hreflang covers all 30).
+// DEC-125/DEC-140: all 30 languages are live for visitors, but only
+// EN+UR are indexed; sitemap hreflang is en + ur-PK + x-default only.
 //
 // DEC-138 (quality gate, owner-approved 2026-12-24): the sitemap lists
 // ONLY prerendered pages (home + 2 hubs + 17 core + priority engine
@@ -25,6 +25,10 @@ import { FORM_PHOTO_HUB_VIEW } from '../src/data/formPhotoHub.ts';
 import { INVOICE_HUB_VIEW } from '../src/data/invoiceHub.ts';
 import { PRIORITY_ENGINE_SLUGS, prerenderPriorityPages } from './prerender.ts';
 import { TRUST_PAGE_SLUGS } from '../src/data/trustPages.ts';
+import { ES_INDEXED_TOOL_SLUGS } from '../src/data/esIndexedSlugs.ts';
+import { HI_INDEXED_TOOL_SLUGS } from '../src/data/hiIndexedSlugs.ts';
+import { BN_INDEXED_TOOL_SLUGS } from '../src/data/bnIndexedSlugs.ts';
+import { AR_INDEXED_TOOL_SLUGS } from '../src/data/arIndexedSlugs.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const config = JSON.parse(fs.readFileSync(path.join(root, 'site.config.json'), 'utf8')) as {
@@ -37,10 +41,10 @@ const liveLocales = config.liveLocales;
 // (DEC-138: sitemapFullLocales no longer used — every locale lists the
 // same prerendered paths; config key kept for compatibility.)
 
-// 17 core workspaces (kept in sync with ALL_VIEWS in src/App.tsx).
+// 18 core workspaces (kept in sync with ALL_VIEWS in src/App.tsx).
 const CORE_VIEWS = [
   'word-counter', 'case-converter', 'text-cleaner', 'text-diff-checker',
-  'image-compressor', 'image-resizer', 'image-format-converter', 'pdf-merger',
+  'image-compressor', 'image-resizer', 'image-format-converter', 'batch-image-processor', 'pdf-merger',
   'pdf-splitter', 'pdf-to-image', 'image-to-pdf', 'json-formatter',
   'base64-encoder', 'uuid-generator', 'calculator', 'date-calculator',
   'unit-converter',
@@ -105,12 +109,24 @@ async function main(): Promise<void> {
   };
 
   // DEC-138 quality gate + DEC-140 language tier (report F-04/F-51/F-60):
-  // sitemap lists only prerendered paths in the indexed tier EN+UR.
-  // Other 28 locales keep working in the menu, are noindex (prerender
-  // meta + in-app head), and return to the sitemap when human quality.
-  const INDEXED_LOCALES = ['en', 'ur'];
+  // sitemap lists only prerendered paths in the indexed tier EN+UR,
+  // plus ES/HI/BN/AR for the priority tools whose inner content is
+  // fully translated (ES_/HI_/BN_/AR_INDEXED_TOOL_SLUGS; es/hi/bn/ar
+  // home/hubs/categories/trust stay out until their copy is
+  // translated). Other 24 locales keep working in the menu, are
+  // noindex (prerender meta + in-app head), and return to the
+  // sitemap when human quality.
   for (const p of extraPaths) {
-    for (const loc of INDEXED_LOCALES) addUrl(p, loc, INDEXED_LOCALES);
+    const slug = p.split('/').pop() ?? '';
+    const indexedLocales = [
+      'en',
+      'ur',
+      ...(ES_INDEXED_TOOL_SLUGS.has(slug) ? ['es'] : []),
+      ...(HI_INDEXED_TOOL_SLUGS.has(slug) ? ['hi'] : []),
+      ...(BN_INDEXED_TOOL_SLUGS.has(slug) ? ['bn'] : []),
+      ...(AR_INDEXED_TOOL_SLUGS.has(slug) ? ['ar'] : []),
+    ];
+    for (const loc of indexedLocales) addUrl(p, loc, indexedLocales);
   }
   const gatedPaths = uniqueAll.filter((p) => !extraPaths.includes(p));
 
@@ -280,7 +296,7 @@ async function main(): Promise<void> {
     `[seo] sitemap index + ${childCount} child sitemaps (${URLS_PER_SITEMAP} urls each max)`,
   );
   console.log(
-    `[seo] origin=${origin} engine=${engine.length} core=${CORE_VIEWS.length} catalogPaths=${uniqueAll.length} sitemapPaths=${extraPaths.length} urls=${urls.length} (EN+UR tier x ${extraPaths.length} prerendered paths; DEC-138 gate: ${gatedPaths.length} shell paths out of sitemap, ${gatedCategories.length} categories / ${gatedTools} tools noindex-header)`,
+    `[seo] origin=${origin} engine=${engine.length} core=${CORE_VIEWS.length} catalogPaths=${uniqueAll.length} sitemapPaths=${extraPaths.length} urls=${urls.length} (EN+UR tier x ${extraPaths.length} prerendered paths + ES/HI/BN/AR priority tools; DEC-138 gate: ${gatedPaths.length} shell paths out of sitemap, ${gatedCategories.length} categories / ${gatedTools} tools noindex-header)`,
   );
 
   // DEC-130: static HTML for priority tool pages + locale homes.

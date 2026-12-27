@@ -99,13 +99,13 @@ export const BulkImportPanel: React.FC<BulkImportPanelProps> = ({ onImportComple
   return (
     <div className="space-y-6">
       <div className="tv-stage p-5 sm:p-7">
-        <p className="tv-smallcaps text-xs mb-1" style={{ color: 'var(--tv-gold-ink)' }}>
+        <p className="tv-smallcaps text-xs mb-1 tv-c-gold-ink">
           Batch Onboarding · Test Catalog Only
         </p>
-        <h2 className="tv-display text-2xl mb-2" style={{ color: 'var(--tv-ink)' }}>
+        <h2 className="tv-display text-2xl mb-2 tv-c-ink">
           Bulk CSV &amp; JSON Import
         </h2>
-        <p className="text-sm leading-relaxed mb-5" style={{ color: 'var(--tv-ink-muted)' }}>
+        <p className="text-sm leading-relaxed mb-5 tv-c-ink-muted">
           Every row is checked against strict schema rules and duplicate slug safeguards before saving. Imported tools enter as Draft so nothing goes live unreviewed.
         </p>
 
@@ -115,38 +115,23 @@ export const BulkImportPanel: React.FC<BulkImportPanelProps> = ({ onImportComple
               <button
                 type="button"
                 onClick={() => handleLoadSample('csv')}
-                className="tv-control min-h-[44px] px-4 border text-xs font-medium"
-                style={{
-                  backgroundColor: format === 'csv' ? 'var(--tv-sage)' : 'var(--tv-surface-lift)',
-                  borderColor: 'var(--tv-hairline)',
-                  color: format === 'csv' ? 'var(--tv-sage-contrast)' : 'var(--tv-ink)',
-                }}
+                className={`tv-control min-h-[44px] px-4 border text-xs font-medium tv-bc-hairline ${format === 'csv' ? 'tv-bg-sage' : 'tv-bg-surface-lift'} ${format === 'csv' ? 'tv-c-sage-contrast' : 'tv-c-ink'}`}
               >
                 CSV Format
               </button>
               <button
                 type="button"
                 onClick={() => handleLoadSample('json')}
-                className="tv-control min-h-[44px] px-4 border text-xs font-medium"
-                style={{
-                  backgroundColor: format === 'json' ? 'var(--tv-sage)' : 'var(--tv-surface-lift)',
-                  borderColor: 'var(--tv-hairline)',
-                  color: format === 'json' ? 'var(--tv-sage-contrast)' : 'var(--tv-ink)',
-                }}
+                className={`tv-control min-h-[44px] px-4 border text-xs font-medium tv-bc-hairline ${format === 'json' ? 'tv-bg-sage' : 'tv-bg-surface-lift'} ${format === 'json' ? 'tv-c-sage-contrast' : 'tv-c-ink'}`}
               >
                 JSON Format
               </button>
             </div>
 
             <label
-              className="tv-control inline-flex items-center gap-2 min-h-[44px] px-4 border text-xs font-medium cursor-pointer"
-              style={{
-                backgroundColor: 'var(--tv-surface-lift)',
-                borderColor: 'var(--tv-hairline-strong)',
-                color: 'var(--tv-ink)',
-              }}
+              className="tv-control inline-flex items-center gap-2 min-h-[44px] px-4 border text-xs font-medium cursor-pointer tv-bg-surface-lift tv-bc-hairline-strong tv-c-ink"
             >
-              <FileUp className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} />
+              <FileUp className="w-4 h-4 tv-c-gold-ink" />
               <span>Load local .csv or .json file</span>
               <input
                 type="file"
@@ -166,24 +151,14 @@ export const BulkImportPanel: React.FC<BulkImportPanelProps> = ({ onImportComple
               rows={9}
               value={content}
               onChange={(e) => setContent(e.target.value)}
-              className="tv-control tv-mono w-full p-3.5 border text-xs leading-relaxed"
-              style={{
-                backgroundColor: 'var(--tv-surface-lift)',
-                borderColor: 'var(--tv-hairline-strong)',
-                color: 'var(--tv-ink)',
-              }}
+              className="tv-control tv-mono w-full p-3.5 border text-xs leading-relaxed tv-bg-surface-lift tv-bc-hairline-strong tv-c-ink"
             />
           </div>
 
           {error && (
             <div
               role="alert"
-              className="tv-control px-3.5 py-2.5 border text-xs"
-              style={{
-                backgroundColor: 'var(--tv-alarm-surface)',
-                borderColor: 'var(--tv-alarm)',
-                color: 'var(--tv-alarm)',
-              }}
+              className="tv-control px-3.5 py-2.5 border text-xs tv-bg-alarm-surface tv-bc-alarm tv-c-alarm"
             >
               {error}
             </div>
@@ -193,11 +168,7 @@ export const BulkImportPanel: React.FC<BulkImportPanelProps> = ({ onImportComple
             <button
               type="submit"
               disabled={running}
-              className="tv-control inline-flex items-center gap-2 min-h-[44px] px-5 text-sm font-medium disabled:opacity-60"
-              style={{
-                backgroundColor: 'var(--tv-sage)',
-                color: 'var(--tv-sage-contrast)',
-              }}
+              className="tv-control inline-flex items-center gap-2 min-h-[44px] px-5 text-sm font-medium disabled:opacity-60 tv-bg-sage tv-c-sage-contrast"
             >
               <FileSpreadsheet className="w-4 h-4" />
               <span>{running ? 'Validating rows...' : 'Validate & Import Drafts'}</span>
@@ -210,25 +181,25 @@ export const BulkImportPanel: React.FC<BulkImportPanelProps> = ({ onImportComple
         <div className="tv-stage p-5 sm:p-7 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <p className="tv-smallcaps text-xs mb-1" style={{ color: 'var(--tv-gold-ink)' }}>
+              <p className="tv-smallcaps text-xs mb-1 tv-c-gold-ink">
                 Validation Report
               </p>
-              <h3 className="tv-display text-xl m-0" style={{ color: 'var(--tv-ink)' }}>
+              <h3 className="tv-display text-xl m-0 tv-c-ink">
                 Batch Import Summary
               </h3>
             </div>
 
             <div className="flex flex-wrap gap-2 text-xs tv-mono">
-              <span className="tv-recess px-3 py-1.5" style={{ color: 'var(--tv-ink)' }}>
+              <span className="tv-recess px-3 py-1.5 tv-c-ink">
                 Total: {report.totalRows}
               </span>
-              <span className="tv-recess px-3 py-1.5" style={{ color: 'var(--tv-sage-ink)' }}>
+              <span className="tv-recess px-3 py-1.5 tv-c-sage-ink">
                 Accepted: {report.acceptedCount}
               </span>
-              <span className="tv-recess px-3 py-1.5" style={{ color: 'var(--tv-gold-ink)' }}>
+              <span className="tv-recess px-3 py-1.5 tv-c-gold-ink">
                 Skipped: {report.skippedCount}
               </span>
-              <span className="tv-recess px-3 py-1.5" style={{ color: 'var(--tv-alarm)' }}>
+              <span className="tv-recess px-3 py-1.5 tv-c-alarm">
                 Errors: {report.errorCount}
               </span>
             </div>
@@ -242,24 +213,24 @@ export const BulkImportPanel: React.FC<BulkImportPanelProps> = ({ onImportComple
               >
                 <div className="flex items-start gap-2.5">
                   {row.outcome === 'accepted' ? (
-                    <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" style={{ color: 'var(--tv-sage-ink)' }} />
+                    <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 tv-c-sage-ink" />
                   ) : row.outcome === 'skipped' ? (
-                    <MinusCircle className="w-4 h-4 mt-0.5 shrink-0" style={{ color: 'var(--tv-gold-ink)' }} />
+                    <MinusCircle className="w-4 h-4 mt-0.5 shrink-0 tv-c-gold-ink" />
                   ) : (
-                    <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0" style={{ color: 'var(--tv-alarm)' }} />
+                    <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0 tv-c-alarm" />
                   )}
                   <div>
-                    <p className="tv-mono text-xs font-medium m-0" style={{ color: 'var(--tv-ink)' }}>
+                    <p className="tv-mono text-xs font-medium m-0 tv-c-ink">
                       Row {row.rowNumber} · {row.slug}
                     </p>
                     {row.errors.length > 0 ? (
-                      <ul className="m-0 mt-1 ps-4 text-xs space-y-0.5" style={{ color: 'var(--tv-ink-muted)' }}>
+                      <ul className="m-0 mt-1 ps-4 text-xs space-y-0.5 tv-c-ink-muted">
                         {row.errors.map((msg, i) => (
                           <li key={i}>{msg}</li>
                         ))}
                       </ul>
                     ) : (
-                      <p className="text-xs m-0 mt-0.5" style={{ color: 'var(--tv-sage-ink)' }}>
+                      <p className="text-xs m-0 mt-0.5 tv-c-sage-ink">
                         Validated and saved as Draft.
                       </p>
                     )}
@@ -267,16 +238,7 @@ export const BulkImportPanel: React.FC<BulkImportPanelProps> = ({ onImportComple
                 </div>
 
                 <span
-                  className="tv-mono text-[11px] uppercase px-2.5 py-1 rounded border self-start sm:self-center"
-                  style={{
-                    borderColor: 'var(--tv-hairline)',
-                    color:
-                      row.outcome === 'accepted'
-                        ? 'var(--tv-sage-ink)'
-                        : row.outcome === 'skipped'
-                          ? 'var(--tv-gold-ink)'
-                          : 'var(--tv-alarm)',
-                  }}
+                  className={`tv-mono text-[11px] uppercase px-2.5 py-1 rounded border self-start sm:self-center tv-bc-hairline ${row.outcome === 'accepted' ? 'tv-c-sage-ink' : (row.outcome === 'skipped' ? 'tv-c-gold-ink' : 'tv-c-alarm')}`}
                 >
                   {row.outcome}
                 </span>

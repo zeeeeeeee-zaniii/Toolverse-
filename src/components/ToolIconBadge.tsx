@@ -27,6 +27,7 @@ import {
   GitCompareArrows,
   HardDrive,
   Image as ImageIcon,
+  Images,
   Maximize2,
   Monitor,
   Palette,
@@ -47,6 +48,7 @@ import {
   Waves,
 } from 'lucide-react';
 import type { ToolFilterGroup } from '../data/benchData';
+import { cssomStyle } from '../lib/cssomStyle';
 
 interface ToolIconBadgeProps {
   toolId: string;
@@ -212,6 +214,7 @@ const TOOL_ICON_MAP: Record<string, { tone: PastelPalette; Icon: IconComponent }
   'image-compressor': { tone: PASTEL_TONES.emerald, Icon: SlidersHorizontal },
   'image-resizer': { tone: PASTEL_TONES.aqua, Icon: Scaling },
   'image-format-converter': { tone: PASTEL_TONES.teal, Icon: ImageIcon },
+  'batch-image-processor': { tone: PASTEL_TONES.emerald, Icon: Images },
   'image-cropper': { tone: PASTEL_TONES.emerald, Icon: Scissors },
   'image-metadata-remover': { tone: PASTEL_TONES.teal, Icon: ShieldCheck },
   'image-blur-tool': { tone: PASTEL_TONES.aqua, Icon: ImageIcon },
@@ -1050,15 +1053,17 @@ function getShortUnitCode(slugPart: string): string {
     .toUpperCase();
 }
 
-function tileStyleVars(tone: PastelPalette): React.CSSProperties {
-  return {
+// Pastel tile variables go through the CSSOM (CSP: no style attribute);
+// .tv-pastel-tile in index.css reads these custom properties.
+function tileStyleRef(tone: PastelPalette) {
+  return cssomStyle({
     '--tv-tile-bg': tone.bg,
     '--tv-tile-ink': tone.ink,
     '--tv-tile-border': tone.border,
     '--tv-tile-dark-bg': tone.darkBg,
     '--tv-tile-dark-ink': tone.darkInk,
     '--tv-tile-dark-border': tone.darkBorder,
-  } as React.CSSProperties;
+  });
 }
 
 export const ToolIconBadge: React.FC<ToolIconBadgeProps> = ({
@@ -1082,7 +1087,7 @@ export const ToolIconBadge: React.FC<ToolIconBadgeProps> = ({
     return (
       <span
         className={`tv-tool-logo tv-pastel-tile ${boxClass} inline-flex items-center justify-center shrink-0 border ${className}`}
-        style={tileStyleVars(tone)}
+        ref={tileStyleRef(tone)}
         aria-hidden="true"
       >
         <Icon className={iconClass} strokeWidth={2} />
@@ -1094,7 +1099,7 @@ export const ToolIconBadge: React.FC<ToolIconBadgeProps> = ({
     return (
       <span
         className={`tv-tool-logo tv-pastel-tile ${boxClass} inline-flex items-center justify-center shrink-0 border ${className}`}
-        style={tileStyleVars(PASTEL_TONES.indigo)}
+        ref={tileStyleRef(PASTEL_TONES.indigo)}
         aria-hidden="true"
       >
         <Calculator className={iconClass} strokeWidth={2} />
@@ -1124,7 +1129,7 @@ export const ToolIconBadge: React.FC<ToolIconBadgeProps> = ({
       return (
         <span
           className={`tv-tool-logo tv-pastel-tile ${boxClass} inline-flex items-center justify-center shrink-0 border ${className}`}
-          style={tileStyleVars(tone)}
+          ref={tileStyleRef(tone)}
           aria-hidden="true"
         >
           <FamilyIcon className={iconClass} strokeWidth={2} />
@@ -1135,7 +1140,7 @@ export const ToolIconBadge: React.FC<ToolIconBadgeProps> = ({
     return (
       <span
         className={`tv-tool-logo tv-pastel-tile ${boxClass} inline-flex flex-col items-center justify-center shrink-0 border font-mono leading-none px-1 gap-0.5 ${className}`}
-        style={tileStyleVars(tone)}
+        ref={tileStyleRef(tone)}
         dir="ltr"
         aria-hidden="true"
       >
@@ -1155,7 +1160,7 @@ export const ToolIconBadge: React.FC<ToolIconBadgeProps> = ({
   return (
     <span
       className={`tv-tool-logo tv-pastel-tile ${boxClass} inline-flex items-center justify-center shrink-0 border ${className}`}
-      style={tileStyleVars(PASTEL_TONES.slate)}
+      ref={tileStyleRef(PASTEL_TONES.slate)}
       aria-hidden="true"
     >
       <Wrench className={iconClass} strokeWidth={2} />
@@ -1265,12 +1270,12 @@ export const CategoryDefiningVisual: React.FC<{ categoryId: ToolFilterGroup }> =
   return (
     <div
       className="w-12 h-12 rounded-xl border inline-flex items-center justify-center shrink-0 relative overflow-hidden transition-transform duration-200"
-      style={{
+      ref={cssomStyle({
         backgroundColor: catTheme.badgeBg,
         borderColor: catTheme.cardBorder,
         color: catTheme.primary,
         boxShadow: `0 2px 8px -2px ${catTheme.cardBorder}`,
-      }}
+      })}
       aria-hidden="true"
     >
       <div className="absolute -end-2 -bottom-2 opacity-20">

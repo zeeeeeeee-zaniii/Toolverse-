@@ -214,10 +214,10 @@ export const UnitConverterWorkspace: React.FC<UnitConverterWorkspaceProps> = ({
     return (
       <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-12 pb-16 space-y-6">
         <div className="tv-stage p-6 sm:p-8 space-y-4">
-          <p className="tv-smallcaps text-xs" style={{ color: 'var(--tv-gold-ink)' }}>Editorial review</p>
-          <h1 className="tv-display text-3xl sm:text-4xl" style={{ color: 'var(--tv-ink)' }}>{toolTitle}</h1>
-          <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>This instrument is temporarily paused under review.</p>
-          <button type="button" onClick={onBackHome} className="tv-control px-5 py-2.5 text-sm font-semibold" style={{ backgroundColor: 'var(--tv-ink)', color: 'var(--tv-ground)' }}>{t.backToBench}</button>
+          <p className="tv-smallcaps text-xs tv-c-gold-ink">Editorial review</p>
+          <h1 className="tv-display text-3xl sm:text-4xl tv-c-ink">{toolTitle}</h1>
+          <p className="text-sm sm:text-base leading-relaxed tv-c-ink-muted">This instrument is temporarily paused under review.</p>
+          <button type="button" onClick={onBackHome} className="tv-control px-5 py-2.5 text-sm font-semibold tv-bg-ink tv-c-ground">{t.backToBench}</button>
         </div>
       </div>
     );
@@ -249,53 +249,46 @@ export const UnitConverterWorkspace: React.FC<UnitConverterWorkspaceProps> = ({
           <button
             type="button"
             onClick={onBackHome}
-            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2"
-            style={{ backgroundColor: 'var(--tv-surface)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}
+            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2 tv-bg-surface tv-bc-hairline tv-c-ink"
           >
-            <ArrowLeft className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''}`} style={{ color: 'var(--tv-gold-ink)' }} />
+            <ArrowLeft className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''} tv-c-gold-ink`} />
             <span>{t.backToBench}</span>
           </button>
           <button
             type="button"
             onClick={onToggleSave}
             aria-pressed={isSaved}
-            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2"
-            style={{ backgroundColor: 'var(--tv-surface)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}
+            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2 tv-bg-surface tv-bc-hairline tv-c-ink"
           >
-            {isSaved ? <BookmarkCheck className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} /> : <Bookmark className="w-4 h-4" />}
+            {isSaved ? <BookmarkCheck className="w-4 h-4 tv-c-gold-ink" /> : <Bookmark className="w-4 h-4" />}
             <span>{isSaved ? t.savedLabel : t.saveLabel}</span>
           </button>
         </div>
 
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-7 border-b" style={{ borderColor: 'var(--tv-hairline)' }}>
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-7 border-b tv-bc-hairline">
           <div className="space-y-2.5 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2.5 text-xs">
-              <span className="tv-smallcaps font-semibold" style={{ color: 'var(--tv-gold-ink)' }}>{t.statusLive}</span>
+              <span className="tv-smallcaps font-semibold tv-c-gold-ink">{t.statusLive}</span>
               <span aria-hidden="true">·</span>
-              <span style={{ color: 'var(--tv-sage-ink)' }}>{t.freeForever}</span>
+              <span className="tv-c-sage-ink">{t.freeForever}</span>
             </div>
-            <h1 className="tv-display text-3xl sm:text-4xl text-balance" style={{ color: 'var(--tv-ink)' }}>{toolTitle}</h1>
-            <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>{toolSummary}</p>
+            <h1 className="tv-display text-3xl sm:text-4xl text-balance tv-c-ink">{toolTitle}</h1>
+            <p className="text-sm sm:text-base leading-relaxed tv-c-ink-muted">{toolSummary}</p>
           </div>
           <TrustGauge lang={lang} compact />
         </div>
       </section>
 
       {/* Category Tabs: Length, Weight, Temperature */}
-      <div className="flex items-center gap-2 border-b pb-3" style={{ borderColor: 'var(--tv-hairline)' }}>
+      <div className="flex items-center gap-2 border-b pb-3 tv-bc-hairline">
         <button
           type="button"
           onClick={() => setCategory('length')}
           className={`tv-control px-4 py-2 text-xs sm:text-sm font-semibold border rounded-lg inline-flex items-center gap-2 ${
             category === 'length' ? 'border-[var(--tv-gold)]' : ''
-          }`}
-          style={{
-            backgroundColor: category === 'length' ? 'var(--tv-surface-lift)' : 'var(--tv-surface)',
-            borderColor: category === 'length' ? 'var(--tv-gold)' : 'var(--tv-hairline)',
-            color: 'var(--tv-ink)',
-          }}
+          } tv-c-ink ${category === 'length' ? 'tv-bg-surface-lift' : 'tv-bg-surface'} ${category === 'length' ? 'tv-bc-gold' : 'tv-bc-hairline'}`}
         >
-          <Ruler className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} />
+          <Ruler className="w-4 h-4 tv-c-gold-ink" />
           <span>{tr(lang, "Length", "لمبائی (Length)")}</span>
         </button>
         <button
@@ -303,14 +296,9 @@ export const UnitConverterWorkspace: React.FC<UnitConverterWorkspaceProps> = ({
           onClick={() => setCategory('weight')}
           className={`tv-control px-4 py-2 text-xs sm:text-sm font-semibold border rounded-lg inline-flex items-center gap-2 ${
             category === 'weight' ? 'border-[var(--tv-gold)]' : ''
-          }`}
-          style={{
-            backgroundColor: category === 'weight' ? 'var(--tv-surface-lift)' : 'var(--tv-surface)',
-            borderColor: category === 'weight' ? 'var(--tv-gold)' : 'var(--tv-hairline)',
-            color: 'var(--tv-ink)',
-          }}
+          } tv-c-ink ${category === 'weight' ? 'tv-bg-surface-lift' : 'tv-bg-surface'} ${category === 'weight' ? 'tv-bc-gold' : 'tv-bc-hairline'}`}
         >
-          <Scale className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} />
+          <Scale className="w-4 h-4 tv-c-gold-ink" />
           <span>{tr(lang, "Weight", "وزن (Weight)")}</span>
         </button>
         <button
@@ -318,14 +306,9 @@ export const UnitConverterWorkspace: React.FC<UnitConverterWorkspaceProps> = ({
           onClick={() => setCategory('temperature')}
           className={`tv-control px-4 py-2 text-xs sm:text-sm font-semibold border rounded-lg inline-flex items-center gap-2 ${
             category === 'temperature' ? 'border-[var(--tv-gold)]' : ''
-          }`}
-          style={{
-            backgroundColor: category === 'temperature' ? 'var(--tv-surface-lift)' : 'var(--tv-surface)',
-            borderColor: category === 'temperature' ? 'var(--tv-gold)' : 'var(--tv-hairline)',
-            color: 'var(--tv-ink)',
-          }}
+          } tv-c-ink ${category === 'temperature' ? 'tv-bg-surface-lift' : 'tv-bg-surface'} ${category === 'temperature' ? 'tv-bc-gold' : 'tv-bc-hairline'}`}
         >
-          <Thermometer className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} />
+          <Thermometer className="w-4 h-4 tv-c-gold-ink" />
           <span>{tr(lang, "Temperature", "درجہ حرارت (Temperature)")}</span>
         </button>
       </div>
@@ -335,28 +318,26 @@ export const UnitConverterWorkspace: React.FC<UnitConverterWorkspaceProps> = ({
         <div className="lg:col-span-6 tv-stage p-6 sm:p-8 space-y-6">
           <div className="space-y-4">
             <div>
-              <label className="text-xs block mb-1 font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
+              <label className="text-xs block mb-1 font-medium tv-c-ink-muted">
                 {tr(lang, "Enter Value", "مقدار درج کریں")}
               </label>
               <input
                 type="number"
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
-                className="tv-control w-full p-3.5 border rounded-xl text-lg font-mono"
-                style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}
+                className="tv-control w-full p-3.5 border rounded-xl text-lg font-mono tv-bg-ground tv-bc-hairline tv-c-ink"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-5 items-center gap-3 pt-2">
               <div className="sm:col-span-2 space-y-1">
-                <label className="text-xs block font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
+                <label className="text-xs block font-medium tv-c-ink-muted">
                   {tr(lang, "From Unit", "کس سے (From)")}
                 </label>
                 <select
                   value={currentFrom}
                   onChange={(e) => setCurrentFrom(e.target.value)}
-                  className="tv-control w-full p-3 border rounded-xl text-sm font-medium"
-                  style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}
+                  className="tv-control w-full p-3 border rounded-xl text-sm font-medium tv-bg-ground tv-bc-hairline tv-c-ink"
                 >
                   {currentUnits.map((u) => (
                     <option key={u.id} value={u.id}>
@@ -371,22 +352,20 @@ export const UnitConverterWorkspace: React.FC<UnitConverterWorkspaceProps> = ({
                   type="button"
                   onClick={handleSwap}
                   title="Swap units"
-                  className="tv-control p-3 border rounded-full"
-                  style={{ backgroundColor: 'var(--tv-surface-lift)', borderColor: 'var(--tv-hairline)' }}
+                  className="tv-control p-3 border rounded-full tv-bg-surface-lift tv-bc-hairline"
                 >
-                  <ArrowRightLeft className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} />
+                  <ArrowRightLeft className="w-4 h-4 tv-c-gold-ink" />
                 </button>
               </div>
 
               <div className="sm:col-span-2 space-y-1">
-                <label className="text-xs block font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
+                <label className="text-xs block font-medium tv-c-ink-muted">
                   {tr(lang, "To Unit", "کس میں (To)")}
                 </label>
                 <select
                   value={currentTo}
                   onChange={(e) => setCurrentTo(e.target.value)}
-                  className="tv-control w-full p-3 border rounded-xl text-sm font-medium"
-                  style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}
+                  className="tv-control w-full p-3 border rounded-xl text-sm font-medium tv-bg-ground tv-bc-hairline tv-c-ink"
                 >
                   {currentUnits.map((u) => (
                     <option key={u.id} value={u.id}>
@@ -399,7 +378,7 @@ export const UnitConverterWorkspace: React.FC<UnitConverterWorkspaceProps> = ({
 
             {/* Quick unit presets */}
             <div className="space-y-1.5 pt-2">
-              <span className="text-xs font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
+              <span className="text-xs font-medium tv-c-ink-muted">
                 {tr(lang, "Quick Presets:", "فوری پیمائشیں:")}
               </span>
               <div className="flex flex-wrap gap-2">
@@ -408,24 +387,21 @@ export const UnitConverterWorkspace: React.FC<UnitConverterWorkspaceProps> = ({
                     <button
                       type="button"
                       onClick={() => { setFromLength('m'); setToLength('ft'); }}
-                      className="tv-control px-2.5 py-1 text-xs border rounded"
-                      style={{ backgroundColor: 'var(--tv-surface-lift)', borderColor: 'var(--tv-hairline)' }}
+                      className="tv-control px-2.5 py-1 text-xs border rounded tv-bg-surface-lift tv-bc-hairline"
                     >
                       m → ft
                     </button>
                     <button
                       type="button"
                       onClick={() => { setFromLength('km'); setToLength('mi'); }}
-                      className="tv-control px-2.5 py-1 text-xs border rounded"
-                      style={{ backgroundColor: 'var(--tv-surface-lift)', borderColor: 'var(--tv-hairline)' }}
+                      className="tv-control px-2.5 py-1 text-xs border rounded tv-bg-surface-lift tv-bc-hairline"
                     >
                       km → mi
                     </button>
                     <button
                       type="button"
                       onClick={() => { setFromLength('in'); setToLength('cm'); }}
-                      className="tv-control px-2.5 py-1 text-xs border rounded"
-                      style={{ backgroundColor: 'var(--tv-surface-lift)', borderColor: 'var(--tv-hairline)' }}
+                      className="tv-control px-2.5 py-1 text-xs border rounded tv-bg-surface-lift tv-bc-hairline"
                     >
                       in → cm
                     </button>
@@ -436,24 +412,21 @@ export const UnitConverterWorkspace: React.FC<UnitConverterWorkspaceProps> = ({
                     <button
                       type="button"
                       onClick={() => { setFromWeight('kg'); setToWeight('lb'); }}
-                      className="tv-control px-2.5 py-1 text-xs border rounded"
-                      style={{ backgroundColor: 'var(--tv-surface-lift)', borderColor: 'var(--tv-hairline)' }}
+                      className="tv-control px-2.5 py-1 text-xs border rounded tv-bg-surface-lift tv-bc-hairline"
                     >
                       kg → lb
                     </button>
                     <button
                       type="button"
                       onClick={() => { setFromWeight('g'); setToWeight('oz'); }}
-                      className="tv-control px-2.5 py-1 text-xs border rounded"
-                      style={{ backgroundColor: 'var(--tv-surface-lift)', borderColor: 'var(--tv-hairline)' }}
+                      className="tv-control px-2.5 py-1 text-xs border rounded tv-bg-surface-lift tv-bc-hairline"
                     >
                       g → oz
                     </button>
                     <button
                       type="button"
                       onClick={() => { setFromWeight('lb'); setToWeight('kg'); }}
-                      className="tv-control px-2.5 py-1 text-xs border rounded"
-                      style={{ backgroundColor: 'var(--tv-surface-lift)', borderColor: 'var(--tv-hairline)' }}
+                      className="tv-control px-2.5 py-1 text-xs border rounded tv-bg-surface-lift tv-bc-hairline"
                     >
                       lb → kg
                     </button>
@@ -464,24 +437,21 @@ export const UnitConverterWorkspace: React.FC<UnitConverterWorkspaceProps> = ({
                     <button
                       type="button"
                       onClick={() => { setFromTemp('c'); setToTemp('f'); }}
-                      className="tv-control px-2.5 py-1 text-xs border rounded"
-                      style={{ backgroundColor: 'var(--tv-surface-lift)', borderColor: 'var(--tv-hairline)' }}
+                      className="tv-control px-2.5 py-1 text-xs border rounded tv-bg-surface-lift tv-bc-hairline"
                     >
                       °C → °F
                     </button>
                     <button
                       type="button"
                       onClick={() => { setFromTemp('f'); setToTemp('c'); }}
-                      className="tv-control px-2.5 py-1 text-xs border rounded"
-                      style={{ backgroundColor: 'var(--tv-surface-lift)', borderColor: 'var(--tv-hairline)' }}
+                      className="tv-control px-2.5 py-1 text-xs border rounded tv-bg-surface-lift tv-bc-hairline"
                     >
                       °F → °C
                     </button>
                     <button
                       type="button"
                       onClick={() => { setFromTemp('c'); setToTemp('k'); }}
-                      className="tv-control px-2.5 py-1 text-xs border rounded"
-                      style={{ backgroundColor: 'var(--tv-surface-lift)', borderColor: 'var(--tv-hairline)' }}
+                      className="tv-control px-2.5 py-1 text-xs border rounded tv-bg-surface-lift tv-bc-hairline"
                     >
                       °C → K
                     </button>
@@ -494,18 +464,17 @@ export const UnitConverterWorkspace: React.FC<UnitConverterWorkspaceProps> = ({
 
         {/* Results Screen */}
         <div className="lg:col-span-6 tv-stage p-6 sm:p-8 space-y-6">
-          <div className="flex items-center justify-between pb-3 border-b" style={{ borderColor: 'var(--tv-hairline)' }}>
-            <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
+          <div className="flex items-center justify-between pb-3 border-b tv-bc-hairline">
+            <h2 className="text-sm font-semibold tv-c-ink">
               {tr(lang, "Conversion Output", "تبدیل شدہ نتیجہ")}
             </h2>
             {conversionResult && (
               <button
                 type="button"
                 onClick={handleCopy}
-                className="tv-control px-3 py-1.5 border text-xs font-semibold inline-flex items-center gap-1.5"
-                style={{ backgroundColor: 'var(--tv-surface-lift)', borderColor: 'var(--tv-hairline)' }}
+                className="tv-control px-3 py-1.5 border text-xs font-semibold inline-flex items-center gap-1.5 tv-bg-surface-lift tv-bc-hairline"
               >
-                {copied ? <Check className="w-3.5 h-3.5" style={{ color: 'var(--tv-sage-ink)' }} /> : <Copy className="w-3.5 h-3.5" />}
+                {copied ? <Check className="w-3.5 h-3.5 tv-c-sage-ink" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{copied ? t.copiedSummary : t.copySummary}</span>
               </button>
             )}
@@ -514,30 +483,30 @@ export const UnitConverterWorkspace: React.FC<UnitConverterWorkspaceProps> = ({
           {conversionResult ? (
             <div className="space-y-6">
               <div className="tv-recess p-6 rounded-2xl flex flex-col items-center justify-center text-center space-y-2">
-                <span className="text-xs font-mono" style={{ color: 'var(--tv-ink-muted)' }}>
+                <span className="text-xs font-mono tv-c-ink-muted">
                   {inputValue} {conversionResult.fromSymbol} ({conversionResult.fromName}) =
                 </span>
-                <span className="text-3xl sm:text-4xl font-mono font-bold tracking-tight" style={{ color: 'var(--tv-gold-ink)' }}>
+                <span className="text-3xl sm:text-4xl font-mono font-bold tracking-tight tv-c-gold-ink">
                   {conversionResult.value} {conversionResult.toSymbol}
                 </span>
-                <span className="text-sm font-medium" style={{ color: 'var(--tv-ink)' }}>
+                <span className="text-sm font-medium tv-c-ink">
                   {conversionResult.toName}
                 </span>
               </div>
 
-              <div className="tv-recess p-4 rounded-xl space-y-1.5 text-xs font-mono" style={{ color: 'var(--tv-ink-muted)' }}>
+              <div className="tv-recess p-4 rounded-xl space-y-1.5 text-xs font-mono tv-c-ink-muted">
                 <div className="flex justify-between items-center">
                   <span>{tr(lang, "Conversion Formula:", "تبدیلی کا فارمولا:")}</span>
-                  <span className="font-semibold" style={{ color: 'var(--tv-ink)' }}>{conversionResult.formula}</span>
+                  <span className="font-semibold tv-c-ink">{conversionResult.formula}</span>
                 </div>
-                <div className="flex justify-between items-center pt-1 border-t" style={{ borderColor: 'var(--tv-hairline)' }}>
+                <div className="flex justify-between items-center pt-1 border-t tv-bc-hairline">
                   <span>{tr(lang, "Execution Context:", "حساب کی جگہ:")}</span>
-                  <span className="font-semibold" style={{ color: 'var(--tv-sage-ink)' }}>{tr(lang, "100% Local In-Browser", "100% مقامی براؤزر میموری")}</span>
+                  <span className="font-semibold tv-c-sage-ink">{tr(lang, "100% Local In-Browser", "100% مقامی براؤزر میموری")}</span>
                 </div>
               </div>
             </div>
           ) : (
-            <div className="p-8 text-center text-xs font-mono" style={{ color: 'var(--tv-ink-muted)' }}>
+            <div className="p-8 text-center text-xs font-mono tv-c-ink-muted">
               {tr(lang, "Please enter a valid numeric value.", "براہِ کرم درست عددی مقدار درج کریں۔")}
             </div>
           )}

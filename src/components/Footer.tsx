@@ -28,12 +28,7 @@ export const Footer: React.FC<FooterProps> = ({
 
   return (
     <footer
-      className="mt-24 border-t relative z-10"
-      style={{
-        backgroundColor: 'var(--tv-surface)',
-        borderColor: 'var(--tv-hairline)',
-        color: 'var(--tv-ink)',
-      }}
+      className="mt-24 border-t relative z-10 tv-bg-surface tv-bc-hairline tv-c-ink"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 space-y-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
@@ -56,24 +51,23 @@ export const Footer: React.FC<FooterProps> = ({
                 aria-hidden="true"
               />
               <span
-                className="text-xl font-bold tracking-tight"
-                style={{ fontFamily: 'var(--tv-font-display)', color: 'var(--tv-ink)' }}
+                className="text-xl font-bold tracking-tight tv-ff-font-display tv-c-ink"
                 dir="ltr"
               >
                 {t.brand}
               </span>
             </a>
 
-            <p className="text-base max-w-md leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
+            <p className="text-base max-w-md leading-relaxed tv-c-ink-muted">
               {t.footerTagline}
             </p>
-            <div className="tv-mono text-xs pt-1" style={{ color: 'var(--tv-accent-ink)' }} dir="ltr">
+            <div className="tv-mono text-xs pt-1 tv-c-accent-ink" dir="ltr">
               FILES STAY ON YOUR DEVICE · FREE · NO LOGIN REQUIRED
             </div>
           </div>
 
           <div className="md:col-span-3 space-y-2">
-            <div className="tv-smallcaps text-xs" style={{ color: 'var(--tv-gold-ink)' }}>
+            <div className="tv-smallcaps text-xs tv-c-gold-ink">
               {t.navHome}
             </div>
             <ul className="space-y-1 text-sm">
@@ -84,8 +78,7 @@ export const Footer: React.FC<FooterProps> = ({
                     e.preventDefault();
                     onNavigate('home', 'all-tools-grid');
                   }}
-                  className="min-h-[44px] inline-flex items-center hover:underline"
-                  style={{ color: 'var(--tv-ink)' }}
+                  className="min-h-[44px] inline-flex items-center hover:underline tv-c-ink"
                 >
                   {t.navAllTools}
                 </a>
@@ -97,8 +90,7 @@ export const Footer: React.FC<FooterProps> = ({
                     e.preventDefault();
                     onNavigate('word-counter');
                   }}
-                  className="min-h-[44px] inline-flex items-center hover:underline"
-                  style={{ color: 'var(--tv-ink)' }}
+                  className="min-h-[44px] inline-flex items-center hover:underline tv-c-ink"
                 >
                   {t.navCounter}
                 </a>
@@ -110,8 +102,7 @@ export const Footer: React.FC<FooterProps> = ({
                     e.preventDefault();
                     onNavigate(FORM_PHOTO_HUB_VIEW);
                   }}
-                  className="min-h-[44px] inline-flex items-center hover:underline"
-                  style={{ color: 'var(--tv-ink)' }}
+                  className="min-h-[44px] inline-flex items-center hover:underline tv-c-ink"
                 >
                   {tr(lang, 'Form Photo Hub', 'فارم فوٹو ہب')}
                 </a>
@@ -123,8 +114,7 @@ export const Footer: React.FC<FooterProps> = ({
                     e.preventDefault();
                     onNavigate(INVOICE_HUB_VIEW);
                   }}
-                  className="min-h-[44px] inline-flex items-center hover:underline"
-                  style={{ color: 'var(--tv-ink)' }}
+                  className="min-h-[44px] inline-flex items-center hover:underline tv-c-ink"
                 >
                   {tr(lang, 'Invoice Generator Hub', 'انوائس جنریٹر ہب')}
                 </a>
@@ -145,8 +135,7 @@ export const Footer: React.FC<FooterProps> = ({
                       e.preventDefault();
                       onNavigate(slug);
                     }}
-                    className="min-h-[44px] inline-flex items-center hover:underline"
-                    style={{ color: 'var(--tv-ink)' }}
+                    className="min-h-[44px] inline-flex items-center hover:underline tv-c-ink"
                   >
                     {label}
                   </a>
@@ -156,7 +145,7 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
 
           <div className="md:col-span-4 space-y-3">
-            <div className="tv-smallcaps text-xs" style={{ color: 'var(--tv-gold-ink)' }}>
+            <div className="tv-smallcaps text-xs tv-c-gold-ink">
               {t.langMenuSummary}
             </div>
             <div className="flex flex-wrap gap-2">
@@ -173,16 +162,10 @@ export const Footer: React.FC<FooterProps> = ({
                         onToggleLang();
                       }
                     }}
-                    className="tv-control min-h-[40px] px-3 border text-xs font-semibold inline-flex items-center gap-1.5 transition-colors hover:border-[var(--tv-accent)]"
-                    style={{
-                      borderColor: isActive ? 'var(--tv-primary)' : 'var(--tv-hairline)',
-                      backgroundColor: isActive ? 'var(--tv-primary)' : 'var(--tv-surface-lift)',
-                      color: isActive ? 'var(--tv-primary-contrast)' : 'var(--tv-ink)',
-                    }}
+                    className={`tv-control min-h-[40px] px-3 border text-xs font-semibold inline-flex items-center gap-1.5 transition-colors hover:border-[var(--tv-accent)] ${isActive ? 'tv-bc-primary' : 'tv-bc-hairline'} ${isActive ? 'tv-bg-primary' : 'tv-bg-surface-lift'} ${isActive ? 'tv-c-primary-contrast' : 'tv-c-ink'}`}
                   >
                     <Globe
-                      className="w-3.5 h-3.5"
-                      style={{ color: isActive ? 'var(--tv-primary-contrast)' : 'var(--tv-gold-ink)' }}
+                      className={`w-3.5 h-3.5 ${isActive ? 'tv-c-primary-contrast' : 'tv-c-gold-ink'}`}
                       strokeWidth={1.75}
                       aria-hidden="true"
                     />
@@ -195,8 +178,7 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         <div
-          className="pt-6 border-t flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs"
-          style={{ borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink-muted)' }}
+          className="pt-6 border-t flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs tv-bc-hairline tv-c-ink-muted"
         >
           <span>{t.footerColophon}</span>
           <span>{t.footerLangStatus}</span>

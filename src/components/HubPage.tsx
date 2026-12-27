@@ -49,15 +49,13 @@ export const HubPage: React.FC<HubPageProps> = ({
             {tr(lang, 'Free · No login · 0 bytes uploaded', 'مفت · بغیر لاگ ان · 0 بائٹس اپلوڈ')}
           </p>
           <h1
-            className="tv-display mt-5 max-w-full"
-            style={{ fontSize: 'clamp(2.1rem, 6vw, 3.6rem)', lineHeight: 1.12, color: '#fdf6ee' }}
+            className="tv-display mt-5 max-w-full tv-fs-clamp-2p1rem-6vw-3p6rem tv-lh-1p12 tv-c-fdf6ee"
           >
             {loc(title, lang)}
           </h1>
           <p className="tv-proto-hero-sub mt-4">{loc(summary, lang)}</p>
           <p
-            className="mt-5 inline-flex items-center gap-2 text-sm font-semibold max-w-full"
-            style={{ color: '#a8c3a0' }}
+            className="mt-5 inline-flex items-center gap-2 text-sm font-semibold max-w-full tv-c-a8c3a0"
           >
             <ShieldCheck className="w-4 h-4 shrink-0" strokeWidth={2} aria-hidden="true" />
             {tr(lang, trustEn, trustUr)}
@@ -75,12 +73,11 @@ export const HubPage: React.FC<HubPageProps> = ({
             <section key={section.id} aria-label={loc(section.heading, lang)} className="space-y-5 min-w-0">
               <div className="space-y-1.5 min-w-0">
                 <h2
-                  className="tv-display text-2xl sm:text-3xl max-w-full"
-                  style={{ color: 'var(--tv-heading-ink)' }}
+                  className="tv-display text-2xl sm:text-3xl max-w-full tv-c-heading-ink"
                 >
                   {loc(section.heading, lang)}
                 </h2>
-                <p className="max-w-3xl leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
+                <p className="max-w-3xl leading-relaxed tv-c-ink-muted">
                   {loc(section.description, lang)}
                 </p>
               </div>
@@ -106,14 +103,12 @@ export const HubPage: React.FC<HubPageProps> = ({
                       </span>
                       <span className="block min-w-0 space-y-1.5">
                         <span
-                          className="block text-base font-bold leading-snug"
-                          style={{ color: 'var(--tv-heading-ink)' }}
+                          className="block text-base font-bold leading-snug tv-c-heading-ink"
                         >
                           {titleText}
                         </span>
                         <span
-                          className="block text-sm leading-relaxed line-clamp-2"
-                          style={{ color: 'var(--tv-ink-muted)' }}
+                          className="block text-sm leading-relaxed line-clamp-2 tv-c-ink-muted"
                         >
                           {loc(tool.summary, lang)}
                         </span>
@@ -126,7 +121,7 @@ export const HubPage: React.FC<HubPageProps> = ({
           );
         })}
 
-        <p className="text-sm" style={{ color: 'var(--tv-ink-muted)' }}>
+        <p className="text-sm tv-c-ink-muted">
           {tr(
             lang,
             'Browser utilities built by Zainab Fatima.',

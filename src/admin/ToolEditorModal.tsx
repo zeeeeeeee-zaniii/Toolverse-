@@ -255,19 +255,18 @@ export const ToolEditorModal: React.FC<ToolEditorModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto px-3 py-6 sm:py-10"
-      style={{ backgroundColor: 'var(--tv-backdrop)' }}
+      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto px-3 py-6 sm:py-10 tv-bg-backdrop"
       role="dialog"
       aria-modal="true"
       aria-labelledby="tool-editor-title"
     >
       <div className="tv-stage w-full max-w-3xl p-5 sm:p-7 my-auto">
-        <div className="flex items-start justify-between gap-4 pb-4 border-b" style={{ borderColor: 'var(--tv-hairline)' }}>
+        <div className="flex items-start justify-between gap-4 pb-4 border-b tv-bc-hairline">
           <div>
-            <p className="tv-smallcaps text-xs mb-1" style={{ color: 'var(--tv-gold-ink)' }}>
+            <p className="tv-smallcaps text-xs mb-1 tv-c-gold-ink">
               {isNew ? 'New Tool Definition' : `Editing · v${tool.currentVersion}`}
             </p>
-            <h2 id="tool-editor-title" className="tv-display text-2xl m-0" style={{ color: 'var(--tv-ink)' }}>
+            <h2 id="tool-editor-title" className="tv-display text-2xl m-0 tv-c-ink">
               {isNew ? 'Create Tool Entry' : tool.translations.en?.title || tool.slug}
             </h2>
           </div>
@@ -276,12 +275,7 @@ export const ToolEditorModal: React.FC<ToolEditorModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close editor"
-            className="tv-control inline-flex items-center justify-center min-w-[44px] min-h-[44px] border"
-            style={{
-              backgroundColor: 'var(--tv-surface-lift)',
-              borderColor: 'var(--tv-hairline)',
-              color: 'var(--tv-ink)',
-            }}
+            className="tv-control inline-flex items-center justify-center min-w-[44px] min-h-[44px] border tv-bg-surface-lift tv-bc-hairline tv-c-ink"
           >
             <X className="w-4 h-4" />
           </button>
@@ -293,27 +287,14 @@ export const ToolEditorModal: React.FC<ToolEditorModalProps> = ({
               <button
                 type="button"
                 onClick={() => setActiveTab('definition')}
-                className="tv-control min-h-[44px] px-4 text-xs font-medium border"
-                style={{
-                  backgroundColor:
-                    activeTab === 'definition' ? 'var(--tv-sage)' : 'var(--tv-surface-lift)',
-                  borderColor: 'var(--tv-hairline)',
-                  color:
-                    activeTab === 'definition' ? 'var(--tv-sage-contrast)' : 'var(--tv-ink)',
-                }}
+                className={`tv-control min-h-[44px] px-4 text-xs font-medium border tv-bc-hairline ${activeTab === 'definition' ? 'tv-bg-sage' : 'tv-bg-surface-lift'} ${activeTab === 'definition' ? 'tv-c-sage-contrast' : 'tv-c-ink'}`}
               >
                 Definition &amp; Validation
               </button>
               <button
                 type="button"
                 onClick={() => setActiveTab('versions')}
-                className="tv-control inline-flex items-center gap-1.5 min-h-[44px] px-4 text-xs font-medium border"
-                style={{
-                  backgroundColor:
-                    activeTab === 'versions' ? 'var(--tv-sage)' : 'var(--tv-surface-lift)',
-                  borderColor: 'var(--tv-hairline)',
-                  color: activeTab === 'versions' ? 'var(--tv-sage-contrast)' : 'var(--tv-ink)',
-                }}
+                className={`tv-control inline-flex items-center gap-1.5 min-h-[44px] px-4 text-xs font-medium border tv-bc-hairline ${activeTab === 'versions' ? 'tv-bg-sage' : 'tv-bg-surface-lift'} ${activeTab === 'versions' ? 'tv-c-sage-contrast' : 'tv-c-ink'}`}
               >
                 <History className="w-3.5 h-3.5" />
                 <span>Versions ({tool.versions.length})</span>
@@ -328,12 +309,7 @@ export const ToolEditorModal: React.FC<ToolEditorModalProps> = ({
                 id="preview-locale-select"
                 value={previewLocale}
                 onChange={(e) => setPreviewLocale(e.target.value)}
-                className="tv-control min-h-[44px] px-2.5 border text-xs"
-                style={{
-                  backgroundColor: 'var(--tv-surface-lift)',
-                  borderColor: 'var(--tv-hairline)',
-                  color: 'var(--tv-ink)',
-                }}
+                className="tv-control min-h-[44px] px-2.5 border text-xs tv-bg-surface-lift tv-bc-hairline tv-c-ink"
               >
                 {locales.map((loc) => (
                   <option key={loc.code} value={loc.code}>
@@ -344,12 +320,7 @@ export const ToolEditorModal: React.FC<ToolEditorModalProps> = ({
               <button
                 type="button"
                 onClick={handleGeneratePreview}
-                className="tv-control inline-flex items-center gap-1.5 min-h-[44px] px-3.5 border text-xs font-medium"
-                style={{
-                  backgroundColor: 'var(--tv-surface)',
-                  borderColor: 'var(--tv-gold)',
-                  color: 'var(--tv-gold-ink)',
-                }}
+                className="tv-control inline-flex items-center gap-1.5 min-h-[44px] px-3.5 border text-xs font-medium tv-bg-surface tv-bc-gold tv-c-gold-ink"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
                 <span>Draft Preview Link</span>
@@ -363,10 +334,10 @@ export const ToolEditorModal: React.FC<ToolEditorModalProps> = ({
             className="tv-recess p-3.5 mt-2 mb-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
           >
             <div className="min-w-0">
-              <p className="text-xs font-medium m-0" style={{ color: 'var(--tv-ink)' }}>
+              <p className="text-xs font-medium m-0 tv-c-ink">
                 Signed Private Preview Ready (expires {new Date(previewInfo.expiresAt).toLocaleTimeString()})
               </p>
-              <p className="tv-mono text-xs truncate m-0 mt-0.5" style={{ color: 'var(--tv-ink-muted)' }}>
+              <p className="tv-mono text-xs truncate m-0 mt-0.5 tv-c-ink-muted">
                 {previewInfo.previewUrl}
               </p>
             </div>
@@ -374,12 +345,7 @@ export const ToolEditorModal: React.FC<ToolEditorModalProps> = ({
               <button
                 type="button"
                 onClick={handleCopyPreview}
-                className="tv-control inline-flex items-center gap-1.5 min-h-[40px] px-3 border text-xs"
-                style={{
-                  backgroundColor: 'var(--tv-surface)',
-                  borderColor: 'var(--tv-hairline)',
-                  color: 'var(--tv-ink)',
-                }}
+                className="tv-control inline-flex items-center gap-1.5 min-h-[40px] px-3 border text-xs tv-bg-surface tv-bc-hairline tv-c-ink"
               >
                 <Copy className="w-3.5 h-3.5" />
                 <span>{previewCopied ? 'Copied' : 'Copy'}</span>
@@ -388,11 +354,7 @@ export const ToolEditorModal: React.FC<ToolEditorModalProps> = ({
                 href={previewInfo.previewUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="tv-control inline-flex items-center gap-1.5 min-h-[40px] px-3 text-xs font-medium"
-                style={{
-                  backgroundColor: 'var(--tv-sage)',
-                  color: 'var(--tv-sage-contrast)',
-                }}
+                className="tv-control inline-flex items-center gap-1.5 min-h-[40px] px-3 text-xs font-medium tv-bg-sage tv-c-sage-contrast"
               >
                 <span>Open Preview</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -404,12 +366,7 @@ export const ToolEditorModal: React.FC<ToolEditorModalProps> = ({
         {formError && (
           <div
             role="alert"
-            className="tv-control px-3.5 py-2.5 my-3 border text-xs"
-            style={{
-              backgroundColor: 'var(--tv-alarm-surface)',
-              borderColor: 'var(--tv-alarm)',
-              color: 'var(--tv-alarm)',
-            }}
+            className="tv-control px-3.5 py-2.5 my-3 border text-xs tv-bg-alarm-surface tv-bc-alarm tv-c-alarm"
           >
             {formError}
           </div>
@@ -417,7 +374,7 @@ export const ToolEditorModal: React.FC<ToolEditorModalProps> = ({
 
         {activeTab === 'versions' && tool ? (
           <div className="mt-4 space-y-3">
-            <p className="text-xs leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
+            <p className="text-xs leading-relaxed tv-c-ink-muted">
               Every save and workflow transition records an immutable snapshot. Restoring an earlier version creates a fresh current version without erasing history.
             </p>
             {tool.versions.map((ver) => (
@@ -427,26 +384,26 @@ export const ToolEditorModal: React.FC<ToolEditorModalProps> = ({
               >
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="tv-mono text-xs font-medium px-2 py-0.5 rounded border" style={{ borderColor: 'var(--tv-hairline)', color: 'var(--tv-gold-ink)' }}>
+                    <span className="tv-mono text-xs font-medium px-2 py-0.5 rounded border tv-bc-hairline tv-c-gold-ink">
                       v{ver.version}
                     </span>
-                    <span className="text-xs font-medium" style={{ color: 'var(--tv-ink)' }}>
+                    <span className="text-xs font-medium tv-c-ink">
                       {ver.state.translations.en?.title || ver.state.slug}
                     </span>
-                    <span className="text-xs" style={{ color: 'var(--tv-ink-faint)' }}>
+                    <span className="text-xs tv-c-ink-faint">
                       ({ver.state.status})
                     </span>
                   </div>
-                  <p className="text-xs mt-1 mb-0.5" style={{ color: 'var(--tv-ink-muted)' }}>
+                  <p className="text-xs mt-1 mb-0.5 tv-c-ink-muted">
                     {ver.changeNote}
                   </p>
-                  <p className="tv-mono text-[11px] m-0" style={{ color: 'var(--tv-ink-faint)' }}>
+                  <p className="tv-mono text-[11px] m-0 tv-c-ink-faint">
                     {ver.createdBy} · {new Date(ver.createdAt).toLocaleString()}
                   </p>
                 </div>
 
                 {ver.version === tool.currentVersion ? (
-                  <span className="text-xs font-medium px-3 py-1.5" style={{ color: 'var(--tv-sage-ink)' }}>
+                  <span className="text-xs font-medium px-3 py-1.5 tv-c-sage-ink">
                     Current version
                   </span>
                 ) : (
@@ -454,12 +411,7 @@ export const ToolEditorModal: React.FC<ToolEditorModalProps> = ({
                     type="button"
                     disabled={rollingBackVersion === ver.version}
                     onClick={() => handleRollback(ver.version)}
-                    className="tv-control inline-flex items-center gap-1.5 min-h-[44px] px-3.5 border text-xs font-medium shrink-0"
-                    style={{
-                      backgroundColor: 'var(--tv-surface)',
-                      borderColor: 'var(--tv-hairline-strong)',
-                      color: 'var(--tv-ink)',
-                    }}
+                    className="tv-control inline-flex items-center gap-1.5 min-h-[44px] px-3.5 border text-xs font-medium shrink-0 tv-bg-surface tv-bc-hairline-strong tv-c-ink"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>
@@ -483,21 +435,16 @@ export const ToolEditorModal: React.FC<ToolEditorModalProps> = ({
                   value={slug}
                   onChange={(e) => setSlug(e.target.value)}
                   placeholder="e.g. word-character-counter"
-                  className="tv-control tv-mono w-full min-h-[44px] px-3 border text-sm"
-                  style={{
-                    backgroundColor: 'var(--tv-surface-lift)',
-                    borderColor: fieldErrors.slug ? 'var(--tv-alarm)' : 'var(--tv-hairline-strong)',
-                    color: 'var(--tv-ink)',
-                  }}
+                  className={`tv-control tv-mono w-full min-h-[44px] px-3 border text-sm tv-bg-surface-lift tv-c-ink ${fieldErrors.slug ? 'tv-bc-alarm' : 'tv-bc-hairline-strong'}`}
                 />
                 {fieldErrors.slug ? (
-                  <p className="text-xs mt-1" style={{ color: 'var(--tv-alarm)' }}>{fieldErrors.slug}</p>
+                  <p className="text-xs mt-1 tv-c-alarm">{fieldErrors.slug}</p>
                 ) : slugCheck.available === true ? (
-                  <p className="text-xs mt-1 inline-flex items-center gap-1" style={{ color: 'var(--tv-sage-ink)' }}>
+                  <p className="text-xs mt-1 inline-flex items-center gap-1 tv-c-sage-ink">
                     <CheckCircle2 className="w-3.5 h-3.5" /> Slug is unique and ready.
                   </p>
                 ) : slugCheck.available === false ? (
-                  <p className="text-xs mt-1 inline-flex items-center gap-1" style={{ color: 'var(--tv-alarm)' }}>
+                  <p className="text-xs mt-1 inline-flex items-center gap-1 tv-c-alarm">
                     <ShieldAlert className="w-3.5 h-3.5" /> {slugCheck.reason}
                   </p>
                 ) : null}
@@ -511,12 +458,7 @@ export const ToolEditorModal: React.FC<ToolEditorModalProps> = ({
                   id="tool-category"
                   value={categoryId}
                   onChange={(e) => setCategoryId(e.target.value)}
-                  className="tv-control w-full min-h-[44px] px-3 border text-sm"
-                  style={{
-                    backgroundColor: 'var(--tv-surface-lift)',
-                    borderColor: 'var(--tv-hairline-strong)',
-                    color: 'var(--tv-ink)',
-                  }}
+                  className="tv-control w-full min-h-[44px] px-3 border text-sm tv-bg-surface-lift tv-bc-hairline-strong tv-c-ink"
                 >
                   {categories.map((cat) => (
                     <option key={cat.id} value={cat.id}>
@@ -525,7 +467,7 @@ export const ToolEditorModal: React.FC<ToolEditorModalProps> = ({
                   ))}
                 </select>
                 {fieldErrors.categoryId && (
-                  <p className="text-xs mt-1" style={{ color: 'var(--tv-alarm)' }}>{fieldErrors.categoryId}</p>
+                  <p className="text-xs mt-1 tv-c-alarm">{fieldErrors.categoryId}</p>
                 )}
               </div>
 
@@ -539,17 +481,10 @@ export const ToolEditorModal: React.FC<ToolEditorModalProps> = ({
                   value={primarySubcategory}
                   onChange={(e) => setPrimarySubcategory(e.target.value)}
                   placeholder="e.g. Word & Text Metrics"
-                  className="tv-control w-full min-h-[44px] px-3 border text-sm"
-                  style={{
-                    backgroundColor: 'var(--tv-surface-lift)',
-                    borderColor: fieldErrors.primarySubcategory
-                      ? 'var(--tv-alarm)'
-                      : 'var(--tv-hairline-strong)',
-                    color: 'var(--tv-ink)',
-                  }}
+                  className={`tv-control w-full min-h-[44px] px-3 border text-sm tv-bg-surface-lift tv-c-ink ${fieldErrors.primarySubcategory ? 'tv-bc-alarm' : 'tv-bc-hairline-strong'}`}
                 />
                 {fieldErrors.primarySubcategory && (
-                  <p className="text-xs mt-1" style={{ color: 'var(--tv-alarm)' }}>
+                  <p className="text-xs mt-1 tv-c-alarm">
                     {fieldErrors.primarySubcategory}
                   </p>
                 )}
@@ -563,12 +498,7 @@ export const ToolEditorModal: React.FC<ToolEditorModalProps> = ({
                   id="tool-status"
                   value={status}
                   onChange={(e) => setStatus(e.target.value as ToolStatus)}
-                  className="tv-control w-full min-h-[44px] px-3 border text-sm"
-                  style={{
-                    backgroundColor: 'var(--tv-surface-lift)',
-                    borderColor: fieldErrors.status ? 'var(--tv-alarm)' : 'var(--tv-hairline-strong)',
-                    color: 'var(--tv-ink)',
-                  }}
+                  className={`tv-control w-full min-h-[44px] px-3 border text-sm tv-bg-surface-lift tv-c-ink ${fieldErrors.status ? 'tv-bc-alarm' : 'tv-bc-hairline-strong'}`}
                 >
                   <option value="draft">Draft</option>
                   <option value="review">In Review</option>
@@ -576,7 +506,7 @@ export const ToolEditorModal: React.FC<ToolEditorModalProps> = ({
                   <option value="disabled">Unpublished / Disabled</option>
                 </select>
                 {fieldErrors.status && (
-                  <p className="text-xs mt-1" style={{ color: 'var(--tv-alarm)' }}>{fieldErrors.status}</p>
+                  <p className="text-xs mt-1 tv-c-alarm">{fieldErrors.status}</p>
                 )}
               </div>
 
@@ -588,12 +518,7 @@ export const ToolEditorModal: React.FC<ToolEditorModalProps> = ({
                   id="tool-mode"
                   value={processingMode}
                   onChange={(e) => setProcessingMode(e.target.value as ProcessingMode)}
-                  className="tv-control w-full min-h-[44px] px-3 border text-sm"
-                  style={{
-                    backgroundColor: 'var(--tv-surface-lift)',
-                    borderColor: 'var(--tv-hairline-strong)',
-                    color: 'var(--tv-ink)',
-                  }}
+                  className="tv-control w-full min-h-[44px] px-3 border text-sm tv-bg-surface-lift tv-bc-hairline-strong tv-c-ink"
                 >
                   <option value="browser">Browser-side (0 B uploaded)</option>
                   <option value="server">Server-assisted (with upload notice)</option>
@@ -605,18 +530,13 @@ export const ToolEditorModal: React.FC<ToolEditorModalProps> = ({
                   Scheduled Change (optional)
                 </label>
                 <div className="relative flex items-center">
-                  <Clock className="w-4 h-4 absolute start-3 pointer-events-none" style={{ color: 'var(--tv-ink-faint)' }} />
+                  <Clock className="w-4 h-4 absolute start-3 pointer-events-none tv-c-ink-faint" />
                   <input
                     id="tool-schedule"
                     type="datetime-local"
                     value={scheduledLocal}
                     onChange={(e) => setScheduledLocal(e.target.value)}
-                    className="tv-control tv-mono w-full min-h-[44px] ps-9 pe-3 border text-xs"
-                    style={{
-                      backgroundColor: 'var(--tv-surface-lift)',
-                      borderColor: 'var(--tv-hairline-strong)',
-                      color: 'var(--tv-ink)',
-                    }}
+                    className="tv-control tv-mono w-full min-h-[44px] ps-9 pe-3 border text-xs tv-bg-surface-lift tv-bc-hairline-strong tv-c-ink"
                   />
                 </div>
               </div>
@@ -624,7 +544,7 @@ export const ToolEditorModal: React.FC<ToolEditorModalProps> = ({
 
             {/* English Copy & SEO */}
             <div className="tv-recess p-4 space-y-3">
-              <p className="tv-smallcaps text-xs m-0" style={{ color: 'var(--tv-gold-ink)' }}>
+              <p className="tv-smallcaps text-xs m-0 tv-c-gold-ink">
                 English Source Copy &amp; Search Metadata
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -637,17 +557,10 @@ export const ToolEditorModal: React.FC<ToolEditorModalProps> = ({
                     type="text"
                     value={enTitle}
                     onChange={(e) => setEnTitle(e.target.value)}
-                    className="tv-control w-full min-h-[44px] px-3 border text-sm"
-                    style={{
-                      backgroundColor: 'var(--tv-surface)',
-                      borderColor: fieldErrors['en.title']
-                        ? 'var(--tv-alarm)'
-                        : 'var(--tv-hairline)',
-                      color: 'var(--tv-ink)',
-                    }}
+                    className={`tv-control w-full min-h-[44px] px-3 border text-sm tv-bg-surface tv-c-ink ${fieldErrors['en.title'] ? 'tv-bc-alarm' : 'tv-bc-hairline'}`}
                   />
                   {fieldErrors['en.title'] && (
-                    <p className="text-xs mt-1" style={{ color: 'var(--tv-alarm)' }}>
+                    <p className="text-xs mt-1 tv-c-alarm">
                       {fieldErrors['en.title']}
                     </p>
                   )}
@@ -662,17 +575,10 @@ export const ToolEditorModal: React.FC<ToolEditorModalProps> = ({
                     type="text"
                     value={enSeoTitle}
                     onChange={(e) => setEnSeoTitle(e.target.value)}
-                    className="tv-control w-full min-h-[44px] px-3 border text-sm"
-                    style={{
-                      backgroundColor: 'var(--tv-surface)',
-                      borderColor: fieldErrors['en.seoTitle']
-                        ? 'var(--tv-alarm)'
-                        : 'var(--tv-hairline)',
-                      color: 'var(--tv-ink)',
-                    }}
+                    className={`tv-control w-full min-h-[44px] px-3 border text-sm tv-bg-surface tv-c-ink ${fieldErrors['en.seoTitle'] ? 'tv-bc-alarm' : 'tv-bc-hairline'}`}
                   />
                   {fieldErrors['en.seoTitle'] && (
-                    <p className="text-xs mt-1" style={{ color: 'var(--tv-alarm)' }}>
+                    <p className="text-xs mt-1 tv-c-alarm">
                       {fieldErrors['en.seoTitle']}
                     </p>
                   )}
@@ -688,17 +594,10 @@ export const ToolEditorModal: React.FC<ToolEditorModalProps> = ({
                   rows={2}
                   value={enSummary}
                   onChange={(e) => setEnSummary(e.target.value)}
-                  className="tv-control w-full p-3 border text-sm"
-                  style={{
-                    backgroundColor: 'var(--tv-surface)',
-                    borderColor: fieldErrors['en.summary']
-                      ? 'var(--tv-alarm)'
-                      : 'var(--tv-hairline)',
-                    color: 'var(--tv-ink)',
-                  }}
+                  className={`tv-control w-full p-3 border text-sm tv-bg-surface tv-c-ink ${fieldErrors['en.summary'] ? 'tv-bc-alarm' : 'tv-bc-hairline'}`}
                 />
                 {fieldErrors['en.summary'] && (
-                  <p className="text-xs mt-1" style={{ color: 'var(--tv-alarm)' }}>
+                  <p className="text-xs mt-1 tv-c-alarm">
                     {fieldErrors['en.summary']}
                   </p>
                 )}
@@ -713,17 +612,10 @@ export const ToolEditorModal: React.FC<ToolEditorModalProps> = ({
                   rows={2}
                   value={enSeoDescription}
                   onChange={(e) => setEnSeoDescription(e.target.value)}
-                  className="tv-control w-full p-3 border text-sm"
-                  style={{
-                    backgroundColor: 'var(--tv-surface)',
-                    borderColor: fieldErrors['en.seoDescription']
-                      ? 'var(--tv-alarm)'
-                      : 'var(--tv-hairline)',
-                    color: 'var(--tv-ink)',
-                  }}
+                  className={`tv-control w-full p-3 border text-sm tv-bg-surface tv-c-ink ${fieldErrors['en.seoDescription'] ? 'tv-bc-alarm' : 'tv-bc-hairline'}`}
                 />
                 {fieldErrors['en.seoDescription'] && (
-                  <p className="text-xs mt-1" style={{ color: 'var(--tv-alarm)' }}>
+                  <p className="text-xs mt-1 tv-c-alarm">
                     {fieldErrors['en.seoDescription']}
                   </p>
                 )}
@@ -733,18 +625,13 @@ export const ToolEditorModal: React.FC<ToolEditorModalProps> = ({
             {/* I/O Contract Schema */}
             <div className="tv-recess p-4 space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <p className="tv-smallcaps text-xs m-0" style={{ color: 'var(--tv-gold-ink)' }}>
+                <p className="tv-smallcaps text-xs m-0 tv-c-gold-ink">
                   Input &amp; Output Contract
                 </p>
                 <button
                   type="button"
                   onClick={addOptionField}
-                  className="tv-control inline-flex items-center gap-1 min-h-[36px] px-2.5 border text-xs"
-                  style={{
-                    backgroundColor: 'var(--tv-surface)',
-                    borderColor: 'var(--tv-hairline)',
-                    color: 'var(--tv-ink)',
-                  }}
+                  className="tv-control inline-flex items-center gap-1 min-h-[36px] px-2.5 border text-xs tv-bg-surface tv-bc-hairline tv-c-ink"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Add Option</span>
@@ -762,17 +649,10 @@ export const ToolEditorModal: React.FC<ToolEditorModalProps> = ({
                     value={accepts}
                     onChange={(e) => setAccepts(e.target.value)}
                     placeholder="e.g. Plain text or .txt file"
-                    className="tv-control w-full min-h-[44px] px-3 border text-sm"
-                    style={{
-                      backgroundColor: 'var(--tv-surface)',
-                      borderColor: fieldErrors.ioAccepts
-                        ? 'var(--tv-alarm)'
-                        : 'var(--tv-hairline)',
-                      color: 'var(--tv-ink)',
-                    }}
+                    className={`tv-control w-full min-h-[44px] px-3 border text-sm tv-bg-surface tv-c-ink ${fieldErrors.ioAccepts ? 'tv-bc-alarm' : 'tv-bc-hairline'}`}
                   />
                   {fieldErrors.ioAccepts && (
-                    <p className="text-xs mt-1" style={{ color: 'var(--tv-alarm)' }}>
+                    <p className="text-xs mt-1 tv-c-alarm">
                       {fieldErrors.ioAccepts}
                     </p>
                   )}
@@ -788,17 +668,10 @@ export const ToolEditorModal: React.FC<ToolEditorModalProps> = ({
                     value={produces}
                     onChange={(e) => setProduces(e.target.value)}
                     placeholder="e.g. Live word and byte counts"
-                    className="tv-control w-full min-h-[44px] px-3 border text-sm"
-                    style={{
-                      backgroundColor: 'var(--tv-surface)',
-                      borderColor: fieldErrors.ioProduces
-                        ? 'var(--tv-alarm)'
-                        : 'var(--tv-hairline)',
-                      color: 'var(--tv-ink)',
-                    }}
+                    className={`tv-control w-full min-h-[44px] px-3 border text-sm tv-bg-surface tv-c-ink ${fieldErrors.ioProduces ? 'tv-bc-alarm' : 'tv-bc-hairline'}`}
                   />
                   {fieldErrors.ioProduces && (
-                    <p className="text-xs mt-1" style={{ color: 'var(--tv-alarm)' }}>
+                    <p className="text-xs mt-1 tv-c-alarm">
                       {fieldErrors.ioProduces}
                     </p>
                   )}
@@ -818,12 +691,7 @@ export const ToolEditorModal: React.FC<ToolEditorModalProps> = ({
                         onChange={(e) => updateField(idx, { name: e.target.value })}
                         placeholder="Option key"
                         aria-label={`Option ${idx + 1} key`}
-                        className="tv-control tv-mono sm:col-span-4 min-h-[40px] px-2.5 border text-xs"
-                        style={{
-                          backgroundColor: 'var(--tv-surface)',
-                          borderColor: 'var(--tv-hairline)',
-                          color: 'var(--tv-ink)',
-                        }}
+                        className="tv-control tv-mono sm:col-span-4 min-h-[40px] px-2.5 border text-xs tv-bg-surface tv-bc-hairline tv-c-ink"
                       />
                       <input
                         type="text"
@@ -831,12 +699,7 @@ export const ToolEditorModal: React.FC<ToolEditorModalProps> = ({
                         onChange={(e) => updateField(idx, { label: e.target.value })}
                         placeholder="User-facing label"
                         aria-label={`Option ${idx + 1} label`}
-                        className="tv-control sm:col-span-4 min-h-[40px] px-2.5 border text-xs"
-                        style={{
-                          backgroundColor: 'var(--tv-surface)',
-                          borderColor: 'var(--tv-hairline)',
-                          color: 'var(--tv-ink)',
-                        }}
+                        className="tv-control sm:col-span-4 min-h-[40px] px-2.5 border text-xs tv-bg-surface tv-bc-hairline tv-c-ink"
                       />
                       <select
                         value={field.kind}
@@ -844,12 +707,7 @@ export const ToolEditorModal: React.FC<ToolEditorModalProps> = ({
                           updateField(idx, { kind: e.target.value as SchemaFieldDef['kind'] })
                         }
                         aria-label={`Option ${idx + 1} input type`}
-                        className="tv-control sm:col-span-3 min-h-[40px] px-2 border text-xs"
-                        style={{
-                          backgroundColor: 'var(--tv-surface)',
-                          borderColor: 'var(--tv-hairline)',
-                          color: 'var(--tv-ink)',
-                        }}
+                        className="tv-control sm:col-span-3 min-h-[40px] px-2 border text-xs tv-bg-surface tv-bc-hairline tv-c-ink"
                       >
                         <option value="text">Text</option>
                         <option value="number">Number</option>
@@ -861,12 +719,7 @@ export const ToolEditorModal: React.FC<ToolEditorModalProps> = ({
                         type="button"
                         onClick={() => removeField(idx)}
                         aria-label={`Remove option ${idx + 1}`}
-                        className="tv-control sm:col-span-1 inline-flex items-center justify-center min-h-[40px] border"
-                        style={{
-                          backgroundColor: 'var(--tv-surface)',
-                          borderColor: 'var(--tv-hairline)',
-                          color: 'var(--tv-alarm)',
-                        }}
+                        className="tv-control sm:col-span-1 inline-flex items-center justify-center min-h-[40px] border tv-bg-surface tv-bc-hairline tv-c-alarm"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -887,12 +740,7 @@ export const ToolEditorModal: React.FC<ToolEditorModalProps> = ({
                   value={tagsText}
                   onChange={(e) => setTagsText(e.target.value)}
                   placeholder="words, urdu, count"
-                  className="tv-control w-full min-h-[44px] px-3 border text-sm"
-                  style={{
-                    backgroundColor: 'var(--tv-surface-lift)',
-                    borderColor: 'var(--tv-hairline-strong)',
-                    color: 'var(--tv-ink)',
-                  }}
+                  className="tv-control w-full min-h-[44px] px-3 border text-sm tv-bg-surface-lift tv-bc-hairline-strong tv-c-ink"
                 />
               </div>
 
@@ -906,12 +754,7 @@ export const ToolEditorModal: React.FC<ToolEditorModalProps> = ({
                   value={changeNote}
                   onChange={(e) => setChangeNote(e.target.value)}
                   placeholder="Describe what changed in this revision"
-                  className="tv-control w-full min-h-[44px] px-3 border text-sm"
-                  style={{
-                    backgroundColor: 'var(--tv-surface-lift)',
-                    borderColor: 'var(--tv-hairline-strong)',
-                    color: 'var(--tv-ink)',
-                  }}
+                  className="tv-control w-full min-h-[44px] px-3 border text-sm tv-bg-surface-lift tv-bc-hairline-strong tv-c-ink"
                 />
               </div>
             </div>
@@ -926,12 +769,7 @@ export const ToolEditorModal: React.FC<ToolEditorModalProps> = ({
                       key={loc.code}
                       type="button"
                       onClick={() => toggleLanguage(loc.code)}
-                      className="tv-control min-h-[40px] px-3 border text-xs font-medium"
-                      style={{
-                        backgroundColor: selected ? 'var(--tv-sage)' : 'var(--tv-surface-lift)',
-                        borderColor: selected ? 'var(--tv-sage)' : 'var(--tv-hairline)',
-                        color: selected ? 'var(--tv-sage-contrast)' : 'var(--tv-ink)',
-                      }}
+                      className={`tv-control min-h-[40px] px-3 border text-xs font-medium ${selected ? 'tv-bg-sage' : 'tv-bg-surface-lift'} ${selected ? 'tv-bc-sage' : 'tv-bc-hairline'} ${selected ? 'tv-c-sage-contrast' : 'tv-c-ink'}`}
                     >
                       {loc.endonym} ({loc.code})
                     </button>
@@ -940,27 +778,18 @@ export const ToolEditorModal: React.FC<ToolEditorModalProps> = ({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-end gap-3 pt-4 border-t" style={{ borderColor: 'var(--tv-hairline)' }}>
+            <div className="flex flex-wrap items-center justify-end gap-3 pt-4 border-t tv-bc-hairline">
               <button
                 type="button"
                 onClick={onClose}
-                className="tv-control min-h-[44px] px-5 border text-sm font-medium"
-                style={{
-                  backgroundColor: 'var(--tv-surface)',
-                  borderColor: 'var(--tv-hairline-strong)',
-                  color: 'var(--tv-ink)',
-                }}
+                className="tv-control min-h-[44px] px-5 border text-sm font-medium tv-bg-surface tv-bc-hairline-strong tv-c-ink"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className="tv-control min-h-[44px] px-6 text-sm font-medium disabled:opacity-60"
-                style={{
-                  backgroundColor: 'var(--tv-sage)',
-                  color: 'var(--tv-sage-contrast)',
-                }}
+                className="tv-control min-h-[44px] px-6 text-sm font-medium disabled:opacity-60 tv-bg-sage tv-c-sage-contrast"
               >
                 {saving ? 'Validating & Saving...' : isNew ? 'Create Draft Tool' : 'Save Revision'}
               </button>

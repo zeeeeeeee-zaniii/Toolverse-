@@ -4,6 +4,10 @@ import { BackgroundToolIcons } from './components/BackgroundToolIcons';
 import { Footer } from './components/Footer';
 import { TrustPage } from './components/TrustPage';
 import { TRUST_PAGE_SLUGS, getTrustPage, type TrustPageSlug } from './data/trustPages';
+import { isEsIndexableView } from './data/esIndexedSlugs';
+import { isHiIndexableView } from './data/hiIndexedSlugs';
+import { isBnIndexableView } from './data/bnIndexedSlugs';
+import { isArIndexableView } from './data/arIndexedSlugs';
 import { Header } from './components/Header';
 import { HomepageBench } from './components/HomepageBench';
 import { MobileToolSteps, ToolBreadcrumbBar, ToolRelatedStrip } from './components/ToolFlowChrome';
@@ -81,6 +85,7 @@ const EngineToolShell = lazyWithRetry(() => import('./components/EngineToolShell
 const FormPhotoHub = lazyWithRetry(() => import('./components/FormPhotoHub').then((m) => ({ default: m.FormPhotoHub })));
 const InvoiceHub = lazyWithRetry(() => import('./components/InvoiceHub').then((m) => ({ default: m.InvoiceHub })));
 const FormatConverterShell = lazyWithRetry(() => import('./components/FormatConverterShell').then((m) => ({ default: m.FormatConverterShell })));
+const BatchImageWorkspace = lazyWithRetry(() => import('./components/BatchImageWorkspace').then((m) => ({ default: m.BatchImageWorkspace })));
 const ImageCompressorWorkspace = lazyWithRetry(() => import('./components/ImageCompressorWorkspace').then((m) => ({ default: m.ImageCompressorWorkspace })));
 const ImageFormatConverterWorkspace = lazyWithRetry(() => import('./components/ImageFormatConverterWorkspace').then((m) => ({ default: m.ImageFormatConverterWorkspace })));
 const ImageResizerWorkspace = lazyWithRetry(() => import('./components/ImageResizerWorkspace').then((m) => ({ default: m.ImageResizerWorkspace })));
@@ -115,6 +120,7 @@ const ALL_VIEWS: PageView[] = [
   'image-compressor',
   'image-resizer',
   'image-format-converter',
+  'batch-image-processor',
   'pdf-merger',
   'pdf-splitter',
   'pdf-to-image',
@@ -438,6 +444,12 @@ export default function App() {
     () => catalogTools.find((item) => item.id === 'image-format-converter') ?? BENCH_TOOLS[6],
     [catalogTools],
   );
+  const batchImageTool = useMemo(
+    () =>
+      catalogTools.find((item) => item.id === 'batch-image-processor') ??
+      BENCH_TOOLS.find((b) => b.id === 'batch-image-processor')!,
+    [catalogTools],
+  );
 
   const pdfMergerTool = useMemo(
     () => catalogTools.find((item) => item.id === 'pdf-merger') ?? BENCH_TOOLS[7],
@@ -488,6 +500,7 @@ export default function App() {
   const isImageCompressorPublished = imageCompressorTool.status === 'live';
   const isImageResizerPublished = imageResizerTool.status === 'live';
   const isImageFormatConverterPublished = imageFormatConverterTool.status === 'live';
+  const isBatchImagePublished = batchImageTool.status === 'live';
   const isPdfMergerPublished = pdfMergerTool.status === 'live';
   const isPdfSplitterPublished = pdfSplitterTool.status === 'live';
   const isPdfToImagePublished = pdfToImageTool.status === 'live';
@@ -577,11 +590,18 @@ export default function App() {
         return m;
       },
       (el) => {
-        // DEC-140 language tier (F-04/F-51/F-60): only EN+UR are indexed
-        // until other locales reach human quality; they keep working.
+        // DEC-140 language tier (F-04/F-51/F-60): EN+UR are indexed;
+        // ES/HI/BN/AR are indexed only for priority tools with fully
+        // translated inner content (es/hi/bn/arIndexedSlugs); other
+        // locales/pages keep working as noindex until human quality.
         el.setAttribute(
           'content',
-          view === 'not-found' || engineRouteMissing || (lang !== 'en' && lang !== 'ur')
+          view === 'not-found' || engineRouteMissing
+            || (lang !== 'en' && lang !== 'ur'
+              && !(lang === 'es' && isEsIndexableView(view))
+              && !(lang === 'hi' && isHiIndexableView(view))
+              && !(lang === 'bn' && isBnIndexableView(view))
+              && !(lang === 'ar' && isArIndexableView(view)))
             ? 'noindex, follow'
             : 'index, follow',
         );
@@ -602,7 +622,17 @@ export default function App() {
       : isInvoiceHub
         ? loc(INVOICE_HUB_SEO_TITLE, lang)
       : activeTool
-        ? loc(activeTool.seoTitle, lang) || `${loc(activeTool.title, lang)} — ${t.brand}`
+        // ES/HI/BN/AR indexed tools: reviewed title/summary, not the
+        // unreviewed seo strings (matches prerender).
+        ? lang === 'es' && isEsIndexableView(view)
+          ? `${loc(activeTool.title, lang)} — Gratis en línea — ${t.brand}`
+          : lang === 'hi' && isHiIndexableView(view)
+            ? `${loc(activeTool.title, lang)} — मुफ़्त ऑनलाइन — ${t.brand}`
+            : lang === 'bn' && isBnIndexableView(view)
+              ? `${loc(activeTool.title, lang)} — অনলাইনে বিনামূল্যে — ${t.brand}`
+              : lang === 'ar' && isArIndexableView(view)
+                ? `${loc(activeTool.title, lang)} — مجانًا عبر الإنترنت — ${t.brand}`
+            : loc(activeTool.seoTitle, lang) || `${loc(activeTool.title, lang)} — ${t.brand}`
         : `${t.brand} — ${t.heroHeadline}`;
     const pageDesc = view === 'not-found'
       ? (lang === 'ur' ? 'یہ صفحہ موجود نہیں۔ ٹولز کی فہرست سے اپنا ٹول چنیں۔' : 'This page does not exist. Pick your tool from the list.')
@@ -613,7 +643,12 @@ export default function App() {
       : isInvoiceHub
         ? loc(INVOICE_HUB_SEO_DESCRIPTION, lang)
       : activeTool
-        ? loc(activeTool.seoDescription, lang) || loc(activeTool.summary, lang)
+        ? (lang === 'es' && isEsIndexableView(view))
+          || (lang === 'hi' && isHiIndexableView(view))
+          || (lang === 'bn' && isBnIndexableView(view))
+          || (lang === 'ar' && isArIndexableView(view))
+          ? loc(activeTool.summary, lang)
+          : loc(activeTool.seoDescription, lang) || loc(activeTool.summary, lang)
         : t.heroSubhead;
 
     window.document.title = pageTitle;
@@ -662,19 +697,32 @@ export default function App() {
       },
       (el) => el.setAttribute('href', canonicalUrl),
     );
-    // DEC-140: hreflang only for the indexed tier (EN+UR); drop any
-    // stale alternates left by older prerendered HTML.
+    // DEC-140: hreflang only for the indexed tier (EN+UR, plus ES/HI/BN/AR
+    // for translated priority tools); drop any stale alternates left
+    // by older prerendered HTML.
+    const indexedAltLangs = [
+      'en',
+      'ur',
+      ...(isEsIndexableView(view) ? ['es'] : []),
+      ...(isHiIndexableView(view) ? ['hi'] : []),
+      ...(isBnIndexableView(view) ? ['bn'] : []),
+      ...(isArIndexableView(view) ? ['ar'] : []),
+    ] as Lang[];
     for (const stale of window.document.head.querySelectorAll('link[rel="alternate"][hreflang]')) {
       const code = stale.getAttribute('hreflang');
-      if (code !== 'en' && code !== 'ur' && code !== 'x-default') stale.remove();
+      const keepCodes: string[] = indexedAltLangs.map((l) => (l === 'ur' ? 'ur-PK' : l));
+      if (code !== 'x-default' && !keepCodes.includes(code ?? '')) stale.remove();
     }
-    for (const altLang of ['en', 'ur'] as Lang[]) {
+    for (const altLang of indexedAltLangs) {
+      // Match prerender/sitemap exactly: en + ur-PK (+ es/hi/bn/ar on
+      // translated priority tools) + x-default; others are noindex.
+      const hreflangCode = altLang === 'ur' ? 'ur-PK' : altLang;
       upsertHeadMeta(
-        `link[rel="alternate"][hreflang="${altLang}"]`,
+        `link[rel="alternate"][hreflang="${hreflangCode}"]`,
         () => {
           const l = window.document.createElement('link');
           l.setAttribute('rel', 'alternate');
-          l.setAttribute('hreflang', altLang);
+          l.setAttribute('hreflang', hreflangCode);
           return l;
         },
         (el) => el.setAttribute('href', `${origin}${buildLocalePath(altLang, view)}`),
@@ -876,11 +924,7 @@ export default function App() {
       <ScrollProgressBar lang={lang} />
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-xl focus:text-sm focus:font-semibold"
-        style={{
-          backgroundColor: 'var(--tv-ink)',
-          color: 'var(--tv-ground)',
-        }}
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-xl focus:text-sm focus:font-semibold tv-bg-ink tv-c-ground"
       >
         {UI_COPY[lang].skipToContent}
       </a>
@@ -972,6 +1016,15 @@ export default function App() {
             isSaved={savedIds.includes('image-format-converter')}
             onBackHome={() => handleNavigate('home')}
             onToggleSave={() => handleToggleSave('image-format-converter')}
+          />
+        ) : view === 'batch-image-processor' ? (
+          <BatchImageWorkspace
+            lang={lang}
+            tool={batchImageTool}
+            isPublished={isBatchImagePublished}
+            isSaved={savedIds.includes('batch-image-processor')}
+            onBackHome={() => handleNavigate('home')}
+            onToggleSave={() => handleToggleSave('batch-image-processor')}
           />
         ) : view === 'pdf-merger' ? (
           <PdfMergerWorkspace
@@ -1101,28 +1154,28 @@ export default function App() {
           )
         ) : engineRouteMissing ? (
           <section className="max-w-3xl mx-auto px-4 sm:px-6 py-14 text-center">
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight" style={{ fontFamily: 'var(--tv-font-display)', color: 'var(--tv-ink)' }}>
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight tv-ff-font-display tv-c-ink">
               {lang === 'ur' ? 'ٹول نہیں ملا' : 'Tool not found'}
             </h1>
-            <p className="mt-4 text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
+            <p className="mt-4 text-base leading-relaxed tv-c-ink-muted">
               {lang === 'ur' ? 'یہ ٹول موجود نہیں۔ ہوم پیج سے تلاش کریں۔' : 'This tool does not exist. Search from the homepage.'}
             </p>
-            <a href={`/${lang}/`} onClick={(e) => { e.preventDefault(); handleNavigate('home'); }} className="mt-6 inline-flex min-h-[44px] items-center px-5 rounded-xl font-semibold hover:underline" style={{ backgroundColor: 'var(--tv-primary)', color: 'var(--tv-primary-contrast)' }}>
+            <a href={`/${lang}/`} onClick={(e) => { e.preventDefault(); handleNavigate('home'); }} className="mt-6 inline-flex min-h-[44px] items-center px-5 rounded-xl font-semibold hover:underline tv-bg-primary tv-c-primary-contrast">
               {lang === 'ur' ? 'ہوم پیج پر جائیں' : 'Go to homepage'}
             </a>
           </section>
         ) : view.includes('/') && !activeEngineTool ? (
           <section className="max-w-3xl mx-auto px-4 sm:px-6 py-14 text-center" aria-live="polite">
-            <p className="text-base" style={{ color: 'var(--tv-ink-muted)' }}>
+            <p className="text-base tv-c-ink-muted">
               {lang === 'ur' ? 'ٹول لوڈ ہو رہا ہے…' : 'Loading tool…'}
             </p>
           </section>
         ) : activeCategory ? (
           <section className="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight" style={{ fontFamily: 'var(--tv-font-display)', color: 'var(--tv-ink)' }}>
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight tv-ff-font-display tv-c-ink">
               {lang === 'ur' ? activeCategory.nameUr.replace(/\s*\([^)]*\)\s*$/, '') : activeCategory.nameEn}
             </h1>
-            <p className="mt-4 text-base leading-relaxed max-w-3xl" style={{ color: 'var(--tv-ink-muted)' }}>
+            <p className="mt-4 text-base leading-relaxed max-w-3xl tv-c-ink-muted">
               {lang === 'ur'
                 ? `اس زمرے میں ${activeCategory.count} مفت ٹولز ہیں۔ سب براؤزر میں چلتے ہیں، بغیر لاگ ان، اور آپ کی فائلیں اپلوڈ نہیں ہوتیں۔`
                 : `${activeCategory.count} free tools in this category. Every tool runs in your browser, needs no login, and your files are not uploaded.`}
@@ -1133,11 +1186,10 @@ export default function App() {
                   <a
                     href={`/${lang}/${tool.categorySlug}/${tool.slug}/`}
                     onClick={(e) => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) { e.preventDefault(); handleOpenTool(tool); } }}
-                    className="tv-control block border px-4 py-3 min-h-[44px] hover:underline"
-                    style={{ borderColor: 'var(--tv-hairline)', backgroundColor: 'var(--tv-surface)', color: 'var(--tv-ink)' }}
+                    className="tv-control block border px-4 py-3 min-h-[44px] hover:underline tv-bc-hairline tv-bg-surface tv-c-ink"
                   >
                     <span className="font-semibold text-sm">{loc(tool.title, lang)}</span>
-                    <span className="block text-xs mt-1 line-clamp-1" style={{ color: 'var(--tv-ink-muted)' }}>{loc(tool.summary, lang)}</span>
+                    <span className="block text-xs mt-1 line-clamp-1 tv-c-ink-muted">{loc(tool.summary, lang)}</span>
                   </a>
                 </li>
               ))}
@@ -1145,13 +1197,13 @@ export default function App() {
           </section>
         ) : view !== 'home' && !view.includes('/') && !ALL_VIEWS.includes(view) && catalogLoaded && categories.length > 0 ? (
           <section className="max-w-3xl mx-auto px-4 sm:px-6 py-14 text-center">
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight" style={{ fontFamily: 'var(--tv-font-display)', color: 'var(--tv-ink)' }}>
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight tv-ff-font-display tv-c-ink">
               {lang === 'ur' ? 'صفحہ نہیں ملا' : 'Page not found'}
             </h1>
-            <p className="mt-4 text-base" style={{ color: 'var(--tv-ink-muted)' }}>
+            <p className="mt-4 text-base tv-c-ink-muted">
               {lang === 'ur' ? 'یہ صفحہ موجود نہیں۔ ہوم پیج سے اپنا ٹول تلاش کریں۔' : 'This page does not exist. Find your tool from the homepage.'}
             </p>
-            <a href={`/${lang}/`} onClick={(e) => { e.preventDefault(); handleNavigate('home'); }} className="mt-6 inline-flex min-h-[44px] items-center px-5 rounded-xl font-semibold hover:underline" style={{ backgroundColor: 'var(--tv-primary)', color: 'var(--tv-primary-contrast)' }}>
+            <a href={`/${lang}/`} onClick={(e) => { e.preventDefault(); handleNavigate('home'); }} className="mt-6 inline-flex min-h-[44px] items-center px-5 rounded-xl font-semibold hover:underline tv-bg-primary tv-c-primary-contrast">
               {lang === 'ur' ? 'ہوم پیج پر جائیں' : 'Go to homepage'}
             </a>
           </section>
@@ -1159,10 +1211,10 @@ export default function App() {
           <TrustPage lang={lang} slug={view as TrustPageSlug} onNavigate={handleNavigate} />
         ) : view === 'not-found' ? (
           <section className="max-w-3xl mx-auto px-4 sm:px-6 py-14 text-center">
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight" style={{ fontFamily: 'var(--tv-font-display)', color: 'var(--tv-ink)' }}>
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight tv-ff-font-display tv-c-ink">
               {lang === 'ur' ? 'صفحہ نہیں ملا' : 'Page not found'}
             </h1>
-            <p className="mt-4 text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
+            <p className="mt-4 text-base leading-relaxed tv-c-ink-muted">
               {lang === 'ur'
                 ? 'یہ لنک غلط ہے یا صفحہ ہٹا دیا گیا ہے۔ ہوم پیج سے اپنا ٹول تلاش کریں۔'
                 : 'This link is wrong or the page was removed. Find your tool from the homepage.'}
@@ -1170,8 +1222,7 @@ export default function App() {
             <a
               href={`/${lang}/`}
               onClick={(e) => { e.preventDefault(); handleNavigate('home'); }}
-              className="mt-6 inline-flex min-h-[44px] items-center px-5 rounded-xl font-semibold hover:underline"
-              style={{ backgroundColor: 'var(--tv-primary)', color: 'var(--tv-primary-contrast)' }}
+              className="mt-6 inline-flex min-h-[44px] items-center px-5 rounded-xl font-semibold hover:underline tv-bg-primary tv-c-primary-contrast"
             >
               {lang === 'ur' ? 'ہوم پیج پر جائیں' : 'Go to homepage'}
             </a>

@@ -104,10 +104,10 @@ export const CategoriesSettingsPanel: React.FC<CategoriesSettingsPanelProps> = (
       <div className="tv-stage p-5 sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
-            <p className="tv-smallcaps text-xs mb-1" style={{ color: 'var(--tv-gold-ink)' }}>
+            <p className="tv-smallcaps text-xs mb-1 tv-c-gold-ink">
               Taxonomy Management
             </p>
-            <h2 className="tv-display text-2xl m-0" style={{ color: 'var(--tv-ink)' }}>
+            <h2 className="tv-display text-2xl m-0 tv-c-ink">
               Master Categories
             </h2>
           </div>
@@ -115,12 +115,7 @@ export const CategoriesSettingsPanel: React.FC<CategoriesSettingsPanelProps> = (
             <button
               type="button"
               onClick={resetCategoryForm}
-              className="tv-control min-h-[40px] px-3 border text-xs"
-              style={{
-                backgroundColor: 'var(--tv-surface-lift)',
-                borderColor: 'var(--tv-hairline)',
-                color: 'var(--tv-ink)',
-              }}
+              className="tv-control min-h-[40px] px-3 border text-xs tv-bg-surface-lift tv-bc-hairline tv-c-ink"
             >
               Create New Instead
             </button>
@@ -136,19 +131,19 @@ export const CategoriesSettingsPanel: React.FC<CategoriesSettingsPanelProps> = (
               >
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="tv-mono text-xs px-2 py-0.5 rounded border" style={{ borderColor: 'var(--tv-hairline)', color: 'var(--tv-gold-ink)' }}>
+                    <span className="tv-mono text-xs px-2 py-0.5 rounded border tv-bc-hairline tv-c-gold-ink">
                       {cat.id}
                     </span>
-                    <span className="text-sm font-medium" style={{ color: 'var(--tv-ink)' }}>
+                    <span className="text-sm font-medium tv-c-ink">
                       {cat.nameEn}
                     </span>
                     {cat.nameUr && (
-                      <span className="text-sm" dir="rtl" style={{ color: 'var(--tv-ink-muted)', fontFamily: 'var(--tv-font-urdu)' }}>
+                      <span className="text-sm tv-c-ink-muted tv-ff-font-urdu" dir="rtl">
                         {cat.nameUr}
                       </span>
                     )}
                   </div>
-                  <p className="tv-mono text-xs mt-1 mb-0" style={{ color: 'var(--tv-ink-faint)' }}>
+                  <p className="tv-mono text-xs mt-1 mb-0 tv-c-ink-faint">
                     /{cat.slug} · {cat.isActive ? 'Active' : 'Hidden'}
                   </p>
                 </div>
@@ -156,12 +151,7 @@ export const CategoriesSettingsPanel: React.FC<CategoriesSettingsPanelProps> = (
                 <button
                   type="button"
                   onClick={() => loadCategoryForEdit(cat)}
-                  className="tv-control min-h-[40px] px-3 border text-xs font-medium shrink-0"
-                  style={{
-                    backgroundColor: 'var(--tv-surface)',
-                    borderColor: 'var(--tv-hairline)',
-                    color: 'var(--tv-ink)',
-                  }}
+                  className="tv-control min-h-[40px] px-3 border text-xs font-medium shrink-0 tv-bg-surface tv-bc-hairline tv-c-ink"
                 >
                   Edit
                 </button>
@@ -171,8 +161,8 @@ export const CategoriesSettingsPanel: React.FC<CategoriesSettingsPanelProps> = (
 
           <form onSubmit={handleSaveCategory} className="lg:col-span-5 tv-recess p-4 space-y-3 self-start">
             <div className="flex items-center gap-2">
-              <FolderPlus className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} />
-              <h3 className="text-sm font-medium m-0" style={{ color: 'var(--tv-ink)' }}>
+              <FolderPlus className="w-4 h-4 tv-c-gold-ink" />
+              <h3 className="text-sm font-medium m-0 tv-c-ink">
                 {editingCatId ? `Edit Category (${editingCatId})` : 'Add Master Category'}
               </h3>
             </div>
@@ -187,12 +177,7 @@ export const CategoriesSettingsPanel: React.FC<CategoriesSettingsPanelProps> = (
                 value={catSlug}
                 onChange={(e) => setCatSlug(e.target.value)}
                 placeholder="e.g. writing-text"
-                className="tv-control tv-mono w-full min-h-[42px] px-3 border text-xs"
-                style={{
-                  backgroundColor: 'var(--tv-surface)',
-                  borderColor: 'var(--tv-hairline-strong)',
-                  color: 'var(--tv-ink)',
-                }}
+                className="tv-control tv-mono w-full min-h-[42px] px-3 border text-xs tv-bg-surface tv-bc-hairline-strong tv-c-ink"
               />
             </div>
 
@@ -205,12 +190,7 @@ export const CategoriesSettingsPanel: React.FC<CategoriesSettingsPanelProps> = (
                 type="text"
                 value={catNameEn}
                 onChange={(e) => setCatNameEn(e.target.value)}
-                className="tv-control w-full min-h-[42px] px-3 border text-sm"
-                style={{
-                  backgroundColor: 'var(--tv-surface)',
-                  borderColor: 'var(--tv-hairline-strong)',
-                  color: 'var(--tv-ink)',
-                }}
+                className="tv-control w-full min-h-[42px] px-3 border text-sm tv-bg-surface tv-bc-hairline-strong tv-c-ink"
               />
             </div>
 
@@ -224,12 +204,7 @@ export const CategoriesSettingsPanel: React.FC<CategoriesSettingsPanelProps> = (
                 dir="rtl"
                 value={catNameUr}
                 onChange={(e) => setCatNameUr(e.target.value)}
-                className="tv-control w-full min-h-[42px] px-3 border text-sm"
-                style={{
-                  backgroundColor: 'var(--tv-surface)',
-                  borderColor: 'var(--tv-hairline-strong)',
-                  color: 'var(--tv-ink)',
-                }}
+                className="tv-control w-full min-h-[42px] px-3 border text-sm tv-bg-surface tv-bc-hairline-strong tv-c-ink"
               />
             </div>
 
@@ -242,12 +217,7 @@ export const CategoriesSettingsPanel: React.FC<CategoriesSettingsPanelProps> = (
                 type="text"
                 value={catDescEn}
                 onChange={(e) => setCatDescEn(e.target.value)}
-                className="tv-control w-full min-h-[42px] px-3 border text-sm"
-                style={{
-                  backgroundColor: 'var(--tv-surface)',
-                  borderColor: 'var(--tv-hairline-strong)',
-                  color: 'var(--tv-ink)',
-                }}
+                className="tv-control w-full min-h-[42px] px-3 border text-sm tv-bg-surface tv-bc-hairline-strong tv-c-ink"
               />
             </div>
 
@@ -261,7 +231,7 @@ export const CategoriesSettingsPanel: React.FC<CategoriesSettingsPanelProps> = (
             </label>
 
             {catError && (
-              <p className="text-xs m-0" style={{ color: 'var(--tv-alarm)' }}>
+              <p className="text-xs m-0 tv-c-alarm">
                 {catError}
               </p>
             )}
@@ -269,11 +239,7 @@ export const CategoriesSettingsPanel: React.FC<CategoriesSettingsPanelProps> = (
             <button
               type="submit"
               disabled={savingCat}
-              className="tv-control w-full min-h-[44px] px-4 text-xs font-medium"
-              style={{
-                backgroundColor: 'var(--tv-sage)',
-                color: 'var(--tv-sage-contrast)',
-              }}
+              className="tv-control w-full min-h-[44px] px-4 text-xs font-medium tv-bg-sage tv-c-sage-contrast"
             >
               {savingCat ? 'Saving...' : editingCatId ? 'Save Category' : 'Add Category'}
             </button>
@@ -284,12 +250,12 @@ export const CategoriesSettingsPanel: React.FC<CategoriesSettingsPanelProps> = (
       {/* Editorial Settings */}
       <div className="tv-stage p-5 sm:p-7">
         <div className="flex items-center gap-2 mb-1">
-          <Settings2 className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} />
-          <p className="tv-smallcaps text-xs m-0" style={{ color: 'var(--tv-gold-ink)' }}>
+          <Settings2 className="w-4 h-4 tv-c-gold-ink" />
+          <p className="tv-smallcaps text-xs m-0 tv-c-gold-ink">
             Workspace Policy &amp; Integrations
           </p>
         </div>
-        <h2 className="tv-display text-2xl mb-4" style={{ color: 'var(--tv-ink)' }}>
+        <h2 className="tv-display text-2xl mb-4 tv-c-ink">
           Publishing &amp; Preview Settings
         </h2>
 
@@ -304,12 +270,7 @@ export const CategoriesSettingsPanel: React.FC<CategoriesSettingsPanelProps> = (
                 type="text"
                 value={siteName}
                 onChange={(e) => setSiteName(e.target.value)}
-                className="tv-control w-full min-h-[44px] px-3 border text-sm"
-                style={{
-                  backgroundColor: 'var(--tv-surface-lift)',
-                  borderColor: 'var(--tv-hairline-strong)',
-                  color: 'var(--tv-ink)',
-                }}
+                className="tv-control w-full min-h-[44px] px-3 border text-sm tv-bg-surface-lift tv-bc-hairline-strong tv-c-ink"
               />
             </div>
 
@@ -321,12 +282,7 @@ export const CategoriesSettingsPanel: React.FC<CategoriesSettingsPanelProps> = (
                 id="set-locale"
                 value={defaultLocale}
                 onChange={(e) => setDefaultLocale(e.target.value)}
-                className="tv-control w-full min-h-[44px] px-3 border text-sm"
-                style={{
-                  backgroundColor: 'var(--tv-surface-lift)',
-                  borderColor: 'var(--tv-hairline-strong)',
-                  color: 'var(--tv-ink)',
-                }}
+                className="tv-control w-full min-h-[44px] px-3 border text-sm tv-bg-surface-lift tv-bc-hairline-strong tv-c-ink"
               >
                 <option value="en">English (en)</option>
                 <option value="ur">اردو (ur)</option>
@@ -344,12 +300,7 @@ export const CategoriesSettingsPanel: React.FC<CategoriesSettingsPanelProps> = (
                 max={240}
                 value={previewTtl}
                 onChange={(e) => setPreviewTtl(Number(e.target.value))}
-                className="tv-control tv-mono w-full min-h-[44px] px-3 border text-sm"
-                style={{
-                  backgroundColor: 'var(--tv-surface-lift)',
-                  borderColor: 'var(--tv-hairline-strong)',
-                  color: 'var(--tv-ink)',
-                }}
+                className="tv-control tv-mono w-full min-h-[44px] px-3 border text-sm tv-bg-surface-lift tv-bc-hairline-strong tv-c-ink"
               />
             </div>
           </div>
@@ -365,20 +316,20 @@ export const CategoriesSettingsPanel: React.FC<CategoriesSettingsPanelProps> = (
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
             <div className="tv-recess p-3.5">
-              <p className="text-xs font-medium m-0" style={{ color: 'var(--tv-ink)' }}>
+              <p className="text-xs font-medium m-0 tv-c-ink">
                 External Catalog Store
               </p>
-              <p className="text-xs mt-1 mb-0" style={{ color: settings.remoteStoreConfigured ? 'var(--tv-sage-ink)' : 'var(--tv-gold-ink)' }}>
+              <p className={`text-xs mt-1 mb-0 ${settings.remoteStoreConfigured ? 'tv-c-sage-ink' : 'tv-c-gold-ink'}`}>
                 {settings.remoteStoreConfigured
                   ? 'Connected via environment configuration'
                   : 'Standby — operating cleanly on local test workspace'}
               </p>
             </div>
             <div className="tv-recess p-3.5">
-              <p className="text-xs font-medium m-0" style={{ color: 'var(--tv-ink)' }}>
+              <p className="text-xs font-medium m-0 tv-c-ink">
                 Publish Revalidation Hook
               </p>
-              <p className="text-xs mt-1 mb-0" style={{ color: settings.deployHookConfigured ? 'var(--tv-sage-ink)' : 'var(--tv-gold-ink)' }}>
+              <p className={`text-xs mt-1 mb-0 ${settings.deployHookConfigured ? 'tv-c-sage-ink' : 'tv-c-gold-ink'}`}>
                 {settings.deployHookConfigured
                   ? 'External webhook active for affected paths'
                   : 'Standby — runs local incremental revalidation report'}
@@ -390,11 +341,7 @@ export const CategoriesSettingsPanel: React.FC<CategoriesSettingsPanelProps> = (
             <button
               type="submit"
               disabled={savingSettings}
-              className="tv-control inline-flex items-center gap-2 min-h-[44px] px-5 text-sm font-medium"
-              style={{
-                backgroundColor: 'var(--tv-sage)',
-                color: 'var(--tv-sage-contrast)',
-              }}
+              className="tv-control inline-flex items-center gap-2 min-h-[44px] px-5 text-sm font-medium tv-bg-sage tv-c-sage-contrast"
             >
               <Save className="w-4 h-4" />
               <span>{savingSettings ? 'Saving...' : 'Save Settings'}</span>
@@ -406,15 +353,15 @@ export const CategoriesSettingsPanel: React.FC<CategoriesSettingsPanelProps> = (
       {/* Roles & Access Matrix (Zainab Fatima active, other roles dormant) */}
       <div className="tv-stage p-5 sm:p-7">
         <div className="flex items-center gap-2 mb-1">
-          <Users className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} />
-          <p className="tv-smallcaps text-xs m-0" style={{ color: 'var(--tv-gold-ink)' }}>
+          <Users className="w-4 h-4 tv-c-gold-ink" />
+          <p className="tv-smallcaps text-xs m-0 tv-c-gold-ink">
             Access Policy · Single Owner Mode
           </p>
         </div>
-        <h2 className="tv-display text-2xl mb-2" style={{ color: 'var(--tv-ink)' }}>
+        <h2 className="tv-display text-2xl mb-2 tv-c-ink">
           Editorial Roles
         </h2>
-        <p className="text-sm mb-5" style={{ color: 'var(--tv-ink-muted)' }}>
+        <p className="text-sm mb-5 tv-c-ink-muted">
           Permissions are enforced server-side. Only Zainab Fatima holds an active owner account today; team roles remain dormant until invited.
         </p>
 
@@ -422,23 +369,19 @@ export const CategoriesSettingsPanel: React.FC<CategoriesSettingsPanelProps> = (
           {roles.map((role) => (
             <div key={role.key} className="tv-recess p-4 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="text-base font-medium m-0" style={{ color: 'var(--tv-ink)' }}>
+                <h3 className="text-base font-medium m-0 tv-c-ink">
                   {role.label}
                 </h3>
                 <span
-                  className="tv-mono text-[11px] px-2.5 py-0.5 rounded border"
-                  style={{
-                    borderColor: 'var(--tv-hairline)',
-                    color: role.isDormant ? 'var(--tv-ink-faint)' : 'var(--tv-sage-ink)',
-                  }}
+                  className={`tv-mono text-[11px] px-2.5 py-0.5 rounded border tv-bc-hairline ${role.isDormant ? 'tv-c-ink-faint' : 'tv-c-sage-ink'}`}
                 >
                   {role.isDormant ? 'Dormant · 0 accounts' : `Active · ${role.activeAccounts.join(', ')}`}
                 </span>
               </div>
-              <p className="text-xs leading-relaxed m-0" style={{ color: 'var(--tv-ink-muted)' }}>
+              <p className="text-xs leading-relaxed m-0 tv-c-ink-muted">
                 {role.description}
               </p>
-              <ul className="m-0 ps-4 text-xs space-y-0.5" style={{ color: 'var(--tv-ink-faint)' }}>
+              <ul className="m-0 ps-4 text-xs space-y-0.5 tv-c-ink-faint">
                 {role.permissions.map((perm) => (
                   <li key={perm}>{perm}</li>
                 ))}

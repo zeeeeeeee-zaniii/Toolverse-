@@ -162,10 +162,10 @@ export const DateCalculatorWorkspace: React.FC<DateCalculatorWorkspaceProps> = (
     return (
       <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-12 pb-16 space-y-6">
         <div className="tv-stage p-6 sm:p-8 space-y-4">
-          <p className="tv-smallcaps text-xs" style={{ color: 'var(--tv-gold-ink)' }}>Editorial review</p>
-          <h1 className="tv-display text-3xl sm:text-4xl" style={{ color: 'var(--tv-ink)' }}>{toolTitle}</h1>
-          <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>This instrument is temporarily paused under review.</p>
-          <button type="button" onClick={onBackHome} className="tv-control px-5 py-2.5 text-sm font-semibold" style={{ backgroundColor: 'var(--tv-ink)', color: 'var(--tv-ground)' }}>{t.backToBench}</button>
+          <p className="tv-smallcaps text-xs tv-c-gold-ink">Editorial review</p>
+          <h1 className="tv-display text-3xl sm:text-4xl tv-c-ink">{toolTitle}</h1>
+          <p className="text-sm sm:text-base leading-relaxed tv-c-ink-muted">This instrument is temporarily paused under review.</p>
+          <button type="button" onClick={onBackHome} className="tv-control px-5 py-2.5 text-sm font-semibold tv-bg-ink tv-c-ground">{t.backToBench}</button>
         </div>
       </div>
     );
@@ -178,53 +178,46 @@ export const DateCalculatorWorkspace: React.FC<DateCalculatorWorkspaceProps> = (
           <button
             type="button"
             onClick={onBackHome}
-            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2"
-            style={{ backgroundColor: 'var(--tv-surface)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}
+            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2 tv-bg-surface tv-bc-hairline tv-c-ink"
           >
-            <ArrowLeft className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''}`} style={{ color: 'var(--tv-gold-ink)' }} />
+            <ArrowLeft className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''} tv-c-gold-ink`} />
             <span>{t.backToBench}</span>
           </button>
           <button
             type="button"
             onClick={onToggleSave}
             aria-pressed={isSaved}
-            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2"
-            style={{ backgroundColor: 'var(--tv-surface)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}
+            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2 tv-bg-surface tv-bc-hairline tv-c-ink"
           >
-            {isSaved ? <BookmarkCheck className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} /> : <Bookmark className="w-4 h-4" />}
+            {isSaved ? <BookmarkCheck className="w-4 h-4 tv-c-gold-ink" /> : <Bookmark className="w-4 h-4" />}
             <span>{isSaved ? t.savedLabel : t.saveLabel}</span>
           </button>
         </div>
 
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-7 border-b" style={{ borderColor: 'var(--tv-hairline)' }}>
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-7 border-b tv-bc-hairline">
           <div className="space-y-2.5 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2.5 text-xs">
-              <span className="tv-smallcaps font-semibold" style={{ color: 'var(--tv-gold-ink)' }}>{t.statusLive}</span>
+              <span className="tv-smallcaps font-semibold tv-c-gold-ink">{t.statusLive}</span>
               <span aria-hidden="true">·</span>
-              <span style={{ color: 'var(--tv-sage-ink)' }}>{t.freeForever}</span>
+              <span className="tv-c-sage-ink">{t.freeForever}</span>
             </div>
-            <h1 className="tv-display text-3xl sm:text-4xl text-balance" style={{ color: 'var(--tv-ink)' }}>{toolTitle}</h1>
-            <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>{toolSummary}</p>
+            <h1 className="tv-display text-3xl sm:text-4xl text-balance tv-c-ink">{toolTitle}</h1>
+            <p className="text-sm sm:text-base leading-relaxed tv-c-ink-muted">{toolSummary}</p>
           </div>
           <TrustGauge lang={lang} compact />
         </div>
       </section>
 
       {/* Tabs */}
-      <div className="flex items-center gap-2 border-b pb-3" style={{ borderColor: 'var(--tv-hairline)' }}>
+      <div className="flex items-center gap-2 border-b pb-3 tv-bc-hairline">
         <button
           type="button"
           onClick={() => setActiveTab('diff')}
           className={`tv-control px-4 py-2 text-xs sm:text-sm font-semibold border rounded-lg inline-flex items-center gap-2 ${
             activeTab === 'diff' ? 'border-[var(--tv-gold)]' : ''
-          }`}
-          style={{
-            backgroundColor: activeTab === 'diff' ? 'var(--tv-surface-lift)' : 'var(--tv-surface)',
-            borderColor: activeTab === 'diff' ? 'var(--tv-gold)' : 'var(--tv-hairline)',
-            color: 'var(--tv-ink)',
-          }}
+          } tv-c-ink ${activeTab === 'diff' ? 'tv-bg-surface-lift' : 'tv-bg-surface'} ${activeTab === 'diff' ? 'tv-bc-gold' : 'tv-bc-hairline'}`}
         >
-          <Calendar className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} />
+          <Calendar className="w-4 h-4 tv-c-gold-ink" />
           <span>{tr(lang, "Days Between Dates", "دو تاریخوں کے درمیان دن")}</span>
         </button>
         <button
@@ -232,14 +225,9 @@ export const DateCalculatorWorkspace: React.FC<DateCalculatorWorkspaceProps> = (
           onClick={() => setActiveTab('offset')}
           className={`tv-control px-4 py-2 text-xs sm:text-sm font-semibold border rounded-lg inline-flex items-center gap-2 ${
             activeTab === 'offset' ? 'border-[var(--tv-gold)]' : ''
-          }`}
-          style={{
-            backgroundColor: activeTab === 'offset' ? 'var(--tv-surface-lift)' : 'var(--tv-surface)',
-            borderColor: activeTab === 'offset' ? 'var(--tv-gold)' : 'var(--tv-hairline)',
-            color: 'var(--tv-ink)',
-          }}
+          } tv-c-ink ${activeTab === 'offset' ? 'tv-bg-surface-lift' : 'tv-bg-surface'} ${activeTab === 'offset' ? 'tv-bc-gold' : 'tv-bc-hairline'}`}
         >
-          <CalendarPlus className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} />
+          <CalendarPlus className="w-4 h-4 tv-c-gold-ink" />
           <span>{tr(lang, "Add or Subtract Days", "دن جمع یا منہا کریں")}</span>
         </button>
       </div>
@@ -248,34 +236,32 @@ export const DateCalculatorWorkspace: React.FC<DateCalculatorWorkspaceProps> = (
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
           {/* Inputs */}
           <div className="lg:col-span-5 tv-stage p-6 sm:p-8 space-y-6">
-            <h2 className="text-base font-semibold" style={{ color: 'var(--tv-ink)' }}>
+            <h2 className="text-base font-semibold tv-c-ink">
               {tr(lang, "Select Date Range", "تاریخیں منتخب کریں")}
             </h2>
 
             <div className="space-y-4">
               <div>
-                <label className="text-xs block mb-1 font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
+                <label className="text-xs block mb-1 font-medium tv-c-ink-muted">
                   {tr(lang, "Start Date", "ابتدائی تاریخ (Start Date)")}
                 </label>
                 <input
                   type="date"
                   value={startDate}
                   onChange={(e) => setStartDate(e.target.value)}
-                  className="tv-control w-full px-3 py-2.5 border rounded-lg text-sm font-mono"
-                  style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}
+                  className="tv-control w-full px-3 py-2.5 border rounded-lg text-sm font-mono tv-bg-ground tv-bc-hairline"
                 />
               </div>
 
               <div>
-                <label className="text-xs block mb-1 font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
+                <label className="text-xs block mb-1 font-medium tv-c-ink-muted">
                   {tr(lang, "End Date", "آخری تاریخ (End Date)")}
                 </label>
                 <input
                   type="date"
                   value={endDate}
                   onChange={(e) => setEndDate(e.target.value)}
-                  className="tv-control w-full px-3 py-2.5 border rounded-lg text-sm font-mono"
-                  style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}
+                  className="tv-control w-full px-3 py-2.5 border rounded-lg text-sm font-mono tv-bg-ground tv-bc-hairline"
                 />
               </div>
 
@@ -288,8 +274,7 @@ export const DateCalculatorWorkspace: React.FC<DateCalculatorWorkspaceProps> = (
                     d.setDate(d.getDate() + 7);
                     setEndDate(d.toISOString().split('T')[0]);
                   }}
-                  className="tv-control px-3 py-1.5 border text-xs rounded"
-                  style={{ backgroundColor: 'var(--tv-surface-lift)', borderColor: 'var(--tv-hairline)' }}
+                  className="tv-control px-3 py-1.5 border text-xs rounded tv-bg-surface-lift tv-bc-hairline"
                 >
                   {tr(lang, "+1 Week", "+1 ہفتہ")}
                 </button>
@@ -301,8 +286,7 @@ export const DateCalculatorWorkspace: React.FC<DateCalculatorWorkspaceProps> = (
                     d.setDate(d.getDate() + 30);
                     setEndDate(d.toISOString().split('T')[0]);
                   }}
-                  className="tv-control px-3 py-1.5 border text-xs rounded"
-                  style={{ backgroundColor: 'var(--tv-surface-lift)', borderColor: 'var(--tv-hairline)' }}
+                  className="tv-control px-3 py-1.5 border text-xs rounded tv-bg-surface-lift tv-bc-hairline"
                 >
                   {tr(lang, "+30 Days", "+1 ماہ")}
                 </button>
@@ -314,8 +298,7 @@ export const DateCalculatorWorkspace: React.FC<DateCalculatorWorkspaceProps> = (
                     d.setFullYear(d.getFullYear() + 1);
                     setEndDate(d.toISOString().split('T')[0]);
                   }}
-                  className="tv-control px-3 py-1.5 border text-xs rounded"
-                  style={{ backgroundColor: 'var(--tv-surface-lift)', borderColor: 'var(--tv-hairline)' }}
+                  className="tv-control px-3 py-1.5 border text-xs rounded tv-bg-surface-lift tv-bc-hairline"
                 >
                   {tr(lang, "+1 Year", "+1 سال")}
                 </button>
@@ -325,10 +308,10 @@ export const DateCalculatorWorkspace: React.FC<DateCalculatorWorkspaceProps> = (
 
           {/* Results Display */}
           <div className="lg:col-span-7 tv-stage p-6 sm:p-8 space-y-6">
-            <div className="flex items-center justify-between pb-3 border-b" style={{ borderColor: 'var(--tv-hairline)' }}>
+            <div className="flex items-center justify-between pb-3 border-b tv-bc-hairline">
               <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} />
-                <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
+                <Clock className="w-4 h-4 tv-c-gold-ink" />
+                <h2 className="text-sm font-semibold tv-c-ink">
                   {tr(lang, "Calculated Duration", "دنوں کا تجزیہ")}
                 </h2>
               </div>
@@ -341,10 +324,9 @@ export const DateCalculatorWorkspace: React.FC<DateCalculatorWorkspaceProps> = (
                       'diff',
                     )
                   }
-                  className="tv-control px-3 py-1.5 border text-xs font-semibold inline-flex items-center gap-1.5"
-                  style={{ backgroundColor: 'var(--tv-surface-lift)', borderColor: 'var(--tv-hairline)' }}
+                  className="tv-control px-3 py-1.5 border text-xs font-semibold inline-flex items-center gap-1.5 tv-bg-surface-lift tv-bc-hairline"
                 >
-                  {copiedDiff ? <Check className="w-3.5 h-3.5" style={{ color: 'var(--tv-sage-ink)' }} /> : <Copy className="w-3.5 h-3.5" />}
+                  {copiedDiff ? <Check className="w-3.5 h-3.5 tv-c-sage-ink" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copiedDiff ? t.copiedSummary : t.copySummary}</span>
                 </button>
               )}
@@ -354,13 +336,13 @@ export const DateCalculatorWorkspace: React.FC<DateCalculatorWorkspaceProps> = (
               <div className="space-y-5">
                 {/* Primary Metric */}
                 <div className="tv-recess p-6 rounded-2xl flex flex-col items-center justify-center text-center space-y-1">
-                  <span className="text-4xl sm:text-5xl font-mono font-bold tracking-tight" style={{ color: 'var(--tv-gold-ink)' }}>
+                  <span className="text-4xl sm:text-5xl font-mono font-bold tracking-tight tv-c-gold-ink">
                     {diffResult.absDays}
                   </span>
-                  <span className="text-sm font-medium" style={{ color: 'var(--tv-ink)' }}>
+                  <span className="text-sm font-medium tv-c-ink">
                     {tr(lang, "Total Days", "کل دن")}
                   </span>
-                  <p className="text-xs font-mono pt-1" style={{ color: 'var(--tv-ink-muted)' }}>
+                  <p className="text-xs font-mono pt-1 tv-c-ink-muted">
                     {diffResult.weeks} {tr(lang, "weeks and", "ہفتے اور")} {diffResult.remainingDays} {tr(lang, "days", "دن")}
                   </p>
                 </div>
@@ -368,28 +350,28 @@ export const DateCalculatorWorkspace: React.FC<DateCalculatorWorkspaceProps> = (
                 {/* Submetrics Breakdown */}
                 <div className="grid grid-cols-2 gap-4">
                   <div className="tv-recess p-4 rounded-xl space-y-1">
-                    <span className="text-xs font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
+                    <span className="text-xs font-medium tv-c-ink-muted">
                       {tr(lang, "Business Days (Mon-Fri)", "کاروباری دن (پیر تا جمعہ)")}
                     </span>
-                    <p className="text-2xl font-mono font-semibold" style={{ color: 'var(--tv-ink)' }}>
+                    <p className="text-2xl font-mono font-semibold tv-c-ink">
                       {diffResult.workdays}
                     </p>
-                    <p className="text-[11px]" style={{ color: 'var(--tv-ink-faint)' }}>{tr(lang, "Work days", "چھٹیوں کے بغیر")}</p>
+                    <p className="text-[11px] tv-c-ink-faint">{tr(lang, "Work days", "چھٹیوں کے بغیر")}</p>
                   </div>
 
                   <div className="tv-recess p-4 rounded-xl space-y-1">
-                    <span className="text-xs font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
+                    <span className="text-xs font-medium tv-c-ink-muted">
                       {tr(lang, "Weekend Days (Sat-Sun)", "ویک اینڈ کے دن (ہفتہ و اتوار)")}
                     </span>
-                    <p className="text-2xl font-mono font-semibold" style={{ color: 'var(--tv-ink)' }}>
+                    <p className="text-2xl font-mono font-semibold tv-c-ink">
                       {diffResult.weekends}
                     </p>
-                    <p className="text-[11px]" style={{ color: 'var(--tv-ink-faint)' }}>{tr(lang, "Saturday & Sunday", "ہفتہ اور اتوار")}</p>
+                    <p className="text-[11px] tv-c-ink-faint">{tr(lang, "Saturday & Sunday", "ہفتہ اور اتوار")}</p>
                   </div>
                 </div>
               </div>
             ) : (
-              <div className="p-8 text-center text-xs font-mono" style={{ color: 'var(--tv-ink-muted)' }}>
+              <div className="p-8 text-center text-xs font-mono tv-c-ink-muted">
                 {tr(lang, "Please select valid start and end dates.", "براہِ کرم درست تاریخیں منتخب کریں۔")}
               </div>
             )}
@@ -399,26 +381,25 @@ export const DateCalculatorWorkspace: React.FC<DateCalculatorWorkspaceProps> = (
         /* Offset Tab: Add or Subtract Days */
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
           <div className="lg:col-span-5 tv-stage p-6 sm:p-8 space-y-6">
-            <h2 className="text-base font-semibold" style={{ color: 'var(--tv-ink)' }}>
+            <h2 className="text-base font-semibold tv-c-ink">
               {tr(lang, "Base Date & Operation", "بنیادی تاریخ اور دن")}
             </h2>
 
             <div className="space-y-4">
               <div>
-                <label className="text-xs block mb-1 font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
+                <label className="text-xs block mb-1 font-medium tv-c-ink-muted">
                   {tr(lang, "Base Date", "بنیادی تاریخ (Base Date)")}
                 </label>
                 <input
                   type="date"
                   value={baseDate}
                   onChange={(e) => setBaseDate(e.target.value)}
-                  className="tv-control w-full px-3 py-2.5 border rounded-lg text-sm font-mono"
-                  style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}
+                  className="tv-control w-full px-3 py-2.5 border rounded-lg text-sm font-mono tv-bg-ground tv-bc-hairline"
                 />
               </div>
 
               <div>
-                <label className="text-xs block mb-1 font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
+                <label className="text-xs block mb-1 font-medium tv-c-ink-muted">
                   {tr(lang, "Operation", "عمل (Operation)")}
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -427,12 +408,7 @@ export const DateCalculatorWorkspace: React.FC<DateCalculatorWorkspaceProps> = (
                     onClick={() => setOperation('add')}
                     className={`tv-control py-2 text-xs font-semibold border rounded-lg ${
                       operation === 'add' ? 'border-[var(--tv-gold)]' : ''
-                    }`}
-                    style={{
-                      backgroundColor: operation === 'add' ? 'var(--tv-surface-lift)' : 'var(--tv-ground)',
-                      borderColor: operation === 'add' ? 'var(--tv-gold)' : 'var(--tv-hairline)',
-                      color: 'var(--tv-ink)',
-                    }}
+                    } tv-c-ink ${operation === 'add' ? 'tv-bg-surface-lift' : 'tv-bg-ground'} ${operation === 'add' ? 'tv-bc-gold' : 'tv-bc-hairline'}`}
                   >
                     + {tr(lang, "Add Days", "دن جمع کریں (Add)")}
                   </button>
@@ -441,12 +417,7 @@ export const DateCalculatorWorkspace: React.FC<DateCalculatorWorkspaceProps> = (
                     onClick={() => setOperation('subtract')}
                     className={`tv-control py-2 text-xs font-semibold border rounded-lg ${
                       operation === 'subtract' ? 'border-[var(--tv-gold)]' : ''
-                    }`}
-                    style={{
-                      backgroundColor: operation === 'subtract' ? 'var(--tv-surface-lift)' : 'var(--tv-ground)',
-                      borderColor: operation === 'subtract' ? 'var(--tv-gold)' : 'var(--tv-hairline)',
-                      color: 'var(--tv-ink)',
-                    }}
+                    } tv-c-ink ${operation === 'subtract' ? 'tv-bg-surface-lift' : 'tv-bg-ground'} ${operation === 'subtract' ? 'tv-bc-gold' : 'tv-bc-hairline'}`}
                   >
                     - {tr(lang, "Subtract Days", "دن منہا کریں (Subtract)")}
                   </button>
@@ -454,7 +425,7 @@ export const DateCalculatorWorkspace: React.FC<DateCalculatorWorkspaceProps> = (
               </div>
 
               <div>
-                <label className="text-xs block mb-1 font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
+                <label className="text-xs block mb-1 font-medium tv-c-ink-muted">
                   {tr(lang, "Number of Days", "دنوں کی تعداد")}
                 </label>
                 <input
@@ -462,8 +433,7 @@ export const DateCalculatorWorkspace: React.FC<DateCalculatorWorkspaceProps> = (
                   min="0"
                   value={offsetDays}
                   onChange={(e) => setOffsetDays(e.target.value)}
-                  className="tv-control w-full px-3 py-2.5 border rounded-lg text-sm font-mono"
-                  style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}
+                  className="tv-control w-full px-3 py-2.5 border rounded-lg text-sm font-mono tv-bg-ground tv-bc-hairline"
                 />
               </div>
 
@@ -473,8 +443,7 @@ export const DateCalculatorWorkspace: React.FC<DateCalculatorWorkspaceProps> = (
                     key={d}
                     type="button"
                     onClick={() => setOffsetDays(d.toString())}
-                    className="tv-control px-3 py-1.5 border text-xs rounded"
-                    style={{ backgroundColor: 'var(--tv-surface-lift)', borderColor: 'var(--tv-hairline)' }}
+                    className="tv-control px-3 py-1.5 border text-xs rounded tv-bg-surface-lift tv-bc-hairline"
                   >
                     {d} {tr(lang, "days", "دن")}
                   </button>
@@ -484,10 +453,10 @@ export const DateCalculatorWorkspace: React.FC<DateCalculatorWorkspaceProps> = (
           </div>
 
           <div className="lg:col-span-7 tv-stage p-6 sm:p-8 space-y-6">
-            <div className="flex items-center justify-between pb-3 border-b" style={{ borderColor: 'var(--tv-hairline)' }}>
+            <div className="flex items-center justify-between pb-3 border-b tv-bc-hairline">
               <div className="flex items-center gap-2">
-                <Calendar className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} />
-                <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
+                <Calendar className="w-4 h-4 tv-c-gold-ink" />
+                <h2 className="text-sm font-semibold tv-c-ink">
                   {tr(lang, "Resulting Date", "نتیجہ تاریخ")}
                 </h2>
               </div>
@@ -495,10 +464,9 @@ export const DateCalculatorWorkspace: React.FC<DateCalculatorWorkspaceProps> = (
                 <button
                   type="button"
                   onClick={() => handleCopy(offsetResult.formattedTarget, 'offset')}
-                  className="tv-control px-3 py-1.5 border text-xs font-semibold inline-flex items-center gap-1.5"
-                  style={{ backgroundColor: 'var(--tv-surface-lift)', borderColor: 'var(--tv-hairline)' }}
+                  className="tv-control px-3 py-1.5 border text-xs font-semibold inline-flex items-center gap-1.5 tv-bg-surface-lift tv-bc-hairline"
                 >
-                  {copiedOffset ? <Check className="w-3.5 h-3.5" style={{ color: 'var(--tv-sage-ink)' }} /> : <Copy className="w-3.5 h-3.5" />}
+                  {copiedOffset ? <Check className="w-3.5 h-3.5 tv-c-sage-ink" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copiedOffset ? t.copiedSummary : t.copySummary}</span>
                 </button>
               )}
@@ -507,32 +475,32 @@ export const DateCalculatorWorkspace: React.FC<DateCalculatorWorkspaceProps> = (
             {offsetResult ? (
               <div className="space-y-5">
                 <div className="tv-recess p-6 rounded-2xl flex flex-col items-center justify-center text-center space-y-2">
-                  <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--tv-ink-muted)' }}>
+                  <span className="text-xs font-semibold uppercase tracking-wider tv-c-ink-muted">
                     {offsetResult.dayName}
                   </span>
-                  <span className="text-2xl sm:text-3xl font-bold tracking-tight" style={{ color: 'var(--tv-gold-ink)', fontFamily: 'var(--tv-font-display)' }}>
+                  <span className="text-2xl sm:text-3xl font-bold tracking-tight tv-c-gold-ink tv-ff-font-display">
                     {offsetResult.formattedTarget}
                   </span>
-                  <span className="text-xs font-mono" style={{ color: 'var(--tv-ink-muted)' }}>
+                  <span className="text-xs font-mono tv-c-ink-muted">
                     ISO: {offsetResult.isoDate}
                   </span>
                 </div>
 
-                <div className="tv-recess p-4 rounded-xl space-y-2 text-xs" style={{ color: 'var(--tv-ink-muted)' }}>
+                <div className="tv-recess p-4 rounded-xl space-y-2 text-xs tv-c-ink-muted">
                   <div className="flex justify-between items-center">
                     <span>{tr(lang, "Base Date:", "بنیادی تاریخ:")}</span>
-                    <span className="font-mono" style={{ color: 'var(--tv-ink)' }}>{baseDate}</span>
+                    <span className="font-mono tv-c-ink">{baseDate}</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span>{tr(lang, "Adjustment:", "تبدیلی:")}</span>
-                    <span className="font-mono" style={{ color: 'var(--tv-ink)' }}>
+                    <span className="font-mono tv-c-ink">
                       {operation === 'add' ? '+' : '-'} {offsetResult.days} {tr(lang, "days", "دن")}
                     </span>
                   </div>
                 </div>
               </div>
             ) : (
-              <div className="p-8 text-center text-xs font-mono" style={{ color: 'var(--tv-ink-muted)' }}>
+              <div className="p-8 text-center text-xs font-mono tv-c-ink-muted">
                 {tr(lang, "Please provide a valid base date.", "براہِ کرم درست بنیادی تاریخ درج کریں۔")}
               </div>
             )}

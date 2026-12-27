@@ -29,14 +29,7 @@ export const ScrollProgressBar: React.FC<ScrollProgressBarProps> = ({ lang }) =>
     >
       <div
         ref={barRef}
-        className="h-full w-full"
-        style={{
-          background: 'linear-gradient(90deg, #3B82F6, var(--tv-primary), var(--tv-accent), #EC4899, #10B981)',
-          transformOrigin: isRtlLang(lang) ? 'right center' : 'left center',
-          transform: 'scaleX(0)',
-          willChange: 'transform',
-          boxShadow: '0 0 12px var(--tv-accent)',
-        }}
+        className={`h-full w-full tv-bgg-linear-gradient-90deg-3b82f6-primary-a-1f5275 tv-tf-scalex-0 tv-wc-transform tv-bs-0-0-12px-accent ${isRtlLang(lang) ? 'tv-tfo-right-center' : 'tv-tfo-left-center'}`}
       />
     </div>
   );

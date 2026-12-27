@@ -17,24 +17,21 @@ export const TrustPage: React.FC<{
   return (
     <article className="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
       <h1
-        className="text-3xl sm:text-4xl font-bold tracking-tight"
-        style={{ fontFamily: 'var(--tv-font-display)', color: 'var(--tv-ink)' }}
+        className="text-3xl sm:text-4xl font-bold tracking-tight tv-ff-font-display tv-c-ink"
       >
         {title}
       </h1>
       {sections.map((section) => (
         <section key={section.heading} className="mt-8">
           <h2
-            className="text-xl font-semibold"
-            style={{ fontFamily: 'var(--tv-font-display)', color: 'var(--tv-ink)' }}
+            className="text-xl font-semibold tv-ff-font-display tv-c-ink"
           >
             {section.heading}
           </h2>
           {section.body.map((paragraph) => (
             <p
               key={paragraph.slice(0, 48)}
-              className="mt-3 text-base leading-relaxed"
-              style={{ color: 'var(--tv-ink-muted)' }}
+              className="mt-3 text-base leading-relaxed tv-c-ink-muted"
             >
               {paragraph}
             </p>
@@ -43,8 +40,7 @@ export const TrustPage: React.FC<{
       ))}
       <nav
         aria-label={ur ? 'اعتماد کے صفحات' : 'Trust pages'}
-        className="mt-12 pt-6 border-t flex flex-wrap gap-x-5 gap-y-2 text-sm"
-        style={{ borderColor: 'var(--tv-hairline)' }}
+        className="mt-12 pt-6 border-t flex flex-wrap gap-x-5 gap-y-2 text-sm tv-bc-hairline"
       >
         {TRUST_PAGES.filter((p) => p.slug !== slug).map((p) => (
           <a
@@ -54,8 +50,7 @@ export const TrustPage: React.FC<{
               e.preventDefault();
               onNavigate(p.slug);
             }}
-            className="min-h-[44px] inline-flex items-center hover:underline"
-            style={{ color: 'var(--tv-accent-ink)' }}
+            className="min-h-[44px] inline-flex items-center hover:underline tv-c-accent-ink"
           >
             {ur ? p.titleUr : p.titleEn}
           </a>

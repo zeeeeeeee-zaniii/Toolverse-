@@ -164,6 +164,7 @@ function renderPreviewPageHtml(params: {
         margin: 0 0 10px;
       }
       .summary { color: var(--muted); margin: 0 0 24px; }
+      .subtitle { font-size: 14px; color: var(--sage); margin: 0 0 12px; }
       .meta {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -198,7 +199,7 @@ function renderPreviewPageHtml(params: {
     <main class="wrap">
       <p class="kicker" dir="ltr">TOOLVERSE · SIGNED DRAFT PREVIEW · PRIVATE · 0 BYTES UPLOADED</p>
       <h1>${safeTitle}</h1>
-      <p style="font-size:14px;color:var(--sage);margin:0 0 12px;" dir="ltr">${safeSubtitle}</p>
+      <p class="subtitle" dir="ltr">${safeSubtitle}</p>
       <p class="summary">${safeSummary}</p>
       ${
         params.ok

@@ -104,10 +104,10 @@ export const PdfSplitterWorkspace: React.FC<PdfSplitterWorkspaceProps> = ({
     return (
       <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-12 pb-16 space-y-6">
         <div className="tv-stage p-6 sm:p-8 space-y-4">
-          <p className="tv-smallcaps text-xs" style={{ color: 'var(--tv-gold-ink)' }}>Editorial review</p>
-          <h1 className="tv-display text-3xl sm:text-4xl" style={{ color: 'var(--tv-ink)' }}>{toolTitle}</h1>
-          <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>This instrument is temporarily paused under review.</p>
-          <button type="button" onClick={onBackHome} className="tv-control px-5 py-2.5 text-sm font-semibold" style={{ backgroundColor: 'var(--tv-ink)', color: 'var(--tv-ground)' }}>{t.backToBench}</button>
+          <p className="tv-smallcaps text-xs tv-c-gold-ink">Editorial review</p>
+          <h1 className="tv-display text-3xl sm:text-4xl tv-c-ink">{toolTitle}</h1>
+          <p className="text-sm sm:text-base leading-relaxed tv-c-ink-muted">This instrument is temporarily paused under review.</p>
+          <button type="button" onClick={onBackHome} className="tv-control px-5 py-2.5 text-sm font-semibold tv-bg-ink tv-c-ground">{t.backToBench}</button>
         </div>
       </div>
     );
@@ -120,33 +120,31 @@ export const PdfSplitterWorkspace: React.FC<PdfSplitterWorkspaceProps> = ({
           <button
             type="button"
             onClick={onBackHome}
-            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2"
-            style={{ backgroundColor: 'var(--tv-surface)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}
+            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2 tv-bg-surface tv-bc-hairline tv-c-ink"
           >
-            <ArrowLeft className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''}`} style={{ color: 'var(--tv-gold-ink)' }} />
+            <ArrowLeft className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''} tv-c-gold-ink`} />
             <span>{t.backToBench}</span>
           </button>
           <button
             type="button"
             onClick={onToggleSave}
             aria-pressed={isSaved}
-            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2"
-            style={{ backgroundColor: 'var(--tv-surface)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}
+            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2 tv-bg-surface tv-bc-hairline tv-c-ink"
           >
-            {isSaved ? <BookmarkCheck className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} /> : <Bookmark className="w-4 h-4" />}
+            {isSaved ? <BookmarkCheck className="w-4 h-4 tv-c-gold-ink" /> : <Bookmark className="w-4 h-4" />}
             <span>{isSaved ? t.savedLabel : t.saveLabel}</span>
           </button>
         </div>
 
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-7 border-b" style={{ borderColor: 'var(--tv-hairline)' }}>
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-7 border-b tv-bc-hairline">
           <div className="space-y-2.5 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2.5 text-xs">
-              <span className="tv-smallcaps font-semibold" style={{ color: 'var(--tv-gold-ink)' }}>{t.statusLive}</span>
+              <span className="tv-smallcaps font-semibold tv-c-gold-ink">{t.statusLive}</span>
               <span aria-hidden="true">·</span>
-              <span style={{ color: 'var(--tv-sage-ink)' }}>{t.freeForever}</span>
+              <span className="tv-c-sage-ink">{t.freeForever}</span>
             </div>
-            <h1 className="tv-display text-3xl sm:text-4xl text-balance" style={{ color: 'var(--tv-ink)' }}>{toolTitle}</h1>
-            <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>{toolSummary}</p>
+            <h1 className="tv-display text-3xl sm:text-4xl text-balance tv-c-ink">{toolTitle}</h1>
+            <p className="text-sm sm:text-base leading-relaxed tv-c-ink-muted">{toolSummary}</p>
           </div>
           <TrustGauge lang={lang} compact />
         </div>
@@ -155,34 +153,34 @@ export const PdfSplitterWorkspace: React.FC<PdfSplitterWorkspaceProps> = ({
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
         <div className="lg:col-span-6 tv-stage p-5 sm:p-6 space-y-5">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Source PDF", "پی ڈی ایف فائل")}</h2>
+            <h2 className="text-sm font-semibold tv-c-ink">{tr(lang, "Source PDF", "پی ڈی ایف فائل")}</h2>
             {fileName && (
-              <button type="button" onClick={() => { setFileName(''); setSplitUrl(null); }} className="tv-control px-3 py-1.5 border text-xs" style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}>
+              <button type="button" onClick={() => { setFileName(''); setSplitUrl(null); }} className="tv-control px-3 py-1.5 border text-xs tv-bg-ground tv-bc-hairline">
                 <Trash2 className="w-3.5 h-3.5 inline mr-1" /> {t.clearText}
               </button>
             )}
           </div>
 
           {!fileName ? (
-            <label {...dropFileProps(handleFileSelect)} className="border-2 border-dashed rounded-xl p-8 flex flex-col items-center justify-center text-center cursor-pointer min-h-[220px]" style={{ borderColor: 'var(--tv-hairline-strong)', backgroundColor: 'var(--tv-ground)' }}>
+            <label {...dropFileProps(handleFileSelect)} className="border-2 border-dashed rounded-xl p-8 flex flex-col items-center justify-center text-center cursor-pointer min-h-[220px] tv-bc-hairline-strong tv-bg-ground">
               <input type="file" accept=".pdf" onChange={handleFileSelect} className="sr-only" />
-              <div className="w-12 h-12 rounded-full flex items-center justify-center mb-3" style={{ backgroundColor: 'var(--tv-surface-lift)', color: 'var(--tv-gold-ink)' }}>
+              <div className="w-12 h-12 rounded-full flex items-center justify-center mb-3 tv-bg-surface-lift tv-c-gold-ink">
                 <Upload className="w-6 h-6" />
               </div>
-              <p className="text-sm font-medium mb-1" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Drop PDF here to split", "پی ڈی ایف یہاں ڈراپ کریں")}</p>
-              <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>{tr(lang, "PDF · processed in your browser, not uploaded · keep the original file", "PDF · براؤزر میں پراسیس ہوتی ہے، اپلوڈ نہیں ہوتی · اصل فائل رکھیں")}</p>
+              <p className="text-sm font-medium mb-1 tv-c-ink">{tr(lang, "Drop PDF here to split", "پی ڈی ایف یہاں ڈراپ کریں")}</p>
+              <p className="text-xs tv-c-ink-muted">{tr(lang, "PDF · processed in your browser, not uploaded · keep the original file", "PDF · براؤزر میں پراسیس ہوتی ہے، اپلوڈ نہیں ہوتی · اصل فائل رکھیں")}</p>
             </label>
           ) : (
             <div className="space-y-4">
               <div className="tv-recess p-3 rounded-xl flex items-center justify-between text-xs">
                 <div className="flex items-center gap-2 truncate">
-                  <FileText className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} />
-                  <span className="truncate font-medium" style={{ color: 'var(--tv-ink)' }}>{fileName}</span>
+                  <FileText className="w-4 h-4 tv-c-gold-ink" />
+                  <span className="truncate font-medium tv-c-ink">{fileName}</span>
                 </div>
               </div>
 
               <div className="space-y-3 pt-2">
-                <label className="block text-xs font-medium" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Split Mode", "اسپلٹ طریقہ")}</label>
+                <label className="block text-xs font-medium tv-c-ink">{tr(lang, "Split Mode", "اسپلٹ طریقہ")}</label>
                 <div className="grid grid-cols-2 gap-2">
                   {[
                     { label: tr(lang, "All pages separately", "تمام صفحات الگ کریں"), val: 'all' },
@@ -194,12 +192,7 @@ export const PdfSplitterWorkspace: React.FC<PdfSplitterWorkspaceProps> = ({
                       onClick={() => setSplitMode(m.val as any)}
                       className={`tv-control py-2.5 text-xs font-semibold border rounded-lg ${
                         splitMode === m.val ? 'border-[var(--tv-gold)]' : ''
-                      }`}
-                      style={{
-                        backgroundColor: splitMode === m.val ? 'var(--tv-surface-lift)' : 'var(--tv-ground)',
-                        borderColor: splitMode === m.val ? 'var(--tv-gold)' : 'var(--tv-hairline)',
-                        color: 'var(--tv-ink)',
-                      }}
+                      } tv-c-ink ${splitMode === m.val ? 'tv-bg-surface-lift' : 'tv-bg-ground'} ${splitMode === m.val ? 'tv-bc-gold' : 'tv-bc-hairline'}`}
                     >
                       {m.label}
                     </button>
@@ -208,13 +201,12 @@ export const PdfSplitterWorkspace: React.FC<PdfSplitterWorkspaceProps> = ({
 
                 {splitMode === 'range' && (
                   <div>
-                    <label className="block text-xs font-medium mb-1" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Page Range (e.g. 1-3)", "رینج (مثلاً 1-3)")}</label>
+                    <label className="block text-xs font-medium mb-1 tv-c-ink">{tr(lang, "Page Range (e.g. 1-3)", "رینج (مثلاً 1-3)")}</label>
                     <input
                       type="text"
                       value={rangeStr}
                       onChange={(e) => setRangeStr(e.target.value)}
-                      className="tv-control w-full p-2.5 border text-sm rounded-lg"
-                      style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}
+                      className="tv-control w-full p-2.5 border text-sm rounded-lg tv-bg-ground tv-bc-hairline"
                     />
                   </div>
                 )}
@@ -224,23 +216,22 @@ export const PdfSplitterWorkspace: React.FC<PdfSplitterWorkspaceProps> = ({
         </div>
 
         <div className="lg:col-span-6 tv-stage p-5 sm:p-6 space-y-4">
-          <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Split Result", "اسپلٹ نتیجہ")}</h2>
+          <h2 className="text-sm font-semibold tv-c-ink">{tr(lang, "Split Result", "اسپلٹ نتیجہ")}</h2>
 
-          <div className="tv-recess p-5 rounded-xl flex flex-col items-center justify-center min-h-[240px] text-center space-y-4" style={{ backgroundColor: 'var(--tv-surface-lift)' }}>
+          <div className="tv-recess p-5 rounded-xl flex flex-col items-center justify-center min-h-[240px] text-center space-y-4 tv-bg-surface-lift">
             {splitting ? (
               <div className="space-y-2">
-                <RefreshCw className="w-6 h-6 animate-spin mx-auto" style={{ color: 'var(--tv-gold-ink)' }} />
-                <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>{tr(lang, "Splitting PDF locally...", "پی ڈی ایف اسپلٹ ہو رہی ہے...")}</p>
+                <RefreshCw className="w-6 h-6 animate-spin mx-auto tv-c-gold-ink" />
+                <p className="text-xs tv-c-ink-muted">{tr(lang, "Splitting PDF locally...", "پی ڈی ایف اسپلٹ ہو رہی ہے...")}</p>
               </div>
             ) : splitUrl ? (
               <div className="space-y-3">
-                <Scissors className="w-10 h-10 mx-auto" style={{ color: 'var(--tv-sage-ink)' }} />
-                <p className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "PDF split successfully!", "صفحات کامیابی سے الگ ہو گئے!")}</p>
+                <Scissors className="w-10 h-10 mx-auto tv-c-sage-ink" />
+                <p className="text-sm font-semibold tv-c-ink">{tr(lang, "PDF split successfully!", "صفحات کامیابی سے الگ ہو گئے!")}</p>
                 <button
                   type="button"
                   onClick={handleDownload}
-                  className="tv-control min-h-[44px] px-5 text-xs font-semibold inline-flex items-center gap-2"
-                  style={{ backgroundColor: 'var(--tv-sage)', color: 'var(--tv-sage-contrast)' }}
+                  className="tv-control min-h-[44px] px-5 text-xs font-semibold inline-flex items-center gap-2 tv-bg-sage tv-c-sage-contrast"
                 >
                   <Download className="w-4 h-4" />
                   <span>{isZip ? 'Download ZIP of pages' : tr(lang, "Download Split PDF", "اسپلٹ پی ڈی ایف ڈاؤن لوڈ کریں")}</span>
@@ -248,14 +239,13 @@ export const PdfSplitterWorkspace: React.FC<PdfSplitterWorkspaceProps> = ({
               </div>
             ) : (
               <div className="space-y-2">
-                {error ? <p className="text-xs" style={{ color: 'var(--tv-alarm)' }}>{error}</p> : null}
-                <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>{!fileName ? (tr(lang, "Select a PDF to begin splitting", "شروع کرنے کے لیے پی ڈی ایف منتخب کریں")) : `Ready — ${pageCount} pages`}</p>
+                {error ? <p className="text-xs tv-c-alarm">{error}</p> : null}
+                <p className="text-xs tv-c-ink-muted">{!fileName ? (tr(lang, "Select a PDF to begin splitting", "شروع کرنے کے لیے پی ڈی ایف منتخب کریں")) : `Ready — ${pageCount} pages`}</p>
                 {fileName && (
                   <button
                     type="button"
                     onClick={handleSplit}
-                    className="tv-control min-h-[44px] px-6 text-xs font-semibold inline-flex items-center gap-2"
-                    style={{ backgroundColor: 'var(--tv-ink)', color: 'var(--tv-ground)' }}
+                    className="tv-control min-h-[44px] px-6 text-xs font-semibold inline-flex items-center gap-2 tv-bg-ink tv-c-ground"
                   >
                     <span>{tr(lang, "Split PDF", "پی ڈی ایف اسپلٹ کریں")}</span>
                   </button>

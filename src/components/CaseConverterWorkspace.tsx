@@ -122,24 +122,20 @@ export const CaseConverterWorkspace: React.FC<CaseConverterWorkspaceProps> = ({
     return (
       <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-12 pb-16 space-y-6">
         <div className="tv-stage p-6 sm:p-8 space-y-4">
-          <p className="tv-smallcaps text-xs" style={{ color: 'var(--tv-gold-ink)' }}>
+          <p className="tv-smallcaps text-xs tv-c-gold-ink">
             {tr(lang, "Editorial review", "ادارتی جائزہ")}
           </p>
-          <h1 className="tv-display text-3xl sm:text-4xl" style={{ color: 'var(--tv-ink)' }}>
+          <h1 className="tv-display text-3xl sm:text-4xl tv-c-ink">
             {toolTitle}
           </h1>
-          <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
+          <p className="text-sm sm:text-base leading-relaxed tv-c-ink-muted">
             {tr(lang, "This instrument is temporarily paused from the public bench while an editorial update is under review.", "یہ آلہ اس وقت مرکزی بینچ پر عارضی طور پر بند ہے اور دوبارہ اشاعت سے قبل جانچ کے مرحلے میں ہے۔")}
           </p>
           <div className="pt-2">
             <button
               type="button"
               onClick={onBackHome}
-              className="tv-control min-h-[44px] px-5 text-sm font-semibold inline-flex items-center gap-2"
-              style={{
-                backgroundColor: 'var(--tv-ink)',
-                color: 'var(--tv-ground)',
-              }}
+              className="tv-control min-h-[44px] px-5 text-sm font-semibold inline-flex items-center gap-2 tv-bg-ink tv-c-ground"
             >
               <ArrowLeft
                 className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''}`}
@@ -161,16 +157,10 @@ export const CaseConverterWorkspace: React.FC<CaseConverterWorkspaceProps> = ({
           <button
             type="button"
             onClick={onBackHome}
-            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2 transition-colors hover:border-[var(--tv-gold)]"
-            style={{
-              backgroundColor: 'var(--tv-surface)',
-              borderColor: 'var(--tv-hairline)',
-              color: 'var(--tv-ink)',
-            }}
+            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2 transition-colors hover:border-[var(--tv-gold)] tv-bg-surface tv-bc-hairline tv-c-ink"
           >
             <ArrowLeft
-              className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''}`}
-              style={{ color: 'var(--tv-gold-ink)' }}
+              className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''} tv-c-gold-ink`}
               strokeWidth={1.5}
               aria-hidden="true"
             />
@@ -181,17 +171,11 @@ export const CaseConverterWorkspace: React.FC<CaseConverterWorkspaceProps> = ({
             type="button"
             onClick={onToggleSave}
             aria-pressed={isSaved}
-            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2 transition-colors hover:border-[var(--tv-gold)]"
-            style={{
-              backgroundColor: 'var(--tv-surface)',
-              borderColor: 'var(--tv-hairline)',
-              color: 'var(--tv-ink)',
-            }}
+            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2 transition-colors hover:border-[var(--tv-gold)] tv-bg-surface tv-bc-hairline tv-c-ink"
           >
             {isSaved ? (
               <BookmarkCheck
-                className="w-4 h-4"
-                style={{ color: 'var(--tv-gold-ink)' }}
+                className="w-4 h-4 tv-c-gold-ink"
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
@@ -203,23 +187,22 @@ export const CaseConverterWorkspace: React.FC<CaseConverterWorkspaceProps> = ({
         </div>
 
         <div
-          className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-7 border-b"
-          style={{ borderColor: 'var(--tv-hairline)' }}
+          className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-7 border-b tv-bc-hairline"
         >
           <div className="space-y-2.5 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2.5 text-xs">
-              <span className="tv-smallcaps font-semibold" style={{ color: 'var(--tv-gold-ink)' }}>
+              <span className="tv-smallcaps font-semibold tv-c-gold-ink">
                 {t.statusLive}
               </span>
-              <span aria-hidden="true" style={{ color: 'var(--tv-ink-faint)' }}>·</span>
-              <span style={{ color: 'var(--tv-sage-ink)' }}>{t.freeForever}</span>
-              <span aria-hidden="true" style={{ color: 'var(--tv-ink-faint)' }}>·</span>
-              <span style={{ color: 'var(--tv-ink-muted)' }}>{tr(lang, "No login", "بغیر لاگ ان")}</span>
+              <span aria-hidden="true" className="tv-c-ink-faint">·</span>
+              <span className="tv-c-sage-ink">{t.freeForever}</span>
+              <span aria-hidden="true" className="tv-c-ink-faint">·</span>
+              <span className="tv-c-ink-muted">{tr(lang, "No login", "بغیر لاگ ان")}</span>
             </div>
-            <h1 className="tv-display text-3xl sm:text-4xl text-balance" style={{ color: 'var(--tv-ink)' }}>
+            <h1 className="tv-display text-3xl sm:text-4xl text-balance tv-c-ink">
               {toolTitle}
             </h1>
-            <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
+            <p className="text-sm sm:text-base leading-relaxed tv-c-ink-muted">
               {toolSummary}
             </p>
           </div>
@@ -231,19 +214,14 @@ export const CaseConverterWorkspace: React.FC<CaseConverterWorkspaceProps> = ({
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
         <div className="lg:col-span-6 tv-stage p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between gap-2">
-            <label htmlFor="case-input" className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
+            <label htmlFor="case-input" className="text-sm font-semibold tv-c-ink">
               {tr(lang, "Input text", "آپ کا متن")}
             </label>
             {text.length > 0 && (
               <button
                 type="button"
                 onClick={() => setText('')}
-                className="tv-control min-h-[44px] px-3 border text-xs font-medium inline-flex items-center gap-1.5"
-                style={{
-                  backgroundColor: 'var(--tv-ground)',
-                  borderColor: 'var(--tv-hairline)',
-                  color: 'var(--tv-ink-muted)',
-                }}
+                className="tv-control min-h-[44px] px-3 border text-xs font-medium inline-flex items-center gap-1.5 tv-bg-ground tv-bc-hairline tv-c-ink-muted"
               >
                 <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
                 <span>{t.clearText}</span>
@@ -258,12 +236,7 @@ export const CaseConverterWorkspace: React.FC<CaseConverterWorkspaceProps> = ({
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder={tr(lang, "Type or paste text here to convert casing instantly...", "یہاں متن درج کریں یا پیسٹ کریں...")}
-            className="tv-control w-full p-4 border text-base leading-relaxed bg-transparent resize-y min-h-[220px]"
-            style={{
-              backgroundColor: 'var(--tv-ground)',
-              borderColor: 'var(--tv-hairline-strong)',
-              color: 'var(--tv-ink)',
-            }}
+            className="tv-control w-full p-4 border text-base leading-relaxed bg-transparent resize-y min-h-[220px] tv-bg-ground tv-bc-hairline-strong tv-c-ink"
           />
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2">
@@ -277,12 +250,7 @@ export const CaseConverterWorkspace: React.FC<CaseConverterWorkspaceProps> = ({
                 key={btn.label}
                 type="button"
                 onClick={() => handleApply(btn.val)}
-                className="tv-control min-h-[44px] px-3 border text-xs font-semibold transition-colors hover:border-[var(--tv-gold)]"
-                style={{
-                  backgroundColor: 'var(--tv-surface-lift)',
-                  borderColor: 'var(--tv-hairline)',
-                  color: 'var(--tv-ink)',
-                }}
+                className="tv-control min-h-[44px] px-3 border text-xs font-semibold transition-colors hover:border-[var(--tv-gold)] tv-bg-surface-lift tv-bc-hairline tv-c-ink"
               >
                 {btn.label}
               </button>
@@ -292,7 +260,7 @@ export const CaseConverterWorkspace: React.FC<CaseConverterWorkspaceProps> = ({
 
         <div className="lg:col-span-6 space-y-4">
           <div className="tv-stage p-5 sm:p-6 space-y-4">
-            <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
+            <h2 className="text-sm font-semibold tv-c-ink">
               {tr(lang, "Live Formats", "تبدیل شدہ نتائج")}
             </h2>
 
@@ -304,7 +272,7 @@ export const CaseConverterWorkspace: React.FC<CaseConverterWorkspaceProps> = ({
                 { label: 'URL Slug', val: conversions.slug, key: 'slug' },
               ].map((item) => (
                 <div key={item.key} className="tv-recess p-3.5 space-y-2">
-                  <div className="flex items-center justify-between text-xs font-semibold" style={{ color: 'var(--tv-gold-ink)' }}>
+                  <div className="flex items-center justify-between text-xs font-semibold tv-c-gold-ink">
                     <span>{item.label}</span>
                     <div className="flex items-center gap-1.5">
                       <button
@@ -325,12 +293,7 @@ export const CaseConverterWorkspace: React.FC<CaseConverterWorkspaceProps> = ({
                     </div>
                   </div>
                   <div
-                    className="tv-mono text-sm p-2.5 rounded border truncate select-all"
-                    style={{
-                      backgroundColor: 'var(--tv-surface)',
-                      borderColor: 'var(--tv-hairline)',
-                      color: 'var(--tv-ink)',
-                    }}
+                    className="tv-mono text-sm p-2.5 rounded border truncate select-all tv-bg-surface tv-bc-hairline tv-c-ink"
                     dir="ltr"
                   >
                     {item.val || (tr(lang, "(empty)", "(خالی)"))}
@@ -343,11 +306,7 @@ export const CaseConverterWorkspace: React.FC<CaseConverterWorkspaceProps> = ({
               <button
                 type="button"
                 onClick={() => handleCopy(conversions.titleCase)}
-                className="tv-control min-h-[44px] px-4 text-xs font-semibold inline-flex items-center gap-1.5"
-                style={{
-                  backgroundColor: 'var(--tv-sage)',
-                  color: 'var(--tv-sage-contrast)',
-                }}
+                className="tv-control min-h-[44px] px-4 text-xs font-semibold inline-flex items-center gap-1.5 tv-bg-sage tv-c-sage-contrast"
               >
                 <Copy className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
                 <span>{copied ? t.copiedSummary : t.copySummary}</span>
@@ -355,14 +314,9 @@ export const CaseConverterWorkspace: React.FC<CaseConverterWorkspaceProps> = ({
               <button
                 type="button"
                 onClick={() => handleDownload(conversions.titleCase, 'case-converted')}
-                className="tv-control min-h-[44px] px-4 border text-xs font-medium inline-flex items-center gap-1.5"
-                style={{
-                  backgroundColor: 'var(--tv-surface-lift)',
-                  borderColor: 'var(--tv-hairline)',
-                  color: 'var(--tv-ink)',
-                }}
+                className="tv-control min-h-[44px] px-4 border text-xs font-medium inline-flex items-center gap-1.5 tv-bg-surface-lift tv-bc-hairline tv-c-ink"
               >
-                <Download className="w-3.5 h-3.5" style={{ color: 'var(--tv-gold-ink)' }} strokeWidth={1.5} aria-hidden="true" />
+                <Download className="w-3.5 h-3.5 tv-c-gold-ink" strokeWidth={1.5} aria-hidden="true" />
                 <span>{t.downloadReport}</span>
               </button>
             </div>

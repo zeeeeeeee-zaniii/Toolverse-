@@ -154,19 +154,14 @@ export const TrustGauge: React.FC<TrustGaugeProps> = ({
   if (compact) {
     return (
       <div
-        className="tv-recess w-full flex flex-col sm:flex-row items-center text-center sm:text-start gap-3 px-4 py-3"
-        style={{ borderColor: 'var(--tv-hairline)' }}
+        className="tv-recess w-full flex flex-col sm:flex-row items-center text-center sm:text-start gap-3 px-4 py-3 tv-bc-hairline"
       >
         <button
           type="button"
           onClick={handleFlick}
           title={flickHint}
           aria-label={flickHint}
-          className="relative flex items-center justify-center w-11 h-11 rounded-full shrink-0"
-          style={{
-            backgroundColor: 'var(--tv-surface)',
-            border: '1.5px solid var(--tv-gold)',
-          }}
+          className="relative flex items-center justify-center w-11 h-11 rounded-full shrink-0 tv-bg-surface tv-bd-1p5px-solid-gold"
         >
           <svg viewBox="0 0 80 80" className="w-9 h-9 overflow-visible" aria-hidden="true">
             <path
@@ -188,10 +183,7 @@ export const TrustGauge: React.FC<TrustGaugeProps> = ({
             </text>
             <g
               ref={needleRef}
-              style={{
-                transformOrigin: '40px 40px',
-                transform: 'rotate(-112deg)',
-              }}
+              className="tv-tfo-40px-40px tv-tf-rotate-neg-112deg"
             >
               <line
                 x1="40"
@@ -208,8 +200,7 @@ export const TrustGauge: React.FC<TrustGaugeProps> = ({
         </button>
         <div className="min-w-0 w-full sm:w-auto space-y-0.5">
           <div
-            className="tv-mono text-xs font-medium tracking-wide flex flex-wrap items-center justify-center sm:justify-start gap-x-1.5 gap-y-0.5"
-            style={{ color: 'var(--tv-ink)' }}
+            className="tv-mono text-xs font-medium tracking-wide flex flex-wrap items-center justify-center sm:justify-start gap-x-1.5 gap-y-0.5 tv-c-ink"
             dir={rtl ? 'rtl' : 'ltr'}
           >
             <span className="whitespace-nowrap">{labelLead}</span>
@@ -217,8 +208,7 @@ export const TrustGauge: React.FC<TrustGaugeProps> = ({
             <span className="whitespace-nowrap">{labelTail}</span>
           </div>
           <div
-            className="tv-mono text-[11px] flex flex-wrap items-center justify-center sm:justify-start gap-x-1.5 gap-y-0.5"
-            style={{ color: 'var(--tv-sage-ink)' }}
+            className="tv-mono text-[11px] flex flex-wrap items-center justify-center sm:justify-start gap-x-1.5 gap-y-0.5 tv-c-sage-ink"
             dir={rtl ? 'rtl' : 'ltr'}
           >
             <span className="whitespace-nowrap">{subLead}</span>
@@ -240,12 +230,7 @@ export const TrustGauge: React.FC<TrustGaugeProps> = ({
         onClick={handleFlick}
         aria-label={flickHint}
         title={flickHint}
-        className="relative flex items-center justify-center w-32 h-32 rounded-full shrink-0 transition-transform active:scale-[0.98]"
-        style={{
-          backgroundColor: 'var(--tv-surface)',
-          border: '2px solid var(--tv-gold)',
-          boxShadow: 'var(--tv-shadow-soft)',
-        }}
+        className="relative flex items-center justify-center w-32 h-32 rounded-full shrink-0 transition-transform active:scale-[0.98] tv-bg-surface tv-bd-2px-solid-gold tv-bs-shadow-soft"
       >
         <svg viewBox="0 0 160 160" className="w-28 h-28" aria-hidden="true">
           <path
@@ -306,10 +291,7 @@ export const TrustGauge: React.FC<TrustGaugeProps> = ({
           </text>
           <g
             ref={needleRef}
-            style={{
-              transformOrigin: '80px 80px',
-              transform: 'rotate(-112deg)',
-            }}
+            className="tv-tfo-80px-80px tv-tf-rotate-neg-112deg"
           >
             <polygon
               points="78,88 82,88 80.7,26 79.3,26"
@@ -324,25 +306,23 @@ export const TrustGauge: React.FC<TrustGaugeProps> = ({
       </button>
 
       <div className="min-w-0 w-full flex-1 text-center sm:text-start space-y-1.5">
-        <div className="tv-smallcaps text-xs" style={{ color: 'var(--tv-gold-ink)' }} dir="ltr">
+        <div className="tv-smallcaps text-xs tv-c-gold-ink" dir="ltr">
           Tolerance ±0.00 B · Class Local
         </div>
         <div
-          className="tv-mono text-base sm:text-lg font-medium flex flex-wrap items-center justify-center sm:justify-start gap-x-1.5 gap-y-0.5"
-          style={{ color: 'var(--tv-ink)' }}
+          className="tv-mono text-base sm:text-lg font-medium flex flex-wrap items-center justify-center sm:justify-start gap-x-1.5 gap-y-0.5 tv-c-ink"
           dir={rtl ? 'rtl' : 'ltr'}
         >
           <span className="whitespace-nowrap">{labelLead}</span>
           <span aria-hidden="true">·</span>
           <span className="whitespace-nowrap">{labelTail}</span>
         </div>
-        <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
+        <p className="text-sm sm:text-base leading-relaxed tv-c-ink-muted">
           {tr(lang, "All text checks and local file reads execute strictly inside your browser.", { ur: "آپ کی تحریر اور فائلیں صرف براؤزر کے اندر پروسیس ہوتی ہیں۔", ar: "تُنفَّذ جميع فحوصات النص وقراءات الملفات المحلية داخل متصفحك فقط.", hi: "सभी टेक्स्ट जाँच और स्थानीय फ़ाइल रीड केवल आपके ब्राउज़र के भीतर चलते हैं।", bn: "সব লেখা পরীক্ষা ও স্থানীয় ফাইল পড়া শুধু আপনার ব্রাউজারের ভেতরেই চলে।" })}
         </p>
         <div className="pt-0.5">
           <span
-            className="tv-mono text-[11px] font-medium inline-flex flex-wrap items-center justify-center sm:justify-start gap-x-1.5 gap-y-0.5"
-            style={{ color: 'var(--tv-sage-ink)' }}
+            className="tv-mono text-[11px] font-medium inline-flex flex-wrap items-center justify-center sm:justify-start gap-x-1.5 gap-y-0.5 tv-c-sage-ink"
             dir={rtl ? 'rtl' : 'ltr'}
           >
             <span className="whitespace-nowrap">{subLead}</span>

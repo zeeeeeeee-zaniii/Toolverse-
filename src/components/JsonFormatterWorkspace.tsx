@@ -98,10 +98,10 @@ export const JsonFormatterWorkspace: React.FC<JsonFormatterWorkspaceProps> = ({
     return (
       <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-12 pb-16 space-y-6">
         <div className="tv-stage p-6 sm:p-8 space-y-4">
-          <p className="tv-smallcaps text-xs" style={{ color: 'var(--tv-gold-ink)' }}>Editorial review</p>
-          <h1 className="tv-display text-3xl sm:text-4xl" style={{ color: 'var(--tv-ink)' }}>{toolTitle}</h1>
-          <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>This instrument is temporarily paused under review.</p>
-          <button type="button" onClick={onBackHome} className="tv-control px-5 py-2.5 text-sm font-semibold" style={{ backgroundColor: 'var(--tv-ink)', color: 'var(--tv-ground)' }}>{t.backToBench}</button>
+          <p className="tv-smallcaps text-xs tv-c-gold-ink">Editorial review</p>
+          <h1 className="tv-display text-3xl sm:text-4xl tv-c-ink">{toolTitle}</h1>
+          <p className="text-sm sm:text-base leading-relaxed tv-c-ink-muted">This instrument is temporarily paused under review.</p>
+          <button type="button" onClick={onBackHome} className="tv-control px-5 py-2.5 text-sm font-semibold tv-bg-ink tv-c-ground">{t.backToBench}</button>
         </div>
       </div>
     );
@@ -114,33 +114,31 @@ export const JsonFormatterWorkspace: React.FC<JsonFormatterWorkspaceProps> = ({
           <button
             type="button"
             onClick={onBackHome}
-            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2"
-            style={{ backgroundColor: 'var(--tv-surface)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}
+            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2 tv-bg-surface tv-bc-hairline tv-c-ink"
           >
-            <ArrowLeft className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''}`} style={{ color: 'var(--tv-gold-ink)' }} />
+            <ArrowLeft className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''} tv-c-gold-ink`} />
             <span>{t.backToBench}</span>
           </button>
           <button
             type="button"
             onClick={onToggleSave}
             aria-pressed={isSaved}
-            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2"
-            style={{ backgroundColor: 'var(--tv-surface)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}
+            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2 tv-bg-surface tv-bc-hairline tv-c-ink"
           >
-            {isSaved ? <BookmarkCheck className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} /> : <Bookmark className="w-4 h-4" />}
+            {isSaved ? <BookmarkCheck className="w-4 h-4 tv-c-gold-ink" /> : <Bookmark className="w-4 h-4" />}
             <span>{isSaved ? t.savedLabel : t.saveLabel}</span>
           </button>
         </div>
 
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-7 border-b" style={{ borderColor: 'var(--tv-hairline)' }}>
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-7 border-b tv-bc-hairline">
           <div className="space-y-2.5 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2.5 text-xs">
-              <span className="tv-smallcaps font-semibold" style={{ color: 'var(--tv-gold-ink)' }}>{t.statusLive}</span>
+              <span className="tv-smallcaps font-semibold tv-c-gold-ink">{t.statusLive}</span>
               <span aria-hidden="true">·</span>
-              <span style={{ color: 'var(--tv-sage-ink)' }}>{t.freeForever}</span>
+              <span className="tv-c-sage-ink">{t.freeForever}</span>
             </div>
-            <h1 className="tv-display text-3xl sm:text-4xl text-balance" style={{ color: 'var(--tv-ink)' }}>{toolTitle}</h1>
-            <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>{toolSummary}</p>
+            <h1 className="tv-display text-3xl sm:text-4xl text-balance tv-c-ink">{toolTitle}</h1>
+            <p className="text-sm sm:text-base leading-relaxed tv-c-ink-muted">{toolSummary}</p>
           </div>
           <TrustGauge lang={lang} compact />
         </div>
@@ -149,15 +147,14 @@ export const JsonFormatterWorkspace: React.FC<JsonFormatterWorkspaceProps> = ({
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
         <div className="lg:col-span-6 tv-stage p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between gap-2">
-            <label htmlFor="json-input" className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
+            <label htmlFor="json-input" className="text-sm font-semibold tv-c-ink">
               {tr(lang, "Raw JSON Input", "جے سون ان پٹ")}
             </label>
             {input.length > 0 && (
               <button
                 type="button"
                 onClick={() => setInput('')}
-                className="tv-control px-3 py-1.5 border text-xs inline-flex items-center gap-1"
-                style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}
+                className="tv-control px-3 py-1.5 border text-xs inline-flex items-center gap-1 tv-bg-ground tv-bc-hairline"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>{t.clearText}</span>
@@ -172,20 +169,18 @@ export const JsonFormatterWorkspace: React.FC<JsonFormatterWorkspaceProps> = ({
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder={tr(lang, "Paste raw or minified JSON here...", "یہاں جے سون پیسٹ کریں...")}
-            className="tv-control w-full p-4 border text-sm font-mono leading-relaxed bg-transparent resize-y min-h-[240px]"
-            style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline-strong)', color: 'var(--tv-ink)' }}
+            className="tv-control w-full p-4 border text-sm font-mono leading-relaxed bg-transparent resize-y min-h-[240px] tv-bg-ground tv-bc-hairline-strong tv-c-ink"
           />
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-medium" style={{ color: 'var(--tv-ink-muted)' }}>{tr(lang, "Indent:", "انڈینٹ:")}</span>
+              <span className="text-xs font-medium tv-c-ink-muted">{tr(lang, "Indent:", "انڈینٹ:")}</span>
               {[2, 4].map((sp) => (
                 <button
                   key={sp}
                   type="button"
                   onClick={() => setIndent(sp)}
-                  className={`tv-control px-3 py-1 text-xs font-semibold border rounded ${indent === sp ? 'border-[var(--tv-gold)]' : ''}`}
-                  style={{ backgroundColor: indent === sp ? 'var(--tv-surface-lift)' : 'var(--tv-ground)', borderColor: indent === sp ? 'var(--tv-gold)' : 'var(--tv-hairline)' }}
+                  className={`tv-control px-3 py-1 text-xs font-semibold border rounded ${indent === sp ? 'border-[var(--tv-gold)]' : ''} ${indent === sp ? 'tv-bg-surface-lift' : 'tv-bg-ground'} ${indent === sp ? 'tv-bc-gold' : 'tv-bc-hairline'}`}
                 >
                   {sp} {tr(lang, "spaces", "اسپیس")}
                 </button>
@@ -196,8 +191,7 @@ export const JsonFormatterWorkspace: React.FC<JsonFormatterWorkspaceProps> = ({
               type="button"
               onClick={handleMinify}
               disabled={!result.isValid || !input.trim()}
-              className="tv-control px-3 py-1.5 border text-xs font-medium disabled:opacity-50"
-              style={{ backgroundColor: 'var(--tv-surface-lift)', borderColor: 'var(--tv-hairline)' }}
+              className="tv-control px-3 py-1.5 border text-xs font-medium disabled:opacity-50 tv-bg-surface-lift tv-bc-hairline"
             >
               {tr(lang, "Minify", "منیفائی کریں")}
             </button>
@@ -207,14 +201,14 @@ export const JsonFormatterWorkspace: React.FC<JsonFormatterWorkspaceProps> = ({
         <div className="lg:col-span-6 tv-stage p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>{tr(lang, "Formatted Output", "فارمیٹڈ آؤٹ پٹ")}</h2>
+              <h2 className="text-sm font-semibold tv-c-ink">{tr(lang, "Formatted Output", "فارمیٹڈ آؤٹ پٹ")}</h2>
               {input.trim() && (
                 result.isValid ? (
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold" style={{ color: 'var(--tv-sage-ink)' }}>
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold tv-c-sage-ink">
                     <CheckCircle2 className="w-3.5 h-3.5" /> {tr(lang, "Valid", "درست")}
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold" style={{ color: 'var(--tv-alarm)' }}>
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold tv-c-alarm">
                     <XCircle className="w-3.5 h-3.5" /> {tr(lang, "Syntax Error", "غلطی")}
                   </span>
                 )
@@ -226,8 +220,7 @@ export const JsonFormatterWorkspace: React.FC<JsonFormatterWorkspaceProps> = ({
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="tv-control px-3 py-1.5 border text-xs font-semibold inline-flex items-center gap-1"
-                  style={{ backgroundColor: 'var(--tv-sage)', color: 'var(--tv-sage-contrast)' }}
+                  className="tv-control px-3 py-1.5 border text-xs font-semibold inline-flex items-center gap-1 tv-bg-sage tv-c-sage-contrast"
                 >
                   <Copy className="w-3.5 h-3.5" />
                   <span>{copied ? t.copiedSummary : t.copySummary}</span>
@@ -235,8 +228,7 @@ export const JsonFormatterWorkspace: React.FC<JsonFormatterWorkspaceProps> = ({
                 <button
                   type="button"
                   onClick={handleDownload}
-                  className="tv-control px-3 py-1.5 border text-xs font-medium inline-flex items-center gap-1"
-                  style={{ backgroundColor: 'var(--tv-surface-lift)', borderColor: 'var(--tv-hairline)' }}
+                  className="tv-control px-3 py-1.5 border text-xs font-medium inline-flex items-center gap-1 tv-bg-surface-lift tv-bc-hairline"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>{t.downloadReport}</span>
@@ -247,12 +239,7 @@ export const JsonFormatterWorkspace: React.FC<JsonFormatterWorkspaceProps> = ({
 
           {result.error ? (
             <div
-              className="tv-recess p-4 rounded-xl border font-mono text-xs min-h-[240px] flex flex-col justify-center"
-              style={{
-                borderColor: 'var(--tv-alarm)',
-                backgroundColor: 'var(--tv-alarm-surface)',
-                color: 'var(--tv-alarm)',
-              }}
+              className="tv-recess p-4 rounded-xl border font-mono text-xs min-h-[240px] flex flex-col justify-center tv-bc-alarm tv-bg-alarm-surface tv-c-alarm"
             >
               <p className="font-bold mb-1">JSON Syntax Error:</p>
               <p>{result.error}</p>
@@ -264,8 +251,7 @@ export const JsonFormatterWorkspace: React.FC<JsonFormatterWorkspaceProps> = ({
               readOnly
               value={result.formatted}
               placeholder={tr(lang, "Formatted JSON result appears here...", "فارمیٹ شدہ جے سون یہاں ظاہر ہوگی...")}
-              className="tv-control w-full p-4 border text-sm font-mono leading-relaxed bg-transparent resize-y min-h-[240px]"
-              style={{ backgroundColor: 'var(--tv-surface-lift)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}
+              className="tv-control w-full p-4 border text-sm font-mono leading-relaxed bg-transparent resize-y min-h-[240px] tv-bg-surface-lift tv-bc-hairline tv-c-ink"
             />
           )}
         </div>

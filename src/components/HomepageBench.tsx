@@ -25,6 +25,7 @@ import {
   type ToolFilterGroup, tr, localeForLang } from '../data/benchData';
 import { benchMotionLoop } from '../lib/motionLoop';
 import { analyzeText } from '../lib/wordCounter';
+import { cssomStyle } from '../lib/cssomStyle';
 import { ScrollTiltCard } from './ScrollTiltCard';
 import { StrongToolVisual } from './StrongToolVisuals';
 import { BackgroundToolIcons } from './BackgroundToolIcons';
@@ -55,7 +56,7 @@ function LazyCategorySection({ eager, anchorId, children }: { eager: boolean; an
     return () => io.disconnect();
   }, [active, anchorId]);
   if (active) return <>{children}</>;
-  return <div ref={ref} id={anchorId} className="tv-category-section" style={{ minHeight: 720 }} aria-hidden="true" />;
+  return <div ref={ref} id={anchorId} className="tv-category-section tv-mh-720" aria-hidden="true" />;
 }
 
 interface HomepageBenchProps {
@@ -533,38 +534,38 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                   </form>
 
                   {heroQuery.trim() && (
-                    <div className="tv-card p-3.5 space-y-2 text-start" style={{ boxShadow: 'var(--tv-shadow-lift)' }}>
+                    <div className="tv-card p-3.5 space-y-2 text-start tv-bs-shadow-lift">
                       <span className="sr-only" role="status" aria-live="polite">
                         {searchMatches.length} {tr(lang, 'tools found', 'ٹولز ملے')}
                       </span>
                       {searchMatches.length > 0 ? (
                         searchMatches.slice(0, 6).map((tool) => (
-                          <button key={tool.id} type="button" onClick={() => onOpenTool(tool)} className="tv-control w-full text-start p-2.5 border flex items-center justify-between gap-3 transition-colors hover:border-[var(--tv-accent)]" style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}>
+                          <button key={tool.id} type="button" onClick={() => onOpenTool(tool)} className="tv-control w-full text-start p-2.5 border flex items-center justify-between gap-3 transition-colors hover:border-[var(--tv-accent)] tv-bg-ground tv-bc-hairline">
                             <div className="flex items-center gap-3 min-w-0">
                               <ToolIconBadge toolId={tool.id} size="sm" />
                               <div className="min-w-0">
-                                <div className="text-sm font-bold truncate" style={{ color: 'var(--tv-ink)' }}>{loc(tool.title, lang)}</div>
-                                <div className="text-xs truncate" style={{ color: 'var(--tv-ink-muted)' }}>{loc(tool.category, lang)} · {loc(tool.processingLabel, lang)}</div>
+                                <div className="text-sm font-bold truncate tv-c-ink">{loc(tool.title, lang)}</div>
+                                <div className="text-xs truncate tv-c-ink-muted">{loc(tool.category, lang)} · {loc(tool.processingLabel, lang)}</div>
                               </div>
                             </div>
-                            <ArrowRight className={`w-4 h-4 shrink-0 ${rtl ? 'rotate-180' : ''}`} style={{ color: 'var(--tv-accent-ink)' }} strokeWidth={2} aria-hidden="true" />
+                            <ArrowRight className={`w-4 h-4 shrink-0 ${rtl ? 'rotate-180' : ''} tv-c-accent-ink`} strokeWidth={2} aria-hidden="true" />
                           </button>
                         ))
                       ) : (
                         <div className="space-y-3 p-1.5">
-                          <div className="text-sm font-bold" style={{ color: 'var(--tv-ink)' }}>{t.zeroResultsTitle}</div>
-                          <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>{t.zeroResultsRelax}</p>
+                          <div className="text-sm font-bold tv-c-ink">{t.zeroResultsTitle}</div>
+                          <p className="text-xs tv-c-ink-muted">{t.zeroResultsRelax}</p>
                           {primaryWordCounter && (
-                            <button type="button" onClick={() => onOpenTool(primaryWordCounter)} className="tv-control min-h-[40px] px-4 text-xs font-semibold inline-flex items-center gap-2" style={{ backgroundColor: 'var(--tv-sage)', color: 'var(--tv-sage-contrast)' }}>
+                            <button type="button" onClick={() => onOpenTool(primaryWordCounter)} className="tv-control min-h-[40px] px-4 text-xs font-semibold inline-flex items-center gap-2 tv-bg-sage tv-c-sage-contrast">
                               <span>{t.zeroResultsNearest}</span>
                               <ArrowRight className={`w-3.5 h-3.5 ${rtl ? 'rotate-180' : ''}`} strokeWidth={1.75} aria-hidden="true" />
                             </button>
                           )}
-                          <form onSubmit={handleRequestSubmit} className="pt-2 border-t flex flex-col sm:flex-row gap-2" style={{ borderColor: 'var(--tv-hairline)' }}>
-                            <input type="text" value={requestNote} onChange={(e) => setRequestNote(e.target.value)} placeholder={t.zeroResultsRequestPlaceholder} aria-label={t.zeroResultsRequestLabel} className="tv-control flex-1 min-h-[42px] px-3 border text-xs bg-transparent" style={{ borderColor: 'var(--tv-hairline-strong)', color: 'var(--tv-ink)' }} />
-                            <button type="submit" className="tv-control min-h-[42px] px-3.5 border text-xs font-semibold" style={{ backgroundColor: 'var(--tv-surface-lift)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}>{t.zeroResultsRequestSubmit}</button>
+                          <form onSubmit={handleRequestSubmit} className="pt-2 border-t flex flex-col sm:flex-row gap-2 tv-bc-hairline">
+                            <input type="text" value={requestNote} onChange={(e) => setRequestNote(e.target.value)} placeholder={t.zeroResultsRequestPlaceholder} aria-label={t.zeroResultsRequestLabel} className="tv-control flex-1 min-h-[42px] px-3 border text-xs bg-transparent tv-bc-hairline-strong tv-c-ink" />
+                            <button type="submit" className="tv-control min-h-[42px] px-3.5 border text-xs font-semibold tv-bg-surface-lift tv-bc-hairline tv-c-ink">{t.zeroResultsRequestSubmit}</button>
                           </form>
-                          {requestSaved && <p className="text-xs font-medium" style={{ color: 'var(--tv-sage-ink)' }}>{t.zeroResultsSavedMsg}</p>}
+                          {requestSaved && <p className="text-xs font-medium tv-c-sage-ink">{t.zeroResultsSavedMsg}</p>}
                         </div>
                       )}
                     </div>
@@ -625,7 +626,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                       role="listitem"
                       onClick={() => onOpenTool(tool)}
                       className={`tv-proto-float-card tv-proto-float-${index + 1} ${isQr ? 'tv-proto-float-qr' : ''}`}
-                      style={{ animationDelay: `${index * 0.55}s` }}
+                      ref={cssomStyle({ animationDelay: `${index * 0.55}s` })}
                       aria-label={loc(tool.title, lang)}
                     >
                       {isQr ? (
@@ -654,11 +655,11 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
               <div className="flex flex-wrap items-end justify-between gap-2">
                 <div>
                   <p className="tv-proto-section-eyebrow">{tr(lang, "Mega tools", "نمایاں اوزار")}</p>
-                  <h2 className="tv-display text-3xl sm:text-4xl" style={{ color: 'var(--tv-heading-ink)' }}>
+                  <h2 className="tv-display text-3xl sm:text-4xl tv-c-heading-ink">
                     {tr(lang, "Start with the tools people need most", "سب سے زیادہ استعمال ہونے والے اوزار")}
                   </h2>
                 </div>
-                <span className="text-sm" style={{ color: 'var(--tv-ink-muted)' }}>
+                <span className="text-sm tv-c-ink-muted">
                   {tr(lang, "Ready in one click", "ایک کلک میں تیار")}
                 </span>
               </div>
@@ -677,8 +678,8 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                     </span>
                     <span className="tv-proto-mega-body">
                       <span className="min-w-0">
-                        <span className="block text-xl font-bold leading-tight" style={{ color: 'var(--tv-heading-ink)' }}>{lang === 'en' ? (PROTO_SHORT_TITLES[tool.slug] ?? loc(tool.title, lang)) : loc(tool.title, lang)}</span>
-                        <span className="mt-1.5 block text-[15px] leading-snug" style={{ color: 'var(--tv-ink-muted)' }}>{loc(tool.summary, lang)}</span>
+                        <span className="block text-xl font-bold leading-tight tv-c-heading-ink">{lang === 'en' ? (PROTO_SHORT_TITLES[tool.slug] ?? loc(tool.title, lang)) : loc(tool.title, lang)}</span>
+                        <span className="mt-1.5 block text-[15px] leading-snug tv-c-ink-muted">{loc(tool.summary, lang)}</span>
                       </span>
                       <span className="tv-proto-arrow-circle" aria-hidden="true">
                         <ArrowRight className={`w-5 h-5 ${rtl ? 'rotate-180' : ''}`} strokeWidth={2} />
@@ -694,11 +695,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
         {/* SECTION 2: Prototype moving marquee line (DEC-121, visible gentle scroll) */}
         <section
           aria-label={t.marqueeAriaLabel}
-          className="w-full max-w-full border-y py-3.5 overflow-hidden tv-marquee-viewport"
-          style={{
-            backgroundColor: 'var(--tv-surface)',
-            borderColor: 'var(--tv-hairline)',
-          }}
+          className="w-full max-w-full border-y py-3.5 overflow-hidden tv-marquee-viewport tv-bg-surface tv-bc-hairline"
           dir="ltr"
         >
           <div className="tv-marquee-track items-center gap-3 px-3">
@@ -707,12 +704,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                 key={`mq-1-${tool.id}`}
                 type="button"
                 onClick={() => onOpenTool(tool)}
-                className="tv-marquee-chip tv-control shrink-0 min-h-[44px] px-4 py-2 border inline-flex items-center gap-2.5 text-xs sm:text-sm font-bold transition-colors hover:border-[var(--tv-accent)]"
-                style={{
-                  backgroundColor: 'var(--tv-ground)',
-                  borderColor: 'var(--tv-hairline)',
-                  color: 'var(--tv-ink)',
-                }}
+                className="tv-marquee-chip tv-control shrink-0 min-h-[44px] px-4 py-2 border inline-flex items-center gap-2.5 text-xs sm:text-sm font-bold transition-colors hover:border-[var(--tv-accent)] tv-bg-ground tv-bc-hairline tv-c-ink"
                 dir={rtl ? 'rtl' : 'ltr'}
               >
                 <ToolIconBadge toolId={tool.id} size="sm" />
@@ -726,12 +718,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                 tabIndex={-1}
                 aria-hidden="true"
                 onClick={() => onOpenTool(tool)}
-                className="tv-marquee-duplicate tv-marquee-chip tv-control shrink-0 min-h-[44px] px-4 py-2 border inline-flex items-center gap-2.5 text-xs sm:text-sm font-semibold transition-colors hover:border-[var(--tv-accent)]"
-                style={{
-                  backgroundColor: 'var(--tv-ground)',
-                  borderColor: 'var(--tv-hairline)',
-                  color: 'var(--tv-ink)',
-                }}
+                className="tv-marquee-duplicate tv-marquee-chip tv-control shrink-0 min-h-[44px] px-4 py-2 border inline-flex items-center gap-2.5 text-xs sm:text-sm font-semibold transition-colors hover:border-[var(--tv-accent)] tv-bg-ground tv-bc-hairline tv-c-ink"
                 dir={rtl ? 'rtl' : 'ltr'}
               >
                 <ToolIconBadge toolId={tool.id} size="sm" />
@@ -745,21 +732,15 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
         <section id="all-tools-grid" className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 sm:pt-16 space-y-8 sm:space-y-12 scroll-mt-20">
           {selectedCategory !== 'all' && (
             <div
-              className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b text-xs sm:text-sm"
-              style={{ borderColor: 'var(--tv-hairline)' }}
+              className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b text-xs sm:text-sm tv-bc-hairline"
             >
-              <span className="font-bold" style={{ color: 'var(--tv-ink)' }}>
+              <span className="font-bold tv-c-ink">
                 {loc(TOOL_FILTER_CATEGORIES.find((c) => c.id === selectedCategory)?.label, lang)}
               </span>
               <button
                 type="button"
                 onClick={onResetCategory}
-                className="tv-control min-h-[40px] px-4 border text-xs font-semibold transition-colors hover:border-[var(--tv-accent)]"
-                style={{
-                  backgroundColor: 'var(--tv-surface)',
-                  borderColor: 'var(--tv-hairline-strong)',
-                  color: 'var(--tv-accent-ink)',
-                }}
+                className="tv-control min-h-[40px] px-4 border text-xs font-semibold transition-colors hover:border-[var(--tv-accent)] tv-bg-surface tv-bc-hairline-strong tv-c-accent-ink"
               >
                 {lang === 'hi'
                   ? `सभी ${fmt.format(TOOL_FILTER_CATEGORIES.length)} श्रेणियाँ देखें`
@@ -785,7 +766,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                 className="space-y-6 scroll-mt-20 tv-category-section"
               >
                 {/* Prototype category banner: copy + chips left, large visual right */}
-                <div className="tv-proto-category-banner" style={{ '--tv-cat-primary': cardTheme.primary, '--tv-cat-bg': cardTheme.badgeBg, '--tv-cat-border': cardTheme.cardBorder } as React.CSSProperties}>
+                <div className="tv-proto-category-banner" ref={cssomStyle({ '--tv-cat-primary': cardTheme.primary, '--tv-cat-bg': cardTheme.badgeBg, '--tv-cat-border': cardTheme.cardBorder })}>
                   <div className="min-w-0 space-y-3 relative z-10">
                     <p className="tv-proto-category-eyebrow">{CATEGORY_BANNER_COPY[cat.id] ? tr(lang, CATEGORY_BANNER_COPY[cat.id]!.eyebrow) : loc(cat.label, lang)}</p>
                     <h2 className="tv-display tv-proto-category-title">{loc(cat.label, lang)}</h2>
@@ -819,9 +800,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                       <article
                         key={tool.id}
                         className="tv-tool-card tv-proto-tool-card w-full min-w-0 p-5 h-full flex flex-col justify-between gap-4 relative overflow-hidden group"
-                        style={{
-                          borderColor: cardTheme.cardBorder,
-                        }}
+                        ref={cssomStyle({ borderColor: cardTheme.cardBorder })}
                       >
                         <div className="space-y-4 min-w-0">
                           <div className="flex items-start justify-between gap-3">
@@ -842,11 +821,11 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                               aria-label={isSaved ? `${t.savedLabel}: ${titleText}` : `${t.saveLabel}: ${titleText}`}
                               title={isSaved ? t.savedLabel : t.saveLabel}
                               className="tv-control min-h-[40px] min-w-[40px] inline-flex items-center justify-center border transition-colors shrink-0"
-                              style={{
+                              ref={cssomStyle({
                                 backgroundColor: isSaved ? cardTheme.badgeBg : 'transparent',
                                 borderColor: isSaved ? cardTheme.primary : 'var(--tv-hairline)',
                                 color: isSaved ? cardTheme.primary : 'var(--tv-ink-muted)',
-                              }}
+                              })}
                             >
                               {isSaved ? (
                                 <BookmarkCheck className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
@@ -861,12 +840,11 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                             onClick={(e) => openToolClick(e, () => onOpenTool(tool))}
                             className="w-full text-start space-y-1.5 min-w-0 block"
                           >
-                            <h3 className="text-base font-bold leading-snug line-clamp-2" style={{ color: 'var(--tv-heading-ink)' }}>
+                            <h3 className="text-base font-bold leading-snug line-clamp-2 tv-c-heading-ink">
                               {titleText}
                             </h3>
                             <p
-                              className="text-sm leading-snug line-clamp-1"
-                              style={{ color: 'var(--tv-ink-muted)' }}
+                              className="text-sm leading-snug line-clamp-1 tv-c-ink-muted"
                               title={summaryText}
                             >
                               {summaryText}
@@ -876,14 +854,14 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
 
                         <div
                           className="pt-3 border-t flex items-center justify-between gap-2 text-xs"
-                          style={{ borderColor: cardTheme.cardBorder }}
+                          ref={cssomStyle({ borderColor: cardTheme.cardBorder })}
                         >
                           <span
                             className="font-semibold px-2 py-0.5 rounded-full text-[11px] truncate"
-                            style={{
+                            ref={cssomStyle({
                               backgroundColor: cardTheme.badgeBg,
                               color: cardTheme.badgeInk,
-                            }}
+                            })}
                           >
                             {loc(cat.label, lang)}
                           </span>
@@ -893,7 +871,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                             aria-hidden="true"
                             onClick={(e) => openToolClick(e, () => onOpenTool(tool))}
                             className="inline-flex items-center gap-1 font-bold shrink-0 transition-colors"
-                            style={{ color: cardTheme.primary }}
+                            ref={cssomStyle({ color: cardTheme.primary })}
                           >
                             <span>{t.openToolCta}</span>
                             <ArrowRight
@@ -933,27 +911,22 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             {/* Quick Word Counter Tryout Card (Deep Espresso Coffee Brown + Warm Cream Light Text) */}
             <div
-              className="lg:col-span-7 tv-stage p-6 flex flex-col justify-between gap-4"
-              style={{
-                backgroundColor: 'var(--tv-espresso-card)',
-                borderColor: 'var(--tv-espresso-border)',
-                color: 'var(--tv-espresso-ink)',
-              }}
+              className="lg:col-span-7 tv-stage p-6 flex flex-col justify-between gap-4 tv-bg-espresso-card tv-bc-espresso-border tv-c-espresso-ink"
             >
               <div className="space-y-4">
-                <div className="flex items-center justify-between gap-2 pb-3 border-b" style={{ borderColor: 'var(--tv-espresso-border)' }}>
+                <div className="flex items-center justify-between gap-2 pb-3 border-b tv-bc-espresso-border">
                   <div className="flex items-center gap-2.5">
                     <ToolIconBadge toolId="word-counter" size="xs" />
-                    <span className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--tv-espresso-ink)' }}>
+                    <span className="text-xs font-bold uppercase tracking-wider tv-c-espresso-ink">
                       {t.liveBenchBadge}
                     </span>
                   </div>
-                  <span className="tv-mono text-xs font-semibold whitespace-nowrap" style={{ color: 'var(--tv-espresso-muted)' }}>
+                  <span className="tv-mono text-xs font-semibold whitespace-nowrap tv-c-espresso-muted">
                     {t.freeForever}
                   </span>
                 </div>
 
-                <label htmlFor="hero-live-preview" className="block text-xs" style={{ color: 'var(--tv-espresso-muted)' }}>
+                <label htmlFor="hero-live-preview" className="block text-xs tv-c-espresso-muted">
                   {t.liveBenchHint}
                 </label>
 
@@ -966,54 +939,37 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                     setPreviewEdited(true);
                     setPreviewText(e.target.value);
                   }}
-                  className="tv-control w-full p-3 border text-sm resize-y leading-relaxed"
-                  style={{
-                    backgroundColor: 'var(--tv-espresso-box)',
-                    borderColor: 'var(--tv-espresso-border)',
-                    color: 'var(--tv-espresso-ink)',
-                  }}
+                  className="tv-control w-full p-3 border text-sm resize-y leading-relaxed tv-bg-espresso-box tv-bc-espresso-border tv-c-espresso-ink"
                 />
 
                 <div className="grid grid-cols-3 gap-2 text-center">
                   <div
-                    className="tv-recess p-2.5 min-w-0"
-                    style={{
-                      backgroundColor: 'var(--tv-espresso-box)',
-                      borderColor: 'var(--tv-espresso-border)',
-                    }}
+                    className="tv-recess p-2.5 min-w-0 tv-bg-espresso-box tv-bc-espresso-border"
                   >
-                    <div className="tv-mono text-base font-bold" style={{ color: 'var(--tv-espresso-ink)' }}>
+                    <div className="tv-mono text-base font-bold tv-c-espresso-ink">
                       {fmt.format(previewMetrics.words)}
                     </div>
-                    <div className="text-[11px] leading-snug" style={{ color: 'var(--tv-espresso-muted)' }}>
+                    <div className="text-[11px] leading-snug tv-c-espresso-muted">
                       {t.statWords}
                     </div>
                   </div>
                   <div
-                    className="tv-recess p-2.5 min-w-0"
-                    style={{
-                      backgroundColor: 'var(--tv-espresso-box)',
-                      borderColor: 'var(--tv-espresso-border)',
-                    }}
+                    className="tv-recess p-2.5 min-w-0 tv-bg-espresso-box tv-bc-espresso-border"
                   >
-                    <div className="tv-mono text-base font-bold" style={{ color: 'var(--tv-espresso-ink)' }}>
+                    <div className="tv-mono text-base font-bold tv-c-espresso-ink">
                       {fmt.format(previewMetrics.charactersWithSpaces)}
                     </div>
-                    <div className="text-[11px] leading-snug" style={{ color: 'var(--tv-espresso-muted)' }}>
+                    <div className="text-[11px] leading-snug tv-c-espresso-muted">
                       {t.statCharsWith}
                     </div>
                   </div>
                   <div
-                    className="tv-recess p-2.5 min-w-0"
-                    style={{
-                      backgroundColor: 'var(--tv-espresso-box)',
-                      borderColor: 'var(--tv-espresso-border)',
-                    }}
+                    className="tv-recess p-2.5 min-w-0 tv-bg-espresso-box tv-bc-espresso-border"
                   >
-                    <div className="tv-mono text-base font-bold" style={{ color: 'var(--tv-espresso-ink)' }} dir="ltr">
+                    <div className="tv-mono text-base font-bold tv-c-espresso-ink" dir="ltr">
                       0 B
                     </div>
-                    <div className="text-[11px] leading-snug" style={{ color: 'var(--tv-espresso-muted)' }}>
+                    <div className="text-[11px] leading-snug tv-c-espresso-muted">
                       {tr(lang, "Uploaded", { ur: "اپلوڈ", hi: "अपलोड", ar: "مرفوع", bn: "আপলোড" })}
                     </div>
                   </div>
@@ -1024,11 +980,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                 type="button"
                 disabled={!primaryWordCounter}
                 onClick={() => primaryWordCounter && onOpenTool(primaryWordCounter)}
-                className="tv-control w-full min-h-[44px] px-4 text-sm font-bold inline-flex items-center justify-center gap-2 transition-opacity hover:opacity-90"
-                style={{
-                  backgroundColor: 'var(--tv-espresso-ink)',
-                  color: 'var(--tv-espresso-box)',
-                }}
+                className="tv-control w-full min-h-[44px] px-4 text-sm font-bold inline-flex items-center justify-center gap-2 transition-opacity hover:opacity-90 tv-bg-espresso-ink tv-c-espresso-box"
               >
                 <span>{t.openFullInstrument}</span>
                 <ArrowRight
@@ -1045,23 +997,21 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                 <div className="flex items-center justify-between gap-2">
                   <div className="inline-flex items-center gap-2 min-w-0">
                     <ShieldCheck
-                      className="w-5 h-5 shrink-0"
-                      style={{ color: 'var(--tv-sage-ink)' }}
+                      className="w-5 h-5 shrink-0 tv-c-sage-ink"
                       strokeWidth={2}
                       aria-hidden="true"
                     />
-                    <span className="text-sm font-bold leading-snug" style={{ color: 'var(--tv-ink)' }}>
+                    <span className="text-sm font-bold leading-snug tv-c-ink">
                       {t.trustCardBadge}
                     </span>
                   </div>
                   <CheckCircle2
-                    className="w-4 h-4 shrink-0"
-                    style={{ color: 'var(--tv-accent-ink)' }}
+                    className="w-4 h-4 shrink-0 tv-c-accent-ink"
                     strokeWidth={2}
                     aria-hidden="true"
                   />
                 </div>
-                <p className="text-sm leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
+                <p className="text-sm leading-relaxed tv-c-ink-muted">
                   {t.trustCardSub}
                 </p>
               </div>
@@ -1075,10 +1025,10 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
           <aside className="tv-recess p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="tv-smallcaps text-[11px]" style={{ color: 'var(--tv-accent-ink)' }}>
+                <p className="tv-smallcaps text-[11px] tv-c-accent-ink">
                   {t.ledgerEyebrow}
                 </p>
-                <h2 className="text-lg font-bold" style={{ color: 'var(--tv-heading-ink)' }}>
+                <h2 className="text-lg font-bold tv-c-heading-ink">
                   {t.savedHeading}
                 </h2>
               </div>
@@ -1086,8 +1036,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                 <button
                   type="button"
                   onClick={onClearHistory}
-                  className="text-xs font-semibold underline min-h-[40px] inline-flex items-center"
-                  style={{ color: 'var(--tv-ink-muted)' }}
+                  className="text-xs font-semibold underline min-h-[40px] inline-flex items-center tv-c-ink-muted"
                 >
                   {t.clearHistory}
                 </button>
@@ -1101,20 +1050,14 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                     key={item.id}
                     type="button"
                     onClick={() => onOpenTool(item)}
-                    className="tv-control text-start p-3 border min-h-[48px] flex items-center justify-between gap-3 transition-colors hover:border-[var(--tv-accent)]"
-                    style={{
-                      backgroundColor: 'var(--tv-surface)',
-                      borderColor: 'var(--tv-hairline)',
-                      color: 'var(--tv-ink)',
-                    }}
+                    className="tv-control text-start p-3 border min-h-[48px] flex items-center justify-between gap-3 transition-colors hover:border-[var(--tv-accent)] tv-bg-surface tv-bc-hairline tv-c-ink"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <ToolIconBadge toolId={item.id} size="xs" />
                       <span className="text-xs font-bold truncate">{loc(item.title, lang)}</span>
                     </div>
                     <ArrowRight
-                      className={`w-4 h-4 shrink-0 ${rtl ? 'rotate-180' : ''}`}
-                      style={{ color: 'var(--tv-accent-ink)' }}
+                      className={`w-4 h-4 shrink-0 ${rtl ? 'rotate-180' : ''} tv-c-accent-ink`}
                       strokeWidth={1.75}
                       aria-hidden="true"
                     />
@@ -1122,7 +1065,7 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                 ))}
               </div>
             ) : (
-              <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
+              <p className="text-sm sm:text-base leading-relaxed tv-c-ink-muted">
                 {t.savedEmpty}
               </p>
             )}
@@ -1131,10 +1074,10 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
           {/* Honest Guarantees */}
           <div className="space-y-8">
             <div className="space-y-2 max-w-2xl">
-              <p className="tv-smallcaps text-xs" style={{ color: 'var(--tv-accent-ink)' }}>
+              <p className="tv-smallcaps text-xs tv-c-accent-ink">
                 {t.privacyEyebrow}
               </p>
-              <h2 className="tv-display text-2xl sm:text-3xl text-balance" style={{ color: 'var(--tv-heading-ink)' }}>
+              <h2 className="tv-display text-2xl sm:text-3xl text-balance tv-c-heading-ink">
                 {t.privacyHeading}
               </h2>
             </div>
@@ -1144,19 +1087,19 @@ export const HomepageBench: React.FC<HomepageBenchProps> = ({
                 <ScrollTiltCard key={point.title} className="h-full w-full min-w-0">
                   <div className="tv-card w-full min-w-0 p-6 h-full space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="tv-mono text-xs font-bold" style={{ color: 'var(--tv-accent-ink)' }} dir="ltr">
+                      <span className="tv-mono text-xs font-bold tv-c-accent-ink" dir="ltr">
                         0{idx + 1}
                       </span>
                       {idx === 0 ? (
-                        <WifiOff className="w-4 h-4" style={{ color: 'var(--tv-sage-ink)' }} strokeWidth={1.75} aria-hidden="true" />
+                        <WifiOff className="w-4 h-4 tv-c-sage-ink" strokeWidth={1.75} aria-hidden="true" />
                       ) : (
-                        <Sparkles className="w-4 h-4" style={{ color: 'var(--tv-accent-ink)' }} strokeWidth={1.75} aria-hidden="true" />
+                        <Sparkles className="w-4 h-4 tv-c-accent-ink" strokeWidth={1.75} aria-hidden="true" />
                       )}
                     </div>
-                    <h3 className="text-lg font-bold" style={{ color: 'var(--tv-heading-ink)' }}>
+                    <h3 className="text-lg font-bold tv-c-heading-ink">
                       {point.title}
                     </h3>
-                    <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
+                    <p className="text-sm sm:text-base leading-relaxed tv-c-ink-muted">
                       {point.body}
                     </p>
                   </div>

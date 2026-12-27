@@ -30,11 +30,7 @@ export const ToolBreadcrumbBar: React.FC<ToolBreadcrumbBarProps> = ({
 
   return (
     <div
-      className="border-b"
-      style={{
-        backgroundColor: 'color-mix(in srgb, var(--tv-surface) 88%, transparent)',
-        borderColor: 'var(--tv-hairline)',
-      }}
+      className="border-b tv-bg-color-mix-in-srgb-surface-88pct-transparent tv-bc-hairline"
     >
       <nav
         aria-label={
@@ -48,8 +44,7 @@ export const ToolBreadcrumbBar: React.FC<ToolBreadcrumbBarProps> = ({
             e.preventDefault();
             onBackHome();
           }}
-          className="inline-flex items-center gap-1.5 py-1 px-1.5 rounded hover:underline whitespace-nowrap"
-          style={{ color: 'var(--tv-ink-muted)' }}
+          className="inline-flex items-center gap-1.5 py-1 px-1.5 rounded hover:underline whitespace-nowrap tv-c-ink-muted"
         >
           <Home className="w-3.5 h-3.5 shrink-0" strokeWidth={1.9} aria-hidden="true" />
           <span>
@@ -58,8 +53,7 @@ export const ToolBreadcrumbBar: React.FC<ToolBreadcrumbBarProps> = ({
         </a>
 
         <ChevronRight
-          className={`w-3.5 h-3.5 shrink-0 ${rtl ? 'rotate-180' : ''}`}
-          style={{ color: 'var(--tv-ink-faint)' }}
+          className={`w-3.5 h-3.5 shrink-0 ${rtl ? 'rotate-180' : ''} tv-c-ink-faint`}
           aria-hidden="true"
         />
 
@@ -69,21 +63,18 @@ export const ToolBreadcrumbBar: React.FC<ToolBreadcrumbBarProps> = ({
             e.preventDefault();
             onSelectCategory(categoryId);
           }}
-          className="py-1 px-1.5 rounded hover:underline whitespace-nowrap"
-          style={{ color: 'var(--tv-accent-ink)' }}
+          className="py-1 px-1.5 rounded hover:underline whitespace-nowrap tv-c-accent-ink"
         >
           {loc(categoryMeta.label, lang)}
         </a>
 
         <ChevronRight
-          className={`w-3.5 h-3.5 shrink-0 ${rtl ? 'rotate-180' : ''}`}
-          style={{ color: 'var(--tv-ink-faint)' }}
+          className={`w-3.5 h-3.5 shrink-0 ${rtl ? 'rotate-180' : ''} tv-c-ink-faint`}
           aria-hidden="true"
         />
 
         <span
-          className="py-1 px-1.5 font-semibold truncate max-w-[220px] sm:max-w-md"
-          style={{ color: 'var(--tv-ink)' }}
+          className="py-1 px-1.5 font-semibold truncate max-w-[220px] sm:max-w-md tv-c-ink"
           aria-current="page"
         >
           {loc(tool.title, lang)}
@@ -109,7 +100,7 @@ export const MobileToolSteps: React.FC<MobileToolStepsProps> = ({ lang }) => {
     tr(lang, 'Step 3: Download', 'مرحلہ 3: ڈاؤن لوڈ'),
   ];
   return (
-    <div className="md:hidden border-b" style={{ borderColor: 'var(--tv-hairline)', backgroundColor: 'var(--tv-surface)' }}>
+    <div className="md:hidden border-b tv-bc-hairline tv-bg-surface">
       <ol
         aria-label={tr(lang, 'How to use this tool', 'یہ آلہ کیسے استعمال کریں')}
         className="max-w-7xl mx-auto px-4 py-2.5 flex items-center gap-1.5 list-none m-0"
@@ -117,17 +108,12 @@ export const MobileToolSteps: React.FC<MobileToolStepsProps> = ({ lang }) => {
         {steps.map((label, index) => (
           <li key={label} className="flex items-center gap-1.5 min-w-0">
             <span
-              className="inline-flex items-center min-h-[36px] px-2.5 rounded-full border text-[12px] font-bold whitespace-nowrap"
-              style={{
-                borderColor: index === 0 ? 'var(--tv-accent)' : 'var(--tv-hairline-strong)',
-                backgroundColor: index === 0 ? 'var(--tv-surface-lift)' : 'var(--tv-ground)',
-                color: 'var(--tv-ink)',
-              }}
+              className={`inline-flex items-center min-h-[36px] px-2.5 rounded-full border text-[12px] font-bold whitespace-nowrap tv-c-ink ${index === 0 ? 'tv-bc-accent' : 'tv-bc-hairline-strong'} ${index === 0 ? 'tv-bg-surface-lift' : 'tv-bg-ground'}`}
             >
               {label}
             </span>
             {index < steps.length - 1 && (
-              <ArrowRight className={`w-3.5 h-3.5 shrink-0 ${isRtlLang(lang) ? 'rotate-180' : ''}`} style={{ color: 'var(--tv-accent-ink)' }} aria-hidden="true" />
+              <ArrowRight className={`w-3.5 h-3.5 shrink-0 ${isRtlLang(lang) ? 'rotate-180' : ''} tv-c-accent-ink`} aria-hidden="true" />
             )}
           </li>
         ))}
@@ -175,11 +161,10 @@ export const ToolRelatedStrip: React.FC<ToolRelatedStripProps> = ({
       className="max-w-7xl mx-auto px-4 sm:px-6 pb-16 pt-4 space-y-6"
     >
       <div
-        className="pt-8 border-t flex flex-wrap items-center justify-between gap-4"
-        style={{ borderColor: 'var(--tv-hairline)' }}
+        className="pt-8 border-t flex flex-wrap items-center justify-between gap-4 tv-bc-hairline"
       >
         <div className="space-y-1">
-          <h2 className="tv-display text-xl sm:text-2xl m-0" style={{ color: 'var(--tv-ink)' }}>
+          <h2 className="tv-display text-xl sm:text-2xl m-0 tv-c-ink">
             {lang === 'ur'
               ? `${categoryLabel} میں متعلقہ اوزار`
               : lang === 'hi'
@@ -190,7 +175,7 @@ export const ToolRelatedStrip: React.FC<ToolRelatedStripProps> = ({
                     ? `${categoryLabel}-এ সম্পর্কিত টুল`
                     : `Related in ${categoryLabel}`}
           </h2>
-          <p className="text-xs sm:text-sm m-0" style={{ color: 'var(--tv-ink-muted)' }}>
+          <p className="text-xs sm:text-sm m-0 tv-c-ink-muted">
             {tr(lang, "Jump straight to another local utility or return to this category.", { ur: "فوری طور پر کسی دوسرے براؤزر آلے پر جائیں یا واپس جائیں۔", hi: "तुरंत किसी अन्य स्थानीय टूल पर जाएँ या इस श्रेणी पर लौटें।", ar: "انتقل مباشرة إلى أداة محلية أخرى أو عُد إلى هذا القسم.", bn: "সরাসরি অন্য কোনো স্থানীয় টুলে যান অথবা এই বিভাগে ফিরুন।" })}
           </p>
         </div>
@@ -199,12 +184,7 @@ export const ToolRelatedStrip: React.FC<ToolRelatedStripProps> = ({
           <button
             type="button"
             onClick={() => onSelectCategory(categoryId)}
-            className="tv-control min-h-[40px] px-4 border text-xs font-semibold inline-flex items-center gap-1.5 transition-colors hover:border-[var(--tv-accent)]"
-            style={{
-              backgroundColor: 'var(--tv-surface)',
-              borderColor: 'var(--tv-hairline-strong)',
-              color: 'var(--tv-ink)',
-            }}
+            className="tv-control min-h-[40px] px-4 border text-xs font-semibold inline-flex items-center gap-1.5 transition-colors hover:border-[var(--tv-accent)] tv-bg-surface tv-bc-hairline-strong tv-c-ink"
           >
             <ArrowLeft className={`w-3.5 h-3.5 ${rtl ? 'rotate-180' : ''}`} aria-hidden="true" />
             <span>
@@ -222,12 +202,7 @@ export const ToolRelatedStrip: React.FC<ToolRelatedStripProps> = ({
           <button
             type="button"
             onClick={onBackHome}
-            className="tv-control min-h-[40px] px-4 border text-xs font-semibold inline-flex items-center gap-1.5 transition-colors hover:border-[var(--tv-accent)]"
-            style={{
-              backgroundColor: 'var(--tv-primary)',
-              borderColor: 'var(--tv-primary)',
-              color: 'var(--tv-primary-contrast)',
-            }}
+            className="tv-control min-h-[40px] px-4 border text-xs font-semibold inline-flex items-center gap-1.5 transition-colors hover:border-[var(--tv-accent)] tv-bg-primary tv-bc-primary tv-c-primary-contrast"
           >
             <span>
               {lang === 'ur'
@@ -262,17 +237,16 @@ export const ToolRelatedStrip: React.FC<ToolRelatedStripProps> = ({
               <div className="flex items-center gap-3 min-w-0">
                 <ToolIconBadge toolId={rel.id} size="md" />
                 <div className="min-w-0 space-y-0.5">
-                  <div className="text-sm font-bold truncate" style={{ color: 'var(--tv-ink)' }}>
+                  <div className="text-sm font-bold truncate tv-c-ink">
                     {loc(rel.title, lang)}
                   </div>
-                  <div className="text-xs truncate" style={{ color: 'var(--tv-ink-muted)' }}>
+                  <div className="text-xs truncate tv-c-ink-muted">
                     {loc(rel.summary, lang)}
                   </div>
                 </div>
               </div>
               <ArrowRight
-                className={`tv-tool-arrow w-4 h-4 shrink-0 ${rtl ? 'rotate-180' : ''}`}
-                style={{ color: 'var(--tv-accent-ink)' }}
+                className={`tv-tool-arrow w-4 h-4 shrink-0 ${rtl ? 'rotate-180' : ''} tv-c-accent-ink`}
                 aria-hidden="true"
               />
             </a>

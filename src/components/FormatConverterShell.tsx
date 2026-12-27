@@ -229,20 +229,19 @@ export const FormatConverterShell: React.FC<FormatConverterShellProps> = ({
     return (
       <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-12 pb-16 space-y-6">
         <div className="tv-stage p-6 sm:p-8 space-y-4">
-          <p className="tv-smallcaps text-xs" style={{ color: 'var(--tv-gold-ink)' }}>
+          <p className="tv-smallcaps text-xs tv-c-gold-ink">
             {tr(lang, "Editorial review", "ادارتی جائزہ")}
           </p>
-          <h1 className="tv-display text-3xl sm:text-4xl" style={{ color: 'var(--tv-heading-ink)' }}>
+          <h1 className="tv-display text-3xl sm:text-4xl tv-c-heading-ink">
             {loc(benchTool.title, lang)}
           </h1>
-          <p className="text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
+          <p className="text-base leading-relaxed tv-c-ink-muted">
             {tr(lang, "This format converter is temporarily paused for editorial review.", "یہ فارمیٹ کنورٹر اس وقت عارضی جائزے کے تحت موقوف ہے۔")}
           </p>
           <button
             type="button"
             onClick={onBackHome}
-            className="tv-control min-h-[44px] px-5 py-2.5 text-sm font-semibold"
-            style={{ backgroundColor: 'var(--tv-ink)', color: 'var(--tv-ground)' }}
+            className="tv-control min-h-[44px] px-5 py-2.5 text-sm font-semibold tv-bg-ink tv-c-ground"
           >
             {t.backToBench}
           </button>
@@ -258,12 +257,7 @@ export const FormatConverterShell: React.FC<FormatConverterShellProps> = ({
         <button
           type="button"
           onClick={onBackHome}
-          className="tv-control inline-flex items-center gap-2 min-h-[44px] px-4 border text-sm font-medium transition-colors"
-          style={{
-            backgroundColor: 'var(--tv-surface)',
-            borderColor: 'var(--tv-hairline)',
-            color: 'var(--tv-ink)',
-          }}
+          className="tv-control inline-flex items-center gap-2 min-h-[44px] px-4 border text-sm font-medium transition-colors tv-bg-surface tv-bc-hairline tv-c-ink"
         >
           <ArrowLeft
             className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''}`}
@@ -277,12 +271,7 @@ export const FormatConverterShell: React.FC<FormatConverterShellProps> = ({
           type="button"
           onClick={onToggleSave}
           aria-pressed={isSaved}
-          className="tv-control inline-flex items-center gap-2 min-h-[44px] px-4 border text-sm font-medium transition-colors"
-          style={{
-            backgroundColor: isSaved ? 'var(--tv-surface-lift)' : 'var(--tv-surface)',
-            borderColor: isSaved ? 'var(--tv-gold)' : 'var(--tv-hairline)',
-            color: isSaved ? 'var(--tv-gold-ink)' : 'var(--tv-ink)',
-          }}
+          className={`tv-control inline-flex items-center gap-2 min-h-[44px] px-4 border text-sm font-medium transition-colors ${isSaved ? 'tv-bg-surface-lift' : 'tv-bg-surface'} ${isSaved ? 'tv-bc-gold' : 'tv-bc-hairline'} ${isSaved ? 'tv-c-gold-ink' : 'tv-c-ink'}`}
         >
           {isSaved ? (
             <BookmarkCheck className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
@@ -296,18 +285,18 @@ export const FormatConverterShell: React.FC<FormatConverterShellProps> = ({
       {/* Hero Header */}
       <header className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="tv-smallcaps text-xs tracking-wider" style={{ color: 'var(--tv-gold-ink)' }}>
+          <span className="tv-smallcaps text-xs tracking-wider tv-c-gold-ink">
             {loc(benchTool.category, lang)}
           </span>
-          <span aria-hidden="true" style={{ color: 'var(--tv-hairline-strong)' }}>·</span>
-          <span className="tv-mono text-xs font-semibold" style={{ color: 'var(--tv-sage-ink)' }}>
+          <span aria-hidden="true" className="tv-c-hairline-strong">·</span>
+          <span className="tv-mono text-xs font-semibold tv-c-sage-ink">
             {tr(lang, "Files stay on your device", "فائلیں آپ کے آلے پر رہتی ہیں")}
           </span>
         </div>
-        <h1 className="tv-display text-3xl sm:text-4xl leading-tight" style={{ color: 'var(--tv-heading-ink)' }}>
+        <h1 className="tv-display text-3xl sm:text-4xl leading-tight tv-c-heading-ink">
           {loc(benchTool.title, lang)}
         </h1>
-        <p className="text-base leading-relaxed max-w-3xl" style={{ color: 'var(--tv-ink-muted)' }}>
+        <p className="text-base leading-relaxed max-w-3xl tv-c-ink-muted">
           {loc(benchTool.summary, lang)}
         </p>
       </header>
@@ -315,25 +304,19 @@ export const FormatConverterShell: React.FC<FormatConverterShellProps> = ({
       {/* FormatConverterShell Main Workspace */}
       <section
         aria-label={loc(benchTool.title, lang)}
-        className="tv-stage p-5 sm:p-8 space-y-6"
-        style={{ borderColor: 'var(--tv-hairline-strong)' }}
+        className="tv-stage p-5 sm:p-8 space-y-6 tv-bc-hairline-strong"
       >
         {/* Source Format / Swap / Target Format Controls */}
         <div className="grid grid-cols-1 md:grid-cols-11 gap-4 items-end">
           <div className="md:col-span-5 space-y-2">
-            <label htmlFor={fromSelectId} className="block text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
+            <label htmlFor={fromSelectId} className="block text-sm font-semibold tv-c-ink">
               {tr(lang, "From format", "بنیادی فارمیٹ (Source)")}
             </label>
             <select
               id={fromSelectId}
               value={fromFormatId}
               onChange={(e) => handleFromChange(e.target.value as DataFormatId)}
-              className="tv-control w-full min-h-[48px] px-3.5 border text-sm font-medium"
-              style={{
-                backgroundColor: 'var(--tv-surface-lift)',
-                borderColor: 'var(--tv-hairline-strong)',
-                color: 'var(--tv-ink)',
-              }}
+              className="tv-control w-full min-h-[48px] px-3.5 border text-sm font-medium tv-bg-surface-lift tv-bc-hairline-strong tv-c-ink"
             >
               {DATA_FORMATS.map((fmt) => (
                 <option key={fmt.id} value={fmt.id}>
@@ -348,31 +331,21 @@ export const FormatConverterShell: React.FC<FormatConverterShellProps> = ({
               type="button"
               onClick={handleSwap}
               aria-label={tr(lang, "Swap formats", "فارمیٹ آپس میں بدلیں")}
-              className="tv-control w-full min-h-[48px] px-3 border inline-flex items-center justify-center gap-2 text-sm font-semibold transition-colors hover:border-[var(--tv-gold)]"
-              style={{
-                backgroundColor: 'var(--tv-surface-lift)',
-                borderColor: 'var(--tv-hairline-strong)',
-                color: 'var(--tv-gold-ink)',
-              }}
+              className="tv-control w-full min-h-[48px] px-3 border inline-flex items-center justify-center gap-2 text-sm font-semibold transition-colors hover:border-[var(--tv-gold)] tv-bg-surface-lift tv-bc-hairline-strong tv-c-gold-ink"
             >
               <ArrowRightLeft className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
 
           <div className="md:col-span-5 space-y-2">
-            <label htmlFor={toSelectId} className="block text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
+            <label htmlFor={toSelectId} className="block text-sm font-semibold tv-c-ink">
               {tr(lang, "To format", "مطلوبہ فارمیٹ (Target)")}
             </label>
             <select
               id={toSelectId}
               value={toFormatId}
               onChange={(e) => setToFormatId(e.target.value as DataFormatId)}
-              className="tv-control w-full min-h-[48px] px-3.5 border text-sm font-medium"
-              style={{
-                backgroundColor: 'var(--tv-surface-lift)',
-                borderColor: 'var(--tv-hairline-strong)',
-                color: 'var(--tv-ink)',
-              }}
+              className="tv-control w-full min-h-[48px] px-3.5 border text-sm font-medium tv-bg-surface-lift tv-bc-hairline-strong tv-c-ink"
             >
               {DATA_FORMATS.map((fmt) => (
                 <option key={fmt.id} value={fmt.id}>
@@ -397,14 +370,9 @@ export const FormatConverterShell: React.FC<FormatConverterShellProps> = ({
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="tv-control inline-flex items-center gap-2 min-h-[42px] px-4 border text-xs font-semibold transition-colors hover:border-[var(--tv-gold)]"
-              style={{
-                backgroundColor: 'var(--tv-surface-lift)',
-                borderColor: 'var(--tv-hairline-strong)',
-                color: 'var(--tv-ink)',
-              }}
+              className="tv-control inline-flex items-center gap-2 min-h-[42px] px-4 border text-xs font-semibold transition-colors hover:border-[var(--tv-gold)] tv-bg-surface-lift tv-bc-hairline-strong tv-c-ink"
             >
-              <Upload className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} aria-hidden="true" />
+              <Upload className="w-4 h-4 tv-c-gold-ink" aria-hidden="true" />
               <span>
                 {lang === 'ur'
                   ? `مقامی ${activeFromMeta.ext} فائل منتخب کریں`
@@ -419,14 +387,9 @@ export const FormatConverterShell: React.FC<FormatConverterShellProps> = ({
                 setLocalFileInfo(null);
                 setFileReadError(null);
               }}
-              className="tv-control inline-flex items-center gap-1.5 min-h-[42px] px-3.5 border text-xs font-semibold transition-colors"
-              style={{
-                backgroundColor: 'var(--tv-surface)',
-                borderColor: 'var(--tv-hairline)',
-                color: 'var(--tv-ink)',
-              }}
+              className="tv-control inline-flex items-center gap-1.5 min-h-[42px] px-3.5 border text-xs font-semibold transition-colors tv-bg-surface tv-bc-hairline tv-c-ink"
             >
-              <FileCode2 className="w-3.5 h-3.5" style={{ color: 'var(--tv-accent-ink)' }} aria-hidden="true" />
+              <FileCode2 className="w-3.5 h-3.5 tv-c-accent-ink" aria-hidden="true" />
               <span>{tr(lang, "Load sample", "نمونہ لوڈ کریں")}</span>
             </button>
 
@@ -437,27 +400,17 @@ export const FormatConverterShell: React.FC<FormatConverterShellProps> = ({
                 setLocalFileInfo(null);
                 setFileReadError(null);
               }}
-              className="tv-control inline-flex items-center gap-1.5 min-h-[42px] px-3.5 border text-xs font-semibold transition-colors"
-              style={{
-                backgroundColor: 'var(--tv-surface)',
-                borderColor: 'var(--tv-hairline)',
-                color: 'var(--tv-ink-muted)',
-              }}
+              className="tv-control inline-flex items-center gap-1.5 min-h-[42px] px-3.5 border text-xs font-semibold transition-colors tv-bg-surface tv-bc-hairline tv-c-ink-muted"
             >
               <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{t.clearText}</span>
             </button>
           </div>
 
-          <div className="tv-mono text-xs flex flex-wrap items-center gap-2" style={{ color: 'var(--tv-ink-muted)' }}>
+          <div className="tv-mono text-xs flex flex-wrap items-center gap-2 tv-c-ink-muted">
             {localFileInfo && (
               <span
-                className="px-2.5 py-1 rounded border"
-                style={{
-                  backgroundColor: 'var(--tv-ground)',
-                  borderColor: 'var(--tv-hairline)',
-                  color: 'var(--tv-sage-ink)',
-                }}
+                className="px-2.5 py-1 rounded border tv-bg-ground tv-bc-hairline tv-c-sage-ink"
                 dir="ltr"
               >
                 {localFileInfo.name} ({formatLocalBytes(localFileInfo.size)} · processed on your device)
@@ -474,12 +427,12 @@ export const FormatConverterShell: React.FC<FormatConverterShellProps> = ({
           {/* Input Pane */}
           <div className="space-y-2 flex flex-col">
             <div className="flex items-center justify-between gap-2">
-              <label htmlFor={inputAreaId} className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
+              <label htmlFor={inputAreaId} className="text-sm font-semibold tv-c-ink">
                 {lang === 'ur'
                   ? `ان پٹ (${activeFromMeta.label.ur})`
                   : `Input (${activeFromMeta.shortName})`}
               </label>
-              <span className="tv-mono text-xs" style={{ color: 'var(--tv-ink-muted)' }} dir="ltr">
+              <span className="tv-mono text-xs tv-c-ink-muted" dir="ltr">
                 {activeFromMeta.ext}
               </span>
             </div>
@@ -494,19 +447,14 @@ export const FormatConverterShell: React.FC<FormatConverterShellProps> = ({
               spellCheck={false}
               rows={11}
               placeholder={activeFromMeta.sampleInput}
-              className="tv-control tv-mono w-full flex-1 min-h-[260px] p-4 border text-xs sm:text-sm leading-relaxed resize-y"
-              style={{
-                backgroundColor: 'var(--tv-ground)',
-                borderColor: 'var(--tv-hairline-strong)',
-                color: 'var(--tv-ink)',
-              }}
+              className="tv-control tv-mono w-full flex-1 min-h-[260px] p-4 border text-xs sm:text-sm leading-relaxed resize-y tv-bg-ground tv-bc-hairline-strong tv-c-ink"
             />
           </div>
 
           {/* Output Pane */}
           <div className="space-y-2 flex flex-col">
             <div className="flex items-center justify-between gap-2">
-              <label htmlFor={outputAreaId} className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
+              <label htmlFor={outputAreaId} className="text-sm font-semibold tv-c-ink">
                 {lang === 'ur'
                   ? `نتیجہ (${activeToMeta.label.ur})`
                   : `Converted output (${activeToMeta.shortName})`}
@@ -516,12 +464,7 @@ export const FormatConverterShell: React.FC<FormatConverterShellProps> = ({
                   type="button"
                   disabled={!formatOutput?.outputText}
                   onClick={handleCopyOutput}
-                  className="tv-control inline-flex items-center gap-1.5 min-h-[34px] px-3 border text-xs font-semibold transition-colors disabled:opacity-40"
-                  style={{
-                    backgroundColor: 'var(--tv-surface-lift)',
-                    borderColor: 'var(--tv-hairline-strong)',
-                    color: copied ? 'var(--tv-sage-ink)' : 'var(--tv-ink)',
-                  }}
+                  className={`tv-control inline-flex items-center gap-1.5 min-h-[34px] px-3 border text-xs font-semibold transition-colors disabled:opacity-40 tv-bg-surface-lift tv-bc-hairline-strong ${copied ? 'tv-c-sage-ink' : 'tv-c-ink'}`}
                 >
                   {copied ? (
                     <Check className="w-3.5 h-3.5" aria-hidden="true" />
@@ -535,11 +478,7 @@ export const FormatConverterShell: React.FC<FormatConverterShellProps> = ({
                   type="button"
                   disabled={!formatOutput?.outputText}
                   onClick={handleDownloadOutput}
-                  className="tv-control inline-flex items-center gap-1.5 min-h-[34px] px-3 text-xs font-semibold transition-opacity hover:opacity-90 disabled:opacity-40"
-                  style={{
-                    backgroundColor: 'var(--tv-primary)',
-                    color: 'var(--tv-primary-contrast)',
-                  }}
+                  className="tv-control inline-flex items-center gap-1.5 min-h-[34px] px-3 text-xs font-semibold transition-opacity hover:opacity-90 disabled:opacity-40 tv-bg-primary tv-c-primary-contrast"
                 >
                   <Download className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>
@@ -554,11 +493,7 @@ export const FormatConverterShell: React.FC<FormatConverterShellProps> = ({
             {fileReadError ? (
               <div
                 role="alert"
-                className="tv-recess flex-1 min-h-[260px] p-5 border flex items-start gap-3 text-sm"
-                style={{
-                  borderColor: 'var(--tv-alarm)',
-                  color: 'var(--tv-alarm)',
-                }}
+                className="tv-recess flex-1 min-h-[260px] p-5 border flex items-start gap-3 text-sm tv-bc-alarm tv-c-alarm"
               >
                 <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
                 <span>{fileReadError}</span>
@@ -566,11 +501,7 @@ export const FormatConverterShell: React.FC<FormatConverterShellProps> = ({
             ) : executionResult && !executionResult.ok ? (
               <div
                 role="alert"
-                className="tv-recess flex-1 min-h-[260px] p-5 border flex items-start gap-3 text-sm"
-                style={{
-                  borderColor: 'var(--tv-alarm)',
-                  color: 'var(--tv-alarm)',
-                }}
+                className="tv-recess flex-1 min-h-[260px] p-5 border flex items-start gap-3 text-sm tv-bc-alarm tv-c-alarm"
               >
                 <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
                 <span>{executionResult.error}</span>
@@ -583,12 +514,7 @@ export const FormatConverterShell: React.FC<FormatConverterShellProps> = ({
                 dir="ltr"
                 spellCheck={false}
                 rows={11}
-                className="tv-control tv-mono w-full flex-1 min-h-[260px] p-4 border text-xs sm:text-sm leading-relaxed resize-y"
-                style={{
-                  backgroundColor: 'var(--tv-surface-lift)',
-                  borderColor: 'var(--tv-hairline-strong)',
-                  color: 'var(--tv-ink)',
-                }}
+                className="tv-control tv-mono w-full flex-1 min-h-[260px] p-4 border text-xs sm:text-sm leading-relaxed resize-y tv-bg-surface-lift tv-bc-hairline-strong tv-c-ink"
               />
             )}
           </div>
@@ -596,19 +522,18 @@ export const FormatConverterShell: React.FC<FormatConverterShellProps> = ({
 
         {/* Convention & Execution Footer */}
         <div
-          className="tv-recess p-4 border flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
-          style={{ borderColor: 'var(--tv-hairline)' }}
+          className="tv-recess p-4 border flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs tv-bc-hairline"
         >
           <div className="space-y-1 min-w-0">
-            <span className="font-semibold block" style={{ color: 'var(--tv-ink)' }}>
+            <span className="font-semibold block tv-c-ink">
               {tr(lang, "Format rules applied:", "فارمیٹ قواعد:")}
             </span>
-            <span className="block leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
+            <span className="block leading-relaxed tv-c-ink-muted">
               {tr(lang, "XML root is <root>; SQL generates INSERT INTO data (...); YAML uses 2-space indent; CSV & TSV values remain strings in JSON; TXT ↔ MD keeps exact text.", "XML میں <root>، SQL میں INSERT INTO data (...) VALUES (...);، YAML میں 2-اسپیس انڈینٹ، CSV/TSV قدریں سٹرنگ رہتی ہیں، اور TXT ↔ MD متن جوں کا توں رہتا ہے۔")}
             </span>
           </div>
 
-          <div className="tv-mono flex flex-wrap items-center gap-3 shrink-0" dir="ltr" style={{ color: 'var(--tv-sage-ink)' }}>
+          <div className="tv-mono flex flex-wrap items-center gap-3 shrink-0 tv-c-sage-ink" dir="ltr">
             {formatOutput && (
               <span>
                 {formatOutput.recordCount} {formatOutput.recordCount === 1 ? 'record' : 'records'} · {formatLocalBytes(formatOutput.outputBytes)}
@@ -626,8 +551,8 @@ export const FormatConverterShell: React.FC<FormatConverterShellProps> = ({
         <section className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} aria-hidden="true" />
-              <h2 className="tv-display text-xl sm:text-2xl m-0" style={{ color: 'var(--tv-heading-ink)' }}>
+              <Sparkles className="w-4 h-4 tv-c-gold-ink" aria-hidden="true" />
+              <h2 className="tv-display text-xl sm:text-2xl m-0 tv-c-heading-ink">
                 {tr(lang, "Related format converters", "متعلقہ فارمیٹ کنورٹرز")}
               </h2>
             </div>
@@ -636,12 +561,7 @@ export const FormatConverterShell: React.FC<FormatConverterShellProps> = ({
               <button
                 type="button"
                 onClick={onBackCategory}
-                className="tv-control min-h-[38px] px-3.5 border text-xs font-semibold inline-flex items-center gap-1.5 transition-colors hover:border-[var(--tv-accent)]"
-                style={{
-                  backgroundColor: 'var(--tv-surface)',
-                  borderColor: 'var(--tv-hairline-strong)',
-                  color: 'var(--tv-accent-ink)',
-                }}
+                className="tv-control min-h-[38px] px-3.5 border text-xs font-semibold inline-flex items-center gap-1.5 transition-colors hover:border-[var(--tv-accent)] tv-bg-surface tv-bc-hairline-strong tv-c-accent-ink"
               >
                 <span>
                   {lang === 'ur'
@@ -665,16 +585,15 @@ export const FormatConverterShell: React.FC<FormatConverterShellProps> = ({
                 className="tv-tool-card p-4 flex items-center justify-between gap-3 transition-colors hover:border-[var(--tv-gold)]"
               >
                 <div className="min-w-0">
-                  <div className="text-sm font-bold truncate" style={{ color: 'var(--tv-ink)' }}>
+                  <div className="text-sm font-bold truncate tv-c-ink">
                     {loc(rel.metadata.title, lang)}
                   </div>
-                  <div className="tv-mono text-xs truncate" style={{ color: 'var(--tv-ink-muted)' }} dir="ltr">
+                  <div className="tv-mono text-xs truncate tv-c-ink-muted" dir="ltr">
                     {rel.metadata.defaultFromUnit?.toUpperCase()} → {rel.metadata.defaultToUnit?.toUpperCase()}
                   </div>
                 </div>
                 <ArrowRight
-                  className={`w-4 h-4 shrink-0 ${isRtlLang(lang) ? 'rotate-180' : ''}`}
-                  style={{ color: 'var(--tv-gold-ink)' }}
+                  className={`w-4 h-4 shrink-0 ${isRtlLang(lang) ? 'rotate-180' : ''} tv-c-gold-ink`}
                   aria-hidden="true"
                 />
               </a>
@@ -687,12 +606,12 @@ export const FormatConverterShell: React.FC<FormatConverterShellProps> = ({
       <section className="tv-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1.5 min-w-0">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 shrink-0" style={{ color: 'var(--tv-sage-ink)' }} aria-hidden="true" />
-            <h2 className="text-sm font-bold uppercase tracking-wider m-0" style={{ color: 'var(--tv-heading-ink)' }}>
+            <ShieldCheck className="w-4 h-4 shrink-0 tv-c-sage-ink" aria-hidden="true" />
+            <h2 className="text-sm font-bold uppercase tracking-wider m-0 tv-c-heading-ink">
               {t.privacyBoxTitle}
             </h2>
           </div>
-          <p className="text-sm m-0 leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
+          <p className="text-sm m-0 leading-relaxed tv-c-ink-muted">
             {tr(lang, "Your text and local files are parsed and serialized strictly inside your browser — zero server calls and zero bytes uploaded.", "فائل اور متن صرف آپ کے براؤزر کی مقامی میموری میں پڑھے اور تبدیل کیے جاتے ہیں — صفر سرور کالز اور صفر بائٹس اپلوڈ۔")}
           </p>
         </div>
@@ -702,7 +621,7 @@ export const FormatConverterShell: React.FC<FormatConverterShellProps> = ({
       </section>
 
       <noscript>
-        <div className="tv-card p-5 border text-sm" style={{ borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}>
+        <div className="tv-card p-5 border text-sm tv-bc-hairline tv-c-ink">
           {loc(benchTool.title, lang)} — {loc(benchTool.summary, lang)}
         </div>
       </noscript>

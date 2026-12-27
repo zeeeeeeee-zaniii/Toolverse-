@@ -215,10 +215,10 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
     return (
       <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-12 pb-16 space-y-6">
         <div className="tv-stage p-6 sm:p-8 space-y-4">
-          <p className="tv-smallcaps text-xs" style={{ color: 'var(--tv-gold-ink)' }}>Editorial review</p>
-          <h1 className="tv-display text-3xl sm:text-4xl" style={{ color: 'var(--tv-ink)' }}>{toolTitle}</h1>
-          <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>This instrument is temporarily paused under review.</p>
-          <button type="button" onClick={onBackHome} className="tv-control px-5 py-2.5 text-sm font-semibold" style={{ backgroundColor: 'var(--tv-ink)', color: 'var(--tv-ground)' }}>{t.backToBench}</button>
+          <p className="tv-smallcaps text-xs tv-c-gold-ink">Editorial review</p>
+          <h1 className="tv-display text-3xl sm:text-4xl tv-c-ink">{toolTitle}</h1>
+          <p className="text-sm sm:text-base leading-relaxed tv-c-ink-muted">This instrument is temporarily paused under review.</p>
+          <button type="button" onClick={onBackHome} className="tv-control px-5 py-2.5 text-sm font-semibold tv-bg-ink tv-c-ground">{t.backToBench}</button>
         </div>
       </div>
     );
@@ -231,53 +231,46 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
           <button
             type="button"
             onClick={onBackHome}
-            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2"
-            style={{ backgroundColor: 'var(--tv-surface)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}
+            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2 tv-bg-surface tv-bc-hairline tv-c-ink"
           >
-            <ArrowLeft className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''}`} style={{ color: 'var(--tv-gold-ink)' }} />
+            <ArrowLeft className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''} tv-c-gold-ink`} />
             <span>{t.backToBench}</span>
           </button>
           <button
             type="button"
             onClick={onToggleSave}
             aria-pressed={isSaved}
-            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2"
-            style={{ backgroundColor: 'var(--tv-surface)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}
+            className="tv-control min-h-[44px] px-4 border text-sm font-medium inline-flex items-center gap-2 tv-bg-surface tv-bc-hairline tv-c-ink"
           >
-            {isSaved ? <BookmarkCheck className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} /> : <Bookmark className="w-4 h-4" />}
+            {isSaved ? <BookmarkCheck className="w-4 h-4 tv-c-gold-ink" /> : <Bookmark className="w-4 h-4" />}
             <span>{isSaved ? t.savedLabel : t.saveLabel}</span>
           </button>
         </div>
 
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-7 border-b" style={{ borderColor: 'var(--tv-hairline)' }}>
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-7 border-b tv-bc-hairline">
           <div className="space-y-2.5 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2.5 text-xs">
-              <span className="tv-smallcaps font-semibold" style={{ color: 'var(--tv-gold-ink)' }}>{t.statusLive}</span>
+              <span className="tv-smallcaps font-semibold tv-c-gold-ink">{t.statusLive}</span>
               <span aria-hidden="true">·</span>
-              <span style={{ color: 'var(--tv-sage-ink)' }}>{t.freeForever}</span>
+              <span className="tv-c-sage-ink">{t.freeForever}</span>
             </div>
-            <h1 className="tv-display text-3xl sm:text-4xl text-balance" style={{ color: 'var(--tv-ink)' }}>{toolTitle}</h1>
-            <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>{toolSummary}</p>
+            <h1 className="tv-display text-3xl sm:text-4xl text-balance tv-c-ink">{toolTitle}</h1>
+            <p className="text-sm sm:text-base leading-relaxed tv-c-ink-muted">{toolSummary}</p>
           </div>
           <TrustGauge lang={lang} compact />
         </div>
       </section>
 
       {/* Mode Navigation Tabs */}
-      <div className="flex items-center gap-2 border-b pb-3" style={{ borderColor: 'var(--tv-hairline)' }}>
+      <div className="flex items-center gap-2 border-b pb-3 tv-bc-hairline">
         <button
           type="button"
           onClick={() => setActiveTab('standard')}
           className={`tv-control px-4 py-2 text-xs sm:text-sm font-semibold border rounded-lg inline-flex items-center gap-2 ${
             activeTab === 'standard' ? 'border-[var(--tv-gold)]' : ''
-          }`}
-          style={{
-            backgroundColor: activeTab === 'standard' ? 'var(--tv-surface-lift)' : 'var(--tv-surface)',
-            borderColor: activeTab === 'standard' ? 'var(--tv-gold)' : 'var(--tv-hairline)',
-            color: 'var(--tv-ink)',
-          }}
+          } tv-c-ink ${activeTab === 'standard' ? 'tv-bg-surface-lift' : 'tv-bg-surface'} ${activeTab === 'standard' ? 'tv-bc-gold' : 'tv-bc-hairline'}`}
         >
-          <CalcIcon className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} />
+          <CalcIcon className="w-4 h-4 tv-c-gold-ink" />
           <span>{tr(lang, "Standard Calculator", "معیاری کیلکولیٹر")}</span>
         </button>
         <button
@@ -285,14 +278,9 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
           onClick={() => setActiveTab('percentage')}
           className={`tv-control px-4 py-2 text-xs sm:text-sm font-semibold border rounded-lg inline-flex items-center gap-2 ${
             activeTab === 'percentage' ? 'border-[var(--tv-gold)]' : ''
-          }`}
-          style={{
-            backgroundColor: activeTab === 'percentage' ? 'var(--tv-surface-lift)' : 'var(--tv-surface)',
-            borderColor: activeTab === 'percentage' ? 'var(--tv-gold)' : 'var(--tv-hairline)',
-            color: 'var(--tv-ink)',
-          }}
+          } tv-c-ink ${activeTab === 'percentage' ? 'tv-bg-surface-lift' : 'tv-bg-surface'} ${activeTab === 'percentage' ? 'tv-bc-gold' : 'tv-bc-hairline'}`}
         >
-          <Percent className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} />
+          <Percent className="w-4 h-4 tv-c-gold-ink" />
           <span>{tr(lang, "Percentage Calculations", "فیصد کے حسابات")}</span>
         </button>
       </div>
@@ -303,13 +291,12 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
           <div className="lg:col-span-7 tv-stage p-6 sm:p-8 space-y-6">
             {/* Display screen */}
             <div
-              className="tv-recess p-4 sm:p-5 rounded-2xl flex flex-col justify-end text-right min-h-[110px] space-y-1"
-              style={{ backgroundColor: 'var(--tv-ground)' }}
+              className="tv-recess p-4 sm:p-5 rounded-2xl flex flex-col justify-end text-right min-h-[110px] space-y-1 tv-bg-ground"
             >
-              <div className="text-xs font-mono tracking-wide h-5 overflow-hidden text-ellipsis" style={{ color: 'var(--tv-ink-muted)' }}>
+              <div className="text-xs font-mono tracking-wide h-5 overflow-hidden text-ellipsis tv-c-ink-muted">
                 {equation}
               </div>
-              <div className="text-3xl sm:text-4xl font-mono font-medium tracking-tight overflow-x-auto whitespace-nowrap" style={{ color: 'var(--tv-ink)' }}>
+              <div className="text-3xl sm:text-4xl font-mono font-medium tracking-tight overflow-x-auto whitespace-nowrap tv-c-ink">
                 {display}
               </div>
             </div>
@@ -319,13 +306,12 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
               <button
                 type="button"
                 onClick={() => handleCopy(display, 'standard')}
-                className="tv-control px-3.5 py-1.5 border text-xs font-semibold inline-flex items-center gap-1.5"
-                style={{ backgroundColor: 'var(--tv-surface-lift)', borderColor: 'var(--tv-hairline)' }}
+                className="tv-control px-3.5 py-1.5 border text-xs font-semibold inline-flex items-center gap-1.5 tv-bg-surface-lift tv-bc-hairline"
               >
-                {copiedStandard ? <Check className="w-3.5 h-3.5" style={{ color: 'var(--tv-sage-ink)' }} /> : <Copy className="w-3.5 h-3.5" />}
+                {copiedStandard ? <Check className="w-3.5 h-3.5 tv-c-sage-ink" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{copiedStandard ? t.copiedSummary : t.copySummary}</span>
               </button>
-              <span className="text-xs font-mono" style={{ color: 'var(--tv-ink-muted)' }}>
+              <span className="text-xs font-mono tv-c-ink-muted">
                 {tr(lang, "Keyboard enabled", "کی بورڈ سے بھی ان پٹ دے سکتے ہیں")}
               </span>
             </div>
@@ -335,32 +321,28 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
               <button
                 type="button"
                 onClick={handleClear}
-                className="tv-control p-3 sm:p-4 text-sm font-semibold rounded-xl"
-                style={{ backgroundColor: 'var(--tv-surface-lift)', color: 'var(--tv-alarm)' }}
+                className="tv-control p-3 sm:p-4 text-sm font-semibold rounded-xl tv-bg-surface-lift tv-c-alarm"
               >
                 C
               </button>
               <button
                 type="button"
                 onClick={handleBackspace}
-                className="tv-control p-3 sm:p-4 text-sm font-semibold rounded-xl"
-                style={{ backgroundColor: 'var(--tv-surface-lift)', color: 'var(--tv-ink-muted)' }}
+                className="tv-control p-3 sm:p-4 text-sm font-semibold rounded-xl tv-bg-surface-lift tv-c-ink-muted"
               >
                 ⌫
               </button>
               <button
                 type="button"
                 onClick={handleToggleSign}
-                className="tv-control p-3 sm:p-4 text-sm font-semibold rounded-xl"
-                style={{ backgroundColor: 'var(--tv-surface-lift)', color: 'var(--tv-ink-muted)' }}
+                className="tv-control p-3 sm:p-4 text-sm font-semibold rounded-xl tv-bg-surface-lift tv-c-ink-muted"
               >
                 ±
               </button>
               <button
                 type="button"
                 onClick={() => handleOperator('÷')}
-                className="tv-control p-3 sm:p-4 text-base font-semibold rounded-xl"
-                style={{ backgroundColor: 'var(--tv-surface-lift)', color: 'var(--tv-gold-ink)' }}
+                className="tv-control p-3 sm:p-4 text-base font-semibold rounded-xl tv-bg-surface-lift tv-c-gold-ink"
               >
                 ÷
               </button>
@@ -370,8 +352,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                   key={d}
                   type="button"
                   onClick={() => handleDigit(d)}
-                  className="tv-control p-3.5 sm:p-4 text-base font-medium rounded-xl"
-                  style={{ backgroundColor: 'var(--tv-surface)', color: 'var(--tv-ink)' }}
+                  className="tv-control p-3.5 sm:p-4 text-base font-medium rounded-xl tv-bg-surface tv-c-ink"
                 >
                   {d}
                 </button>
@@ -379,8 +360,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
               <button
                 type="button"
                 onClick={() => handleOperator('×')}
-                className="tv-control p-3 sm:p-4 text-base font-semibold rounded-xl"
-                style={{ backgroundColor: 'var(--tv-surface-lift)', color: 'var(--tv-gold-ink)' }}
+                className="tv-control p-3 sm:p-4 text-base font-semibold rounded-xl tv-bg-surface-lift tv-c-gold-ink"
               >
                 ×
               </button>
@@ -390,8 +370,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                   key={d}
                   type="button"
                   onClick={() => handleDigit(d)}
-                  className="tv-control p-3.5 sm:p-4 text-base font-medium rounded-xl"
-                  style={{ backgroundColor: 'var(--tv-surface)', color: 'var(--tv-ink)' }}
+                  className="tv-control p-3.5 sm:p-4 text-base font-medium rounded-xl tv-bg-surface tv-c-ink"
                 >
                   {d}
                 </button>
@@ -399,8 +378,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
               <button
                 type="button"
                 onClick={() => handleOperator('-')}
-                className="tv-control p-3 sm:p-4 text-base font-semibold rounded-xl"
-                style={{ backgroundColor: 'var(--tv-surface-lift)', color: 'var(--tv-gold-ink)' }}
+                className="tv-control p-3 sm:p-4 text-base font-semibold rounded-xl tv-bg-surface-lift tv-c-gold-ink"
               >
                 -
               </button>
@@ -410,8 +388,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                   key={d}
                   type="button"
                   onClick={() => handleDigit(d)}
-                  className="tv-control p-3.5 sm:p-4 text-base font-medium rounded-xl"
-                  style={{ backgroundColor: 'var(--tv-surface)', color: 'var(--tv-ink)' }}
+                  className="tv-control p-3.5 sm:p-4 text-base font-medium rounded-xl tv-bg-surface tv-c-ink"
                 >
                   {d}
                 </button>
@@ -419,8 +396,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
               <button
                 type="button"
                 onClick={() => handleOperator('+')}
-                className="tv-control p-3 sm:p-4 text-base font-semibold rounded-xl"
-                style={{ backgroundColor: 'var(--tv-surface-lift)', color: 'var(--tv-gold-ink)' }}
+                className="tv-control p-3 sm:p-4 text-base font-semibold rounded-xl tv-bg-surface-lift tv-c-gold-ink"
               >
                 +
               </button>
@@ -428,24 +404,21 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
               <button
                 type="button"
                 onClick={() => handleDigit('0')}
-                className="tv-control p-3.5 sm:p-4 text-base font-medium rounded-xl col-span-2"
-                style={{ backgroundColor: 'var(--tv-surface)', color: 'var(--tv-ink)' }}
+                className="tv-control p-3.5 sm:p-4 text-base font-medium rounded-xl col-span-2 tv-bg-surface tv-c-ink"
               >
                 0
               </button>
               <button
                 type="button"
                 onClick={() => handleDigit('.')}
-                className="tv-control p-3.5 sm:p-4 text-base font-medium rounded-xl"
-                style={{ backgroundColor: 'var(--tv-surface)', color: 'var(--tv-ink)' }}
+                className="tv-control p-3.5 sm:p-4 text-base font-medium rounded-xl tv-bg-surface tv-c-ink"
               >
                 .
               </button>
               <button
                 type="button"
                 onClick={handleEquals}
-                className="tv-control p-3 sm:p-4 text-base font-bold rounded-xl"
-                style={{ backgroundColor: 'var(--tv-burgundy)', color: 'var(--tv-burgundy-contrast)' }}
+                className="tv-control p-3 sm:p-4 text-base font-bold rounded-xl tv-bg-burgundy tv-c-burgundy-contrast"
               >
                 =
               </button>
@@ -454,10 +427,10 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
 
           {/* History Panel */}
           <div className="lg:col-span-5 tv-stage p-6 sm:p-8 space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b" style={{ borderColor: 'var(--tv-hairline)' }}>
+            <div className="flex items-center justify-between pb-3 border-b tv-bc-hairline">
               <div className="flex items-center gap-2">
-                <RotateCcw className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} />
-                <h2 className="text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
+                <RotateCcw className="w-4 h-4 tv-c-gold-ink" />
+                <h2 className="text-sm font-semibold tv-c-ink">
                   {tr(lang, "Recent Calculations", "حالیہ حسابات")}
                 </h2>
               </div>
@@ -465,8 +438,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                 <button
                   type="button"
                   onClick={() => setHistory([])}
-                  className="tv-control px-2.5 py-1 text-xs border inline-flex items-center gap-1 rounded"
-                  style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}
+                  className="tv-control px-2.5 py-1 text-xs border inline-flex items-center gap-1 rounded tv-bg-ground tv-bc-hairline"
                 >
                   <Trash2 className="w-3 h-3" />
                   <span>{tr(lang, "Clear", "صاف کریں")}</span>
@@ -475,7 +447,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
             </div>
 
             {history.length === 0 ? (
-              <div className="p-8 text-center text-xs font-mono space-y-2" style={{ color: 'var(--tv-ink-muted)' }}>
+              <div className="p-8 text-center text-xs font-mono space-y-2 tv-c-ink-muted">
                 <p>{tr(lang, "No calculations yet in this session.", "ابھی کوئی حساب نہیں کیا گیا")}</p>
                 <p className="text-[11px] opacity-75">{tr(lang, "All history stays in your browser memory.", "تمام حسابات مقامی رہتے ہیں")}</p>
               </div>
@@ -489,8 +461,8 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                     tabIndex={0}
                     className="tv-recess p-3 rounded-xl flex items-center justify-between gap-2 cursor-pointer hover:border-[var(--tv-gold)] transition-colors"
                   >
-                    <span className="text-xs font-mono truncate" style={{ color: 'var(--tv-ink-muted)' }}>{h.expression}</span>
-                    <span className="text-sm font-mono font-semibold shrink-0" style={{ color: 'var(--tv-ink)' }}>
+                    <span className="text-xs font-mono truncate tv-c-ink-muted">{h.expression}</span>
+                    <span className="text-sm font-mono font-semibold shrink-0 tv-c-ink">
                       {h.result}
                     </span>
                   </div>
@@ -506,63 +478,60 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
           <div className="tv-stage p-6 space-y-5 flex flex-col justify-between">
             <div className="space-y-4">
               <div className="space-y-1">
-                <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--tv-gold-ink)' }}>
+                <span className="text-xs font-semibold uppercase tracking-wider tv-c-gold-ink">
                   {tr(lang, "Scenario 1", "طریقہ 1")}
                 </span>
-                <h3 className="text-base font-semibold" style={{ color: 'var(--tv-ink)' }}>
+                <h3 className="text-base font-semibold tv-c-ink">
                   {tr(lang, "What is X% of Y?", "کسی عدد کا فیصد معلوم کریں")}
                 </h3>
               </div>
 
               <div className="space-y-3">
                 <div>
-                  <label className="text-xs block mb-1 font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
+                  <label className="text-xs block mb-1 font-medium tv-c-ink-muted">
                     {tr(lang, "Percentage (%)", "فیصد شرح (%)")}
                   </label>
                   <input
                     type="number"
                     value={p1Percent}
                     onChange={(e) => setP1Percent(e.target.value)}
-                    className="tv-control w-full px-3 py-2 border rounded-lg text-sm font-mono"
-                    style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}
+                    className="tv-control w-full px-3 py-2 border rounded-lg text-sm font-mono tv-bg-ground tv-bc-hairline"
                   />
                 </div>
                 <div>
-                  <label className="text-xs block mb-1 font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
+                  <label className="text-xs block mb-1 font-medium tv-c-ink-muted">
                     {tr(lang, "Base Number (Y)", "کل مقدار (Y)")}
                   </label>
                   <input
                     type="number"
                     value={p1Value}
                     onChange={(e) => setP1Value(e.target.value)}
-                    className="tv-control w-full px-3 py-2 border rounded-lg text-sm font-mono"
-                    style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}
+                    className="tv-control w-full px-3 py-2 border rounded-lg text-sm font-mono tv-bg-ground tv-bc-hairline"
                   />
                 </div>
               </div>
             </div>
 
             <div className="tv-recess p-4 rounded-xl space-y-2">
-              <span className="text-xs font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
+              <span className="text-xs font-medium tv-c-ink-muted">
                 {tr(lang, "Result:", "نتیجہ:")}
               </span>
               <div className="flex items-center justify-between">
-                <span className="text-2xl font-mono font-bold" style={{ color: 'var(--tv-ink)' }}>
+                <span className="text-2xl font-mono font-bold tv-c-ink">
                   {p1Result !== null ? p1Result : '—'}
                 </span>
                 {p1Result !== null && (
                   <button
                     type="button"
                     onClick={() => handleCopy(p1Result.toString(), 'percent')}
-                    className="tv-control px-2.5 py-1 text-xs border rounded inline-flex items-center gap-1"
-                    style={{ backgroundColor: 'var(--tv-surface)', borderColor: 'var(--tv-hairline)' }}
+                    className="tv-control px-2.5 py-1 text-xs border rounded inline-flex items-center gap-1 tv-bg-surface tv-bc-hairline"
                   >
                     <Copy className="w-3 h-3" />
                     <span>{t.copySummary}</span>
                   </button>
                 )}
               </div>
-              <p className="text-[11px] font-mono" style={{ color: 'var(--tv-ink-muted)' }}>
+              <p className="text-[11px] font-mono tv-c-ink-muted">
                 {p1Percent}% × {p1Value} = {p1Result}
               </p>
             </div>
@@ -572,63 +541,60 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
           <div className="tv-stage p-6 space-y-5 flex flex-col justify-between">
             <div className="space-y-4">
               <div className="space-y-1">
-                <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--tv-gold-ink)' }}>
+                <span className="text-xs font-semibold uppercase tracking-wider tv-c-gold-ink">
                   {tr(lang, "Scenario 2", "طریقہ 2")}
                 </span>
-                <h3 className="text-base font-semibold" style={{ color: 'var(--tv-ink)' }}>
+                <h3 className="text-base font-semibold tv-c-ink">
                   {tr(lang, "X is what % of Y?", "حصہ کل کا کتنے فیصد ہے؟")}
                 </h3>
               </div>
 
               <div className="space-y-3">
                 <div>
-                  <label className="text-xs block mb-1 font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
+                  <label className="text-xs block mb-1 font-medium tv-c-ink-muted">
                     {tr(lang, "Part Value (X)", "جزوی حصہ (X)")}
                   </label>
                   <input
                     type="number"
                     value={p2Part}
                     onChange={(e) => setP2Part(e.target.value)}
-                    className="tv-control w-full px-3 py-2 border rounded-lg text-sm font-mono"
-                    style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}
+                    className="tv-control w-full px-3 py-2 border rounded-lg text-sm font-mono tv-bg-ground tv-bc-hairline"
                   />
                 </div>
                 <div>
-                  <label className="text-xs block mb-1 font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
+                  <label className="text-xs block mb-1 font-medium tv-c-ink-muted">
                     {tr(lang, "Total Value (Y)", "کل رقم (Y)")}
                   </label>
                   <input
                     type="number"
                     value={p2Total}
                     onChange={(e) => setP2Total(e.target.value)}
-                    className="tv-control w-full px-3 py-2 border rounded-lg text-sm font-mono"
-                    style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}
+                    className="tv-control w-full px-3 py-2 border rounded-lg text-sm font-mono tv-bg-ground tv-bc-hairline"
                   />
                 </div>
               </div>
             </div>
 
             <div className="tv-recess p-4 rounded-xl space-y-2">
-              <span className="text-xs font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
+              <span className="text-xs font-medium tv-c-ink-muted">
                 {tr(lang, "Percentage:", "شرح فیصد:")}
               </span>
               <div className="flex items-center justify-between">
-                <span className="text-2xl font-mono font-bold" style={{ color: 'var(--tv-gold-ink)' }}>
+                <span className="text-2xl font-mono font-bold tv-c-gold-ink">
                   {p2Result !== null ? `${p2Result}%` : '—'}
                 </span>
                 {p2Result !== null && (
                   <button
                     type="button"
                     onClick={() => handleCopy(`${p2Result}%`, 'percent')}
-                    className="tv-control px-2.5 py-1 text-xs border rounded inline-flex items-center gap-1"
-                    style={{ backgroundColor: 'var(--tv-surface)', borderColor: 'var(--tv-hairline)' }}
+                    className="tv-control px-2.5 py-1 text-xs border rounded inline-flex items-center gap-1 tv-bg-surface tv-bc-hairline"
                   >
                     <Copy className="w-3 h-3" />
                     <span>{t.copySummary}</span>
                   </button>
                 )}
               </div>
-              <p className="text-[11px] font-mono" style={{ color: 'var(--tv-ink-muted)' }}>
+              <p className="text-[11px] font-mono tv-c-ink-muted">
                 ({p2Part} ÷ {p2Total}) × 100 = {p2Result}%
               </p>
             </div>
@@ -638,50 +604,47 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
           <div className="tv-stage p-6 space-y-5 flex flex-col justify-between">
             <div className="space-y-4">
               <div className="space-y-1">
-                <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--tv-gold-ink)' }}>
+                <span className="text-xs font-semibold uppercase tracking-wider tv-c-gold-ink">
                   {tr(lang, "Scenario 3", "طریقہ 3")}
                 </span>
-                <h3 className="text-base font-semibold" style={{ color: 'var(--tv-ink)' }}>
+                <h3 className="text-base font-semibold tv-c-ink">
                   {tr(lang, "% Increase / Decrease", "فیصد اضافہ یا کمی")}
                 </h3>
               </div>
 
               <div className="space-y-3">
                 <div>
-                  <label className="text-xs block mb-1 font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
+                  <label className="text-xs block mb-1 font-medium tv-c-ink-muted">
                     {tr(lang, "Initial Value (X)", "ابتدائی قیمت (X)")}
                   </label>
                   <input
                     type="number"
                     value={p3Initial}
                     onChange={(e) => setP3Initial(e.target.value)}
-                    className="tv-control w-full px-3 py-2 border rounded-lg text-sm font-mono"
-                    style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}
+                    className="tv-control w-full px-3 py-2 border rounded-lg text-sm font-mono tv-bg-ground tv-bc-hairline"
                   />
                 </div>
                 <div>
-                  <label className="text-xs block mb-1 font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
+                  <label className="text-xs block mb-1 font-medium tv-c-ink-muted">
                     {tr(lang, "Final Value (Y)", "نئی قیمت (Y)")}
                   </label>
                   <input
                     type="number"
                     value={p3Final}
                     onChange={(e) => setP3Final(e.target.value)}
-                    className="tv-control w-full px-3 py-2 border rounded-lg text-sm font-mono"
-                    style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}
+                    className="tv-control w-full px-3 py-2 border rounded-lg text-sm font-mono tv-bg-ground tv-bc-hairline"
                   />
                 </div>
               </div>
             </div>
 
             <div className="tv-recess p-4 rounded-xl space-y-2">
-              <span className="text-xs font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
+              <span className="text-xs font-medium tv-c-ink-muted">
                 {tr(lang, "Change:", "تبدیلی:")}
               </span>
               <div className="flex items-center justify-between">
                 <span
-                  className="text-2xl font-mono font-bold"
-                  style={{ color: p3Result?.isIncrease ? 'var(--tv-sage-ink)' : 'var(--tv-alarm)' }}
+                  className={`text-2xl font-mono font-bold ${p3Result?.isIncrease ? 'tv-c-sage-ink' : 'tv-c-alarm'}`}
                 >
                   {p3Result !== null
                     ? `${p3Result.isIncrease ? '+' : '-'}${p3Result.percentage}%`
@@ -696,15 +659,14 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                         'percent',
                       )
                     }
-                    className="tv-control px-2.5 py-1 text-xs border rounded inline-flex items-center gap-1"
-                    style={{ backgroundColor: 'var(--tv-surface)', borderColor: 'var(--tv-hairline)' }}
+                    className="tv-control px-2.5 py-1 text-xs border rounded inline-flex items-center gap-1 tv-bg-surface tv-bc-hairline"
                   >
                     <Copy className="w-3 h-3" />
                     <span>{t.copySummary}</span>
                   </button>
                 )}
               </div>
-              <p className="text-[11px] font-mono" style={{ color: 'var(--tv-ink-muted)' }}>
+              <p className="text-[11px] font-mono tv-c-ink-muted">
                 {p3Result ? (
                   lang === 'ur' ? (
                     `${p3Result.isIncrease ? 'اضافہ' : 'کمی'}: ${Math.abs(p3Result.diff)}`

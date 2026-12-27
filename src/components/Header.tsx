@@ -557,11 +557,7 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-40 border-b backdrop-blur-md"
-      style={{
-        backgroundColor: 'color-mix(in srgb, var(--tv-ground) 92%, transparent)',
-        borderColor: 'rgba(110, 71, 51, 0.22)',
-      }}
+      className="sticky top-0 z-40 border-b backdrop-blur-md tv-bg-color-mix-in-srgb-ground-92pct-transparent tv-bc-rgba-110-71-51-0p22"
     >
       <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
         {/* Zone 1: ToolKoraHub logo & wordmark */}
@@ -572,8 +568,7 @@ export const Header: React.FC<HeaderProps> = ({
             closeAllMenus();
             onNavigate('home');
           }}
-          className="group inline-flex items-center gap-2.5 whitespace-nowrap min-w-0 shrink min-h-[44px]"
-          style={{ color: 'var(--tv-heading-ink)' }}
+          className="group inline-flex items-center gap-2.5 whitespace-nowrap min-w-0 shrink min-h-[44px] tv-c-heading-ink"
           aria-label={t.brand}
         >
           <img
@@ -586,8 +581,7 @@ export const Header: React.FC<HeaderProps> = ({
             aria-hidden="true"
           />
           <span
-            className="inline truncate text-[15px] min-[420px]:text-lg sm:text-[1.2rem] font-bold tracking-tight transition-opacity group-hover:opacity-85"
-            style={{ fontFamily: 'var(--tv-font-display)', color: 'var(--tv-heading-ink)' }}
+            className="inline truncate text-[15px] min-[420px]:text-lg sm:text-[1.2rem] font-bold tracking-tight transition-opacity group-hover:opacity-85 tv-ff-font-display tv-c-heading-ink"
             dir="ltr"
           >
             {t.brand}
@@ -607,23 +601,16 @@ export const Header: React.FC<HeaderProps> = ({
               }}
               aria-expanded={toolsMenuOpen}
               aria-haspopup="true"
-              className="min-h-[40px] px-3.5 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 tv-control tv-shortcut-chip border"
-              style={{
-                backgroundColor: toolsMenuOpen ? 'var(--tv-espresso-box)' : 'var(--tv-espresso-card)',
-                borderColor: 'var(--tv-espresso-border)',
-                color: 'var(--tv-espresso-ink)',
-              }}
+              className={`min-h-[40px] px-3.5 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 tv-control tv-shortcut-chip border tv-bc-espresso-border tv-c-espresso-ink ${toolsMenuOpen ? 'tv-bg-espresso-box' : 'tv-bg-espresso-card'}`}
             >
               <LayoutGrid
-                className="w-4 h-4 shrink-0"
-                style={{ color: 'var(--tv-espresso-muted)' }}
+                className="w-4 h-4 shrink-0 tv-c-espresso-muted"
                 strokeWidth={2}
                 aria-hidden="true"
               />
               <span>{t.navHome}</span>
               <ChevronDown
-                className={`w-3.5 h-3.5 transition-transform ${toolsMenuOpen ? 'rotate-180' : ''}`}
-                style={{ color: 'var(--tv-espresso-muted)' }}
+                className={`w-3.5 h-3.5 transition-transform ${toolsMenuOpen ? 'rotate-180' : ''} tv-c-espresso-muted`}
                 strokeWidth={2}
                 aria-hidden="true"
               />
@@ -631,21 +618,15 @@ export const Header: React.FC<HeaderProps> = ({
 
             {toolsMenuOpen && (
               <div
-                className="fixed inset-x-4 top-[70px] md:inset-x-auto md:absolute md:start-0 md:top-[calc(100%+10px)] md:w-[min(94vw,880px)] tv-stage p-5 z-50 border max-h-[78vh] overflow-y-auto"
-                style={{
-                  backgroundColor: 'var(--tv-surface)',
-                  borderColor: 'var(--tv-hairline-strong)',
-                  boxShadow: 'var(--tv-shadow-lift)',
-                }}
+                className="fixed inset-x-4 top-[70px] md:inset-x-auto md:absolute md:start-0 md:top-[calc(100%+10px)] md:w-[min(94vw,880px)] tv-stage p-5 z-50 border max-h-[78vh] overflow-y-auto tv-bg-surface tv-bc-hairline-strong tv-bs-shadow-lift"
               >
                 <div
-                  className="flex items-center justify-between gap-3 pb-3 mb-4 border-b"
-                  style={{ borderColor: 'var(--tv-hairline)' }}
+                  className="flex items-center justify-between gap-3 pb-3 mb-4 border-b tv-bc-hairline"
                 >
-                  <span className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--tv-accent-ink)' }}>
+                  <span className="text-xs font-bold uppercase tracking-wider tv-c-accent-ink">
                     {tr(lang, "Popular Tools by Category", { ur: "مقبول اوزار زمرے کے لحاظ سے", hi: "श्रेणी के अनुसार लोकप्रिय टूल", ar: "الأدوات الشائعة حسب القسم", bn: "বিভাগ অনুযায়ী জনপ্রিয় টুল" })}
                   </span>
-                  <span className="tv-mono text-xs" style={{ color: 'var(--tv-sage-ink)' }}>
+                  <span className="tv-mono text-xs tv-c-sage-ink">
                     {tr(lang, "Files stay on your device · Free", { ur: "فائلیں آپ کے آلے پر · مفت" })}
                   </span>
                 </div>
@@ -654,8 +635,7 @@ export const Header: React.FC<HeaderProps> = ({
                   {popularColumns.map(({ cat, tools: popTools, totalCount }) => (
                     <div key={cat.id} className="space-y-2 min-w-0">
                       <div
-                        className="text-[11px] font-bold uppercase tracking-wider pb-1 border-b truncate"
-                        style={{ color: 'var(--tv-primary-ink)', borderColor: 'var(--tv-hairline)' }}
+                        className="text-[11px] font-bold uppercase tracking-wider pb-1 border-b truncate tv-c-primary-ink tv-bc-hairline"
                       >
                         {loc(cat.label, lang)}
                       </div>
@@ -673,8 +653,7 @@ export const Header: React.FC<HeaderProps> = ({
                                   closeAllMenus();
                                   onOpenTool(tool);
                                 }}
-                                className="tv-control flex items-center gap-2 px-1.5 py-1.5 min-h-[36px] text-xs font-medium transition-colors hover:bg-[var(--tv-surface-lift)]"
-                                style={{ color: 'var(--tv-ink)' }}
+                                className="tv-control flex items-center gap-2 px-1.5 py-1.5 min-h-[36px] text-xs font-medium transition-colors hover:bg-[var(--tv-surface-lift)] tv-c-ink"
                               >
                                 <ToolIconBadge toolId={tool.id} size="xs" />
                                 <span className="truncate">{loc(tool.title, lang)}</span>
@@ -690,8 +669,7 @@ export const Header: React.FC<HeaderProps> = ({
                               closeAllMenus();
                               onSelectCategory(cat.id);
                             }}
-                            className="tv-control flex items-center justify-between px-1.5 py-1.5 min-h-[34px] text-xs font-bold hover:underline"
-                            style={{ color: 'var(--tv-accent-ink)' }}
+                            className="tv-control flex items-center justify-between px-1.5 py-1.5 min-h-[34px] text-xs font-bold hover:underline tv-c-accent-ink"
                           >
                             <span>
                               {lang === 'ur'
@@ -715,19 +693,14 @@ export const Header: React.FC<HeaderProps> = ({
                   ))}
                 </div>
 
-                <div className="mt-4 pt-3 border-t" style={{ borderColor: 'var(--tv-hairline)' }}>
+                <div className="mt-4 pt-3 border-t tv-bc-hairline">
                   <button
                     type="button"
                     onClick={() => {
                       closeAllMenus();
                       onSelectCategory('all');
                     }}
-                    className="tv-control w-full min-h-[44px] px-4 border text-sm font-bold inline-flex items-center justify-center gap-2 transition-opacity hover:opacity-90"
-                    style={{
-                      backgroundColor: 'var(--tv-primary)',
-                      borderColor: 'var(--tv-primary)',
-                      color: 'var(--tv-primary-contrast)',
-                    }}
+                    className="tv-control w-full min-h-[44px] px-4 border text-sm font-bold inline-flex items-center justify-center gap-2 transition-opacity hover:opacity-90 tv-bg-primary tv-bc-primary tv-c-primary-contrast"
                   >
                     <LayoutGrid className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
                     <span>
@@ -755,17 +728,11 @@ export const Header: React.FC<HeaderProps> = ({
               }}
               aria-expanded={categoriesOpen}
               aria-haspopup="true"
-              className="min-h-[40px] px-3.5 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 tv-control tv-shortcut-chip border"
-              style={{
-                backgroundColor: categoriesOpen ? 'var(--tv-espresso-box)' : 'var(--tv-espresso-card)',
-                borderColor: 'var(--tv-espresso-border)',
-                color: 'var(--tv-espresso-ink)',
-              }}
+              className={`min-h-[40px] px-3.5 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 tv-control tv-shortcut-chip border tv-bc-espresso-border tv-c-espresso-ink ${categoriesOpen ? 'tv-bg-espresso-box' : 'tv-bg-espresso-card'}`}
             >
               <span>{t.navTasks}</span>
               <ChevronDown
-                className={`w-3.5 h-3.5 transition-transform ${categoriesOpen ? 'rotate-180' : ''}`}
-                style={{ color: 'var(--tv-espresso-muted)' }}
+                className={`w-3.5 h-3.5 transition-transform ${categoriesOpen ? 'rotate-180' : ''} tv-c-espresso-muted`}
                 strokeWidth={2}
                 aria-hidden="true"
               />
@@ -773,20 +740,11 @@ export const Header: React.FC<HeaderProps> = ({
 
             {categoriesOpen && (
               <div
-                className="fixed inset-x-4 top-[70px] md:inset-x-auto md:absolute md:start-1/2 md:-translate-x-1/2 md:rtl:translate-x-1/2 md:top-[calc(100%+10px)] md:w-[min(92vw,740px)] tv-stage overflow-hidden z-50 border flex flex-col sm:flex-row"
-                style={{
-                  backgroundColor: 'var(--tv-surface)',
-                  borderColor: 'var(--tv-hairline-strong)',
-                  boxShadow: 'var(--tv-shadow-lift)',
-                }}
+                className="fixed inset-x-4 top-[70px] md:inset-x-auto md:absolute md:start-1/2 md:-translate-x-1/2 md:rtl:translate-x-1/2 md:top-[calc(100%+10px)] md:w-[min(92vw,740px)] tv-stage overflow-hidden z-50 border flex flex-col sm:flex-row tv-bg-surface tv-bc-hairline-strong tv-bs-shadow-lift"
               >
                 {/* Left Pane: Category List */}
                 <div
-                  className="sm:w-60 shrink-0 border-b sm:border-b-0 sm:border-e p-2.5 space-y-1 max-h-[220px] sm:max-h-[420px] overflow-y-auto"
-                  style={{
-                    backgroundColor: 'var(--tv-ground)',
-                    borderColor: 'var(--tv-hairline)',
-                  }}
+                  className="sm:w-60 shrink-0 border-b sm:border-b-0 sm:border-e p-2.5 space-y-1 max-h-[220px] sm:max-h-[420px] overflow-y-auto tv-bg-ground tv-bc-hairline"
                   role="tablist"
                   aria-label={t.navTasks}
                 >
@@ -796,8 +754,7 @@ export const Header: React.FC<HeaderProps> = ({
                       closeAllMenus();
                       onSelectCategory('all');
                     }}
-                    className="tv-control w-full min-h-[38px] px-2.5 py-1.5 text-start flex items-center justify-between gap-2 text-xs font-bold transition-colors"
-                    style={{ backgroundColor: 'var(--tv-surface-lift)', color: 'var(--tv-accent-ink)' }}
+                    className="tv-control w-full min-h-[38px] px-2.5 py-1.5 text-start flex items-center justify-between gap-2 text-xs font-bold transition-colors tv-bg-surface-lift tv-c-accent-ink"
                   >
                     <span className="truncate">
                       {tr(lang, "All categories", { ur: "تمام زمرے", hi: "सभी श्रेणियाँ", ar: "جميع الفئات", bn: "সব বিভাগ" })}
@@ -817,19 +774,11 @@ export const Header: React.FC<HeaderProps> = ({
                           setActiveCatId(cat.id);
                           setCatSearchQuery('');
                         }}
-                        className="tv-control w-full min-h-[38px] px-2.5 py-1.5 text-start flex items-center justify-between gap-2 text-xs font-semibold transition-colors"
-                        style={{
-                          backgroundColor: isSelected ? 'var(--tv-primary)' : 'transparent',
-                          color: isSelected ? 'var(--tv-primary-contrast)' : 'var(--tv-ink)',
-                        }}
+                        className={`tv-control w-full min-h-[38px] px-2.5 py-1.5 text-start flex items-center justify-between gap-2 text-xs font-semibold transition-colors ${isSelected ? 'tv-bg-primary' : 'tv-bg-transparent'} ${isSelected ? 'tv-c-primary-contrast' : 'tv-c-ink'}`}
                       >
                         <span className="truncate">{loc(cat.label, lang)}</span>
                         <span
-                          className="tv-mono text-[11px] shrink-0"
-                          style={{
-                            color: isSelected ? 'var(--tv-primary-contrast)' : 'var(--tv-ink-muted)',
-                            opacity: isSelected ? 0.9 : 0.85,
-                          }}
+                          className={`tv-mono text-[11px] shrink-0 ${isSelected ? 'tv-c-primary-contrast' : 'tv-c-ink-muted'} ${isSelected ? 'tv-op-0p9' : 'tv-op-0p85'}`}
                         >
                           {fmt.format(count)}
                         </span>
@@ -841,20 +790,14 @@ export const Header: React.FC<HeaderProps> = ({
                 {/* Right Pane: Selected Category's Tools List */}
                 <div className="flex-1 min-w-0 p-3.5 flex flex-col gap-3">
                   <div
-                    className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b"
-                    style={{ borderColor: 'var(--tv-hairline)' }}
+                    className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b tv-bc-hairline"
                   >
                     <div className="flex items-center gap-2 min-w-0">
-                      <span className="text-sm font-bold truncate" style={{ color: 'var(--tv-ink)' }}>
+                      <span className="text-sm font-bold truncate tv-c-ink">
                         {loc(activeCategoryMeta.label, lang)}
                       </span>
                       <span
-                        className="tv-mono text-[11px] px-2 py-0.5 rounded border shrink-0"
-                        style={{
-                          backgroundColor: 'var(--tv-ground)',
-                          borderColor: 'var(--tv-hairline)',
-                          color: 'var(--tv-sage-ink)',
-                        }}
+                        className="tv-mono text-[11px] px-2 py-0.5 rounded border shrink-0 tv-bg-ground tv-bc-hairline tv-c-sage-ink"
                       >
                         {fmt.format(activeCategoryTools.length)}
                       </span>
@@ -867,12 +810,7 @@ export const Header: React.FC<HeaderProps> = ({
                         closeAllMenus();
                         onSelectCategory(target);
                       }}
-                      className="tv-control min-h-[32px] px-2.5 text-xs font-semibold border transition-colors hover:border-[var(--tv-accent)] shrink-0"
-                      style={{
-                        backgroundColor: 'var(--tv-ground)',
-                        borderColor: 'var(--tv-hairline)',
-                        color: 'var(--tv-accent-ink)',
-                      }}
+                      className="tv-control min-h-[32px] px-2.5 text-xs font-semibold border transition-colors hover:border-[var(--tv-accent)] shrink-0 tv-bg-ground tv-bc-hairline tv-c-accent-ink"
                     >
                       {tr(lang, "View category", { ur: "مکمل زمرہ دیکھیں", hi: "श्रेणी देखें", ar: "عرض القسم", bn: "বিভাগ দেখুন" })}
                     </button>
@@ -881,8 +819,7 @@ export const Header: React.FC<HeaderProps> = ({
                   {activeCategoryTools.length > 8 && (
                     <div className="relative flex items-center">
                       <Search
-                        className="w-3.5 h-3.5 absolute start-3 pointer-events-none"
-                        style={{ color: 'var(--tv-accent-ink)' }}
+                        className="w-3.5 h-3.5 absolute start-3 pointer-events-none tv-c-accent-ink"
                         aria-hidden="true"
                       />
                       <input
@@ -907,12 +844,7 @@ export const Header: React.FC<HeaderProps> = ({
                               ? `${loc(activeCategoryMeta.label, lang)}-এ খুঁজুন`
                               : `Filter ${loc(activeCategoryMeta.label, lang)}`
                         }
-                        className="tv-control w-full min-h-[36px] ps-8 pe-3 border text-xs bg-transparent"
-                        style={{
-                          backgroundColor: 'var(--tv-ground)',
-                          borderColor: 'var(--tv-hairline)',
-                          color: 'var(--tv-ink)',
-                        }}
+                        className="tv-control w-full min-h-[36px] ps-8 pe-3 border text-xs bg-transparent tv-bg-ground tv-bc-hairline tv-c-ink"
                       />
                     </div>
                   )}
@@ -934,22 +866,14 @@ export const Header: React.FC<HeaderProps> = ({
                               closeAllMenus();
                               onOpenTool(tool);
                             }}
-                            className="tv-control flex items-center justify-between gap-2.5 px-2.5 py-2 min-h-[40px] border transition-colors hover:border-[var(--tv-accent)]"
-                            style={{
-                              backgroundColor: isActiveTool
-                                ? 'var(--tv-surface-lift)'
-                                : 'var(--tv-ground)',
-                              borderColor: isActiveTool ? 'var(--tv-accent)' : 'var(--tv-hairline)',
-                              color: isActiveTool ? 'var(--tv-accent-ink)' : 'var(--tv-ink)',
-                            }}
+                            className={`tv-control flex items-center justify-between gap-2.5 px-2.5 py-2 min-h-[40px] border transition-colors hover:border-[var(--tv-accent)] ${isActiveTool ? 'tv-bg-surface-lift' : 'tv-bg-ground'} ${isActiveTool ? 'tv-bc-accent' : 'tv-bc-hairline'} ${isActiveTool ? 'tv-c-accent-ink' : 'tv-c-ink'}`}
                           >
                             <span className="flex items-center gap-2.5 min-w-0">
                               <ToolIconBadge toolId={tool.id} size="xs" />
                               <span className="text-xs font-semibold truncate">{loc(tool.title, lang)}</span>
                             </span>
                             <ArrowRight
-                              className={`w-3.5 h-3.5 shrink-0 ${rtl ? 'rotate-180' : ''}`}
-                              style={{ color: 'var(--tv-accent-ink)' }}
+                              className={`w-3.5 h-3.5 shrink-0 ${rtl ? 'rotate-180' : ''} tv-c-accent-ink`}
                               strokeWidth={2}
                               aria-hidden="true"
                             />
@@ -957,7 +881,7 @@ export const Header: React.FC<HeaderProps> = ({
                         );
                       })
                     ) : (
-                      <p className="text-xs py-6 text-center" style={{ color: 'var(--tv-ink-muted)' }}>
+                      <p className="text-xs py-6 text-center tv-c-ink-muted">
                         {tr(lang, "No tools matched that filter.", { ur: "اس زمرے میں کوئی آلہ نہیں ملا۔", hi: "इस श्रेणी में कोई टूल नहीं मिला।", ar: "لم يتم العثور على أدوات مطابقة في هذا القسم.", bn: "এই বিভাগে কোনো মিল পাওয়া যায়নি।" })}
                       </p>
                     )}
@@ -973,11 +897,7 @@ export const Header: React.FC<HeaderProps> = ({
               e.preventDefault();
               handleLink('word-counter');
             }}
-            className="min-h-[40px] px-1.5 inline-flex items-center whitespace-nowrap shrink-0 border-b-2 transition-colors hover:opacity-80"
-            style={{
-              color: view === 'word-counter' ? 'var(--tv-heading-ink)' : 'var(--tv-heading-accent)',
-              borderColor: view === 'word-counter' ? 'var(--tv-heading-ink)' : 'transparent',
-            }}
+            className={`min-h-[40px] px-1.5 inline-flex items-center whitespace-nowrap shrink-0 border-b-2 transition-colors hover:opacity-80 ${view === 'word-counter' ? 'tv-c-heading-ink' : 'tv-c-heading-accent'} ${view === 'word-counter' ? 'tv-bc-heading-ink' : 'tv-bc-transparent'}`}
           >
             {t.navCounter}
           </a>
@@ -992,12 +912,7 @@ export const Header: React.FC<HeaderProps> = ({
             aria-label={theme === 'dark' ? tr(lang, 'Switch to light theme', 'لائٹ تھیم پر جائیں') : tr(lang, 'Switch to dark theme', 'ڈارک تھیم پر جائیں')}
             title={theme === 'dark' ? 'Light theme' : 'Dark theme'}
             aria-pressed={theme === 'dark'}
-            className="tv-control tv-shortcut-chip inline-flex items-center justify-center min-h-[44px] w-11 min-w-[44px] md:min-h-[40px] md:w-10 md:min-w-[40px] border text-xs font-bold"
-            style={{
-              backgroundColor: 'var(--tv-espresso-card)',
-              borderColor: 'var(--tv-espresso-border)',
-              color: 'var(--tv-espresso-ink)',
-            }}
+            className="tv-control tv-shortcut-chip inline-flex items-center justify-center min-h-[44px] w-11 min-w-[44px] md:min-h-[40px] md:w-10 md:min-w-[40px] border text-xs font-bold tv-bg-espresso-card tv-bc-espresso-border tv-c-espresso-ink"
           >
             {theme === 'dark' ? (
               <Sun className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
@@ -1014,22 +929,12 @@ export const Header: React.FC<HeaderProps> = ({
               onOpenSearch();
             }}
             aria-label={t.searchTriggerLabel}
-            className="tv-control tv-shortcut-chip inline-flex items-center justify-center gap-1.5 min-h-[44px] w-11 md:min-h-[40px] md:w-auto md:min-w-[40px] px-0 md:px-3 border text-xs font-semibold whitespace-nowrap shrink-0"
-            style={{
-              backgroundColor: 'var(--tv-espresso-card)',
-              borderColor: 'var(--tv-espresso-border)',
-              color: 'var(--tv-espresso-ink)',
-            }}
+            className="tv-control tv-shortcut-chip inline-flex items-center justify-center gap-1.5 min-h-[44px] w-11 md:min-h-[40px] md:w-auto md:min-w-[40px] px-0 md:px-3 border text-xs font-semibold whitespace-nowrap shrink-0 tv-bg-espresso-card tv-bc-espresso-border tv-c-espresso-ink"
           >
-            <Search className="w-4 h-4 shrink-0" style={{ color: 'var(--tv-espresso-muted)' }} strokeWidth={2} aria-hidden="true" />
+            <Search className="w-4 h-4 shrink-0 tv-c-espresso-muted" strokeWidth={2} aria-hidden="true" />
             <span className="hidden xl:inline">{t.searchTriggerLabel}</span>
             <kbd
-              className="tv-mono hidden xl:inline-block px-1.5 py-0.5 text-[11px] rounded border"
-              style={{
-                backgroundColor: 'var(--tv-espresso-box)',
-                borderColor: 'var(--tv-espresso-border)',
-                color: 'var(--tv-espresso-muted)',
-              }}
+              className="tv-mono hidden xl:inline-block px-1.5 py-0.5 text-[11px] rounded border tv-bg-espresso-box tv-bc-espresso-border tv-c-espresso-muted"
               dir="ltr"
             >
               {t.searchShortcutHint}
@@ -1048,31 +953,21 @@ export const Header: React.FC<HeaderProps> = ({
               aria-expanded={langMenuOpen}
               aria-haspopup="true"
               aria-label={t.switchLangAria}
-              className="tv-control tv-shortcut-chip inline-flex items-center justify-center gap-1.5 min-h-[44px] w-11 md:min-h-[40px] md:w-auto md:min-w-[40px] px-0 md:px-3 border text-xs font-semibold whitespace-nowrap shrink-0"
-              style={{
-                backgroundColor: langMenuOpen ? 'var(--tv-espresso-box)' : 'var(--tv-espresso-card)',
-                borderColor: 'var(--tv-espresso-border)',
-                color: 'var(--tv-espresso-ink)',
-              }}
+              className={`tv-control tv-shortcut-chip inline-flex items-center justify-center gap-1.5 min-h-[44px] w-11 md:min-h-[40px] md:w-auto md:min-w-[40px] px-0 md:px-3 border text-xs font-semibold whitespace-nowrap shrink-0 tv-bc-espresso-border tv-c-espresso-ink ${langMenuOpen ? 'tv-bg-espresso-box' : 'tv-bg-espresso-card'}`}
             >
-              <Globe className="w-4 h-4 shrink-0" style={{ color: 'var(--tv-espresso-muted)' }} strokeWidth={2} aria-hidden="true" />
+              <Globe className="w-4 h-4 shrink-0 tv-c-espresso-muted" strokeWidth={2} aria-hidden="true" />
               <span className="hidden md:inline">{t.langName}</span>
             </button>
 
             {langMenuOpen && (
               <div
-                className="fixed inset-x-3 top-[68px] sm:inset-x-auto sm:absolute sm:end-0 sm:top-[calc(100%+10px)] sm:w-[360px] tv-stage p-3.5 z-50 border space-y-3"
-                style={{
-                  backgroundColor: 'var(--tv-surface)',
-                  borderColor: 'var(--tv-hairline-strong)',
-                  boxShadow: 'var(--tv-shadow-lift)',
-                }}
+                className="fixed inset-x-3 top-[68px] sm:inset-x-auto sm:absolute sm:end-0 sm:top-[calc(100%+10px)] sm:w-[360px] tv-stage p-3.5 z-50 border space-y-3 tv-bg-surface tv-bc-hairline-strong tv-bs-shadow-lift"
               >
-                <div className="flex items-center justify-between px-1 pb-2 border-b" style={{ borderColor: 'var(--tv-hairline)' }}>
-                  <span className="tv-smallcaps text-[11px]" style={{ color: 'var(--tv-accent-ink)' }}>
+                <div className="flex items-center justify-between px-1 pb-2 border-b tv-bc-hairline">
+                  <span className="tv-smallcaps text-[11px] tv-c-accent-ink">
                     {t.langMenuSummary}
                   </span>
-                  <span className="tv-mono text-[11px]" style={{ color: 'var(--tv-ink-muted)' }}>
+                  <span className="tv-mono text-[11px] tv-c-ink-muted">
                     {fmt.format(30)}
                   </span>
                 </div>
@@ -1090,12 +985,7 @@ export const Header: React.FC<HeaderProps> = ({
                           onSetLang(item.code as Lang);
                           setLangMenuOpen(false);
                         }}
-                        className="tv-control min-h-[52px] md:min-h-[44px] px-3 py-2 border text-start flex items-center justify-between gap-2 transition-colors"
-                        style={{
-                          backgroundColor: active ? 'var(--tv-primary)' : 'var(--tv-ground)',
-                          borderColor: active ? 'var(--tv-primary)' : 'var(--tv-hairline)',
-                          color: active ? 'var(--tv-primary-contrast)' : 'var(--tv-ink)',
-                        }}
+                        className={`tv-control min-h-[52px] md:min-h-[44px] px-3 py-2 border text-start flex items-center justify-between gap-2 transition-colors ${active ? 'tv-bg-primary' : 'tv-bg-ground'} ${active ? 'tv-bc-primary' : 'tv-bc-hairline'} ${active ? 'tv-c-primary-contrast' : 'tv-c-ink'}`}
                       >
                         <span className="text-sm md:text-xs font-bold flex items-center gap-1.5" dir={item.dir ?? 'ltr'}>
                           {item.endonym}
@@ -1121,12 +1011,7 @@ export const Header: React.FC<HeaderProps> = ({
             }}
             aria-label={mobileOpen ? tr(lang, 'Close navigation menu', 'مینیو بند کریں') : tr(lang, 'Open navigation menu', 'مینیو کھولیں')}
             aria-expanded={mobileOpen}
-            className="tv-control tv-shortcut-chip md:hidden inline-flex items-center justify-center min-h-[44px] w-11 border shrink-0"
-            style={{
-              backgroundColor: mobileOpen ? 'var(--tv-espresso-box)' : 'var(--tv-espresso-card)',
-              borderColor: 'var(--tv-espresso-border)',
-              color: 'var(--tv-espresso-ink)',
-            }}
+            className={`tv-control tv-shortcut-chip md:hidden inline-flex items-center justify-center min-h-[44px] w-11 border shrink-0 tv-bc-espresso-border tv-c-espresso-ink ${mobileOpen ? 'tv-bg-espresso-box' : 'tv-bg-espresso-card'}`}
           >
             {mobileOpen ? (
               <X className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
@@ -1139,29 +1024,19 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* Thin Scroll Progress Bar directly under header */}
       <div
-        className="h-[2.5px] w-full overflow-hidden"
-        style={{ backgroundColor: 'rgba(110, 71, 51, 0.14)' }}
+        className="h-[2.5px] w-full overflow-hidden tv-bg-rgba-110-71-51-0p14"
         aria-hidden="true"
       >
         <div
           ref={progressBarRef}
-          className="h-full w-full"
-          style={{
-            backgroundColor: 'var(--tv-heading-ink)',
-            transformOrigin: rtl ? 'right center' : 'left center',
-            transform: 'scaleX(0)',
-          }}
+          className={`h-full w-full tv-bg-heading-ink tv-tf-scalex-0 ${rtl ? 'tv-tfo-right-center' : 'tv-tfo-left-center'}`}
         />
       </div>
 
       {/* Mobile Navigation Drawer (< md) */}
       {mobileOpen && (
         <div
-          className="md:hidden border-t px-4 py-4 space-y-4 max-h-[78vh] overflow-y-auto"
-          style={{
-            backgroundColor: 'var(--tv-surface)',
-            borderColor: 'var(--tv-hairline)',
-          }}
+          className="md:hidden border-t px-4 py-4 space-y-4 max-h-[78vh] overflow-y-auto tv-bg-surface tv-bc-hairline"
         >
           <div className="grid grid-cols-2 gap-2">
             <a
@@ -1170,12 +1045,7 @@ export const Header: React.FC<HeaderProps> = ({
                 e.preventDefault();
                 handleLink('home');
               }}
-              className="tv-control min-h-[52px] px-3 text-sm font-semibold border flex items-center justify-center gap-1.5"
-              style={{
-                backgroundColor: view === 'home' ? 'var(--tv-surface-lift)' : 'var(--tv-ground)',
-                borderColor: 'var(--tv-hairline)',
-                color: 'var(--tv-ink)',
-              }}
+              className={`tv-control min-h-[52px] px-3 text-sm font-semibold border flex items-center justify-center gap-1.5 tv-bc-hairline tv-c-ink ${view === 'home' ? 'tv-bg-surface-lift' : 'tv-bg-ground'}`}
             >
               <LayoutGrid className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{t.navHome}</span>
@@ -1186,12 +1056,7 @@ export const Header: React.FC<HeaderProps> = ({
                 e.preventDefault();
                 handleLink('word-counter');
               }}
-              className="tv-control min-h-[52px] px-3 text-sm font-semibold border flex items-center justify-center"
-              style={{
-                backgroundColor: view === 'word-counter' ? 'var(--tv-surface-lift)' : 'var(--tv-ground)',
-                borderColor: 'var(--tv-hairline)',
-                color: 'var(--tv-ink)',
-              }}
+              className={`tv-control min-h-[52px] px-3 text-sm font-semibold border flex items-center justify-center tv-bc-hairline tv-c-ink ${view === 'word-counter' ? 'tv-bg-surface-lift' : 'tv-bg-ground'}`}
             >
               {t.navCounter}
             </a>
@@ -1199,7 +1064,7 @@ export const Header: React.FC<HeaderProps> = ({
 
           {/* Mobile Popular Picks */}
           <div className="space-y-1.5">
-            <div className="text-[11px] font-bold uppercase tracking-wider" style={{ color: 'var(--tv-accent-ink)' }}>
+            <div className="text-[11px] font-bold uppercase tracking-wider tv-c-accent-ink">
               {tr(lang, "Popular Tools", { ur: "مقبول اوزار", hi: "लोकप्रिय टूल", ar: "الأدوات الشائعة", bn: "জনপ্রিয় টুল" })}
             </div>
             <div className="grid grid-cols-2 gap-1.5">
@@ -1214,12 +1079,7 @@ export const Header: React.FC<HeaderProps> = ({
                       closeAllMenus();
                       onOpenTool(tool);
                     }}
-                    className="tv-control min-h-[52px] px-3 border flex items-center gap-2 text-sm font-medium text-start"
-                    style={{
-                      backgroundColor: 'var(--tv-ground)',
-                      borderColor: 'var(--tv-hairline)',
-                      color: 'var(--tv-ink)',
-                    }}
+                    className="tv-control min-h-[52px] px-3 border flex items-center gap-2 text-sm font-medium text-start tv-bg-ground tv-bc-hairline tv-c-ink"
                   >
                     <ToolIconBadge toolId={tool.id} size="xs" />
                     <span className="truncate">{loc(tool.title, lang)}</span>
@@ -1230,9 +1090,9 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
 
           {/* Mobile Interactive Category Selector + Selected Category Tool List */}
-          <div className="space-y-2.5 pt-1 border-t" style={{ borderColor: 'var(--tv-hairline)' }}>
+          <div className="space-y-2.5 pt-1 border-t tv-bc-hairline">
             <div className="flex items-center justify-between gap-2 pt-1">
-              <label htmlFor="mobile-category-select" className="text-xs font-bold" style={{ color: 'var(--tv-ink)' }}>
+              <label htmlFor="mobile-category-select" className="text-xs font-bold tv-c-ink">
                 {t.navTasks}
               </label>
               <button
@@ -1242,8 +1102,7 @@ export const Header: React.FC<HeaderProps> = ({
                   closeAllMenus();
                   onSelectCategory(target);
                 }}
-                className="text-xs font-semibold underline"
-                style={{ color: 'var(--tv-accent-ink)' }}
+                className="text-xs font-semibold underline tv-c-accent-ink"
               >
                 {tr(lang, "View category", { ur: "زمرہ کھولیں", hi: "श्रेणी देखें", ar: "عرض القسم", bn: "বিভাগ দেখুন" })}
               </button>
@@ -1256,12 +1115,7 @@ export const Header: React.FC<HeaderProps> = ({
                 setActiveCatId(e.target.value as ToolFilterGroup);
                 setCatSearchQuery('');
               }}
-              className="tv-control w-full min-h-[52px] px-3 border text-base font-semibold"
-              style={{
-                backgroundColor: 'var(--tv-ground)',
-                borderColor: 'var(--tv-hairline-strong)',
-                color: 'var(--tv-ink)',
-              }}
+              className="tv-control w-full min-h-[52px] px-3 border text-base font-semibold tv-bg-ground tv-bc-hairline-strong tv-c-ink"
             >
               {TOOL_FILTER_CATEGORIES.map((cat) => {
                 const count = (categoryCounts[cat.id] ?? []).length;
@@ -1276,8 +1130,7 @@ export const Header: React.FC<HeaderProps> = ({
             {activeCategoryTools.length > 8 && (
               <div className="relative flex items-center">
                 <Search
-                  className="w-3.5 h-3.5 absolute start-3 pointer-events-none"
-                  style={{ color: 'var(--tv-accent-ink)' }}
+                  className="w-3.5 h-3.5 absolute start-3 pointer-events-none tv-c-accent-ink"
                   aria-hidden="true"
                 />
                 <input
@@ -1295,12 +1148,7 @@ export const Header: React.FC<HeaderProps> = ({
                             ? `${loc(activeCategoryMeta.label, lang)}-এ খুঁজুন...`
                             : `Filter ${loc(activeCategoryMeta.label, lang).toLowerCase()}...`
                   }
-                  className="tv-control w-full min-h-[48px] ps-8 pe-3 border text-base bg-transparent"
-                  style={{
-                    backgroundColor: 'var(--tv-ground)',
-                    borderColor: 'var(--tv-hairline)',
-                    color: 'var(--tv-ink)',
-                  }}
+                  className="tv-control w-full min-h-[48px] ps-8 pe-3 border text-base bg-transparent tv-bg-ground tv-bc-hairline tv-c-ink"
                 />
               </div>
             )}
@@ -1319,20 +1167,14 @@ export const Header: React.FC<HeaderProps> = ({
                       closeAllMenus();
                       onOpenTool(tool);
                     }}
-                    className="tv-control min-h-[52px] px-3 py-2 border flex items-center justify-between gap-2 text-sm font-medium"
-                    style={{
-                      backgroundColor: 'var(--tv-ground)',
-                      borderColor: 'var(--tv-hairline)',
-                      color: 'var(--tv-ink)',
-                    }}
+                    className="tv-control min-h-[52px] px-3 py-2 border flex items-center justify-between gap-2 text-sm font-medium tv-bg-ground tv-bc-hairline tv-c-ink"
                   >
                     <span className="flex items-center gap-2 min-w-0">
                       <ToolIconBadge toolId={tool.id} size="xs" />
                       <span className="truncate">{loc(tool.title, lang)}</span>
                     </span>
                     <ArrowRight
-                      className={`w-3.5 h-3.5 shrink-0 ${rtl ? 'rotate-180' : ''}`}
-                      style={{ color: 'var(--tv-accent-ink)' }}
+                      className={`w-3.5 h-3.5 shrink-0 ${rtl ? 'rotate-180' : ''} tv-c-accent-ink`}
                       strokeWidth={2}
                       aria-hidden="true"
                     />

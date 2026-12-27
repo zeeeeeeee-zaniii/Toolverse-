@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { isRtlLang, loc, UI_COPY, type BenchToolItem, type Lang, tr, localeForLang } from '../data/benchData';
 import { dropFileProps } from '../lib/dropFiles';
+import { cssomStyle } from '../lib/cssomStyle';
 import { runEngineTool } from '../engine/defineTool';
 import type { EngineToolDefinition, ToolResult } from '../engine/types';
 import {
@@ -436,20 +437,19 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
     return (
       <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-12 pb-16 space-y-6">
         <div className="tv-stage p-6 sm:p-8 space-y-4">
-          <p className="tv-smallcaps text-xs" style={{ color: 'var(--tv-gold-ink)' }}>
+          <p className="tv-smallcaps text-xs tv-c-gold-ink">
             {tr(lang, "Editorial review", "ادارتی جائزہ")}
           </p>
-          <h1 className="tv-display text-3xl sm:text-4xl" style={{ color: 'var(--tv-heading-ink)' }}>
+          <h1 className="tv-display text-3xl sm:text-4xl tv-c-heading-ink">
             {loc(benchTool.title, lang)}
           </h1>
-          <p className="text-base leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
+          <p className="text-base leading-relaxed tv-c-ink-muted">
             {tr(lang, "This converter is temporarily paused for editorial review.", "یہ آلہ اس وقت عارضی جائزے کے تحت موقوف ہے۔")}
           </p>
           <button
             type="button"
             onClick={onBackHome}
-            className="tv-control min-h-[44px] px-5 py-2.5 text-sm font-semibold"
-            style={{ backgroundColor: 'var(--tv-ink)', color: 'var(--tv-ground)' }}
+            className="tv-control min-h-[44px] px-5 py-2.5 text-sm font-semibold tv-bg-ink tv-c-ground"
           >
             {t.backToBench}
           </button>
@@ -465,12 +465,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
         <button
           type="button"
           onClick={onBackHome}
-          className="tv-control inline-flex items-center gap-2 min-h-[44px] px-4 border text-sm font-medium transition-colors"
-          style={{
-            backgroundColor: 'var(--tv-surface)',
-            borderColor: 'var(--tv-hairline)',
-            color: 'var(--tv-ink)',
-          }}
+          className="tv-control inline-flex items-center gap-2 min-h-[44px] px-4 border text-sm font-medium transition-colors tv-bg-surface tv-bc-hairline tv-c-ink"
         >
           <ArrowLeft
             className={`w-4 h-4 ${isRtlLang(lang) ? 'rotate-180' : ''}`}
@@ -492,8 +487,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
             } catch { /* user cancelled */ }
           }}
           aria-label={tr(lang, 'Share this tool', 'یہ ٹول شیئر کریں')}
-          className="tv-control inline-flex items-center gap-2 min-h-[44px] px-4 border text-sm font-medium transition-colors"
-          style={{ backgroundColor: 'var(--tv-surface)', borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink)' }}
+          className="tv-control inline-flex items-center gap-2 min-h-[44px] px-4 border text-sm font-medium transition-colors tv-bg-surface tv-bc-hairline tv-c-ink"
         >
           <Share2 className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
           <span>{tr(lang, 'Share', 'شیئر')}</span>
@@ -502,12 +496,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
           type="button"
           onClick={onToggleSave}
           aria-pressed={isSaved}
-          className="tv-control inline-flex items-center gap-2 min-h-[44px] px-4 border text-sm font-medium transition-colors"
-          style={{
-            backgroundColor: isSaved ? 'var(--tv-surface-lift)' : 'var(--tv-surface)',
-            borderColor: isSaved ? 'var(--tv-gold)' : 'var(--tv-hairline)',
-            color: isSaved ? 'var(--tv-gold-ink)' : 'var(--tv-ink)',
-          }}
+          className={`tv-control inline-flex items-center gap-2 min-h-[44px] px-4 border text-sm font-medium transition-colors ${isSaved ? 'tv-bg-surface-lift' : 'tv-bg-surface'} ${isSaved ? 'tv-bc-gold' : 'tv-bc-hairline'} ${isSaved ? 'tv-c-gold-ink' : 'tv-c-ink'}`}
         >
           {isSaved ? (
             <BookmarkCheck className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
@@ -522,18 +511,18 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
       {/* Hero Header (Dial 1 Still) */}
       <header className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="tv-smallcaps text-xs tracking-wider" style={{ color: 'var(--tv-gold-ink)' }}>
+          <span className="tv-smallcaps text-xs tracking-wider tv-c-gold-ink">
             {loc(benchTool.category, lang)}
           </span>
-          <span aria-hidden="true" style={{ color: 'var(--tv-hairline-strong)' }}>·</span>
-          <span className="tv-mono text-xs font-semibold" style={{ color: 'var(--tv-sage-ink)' }}>
+          <span aria-hidden="true" className="tv-c-hairline-strong">·</span>
+          <span className="tv-mono text-xs font-semibold tv-c-sage-ink">
             {tr(lang, "Files stay on your device", "فائلیں آپ کے آلے پر رہتی ہیں")}
           </span>
         </div>
-        <h1 className="tv-display text-3xl sm:text-4xl leading-tight" style={{ color: 'var(--tv-heading-ink)' }}>
+        <h1 className="tv-display text-3xl sm:text-4xl leading-tight tv-c-heading-ink">
           {loc(benchTool.title, lang)}
         </h1>
-        <p className="text-base leading-relaxed max-w-3xl" style={{ color: 'var(--tv-ink-muted)' }}>
+        <p className="text-base leading-relaxed max-w-3xl tv-c-ink-muted">
           {loc(benchTool.summary, lang)}
         </p>
       </header>
@@ -542,12 +531,11 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
       {toolDef.layout === 'unit-converter' && unitTable && isTimeZoneTool ? (
         <section
           aria-label={loc(benchTool.title, lang)}
-          className="tv-stage p-5 sm:p-8 space-y-6"
-          style={{ borderColor: 'var(--tv-hairline-strong)' }}
+          className="tv-stage p-5 sm:p-8 space-y-6 tv-bc-hairline-strong"
         >
           {/* Quick Date/Time Presets */}
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--tv-ink-muted)' }}>
+            <span className="text-xs font-semibold uppercase tracking-wider tv-c-ink-muted">
               {tr(lang, "Quick presets:", "فوری اوقات:")}
             </span>
             <div className="flex flex-wrap items-center gap-2">
@@ -558,12 +546,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                   setInputDate(nowTz.date);
                   setInputTime(nowTz.time);
                 }}
-                className="tv-control tv-mono min-h-[40px] px-3 border text-xs font-semibold transition-colors"
-                style={{
-                  backgroundColor: 'var(--tv-surface-lift)',
-                  borderColor: 'var(--tv-hairline)',
-                  color: 'var(--tv-ink)',
-                }}
+                className="tv-control tv-mono min-h-[40px] px-3 border text-xs font-semibold transition-colors tv-bg-surface-lift tv-bc-hairline tv-c-ink"
               >
                 {tr(lang, "Current time", "موجودہ وقت")}
               </button>
@@ -582,12 +565,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                       setInputDate(preset.date);
                       setInputTime(preset.time);
                     }}
-                    className="tv-control tv-mono min-h-[40px] px-3 border text-xs font-semibold transition-colors"
-                    style={{
-                      backgroundColor: active ? 'var(--tv-burgundy)' : 'var(--tv-surface-lift)',
-                      borderColor: active ? 'var(--tv-burgundy)' : 'var(--tv-hairline)',
-                      color: active ? 'var(--tv-burgundy-contrast)' : 'var(--tv-ink)',
-                    }}
+                    className={`tv-control tv-mono min-h-[40px] px-3 border text-xs font-semibold transition-colors ${active ? 'tv-bg-burgundy' : 'tv-bg-surface-lift'} ${active ? 'tv-bc-burgundy' : 'tv-bc-hairline'} ${active ? 'tv-c-burgundy-contrast' : 'tv-c-ink'}`}
                     dir="ltr"
                   >
                     {preset.label}
@@ -600,7 +578,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
           {/* Date + Time + From City + Swap + To City */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
             <div className="md:col-span-3 space-y-2">
-              <label htmlFor={dateInputId} className="block text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
+              <label htmlFor={dateInputId} className="block text-sm font-semibold tv-c-ink">
                 {tr(lang, "Date", "تاریخ (پہلا شہر)")}
               </label>
               <input
@@ -609,17 +587,12 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                 dir="ltr"
                 value={inputDate}
                 onChange={(e) => setInputDate(e.target.value)}
-                className="tv-control tv-mono w-full min-h-[48px] px-3.5 border text-sm font-semibold bg-transparent"
-                style={{
-                  backgroundColor: 'var(--tv-ground)',
-                  borderColor: 'var(--tv-hairline-strong)',
-                  color: 'var(--tv-ink)',
-                }}
+                className="tv-control tv-mono w-full min-h-[48px] px-3.5 border text-sm font-semibold bg-transparent tv-bg-ground tv-bc-hairline-strong tv-c-ink"
               />
             </div>
 
             <div className="md:col-span-2 space-y-2">
-              <label htmlFor={timeInputId} className="block text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
+              <label htmlFor={timeInputId} className="block text-sm font-semibold tv-c-ink">
                 {tr(lang, "Time", "وقت")}
               </label>
               <input
@@ -628,29 +601,19 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                 dir="ltr"
                 value={inputTime}
                 onChange={(e) => setInputTime(e.target.value)}
-                className="tv-control tv-mono w-full min-h-[48px] px-3.5 border text-base font-semibold bg-transparent"
-                style={{
-                  backgroundColor: 'var(--tv-ground)',
-                  borderColor: 'var(--tv-hairline-strong)',
-                  color: 'var(--tv-ink)',
-                }}
+                className="tv-control tv-mono w-full min-h-[48px] px-3.5 border text-base font-semibold bg-transparent tv-bg-ground tv-bc-hairline-strong tv-c-ink"
               />
             </div>
 
             <div className="md:col-span-3 space-y-2">
-              <label htmlFor={fromSelectId} className="block text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
+              <label htmlFor={fromSelectId} className="block text-sm font-semibold tv-c-ink">
                 {tr(lang, "From city", "اس شہر سے")}
               </label>
               <select
                 id={fromSelectId}
                 value={fromUnitId}
                 onChange={(e) => setFromUnitId(e.target.value)}
-                className="tv-control w-full min-h-[48px] px-3.5 border text-sm font-medium"
-                style={{
-                  backgroundColor: 'var(--tv-surface-lift)',
-                  borderColor: 'var(--tv-hairline-strong)',
-                  color: 'var(--tv-ink)',
-                }}
+                className="tv-control w-full min-h-[48px] px-3.5 border text-sm font-medium tv-bg-surface-lift tv-bc-hairline-strong tv-c-ink"
               >
                 {unitTable.units.map((u) => (
                   <option key={u.id} value={u.id}>
@@ -665,12 +628,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                 type="button"
                 onClick={handleSwap}
                 aria-label={tr(lang, "Swap cities", "شہر آپس میں بدلیں")}
-                className="tv-control w-full min-h-[48px] px-3 border inline-flex items-center justify-center gap-2 text-sm font-semibold transition-colors hover:border-[var(--tv-gold)]"
-                style={{
-                  backgroundColor: 'var(--tv-surface-lift)',
-                  borderColor: 'var(--tv-hairline-strong)',
-                  color: 'var(--tv-gold-ink)',
-                }}
+                className="tv-control w-full min-h-[48px] px-3 border inline-flex items-center justify-center gap-2 text-sm font-semibold transition-colors hover:border-[var(--tv-gold)] tv-bg-surface-lift tv-bc-hairline-strong tv-c-gold-ink"
               >
                 <ArrowRightLeft className="w-4 h-4 shrink-0" strokeWidth={2} aria-hidden="true" />
                 <span className="md:hidden">{tr(lang, "Swap", "شہر بدلیں")}</span>
@@ -678,19 +636,14 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
             </div>
 
             <div className="md:col-span-3 space-y-2">
-              <label htmlFor={toSelectId} className="block text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
+              <label htmlFor={toSelectId} className="block text-sm font-semibold tv-c-ink">
                 {tr(lang, "To city", "اس شہر میں")}
               </label>
               <select
                 id={toSelectId}
                 value={toUnitId}
                 onChange={(e) => setToUnitId(e.target.value)}
-                className="tv-control w-full min-h-[48px] px-3.5 border text-sm font-medium"
-                style={{
-                  backgroundColor: 'var(--tv-surface-lift)',
-                  borderColor: 'var(--tv-hairline-strong)',
-                  color: 'var(--tv-ink)',
-                }}
+                className="tv-control w-full min-h-[48px] px-3.5 border text-sm font-medium tv-bg-surface-lift tv-bc-hairline-strong tv-c-ink"
               >
                 {unitTable.units.map((u) => (
                   <option key={u.id} value={u.id}>
@@ -705,12 +658,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
           {executionResult && !executionResult.ok ? (
             <div
               role="alert"
-              className="tv-control p-4 border text-sm font-medium"
-              style={{
-                backgroundColor: 'var(--tv-alarm-surface)',
-                borderColor: 'var(--tv-alarm)',
-                color: 'var(--tv-alarm)',
-              }}
+              className="tv-control p-4 border text-sm font-medium tv-bg-alarm-surface tv-bc-alarm tv-c-alarm"
             >
               {lang === 'ur'
                 ? 'براہِ کرم درست تاریخ اور وقت درج کریں۔'
@@ -718,33 +666,27 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
             </div>
           ) : tzOutput ? (
             <div
-              className="tv-recess p-5 sm:p-6 border space-y-5"
-              style={{ borderColor: 'var(--tv-gold)' }}
+              className="tv-recess p-5 sm:p-6 border space-y-5 tv-bc-gold"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1.5 min-w-0">
-                  <p className="tv-smallcaps text-xs m-0" style={{ color: 'var(--tv-gold-ink)' }}>
+                  <p className="tv-smallcaps text-xs m-0 tv-c-gold-ink">
                     {lang === 'ur' ? `${activeToUnit?.name.ur ?? tzOutput.toSymbol} میں وقت` : `Local time in ${activeToUnit?.name.en ?? tzOutput.toSymbol}`}
                   </p>
                   <div className="flex flex-wrap items-baseline gap-3" dir="ltr">
-                    <span className="tv-mono text-3xl sm:text-4xl font-bold" style={{ color: 'var(--tv-ink)' }}>
+                    <span className="tv-mono text-3xl sm:text-4xl font-bold tv-c-ink">
                       {tzOutput.targetTime24}
                     </span>
-                    <span className="tv-mono text-base sm:text-lg font-medium" style={{ color: 'var(--tv-ink-muted)' }}>
+                    <span className="tv-mono text-base sm:text-lg font-medium tv-c-ink-muted">
                       ({tzOutput.targetTime12})
                     </span>
                     <span
-                      className="text-xs font-semibold px-2.5 py-0.5 rounded-full border"
-                      style={{
-                        backgroundColor: 'var(--tv-surface-raised)',
-                        borderColor: 'var(--tv-gold)',
-                        color: 'var(--tv-gold-ink)',
-                      }}
+                      className="text-xs font-semibold px-2.5 py-0.5 rounded-full border tv-bg-surface-raised tv-bc-gold tv-c-gold-ink"
                     >
                       {lang === 'ur' ? tzOutput.dayDeltaLabelUr : tzOutput.dayDeltaLabelEn}
                     </span>
                   </div>
-                  <p className="text-sm m-0" style={{ color: 'var(--tv-ink-muted)' }}>
+                  <p className="text-sm m-0 tv-c-ink-muted">
                     <span className="tv-mono" dir="ltr">
                       {tzOutput.targetDisplayDate} ({tzOutput.targetDate})
                     </span>{' '}
@@ -755,11 +697,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="tv-control min-h-[44px] px-5 inline-flex items-center justify-center gap-2 text-sm font-bold shrink-0 transition-opacity hover:opacity-90"
-                  style={{
-                    backgroundColor: 'var(--tv-burgundy)',
-                    color: 'var(--tv-burgundy-contrast)',
-                  }}
+                  className="tv-control min-h-[44px] px-5 inline-flex items-center justify-center gap-2 text-sm font-bold shrink-0 transition-opacity hover:opacity-90 tv-bg-burgundy tv-c-burgundy-contrast"
                 >
                   {copied ? (
                     <Check className="w-4 h-4 shrink-0" strokeWidth={2} aria-hidden="true" />
@@ -773,44 +711,42 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
               {/* Dynamic Per-Date Offsets for Both Cities */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div
-                  className="p-3.5 rounded-lg border space-y-1"
-                  style={{ backgroundColor: 'var(--tv-surface-raised)', borderColor: 'var(--tv-hairline)' }}
+                  className="p-3.5 rounded-lg border space-y-1 tv-bg-surface-raised tv-bc-hairline"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold" style={{ color: 'var(--tv-ink)' }}>
+                    <span className="text-xs font-bold tv-c-ink">
                       {activeFromUnit ? loc(activeFromUnit.name, lang) : ''} ({tzOutput.fromSymbol})
                     </span>
-                    <span className="tv-mono text-xs font-semibold" style={{ color: 'var(--tv-gold-ink)' }} dir="ltr">
+                    <span className="tv-mono text-xs font-semibold tv-c-gold-ink" dir="ltr">
                       {tzOutput.sourceOffsetLabel} ({tzOutput.sourceZoneAbbr})
                     </span>
                   </div>
-                  <div className="tv-mono text-xs" style={{ color: 'var(--tv-ink-muted)' }} dir="ltr">
+                  <div className="tv-mono text-xs tv-c-ink-muted" dir="ltr">
                     {tzOutput.sourceDisplayDate} · {tzOutput.sourceTime24} ({tzOutput.sourceTime12})
                   </div>
                   {activeFromTz && (
-                    <div className="text-xs" style={{ color: 'var(--tv-ink-faint)' }}>
+                    <div className="text-xs tv-c-ink-faint">
                       {loc(activeFromTz.zoneNotes, lang)}
                     </div>
                   )}
                 </div>
 
                 <div
-                  className="p-3.5 rounded-lg border space-y-1"
-                  style={{ backgroundColor: 'var(--tv-surface-raised)', borderColor: 'var(--tv-hairline)' }}
+                  className="p-3.5 rounded-lg border space-y-1 tv-bg-surface-raised tv-bc-hairline"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold" style={{ color: 'var(--tv-ink)' }}>
+                    <span className="text-xs font-bold tv-c-ink">
                       {activeToUnit ? loc(activeToUnit.name, lang) : ''} ({tzOutput.toSymbol})
                     </span>
-                    <span className="tv-mono text-xs font-semibold" style={{ color: 'var(--tv-gold-ink)' }} dir="ltr">
+                    <span className="tv-mono text-xs font-semibold tv-c-gold-ink" dir="ltr">
                       {tzOutput.targetOffsetLabel} ({tzOutput.targetZoneAbbr})
                     </span>
                   </div>
-                  <div className="tv-mono text-xs" style={{ color: 'var(--tv-ink-muted)' }} dir="ltr">
+                  <div className="tv-mono text-xs tv-c-ink-muted" dir="ltr">
                     {tzOutput.targetDisplayDate} · {tzOutput.targetTime24} ({tzOutput.targetTime12})
                   </div>
                   {activeToTz && (
-                    <div className="text-xs" style={{ color: 'var(--tv-ink-faint)' }}>
+                    <div className="text-xs tv-c-ink-faint">
                       {loc(activeToTz.zoneNotes, lang)}
                     </div>
                   )}
@@ -818,13 +754,12 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
               </div>
 
               <div
-                className="pt-3 border-t flex flex-wrap items-center justify-between gap-3 text-xs"
-                style={{ borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink-muted)' }}
+                className="pt-3 border-t flex flex-wrap items-center justify-between gap-3 text-xs tv-bc-hairline tv-c-ink-muted"
               >
                 <div className="flex flex-wrap items-center gap-3 tv-mono" dir="ltr">
                   <span>{tzOutput.formulaText}</span>
                 </div>
-                <div className="flex items-center gap-3 tv-mono" dir="ltr" style={{ color: 'var(--tv-sage-ink)' }}>
+                <div className="flex items-center gap-3 tv-mono tv-c-sage-ink" dir="ltr">
                   <span className="inline-flex items-center gap-1">
                     <Clock className="w-3.5 h-3.5" aria-hidden="true" />
                     {executionResult?.meta.durationMs ?? 0} ms
@@ -837,7 +772,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
           ) : null}
 
           <noscript>
-            <div className="tv-recess p-4 border text-sm space-y-1" style={{ borderColor: 'var(--tv-hairline)' }}>
+            <div className="tv-recess p-4 border text-sm space-y-1 tv-bc-hairline">
               <div>{loc(toolDef.metadata.summary, lang)}</div>
               <div className="text-xs opacity-80">
                 {tr(lang, "Automatically applies winter standard time and summer daylight saving time (DST) rules for any chosen date.", "یہ کنورٹر منتخب تاریخ کے مطابق خودکار DST اور معیاری UTC فرق لاگو کرتا ہے۔")}
@@ -848,12 +783,11 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
       ) : toolDef.layout === 'unit-converter' && unitTable ? (
         <section
           aria-label={loc(benchTool.title, lang)}
-          className="tv-stage p-5 sm:p-8 space-y-6"
-          style={{ borderColor: 'var(--tv-hairline-strong)' }}
+          className="tv-stage p-5 sm:p-8 space-y-6 tv-bc-hairline-strong"
         >
           {/* Presets */}
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--tv-ink-muted)' }}>
+            <span className="text-xs font-semibold uppercase tracking-wider tv-c-ink-muted">
               {tr(lang, "Quick values:", "فوری نمونے:")}
             </span>
             <div className="flex flex-wrap items-center gap-2">
@@ -862,12 +796,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                   key={preset}
                   type="button"
                   onClick={() => setInputValue(preset)}
-                  className="tv-control tv-mono min-h-[44px] min-w-[52px] px-3 border text-sm font-semibold transition-colors"
-                  style={{
-                    backgroundColor: inputValue === preset ? 'var(--tv-burgundy)' : 'var(--tv-surface-lift)',
-                    borderColor: inputValue === preset ? 'var(--tv-burgundy)' : 'var(--tv-hairline)',
-                    color: inputValue === preset ? 'var(--tv-burgundy-contrast)' : 'var(--tv-ink)',
-                  }}
+                  className={`tv-control tv-mono min-h-[44px] min-w-[52px] px-3 border text-sm font-semibold transition-colors ${inputValue === preset ? 'tv-bg-burgundy' : 'tv-bg-surface-lift'} ${inputValue === preset ? 'tv-bc-burgundy' : 'tv-bc-hairline'} ${inputValue === preset ? 'tv-c-burgundy-contrast' : 'tv-c-ink'}`}
                   dir="ltr"
                 >
                   {preset}
@@ -879,7 +808,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
           {/* Value + From + Swap + To Grid */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
             <div className="md:col-span-4 space-y-2">
-              <label htmlFor={valueInputId} className="block text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
+              <label htmlFor={valueInputId} className="block text-sm font-semibold tv-c-ink">
                 {tr(lang, "Enter value", "مقدار درج کریں")}
               </label>
               <input
@@ -891,29 +820,19 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 placeholder={isTemperatureTool ? '0' : '1'}
-                className="tv-control tv-mono w-full min-h-[48px] px-4 border text-lg font-semibold bg-transparent"
-                style={{
-                  backgroundColor: 'var(--tv-ground)',
-                  borderColor: 'var(--tv-hairline-strong)',
-                  color: 'var(--tv-ink)',
-                }}
+                className="tv-control tv-mono w-full min-h-[48px] px-4 border text-lg font-semibold bg-transparent tv-bg-ground tv-bc-hairline-strong tv-c-ink"
               />
             </div>
 
             <div className="md:col-span-3 space-y-2">
-              <label htmlFor={fromSelectId} className="block text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
+              <label htmlFor={fromSelectId} className="block text-sm font-semibold tv-c-ink">
                 {tr(lang, "From", "اس اکائی سے")}
               </label>
               <select
                 id={fromSelectId}
                 value={fromUnitId}
                 onChange={(e) => setFromUnitId(e.target.value)}
-                className="tv-control w-full min-h-[48px] px-3.5 border text-sm font-medium"
-                style={{
-                  backgroundColor: 'var(--tv-surface-lift)',
-                  borderColor: 'var(--tv-hairline-strong)',
-                  color: 'var(--tv-ink)',
-                }}
+                className="tv-control w-full min-h-[48px] px-3.5 border text-sm font-medium tv-bg-surface-lift tv-bc-hairline-strong tv-c-ink"
               >
                 {unitTable.units.map((u) => (
                   <option key={u.id} value={u.id}>
@@ -928,12 +847,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                 type="button"
                 onClick={handleSwap}
                 aria-label={tr(lang, "Swap units", "اکائیاں آپس میں بدلیں")}
-                className="tv-control w-full md:w-auto min-h-[48px] px-4 border inline-flex items-center justify-center gap-2 text-sm font-semibold transition-colors hover:border-[var(--tv-gold)]"
-                style={{
-                  backgroundColor: 'var(--tv-surface-lift)',
-                  borderColor: 'var(--tv-hairline-strong)',
-                  color: 'var(--tv-gold-ink)',
-                }}
+                className="tv-control w-full md:w-auto min-h-[48px] px-4 border inline-flex items-center justify-center gap-2 text-sm font-semibold transition-colors hover:border-[var(--tv-gold)] tv-bg-surface-lift tv-bc-hairline-strong tv-c-gold-ink"
               >
                 <ArrowRightLeft className="w-4 h-4 shrink-0" strokeWidth={2} aria-hidden="true" />
                 <span className="md:hidden">{tr(lang, "Swap", "اکائیاں بدلیں")}</span>
@@ -941,19 +855,14 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
             </div>
 
             <div className="md:col-span-3 space-y-2">
-              <label htmlFor={toSelectId} className="block text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
+              <label htmlFor={toSelectId} className="block text-sm font-semibold tv-c-ink">
                 {tr(lang, "To", "اس اکائی میں")}
               </label>
               <select
                 id={toSelectId}
                 value={toUnitId}
                 onChange={(e) => setToUnitId(e.target.value)}
-                className="tv-control w-full min-h-[48px] px-3.5 border text-sm font-medium"
-                style={{
-                  backgroundColor: 'var(--tv-surface-lift)',
-                  borderColor: 'var(--tv-hairline-strong)',
-                  color: 'var(--tv-ink)',
-                }}
+                className="tv-control w-full min-h-[48px] px-3.5 border text-sm font-medium tv-bg-surface-lift tv-bc-hairline-strong tv-c-ink"
               >
                 {unitTable.units.map((u) => (
                   <option key={u.id} value={u.id}>
@@ -967,17 +876,12 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
           {/* Currency Manual Rate Override + Refresh Bar */}
           {isCurrencyTool && (
             <div
-              className="p-4 rounded-xl border flex flex-col sm:flex-row sm:items-end justify-between gap-4"
-              style={{
-                backgroundColor: 'var(--tv-surface-raised)',
-                borderColor: hasValidManualRate ? 'var(--tv-gold)' : 'var(--tv-hairline)',
-              }}
+              className={`p-4 rounded-xl border flex flex-col sm:flex-row sm:items-end justify-between gap-4 tv-bg-surface-raised ${hasValidManualRate ? 'tv-bc-gold' : 'tv-bc-hairline'}`}
             >
               <div className="flex-1 space-y-1.5">
                 <label
                   htmlFor={manualRateInputId}
-                  className="block text-xs font-semibold uppercase tracking-wider"
-                  style={{ color: 'var(--tv-ink-muted)' }}
+                  className="block text-xs font-semibold uppercase tracking-wider tv-c-ink-muted"
                 >
                   {lang === 'ur'
                     ? `دستی ریٹ مقرر کریں (1 ${fromUnitId.toUpperCase()} = ? ${toUnitId.toUpperCase()})`
@@ -998,23 +902,13 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                         ? String(Number(livePairRate.toPrecision(8)))
                         : tr(lang, "e.g. 280", "مثال: 280")
                     }
-                    className="tv-control tv-mono w-full sm:w-52 min-h-[42px] px-3.5 border text-sm font-semibold bg-transparent"
-                    style={{
-                      backgroundColor: 'var(--tv-ground)',
-                      borderColor: 'var(--tv-hairline-strong)',
-                      color: 'var(--tv-ink)',
-                    }}
+                    className="tv-control tv-mono w-full sm:w-52 min-h-[42px] px-3.5 border text-sm font-semibold bg-transparent tv-bg-ground tv-bc-hairline-strong tv-c-ink"
                   />
                   {manualRateText.trim() !== '' && (
                     <button
                       type="button"
                       onClick={() => setManualRateText('')}
-                      className="tv-control min-h-[42px] px-3 border text-xs font-semibold"
-                      style={{
-                        backgroundColor: 'var(--tv-surface-lift)',
-                        borderColor: 'var(--tv-hairline)',
-                        color: 'var(--tv-ink)',
-                      }}
+                      className="tv-control min-h-[42px] px-3 border text-xs font-semibold tv-bg-surface-lift tv-bc-hairline tv-c-ink"
                     >
                       {tr(lang, "Use live rate", "لائیو ریٹ بحال کریں")}
                     </button>
@@ -1026,12 +920,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                 type="button"
                 onClick={() => void handleRefreshCurrencyRates()}
                 disabled={currencyLoading || !isOnline}
-                className="tv-control min-h-[42px] px-4 border inline-flex items-center justify-center gap-2 text-xs font-semibold disabled:opacity-50"
-                style={{
-                  backgroundColor: 'var(--tv-surface-lift)',
-                  borderColor: 'var(--tv-hairline-strong)',
-                  color: 'var(--tv-ink)',
-                }}
+                className="tv-control min-h-[42px] px-4 border inline-flex items-center justify-center gap-2 text-xs font-semibold disabled:opacity-50 tv-bg-surface-lift tv-bc-hairline-strong tv-c-ink"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${currencyLoading ? 'animate-spin' : ''}`} aria-hidden="true" />
                 <span>
@@ -1047,11 +936,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
           {isCurrencyTool && !hasValidManualRate && !currencySnapshot ? (
             <div
               role="status"
-              className="tv-recess p-5 border text-sm space-y-2"
-              style={{
-                borderColor: currencyError ? 'var(--tv-alarm)' : 'var(--tv-gold)',
-                color: 'var(--tv-ink)',
-              }}
+              className={`tv-recess p-5 border text-sm space-y-2 tv-c-ink ${currencyError ? 'tv-bc-alarm' : 'tv-bc-gold'}`}
             >
               <div className="font-semibold">
                 {currencyLoading
@@ -1062,12 +947,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
           ) : executionResult && !executionResult.ok ? (
             <div
               role="alert"
-              className="tv-control p-4 border text-sm font-medium"
-              style={{
-                backgroundColor: 'var(--tv-alarm-surface)',
-                borderColor: 'var(--tv-alarm)',
-                color: 'var(--tv-alarm)',
-              }}
+              className="tv-control p-4 border text-sm font-medium tv-bg-alarm-surface tv-bc-alarm tv-c-alarm"
             >
               {(activeFromUnit?.paceNumerator !== undefined || activeToUnit?.paceNumerator !== undefined) &&
               Number(inputValue) <= 0
@@ -1078,18 +958,12 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
             </div>
           ) : currencyOutput ? (
             <div
-              className="tv-recess p-5 sm:p-6 border space-y-4"
-              style={{ borderColor: currencyOutput.isStale ? 'var(--tv-alarm)' : 'var(--tv-gold)' }}
+              className={`tv-recess p-5 sm:p-6 border space-y-4 ${currencyOutput.isStale ? 'tv-bc-alarm' : 'tv-bc-gold'}`}
             >
               {currencyOutput.isStale && !currencyOutput.isManualRate && (
                 <div
                   role="status"
-                  className="p-3 rounded-lg border flex items-start gap-2.5 text-xs font-semibold"
-                  style={{
-                    backgroundColor: 'var(--tv-alarm-surface)',
-                    borderColor: 'var(--tv-alarm)',
-                    color: 'var(--tv-alarm)',
-                  }}
+                  className="p-3 rounded-lg border flex items-start gap-2.5 text-xs font-semibold tv-bg-alarm-surface tv-bc-alarm tv-c-alarm"
                 >
                   <WifiOff className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
                   <span>
@@ -1102,20 +976,19 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1 min-w-0">
-                  <p className="tv-smallcaps text-xs m-0" style={{ color: 'var(--tv-gold-ink)' }}>
+                  <p className="tv-smallcaps text-xs m-0 tv-c-gold-ink">
                     {tr(lang, "Converted amount", "تبدیل شدہ رقم")}
                   </p>
                   <div
-                    className="tv-mono text-2xl sm:text-4xl font-bold break-all"
-                    style={{ color: 'var(--tv-ink)' }}
+                    className="tv-mono text-2xl sm:text-4xl font-bold break-all tv-c-ink"
                     dir="ltr"
                   >
                     {currencyOutput.formattedResult}{' '}
-                    <span className="text-lg sm:text-2xl font-medium" style={{ color: 'var(--tv-gold-ink)' }}>
+                    <span className="text-lg sm:text-2xl font-medium tv-c-gold-ink">
                       {currencyOutput.toCode}
                     </span>
                   </div>
-                  <p className="text-sm m-0" style={{ color: 'var(--tv-ink-muted)' }} dir="ltr">
+                  <p className="text-sm m-0 tv-c-ink-muted" dir="ltr">
                     {inputValue} {activeFromUnit ? loc(activeFromUnit.name, lang) : ''} ({currencyOutput.fromCode}) ={' '}
                     {currencyOutput.formattedResult} {activeToUnit ? loc(activeToUnit.name, lang) : ''} ({currencyOutput.toCode})
                   </p>
@@ -1124,11 +997,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="tv-control min-h-[44px] px-5 inline-flex items-center justify-center gap-2 text-sm font-bold shrink-0 transition-opacity hover:opacity-90"
-                  style={{
-                    backgroundColor: 'var(--tv-burgundy)',
-                    color: 'var(--tv-burgundy-contrast)',
-                  }}
+                  className="tv-control min-h-[44px] px-5 inline-flex items-center justify-center gap-2 text-sm font-bold shrink-0 transition-opacity hover:opacity-90 tv-bg-burgundy tv-c-burgundy-contrast"
                 >
                   {copied ? (
                     <Check className="w-4 h-4 shrink-0" strokeWidth={2} aria-hidden="true" />
@@ -1141,39 +1010,27 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
 
               {/* Rate, Source & Date/Time Attribution */}
               <div
-                className="p-3.5 rounded-lg border grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs"
-                style={{
-                  backgroundColor: 'var(--tv-surface-raised)',
-                  borderColor: 'var(--tv-hairline)',
-                  color: 'var(--tv-ink)',
-                }}
+                className="p-3.5 rounded-lg border grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs tv-bg-surface-raised tv-bc-hairline tv-c-ink"
               >
                 <div className="space-y-0.5">
-                  <span className="block font-semibold uppercase tracking-wider text-[11px]" style={{ color: 'var(--tv-ink-faint)' }}>
+                  <span className="block font-semibold uppercase tracking-wider text-[11px] tv-c-ink-faint">
                     {tr(lang, "Rate used", "استعمال شدہ ریٹ")}
                   </span>
                   <span className="tv-mono font-bold block" dir="ltr">
                     {currencyOutput.formulaText}
                   </span>
-                  <span className="tv-mono text-[11px] block" style={{ color: 'var(--tv-ink-muted)' }} dir="ltr">
+                  <span className="tv-mono text-[11px] block tv-c-ink-muted" dir="ltr">
                     {currencyOutput.inverseFormulaText}
                   </span>
                 </div>
 
                 <div className="space-y-0.5">
-                  <span className="block font-semibold uppercase tracking-wider text-[11px]" style={{ color: 'var(--tv-ink-faint)' }}>
+                  <span className="block font-semibold uppercase tracking-wider text-[11px] tv-c-ink-faint">
                     {tr(lang, "Source & status", "ذریعہ اور حیثیت")}
                   </span>
                   <span className="font-semibold block">{currencyOutput.rateSourceLabel}</span>
                   <span
-                    className="inline-block tv-mono text-[11px] font-semibold"
-                    style={{
-                      color: currencyOutput.isManualRate
-                        ? 'var(--tv-gold-ink)'
-                        : currencyOutput.isStale
-                          ? 'var(--tv-alarm)'
-                          : 'var(--tv-sage-ink)',
-                    }}
+                    className={`inline-block tv-mono text-[11px] font-semibold ${currencyOutput.isManualRate ? 'tv-c-gold-ink' : (currencyOutput.isStale ? 'tv-c-alarm' : 'tv-c-sage-ink')}`}
                   >
                     {currencyOutput.isManualRate
                       ? tr(lang, "Manual override", "دستی ریٹ")
@@ -1184,14 +1041,14 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                 </div>
 
                 <div className="space-y-0.5">
-                  <span className="block font-semibold uppercase tracking-wider text-[11px]" style={{ color: 'var(--tv-ink-faint)' }}>
+                  <span className="block font-semibold uppercase tracking-wider text-[11px] tv-c-ink-faint">
                     {tr(lang, "Rate date & time", "ریٹ کی تاریخ و وقت")}
                   </span>
                   <span className="tv-mono font-semibold block" dir="ltr">
                     {currencySnapshot?.rateDate || currencyOutput.rateDate || '—'}
                   </span>
                   {currencySnapshot?.fetchedAtIso && (
-                    <span className="tv-mono text-[11px] block" style={{ color: 'var(--tv-ink-muted)' }} dir="ltr">
+                    <span className="tv-mono text-[11px] block tv-c-ink-muted" dir="ltr">
                       {new Date(currencySnapshot.fetchedAtIso).toLocaleString(
                         localeForLang(lang),
                       )}
@@ -1202,13 +1059,12 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
 
               {/* Privacy & Local Execution Footer */}
               <div
-                className="pt-3 border-t flex flex-wrap items-center justify-between gap-3 text-xs"
-                style={{ borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink-muted)' }}
+                className="pt-3 border-t flex flex-wrap items-center justify-between gap-3 text-xs tv-bc-hairline tv-c-ink-muted"
               >
                 <span>
                   {tr(lang, "Your entered amount never leaves this device — calculations run locally in browser memory.", "آپ کی درج کردہ رقم آپ کے آلے پر ہی رہتی ہے (صرف عمومی مارکیٹ ریٹ حاصل کیے جاتے ہیں)۔")}
                 </span>
-                <div className="flex items-center gap-3 tv-mono" dir="ltr" style={{ color: 'var(--tv-sage-ink)' }}>
+                <div className="flex items-center gap-3 tv-mono tv-c-sage-ink" dir="ltr">
                   <span className="inline-flex items-center gap-1">
                     <Clock className="w-3.5 h-3.5" aria-hidden="true" />
                     {executionResult?.meta.durationMs ?? 0} ms
@@ -1220,25 +1076,23 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
             </div>
           ) : unitOutput ? (
             <div
-              className="tv-recess p-5 sm:p-6 border space-y-4"
-              style={{ borderColor: 'var(--tv-gold)' }}
+              className="tv-recess p-5 sm:p-6 border space-y-4 tv-bc-gold"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1 min-w-0">
-                  <p className="tv-smallcaps text-xs m-0" style={{ color: 'var(--tv-gold-ink)' }}>
+                  <p className="tv-smallcaps text-xs m-0 tv-c-gold-ink">
                     {tr(lang, "Converted result", "تبدیل شدہ نتیجہ")}
                   </p>
                   <div
-                    className="tv-mono text-2xl sm:text-4xl font-bold break-all"
-                    style={{ color: 'var(--tv-ink)' }}
+                    className="tv-mono text-2xl sm:text-4xl font-bold break-all tv-c-ink"
                     dir="ltr"
                   >
                     {unitOutput.formattedResult}{' '}
-                    <span className="text-lg sm:text-2xl font-medium" style={{ color: 'var(--tv-gold-ink)' }}>
+                    <span className="text-lg sm:text-2xl font-medium tv-c-gold-ink">
                       {unitOutput.toSymbol}
                     </span>
                   </div>
-                  <p className="text-sm m-0" style={{ color: 'var(--tv-ink-muted)' }} dir="ltr">
+                  <p className="text-sm m-0 tv-c-ink-muted" dir="ltr">
                     {inputValue} {activeFromUnit ? loc(activeFromUnit.name, lang) : ''} ({unitOutput.fromSymbol}) ={' '}
                     {unitOutput.formattedResult} {activeToUnit ? loc(activeToUnit.name, lang) : ''} ({unitOutput.toSymbol})
                   </p>
@@ -1247,11 +1101,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="tv-control min-h-[44px] px-5 inline-flex items-center justify-center gap-2 text-sm font-bold shrink-0 transition-opacity hover:opacity-90"
-                  style={{
-                    backgroundColor: 'var(--tv-burgundy)',
-                    color: 'var(--tv-burgundy-contrast)',
-                  }}
+                  className="tv-control min-h-[44px] px-5 inline-flex items-center justify-center gap-2 text-sm font-bold shrink-0 transition-opacity hover:opacity-90 tv-bg-burgundy tv-c-burgundy-contrast"
                 >
                   {copied ? (
                     <Check className="w-4 h-4 shrink-0" strokeWidth={2} aria-hidden="true" />
@@ -1264,14 +1114,9 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
 
               {unitTable?.id === 'time' && (
                 <div
-                  className="p-3 text-xs rounded-lg border flex items-start gap-2"
-                  style={{
-                    backgroundColor: 'var(--tv-surface-raised)',
-                    borderColor: 'var(--tv-gold)',
-                    color: 'var(--tv-ink)',
-                  }}
+                  className="p-3 text-xs rounded-lg border flex items-start gap-2 tv-bg-surface-raised tv-bc-gold tv-c-ink"
                 >
-                  <Clock className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--tv-gold-ink)' }} aria-hidden="true" />
+                  <Clock className="w-4 h-4 shrink-0 mt-0.5 tv-c-gold-ink" aria-hidden="true" />
                   <div>
                     <span className="font-bold">
                       {tr(lang, "Month & Year Convention Note:", "مہینہ اور سال کا اوسط کنونشن:")}
@@ -1283,14 +1128,9 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
 
               {unitTable?.id === 'data-storage' && (
                 <div
-                  className="p-3 text-xs rounded-lg border flex items-start gap-2"
-                  style={{
-                    backgroundColor: 'var(--tv-surface-raised)',
-                    borderColor: 'var(--tv-gold)',
-                    color: 'var(--tv-ink)',
-                  }}
+                  className="p-3 text-xs rounded-lg border flex items-start gap-2 tv-bg-surface-raised tv-bc-gold tv-c-ink"
                 >
-                  <HardDrive className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--tv-gold-ink)' }} aria-hidden="true" />
+                  <HardDrive className="w-4 h-4 shrink-0 mt-0.5 tv-c-gold-ink" aria-hidden="true" />
                   <div>
                     <span className="font-bold">
                       {tr(lang, "Storage System (Decimal SI vs. Binary IEC):", "اسٹوریج سسٹم (اعشاری SI بمقابلہ بائنری IEC):")}
@@ -1316,14 +1156,9 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
               {unitTable?.id === 'speed' &&
                 (activeFromUnit?.id === 'mach' || activeToUnit?.id === 'mach') && (
                   <div
-                    className="p-3 text-xs rounded-lg border flex items-start gap-2"
-                    style={{
-                      backgroundColor: 'var(--tv-surface-raised)',
-                      borderColor: 'var(--tv-gold)',
-                      color: 'var(--tv-ink)',
-                    }}
+                    className="p-3 text-xs rounded-lg border flex items-start gap-2 tv-bg-surface-raised tv-bc-gold tv-c-ink"
                   >
-                    <Wind className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--tv-gold-ink)' }} aria-hidden="true" />
+                    <Wind className="w-4 h-4 shrink-0 mt-0.5 tv-c-gold-ink" aria-hidden="true" />
                     <div>
                       <span className="font-bold">
                         {tr(lang, "Mach Convention Note:", "ماک کا مقررہ معیار:")}
@@ -1336,14 +1171,9 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
               {unitTable?.id === 'speed' &&
                 (activeFromUnit?.paceNumerator !== undefined || activeToUnit?.paceNumerator !== undefined) && (
                   <div
-                    className="p-3 text-xs rounded-lg border flex items-start gap-2"
-                    style={{
-                      backgroundColor: 'var(--tv-surface-raised)',
-                      borderColor: 'var(--tv-gold)',
-                      color: 'var(--tv-ink)',
-                    }}
+                    className="p-3 text-xs rounded-lg border flex items-start gap-2 tv-bg-surface-raised tv-bc-gold tv-c-ink"
                   >
-                    <Clock className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--tv-gold-ink)' }} aria-hidden="true" />
+                    <Clock className="w-4 h-4 shrink-0 mt-0.5 tv-c-gold-ink" aria-hidden="true" />
                     <div className="space-y-1">
                       <div>
                         <span className="font-bold">Pace Note:</span>{' '}
@@ -1363,14 +1193,9 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                   activeFromUnit?.id === 'metric-horsepower' ||
                   activeToUnit?.id === 'metric-horsepower') && (
                   <div
-                    className="p-3 text-xs rounded-lg border flex items-start gap-2"
-                    style={{
-                      backgroundColor: 'var(--tv-surface-raised)',
-                      borderColor: 'var(--tv-gold)',
-                      color: 'var(--tv-ink)',
-                    }}
+                    className="p-3 text-xs rounded-lg border flex items-start gap-2 tv-bg-surface-raised tv-bc-gold tv-c-ink"
                   >
-                    <Zap className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--tv-gold-ink)' }} aria-hidden="true" />
+                    <Zap className="w-4 h-4 shrink-0 mt-0.5 tv-c-gold-ink" aria-hidden="true" />
                     <div className="space-y-1">
                       <div>
                         <span className="font-bold">
@@ -1401,46 +1226,39 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                   const toPaper = activeToUnit as PaperSizeUnitEntry;
                   return (
                     <div
-                      className="p-3.5 text-xs rounded-lg border space-y-2.5"
-                      style={{
-                        backgroundColor: 'var(--tv-surface-raised)',
-                        borderColor: 'var(--tv-gold)',
-                        color: 'var(--tv-ink)',
-                      }}
+                      className="p-3.5 text-xs rounded-lg border space-y-2.5 tv-bg-surface-raised tv-bc-gold tv-c-ink"
                     >
                       <div className="flex items-center gap-2 font-bold">
-                        <Maximize2 className="w-4 h-4 shrink-0" style={{ color: 'var(--tv-gold-ink)' }} aria-hidden="true" />
+                        <Maximize2 className="w-4 h-4 shrink-0 tv-c-gold-ink" aria-hidden="true" />
                         <span>
                           {tr(lang, "Paper Sheet Dimensions (mm & inches) & Definition Area:", "کاغذ کی پیمائش (ملی میٹر اور انچ) اور تعریفی رقبہ:")}
                         </span>
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         <div
-                          className="p-2.5 rounded border space-y-0.5"
-                          style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}
+                          className="p-2.5 rounded border space-y-0.5 tv-bg-ground tv-bc-hairline"
                         >
                           <div className="font-bold">
                             {loc(fromPaper.name, lang)} ({fromPaper.paperSeries})
                           </div>
-                          <div className="tv-mono font-semibold" dir="ltr" style={{ color: 'var(--tv-gold-ink)' }}>
+                          <div className="tv-mono font-semibold tv-c-gold-ink" dir="ltr">
                             {fromPaper.dimensionsMm} · {fromPaper.dimensionsIn}
                           </div>
-                          <div style={{ color: 'var(--tv-ink-muted)' }}>{loc(fromPaper.areaNote, lang)}</div>
+                          <div className="tv-c-ink-muted">{loc(fromPaper.areaNote, lang)}</div>
                         </div>
                         <div
-                          className="p-2.5 rounded border space-y-0.5"
-                          style={{ backgroundColor: 'var(--tv-ground)', borderColor: 'var(--tv-hairline)' }}
+                          className="p-2.5 rounded border space-y-0.5 tv-bg-ground tv-bc-hairline"
                         >
                           <div className="font-bold">
                             {loc(toPaper.name, lang)} ({toPaper.paperSeries})
                           </div>
-                          <div className="tv-mono font-semibold" dir="ltr" style={{ color: 'var(--tv-gold-ink)' }}>
+                          <div className="tv-mono font-semibold tv-c-gold-ink" dir="ltr">
                             {toPaper.dimensionsMm} · {toPaper.dimensionsIn}
                           </div>
-                          <div style={{ color: 'var(--tv-ink-muted)' }}>{loc(toPaper.areaNote, lang)}</div>
+                          <div className="tv-c-ink-muted">{loc(toPaper.areaNote, lang)}</div>
                         </div>
                       </div>
-                      <div style={{ color: 'var(--tv-ink-muted)' }}>
+                      <div className="tv-c-ink-muted">
                         {tr(lang, "Note: A-series factors use exact ISO fractions of 1 m² (A0 = 1, each step halves); printed whole-mm dimensions are rounded and are not multiplied to calculate area. US sizes use exact inches (1 in = 25.4 mm).", "نوٹ: A-سیریز کا رقبہ 1 مربع میٹر (A0 = 1، ہر قدم نصف) کے قطعی حصوں پر مبنی ہے — گول کیے گئے ملی میٹر سے ضرب نہیں دیا جاتا۔ امریکی سائز قطعی انچ (1 انچ = 25.4 ملی میٹر) استعمال کرتے ہیں۔")}
                       </div>
                     </div>
@@ -1461,20 +1279,15 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                   activeFromUnit.id === 'franklin-per-second' ||
                   activeToUnit.id === 'franklin-per-second') && (
                   <div
-                    className="p-3 text-xs rounded-lg border flex items-start gap-2.5"
-                    style={{
-                      backgroundColor: 'var(--tv-surface-raised)',
-                      borderColor: 'var(--tv-gold)',
-                      color: 'var(--tv-ink)',
-                    }}
+                    className="p-3 text-xs rounded-lg border flex items-start gap-2.5 tv-bg-surface-raised tv-bc-gold tv-c-ink"
                   >
-                    <Zap className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--tv-gold-ink)' }} aria-hidden="true" />
+                    <Zap className="w-4 h-4 shrink-0 mt-0.5 tv-c-gold-ink" aria-hidden="true" />
                     <div className="space-y-1">
                       <div className="font-bold">
                         {tr(lang, "Electric Current Unit Standard & Note:", "برقی رو (Electric Current) کا معیار اور وضاحت:")}
                       </div>
                       {(activeFromUnit.id === 'gilbert' || activeToUnit.id === 'gilbert') && (
-                        <div style={{ color: 'var(--tv-ink-muted)' }}>
+                        <div className="tv-c-ink-muted">
                           {tr(lang, "Gilbert (Gi) is strictly a magnetomotive-force unit, listed here at the conventional converter equivalence 1 Gilbert = 0.795774715 A.", "گلبرٹ (Gi) دراصل مقناطیسی محرک قوت (Magnetomotive Force) کی اکائی ہے، جسے روایتی کنورٹر قدر 1 Gilbert = 0.795774715 A کے مطابق شامل کیا گیا ہے۔")}
                         </div>
                       )}
@@ -1482,7 +1295,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                         activeToUnit.id === 'biot' ||
                         activeFromUnit.id === 'abampere' ||
                         activeToUnit.id === 'abampere') && (
-                        <div style={{ color: 'var(--tv-ink-muted)' }}>
+                        <div className="tv-c-ink-muted">
                           {tr(lang, "Biot (Bi) and Abampere (abA) represent the same CGS electromagnetic current magnitude: 1 Biot = 1 Abampere = 10 A.", "بایوٹ (Bi) اور ایب ایمپیئر (abA) برابر ہیں: 1 Biot = 1 Abampere = 10 A۔")}
                         </div>
                       )}
@@ -1490,7 +1303,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                         activeToUnit.id === 'statampere' ||
                         activeFromUnit.id === 'franklin-per-second' ||
                         activeToUnit.id === 'franklin-per-second') && (
-                        <div style={{ color: 'var(--tv-ink-muted)' }}>
+                        <div className="tv-c-ink-muted">
                           {tr(lang, "Exact CGS electrostatic relation: 1 A = 2,997,924,580 Statampere = 2,997,924,580 Franklin per Second (1 statA = 1 Fr/s = 3.3356409519815205e-10 A).", "قطعی نسبت: 1 ایمپیئر = 2,997,924,580 اسٹیٹ ایمپیئر = 2,997,924,580 فرینکلن فی سیکنڈ (1 statA = 1 Fr/s = 3.3356409519815205e-10 A)۔")}
                         </div>
                       )}
@@ -1508,33 +1321,28 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                   activeFromUnit.id === 'degrees-per-second' ||
                   activeToUnit.id === 'degrees-per-second') && (
                   <div
-                    className="p-3 text-xs rounded-lg border flex items-start gap-2.5"
-                    style={{
-                      backgroundColor: 'var(--tv-surface-raised)',
-                      borderColor: 'var(--tv-gold)',
-                      color: 'var(--tv-ink)',
-                    }}
+                    className="p-3 text-xs rounded-lg border flex items-start gap-2.5 tv-bg-surface-raised tv-bc-gold tv-c-ink"
                   >
-                    <Activity className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--tv-gold-ink)' }} aria-hidden="true" />
+                    <Activity className="w-4 h-4 shrink-0 mt-0.5 tv-c-gold-ink" aria-hidden="true" />
                     <div className="space-y-1">
                       <div className="font-bold">
                         {tr(lang, "Angular Frequency Unit Note:", "زاویائی تعدد (Angular Frequency) کا معیار اور وضاحت:")}
                       </div>
-                      <div style={{ color: 'var(--tv-ink-muted)' }}>
+                      <div className="tv-c-ink-muted">
                         {tr(lang, "RPM, Radians per Second (rad/s), and Degrees per Second (°/s) are angular-frequency units linked directly to cycles per second (Hz):", "RPM، ریڈین فی سیکنڈ (rad/s) اور ڈگری فی سیکنڈ (°/s) گردشی / زاویائی تعدد (Angular Frequency) کی اکائیاں ہیں:")}
                       </div>
                       {(activeFromUnit.id === 'rpm' || activeToUnit.id === 'rpm') && (
-                        <div className="tv-mono" dir="ltr" style={{ color: 'var(--tv-gold-ink)' }}>
+                        <div className="tv-mono tv-c-gold-ink" dir="ltr">
                           1 RPM = 1/60 Hz (60 RPM = 1 Hz exact)
                         </div>
                       )}
                       {(activeFromUnit.id === 'radians-per-second' || activeToUnit.id === 'radians-per-second') && (
-                        <div className="tv-mono" dir="ltr" style={{ color: 'var(--tv-gold-ink)' }}>
+                        <div className="tv-mono tv-c-gold-ink" dir="ltr">
                           1 rad/s = 1/(2π) Hz (1 Hz = 6.283185307179586 rad/s)
                         </div>
                       )}
                       {(activeFromUnit.id === 'degrees-per-second' || activeToUnit.id === 'degrees-per-second') && (
-                        <div className="tv-mono" dir="ltr" style={{ color: 'var(--tv-gold-ink)' }}>
+                        <div className="tv-mono tv-c-gold-ink" dir="ltr">
                           1 °/s = 1/360 Hz (360 °/s = 1 Hz exact)
                         </div>
                       )}
@@ -1559,16 +1367,10 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
 
                   return (
                     <div
-                      className="p-3.5 text-xs rounded-lg border flex items-start gap-2.5"
-                      style={{
-                        backgroundColor: 'var(--tv-surface-raised)',
-                        borderColor: isBelowAbsZero ? 'var(--tv-alarm)' : 'var(--tv-gold)',
-                        color: 'var(--tv-ink)',
-                      }}
+                      className={`p-3.5 text-xs rounded-lg border flex items-start gap-2.5 tv-bg-surface-raised tv-c-ink ${isBelowAbsZero ? 'tv-bc-alarm' : 'tv-bc-gold'}`}
                     >
                       <Thermometer
-                        className="w-4 h-4 shrink-0 mt-0.5"
-                        style={{ color: isBelowAbsZero ? 'var(--tv-alarm)' : 'var(--tv-gold-ink)' }}
+                        className={`w-4 h-4 shrink-0 mt-0.5 ${isBelowAbsZero ? 'tv-c-alarm' : 'tv-c-gold-ink'}`}
                         aria-hidden="true"
                       />
                       <div className="space-y-1.5 w-full">
@@ -1577,21 +1379,21 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                             {tr(lang, "Temperature Formula Mode & Scale Note:", "درجہ حرارت فارمولا اور پیمانے کا نوٹ:")}
                           </span>
                           {fromTemp.id !== 'celsius' && toTemp.id !== 'celsius' && Number.isFinite(celsiusVal) && (
-                            <span className="tv-mono" dir="ltr" style={{ color: 'var(--tv-sage-ink)' }}>
+                            <span className="tv-mono tv-c-sage-ink" dir="ltr">
                               via Celsius: {Number(celsiusVal.toPrecision(13))} °C
                             </span>
                           )}
                         </div>
-                        <div className="tv-mono font-semibold" dir="ltr" style={{ color: 'var(--tv-gold-ink)' }}>
+                        <div className="tv-mono font-semibold tv-c-gold-ink" dir="ltr">
                           {unitOutput.formulaText}
                         </div>
                         {hasAbsZeroScale && (
-                          <div style={{ color: isBelowAbsZero ? 'var(--tv-alarm)' : 'var(--tv-ink-muted)' }}>
+                          <div className={`${isBelowAbsZero ? 'tv-c-alarm' : 'tv-c-ink-muted'}`}>
                             {tr(lang, "Absolute zero is −273.15°C = 0 K = 0°R (lowest theoretical thermodynamic temperature).", "مطلق صفر (Absolute zero): −273.15°C = 0 K = 0°R (فزکس میں اس سے کم درجہ حرارت ممکن نہیں)۔")}
                           </div>
                         )}
                         {hasDelisleScale && (
-                          <div style={{ color: 'var(--tv-ink-muted)' }}>
+                          <div className="tv-c-ink-muted">
                             {tr(lang, "Delisle is a reversed scale — hotter temperatures produce a smaller number (100°C = 0°De, 0°C = 150°De).", "ڈیلائل (Delisle) الٹا پیمانہ ہے: زیادہ گرمی پر عدد کم ہوتا ہے (100°C = 0°De، 0°C = 150°De)۔")}
                           </div>
                         )}
@@ -1605,19 +1407,14 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                 activeToUnit &&
                 (activeFromUnit.id === 'ton-force' || activeToUnit.id === 'ton-force') && (
                   <div
-                    className="p-3 text-xs rounded-lg border flex items-start gap-2.5"
-                    style={{
-                      backgroundColor: 'var(--tv-surface-raised)',
-                      borderColor: 'var(--tv-gold)',
-                      color: 'var(--tv-ink)',
-                    }}
+                    className="p-3 text-xs rounded-lg border flex items-start gap-2.5 tv-bg-surface-raised tv-bc-gold tv-c-ink"
                   >
-                    <Gauge className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--tv-gold-ink)' }} aria-hidden="true" />
+                    <Gauge className="w-4 h-4 shrink-0 mt-0.5 tv-c-gold-ink" aria-hidden="true" />
                     <div className="space-y-1">
                       <div className="font-bold">
                         {tr(lang, "Ton Force Convention Note:", "ٹن فورس کا معیار (Metric Tonne-Force):")}
                       </div>
-                      <div style={{ color: 'var(--tv-ink-muted)' }}>
+                      <div className="tv-c-ink-muted">
                         {tr(lang, "Ton Force on this converter uses metric tonne-force (1,000 kgf) = 9,806.65 N exactly (not US short ton-force 8,896.44 N or UK long ton-force 9,964.02 N).", "اس صفحے پر Ton Force سے مراد metric tonne-force (1,000 kgf) = 9,806.65 N ہے (امریکی شارٹ ٹن فورس 8,896.44 N یا برطانوی لانگ ٹن فورس 9,964.02 N نہیں)۔")}
                       </div>
                     </div>
@@ -1632,25 +1429,20 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                   activeFromUnit.id === 'slug-per-cubic-foot' ||
                   activeToUnit.id === 'slug-per-cubic-foot') && (
                   <div
-                    className="p-3 text-xs rounded-lg border flex items-start gap-2.5"
-                    style={{
-                      backgroundColor: 'var(--tv-surface-raised)',
-                      borderColor: 'var(--tv-gold)',
-                      color: 'var(--tv-ink)',
-                    }}
+                    className="p-3 text-xs rounded-lg border flex items-start gap-2.5 tv-bg-surface-raised tv-bc-gold tv-c-ink"
                   >
-                    <Gauge className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--tv-gold-ink)' }} aria-hidden="true" />
+                    <Gauge className="w-4 h-4 shrink-0 mt-0.5 tv-c-gold-ink" aria-hidden="true" />
                     <div className="space-y-1">
                       <div className="font-bold">
                         {tr(lang, "Density Scale & Gallon Note:", "کثافت کے پیمانے کا معیار (Density Unit Note):")}
                       </div>
                       {(activeFromUnit.id === 'lb-per-gallon' || activeToUnit.id === 'lb-per-gallon') && (
-                        <div style={{ color: 'var(--tv-ink-muted)' }}>
+                        <div className="tv-c-ink-muted">
                           {tr(lang, "lb per Gallon uses the US gallon (3.785411784 L): 1 lb/gal = 119.82642731689663 kg/m³ (not the imperial gallon 99.776 kg/m³).", "lb per Gallon سے مراد US gallon (3.785411784 L) ہے: 1 lb/gal (US) = 119.82642731689663 kg/m³ (امپیریل گیلن نہیں)۔")}
                         </div>
                       )}
                       {(activeFromUnit.id === 'slug-per-cubic-foot' || activeToUnit.id === 'slug-per-cubic-foot') && (
-                        <div style={{ color: 'var(--tv-ink-muted)' }}>
+                        <div className="tv-c-ink-muted">
                           {tr(lang, "slug per Cubic Foot is the imperial mass-density unit (1 slug = 14.5939029372 kg; 1 slug/ft³ = 515.3788183929714 kg/m³).", "slug per Cubic Foot کثافت کی امپیریل (imperial) اکائی ہے: 1 slug = 14.5939029372 kg، 1 slug/ft³ = 515.3788183929714 kg/m³۔")}
                         </div>
                       )}
@@ -1666,25 +1458,20 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                   activeFromUnit.id === 'gallons-per-minute' ||
                   activeFromUnit.id === 'gallons-per-minute') && (
                   <div
-                    className="p-3 text-xs rounded-lg border flex items-start gap-2.5"
-                    style={{
-                      backgroundColor: 'var(--tv-surface-raised)',
-                      borderColor: 'var(--tv-gold)',
-                      color: 'var(--tv-ink)',
-                    }}
+                    className="p-3 text-xs rounded-lg border flex items-start gap-2.5 tv-bg-surface-raised tv-bc-gold tv-c-ink"
                   >
-                    <Waves className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--tv-gold-ink)' }} aria-hidden="true" />
+                    <Waves className="w-4 h-4 shrink-0 mt-0.5 tv-c-gold-ink" aria-hidden="true" />
                     <div className="space-y-1">
                       <div className="font-bold">
                         {tr(lang, "Flow Rate & Oil Barrel Scale Note:", "فلو ریٹ کا معیار اور تیل کا بیرل (Flow Rate & Oil Barrel Note):")}
                       </div>
                       {(activeFromUnit.id === 'barrels-per-day' || activeToUnit.id === 'barrels-per-day') && (
-                        <div style={{ color: 'var(--tv-ink-muted)' }}>
+                        <div className="tv-c-ink-muted">
                           {tr(lang, "Barrels per Day is pinned strictly to the oil barrel = 42 US gallons = 158.987294928 L exactly.", "بیرل فی دن (bbl/day) تیل کے معیار کے مطابق 42 امریکی گیلن = 158.987294928 لیٹر پر سختی سے طے ہے۔")}
                         </div>
                       )}
                       {(activeFromUnit.id === 'gallons-per-minute' || activeToUnit.id === 'gallons-per-minute') && (
-                        <div style={{ color: 'var(--tv-ink-muted)' }}>
+                        <div className="tv-c-ink-muted">
                           {tr(lang, "Gallons per Minute uses the US gallon (3.785411784 L), not the imperial gallon.", "گیلن فی منٹ میں US gallon (3.785411784 L) استعمال ہوتا ہے (برطانوی امپیریل گیلن نہیں)۔")}
                         </div>
                       )}
@@ -1696,22 +1483,17 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                 activeFromUnit &&
                 activeToUnit && (
                   <div
-                    className="p-3 text-xs rounded-lg border flex items-start gap-2.5"
-                    style={{
-                      backgroundColor: 'var(--tv-surface-raised)',
-                      borderColor: 'var(--tv-gold)',
-                      color: 'var(--tv-ink)',
-                    }}
+                    className="p-3 text-xs rounded-lg border flex items-start gap-2.5 tv-bg-surface-raised tv-bc-gold tv-c-ink"
                   >
-                    <Monitor className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--tv-gold-ink)' }} aria-hidden="true" />
+                    <Monitor className="w-4 h-4 shrink-0 mt-0.5 tv-c-gold-ink" aria-hidden="true" />
                     <div className="space-y-1">
                       <div className="font-bold">
                         {tr(lang, "Stated Assumptions & Relative Unit Note:", "طے شدہ مفروضات اور اضافی اکائیوں کا نوٹ (Screen Size Assumptions):")}
                       </div>
-                      <div style={{ color: 'var(--tv-ink-muted)' }}>
+                      <div className="tv-c-ink-muted">
                         {tr(lang, "Calculated using stated assumptions: 96 DPI and 16px root font size (1 in = 2.54 cm = 96 px = 72 pt = 6 picas = 6 em = 6 rem).", "یہ تبدیلی 96 DPI اور 16px root font size کے طے شدہ معیار پر مبنی ہے (1 in = 2.54 cm = 96 px = 72 pt = 6 picas = 6 em = 6 rem)۔")}
                       </div>
-                      <div style={{ color: 'var(--tv-ink-muted)' }}>
+                      <div className="tv-c-ink-muted">
                         {tr(lang, "Important: px, em, and rem are relative CSS/typographic units, not physical screen size — actual physical rendering depends on display pixel density and inherited font size.", "اہم نوٹ: px، em اور rem اضافی (relative) CSS/ٹائپوگرافک اکائیاں ہیں، اصل جسمانی اسکرین سائز نہیں (اصل جسمانی پیمائش ڈسپلے DPI اور فونٹ سائز پر منحصر ہوتی ہے)۔")}
                       </div>
                     </div>
@@ -1720,15 +1502,14 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
 
               {/* Exact Factor & Execution Metadata */}
               <div
-                className="pt-3 border-t flex flex-wrap items-center justify-between gap-3 text-xs"
-                style={{ borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink-muted)' }}
+                className="pt-3 border-t flex flex-wrap items-center justify-between gap-3 text-xs tv-bc-hairline tv-c-ink-muted"
               >
                 <div className="flex flex-wrap items-center gap-4 tv-mono" dir="ltr">
                   <span>{unitOutput.formulaText}</span>
                   <span aria-hidden="true">·</span>
                   <span>{unitOutput.inverseFormulaText}</span>
                 </div>
-                <div className="flex items-center gap-3 tv-mono" dir="ltr" style={{ color: 'var(--tv-sage-ink)' }}>
+                <div className="flex items-center gap-3 tv-mono tv-c-sage-ink" dir="ltr">
                   <span className="inline-flex items-center gap-1">
                     <Clock className="w-3.5 h-3.5" aria-hidden="true" />
                     {executionResult?.meta.durationMs ?? 0} ms
@@ -1741,7 +1522,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
           ) : null}
 
           <noscript>
-            <div className="tv-recess p-4 border text-sm space-y-1" style={{ borderColor: 'var(--tv-hairline)' }}>
+            <div className="tv-recess p-4 border text-sm space-y-1 tv-bc-hairline">
               <div>{loc(toolDef.metadata.summary, lang)}</div>
               {unitTable?.id === 'data-storage' && (
                 <div className="text-xs opacity-80">
@@ -1832,12 +1613,11 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
       ) : toolDef.layout === 'color-converter' && activeFromColor && activeToColor ? (
         <section
           aria-label={loc(benchTool.title, lang)}
-          className="tv-stage p-5 sm:p-8 space-y-6"
-          style={{ borderColor: 'var(--tv-hairline-strong)' }}
+          className="tv-stage p-5 sm:p-8 space-y-6 tv-bc-hairline-strong"
         >
           {/* Colour Sample Presets */}
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--tv-ink-muted)' }}>
+            <span className="text-xs font-semibold uppercase tracking-wider tv-c-ink-muted">
               {tr(lang, "Sample colours:", "فوری نمونے:")}
             </span>
             <div className="flex flex-wrap items-center gap-2">
@@ -1846,12 +1626,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                   key={preset}
                   type="button"
                   onClick={() => setInputColorText(preset)}
-                  className="tv-control tv-mono min-h-[44px] px-3 border text-xs sm:text-sm font-semibold transition-colors"
-                  style={{
-                    backgroundColor: inputColorText.trim() === preset ? 'var(--tv-burgundy)' : 'var(--tv-surface-lift)',
-                    borderColor: inputColorText.trim() === preset ? 'var(--tv-burgundy)' : 'var(--tv-hairline)',
-                    color: inputColorText.trim() === preset ? 'var(--tv-burgundy-contrast)' : 'var(--tv-ink)',
-                  }}
+                  className={`tv-control tv-mono min-h-[44px] px-3 border text-xs sm:text-sm font-semibold transition-colors ${inputColorText.trim() === preset ? 'tv-bg-burgundy' : 'tv-bg-surface-lift'} ${inputColorText.trim() === preset ? 'tv-bc-burgundy' : 'tv-bc-hairline'} ${inputColorText.trim() === preset ? 'tv-c-burgundy-contrast' : 'tv-c-ink'}`}
                   dir="ltr"
                 >
                   {preset}
@@ -1863,7 +1638,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
           {/* Input + From Format + Swap + To Format Grid */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
             <div className="md:col-span-4 space-y-2">
-              <label htmlFor={valueInputId} className="block text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
+              <label htmlFor={valueInputId} className="block text-sm font-semibold tv-c-ink">
                 {tr(lang, "Enter colour value", "رنگ درج کریں")}
               </label>
               <input
@@ -1873,29 +1648,19 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                 value={inputColorText}
                 onChange={(e) => setInputColorText(e.target.value)}
                 placeholder={activeFromColor.example}
-                className="tv-control tv-mono w-full min-h-[48px] px-4 border text-base sm:text-lg font-semibold bg-transparent"
-                style={{
-                  backgroundColor: 'var(--tv-ground)',
-                  borderColor: 'var(--tv-hairline-strong)',
-                  color: 'var(--tv-ink)',
-                }}
+                className="tv-control tv-mono w-full min-h-[48px] px-4 border text-base sm:text-lg font-semibold bg-transparent tv-bg-ground tv-bc-hairline-strong tv-c-ink"
               />
             </div>
 
             <div className="md:col-span-3 space-y-2">
-              <label htmlFor={fromSelectId} className="block text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
+              <label htmlFor={fromSelectId} className="block text-sm font-semibold tv-c-ink">
                 {tr(lang, "From", "اس فارمیٹ سے")}
               </label>
               <select
                 id={fromSelectId}
                 value={fromUnitId}
                 onChange={(e) => handleFromColorSelectChange(e.target.value)}
-                className="tv-control w-full min-h-[48px] px-3.5 border text-sm font-medium"
-                style={{
-                  backgroundColor: 'var(--tv-surface-lift)',
-                  borderColor: 'var(--tv-hairline-strong)',
-                  color: 'var(--tv-ink)',
-                }}
+                className="tv-control w-full min-h-[48px] px-3.5 border text-sm font-medium tv-bg-surface-lift tv-bc-hairline-strong tv-c-ink"
               >
                 {COLOR_FORMATS.map((fmtItem) => (
                   <option key={fmtItem.id} value={fmtItem.id}>
@@ -1910,12 +1675,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                 type="button"
                 onClick={handleSwap}
                 aria-label={tr(lang, "Swap colour formats", "فارمیٹ آپس میں بدلیں")}
-                className="tv-control w-full md:w-auto min-h-[48px] px-4 border inline-flex items-center justify-center gap-2 text-sm font-semibold transition-colors hover:border-[var(--tv-gold)]"
-                style={{
-                  backgroundColor: 'var(--tv-surface-lift)',
-                  borderColor: 'var(--tv-hairline-strong)',
-                  color: 'var(--tv-gold-ink)',
-                }}
+                className="tv-control w-full md:w-auto min-h-[48px] px-4 border inline-flex items-center justify-center gap-2 text-sm font-semibold transition-colors hover:border-[var(--tv-gold)] tv-bg-surface-lift tv-bc-hairline-strong tv-c-gold-ink"
               >
                 <ArrowRightLeft className="w-4 h-4 shrink-0" strokeWidth={2} aria-hidden="true" />
                 <span className="md:hidden">{tr(lang, "Swap", "بدلیں")}</span>
@@ -1923,19 +1683,14 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
             </div>
 
             <div className="md:col-span-3 space-y-2">
-              <label htmlFor={toSelectId} className="block text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
+              <label htmlFor={toSelectId} className="block text-sm font-semibold tv-c-ink">
                 {tr(lang, "To", "اس فارمیٹ میں")}
               </label>
               <select
                 id={toSelectId}
                 value={toUnitId}
                 onChange={(e) => setToUnitId(e.target.value)}
-                className="tv-control w-full min-h-[48px] px-3.5 border text-sm font-medium"
-                style={{
-                  backgroundColor: 'var(--tv-surface-lift)',
-                  borderColor: 'var(--tv-hairline-strong)',
-                  color: 'var(--tv-ink)',
-                }}
+                className="tv-control w-full min-h-[48px] px-3.5 border text-sm font-medium tv-bg-surface-lift tv-bc-hairline-strong tv-c-ink"
               >
                 {COLOR_FORMATS.map((fmtItem) => (
                   <option key={fmtItem.id} value={fmtItem.id}>
@@ -1950,12 +1705,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
           {executionResult && !executionResult.ok ? (
             <div
               role="alert"
-              className="tv-control p-4 border text-sm font-medium"
-              style={{
-                backgroundColor: 'var(--tv-alarm-surface)',
-                borderColor: 'var(--tv-alarm)',
-                color: 'var(--tv-alarm)',
-              }}
+              className="tv-control p-4 border text-sm font-medium tv-bg-alarm-surface tv-bc-alarm tv-c-alarm"
             >
               {lang === 'ur'
                 ? `درست ${activeFromColor.shortName} رنگ درج کریں (مثال: ${activeFromColor.example})`
@@ -1963,25 +1713,19 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
             </div>
           ) : colorOutput ? (
             <div
-              className="tv-recess p-5 sm:p-6 border space-y-4"
-              style={{ borderColor: colorOutput.isApproximate ? 'var(--tv-burgundy)' : 'var(--tv-gold)' }}
+              className={`tv-recess p-5 sm:p-6 border space-y-4 ${colorOutput.isApproximate ? 'tv-bc-burgundy' : 'tv-bc-gold'}`}
             >
               {colorOutput.isApproximate && (
                 <div
                   role="note"
-                  className="tv-control px-3.5 py-2.5 border flex items-start gap-2.5 text-xs sm:text-sm font-medium"
-                  style={{
-                    backgroundColor: 'var(--tv-surface)',
-                    borderColor: 'var(--tv-burgundy)',
-                    color: 'var(--tv-burgundy-ink)',
-                  }}
+                  className="tv-control px-3.5 py-2.5 border flex items-start gap-2.5 text-xs sm:text-sm font-medium tv-bg-surface tv-bc-burgundy tv-c-burgundy-ink"
                 >
                   <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" strokeWidth={2} aria-hidden="true" />
                   <div>
                     <strong className="font-bold">
                       {tr(lang, "Approximate — closest match", "تخمینہ — قریب ترین رنگ")}
                     </strong>
-                    <span className="ms-1.5" style={{ color: 'var(--tv-ink-muted)' }}>
+                    <span className="ms-1.5 tv-c-ink-muted">
                       {tr(lang, "NCS, Pantone, and RAL are proprietary swatch systems with no exact conversion formula — shown here as the closest CIELAB match.", "NCS، Pantone اور RAL رنگوں کا کوئی حتمی ریاضیاتی فارمولا نہیں ہوتا؛ یہ قریب ترین دستیاب سواچ دکھا رہا ہے۔")}
                     </span>
                   </div>
@@ -1992,14 +1736,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                 <div className="flex items-center gap-4 min-w-0">
                   {/* Live Colour Swatch Preview */}
                   <div
-                    className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl border shrink-0 relative overflow-hidden shadow-xs"
-                    style={{
-                      borderColor: 'var(--tv-hairline-strong)',
-                      backgroundImage:
-                        'linear-gradient(45deg, #d4d4d8 25%, transparent 25%), linear-gradient(-45deg, #d4d4d8 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #d4d4d8 75%), linear-gradient(-45deg, transparent 75%, #d4d4d8 75%)',
-                      backgroundSize: '12px 12px',
-                      backgroundPosition: '0 0, 0 6px, 6px -6px, -6px 0',
-                    }}
+                    className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl border shrink-0 relative overflow-hidden shadow-xs tv-bc-hairline-strong tv-bgi-linear-gradient-45deg-d4d4d8-25pct-tra-wy7z5v tv-bgs-12px-12px tv-bgp-0-0-0-6px-6px-neg-6px-neg-6px-0"
                     role="img"
                     aria-label={
                       lang === 'ur'
@@ -2009,25 +1746,24 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                   >
                     <div
                       className="absolute inset-0"
-                      style={{ backgroundColor: colorOutput.swatchCss }}
+                      ref={cssomStyle({ backgroundColor: colorOutput.swatchCss })}
                     />
                   </div>
 
                   <div className="space-y-1 min-w-0">
-                    <p className="tv-smallcaps text-xs m-0" style={{ color: 'var(--tv-gold-ink)' }}>
+                    <p className="tv-smallcaps text-xs m-0 tv-c-gold-ink">
                       {tr(lang, "Converted colour", "تبدیل شدہ رنگ")}
                       {colorOutput.isApproximate
                         ? tr(lang, " · Approximate", " · تخمینہ")
                         : ''}
                     </p>
                     <div
-                      className="tv-mono text-xl sm:text-3xl font-bold break-words"
-                      style={{ color: 'var(--tv-ink)' }}
+                      className="tv-mono text-xl sm:text-3xl font-bold break-words tv-c-ink"
                       dir="ltr"
                     >
                       {colorOutput.formattedResult}
                     </div>
-                    <p className="text-xs sm:text-sm m-0" style={{ color: 'var(--tv-ink-muted)' }} dir="ltr">
+                    <p className="text-xs sm:text-sm m-0 tv-c-ink-muted" dir="ltr">
                       {colorOutput.sourceSwatchLabel
                         ? `${colorOutput.sourceSwatchLabel} → `
                         : `${colorOutput.inputValue} (${colorOutput.fromLabel}) → `}
@@ -2039,11 +1775,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="tv-control min-h-[44px] px-5 inline-flex items-center justify-center gap-2 text-sm font-bold shrink-0 transition-opacity hover:opacity-90"
-                  style={{
-                    backgroundColor: 'var(--tv-burgundy)',
-                    color: 'var(--tv-burgundy-contrast)',
-                  }}
+                  className="tv-control min-h-[44px] px-5 inline-flex items-center justify-center gap-2 text-sm font-bold shrink-0 transition-opacity hover:opacity-90 tv-bg-burgundy tv-c-burgundy-contrast"
                 >
                   {copied ? (
                     <Check className="w-4 h-4 shrink-0" strokeWidth={2} aria-hidden="true" />
@@ -2055,13 +1787,12 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
               </div>
 
               <div
-                className="pt-3 border-t flex flex-wrap items-center justify-between gap-3 text-xs"
-                style={{ borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink-muted)' }}
+                className="pt-3 border-t flex flex-wrap items-center justify-between gap-3 text-xs tv-bc-hairline tv-c-ink-muted"
               >
                 <span className="font-medium">
                   {lang === 'ur' ? colorOutput.exactnessLabelUr : colorOutput.exactnessLabelEn}
                 </span>
-                <div className="flex items-center gap-3 tv-mono" dir="ltr" style={{ color: 'var(--tv-sage-ink)' }}>
+                <div className="flex items-center gap-3 tv-mono tv-c-sage-ink" dir="ltr">
                   <span className="inline-flex items-center gap-1">
                     <Clock className="w-3.5 h-3.5" aria-hidden="true" />
                     {executionResult?.meta.durationMs ?? 0} ms
@@ -2074,7 +1805,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
           ) : null}
 
           <noscript>
-            <div className="tv-recess p-4 border text-sm" style={{ borderColor: 'var(--tv-hairline)' }}>
+            <div className="tv-recess p-4 border text-sm tv-bc-hairline">
               {loc(toolDef.metadata.summary, lang)}
             </div>
           </noscript>
@@ -2083,13 +1814,12 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
         /* Generic Standard Input -> Output Shell Layout (auto-detected from schema) */
         <section
           aria-label={loc(benchTool.title, lang)}
-          className="tv-stage p-5 sm:p-8 space-y-5"
-          style={{ borderColor: 'var(--tv-hairline-strong)' }}
+          className="tv-stage p-5 sm:p-8 space-y-5 tv-bc-hairline-strong"
         >
           <div className="grid grid-cols-1 gap-4">
             {toolDef.fields.map((field) => (
               <div key={field.name} className="space-y-1.5">
-                <label className="block text-sm font-semibold" style={{ color: 'var(--tv-ink)' }}>
+                <label className="block text-sm font-semibold tv-c-ink">
                   {loc(field.label, lang)}
                 </label>
                 {field.kind === 'file' ? (
@@ -2108,8 +1838,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                       };
                       reader.readAsDataURL(file);
                     })}
-                    className="border-2 border-dashed rounded-xl p-8 flex flex-col items-center justify-center text-center cursor-pointer min-h-[180px]"
-                    style={{ borderColor: 'var(--tv-hairline-strong)', backgroundColor: 'var(--tv-ground)' }}
+                    className="border-2 border-dashed rounded-xl p-8 flex flex-col items-center justify-center text-center cursor-pointer min-h-[180px] tv-bc-hairline-strong tv-bg-ground"
                   >
                     <input
                       type="file"
@@ -2130,7 +1859,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                         reader.readAsDataURL(file);
                       }}
                     />
-                    <p className="text-base sm:text-sm font-semibold sm:font-medium mb-1" style={{ color: 'var(--tv-ink)' }}>
+                    <p className="text-base sm:text-sm font-semibold sm:font-medium mb-1 tv-c-ink">
                       {(field.name === 'file2Base64' ? genericFields.file2Name : genericFields.fileName)
                         ? (field.name === 'file2Base64' ? genericFields.file2Name : genericFields.fileName)
                         : toolDef.layout === 'image-file'
@@ -2139,7 +1868,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                             ? tr(lang, 'Step 1: Choose a file', 'مرحلہ 1: فائل منتخب کریں')
                             : tr(lang, 'Step 1: Choose a PDF file', 'مرحلہ 1: پی ڈی ایف فائل منتخب کریں')}
                     </p>
-                    <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>
+                    <p className="text-xs tv-c-ink-muted">
                       {toolDef.layout === 'image-file'
                         ? tr(lang, "JPG, PNG, WebP, GIF, SVG or BMP · up to 30 MB · stays in your browser, not uploaded", "JPG، PNG، WebP، GIF، SVG یا BMP · 30 MB تک · براؤزر میں رہتی ہے، اپلوڈ نہیں ہوتی")
                         : toolDef.layout === 'generic-file'
@@ -2154,12 +1883,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                     onChange={(e) =>
                       setGenericFields((prev) => ({ ...prev, [field.name]: e.target.value }))
                     }
-                    className="tv-control w-full min-h-[44px] px-3.5 py-2.5 border text-sm bg-transparent"
-                    style={{
-                      backgroundColor: 'var(--tv-ground)',
-                      borderColor: 'var(--tv-hairline-strong)',
-                      color: 'var(--tv-ink)',
-                    }}
+                    className="tv-control w-full min-h-[44px] px-3.5 py-2.5 border text-sm bg-transparent tv-bg-ground tv-bc-hairline-strong tv-c-ink"
                   />
                 ) : (
                 <input
@@ -2168,31 +1892,26 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                   onChange={(e) =>
                     setGenericFields((prev) => ({ ...prev, [field.name]: e.target.value }))
                   }
-                  className="tv-control w-full min-h-[44px] px-3.5 border text-sm bg-transparent"
-                  style={{
-                    backgroundColor: 'var(--tv-ground)',
-                    borderColor: 'var(--tv-hairline-strong)',
-                    color: 'var(--tv-ink)',
-                  }}
+                  className="tv-control w-full min-h-[44px] px-3.5 border text-sm bg-transparent tv-bg-ground tv-bc-hairline-strong tv-c-ink"
                 />
                 )}
               </div>
             ))}
           </div>
           {executionResult && (
-            <div className="tv-recess p-4 sm:p-5 border space-y-3" style={{ borderColor: 'var(--tv-hairline)' }}>
+            <div className="tv-recess p-4 sm:p-5 border space-y-3 tv-bc-hairline">
               {executionResult.ok && genericOutput?.formattedResult ? (
                 <>
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="space-y-1 min-w-0">
-                      <p className="tv-smallcaps text-xs m-0" style={{ color: 'var(--tv-gold-ink)' }}>
+                      <p className="tv-smallcaps text-xs m-0 tv-c-gold-ink">
                         {tr(lang, "Result", "نتیجہ")}
                       </p>
-                      <div className="tv-mono text-xl sm:text-3xl font-bold break-words whitespace-pre-wrap" style={{ color: 'var(--tv-ink)' }} dir="ltr">
+                      <div className="tv-mono text-xl sm:text-3xl font-bold break-words whitespace-pre-wrap tv-c-ink" dir="ltr">
                         {genericOutput.formattedResult}
                       </div>
                       {genericOutput.detailText ? (
-                        <p className="text-xs sm:text-sm m-0" style={{ color: 'var(--tv-ink-muted)' }} dir="ltr">
+                        <p className="text-xs sm:text-sm m-0 tv-c-ink-muted" dir="ltr">
                           {genericOutput.detailText}
                         </p>
                       ) : null}
@@ -2200,8 +1919,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                         <img
                           src={`data:${genericOutput.downloadMime};base64,${genericOutput.downloadBase64}`}
                           alt={tr(lang, "Result image preview", "نتیجہ تصویر")}
-                          className="max-w-full max-h-80 rounded-lg border"
-                          style={{ borderColor: 'var(--tv-hairline)' }}
+                          className="max-w-full max-h-80 rounded-lg border tv-bc-hairline"
                         />
                       ) : null}
                       {genericOutput.downloadBase64 ? (
@@ -2222,8 +1940,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                             link.remove();
                             window.setTimeout(() => URL.revokeObjectURL(url), 4000);
                           }}
-                          className="tv-control min-h-[44px] px-5 inline-flex items-center justify-center gap-2 text-sm font-bold transition-opacity hover:opacity-90"
-                          style={{ backgroundColor: 'var(--tv-sage)', color: 'var(--tv-sage-contrast)' }}
+                          className="tv-control min-h-[44px] px-5 inline-flex items-center justify-center gap-2 text-sm font-bold transition-opacity hover:opacity-90 tv-bg-sage tv-c-sage-contrast"
                         >
                           <span>{tr(lang, "Download result", "ڈاؤن لوڈ کریں")}</span>
                         </button>
@@ -2232,8 +1949,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                     <button
                       type="button"
                       onClick={handleCopy}
-                      className="tv-control min-h-[44px] px-5 inline-flex items-center justify-center gap-2 text-sm font-bold shrink-0 transition-opacity hover:opacity-90"
-                      style={{ backgroundColor: 'var(--tv-burgundy)', color: 'var(--tv-burgundy-contrast)' }}
+                      className="tv-control min-h-[44px] px-5 inline-flex items-center justify-center gap-2 text-sm font-bold shrink-0 transition-opacity hover:opacity-90 tv-bg-burgundy tv-c-burgundy-contrast"
                     >
                       {copied ? (
                         <Check className="w-4 h-4 shrink-0" strokeWidth={2} aria-hidden="true" />
@@ -2243,9 +1959,9 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                       <span>{copied ? t.copiedSummary : tr(lang, "Copy result", "نتیجہ کاپی کریں")}</span>
                     </button>
                   </div>
-                  <div className="pt-3 border-t flex flex-wrap items-center justify-between gap-3 text-xs" style={{ borderColor: 'var(--tv-hairline)', color: 'var(--tv-ink-muted)' }}>
+                  <div className="pt-3 border-t flex flex-wrap items-center justify-between gap-3 text-xs tv-bc-hairline tv-c-ink-muted">
                     <span className="font-medium" dir="ltr">{genericOutput.formulaText}</span>
-                    <div className="flex items-center gap-3 tv-mono" dir="ltr" style={{ color: 'var(--tv-sage-ink)' }}>
+                    <div className="flex items-center gap-3 tv-mono tv-c-sage-ink" dir="ltr">
                       <span className="inline-flex items-center gap-1">
                         <Clock className="w-3.5 h-3.5" aria-hidden="true" />
                         {executionResult.meta.durationMs} ms
@@ -2260,7 +1976,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                   {JSON.stringify(executionResult.data, null, 2)}
                 </pre>
               ) : (
-                <p className="m-0 text-sm" style={{ color: 'var(--tv-alarm)' }}>{executionResult.error}</p>
+                <p className="m-0 text-sm tv-c-alarm">{executionResult.error}</p>
               )}
             </div>
           )}
@@ -2272,8 +1988,8 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
         <section className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} aria-hidden="true" />
-              <h2 className="tv-display text-xl sm:text-2xl m-0" style={{ color: 'var(--tv-heading-ink)' }}>
+              <Sparkles className="w-4 h-4 tv-c-gold-ink" aria-hidden="true" />
+              <h2 className="tv-display text-xl sm:text-2xl m-0 tv-c-heading-ink">
                 {toolDef.categorySlug === 'colour'
                   ? tr(lang, "Related colour converters", "متعلقہ رنگ کنورٹرز")
                   : tr(lang, "Related converters", "متعلقہ کنورٹرز")}
@@ -2284,12 +2000,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
               <button
                 type="button"
                 onClick={onBackCategory}
-                className="tv-control min-h-[38px] px-3.5 border text-xs font-semibold inline-flex items-center gap-1.5 transition-colors hover:border-[var(--tv-accent)]"
-                style={{
-                  backgroundColor: 'var(--tv-surface)',
-                  borderColor: 'var(--tv-hairline-strong)',
-                  color: 'var(--tv-accent-ink)',
-                }}
+                className="tv-control min-h-[38px] px-3.5 border text-xs font-semibold inline-flex items-center gap-1.5 transition-colors hover:border-[var(--tv-accent)] tv-bg-surface tv-bc-hairline-strong tv-c-accent-ink"
               >
                 <span>
                   {lang === 'ur'
@@ -2313,16 +2024,15 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
                 className="tv-tool-card p-4 flex items-center justify-between gap-3 transition-colors hover:border-[var(--tv-gold)]"
               >
                 <div className="min-w-0">
-                  <div className="text-sm font-bold truncate" style={{ color: 'var(--tv-ink)' }}>
+                  <div className="text-sm font-bold truncate tv-c-ink">
                     {loc(rel.metadata.title, lang)}
                   </div>
-                  <div className="tv-mono text-xs truncate" style={{ color: 'var(--tv-ink-muted)' }} dir="ltr">
+                  <div className="tv-mono text-xs truncate tv-c-ink-muted" dir="ltr">
                     {rel.metadata.defaultFromUnit} → {rel.metadata.defaultToUnit}
                   </div>
                 </div>
                 <ArrowRight
-                  className={`w-4 h-4 shrink-0 ${isRtlLang(lang) ? 'rotate-180' : ''}`}
-                  style={{ color: 'var(--tv-gold-ink)' }}
+                  className={`w-4 h-4 shrink-0 ${isRtlLang(lang) ? 'rotate-180' : ''} tv-c-gold-ink`}
                   aria-hidden="true"
                 />
               </a>
@@ -2335,12 +2045,12 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
       <section className="tv-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1.5 min-w-0">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 shrink-0" style={{ color: 'var(--tv-sage-ink)' }} aria-hidden="true" />
-            <h2 className="text-sm font-bold uppercase tracking-wider m-0" style={{ color: 'var(--tv-heading-ink)' }}>
+            <ShieldCheck className="w-4 h-4 shrink-0 tv-c-sage-ink" aria-hidden="true" />
+            <h2 className="text-sm font-bold uppercase tracking-wider m-0 tv-c-heading-ink">
               {t.privacyBoxTitle}
             </h2>
           </div>
-          <p className="text-sm m-0 leading-relaxed" style={{ color: 'var(--tv-ink-muted)' }}>
+          <p className="text-sm m-0 leading-relaxed tv-c-ink-muted">
             {tr(lang, "Every conversion computes directly inside your browser from exact mathematical factors — zero server calls and zero bytes uploaded.", "تمام اکائیوں کی تبدیلی خالص ریاضیاتی فارمولے کے تحت براہِ راست آپ کے براؤزر میں ہوتی ہے — صفر بائٹس اپلوڈ کے ساتھ۔")}
           </p>
         </div>

@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "budgets": "node scripts/check-budgets.mjs"
+    "budgets": "node scripts/check-budgets.mjs",
+    "test": "tsx --test tests/smoke.test.ts"
   },
   "dependencies": {
     "@breezystack/lamejs": "^1.2.7",

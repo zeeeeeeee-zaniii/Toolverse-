@@ -32,10 +32,10 @@ export const AuditDeployPanel: React.FC<AuditDeployPanelProps> = ({
       <div className="tv-stage p-5 sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
-            <p className="tv-smallcaps text-xs mb-1" style={{ color: 'var(--tv-gold-ink)' }}>
+            <p className="tv-smallcaps text-xs mb-1 tv-c-gold-ink">
               Incremental Publish Flow
             </p>
-            <h2 className="tv-display text-2xl m-0" style={{ color: 'var(--tv-ink)' }}>
+            <h2 className="tv-display text-2xl m-0 tv-c-ink">
               Publish Revalidation Log
             </h2>
           </div>
@@ -43,20 +43,15 @@ export const AuditDeployPanel: React.FC<AuditDeployPanelProps> = ({
           <button
             type="button"
             onClick={onRefresh}
-            className="tv-control inline-flex items-center gap-2 min-h-[44px] px-4 border text-xs font-medium"
-            style={{
-              backgroundColor: 'var(--tv-surface-lift)',
-              borderColor: 'var(--tv-hairline)',
-              color: 'var(--tv-ink)',
-            }}
+            className="tv-control inline-flex items-center gap-2 min-h-[44px] px-4 border text-xs font-medium tv-bg-surface-lift tv-bc-hairline tv-c-ink"
           >
-            <RefreshCw className="w-4 h-4" style={{ color: 'var(--tv-gold-ink)' }} />
+            <RefreshCw className="w-4 h-4 tv-c-gold-ink" />
             <span>Refresh Feed</span>
           </button>
         </div>
 
         {deployEvents.length === 0 ? (
-          <p className="text-sm m-0" style={{ color: 'var(--tv-ink-muted)' }}>
+          <p className="text-sm m-0 tv-c-ink-muted">
             Publish or unpublish a tool to record affected path revalidation details.
           </p>
         ) : (
@@ -65,17 +60,17 @@ export const AuditDeployPanel: React.FC<AuditDeployPanelProps> = ({
               <div key={ev.id} className="tv-recess p-4 space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <Activity className="w-4 h-4" style={{ color: 'var(--tv-sage-ink)' }} />
-                    <span className="text-sm font-medium" style={{ color: 'var(--tv-ink)' }}>
+                    <Activity className="w-4 h-4 tv-c-sage-ink" />
+                    <span className="text-sm font-medium tv-c-ink">
                       {ev.action === 'publish' ? 'Published' : 'Unpublished'} · {ev.toolSlug}
                     </span>
                   </div>
-                  <span className="tv-mono text-xs" style={{ color: 'var(--tv-ink-faint)' }}>
+                  <span className="tv-mono text-xs tv-c-ink-faint">
                     {new Date(ev.at).toLocaleString()}
                   </span>
                 </div>
 
-                <p className="text-xs m-0" style={{ color: 'var(--tv-ink-muted)' }}>
+                <p className="text-xs m-0 tv-c-ink-muted">
                   {ev.webhookDetail}
                 </p>
 
@@ -83,35 +78,20 @@ export const AuditDeployPanel: React.FC<AuditDeployPanelProps> = ({
                   {ev.affectedPaths.map((p) => (
                     <span
                       key={p}
-                      className="tv-mono text-[11px] px-2 py-0.5 rounded border"
-                      style={{
-                        backgroundColor: 'var(--tv-surface)',
-                        borderColor: 'var(--tv-hairline)',
-                        color: 'var(--tv-gold-ink)',
-                      }}
+                      className="tv-mono text-[11px] px-2 py-0.5 rounded border tv-bg-surface tv-bc-hairline tv-c-gold-ink"
                     >
                       {p}
                     </span>
                   ))}
                   {ev.sitemapUpdated && (
                     <span
-                      className="tv-mono text-[11px] px-2 py-0.5 rounded border"
-                      style={{
-                        backgroundColor: 'var(--tv-surface)',
-                        borderColor: 'var(--tv-hairline)',
-                        color: 'var(--tv-sage-ink)',
-                      }}
+                      className="tv-mono text-[11px] px-2 py-0.5 rounded border tv-bg-surface tv-bc-hairline tv-c-sage-ink"
                     >
                       Sitemap refreshed
                     </span>
                   )}
                   <span
-                    className="tv-mono text-[11px] px-2 py-0.5 rounded border"
-                    style={{
-                      backgroundColor: 'var(--tv-surface)',
-                      borderColor: 'var(--tv-hairline)',
-                      color: 'var(--tv-ink-muted)',
-                    }}
+                    className="tv-mono text-[11px] px-2 py-0.5 rounded border tv-bg-surface tv-bc-hairline tv-c-ink-muted"
                   >
                     Search index: {ev.searchIndexLocales.join(', ')}
                   </span>
@@ -126,12 +106,12 @@ export const AuditDeployPanel: React.FC<AuditDeployPanelProps> = ({
       <div className="tv-stage p-5 sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div className="flex items-center gap-2">
-            <Shield className="w-5 h-5" style={{ color: 'var(--tv-gold-ink)' }} />
+            <Shield className="w-5 h-5 tv-c-gold-ink" />
             <div>
-              <p className="tv-smallcaps text-xs m-0" style={{ color: 'var(--tv-gold-ink)' }}>
+              <p className="tv-smallcaps text-xs m-0 tv-c-gold-ink">
                 Append-Only Record
               </p>
-              <h2 className="tv-display text-2xl m-0" style={{ color: 'var(--tv-ink)' }}>
+              <h2 className="tv-display text-2xl m-0 tv-c-ink">
                 Editorial Audit History
               </h2>
             </div>
@@ -143,17 +123,12 @@ export const AuditDeployPanel: React.FC<AuditDeployPanelProps> = ({
             onChange={(e) => setFilterText(e.target.value)}
             placeholder="Filter by action or tool reference"
             aria-label="Filter audit entries"
-            className="tv-control min-h-[44px] w-full sm:w-64 px-3.5 border text-sm"
-            style={{
-              backgroundColor: 'var(--tv-surface-lift)',
-              borderColor: 'var(--tv-hairline-strong)',
-              color: 'var(--tv-ink)',
-            }}
+            className="tv-control min-h-[44px] w-full sm:w-64 px-3.5 border text-sm tv-bg-surface-lift tv-bc-hairline-strong tv-c-ink"
           />
         </div>
 
         {filteredEntries.length === 0 ? (
-          <p className="text-sm m-0" style={{ color: 'var(--tv-ink-muted)' }}>
+          <p className="text-sm m-0 tv-c-ink-muted">
             No matching audit entries found.
           </p>
         ) : (
@@ -164,33 +139,33 @@ export const AuditDeployPanel: React.FC<AuditDeployPanelProps> = ({
                 className="tv-recess p-4 grid grid-cols-1 md:grid-cols-12 gap-3 items-start"
               >
                 <div className="md:col-span-4 space-y-1">
-                  <p className="tv-mono text-xs font-medium m-0" style={{ color: 'var(--tv-ink)' }}>
+                  <p className="tv-mono text-xs font-medium m-0 tv-c-ink">
                     {entry.action}
                   </p>
-                  <p className="tv-mono text-[11px] m-0" style={{ color: 'var(--tv-ink-faint)' }}>
+                  <p className="tv-mono text-[11px] m-0 tv-c-ink-faint">
                     Actor: {entry.actor} {entry.toolId ? `· Ref: ${entry.toolId}` : ''}
                   </p>
                 </div>
 
                 <div className="md:col-span-3 text-xs">
-                  <span className="block text-[11px] uppercase mb-0.5" style={{ color: 'var(--tv-ink-faint)' }}>
+                  <span className="block text-[11px] uppercase mb-0.5 tv-c-ink-faint">
                     Before
                   </span>
-                  <code className="tv-mono text-[11px] break-all" style={{ color: 'var(--tv-ink-muted)' }}>
+                  <code className="tv-mono text-[11px] break-all tv-c-ink-muted">
                     {entry.before ? JSON.stringify(entry.before) : '—'}
                   </code>
                 </div>
 
                 <div className="md:col-span-3 text-xs">
-                  <span className="block text-[11px] uppercase mb-0.5" style={{ color: 'var(--tv-ink-faint)' }}>
+                  <span className="block text-[11px] uppercase mb-0.5 tv-c-ink-faint">
                     After
                   </span>
-                  <code className="tv-mono text-[11px] break-all" style={{ color: 'var(--tv-sage-ink)' }}>
+                  <code className="tv-mono text-[11px] break-all tv-c-sage-ink">
                     {entry.after ? JSON.stringify(entry.after) : '—'}
                   </code>
                 </div>
 
-                <div className="md:col-span-2 md:text-end tv-mono text-[11px]" style={{ color: 'var(--tv-ink-faint)' }}>
+                <div className="md:col-span-2 md:text-end tv-mono text-[11px] tv-c-ink-faint">
                   {new Date(entry.at).toLocaleString()}
                 </div>
               </div>

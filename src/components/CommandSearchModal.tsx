@@ -101,8 +101,7 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center p-4 pt-12 sm:pt-20 backdrop-blur-xs"
-      style={{ backgroundColor: 'var(--tv-backdrop)' }}
+      className="fixed inset-0 z-50 flex items-start justify-center p-4 pt-12 sm:pt-20 backdrop-blur-xs tv-bg-backdrop"
       ref={dialogRef}
       role="dialog"
       aria-modal="true"
@@ -113,12 +112,10 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
     >
       <div className="tv-stage w-full max-w-2xl overflow-hidden">
         <div
-          className="flex items-center gap-3 px-5 py-3.5 border-b"
-          style={{ borderColor: 'var(--tv-hairline)' }}
+          className="flex items-center gap-3 px-5 py-3.5 border-b tv-bc-hairline"
         >
           <Search
-            className="w-5 h-5 shrink-0"
-            style={{ color: 'var(--tv-gold-ink)' }}
+            className="w-5 h-5 shrink-0 tv-c-gold-ink"
             strokeWidth={1.5}
             aria-hidden="true"
           />
@@ -147,15 +144,13 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
             }}
             placeholder={t.searchPlaceholder}
             aria-label={t.searchPlaceholder}
-            className="w-full bg-transparent text-base min-h-[44px]"
-            style={{ color: 'var(--tv-ink)' }}
+            className="w-full bg-transparent text-base min-h-[44px] tv-c-ink"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label={t.dismissLabel}
-            className="tv-control inline-flex items-center justify-center min-h-[44px] min-w-[44px]"
-            style={{ color: 'var(--tv-ink-muted)' }}
+            className="tv-control inline-flex items-center justify-center min-h-[44px] min-w-[44px] tv-c-ink-muted"
           >
             <X className="w-5 h-5" strokeWidth={1.5} aria-hidden="true" />
           </button>
@@ -169,23 +164,14 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
 
         {/* Popular Query Chips */}
         <div
-          className="px-5 py-3 flex flex-wrap items-center gap-2 border-b"
-          style={{
-            backgroundColor: 'var(--tv-surface-lift)',
-            borderColor: 'var(--tv-hairline)',
-          }}
+          className="px-5 py-3 flex flex-wrap items-center gap-2 border-b tv-bg-surface-lift tv-bc-hairline"
         >
           {chips.map((chip) => (
             <button
               key={chip.query}
               type="button"
               onClick={() => setQuery(chip.query)}
-              className="tv-control min-h-[44px] px-3 py-1 text-xs font-medium border transition-colors"
-              style={{
-                backgroundColor: 'var(--tv-surface)',
-                borderColor: 'var(--tv-hairline)',
-                color: 'var(--tv-ink)',
-              }}
+              className="tv-control min-h-[44px] px-3 py-1 text-xs font-medium border transition-colors tv-bg-surface tv-bc-hairline tv-c-ink"
             >
               {chip.label}
             </button>
@@ -197,7 +183,7 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
           {matches.length > 0 ? (
             <>
               {matches.length > 24 && (
-                <p className="tv-mono text-xs px-1 m-0" style={{ color: 'var(--tv-gold-ink)' }}>
+                <p className="tv-mono text-xs px-1 m-0 tv-c-gold-ink">
                   {lang === 'ur'
                     ? `${fmt.format(matches.length)} میں سے سرفہرست ${fmt.format(24)} نتائج دکھائے جا رہے ہیں`
                     : lang === 'hi'
@@ -226,22 +212,14 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
                     }}
                     className={`tv-control w-full text-start p-4 border flex items-center justify-between gap-4 transition-colors ${
                       isLive ? 'hover:border-[var(--tv-gold)]' : 'opacity-85'
-                    }`}
-                    style={{
-                      backgroundColor: 'var(--tv-ground)',
-                      borderColor: isLive ? 'var(--tv-hairline)' : 'var(--tv-hairline-strong)',
-                      cursor: isLive ? 'pointer' : 'default',
-                      outline: index === activeIndex ? '2px solid var(--tv-gold)' : undefined,
-                      outlineOffset: index === activeIndex ? '-2px' : undefined,
-                    }}
+                    } tv-bg-ground ${isLive ? 'tv-bc-hairline' : 'tv-bc-hairline-strong'} ${isLive ? 'tv-cur-pointer' : 'tv-cur-default'} ${index === activeIndex ? 'tv-ol-2px-solid-gold' : ''} ${index === activeIndex ? 'tv-olo-neg-2px' : ''}`}
                   >
                     <div className="flex items-start gap-3 min-w-0">
                       <ToolIconBadge toolId={tool.id} size="sm" />
                       <div className="space-y-1 min-w-0">
-                        <div className="flex flex-wrap items-center gap-2 text-xs" style={{ color: 'var(--tv-ink-muted)' }}>
+                        <div className="flex flex-wrap items-center gap-2 text-xs tv-c-ink-muted">
                           <span
-                            className="font-semibold"
-                            style={{ color: isLive ? 'var(--tv-gold-ink)' : 'var(--tv-ink-faint)' }}
+                            className={`font-semibold ${isLive ? 'tv-c-gold-ink' : 'tv-c-ink-faint'}`}
                           >
                             {isLive ? t.statusLive : t.statusPlanned}
                           </span>
@@ -250,14 +228,14 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
                           <span aria-hidden="true">·</span>
                           <span>{loc(tool.processingLabel, lang)}</span>
                         </div>
-                        <div className="text-base font-semibold" style={{ color: 'var(--tv-ink)' }}>
+                        <div className="text-base font-semibold tv-c-ink">
                           {loc(tool.title, lang)}
                         </div>
-                        <p className="text-sm line-clamp-2" style={{ color: 'var(--tv-ink-muted)' }}>
+                        <p className="text-sm line-clamp-2 tv-c-ink-muted">
                           {loc(tool.summary, lang)}
                         </p>
                         {tool.formats && tool.formats.length > 0 && (
-                          <div className="tv-mono text-[11px]" style={{ color: 'var(--tv-sage-ink)' }} dir="ltr">
+                          <div className="tv-mono text-[11px] tv-c-sage-ink" dir="ltr">
                             {tool.formats.slice(0, 4).join(' · ')}
                           </div>
                         )}
@@ -265,8 +243,7 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
                     </div>
                     {isLive && (
                       <ArrowRight
-                        className={`w-5 h-5 shrink-0 ${rtl ? 'rotate-180' : ''}`}
-                        style={{ color: 'var(--tv-gold-ink)' }}
+                        className={`w-5 h-5 shrink-0 ${rtl ? 'rotate-180' : ''} tv-c-gold-ink`}
                         strokeWidth={1.5}
                         aria-hidden="true"
                       />
@@ -277,16 +254,12 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
             </>
           ) : (
             <div
-              className="tv-control p-5 border space-y-3"
-              style={{
-                backgroundColor: 'var(--tv-ground)',
-                borderColor: 'var(--tv-hairline)',
-              }}
+              className="tv-control p-5 border space-y-3 tv-bg-ground tv-bc-hairline"
             >
-              <div className="text-base font-semibold" style={{ color: 'var(--tv-ink)' }}>
+              <div className="text-base font-semibold tv-c-ink">
                 {t.zeroResultsTitle}
               </div>
-              <p className="text-sm" style={{ color: 'var(--tv-ink-muted)' }}>
+              <p className="text-sm tv-c-ink-muted">
                 {t.zeroResultsRelax}
               </p>
               {fallbackLiveTool && fallbackLiveTool.status === 'live' && (
@@ -297,11 +270,7 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
                       onSelectTool(fallbackLiveTool);
                       onClose();
                     }}
-                    className="tv-control min-h-[44px] px-4 py-2 text-sm font-semibold inline-flex items-center gap-2"
-                    style={{
-                      backgroundColor: 'var(--tv-sage)',
-                      color: 'var(--tv-sage-contrast)',
-                    }}
+                    className="tv-control min-h-[44px] px-4 py-2 text-sm font-semibold inline-flex items-center gap-2 tv-bg-sage tv-c-sage-contrast"
                   >
                     <span>{t.zeroResultsNearest}</span>
                     <ArrowRight
@@ -312,18 +281,16 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
                   </button>
                 </div>
               )}
-              <p className="text-xs" style={{ color: 'var(--tv-ink-muted)' }}>
+              <p className="text-xs tv-c-ink-muted">
                 {t.zeroResultsOffer}
               </p>
               <form
                 onSubmit={handleRequestSubmit}
-                className="pt-3 border-t space-y-2"
-                style={{ borderColor: 'var(--tv-hairline)' }}
+                className="pt-3 border-t space-y-2 tv-bc-hairline"
               >
                 <label
                   htmlFor={requestInputId}
-                  className="block text-xs font-medium"
-                  style={{ color: 'var(--tv-ink)' }}
+                  className="block text-xs font-medium tv-c-ink"
                 >
                   {t.zeroResultsRequestLabel}
                 </label>
@@ -334,26 +301,17 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
                     value={requestNote}
                     onChange={(e) => setRequestNote(e.target.value)}
                     placeholder={t.zeroResultsRequestPlaceholder}
-                    className="tv-control flex-1 min-h-[44px] px-3 border text-sm bg-transparent"
-                    style={{
-                      borderColor: 'var(--tv-hairline-strong)',
-                      color: 'var(--tv-ink)',
-                    }}
+                    className="tv-control flex-1 min-h-[44px] px-3 border text-sm bg-transparent tv-bc-hairline-strong tv-c-ink"
                   />
                   <button
                     type="submit"
-                    className="tv-control min-h-[44px] px-4 text-sm font-medium border shrink-0"
-                    style={{
-                      backgroundColor: 'var(--tv-surface)',
-                      borderColor: 'var(--tv-hairline)',
-                      color: 'var(--tv-ink)',
-                    }}
+                    className="tv-control min-h-[44px] px-4 text-sm font-medium border shrink-0 tv-bg-surface tv-bc-hairline tv-c-ink"
                   >
                     {t.zeroResultsRequestSubmit}
                   </button>
                 </div>
                 {requestSaved && (
-                  <p className="text-xs font-medium" style={{ color: 'var(--tv-sage-ink)' }}>
+                  <p className="text-xs font-medium tv-c-sage-ink">
                     {t.zeroResultsSavedMsg}
                   </p>
                 )}
