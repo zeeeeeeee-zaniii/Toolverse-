@@ -415,7 +415,7 @@ export default function AdminApp() {
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 tv-c-sage-ink" />
                 <p className="tv-smallcaps text-xs m-0 tv-c-gold-ink">
-                  Test Catalog Snapshot
+                  Catalog Snapshot
                 </p>
               </div>
               <div className="grid grid-cols-2 gap-2 text-xs">
@@ -445,7 +445,7 @@ export default function AdminApp() {
                 </div>
               </div>
               <p className="text-xs leading-relaxed m-0 tv-c-ink-faint">
-                Isolated test data workspace. Public homepage remains static and unchanged until live rollout.
+                Real public catalogue imported from code. Editing here does not change the public site yet.
               </p>
             </div>
           )}
@@ -1554,7 +1554,7 @@ export default function AdminApp() {
                       Editorial Workflow &amp; Versioning
                     </p>
                     <h1 className="tv-display text-2xl sm:text-3xl m-0 tv-c-ink">
-                      Tool Definitions (Test Workspace)
+                      Tool Definitions
                     </h1>
                   </div>
 

@@ -100,7 +100,7 @@ export const BulkImportPanel: React.FC<BulkImportPanelProps> = ({ onImportComple
     <div className="space-y-6">
       <div className="tv-stage p-5 sm:p-7">
         <p className="tv-smallcaps text-xs mb-1 tv-c-gold-ink">
-          Batch Onboarding · Test Catalog Only
+          Batch Onboarding
         </p>
         <h2 className="tv-display text-2xl mb-2 tv-c-ink">
           Bulk CSV &amp; JSON Import

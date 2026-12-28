@@ -5,6 +5,7 @@
 // Sessions are random tokens; only their SHA-256 hash is stored.
 // Public tools do not use this API and are unaffected.
 import { SEED_CATEGORIES, SEED_LOCALES } from '../../_lib/seedData.ts';
+import { CATALOG_SEED } from '../../_lib/catalogSeed.ts';
 
 interface D1Result<T = Record<string, unknown>> {
   results: T[];
@@ -121,6 +122,80 @@ async function ensureSchema(db: D1Database): Promise<void> {
     );
   }
   schemaReady = true;
+}
+
+// One-time import of the real public catalogue (5,349 tools, DEC-186) into
+// admin_tools as published, in chunks across requests so no single request
+// does all 5,349 inserts. Idempotent: INSERT OR IGNORE on unique slug, and
+// the offset in admin_kv only moves forward, so re-runs never duplicate and
+// tools Zara edits in admin are never overwritten.
+const SEED_CHUNK = 1000;
+async function seedCatalogChunk(db: D1Database): Promise<void> {
+  const row = await db
+    .prepare("SELECT value FROM admin_kv WHERE key = 'catalog_seed_offset'")
+    .first<{ value: string }>();
+  const offset = row ? Number(row.value) || 0 : 0;
+  if (offset >= CATALOG_SEED.length) return;
+  const slice = CATALOG_SEED.slice(offset, offset + SEED_CHUNK);
+  const now = new Date().toISOString();
+  const translation = (locale: string, title: string, summary: string) => ({
+    locale,
+    title,
+    summary,
+    seoTitle: '',
+    seoDescription: '',
+    h1: title,
+    translationStatus: title ? 'draft' : 'missing',
+    reviewedBy: null,
+    reviewedAt: null,
+    updatedAt: now,
+  });
+  for (let i = 0; i < slice.length; i += 250) {
+    await db.batch(
+      slice.slice(i, i + 250).map(([slug, categoryId, canonicalPath, titleEn, titleUr, summaryEn, summaryUr]) => {
+        const tool = {
+          id: `tool-${slug}`,
+          slug,
+          categoryId,
+          primarySubcategory: '',
+          canonicalPath,
+          status: 'published',
+          processingMode: 'browser',
+          scheduledAt: null,
+          publishedAt: now,
+          currentVersion: 1,
+          tags: [],
+          supportedLanguages: ['en', 'ur'],
+          ioSchema: { accepts: '', produces: '', fields: [] },
+          translations: {
+            en: translation('en', titleEn, summaryEn),
+            ur: translation('ur', titleUr, summaryUr),
+          },
+          versions: [],
+          updatedAt: now,
+          updatedBy: ACTOR,
+        };
+        return db
+          .prepare(
+            'INSERT OR IGNORE INTO admin_tools (id, slug, status, category_id, data, updated_at) VALUES (?, ?, ?, ?, ?, ?)',
+          )
+          .bind(tool.id, slug, 'published', categoryId, JSON.stringify(tool), now);
+      }),
+    );
+  }
+  const next = offset + slice.length;
+  await db
+    .prepare(
+      "INSERT INTO admin_kv (key, value) VALUES ('catalog_seed_offset', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value WHERE CAST(admin_kv.value AS INTEGER) < CAST(excluded.value AS INTEGER)",
+    )
+    .bind(String(next))
+    .run();
+  if (next >= CATALOG_SEED.length) {
+    await audit(db, 'tools.catalog_imported', null, null, {
+      total: CATALOG_SEED.length,
+      source: 'public catalogue snapshot (18 core + 5,331 engine)',
+    });
+  }
 }
 
 async function audit(
@@ -245,12 +320,24 @@ async function handleAuth(ctx: Ctx, db: D1Database, action: string): Promise<Res
   const { request, env } = ctx;
   if (action === 'status' && request.method === 'GET') {
     const [cred, authed] = await Promise.all([credential(db), requireSession(db, request)]);
+    // Public catalogue counts only (already public on the site); lets the
+    // one-time import progress be verified without Zara's passcode.
+    const counts = await db
+      .prepare(
+        "SELECT COUNT(*) AS total, SUM(CASE WHEN status = 'published' THEN 1 ELSE 0 END) AS published FROM admin_tools",
+      )
+      .first<{ total: number; published: number }>();
     return json({
       mode: cred ? 'first-run-claimed' : 'first-run-open',
       authenticated: authed,
       actor: authed ? ACTOR : null,
       role: authed ? 'super-admin' : null,
       minimumSetupLength: MIN_PASSCODE,
+      catalog: {
+        total: counts?.total ?? 0,
+        published: counts?.published ?? 0,
+        expected: CATALOG_SEED.length,
+      },
     });
   }
 
@@ -502,27 +589,38 @@ async function handleData(ctx: Ctx, db: D1Database, parts: string[]): Promise<Re
     const status = url.searchParams.get('status') || 'all';
     const categoryId = url.searchParams.get('categoryId') || 'all';
     const missingLocale = url.searchParams.get('missingLocale') || 'all';
-    const tools = await allTools(db);
+    // SQL-side filter/count/page so the full 5,349-tool catalogue stays fast.
+    const where: string[] = [];
+    const binds: unknown[] = [];
+    if (status !== 'all') { where.push('status = ?'); binds.push(status); }
+    if (categoryId !== 'all') { where.push('category_id = ?'); binds.push(categoryId); }
+    if (missingLocale !== 'all' && /^[a-z]{2}$/.test(missingLocale)) {
+      where.push(
+        `COALESCE(json_extract(data, '$.translations.${missingLocale}.translationStatus'), 'missing') = 'missing'`,
+      );
+    }
+    if (search) {
+      where.push("(slug LIKE ? OR lower(json_extract(data, '$.translations.en.title')) LIKE ?)");
+      binds.push(`%${search}%`, `%${search}%`);
+    }
+    const whereSql = where.length ? `WHERE ${where.join(' AND ')}` : '';
+    const totalRow = await db
+      .prepare(`SELECT COUNT(*) AS n FROM admin_tools ${whereSql}`)
+      .bind(...binds)
+      .first<{ n: number }>();
+    const total = totalRow?.n ?? 0;
+    const { results: pageRows } = await db
+      .prepare(`SELECT data FROM admin_tools ${whereSql} ORDER BY slug LIMIT ? OFFSET ?`)
+      .bind(...binds, pageSize, (page - 1) * pageSize)
+      .all<{ data: string }>();
+    const { results: statusRows } = await db
+      .prepare('SELECT status, COUNT(*) AS n FROM admin_tools GROUP BY status')
+      .all<{ status: string; n: number }>();
     const countsByStatus = { draft: 0, review: 0, published: 0, disabled: 0 } as Record<string, number>;
-    for (const t of tools) countsByStatus[t.status] = (countsByStatus[t.status] ?? 0) + 1;
-    const filtered = tools.filter((t) => {
-      if (status !== 'all' && t.status !== status) return false;
-      if (categoryId !== 'all' && t.categoryId !== categoryId) return false;
-      if (
-        missingLocale !== 'all' &&
-        t.translations?.[missingLocale]?.translationStatus !== 'missing'
-      )
-        return false;
-      if (search) {
-        const hay = `${t.slug} ${t.translations?.en?.title ?? ''}`.toLowerCase();
-        if (!hay.includes(search)) return false;
-      }
-      return true;
-    });
-    const total = filtered.length;
+    for (const r of statusRows) countsByStatus[r.status] = r.n;
     const totalPages = Math.max(1, Math.ceil(total / pageSize));
     return json({
-      items: filtered.slice((page - 1) * pageSize, page * pageSize),
+      items: pageRows.map((r) => JSON.parse(r.data)),
       page,
       pageSize,
       total,
@@ -733,24 +831,31 @@ async function handleData(ctx: Ctx, db: D1Database, parts: string[]): Promise<Re
   }
 
   if (head === 'locales' && method === 'GET') {
-    const tools = await allTools(db);
-    return json({
-      locales: SEED_LOCALES.map((loc) => {
-        const translated = tools.filter(
-          (t) => t.translations?.[loc.code]?.translationStatus !== 'missing',
-        ).length;
-        const reviewed = tools.filter(
-          (t) => t.translations?.[loc.code]?.translationStatus === 'reviewed',
-        ).length;
-        return {
-          ...loc,
-          totalTools: tools.length,
-          translatedCount: translated,
-          reviewedCount: reviewed,
-          translatedPct: tools.length ? Math.round((translated / tools.length) * 100) : 0,
-          reviewedPct: tools.length ? Math.round((reviewed / tools.length) * 100) : 0,
-        };
+    const totalRow = await db
+      .prepare('SELECT COUNT(*) AS n FROM admin_tools')
+      .first<{ n: number }>();
+    const totalTools = totalRow?.n ?? 0;
+    const localeRows = await Promise.all(
+      SEED_LOCALES.map(async (loc) => {
+        const row = await db
+          .prepare(
+            `SELECT SUM(CASE WHEN COALESCE(json_extract(data, '$.translations.${loc.code}.translationStatus'), 'missing') != 'missing' THEN 1 ELSE 0 END) AS translated,
+                    SUM(CASE WHEN json_extract(data, '$.translations.${loc.code}.translationStatus') = 'reviewed' THEN 1 ELSE 0 END) AS reviewed
+             FROM admin_tools`,
+          )
+          .first<{ translated: number; reviewed: number }>();
+        return { loc, translated: row?.translated ?? 0, reviewed: row?.reviewed ?? 0 };
       }),
+    );
+    return json({
+      locales: localeRows.map(({ loc, translated, reviewed }) => ({
+        ...loc,
+        totalTools,
+        translatedCount: translated,
+        reviewedCount: reviewed,
+        translatedPct: totalTools ? Math.round((translated / totalTools) * 100) : 0,
+        reviewedPct: totalTools ? Math.round((reviewed / totalTools) * 100) : 0,
+      })),
     });
   }
 
@@ -911,37 +1016,55 @@ async function handleData(ctx: Ctx, db: D1Database, parts: string[]): Promise<Re
   }
 
   if (head === 'progress' && method === 'GET') {
-    const tools = await allTools(db);
+    const { results: statusRows } = await db
+      .prepare('SELECT status, COUNT(*) AS n FROM admin_tools GROUP BY status')
+      .all<{ status: string; n: number }>();
     const countsByStatus = { draft: 0, review: 0, published: 0, disabled: 0 } as Record<string, number>;
-    for (const t of tools) countsByStatus[t.status] = (countsByStatus[t.status] ?? 0) + 1;
+    let totalDefinitions = 0;
+    for (const r of statusRows) { countsByStatus[r.status] = r.n; totalDefinitions += r.n; }
+    // Core tools live at /en/<slug>/, engine tools at /en/<category>/<slug>/.
+    const split = await db
+      .prepare(
+        `SELECT SUM(CASE WHEN json_extract(data, '$.canonicalPath') LIKE '/en/%/%/' THEN 1 ELSE 0 END) AS engine,
+                SUM(CASE WHEN json_extract(data, '$.canonicalPath') LIKE '/en/%/%/' THEN 0 ELSE 1 END) AS core
+         FROM admin_tools`,
+      )
+      .first<{ engine: number; core: number }>();
     const { results } = await db
       .prepare('SELECT data FROM admin_categories ORDER BY sort_order, slug')
       .all<{ data: string }>();
+    const { results: catRows } = await db
+      .prepare('SELECT category_id, status, COUNT(*) AS n FROM admin_tools GROUP BY category_id, status')
+      .all<{ category_id: string; status: string; n: number }>();
+    const byCat = new Map<string, Record<string, number>>();
+    for (const r of catRows) {
+      const entry = byCat.get(r.category_id) ?? {};
+      entry[r.status] = r.n;
+      entry.total = (entry.total ?? 0) + r.n;
+      byCat.set(r.category_id, entry);
+    }
     const categoriesProgress = results.map((r) => {
       const cat = JSON.parse(r.data);
-      const inCat = tools.filter((t) => t.categoryId === cat.id);
+      const c = byCat.get(cat.id) ?? {};
       return {
         id: cat.id,
         slug: cat.slug,
         nameEn: cat.nameEn,
         nameUr: cat.nameUr,
-        total: inCat.length,
-        published: inCat.filter((t) => t.status === 'published').length,
-        review: inCat.filter((t) => t.status === 'review').length,
-        draft: inCat.filter((t) => t.status === 'draft').length,
-        disabled: inCat.filter((t) => t.status === 'disabled').length,
+        total: c.total ?? 0,
+        published: c.published ?? 0,
+        review: c.review ?? 0,
+        draft: c.draft ?? 0,
+        disabled: c.disabled ?? 0,
         target: 0,
       };
     });
-    // Counts reflect only tools stored in the admin database. The public
-    // catalogue (5,349 tools in code) is not imported yet, so no combined
-    // total is claimed here.
     return json({
       progress: {
-        coreToolsCount: 0,
-        engineToolsCount: 0,
+        coreToolsCount: split?.core ?? 0,
+        engineToolsCount: split?.engine ?? 0,
         combinedActiveCount: countsByStatus.published ?? 0,
-        totalDefinitionsCount: tools.length,
+        totalDefinitionsCount: totalDefinitions,
         countsByStatus,
         categoriesProgress,
       },
@@ -966,6 +1089,7 @@ export async function onRequest(ctx: Ctx): Promise<Response> {
   }
   try {
     await ensureSchema(db);
+    await seedCatalogChunk(db);
     const parts = (ctx.params.path ?? []).filter(Boolean);
     if (parts[0] === 'auth' && parts[1]) {
       return await handleAuth(ctx, db, parts[1]);
