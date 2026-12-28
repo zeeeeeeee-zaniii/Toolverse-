@@ -7,8 +7,7 @@ import {
   type Lang,
   type PageView,
 } from '../data/benchData';
-import { FORM_PHOTO_HUB_VIEW } from '../data/formPhotoHub';
-import { INVOICE_HUB_VIEW } from '../data/invoiceHub';
+import { FORM_PHOTO_HUB_VIEW, INVOICE_HUB_VIEW } from '../data/hubTypes';
 
 interface FooterProps {
   lang: Lang;
@@ -104,7 +103,37 @@ export const Footer: React.FC<FooterProps> = ({
                   }}
                   className="min-h-[44px] inline-flex items-center hover:underline tv-c-ink"
                 >
-                  {tr(lang, 'Form Photo Hub', 'فارم فوٹو ہب')}
+                  {tr(lang, 'Form Photo Hub', {
+                    ur: 'فارم فوٹو ہب',
+                    es: 'Centro de fotos para formularios',
+                    hi: 'फ़ॉर्म फ़ोटो हब',
+                    bn: 'ফর্ম ছবি হাব',
+                    ar: 'مركز صور النماذج',
+                    fr: 'Centre de photos pour formulaires',
+                    pt: 'Centro de fotos para formulários',
+                    id: 'Pusat Foto Formulir',
+                    ru: 'Центр фото для форм',
+                    de: 'Formularfoto-Hub',
+                    ja: 'フォーム写真ハブ',
+                    vi: 'Trung tâm Ảnh Biểu mẫu',
+                    tr: 'Form Fotoğrafı Merkezi',
+                    ko: '양식 사진 허브',
+                    zh: '表格照片中心',
+                    th: 'ศูนย์รูปฟอร์ม',
+                    fa: 'مرکز عکس فرم',
+                    tl: 'Form Photo Hub',
+                    sw: 'Kituo cha Picha za Fomu',
+                    pa: 'فارم فوٹو ہب',
+                    ps: 'د فورم انځور مرکز',
+                    sd: 'فارم تصوير هب',
+                    ms: 'Pusat Foto Borang',
+                    it: 'Centro Foto per Moduli',
+                    nl: 'Formulierfoto-hub',
+                    pl: 'Centrum zdjęć do formularzy',
+                    uk: 'Центр фото для форм',
+                    ta: 'படிவ புகைப்பட மையம்',
+                    te: 'ఫారమ్ ఫోటో కేంద్రం',
+                  })}
                 </a>
               </li>
               <li>
@@ -116,16 +145,46 @@ export const Footer: React.FC<FooterProps> = ({
                   }}
                   className="min-h-[44px] inline-flex items-center hover:underline tv-c-ink"
                 >
-                  {tr(lang, 'Invoice Generator Hub', 'انوائس جنریٹر ہب')}
+                  {tr(lang, 'Invoice Generator Hub', {
+                    ur: 'انوائس جنریٹر ہب',
+                    es: 'Centro generador de facturas',
+                    hi: 'इनवॉइस जनरेटर हब',
+                    bn: 'ইনভয়েস জেনারেটর হাব',
+                    ar: 'مركز منشئ الفواتير',
+                    fr: 'Centre générateur de factures',
+                    pt: 'Centro gerador de faturas',
+                    id: 'Pusat Generator Faktur',
+                    ru: 'Центр генератора счетов',
+                    de: 'Rechnungsgenerator-Hub',
+                    ja: '請求書ジェネレーターハブ',
+                    vi: 'Trung tâm Tạo Hóa đơn',
+                    tr: 'Fatura Oluşturucu Merkezi',
+                    ko: '청구서 생성 허브',
+                    zh: '发票生成中心',
+                    th: 'ศูนย์สร้างใบแจ้งหนี้',
+                    fa: 'مرکز تولید صورتحساب',
+                    tl: 'Invoice Generator Hub',
+                    sw: 'Kituo cha Kutengeneza Ankara',
+                    pa: 'انوائس بنان والا ہب',
+                    ps: 'د انوائس جوړولو مرکز',
+                    sd: 'انوائس ٺاهيندڙ هب',
+                    ms: 'Pusat Penjana Invois',
+                    it: 'Centro Generatore di Fatture',
+                    nl: 'Factuurgenerator-hub',
+                    pl: 'Centrum generatora faktur',
+                    uk: 'Центр генератора рахунків',
+                    ta: 'விலைப்பட்டியல் உருவாக்கி மையம்',
+                    te: 'ఇన్‌వాయిస్ జనరేటర్ కేంద్రం',
+                  })}
                 </a>
               </li>
               {(
                 [
-                  ['privacy', tr(lang, 'Privacy Policy', 'پرائیویسی پالیسی')],
-                  ['about', tr(lang, 'About', 'ہمارے بارے میں')],
-                  ['terms', tr(lang, 'Terms of Use', 'استعمال کی شرائط')],
-                  ['contact', tr(lang, 'Contact', 'رابطہ')],
-                  ['dmca', tr(lang, 'Copyright / DMCA', 'کاپی رائٹ / DMCA')],
+                  ['privacy', tr(lang, 'Privacy Policy', { ur: 'پرائیویسی پالیسی', es: 'Política de privacidad', hi: 'गोपनीयता नीति', bn: 'গোপনীয়তা নীতি', ar: 'سياسة الخصوصية', fr: 'Politique de confidentialité', pt: 'Política de Privacidade', id: 'Kebijakan Privasi', ru: 'Политика конфиденциальности', de: 'Datenschutzerklärung', ja: 'プライバシーポリシー', vi: 'Chính sách quyền riêng tư', tr: 'Gizlilik Politikası', ko: '개인정보 처리방침', zh: '隐私政策', th: 'นโยบายความเป็นส่วนตัว', fa: 'سیاست حریم خصوصی', tl: 'Patakaran sa Privacy', sw: 'Sera ya Faragha', pa: 'پرائیویسی پالیسی', ps: 'د محرمیت تګلاره', sd: 'رازداري پاليسي', ms: 'Dasar Privasi', it: 'Informativa sulla Privacy', nl: 'Privacybeleid', pl: 'Polityka prywatności', uk: 'Політика конфіденційності', ta: 'தனியுரிமைக் கொள்கை', te: 'గోప్యతా విధానం' })],
+                  ['about', tr(lang, 'About', { ur: 'ہمارے بارے میں', es: 'Acerca de', hi: 'हमारे बारे में', bn: 'আমাদের সম্পর্কে', ar: 'حول', fr: 'À propos', pt: 'Sobre', id: 'Tentang', ru: 'О нас', de: 'Über uns', ja: '概要', vi: 'Giới thiệu', tr: 'Hakkında', ko: '소개', zh: '关于', th: 'เกี่ยวกับ', fa: 'درباره', tl: 'Tungkol', sw: 'Kuhusu', pa: 'بارے', ps: 'په اړه', sd: 'بابت', ms: 'Tentang', it: 'Chi siamo', nl: 'Over', pl: 'O nas', uk: 'Про нас', ta: 'பற்றி', te: 'గురించి' })],
+                  ['terms', tr(lang, 'Terms of Use', { ur: 'استعمال کی شرائط', es: 'Condiciones de uso', hi: 'उपयोग की शर्तें', bn: 'ব্যবহারের শর্তাবলী', ar: 'شروط الاستخدام', fr: 'Conditions d’utilisation', pt: 'Termos de Utilização', id: 'Ketentuan Penggunaan', ru: 'Условия использования', de: 'Nutzungsbedingungen', ja: '利用規約', vi: 'Điều khoản sử dụng', tr: 'Kullanım Koşulları', ko: '이용약관', zh: '使用条款', th: 'ข้อกำหนดการใช้งาน', fa: 'شرایط استفاده', tl: 'Mga Tuntunin ng Paggamit', sw: 'Masharti ya Matumizi', pa: 'استعمال دیاں شرطاں', ps: 'د کارولو شرایط', sd: 'استعمال جون شرطون', ms: 'Syarat Penggunaan', it: 'Termini di Utilizzo', nl: 'Gebruiksvoorwaarden', pl: 'Warunki korzystania', uk: 'Умови використання', ta: 'பயன்பாட்டு விதிமுறைகள்', te: 'వినియోగ నిబంధనలు' })],
+                  ['contact', tr(lang, 'Contact', { ur: 'رابطہ', es: 'Contacto', hi: 'संपर्क', bn: 'যোগাযোগ', ar: 'اتصل بنا', fr: 'Contact', pt: 'Contacto', id: 'Kontak', ru: 'Контакты', de: 'Kontakt', ja: 'お問い合わせ', vi: 'Liên hệ', tr: 'İletişim', ko: '문의', zh: '联系我们', th: 'ติดต่อ', fa: 'تماس', tl: 'Makipag-ugnayan', sw: 'Wasiliana Nasi', pa: 'رابطہ', ps: 'اړیکه', sd: 'رابطو', ms: 'Hubungi Kami', it: 'Contatti', nl: 'Contact', pl: 'Kontakt', uk: 'Контакти', ta: 'தொடர்பு', te: 'సంప్రదింపు' })],
+                  ['dmca', tr(lang, 'Copyright / DMCA', { ur: 'کاپی رائٹ / DMCA', es: 'Derechos de autor / DMCA', hi: 'कॉपीराइट / DMCA', bn: 'কপিরাইট / DMCA', ar: 'حقوق النشر / DMCA', fr: 'Droits d’auteur / DMCA', pt: 'Direitos de Autor / DMCA', id: 'Hak Cipta / DMCA', ru: 'Авторские права / DMCA', de: 'Urheberrecht / DMCA', ja: '著作権 / DMCA', vi: 'Bản quyền / DMCA', tr: 'Telif Hakkı / DMCA', ko: '저작권 / DMCA', zh: '版权 / DMCA', th: 'ลิขสิทธิ์ / DMCA', fa: 'حق نشر / DMCA', tl: 'Copyright / DMCA', sw: 'Hakimiliki / DMCA', pa: 'کاپی رائٹ / DMCA', ps: 'کاپي رایټ / DMCA', sd: 'ڪاپي رائيٽ / DMCA', ms: 'Hak Cipta / DMCA', it: 'Copyright / DMCA', nl: 'Auteursrecht / DMCA', pl: 'Prawa autorskie / DMCA', uk: 'Авторські права / DMCA', ta: 'பதிப்புரிமை / DMCA', te: 'కాపీరైట్ / DMCA' })],
                 ] as const
               ).map(([slug, label]) => (
                 <li key={slug}>

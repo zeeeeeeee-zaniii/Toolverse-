@@ -423,7 +423,8 @@ export function parseOpenErApiRates(
     sourceLabelEn: 'ExchangeRate-API daily rate (open.er-api.com)',
     sourceLabelUr: 'ایکسچینج ریٹ API کا روزانہ ریٹ (open.er-api.com)',
     providerKind: 'open-er-api',
-    isStale: false,
+    // Provider timestamp older than today (UTC) is stale even on a fresh fetch.
+    isStale: rateDate !== fetchedAtIso.slice(0, 10),
   };
 }
 

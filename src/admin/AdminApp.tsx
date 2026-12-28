@@ -244,13 +244,32 @@ export default function AdminApp() {
   };
 
   if (loadingAuth || !authStatus) {
+    // Static hosting has no /api backend yet: auth fetch fails and
+    // authStatus stays null. Show the error + retry instead of hanging
+    // forever on the preparing message.
     return (
       <div
         className="min-h-screen flex items-center justify-center p-6 tv-bg-ground tv-c-ink"
       >
-        <p className="tv-smallcaps text-sm tv-c-gold-ink">
-          Preparing private editorial workbench...
-        </p>
+        {!loadingAuth && globalError ? (
+          <div className="text-center">
+            <p className="text-sm tv-c-ink">
+              Admin backend is not connected yet, so sign-in cannot be verified.
+            </p>
+            <p className="text-sm tv-c-gold-ink mt-2">{globalError}</p>
+            <button
+              type="button"
+              className="mt-4 px-4 py-2 border text-sm font-medium"
+              onClick={() => void refreshAuth()}
+            >
+              Try again
+            </button>
+          </div>
+        ) : (
+          <p className="tv-smallcaps text-sm tv-c-gold-ink">
+            Preparing private editorial workbench...
+          </p>
+        )}
       </div>
     );
   }

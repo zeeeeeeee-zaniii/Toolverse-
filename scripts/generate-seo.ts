@@ -21,14 +21,37 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { discoverServerEngineTools } from '../src/server/toolDiscovery.ts';
-import { FORM_PHOTO_HUB_VIEW } from '../src/data/formPhotoHub.ts';
-import { INVOICE_HUB_VIEW } from '../src/data/invoiceHub.ts';
+import { FORM_PHOTO_HUB_VIEW, INVOICE_HUB_VIEW } from '../src/data/hubTypes.ts';
 import { PRIORITY_ENGINE_SLUGS, prerenderPriorityPages } from './prerender.ts';
 import { TRUST_PAGE_SLUGS } from '../src/data/trustPages.ts';
 import { ES_INDEXED_TOOL_SLUGS } from '../src/data/esIndexedSlugs.ts';
 import { HI_INDEXED_TOOL_SLUGS } from '../src/data/hiIndexedSlugs.ts';
 import { BN_INDEXED_TOOL_SLUGS } from '../src/data/bnIndexedSlugs.ts';
 import { AR_INDEXED_TOOL_SLUGS } from '../src/data/arIndexedSlugs.ts';
+import { FR_INDEXED_TOOL_SLUGS } from '../src/data/frIndexedSlugs.ts';
+import { PT_INDEXED_TOOL_SLUGS } from '../src/data/ptIndexedSlugs.ts';
+import { ID_INDEXED_TOOL_SLUGS } from '../src/data/idIndexedSlugs.ts';
+import { RU_INDEXED_TOOL_SLUGS } from '../src/data/ruIndexedSlugs.ts';
+import { DE_INDEXED_TOOL_SLUGS } from '../src/data/deIndexedSlugs.ts';
+import { JA_INDEXED_TOOL_SLUGS } from '../src/data/jaIndexedSlugs.ts';
+import { VI_INDEXED_TOOL_SLUGS } from '../src/data/viIndexedSlugs.ts';
+import { TR_INDEXED_TOOL_SLUGS } from '../src/data/trIndexedSlugs.ts';
+import { KO_INDEXED_TOOL_SLUGS } from '../src/data/koIndexedSlugs.ts';
+import { ZH_INDEXED_TOOL_SLUGS } from '../src/data/zhIndexedSlugs.ts';
+import { TH_INDEXED_TOOL_SLUGS } from '../src/data/thIndexedSlugs.ts';
+import { FA_INDEXED_TOOL_SLUGS } from '../src/data/faIndexedSlugs.ts';
+import { TL_INDEXED_TOOL_SLUGS } from '../src/data/tlIndexedSlugs.ts';
+import { SW_INDEXED_TOOL_SLUGS } from '../src/data/swIndexedSlugs.ts';
+import { PA_INDEXED_TOOL_SLUGS } from '../src/data/paIndexedSlugs.ts';
+import { PS_INDEXED_TOOL_SLUGS } from '../src/data/psIndexedSlugs.ts';
+import { SD_INDEXED_TOOL_SLUGS } from '../src/data/sdIndexedSlugs.ts';
+import { MS_INDEXED_TOOL_SLUGS } from '../src/data/msIndexedSlugs.ts';
+import { IT_INDEXED_TOOL_SLUGS } from '../src/data/itIndexedSlugs.ts';
+import { NL_INDEXED_TOOL_SLUGS } from '../src/data/nlIndexedSlugs.ts';
+import { PL_INDEXED_TOOL_SLUGS } from '../src/data/plIndexedSlugs.ts';
+import { UK_INDEXED_TOOL_SLUGS } from '../src/data/ukIndexedSlugs.ts';
+import { TA_INDEXED_TOOL_SLUGS } from '../src/data/taIndexedSlugs.ts';
+import { TE_INDEXED_TOOL_SLUGS } from '../src/data/teIndexedSlugs.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const config = JSON.parse(fs.readFileSync(path.join(root, 'site.config.json'), 'utf8')) as {
@@ -110,21 +133,58 @@ async function main(): Promise<void> {
 
   // DEC-138 quality gate + DEC-140 language tier (report F-04/F-51/F-60):
   // sitemap lists only prerendered paths in the indexed tier EN+UR,
-  // plus ES/HI/BN/AR for the priority tools whose inner content is
-  // fully translated (ES_/HI_/BN_/AR_INDEXED_TOOL_SLUGS; es/hi/bn/ar
-  // home/hubs/categories/trust stay out until their copy is
-  // translated). Other 24 locales keep working in the menu, are
-  // noindex (prerender meta + in-app head), and return to the
-  // sitemap when human quality.
+  // plus the twenty-eight i18n languages (es/hi/bn/ar/fr/pt/id/ru/de/
+  // ja/vi/tr/ko/zh/th/fa/tl/sw/pa/ps/sd/ms/it/nl/pl/uk/ta/te) for the
+  // priority tools whose inner content is fully translated
+  // (*_INDEXED_TOOL_SLUGS) and for home, hubs, category hubs and
+  // trust/guide pages, whose copy is hand-translated in all
+  // twenty-eight languages (prerender asserts completeness; pa
+  // Shahmukhi RTL, ps RTL, sd Arabic-script RTL). All 30 locales now
+  // index home/hubs/categories/trust + the priority tools;
+  // non-indexed pages are noindex
+  // (prerender meta + in-app head), and return to the sitemap when
+  // translation reaches human quality.
+  const nonToolPaths = new Set([
+    '',
+    FORM_PHOTO_HUB_VIEW,
+    INVOICE_HUB_VIEW,
+    ...priorityCategoryPaths,
+    ...TRUST_PAGE_SLUGS,
+  ]);
   for (const p of extraPaths) {
     const slug = p.split('/').pop() ?? '';
+    const nonTool = nonToolPaths.has(p);
     const indexedLocales = [
       'en',
       'ur',
-      ...(ES_INDEXED_TOOL_SLUGS.has(slug) ? ['es'] : []),
-      ...(HI_INDEXED_TOOL_SLUGS.has(slug) ? ['hi'] : []),
-      ...(BN_INDEXED_TOOL_SLUGS.has(slug) ? ['bn'] : []),
-      ...(AR_INDEXED_TOOL_SLUGS.has(slug) ? ['ar'] : []),
+      ...(nonTool || ES_INDEXED_TOOL_SLUGS.has(slug) ? ['es'] : []),
+      ...(nonTool || HI_INDEXED_TOOL_SLUGS.has(slug) ? ['hi'] : []),
+      ...(nonTool || BN_INDEXED_TOOL_SLUGS.has(slug) ? ['bn'] : []),
+      ...(nonTool || AR_INDEXED_TOOL_SLUGS.has(slug) ? ['ar'] : []),
+      ...(nonTool || FR_INDEXED_TOOL_SLUGS.has(slug) ? ['fr'] : []),
+      ...(nonTool || PT_INDEXED_TOOL_SLUGS.has(slug) ? ['pt'] : []),
+      ...(nonTool || ID_INDEXED_TOOL_SLUGS.has(slug) ? ['id'] : []),
+      ...(nonTool || RU_INDEXED_TOOL_SLUGS.has(slug) ? ['ru'] : []),
+      ...(nonTool || DE_INDEXED_TOOL_SLUGS.has(slug) ? ['de'] : []),
+      ...(nonTool || JA_INDEXED_TOOL_SLUGS.has(slug) ? ['ja'] : []),
+      ...(nonTool || VI_INDEXED_TOOL_SLUGS.has(slug) ? ['vi'] : []),
+      ...(nonTool || TR_INDEXED_TOOL_SLUGS.has(slug) ? ['tr'] : []),
+      ...(nonTool || KO_INDEXED_TOOL_SLUGS.has(slug) ? ['ko'] : []),
+      ...(nonTool || ZH_INDEXED_TOOL_SLUGS.has(slug) ? ['zh'] : []),
+      ...(nonTool || TH_INDEXED_TOOL_SLUGS.has(slug) ? ['th'] : []),
+      ...(nonTool || FA_INDEXED_TOOL_SLUGS.has(slug) ? ['fa'] : []),
+      ...(nonTool || TL_INDEXED_TOOL_SLUGS.has(slug) ? ['tl'] : []),
+      ...(nonTool || SW_INDEXED_TOOL_SLUGS.has(slug) ? ['sw'] : []),
+      ...(nonTool || PA_INDEXED_TOOL_SLUGS.has(slug) ? ['pa'] : []),
+      ...(nonTool || PS_INDEXED_TOOL_SLUGS.has(slug) ? ['ps'] : []),
+      ...(nonTool || SD_INDEXED_TOOL_SLUGS.has(slug) ? ['sd'] : []),
+      ...(nonTool || MS_INDEXED_TOOL_SLUGS.has(slug) ? ['ms'] : []),
+      ...(nonTool || IT_INDEXED_TOOL_SLUGS.has(slug) ? ['it'] : []),
+      ...(nonTool || NL_INDEXED_TOOL_SLUGS.has(slug) ? ['nl'] : []),
+      ...(nonTool || PL_INDEXED_TOOL_SLUGS.has(slug) ? ['pl'] : []),
+      ...(nonTool || UK_INDEXED_TOOL_SLUGS.has(slug) ? ['uk'] : []),
+      ...(nonTool || TA_INDEXED_TOOL_SLUGS.has(slug) ? ['ta'] : []),
+      ...(nonTool || TE_INDEXED_TOOL_SLUGS.has(slug) ? ['te'] : []),
     ];
     for (const loc of indexedLocales) addUrl(p, loc, indexedLocales);
   }
@@ -219,7 +279,7 @@ async function main(): Promise<void> {
     `- [Privacy Policy](${origin}/en/privacy/) · [About](${origin}/en/about/) · [Terms](${origin}/en/terms/) · [Contact](${origin}/en/contact/) · [Copyright/DMCA](${origin}/en/dmca/)`,
     ``,
     `## Sitemap`,
-    `- ${origin}/sitemap.xml (English + Urdu prerendered pages; other languages work on-site and are added to search as translation quality improves)`,
+    `- ${origin}/sitemap.xml (English + Urdu prerendered pages, plus Spanish/Hindi/Bengali/Arabic/French/Portuguese/Indonesian/Russian/German/Japanese/Vietnamese/Turkish/Korean/Chinese/Thai/Persian/Tagalog/Swahili/Punjabi/Pashto/Sindhi/Malay/Italian/Dutch/Polish/Ukrainian/Tamil/Telugu priority tools and home/hub/trust pages; other pages work on-site and are added to search as translation quality improves)`,
     ``,
   ].join('\n');
 
@@ -296,7 +356,7 @@ async function main(): Promise<void> {
     `[seo] sitemap index + ${childCount} child sitemaps (${URLS_PER_SITEMAP} urls each max)`,
   );
   console.log(
-    `[seo] origin=${origin} engine=${engine.length} core=${CORE_VIEWS.length} catalogPaths=${uniqueAll.length} sitemapPaths=${extraPaths.length} urls=${urls.length} (EN+UR tier x ${extraPaths.length} prerendered paths + ES/HI/BN/AR priority tools; DEC-138 gate: ${gatedPaths.length} shell paths out of sitemap, ${gatedCategories.length} categories / ${gatedTools} tools noindex-header)`,
+    `[seo] origin=${origin} engine=${engine.length} core=${CORE_VIEWS.length} catalogPaths=${uniqueAll.length} sitemapPaths=${extraPaths.length} urls=${urls.length} (EN+UR tier x ${extraPaths.length} prerendered paths + ES/HI/BN/AR/FR/PT/ID/RU/DE/JA/VI/TR/KO/ZH/TH/FA/TL/SW/PA/PS/SD/MS/IT/NL/PL/UK/TA/TE priority tools and home/hubs/categories/trust; DEC-138 gate: ${gatedPaths.length} shell paths out of sitemap, ${gatedCategories.length} categories / ${gatedTools} tools noindex-header)`,
   );
 
   // DEC-130: static HTML for priority tool pages + locale homes.

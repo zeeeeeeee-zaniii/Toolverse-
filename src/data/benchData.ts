@@ -4139,7 +4139,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorEmpty: "Escribe una nota breve antes de enviar.",
     reportErrorThanks: "Gracias. Informe guardado localmente con referencia",
     postLaunchAdNote: "Espacio de patrocinador tras el lanzamiento — nunca entre entrada y resultado.",
-    privacyPoints: [{ title: "0 bytes subidos", body: "Todo funciona en tu navegador, incluso sin Wi-Fi." }, { title: "Gratis siempre, sin registro", body: "Sin cuentas, límites ni marcas de agua. Zainab Fatima mantiene todo abierto." }, { title: "Solo cifras honestas", body: "Los 30 idiomas están activos; donde aún no hay traducción humana se usa traducción automática clara." }],
+    privacyPoints: [{ title: "0 bytes subidos", body: "Todo funciona en tu navegador; las herramientas que ya abriste pueden seguir sin Wi-Fi." }, { title: "Gratis siempre, sin registro", body: "Sin cuentas, límites ni marcas de agua. Zainab Fatima mantiene todo abierto." }, { title: "Solo cifras honestas", body: "Los 30 idiomas están activos; donde aún no hay traducción humana se usa traducción automática clara." }],
     otherLangName: "English",
     switchThemeAria: "Cambiar tema de color",
     switchPolarityAria: "Cambiar modo claro u oscuro",
@@ -4255,7 +4255,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorEmpty: "Écrivez une courte note avant d’envoyer.",
     reportErrorThanks: "Merci. Rapport enregistré localement, référence",
     postLaunchAdNote: "Espace sponsor après lancement — jamais entre saisie et résultat.",
-    privacyPoints: [{ title: "0 octet envoyé", body: "Tout fonctionne dans votre navigateur, même sans Wi-Fi." }, { title: "Gratuit pour toujours", body: "Sans compte, limite ni filigrane. Zainab Fatima garde tout ouvert." }, { title: "Chiffres honnêtes", body: "Les 30 langues sont actives ; sans traduction humaine, une traduction automatique claire est utilisée." }],
+    privacyPoints: [{ title: "0 octet envoyé", body: "Tout fonctionne dans votre navigateur ; les outils déjà ouverts peuvent continuer sans Wi-Fi." }, { title: "Gratuit pour toujours", body: "Sans compte, limite ni filigrane. Zainab Fatima garde tout ouvert." }, { title: "Chiffres honnêtes", body: "Les 30 langues sont actives ; sans traduction humaine, une traduction automatique claire est utilisée." }],
     faqs: [{ q: "ToolKoraHub envoie-t-il mon texte ?", a: "Non. Tout est calculé dans votre navigateur." }, { q: "Compte-t-il bien ma langue ?", a: "Oui, il reconnaît les lettres et la ponctuation Unicode." }, { q: "Y a-t-il une limite ou un paiement ?", a: "Jamais. Gratuit pour toujours, sans connexion." }],
   }),
   pt: machineUiCopy({
@@ -4363,7 +4363,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorEmpty: "Escreva uma nota curta antes de enviar.",
     reportErrorThanks: "Obrigado. Relatório salvo localmente, referência",
     postLaunchAdNote: "Espaço de patrocinador após lançamento — nunca entre entrada e resultado.",
-    privacyPoints: [{ title: "0 bytes enviados", body: "Tudo funciona no navegador, mesmo sem Wi-Fi." }, { title: "Grátis para sempre", body: "Sem contas, limites ou marcas d’água. Zainab Fatima mantém tudo aberto." }, { title: "Números honestos", body: "Os 30 idiomas estão ativos; sem tradução humana, usa-se tradução automática clara." }],
+    privacyPoints: [{ title: "0 bytes enviados", body: "Tudo funciona no navegador; ferramentas já abertas podem continuar sem Wi-Fi." }, { title: "Grátis para sempre", body: "Sem contas, limites ou marcas d’água. Zainab Fatima mantém tudo aberto." }, { title: "Números honestos", body: "Os 30 idiomas estão ativos; sem tradução humana, usa-se tradução automática clara." }],
     faqs: [{ q: "O ToolKoraHub envia meu texto?", a: "Não. Tudo é calculado no navegador." }, { q: "Conta bem meu idioma?", a: "Sim, reconhece letras e pontuação Unicode." }, { q: "Há limite ou pagamento?", a: "Nunca. Grátis para sempre, sem login." }],
   }),
   id: machineUiCopy({
@@ -4471,7 +4471,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorEmpty: "Tulis catatan singkat sebelum mengirim.",
     reportErrorThanks: "Terima kasih. Laporan tersimpan lokal dengan referensi",
     postLaunchAdNote: "Ruang sponsor setelah peluncuran — tidak pernah di antara masukan dan hasil.",
-    privacyPoints: [{ title: "0 byte diunggah", body: "Semua berjalan di browser, bahkan tanpa Wi-Fi." }, { title: "Gratis selamanya", body: "Tanpa akun, batas, atau tanda air. Zainab Fatima menjaga semuanya terbuka." }, { title: "Angka yang jujur", body: "30 bahasa aktif; tanpa terjemahan manusia, digunakan terjemahan mesin yang jelas." }],
+    privacyPoints: [{ title: "0 byte diunggah", body: "Semua berjalan di browser; alat yang sudah dibuka dapat tetap berjalan tanpa Wi-Fi." }, { title: "Gratis selamanya", body: "Tanpa akun, batas, atau tanda air. Zainab Fatima menjaga semuanya terbuka." }, { title: "Angka yang jujur", body: "30 bahasa aktif; tanpa terjemahan manusia, digunakan terjemahan mesin yang jelas." }],
     faqs: [{ q: "Apakah ToolKoraHub mengunggah teks saya?", a: "Tidak. Semua dihitung di browser Anda." }, { q: "Apakah bahasa saya dihitung akurat?", a: "Ya, huruf dan tanda baca Unicode dikenali." }, { q: "Ada batas atau biaya?", a: "Tidak pernah. Gratis selamanya, tanpa login." }],
   }),
   ru: machineUiCopy({
@@ -4579,7 +4579,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorEmpty: "Напишите короткую заметку перед отправкой.",
     reportErrorThanks: "Спасибо. Отчёт сохранён локально, номер",
     postLaunchAdNote: "Место спонсора после запуска — никогда между вводом и результатом.",
-    privacyPoints: [{ title: "0 байт загружено", body: "Всё работает в браузере, даже без Wi-Fi." }, { title: "Бесплатно навсегда", body: "Без аккаунтов, лимитов и водяных знаков. Zainab Fatima сохраняет доступ открытым." }, { title: "Честные цифры", body: "Все 30 языков активны; где нет человеческого перевода, используется понятный машинный перевод." }],
+    privacyPoints: [{ title: "0 байт загружено", body: "Всё работает в браузере; уже открытые инструменты могут работать без Wi-Fi." }, { title: "Бесплатно навсегда", body: "Без аккаунтов, лимитов и водяных знаков. Zainab Fatima сохраняет доступ открытым." }, { title: "Честные цифры", body: "Все 30 языков активны; где нет человеческого перевода, используется понятный машинный перевод." }],
     faqs: [{ q: "ToolKoraHub загружает мой текст?", a: "Нет. Всё считается в вашем браузере." }, { q: "Точно ли считается мой язык?", a: "Да, распознаются буквы и пунктуация Unicode." }, { q: "Есть лимит или оплата?", a: "Никогда. Бесплатно навсегда, без входа." }],
   }),
   de: machineUiCopy({
@@ -4687,7 +4687,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorEmpty: "Schreibe vor dem Senden eine kurze Notiz.",
     reportErrorThanks: "Danke. Bericht lokal gespeichert, Referenz",
     postLaunchAdNote: "Sponsorplatz nach dem Start — nie zwischen Eingabe und Ergebnis.",
-    privacyPoints: [{"title": "0 Byte hochgeladen", "body": "Alles läuft in deinem Browser, auch ohne WLAN."}, {"title": "Immer kostenlos", "body": "Keine Konten, Limits oder Wasserzeichen. Zainab Fatima hält alles offen."}, {"title": "Ehrliche Zahlen", "body": "Alle 30 Sprachen sind aktiv; ohne menschliche Übersetzung wird klare maschinelle Übersetzung genutzt."}],
+    privacyPoints: [{"title": "0 Byte hochgeladen", "body": "Alles läuft in deinem Browser; bereits geöffnete Werkzeuge können ohne WLAN weiterlaufen."}, {"title": "Immer kostenlos", "body": "Keine Konten, Limits oder Wasserzeichen. Zainab Fatima hält alles offen."}, {"title": "Ehrliche Zahlen", "body": "Alle 30 Sprachen sind aktiv; ohne menschliche Übersetzung wird klare maschinelle Übersetzung genutzt."}],
     faqs: [{"q": "Lädt ToolKoraHub meinen Text hoch?", "a": "Nein. Alles wird in deinem Browser berechnet."}, {"q": "Zählt es meine Sprache genau?", "a": "Ja, Unicode-Buchstaben und Satzzeichen werden erkannt."}, {"q": "Gibt es ein Limit oder Zahlung?", "a": "Nie. Immer kostenlos, keine Anmeldung."}],
   }),
   ja: machineUiCopy({
@@ -4795,7 +4795,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorEmpty: "送信前に短いメモを書いてください。",
     reportErrorThanks: "ありがとう。レポートは参照番号付きでローカル保存されました",
     postLaunchAdNote: "公開後のスポンサー枠 — 入力と結果の間には決して置きません。",
-    privacyPoints: [{"title": "アップロード0バイト", "body": "すべてブラウザで動作し、Wi-Fiなしでも使えます。"}, {"title": "常に無料", "body": "アカウント、制限、透かしなし。Zainab Fatima がすべて開いています。"}, {"title": "正直な数字", "body": "30言語すべて利用できます。人による翻訳がない場合は分かりやすい機械翻訳を使います。"}],
+    privacyPoints: [{"title": "アップロード0バイト", "body": "すべてブラウザで動作します。開いたツールはWi-Fiなしでも使い続けられます。"}, {"title": "常に無料", "body": "アカウント、制限、透かしなし。Zainab Fatima がすべて開いています。"}, {"title": "正直な数字", "body": "30言語すべて利用できます。人による翻訳がない場合は分かりやすい機械翻訳を使います。"}],
     faqs: [{"q": "ToolKoraHubはテキストをアップロードしますか？", "a": "いいえ。すべてブラウザで計算されます。"}, {"q": "私の言語を正確に数えますか？", "a": "はい、Unicodeの文字と句読点を認識します。"}, {"q": "制限や支払いはありますか？", "a": "決してありません。常に無料、ログイン不要です。"}],
   }),
   vi: machineUiCopy({
@@ -4903,7 +4903,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorEmpty: "Viết ghi chú ngắn trước khi gửi.",
     reportErrorThanks: "Cảm ơn. Báo cáo đã lưu cục bộ với mã tham chiếu",
     postLaunchAdNote: "Vị trí nhà tài trợ sau ra mắt — không bao giờ giữa đầu vào và kết quả.",
-    privacyPoints: [{"title": "0 byte tải lên", "body": "Mọi thứ chạy trong trình duyệt, kể cả không có Wi-Fi."}, {"title": "Miễn phí mãi mãi", "body": "Không tài khoản, giới hạn hay hình mờ. Zainab Fatima giữ mọi thứ mở."}, {"title": "Con số trung thực", "body": "Cả 30 ngôn ngữ đều hoạt động; chưa có bản dịch người thì dùng dịch máy rõ ràng."}],
+    privacyPoints: [{"title": "0 byte tải lên", "body": "Mọi thứ chạy trong trình duyệt; công cụ đã mở có thể tiếp tục không cần Wi-Fi."}, {"title": "Miễn phí mãi mãi", "body": "Không tài khoản, giới hạn hay hình mờ. Zainab Fatima giữ mọi thứ mở."}, {"title": "Con số trung thực", "body": "Cả 30 ngôn ngữ đều hoạt động; chưa có bản dịch người thì dùng dịch máy rõ ràng."}],
     faqs: [{"q": "ToolKoraHub có tải văn bản của tôi lên không?", "a": "Không. Mọi thứ tính trong trình duyệt."}, {"q": "Có đếm đúng ngôn ngữ của tôi không?", "a": "Có, nhận diện chữ và dấu câu Unicode."}, {"q": "Có giới hạn hoặc thanh toán không?", "a": "Không bao giờ. Miễn phí mãi mãi, không đăng nhập."}],
   }),
   tr: machineUiCopy({
@@ -5011,7 +5011,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorEmpty: "Göndermeden önce kısa not yaz.",
     reportErrorThanks: "Teşekkürler. Rapor referansla yerel kaydedildi",
     postLaunchAdNote: "Lansman sonrası sponsor alanı — asla giriş ile sonuç arasında değil.",
-    privacyPoints: [{"title": "0 bayt yüklendi", "body": "Her şey tarayıcında çalışır, Wi-Fi olmadan bile."}, {"title": "Her zaman ücretsiz", "body": "Hesap, limit veya filigran yok. Zainab Fatima her şeyi açık tutuyor."}, {"title": "Dürüst sayılar", "body": "30 dilin tamamı aktif; insan çevirisi yoksa açık makine çevirisi kullanılır."}],
+    privacyPoints: [{"title": "0 bayt yüklendi", "body": "Her şey tarayıcında çalışır; açtığın araçlar Wi-Fi olmadan da çalışmaya devam edebilir."}, {"title": "Her zaman ücretsiz", "body": "Hesap, limit veya filigran yok. Zainab Fatima her şeyi açık tutuyor."}, {"title": "Dürüst sayılar", "body": "30 dilin tamamı aktif; insan çevirisi yoksa açık makine çevirisi kullanılır."}],
     faqs: [{"q": "ToolKoraHub metnimi yükler mi?", "a": "Hayır. Her şey tarayıcında hesaplanır."}, {"q": "Dilimi doğru sayar mı?", "a": "Evet, Unicode harf ve noktalama tanınır."}, {"q": "Limit veya ödeme var mı?", "a": "Asla. Her zaman ücretsiz, giriş yok."}],
   }),
   ko: machineUiCopy({
@@ -5119,7 +5119,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorEmpty: "보내기 전에 짧은 메모를 쓰세요.",
     reportErrorThanks: "감사합니다. 보고서가 참조 번호와 함께 로컬에 저장되었습니다",
     postLaunchAdNote: "출시 후 후원 공간 — 입력과 결과 사이에는 절대 없습니다.",
-    privacyPoints: [{"title": "업로드 0바이트", "body": "모든 것이 브라우저에서 실행되며 Wi-Fi 없이도 됩니다."}, {"title": "항상 무료", "body": "계정, 제한, 워터마크 없음. Zainab Fatima가 모두 열어 둡니다."}, {"title": "정직한 숫자", "body": "30개 언어가 모두 활성화되어 있습니다. 사람 번역이 없으면 명확한 기계 번역을 사용합니다."}],
+    privacyPoints: [{"title": "업로드 0바이트", "body": "모든 것이 브라우저에서 실행됩니다. 이미 연 도구는 Wi-Fi 없이도 계속 사용할 수 있습니다."}, {"title": "항상 무료", "body": "계정, 제한, 워터마크 없음. Zainab Fatima가 모두 열어 둡니다."}, {"title": "정직한 숫자", "body": "30개 언어가 모두 활성화되어 있습니다. 사람 번역이 없으면 명확한 기계 번역을 사용합니다."}],
     faqs: [{"q": "ToolKoraHub가 내 텍스트를 업로드하나요?", "a": "아니요. 모든 것은 브라우저에서 계산됩니다."}, {"q": "내 언어를 정확히 세나요?", "a": "네, 유니코드 문자와 구두점을 인식합니다."}, {"q": "제한이나 결제가 있나요?", "a": "절대 없습니다. 항상 무료, 로그인 없음."}],
   }),  zh: machineUiCopy({
     brandTagline: "免费工具",
@@ -5226,7 +5226,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorEmpty: "发送前请写一句简短说明。",
     reportErrorThanks: "谢谢。报告已保存在本地，参考编号为",
     postLaunchAdNote: "发布后赞助位 — 绝不在输入与结果之间。",
-    privacyPoints: [{"title": "上传 0 字节", "body": "一切都在浏览器中运行，无 Wi-Fi 也能用。"}, {"title": "永远免费", "body": "无账号、无限制、无水印。Zainab Fatima 让一切保持开放。"}, {"title": "诚实数字", "body": "30 种语言全部上线；尚无人工翻译时使用清晰的机器翻译。"}],
+    privacyPoints: [{"title": "上传 0 字节", "body": "一切都在浏览器中运行；已打开的工具可继续离线使用。"}, {"title": "永远免费", "body": "无账号、无限制、无水印。Zainab Fatima 让一切保持开放。"}, {"title": "诚实数字", "body": "30 种语言全部上线；尚无人工翻译时使用清晰的机器翻译。"}],
     faqs: [{"q": "ToolKoraHub 会上传我的文本吗？", "a": "不会。一切都在浏览器中计算。"}, {"q": "它能准确统计我的语言吗？", "a": "能，它能识别 Unicode 字符和标点。"}, {"q": "有限制或付费吗？", "a": "绝不。永远免费，无需登录。"}],
   }),
   th: machineUiCopy({
@@ -5334,7 +5334,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorEmpty: "เขียนโน้ตสั้น ๆ ก่อนส่ง",
     reportErrorThanks: "ขอบคุณ รายงานถูกบันทึกในเครื่องพร้อมหมายเลขอ้างอิง",
     postLaunchAdNote: "พื้นที่ผู้สนับสนุนหลังเปิดตัว — ไม่เคยอยู่ระหว่างข้อมูลเข้าและผลลัพธ์",
-    privacyPoints: [{"title": "อัปโหลด 0 ไบต์", "body": "ทุกอย่างทำงานในเบราว์เซอร์และใช้ได้โดยไม่มี Wi-Fi"}, {"title": "ฟรีเสมอ", "body": "ไม่มีบัญชี ไม่มีขีดจำกัด ไม่มีลายน้ำ Zainab Fatima เปิดให้ทุกคนใช้"}, {"title": "ตัวเลขที่ซื่อสัตย์", "body": "ทั้ง 30 ภาษาใช้งานได้ หากยังไม่มีคำแปลโดยมนุษย์จะใช้คำแปลเครื่องที่ชัดเจน"}],
+    privacyPoints: [{"title": "อัปโหลด 0 ไบต์", "body": "ทุกอย่างทำงานในเบราว์เซอร์ เครื่องมือที่เปิดแล้วใช้ต่อได้โดยไม่มี Wi-Fi"}, {"title": "ฟรีเสมอ", "body": "ไม่มีบัญชี ไม่มีขีดจำกัด ไม่มีลายน้ำ Zainab Fatima เปิดให้ทุกคนใช้"}, {"title": "ตัวเลขที่ซื่อสัตย์", "body": "ทั้ง 30 ภาษาใช้งานได้ หากยังไม่มีคำแปลโดยมนุษย์จะใช้คำแปลเครื่องที่ชัดเจน"}],
     faqs: [{"q": "ToolKoraHub อัปโหลดข้อความของฉันไหม?", "a": "ไม่ ทุกอย่างคำนวณในเบราว์เซอร์"}, {"q": "นับภาษาของฉันได้ถูกต้องไหม?", "a": "ได้ ระบบรู้จักอักษรและเครื่องหมายวรรคตอน Unicode"}, {"q": "มีขีดจำกัดหรือค่าใช้จ่ายไหม?", "a": "ไม่มีเลย ฟรีเสมอ ไม่ต้องเข้าสู่ระบบ"}],
   }),
   fa: machineUiCopy({
@@ -5442,7 +5442,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorEmpty: "پیش از ارسال یادداشت کوتاهی بنویسید.",
     reportErrorThanks: "ممنون. گزارش با شماره مرجع به‌صورت محلی ذخیره شد",
     postLaunchAdNote: "فضای حامی پس از انتشار — هرگز میان ورودی و نتیجه نیست.",
-    privacyPoints: [{"title": "بارگذاری ۰ بایت", "body": "همه‌چیز در مرورگر اجرا می‌شود و بدون Wi-Fi هم کار می‌کند."}, {"title": "همیشه رایگان", "body": "بدون حساب، محدودیت یا واترمارک. Zainab Fatima همه را باز نگه می‌دارد."}, {"title": "اعداد صادقانه", "body": "هر ۳۰ زبان فعال است؛ جایی که ترجمه انسانی نیست از ترجمه ماشینی روشن استفاده می‌شود."}],
+    privacyPoints: [{"title": "بارگذاری ۰ بایت", "body": "همه‌چیز در مرورگر اجرا می‌شود؛ ابزارهای بازشده می‌توانند بدون Wi-Fi ادامه دهند."}, {"title": "همیشه رایگان", "body": "بدون حساب، محدودیت یا واترمارک. Zainab Fatima همه را باز نگه می‌دارد."}, {"title": "اعداد صادقانه", "body": "هر ۳۰ زبان فعال است؛ جایی که ترجمه انسانی نیست از ترجمه ماشینی روشن استفاده می‌شود."}],
     faqs: [{"q": "آیا ToolKoraHub متن من را بارگذاری می‌کند؟", "a": "نه. همه‌چیز در مرورگر محاسبه می‌شود."}, {"q": "آیا زبان من را درست می‌شمارد؟", "a": "بله، نویسه‌ها و نشانه‌گذاری یونیکد را می‌شناسد."}, {"q": "محدودیت یا پرداختی هست؟", "a": "هرگز. همیشه رایگان، بدون ورود."}],
   }),
   tl: machineUiCopy({
@@ -5550,7 +5550,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorEmpty: "Magsulat ng maikling tala bago ipadala.",
     reportErrorThanks: "Salamat. Na-save nang lokal ang report na may reference number",
     postLaunchAdNote: "Espasyo ng sponsor pagkatapos ng launch — hindi kailanman sa pagitan ng input at resulta.",
-    privacyPoints: [{"title": "0 bytes upload", "body": "Lahat ay tumatakbo sa browser at gumagana kahit walang Wi-Fi."}, {"title": "Laging libre", "body": "Walang account, limitasyon o watermark. Pinananatiling bukas ni Zainab Fatima ang lahat."}, {"title": "Tapat na numero", "body": "Aktibo ang 30 wika; kung wala pang salin ng tao, malinaw na machine translation ang gamit."}],
+    privacyPoints: [{"title": "0 bytes upload", "body": "Lahat ay tumatakbo sa browser; ang mga nabuksang tool ay maaaring magpatuloy kahit walang Wi-Fi."}, {"title": "Laging libre", "body": "Walang account, limitasyon o watermark. Pinananatiling bukas ni Zainab Fatima ang lahat."}, {"title": "Tapat na numero", "body": "Aktibo ang 30 wika; kung wala pang salin ng tao, malinaw na machine translation ang gamit."}],
     faqs: [{"q": "Ina-upload ba ng ToolKoraHub ang teksto ko?", "a": "Hindi. Lahat ay kinukuwenta sa browser."}, {"q": "Tama ba nitong binibilang ang wika ko?", "a": "Oo, nakikilala nito ang Unicode na karakter at bantas."}, {"q": "May limitasyon o bayad ba?", "a": "Wala kailanman. Laging libre, walang login."}],
   }),
   sw: machineUiCopy({
@@ -5658,7 +5658,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorEmpty: "Andika maelezo mafupi kabla ya kutuma.",
     reportErrorThanks: "Asante. Ripoti imehifadhiwa ndani na nambari ya kumbukumbu",
     postLaunchAdNote: "Nafasi ya mdhamini baada ya uzinduzi — kamwe kati ya ingizo na matokeo.",
-    privacyPoints: [{"title": "Upakiaji baiti 0", "body": "Kila kitu hufanya kazi kwenye kivinjari na bila Wi-Fi."}, {"title": "Bure kila wakati", "body": "Hakuna akaunti, mipaka wala alama. Zainab Fatima huweka kila kitu wazi."}, {"title": "Nambari za uaminifu", "body": "Lugha 30 zote ziko hai; pasipo tafsiri ya binadamu hutumika tafsiri ya mashine iliyo wazi."}],
+    privacyPoints: [{"title": "Upakiaji baiti 0", "body": "Kila kitu hufanya kazi kwenye kivinjari; zana zilizofunguliwa zinaweza kuendelea bila Wi-Fi."}, {"title": "Bure kila wakati", "body": "Hakuna akaunti, mipaka wala alama. Zainab Fatima huweka kila kitu wazi."}, {"title": "Nambari za uaminifu", "body": "Lugha 30 zote ziko hai; pasipo tafsiri ya binadamu hutumika tafsiri ya mashine iliyo wazi."}],
     faqs: [{"q": "Je, ToolKoraHub hupakia maandishi yangu?", "a": "Hapana. Kila kitu huhesabiwa kwenye kivinjari."}, {"q": "Je, huhesabu lugha yangu kwa usahihi?", "a": "Ndiyo, hutambua herufi na alama za Unicode."}, {"q": "Je, kuna mipaka au malipo?", "a": "Kamwe. Bure kila wakati, hakuna kuingia."}],
   }),
   pa: machineUiCopy({
@@ -5766,7 +5766,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorEmpty: "بھیجن توں پہلاں نکا جیا لکھو۔",
     reportErrorThanks: "شکریہ۔ رپورٹ مقامی محفوظ ہو گئی، حوالہ نمبر",
     postLaunchAdNote: "لانچ مگروں سپانسر تھاں — ان پٹ تے نتیجے دے وچکار کدی نہیں۔",
-    privacyPoints: [{"title": "0 بائٹ اپلوڈ", "body": "سب کجھ براؤزر وچ چلدا اے تے Wi-Fi بغیر وی کم کردا اے۔"}, {"title": "ہمیشہ مفت", "body": "کوئی اکاؤنٹ، حد یا واٹر مارک نہیں۔ Zainab Fatima سب کھلا رکھدی اے۔"}, {"title": "سچے نمبر", "body": "ساریاں 30 بولیاں لائیو نیں؛ جتھے انسانی ترجمہ نہیں، اوتھے واضح مشینی ترجمہ ورتیا جاندا اے۔"}],
+    privacyPoints: [{"title": "0 بائٹ اپلوڈ", "body": "سب کجھ براؤزر وچ چلدا اے؛ کھلے ہوئے ٹول Wi-Fi بغیر وی چلدے رہ سکدے نیں۔"}, {"title": "ہمیشہ مفت", "body": "کوئی اکاؤنٹ، حد یا واٹر مارک نہیں۔ Zainab Fatima سب کھلا رکھدی اے۔"}, {"title": "سچے نمبر", "body": "ساریاں 30 بولیاں لائیو نیں؛ جتھے انسانی ترجمہ نہیں، اوتھے واضح مشینی ترجمہ ورتیا جاندا اے۔"}],
     faqs: [{"q": "کی ToolKoraHub میری لکھت اپلوڈ کردا اے؟", "a": "نہیں۔ سب حساب براؤزر وچ ہوندا اے۔"}, {"q": "کی ایہ میری بولی ٹھیک گندا اے؟", "a": "ہاں، ایہ یونیکوڈ حرف تے نشانیاں پچھاندا اے۔"}, {"q": "کوئی حد یا فیس اے؟", "a": "کدی نہیں۔ ہمیشہ مفت، لاگ ان نہیں۔"}],
   }),
   ps: machineUiCopy({
@@ -5874,7 +5874,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorEmpty: "له استولو مخکې لنډ یادښت ولیکئ.",
     reportErrorThanks: "مننه. راپور په ځایي ډول له حوالې شمېرې سره خوندي شو",
     postLaunchAdNote: "له پیل وروسته د ملاتړي ځای — هېڅکله د ننوتلو او پایلې ترمنځ نه.",
-    privacyPoints: [{"title": "0 بایټه پورته کول", "body": "هر څه په براوزر کې کار کوي او بې له Wi-Fi هم کار کوي."}, {"title": "تل وړیا", "body": "حساب، حد یا نښه نشته. Zainab Fatima هر څه پرانیستي ساتي."}, {"title": "رښتیني شمېرې", "body": "ټولې ۳۰ ژبې فعالې دي؛ چېرته چې انساني ژباړه نشته، روښانه ماشیني ژباړه کارېږي."}],
+    privacyPoints: [{"title": "0 بایټه پورته کول", "body": "هر څه په براوزر کې کار کوي؛ پرانیستل شوي وسایل بې له Wi-Fi هم کار کولی شي."}, {"title": "تل وړیا", "body": "حساب، حد یا نښه نشته. Zainab Fatima هر څه پرانیستي ساتي."}, {"title": "رښتیني شمېرې", "body": "ټولې ۳۰ ژبې فعالې دي؛ چېرته چې انساني ژباړه نشته، روښانه ماشیني ژباړه کارېږي."}],
     faqs: [{"q": "ایا ToolKoraHub زما متن پورته کوي؟", "a": "نه. هر څه په براوزر کې شمېرل کېږي."}, {"q": "ایا زما ژبه سمه شمېري؟", "a": "هو، د یونیکوډ توري او نښې پېژني."}, {"q": "حد یا فیس شته؟", "a": "هېڅکله نه. تل وړیا، ننوتل نشته."}],
   }),
   sd: machineUiCopy({
@@ -5982,7 +5982,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorEmpty: "موڪلڻ کان اڳ ننڍو لکو.",
     reportErrorThanks: "مهرباني. رپورٽ مقامي محفوظ ٿي، حوالي نمبر سان",
     postLaunchAdNote: "لانچ کان پوءِ اسپانسر جاءِ — ان پٽ ۽ نتيجي جي وچ ۾ ڪڏهن به نه.",
-    privacyPoints: [{"title": "0 بائيٽ اپلوڊ", "body": "سڀ ڪجهه برائوزر ۾ هلي ٿو ۽ Wi-Fi کان سواءِ به ڪم ڪري ٿو."}, {"title": "هميشه مفت", "body": "ڪو اڪائونٽ، حد يا واٽر مارڪ ناهي. Zainab Fatima سڀ کليل رکي ٿي."}, {"title": "سچا نمبر", "body": "سڀ 30 ٻوليون لائيو آهن؛ جتي انساني ترجمو ناهي، اتي واضح مشيني ترجمو استعمال ٿئي ٿو."}],
+    privacyPoints: [{"title": "0 بائيٽ اپلوڊ", "body": "سڀ ڪجهه برائوزر ۾ هلي ٿو؛ کوليل اوزار Wi-Fi کان سواءِ به هلندا رهي سگهن ٿا."}, {"title": "هميشه مفت", "body": "ڪو اڪائونٽ، حد يا واٽر مارڪ ناهي. Zainab Fatima سڀ کليل رکي ٿي."}, {"title": "سچا نمبر", "body": "سڀ 30 ٻوليون لائيو آهن؛ جتي انساني ترجمو ناهي، اتي واضح مشيني ترجمو استعمال ٿئي ٿو."}],
     faqs: [{"q": "ڇا ToolKoraHub منهنجي لکت اپلوڊ ڪري ٿو؟", "a": "نه. سڀ حساب برائوزر ۾ ٿئي ٿو."}, {"q": "ڇا هي منهنجي ٻولي صحيح ڳڻي ٿو؟", "a": "ها، يونيڪوڊ حرف ۽ نشانيون سڃاڻي ٿو."}, {"q": "ڪا حد يا فيس آهي؟", "a": "ڪڏهن به نه. هميشه مفت، لاگ ان ناهي."}],
   }),
   ms: machineUiCopy({
@@ -6090,7 +6090,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorEmpty: "Tulis nota ringkas sebelum menghantar.",
     reportErrorThanks: "Terima kasih. Laporan disimpan setempat dengan nombor rujukan",
     postLaunchAdNote: "Ruang penaja selepas pelancaran — tidak sekali-kali antara input dan hasil.",
-    privacyPoints: [{"title": "Muat naik 0 bait", "body": "Semua berjalan dalam pelayar dan berfungsi tanpa Wi-Fi."}, {"title": "Percuma selamanya", "body": "Tiada akaun, had atau tera air. Zainab Fatima memastikan semua terbuka."}, {"title": "Nombor jujur", "body": "30 bahasa semuanya aktif; tanpa terjemahan manusia, terjemahan mesin yang jelas digunakan."}],
+    privacyPoints: [{"title": "Muat naik 0 bait", "body": "Semua berjalan dalam pelayar; alat yang telah dibuka boleh terus berfungsi tanpa Wi-Fi."}, {"title": "Percuma selamanya", "body": "Tiada akaun, had atau tera air. Zainab Fatima memastikan semua terbuka."}, {"title": "Nombor jujur", "body": "30 bahasa semuanya aktif; tanpa terjemahan manusia, terjemahan mesin yang jelas digunakan."}],
     faqs: [{"q": "Adakah ToolKoraHub memuat naik teks saya?", "a": "Tidak. Semua dikira dalam pelayar."}, {"q": "Adakah ia mengira bahasa saya dengan betul?", "a": "Ya, ia mengenali aksara dan tanda baca Unicode."}, {"q": "Ada had atau bayaran?", "a": "Tidak sekali-kali. Percuma selamanya, tiada log masuk."}],
   }),
   it: machineUiCopy({
@@ -6198,7 +6198,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorEmpty: "Scrivi una breve nota prima di inviare.",
     reportErrorThanks: "Grazie. Rapporto salvato localmente con numero di riferimento",
     postLaunchAdNote: "Spazio sponsor dopo il lancio — mai tra input e risultato.",
-    privacyPoints: [{"title": "Caricamento 0 byte", "body": "Tutto funziona nel browser e anche senza Wi-Fi."}, {"title": "Gratis per sempre", "body": "Nessun account, limite o filigrana. Zainab Fatima tiene tutto aperto."}, {"title": "Numeri onesti", "body": "Tutte le 30 lingue sono attive; senza traduzione umana si usa una traduzione automatica chiara."}],
+    privacyPoints: [{"title": "Caricamento 0 byte", "body": "Tutto funziona nel browser; gli strumenti già aperti possono continuare senza Wi-Fi."}, {"title": "Gratis per sempre", "body": "Nessun account, limite o filigrana. Zainab Fatima tiene tutto aperto."}, {"title": "Numeri onesti", "body": "Tutte le 30 lingue sono attive; senza traduzione umana si usa una traduzione automatica chiara."}],
     faqs: [{"q": "ToolKoraHub carica il mio testo?", "a": "No. Tutto è calcolato nel browser."}, {"q": "Conta correttamente la mia lingua?", "a": "Sì, riconosce caratteri e punteggiatura Unicode."}, {"q": "Ci sono limiti o costi?", "a": "Mai. Gratis per sempre, nessun accesso."}],
   }),
   nl: machineUiCopy({
@@ -6306,7 +6306,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorEmpty: "Schrijf eerst een korte notitie.",
     reportErrorThanks: "Bedankt. Rapport lokaal opgeslagen met referentienummer",
     postLaunchAdNote: "Sponsorruimte na lancering — nooit tussen invoer en resultaat.",
-    privacyPoints: [{"title": "Upload 0 byte", "body": "Alles werkt in de browser en ook zonder Wi-Fi."}, {"title": "Altijd gratis", "body": "Geen account, limiet of watermerk. Zainab Fatima houdt alles open."}, {"title": "Eerlijke cijfers", "body": "Alle 30 talen zijn actief; zonder menselijke vertaling wordt duidelijke machinevertaling gebruikt."}],
+    privacyPoints: [{"title": "Upload 0 byte", "body": "Alles werkt in de browser; geopende tools kunnen zonder Wi-Fi blijven werken."}, {"title": "Altijd gratis", "body": "Geen account, limiet of watermerk. Zainab Fatima houdt alles open."}, {"title": "Eerlijke cijfers", "body": "Alle 30 talen zijn actief; zonder menselijke vertaling wordt duidelijke machinevertaling gebruikt."}],
     faqs: [{"q": "Uploadt ToolKoraHub mijn tekst?", "a": "Nee. Alles wordt in de browser berekend."}, {"q": "Telt het mijn taal correct?", "a": "Ja, het herkent Unicode-tekens en leestekens."}, {"q": "Zijn er limieten of kosten?", "a": "Nooit. Altijd gratis, geen login."}],
   }),
   pl: machineUiCopy({
@@ -6414,7 +6414,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorEmpty: "Najpierw napisz krótką notatkę.",
     reportErrorThanks: "Dziękujemy. Raport zapisano lokalnie z numerem referencyjnym",
     postLaunchAdNote: "Miejsce sponsora po uruchomieniu — nigdy między danymi a wynikiem.",
-    privacyPoints: [{"title": "Wysyłka 0 bajtów", "body": "Wszystko działa w przeglądarce i bez Wi-Fi."}, {"title": "Zawsze za darmo", "body": "Bez konta, limitu ani znaku wodnego. Zainab Fatima trzyma wszystko otwarte."}, {"title": "Uczciwe liczby", "body": "Wszystkie 30 języków jest aktywnych; bez tłumaczenia ludzkiego używane jest jasne tłumaczenie maszynowe."}],
+    privacyPoints: [{"title": "Wysyłka 0 bajtów", "body": "Wszystko działa w przeglądarce; otwarte narzędzia mogą działać dalej bez Wi-Fi."}, {"title": "Zawsze za darmo", "body": "Bez konta, limitu ani znaku wodnego. Zainab Fatima trzyma wszystko otwarte."}, {"title": "Uczciwe liczby", "body": "Wszystkie 30 języków jest aktywnych; bez tłumaczenia ludzkiego używane jest jasne tłumaczenie maszynowe."}],
     faqs: [{"q": "Czy ToolKoraHub wysyła mój tekst?", "a": "Nie. Wszystko jest obliczane w przeglądarce."}, {"q": "Czy poprawnie liczy mój język?", "a": "Tak, rozpoznaje znaki Unicode i interpunkcję."}, {"q": "Czy są limity lub opłaty?", "a": "Nigdy. Zawsze za darmo, bez logowania."}],
   }),
   uk: machineUiCopy({
@@ -6522,7 +6522,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorEmpty: "Спочатку напишіть коротку нотатку.",
     reportErrorThanks: "Дякуємо. Звіт збережено локально з номером",
     postLaunchAdNote: "Місце спонсора після запуску — ніколи між введенням і результатом.",
-    privacyPoints: [{"title": "Завантаження 0 байтів", "body": "Все працює в браузері та без Wi-Fi."}, {"title": "Завжди безкоштовно", "body": "Без облікового запису, ліміту чи водяного знака. Zainab Fatima тримає все відкритим."}, {"title": "Чесні цифри", "body": "Усі 30 мов активні; де немає людського перекладу, використовується зрозумілий машинний переклад."}],
+    privacyPoints: [{"title": "Завантаження 0 байтів", "body": "Все працює в браузері; відкриті інструменти можуть працювати далі без Wi-Fi."}, {"title": "Завжди безкоштовно", "body": "Без облікового запису, ліміту чи водяного знака. Zainab Fatima тримає все відкритим."}, {"title": "Чесні цифри", "body": "Усі 30 мов активні; де немає людського перекладу, використовується зрозумілий машинний переклад."}],
     faqs: [{"q": "Чи завантажує ToolKoraHub мій текст?", "a": "Ні. Все обчислюється в браузері."}, {"q": "Чи правильно рахує мою мову?", "a": "Так, розпізнає символи Unicode та пунктуацію."}, {"q": "Чи є ліміти або оплата?", "a": "Ніколи. Завжди безкоштовно, без входу."}],
   }),
   ta: machineUiCopy({
@@ -6630,7 +6630,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorEmpty: "அனுப்பும் முன் சிறு குறிப்பை எழுதுங்கள்.",
     reportErrorThanks: "நன்றி. அறிக்கை குறிப்பு எண்ணுடன் உள்ளூரில் சேமிக்கப்பட்டது",
     postLaunchAdNote: "தொடக்கத்திற்குப் பிறகு ஸ்பான்சர் இடம் — உள்ளீட்டிற்கும் முடிவிற்கும் இடையில் ஒருபோதும் இல்லை.",
-    privacyPoints: [{"title": "பதிவேற்றம் 0 பைட்", "body": "அனைத்தும் உலாவியிலும் Wi-Fi இல்லாமலும் இயங்கும்."}, {"title": "எப்போதும் இலவசம்", "body": "கணக்கு, வரம்பு அல்லது வாட்டர்மார்க் இல்லை. Zainab Fatima அனைத்தையும் திறந்து வைக்கிறார்."}, {"title": "நேர்மையான எண்கள்", "body": "30 மொழிகளும் செயலில் உள்ளன; மனித மொழிபெயர்ப்பு இல்லையெனில் தெளிவான இயந்திர மொழிபெயர்ப்பு பயன்படும்."}],
+    privacyPoints: [{"title": "பதிவேற்றம் 0 பைட்", "body": "அனைத்தும் உலாவியில் இயங்கும்; திறந்த கருவிகள் Wi-Fi இல்லாமலும் தொடரலாம்."}, {"title": "எப்போதும் இலவசம்", "body": "கணக்கு, வரம்பு அல்லது வாட்டர்மார்க் இல்லை. Zainab Fatima அனைத்தையும் திறந்து வைக்கிறார்."}, {"title": "நேர்மையான எண்கள்", "body": "30 மொழிகளும் செயலில் உள்ளன; மனித மொழிபெயர்ப்பு இல்லையெனில் தெளிவான இயந்திர மொழிபெயர்ப்பு பயன்படும்."}],
     faqs: [{"q": "ToolKoraHub என் உரையைப் பதிவேற்றுமா?", "a": "இல்லை. அனைத்தும் உலாவியில் கணக்கிடப்படும்."}, {"q": "என் மொழியைச் சரியாக எண்ணுமா?", "a": "ஆம், Unicode எழுத்துகள் மற்றும் நிறுத்தக்குறிகளை அறியும்."}, {"q": "வரம்புகள் அல்லது கட்டணம் உள்ளதா?", "a": "ஒருபோதும் இல்லை. எப்போதும் இலவசம், உள்நுழைவு இல்லை."}],
   }),
   te: machineUiCopy({
@@ -6738,7 +6738,7 @@ export const UI_COPY: Record<Lang, UiCopyShape> = {
     reportErrorEmpty: "పంపే ముందు చిన్న గమనిక రాయండి.",
     reportErrorThanks: "ధన్యవాదాలు. నివేదిక సూచన సంఖ్యతో స్థానికంగా సేవ్ చేయబడింది",
     postLaunchAdNote: "ప్రారంభం తర్వాత స్పాన్సర్ స్థలం — ఇన్‌పుట్ మరియు ఫలితం మధ్య ఎప్పుడూ కాదు.",
-    privacyPoints: [{"title": "అప్‌లోడ్ 0 బైట్", "body": "అన్నీ బ్రౌజర్‌లో మరియు Wi-Fi లేకుండా పనిచేస్తాయి."}, {"title": "ఎల్లప్పుడూ ఉచితం", "body": "ఖాతా, పరిమితి లేదా వాటర్‌మార్క్ లేదు. Zainab Fatima అన్నీ తెరిచి ఉంచుతారు."}, {"title": "నిజాయితీ సంఖ్యలు", "body": "30 భాషలూ లైవ్‌లో ఉన్నాయి; మానవ అనువాదం లేనప్పుడు స్పష్టమైన యంత్ర అనువాదం వాడతాము."}],
+    privacyPoints: [{"title": "అప్‌లోడ్ 0 బైట్", "body": "అన్నీ బ్రౌజర్‌లో పనిచేస్తాయి; తెరిచిన సాధనాలు Wi-Fi లేకుండా కొనసాగవచ్చు."}, {"title": "ఎల్లప్పుడూ ఉచితం", "body": "ఖాతా, పరిమితి లేదా వాటర్‌మార్క్ లేదు. Zainab Fatima అన్నీ తెరిచి ఉంచుతారు."}, {"title": "నిజాయితీ సంఖ్యలు", "body": "30 భాషలూ లైవ్‌లో ఉన్నాయి; మానవ అనువాదం లేనప్పుడు స్పష్టమైన యంత్ర అనువాదం వాడతాము."}],
     faqs: [{"q": "ToolKoraHub నా వచనాన్ని అప్‌లోడ్ చేస్తుందా?", "a": "లేదు. అన్నీ బ్రౌజర్‌లో లెక్కించబడతాయి."}, {"q": "నా భాషను సరిగ్గా లెక్కిస్తుందా?", "a": "అవును, Unicode అక్షరాలు మరియు విరామ చిహ్నాలను గుర్తిస్తుంది."}, {"q": "పరిమితులు లేదా రుసుము ఉన్నాయా?", "a": "ఎప్పుడూ లేదు. ఎల్లప్పుడూ ఉచితం, లాగిన్ లేదు."}],
   }),
 };
