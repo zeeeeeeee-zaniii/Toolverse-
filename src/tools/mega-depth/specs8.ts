@@ -82,8 +82,18 @@ function autoEnhance(r: Raster): Raster {
 }
 
 async function ocrBytes(bytes: Uint8Array, lang: string): Promise<string> {
+  const codes = (lang || 'eng').split('+').map((c) => c.trim()).filter(Boolean);
+  for (const c of codes) if (!/^[a-z]{3}$/.test(c)) throw new Error('Language must look like eng, urd or eng+urd.');
+  // Multi-language (eng+urd): each language data lives in its own jsDelivr
+  // package, so one langPath cannot serve a combo under CSP. Run each
+  // language separately (pinned paths) and join the results.
+  if (codes.length > 1) {
+    const parts: string[] = [];
+    for (const c of codes) { const t = await ocrBytes(bytes, c); if (t) parts.push(t); }
+    return parts.join('\n');
+  }
   const Tesseract = (await import('tesseract.js')).default;
-  const code = lang || 'eng';
+  const code = codes[0];
   // Single language: small best_int data (~3 MB) from jsDelivr instead of
   // the default ~11 MB file. The image itself never leaves the device.
   // DEC-149: worker/core paths pinned to the exact jsDelivr URLs the CSP
@@ -179,7 +189,7 @@ export const imageMega95: ImageToolSpec[] = [
     fields: [itxt('lang', 'Language: eng, urd, eng+urd, hin, ara…', 'eng')],
     run: async (ctx) => {
       const lang = String(ctx.values.lang || 'eng').trim().toLowerCase();
-      if (!/^[a-z+]{3,20}$/.test(lang)) throw new Error('Language must look like eng, urd or eng+urd.');
+      if (!/^[a-z]{3}(\+[a-z]{3})*$/.test(lang)) throw new Error('Language must look like eng, urd or eng+urd.');
       const text = await ocrBytes(ctx.bytes, lang);
       if (!text) throw new Error('No readable text found. Try a sharper, straighter photo with bigger text.');
       return {
@@ -296,6 +306,7 @@ export const pdfMega95: PdfToolSpec[] = [
         const text = await ocrBytes(png, 'eng');
         parts.push(`--- Page ${p} ---\n${text || '(no text found)'}`);
       }
+      if (parts.every((part) => part.includes('(no text found)'))) throw new Error('No readable text found in this PDF. Try a sharper scan.');
       const all = parts.join('\n\n');
       return {
         formattedResult: all.slice(0, 4000),
