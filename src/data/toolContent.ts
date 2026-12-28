@@ -15,15 +15,46 @@ export interface ToolContentSection {
 export interface ToolContent {
   en: ToolContentSection[];
   ur: ToolContentSection[];
-  // Spanish/Hindi/Bengali/Arabic inner content lives in
+  // Spanish/Hindi/Bengali/Arabic/French/Portuguese/Indonesian/Russian/
+  // German/Japanese/Vietnamese/Turkish/Korean/Chinese/Thai/Persian/
+  // Tagalog/Swahili/Punjabi/Pashto/Sindhi/Malay/Italian/Dutch/Polish/Ukrainian/Tamil/Telugu inner content lives in
   // src/data/toolContentEs.ts / toolContentHi.ts / toolContentBn.ts /
-  // toolContentAr.ts (imported only by scripts/prerender.ts so it
-  // stays out of the runtime bundle) and is merged at prerender time;
-  // these fields document the shape.
+  // toolContentAr.ts / toolContentFr.ts / toolContentPt.ts /
+  // toolContentId.ts / toolContentRu.ts / toolContentDe.ts /
+  // toolContentJa.ts / toolContentVi.ts / toolContentTr.ts /
+  // toolContentKo.ts / toolContentZh.ts / toolContentTh.ts / toolContentFa.ts /
+  // toolContentTl.ts / toolContentSw.ts / toolContentPa.ts /
+  // toolContentPs.ts / toolContentSd.ts / toolContentMs.ts / toolContentIt.ts / toolContentNl.ts / toolContentPl.ts / toolContentUk.ts / toolContentTa.ts / toolContentTe.ts (imported
+  // only by scripts/prerender.ts so it stays out of the runtime bundle) and is
+  // merged at prerender time; these fields document the shape.
   es?: ToolContentSection[];
   hi?: ToolContentSection[];
   bn?: ToolContentSection[];
   ar?: ToolContentSection[];
+  fr?: ToolContentSection[];
+  pt?: ToolContentSection[];
+  id?: ToolContentSection[];
+  ru?: ToolContentSection[];
+  de?: ToolContentSection[];
+  ja?: ToolContentSection[];
+  vi?: ToolContentSection[];
+  tr?: ToolContentSection[];
+  ko?: ToolContentSection[];
+  zh?: ToolContentSection[];
+  th?: ToolContentSection[];
+  fa?: ToolContentSection[];
+  tl?: ToolContentSection[];
+  sw?: ToolContentSection[];
+  pa?: ToolContentSection[];
+  ps?: ToolContentSection[];
+  sd?: ToolContentSection[];
+  ms?: ToolContentSection[];
+  it?: ToolContentSection[];
+  nl?: ToolContentSection[];
+  pl?: ToolContentSection[];
+  uk?: ToolContentSection[];
+  ta?: ToolContentSection[];
+  te?: ToolContentSection[];
 }
 
 const s = (heading: string, ...body: string[]): ToolContentSection => ({ heading, body });
@@ -2729,7 +2760,7 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
 
 // Calculator methodology (F-48/F-85): formula + source + disclaimer for
 // prerendered calculators that do not have full content above.
-export const CALCULATOR_METHOD: Record<string, { en: string; ur: string; es?: string; hi?: string; bn?: string; ar?: string }> = {
+export const CALCULATOR_METHOD: Record<string, { en: string; ur: string; es?: string; hi?: string; bn?: string; ar?: string; fr?: string; pt?: string; id?: string; ru?: string; de?: string; ja?: string; vi?: string; tr?: string; ko?: string; zh?: string; th?: string; fa?: string; tl?: string; sw?: string; pa?: string; ps?: string; sd?: string; ms?: string; it?: string; nl?: string; pl?: string; uk?: string; ta?: string; te?: string }> = {
   'bmi-calculator': {
     en: 'Method: BMI = weight (kg) ÷ height (m)². Categories follow the WHO adult bands: under 18.5 underweight, 18.5–24.9 normal, 25–29.9 overweight, 30+ obese. BMI is a screening estimate, not a diagnosis; muscle mass, age and pregnancy change its meaning. Confirm health decisions with a doctor.',
     ur: 'طریقہ: BMI = وزن (کلوگرام) ÷ قد (میٹر)²۔ درجے WHO کے بالغ معیار کے مطابق ہیں۔ یہ اندازہ ہے، تشخیص نہیں؛ صحت کے فیصلے ڈاکٹر سے تصدیق کریں۔',
@@ -2806,7 +2837,7 @@ export const CALCULATOR_METHOD: Record<string, { en: string; ur: string; es?: st
 
 // Category guidance appended to prerendered tool pages without full
 // content (F-44 PDF guidance, F-45 image/EXIF, F-46 dev labels).
-export const CATEGORY_GUIDANCE: Record<string, { en: ToolContentSection; ur: ToolContentSection; es?: ToolContentSection; hi?: ToolContentSection; bn?: ToolContentSection; ar?: ToolContentSection }> = {
+export const CATEGORY_GUIDANCE: Record<string, { en: ToolContentSection; ur: ToolContentSection; es?: ToolContentSection; hi?: ToolContentSection; bn?: ToolContentSection; ar?: ToolContentSection; fr?: ToolContentSection; pt?: ToolContentSection; id?: ToolContentSection; ru?: ToolContentSection; de?: ToolContentSection; ja?: ToolContentSection; vi?: ToolContentSection; tr?: ToolContentSection; ko?: ToolContentSection; zh?: ToolContentSection; th?: ToolContentSection; fa?: ToolContentSection; tl?: ToolContentSection; sw?: ToolContentSection; pa?: ToolContentSection; ps?: ToolContentSection; sd?: ToolContentSection; ms?: ToolContentSection; it?: ToolContentSection; nl?: ToolContentSection; pl?: ToolContentSection; uk?: ToolContentSection; ta?: ToolContentSection; te?: ToolContentSection }> = {
   'pdf-utilities': {
     en: s('PDF guidance: limits, signatures and safety',
       'This tool runs in your browser, so there is no upload size limit — very large PDFs are bounded by your device memory instead. Editing a PDF (merging, splitting, compressing, rotating) creates a new file: digital signatures will not validate in the copy, and bookmarks, form fields, links or attachments may be dropped, so always keep the original. Password-protected PDFs can only be processed after you unlock them with a password you own. Before submitting a processed PDF to a portal, open it once and check page order, readability and file size against the portal\'s stated limit.'),
