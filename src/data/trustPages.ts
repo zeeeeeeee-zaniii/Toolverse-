@@ -1,8 +1,11 @@
 // DEC-140 (report fix B1, F-83/84/85/86/88): real trust pages.
 // One source of truth shared by the React view (TrustPage) and the
 // build-time prerender, so static HTML and the app never disagree.
-// English and Urdu are hand-written; other locales fall back to English
-// and are noindex under the EN+UR indexing tier until human quality.
+// English and Urdu are hand-written here; the twenty-eight i18n
+// languages' titles/descriptions live in src/data/metaCopy/
+// (assembled by trustI18n.ts for the prerender) and body sections
+// in trustSections*.ts (all hand-translated, index-open).
+// Remaining locales fall back to English and stay noindex.
 export type TrustPageSlug = 'privacy' | 'about' | 'terms' | 'contact' | 'dmca' | 'privacy-proof' | 'guide-form-photo-sizes' | 'guide-urdu-tools' | 'guide-bijli-bill-slab' | 'guide-zakat-calculation' | 'guide-pdf-for-online-forms' | 'guide-marla-kanal-acre' | 'guide-salary-tax-pakistan' | 'guide-invoice-for-freelancers';
 
 export interface TrustSection {

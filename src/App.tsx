@@ -4,10 +4,41 @@ import { BackgroundToolIcons } from './components/BackgroundToolIcons';
 import { Footer } from './components/Footer';
 import { TrustPage } from './components/TrustPage';
 import { TRUST_PAGE_SLUGS, getTrustPage, type TrustPageSlug } from './data/trustPages';
+import {
+  fillMetaTemplate,
+  getMetaCopy,
+  isTrustI18nLang,
+  loadMetaCopy,
+} from './data/metaI18n';
+import { INDEXED_CATEGORY_SLUGS } from './data/indexedNonToolViews';
 import { isEsIndexableView } from './data/esIndexedSlugs';
 import { isHiIndexableView } from './data/hiIndexedSlugs';
 import { isBnIndexableView } from './data/bnIndexedSlugs';
 import { isArIndexableView } from './data/arIndexedSlugs';
+import { isFrIndexableView } from './data/frIndexedSlugs';
+import { isPtIndexableView } from './data/ptIndexedSlugs';
+import { isIdIndexableView } from './data/idIndexedSlugs';
+import { isRuIndexableView } from './data/ruIndexedSlugs';
+import { isDeIndexableView } from './data/deIndexedSlugs';
+import { isJaIndexableView } from './data/jaIndexedSlugs';
+import { isViIndexableView } from './data/viIndexedSlugs';
+import { isTrIndexableView } from './data/trIndexedSlugs';
+import { isKoIndexableView } from './data/koIndexedSlugs';
+import { isZhIndexableView } from './data/zhIndexedSlugs';
+import { isThIndexableView } from './data/thIndexedSlugs';
+import { isFaIndexableView } from './data/faIndexedSlugs';
+import { isTlIndexableView } from './data/tlIndexedSlugs';
+import { isSwIndexableView } from './data/swIndexedSlugs';
+import { isPaIndexableView } from './data/paIndexedSlugs';
+import { isPsIndexableView } from './data/psIndexedSlugs';
+import { isSdIndexableView } from './data/sdIndexedSlugs';
+import { isMsIndexableView } from './data/msIndexedSlugs';
+import { isItIndexableView } from './data/itIndexedSlugs';
+import { isNlIndexableView } from './data/nlIndexedSlugs';
+import { isPlIndexableView } from './data/plIndexedSlugs';
+import { isUkIndexableView } from './data/ukIndexedSlugs';
+import { isTaIndexableView } from './data/taIndexedSlugs';
+import { isTeIndexableView } from './data/teIndexedSlugs';
 import { Header } from './components/Header';
 import { HomepageBench } from './components/HomepageBench';
 import { MobileToolSteps, ToolBreadcrumbBar, ToolRelatedStrip } from './components/ToolFlowChrome';
@@ -28,15 +59,11 @@ import {
   type ToolFilterGroup,
 } from './data/benchData';
 import {
-  FORM_PHOTO_HUB_SEO_DESCRIPTION,
-  FORM_PHOTO_HUB_SEO_TITLE,
+  FORM_PHOTO_HUB_SEO_EN_UR,
   FORM_PHOTO_HUB_VIEW,
-} from './data/formPhotoHub';
-import {
-  INVOICE_HUB_SEO_DESCRIPTION,
-  INVOICE_HUB_SEO_TITLE,
+  INVOICE_HUB_SEO_EN_UR,
   INVOICE_HUB_VIEW,
-} from './data/invoiceHub';
+} from './data/hubTypes';
 import { benchMotionLoop } from './lib/motionLoop';
 import type { EngineToolDefinition } from './engine/types';
 // DEC-140 (F-31): the engine registry (every tool's compute code) is
@@ -329,6 +356,20 @@ export default function App() {
     }).catch(() => undefined);
     return () => { cancelled = true; };
   }, [lang]);
+  // DEC-165: home/hub/category/trust meta copy loads per language
+  // (src/data/metaCopy/<lang>.ts) instead of shipping all twenty-eight
+  // languages in the entry bundle. Until it arrives the head effect
+  // keeps the prerendered title/description (never overwrites a
+  // translated head with English), then re-runs on this tick.
+  const [metaTick, setMetaTick] = useState(0);
+  useEffect(() => {
+    if (!isTrustI18nLang(lang) || getMetaCopy(lang)) return;
+    let cancelled = false;
+    loadMetaCopy(lang).then((copy) => {
+      if (!cancelled && copy) setMetaTick((tick) => tick + 1);
+    });
+    return () => { cancelled = true; };
+  }, [lang]);
   const [view, setView] = useState<PageView>(initialRoute.view);
   const [manifest, setManifest] = useState<Slice1PublicManifest | null>(readCachedManifest);
   const [savedIds, setSavedIds] = useState<string[]>(() => readStringArray(STORAGE_KEYS.saved));
@@ -352,6 +393,7 @@ export default function App() {
     return () => { cancelled = true; };
   }, []);
   const activeCategory = categories.find((c) => c.slug === view);
+  const metaCopy = getMetaCopy(lang);
 
   // Metadata catalog for homepage/search/hubs (no compute code).
   useEffect(() => {
@@ -591,8 +633,11 @@ export default function App() {
       },
       (el) => {
         // DEC-140 language tier (F-04/F-51/F-60): EN+UR are indexed;
-        // ES/HI/BN/AR are indexed only for priority tools with fully
-        // translated inner content (es/hi/bn/arIndexedSlugs); other
+        // ES/HI/BN/AR/FR/PT/ID/RU/DE/JA/VI/TR/KO/ZH/TH/FA/TL/SW/PA/PS/
+        // SD/MS/IT/NL/PL/UK/TA/TE (all twenty-eight i18n languages) are
+        // indexed for priority tools with fully translated inner
+        // content (*IndexedSlugs) plus home/hubs/categories/trust
+        // (hand-translated copy, indexedNonToolViews); other
         // locales/pages keep working as noindex until human quality.
         el.setAttribute(
           'content',
@@ -601,7 +646,31 @@ export default function App() {
               && !(lang === 'es' && isEsIndexableView(view))
               && !(lang === 'hi' && isHiIndexableView(view))
               && !(lang === 'bn' && isBnIndexableView(view))
-              && !(lang === 'ar' && isArIndexableView(view)))
+              && !(lang === 'ar' && isArIndexableView(view))
+              && !(lang === 'fr' && isFrIndexableView(view))
+              && !(lang === 'pt' && isPtIndexableView(view))
+              && !(lang === 'id' && isIdIndexableView(view))
+              && !(lang === 'ru' && isRuIndexableView(view))
+              && !(lang === 'de' && isDeIndexableView(view))
+              && !(lang === 'ja' && isJaIndexableView(view))
+              && !(lang === 'vi' && isViIndexableView(view))
+              && !(lang === 'tr' && isTrIndexableView(view))
+              && !(lang === 'ko' && isKoIndexableView(view))
+              && !(lang === 'zh' && isZhIndexableView(view))
+              && !(lang === 'th' && isThIndexableView(view))
+              && !(lang === 'fa' && isFaIndexableView(view))
+              && !(lang === 'tl' && isTlIndexableView(view))
+              && !(lang === 'sw' && isSwIndexableView(view))
+              && !(lang === 'pa' && isPaIndexableView(view))
+              && !(lang === 'ps' && isPsIndexableView(view))
+              && !(lang === 'sd' && isSdIndexableView(view))
+              && !(lang === 'ms' && isMsIndexableView(view))
+              && !(lang === 'it' && isItIndexableView(view))
+              && !(lang === 'nl' && isNlIndexableView(view))
+              && !(lang === 'pl' && isPlIndexableView(view))
+              && !(lang === 'uk' && isUkIndexableView(view))
+              && !(lang === 'ta' && isTaIndexableView(view))
+              && !(lang === 'te' && isTeIndexableView(view)))
             ? 'noindex, follow'
             : 'index, follow',
         );
@@ -613,16 +682,23 @@ export default function App() {
     const isFormPhotoHub = view === FORM_PHOTO_HUB_VIEW;
     const isInvoiceHub = view === INVOICE_HUB_VIEW;
     const trustPage = getTrustPage(view);
+    const metaCopy = getMetaCopy(lang);
+    // DEC-165: these views' title/description come from the
+    // per-language meta copy; while that chunk loads, keep the
+    // prerendered head instead of falling back to English.
+    const metaReady = !isTrustI18nLang(lang) || Boolean(metaCopy)
+      || !(view === 'home' || trustPage || isFormPhotoHub || isInvoiceHub
+        || INDEXED_CATEGORY_SLUGS.includes(view));
     const pageTitle = view === 'not-found'
       ? `${lang === 'ur' ? 'صفحہ نہیں ملا' : 'Page not found'} — ${t.brand}`
       : trustPage
-        ? `${lang === 'ur' ? trustPage.titleUr : trustPage.titleEn} — ${t.brand}`
+        ? `${lang === 'ur' ? trustPage.titleUr : metaCopy ? metaCopy.trust[trustPage.slug].title : trustPage.titleEn} — ${t.brand}`
         : isFormPhotoHub
-      ? loc(FORM_PHOTO_HUB_SEO_TITLE, lang)
+      ? metaCopy ? metaCopy.formPhoto.seoTitle : loc(FORM_PHOTO_HUB_SEO_EN_UR.title, lang)
       : isInvoiceHub
-        ? loc(INVOICE_HUB_SEO_TITLE, lang)
+        ? metaCopy ? metaCopy.invoice.seoTitle : loc(INVOICE_HUB_SEO_EN_UR.title, lang)
       : activeTool
-        // ES/HI/BN/AR indexed tools: reviewed title/summary, not the
+        // ES/HI/BN/AR/FR/PT/ID/RU/DE/JA/VI/TR/KO/ZH/TH/FA/TL/SW/PA/PS/SD/MS/IT/NL/PL/UK/TA/TE indexed tools: reviewed title/summary, not the
         // unreviewed seo strings (matches prerender).
         ? lang === 'es' && isEsIndexableView(view)
           ? `${loc(activeTool.title, lang)} — Gratis en línea — ${t.brand}`
@@ -632,26 +708,110 @@ export default function App() {
               ? `${loc(activeTool.title, lang)} — অনলাইনে বিনামূল্যে — ${t.brand}`
               : lang === 'ar' && isArIndexableView(view)
                 ? `${loc(activeTool.title, lang)} — مجانًا عبر الإنترنت — ${t.brand}`
+                : lang === 'fr' && isFrIndexableView(view)
+                  ? `${loc(activeTool.title, lang)} — Gratuit en ligne — ${t.brand}`
+                  : lang === 'pt' && isPtIndexableView(view)
+                    ? `${loc(activeTool.title, lang)} — Grátis on-line — ${t.brand}`
+                    : lang === 'id' && isIdIndexableView(view)
+                      ? `${loc(activeTool.title, lang)} — Gratis online — ${t.brand}`
+                      : lang === 'ru' && isRuIndexableView(view)
+                        ? `${loc(activeTool.title, lang)} — Бесплатно онлайн — ${t.brand}`
+                        : lang === 'de' && isDeIndexableView(view)
+                          ? `${loc(activeTool.title, lang)} — Kostenlos online — ${t.brand}`
+                          : lang === 'ja' && isJaIndexableView(view)
+                            ? `${loc(activeTool.title, lang)} — 無料オンライン — ${t.brand}`
+                            : lang === 'vi' && isViIndexableView(view)
+                              ? `${loc(activeTool.title, lang)} — Miễn phí trực tuyến — ${t.brand}`
+                              : lang === 'tr' && isTrIndexableView(view)
+                                ? `${loc(activeTool.title, lang)} — Ücretsiz çevrimiçi — ${t.brand}`
+                                : lang === 'ko' && isKoIndexableView(view)
+                                  ? `${loc(activeTool.title, lang)} — 무료 온라인 — ${t.brand}`
+                                : lang === 'zh' && isZhIndexableView(view)
+                                  ? `${loc(activeTool.title, lang)} — 免费在线 — ${t.brand}`
+                                : lang === 'th' && isThIndexableView(view)
+                                  ? `${loc(activeTool.title, lang)} — ฟรีออนไลน์ — ${t.brand}`
+                                : lang === 'fa' && isFaIndexableView(view)
+                                  ? `${loc(activeTool.title, lang)} — رایگان و آنلاین — ${t.brand}`
+                                : lang === 'tl' && isTlIndexableView(view)
+                                  ? `${loc(activeTool.title, lang)} — Libreng online — ${t.brand}`
+                                : lang === 'sw' && isSwIndexableView(view)
+                                  ? `${loc(activeTool.title, lang)} — Bure mtandaoni — ${t.brand}`
+                                : lang === 'pa' && isPaIndexableView(view)
+                                  ? `${loc(activeTool.title, lang)} — مفت آن لائن — ${t.brand}`
+                                : lang === 'ps' && isPsIndexableView(view)
+                                  ? `${loc(activeTool.title, lang)} — وړیا آنلاین — ${t.brand}`
+                                : lang === 'sd' && isSdIndexableView(view)
+                                  ? `${loc(activeTool.title, lang)} — مفت آن لائن — ${t.brand}`
+                                : lang === 'ms' && isMsIndexableView(view)
+                                  ? `${loc(activeTool.title, lang)} — Percuma dalam talian — ${t.brand}`
+                                : lang === 'it' && isItIndexableView(view)
+                                  ? `${loc(activeTool.title, lang)} — Gratis online — ${t.brand}`
+                                : lang === 'nl' && isNlIndexableView(view)
+                                  ? `${loc(activeTool.title, lang)} — Gratis online — ${t.brand}`
+                                : lang === 'pl' && isPlIndexableView(view)
+                                  ? `${loc(activeTool.title, lang)} — Bezpłatnie online — ${t.brand}`
+                                : lang === 'uk' && isUkIndexableView(view)
+                                  ? `${loc(activeTool.title, lang)} — Безкоштовно онлайн — ${t.brand}`
+                                : lang === 'ta' && isTaIndexableView(view)
+                                  ? `${loc(activeTool.title, lang)} — இலவச ஆன்லைன் — ${t.brand}`
+                                : lang === 'te' && isTeIndexableView(view)
+                                  ? `${loc(activeTool.title, lang)} — ఉచితంగా ఆన్‌లైన్ — ${t.brand}`
             : loc(activeTool.seoTitle, lang) || `${loc(activeTool.title, lang)} — ${t.brand}`
-        : `${t.brand} — ${t.heroHeadline}`;
+        : metaCopy && metaCopy.categories[view]
+          ? fillMetaTemplate(metaCopy.categorySeoTitle, metaCopy.categories[view])
+          : view === 'home' && metaCopy
+            ? metaCopy.home.title
+            : `${t.brand} — ${t.heroHeadline}`;
     const pageDesc = view === 'not-found'
       ? (lang === 'ur' ? 'یہ صفحہ موجود نہیں۔ ٹولز کی فہرست سے اپنا ٹول چنیں۔' : 'This page does not exist. Pick your tool from the list.')
       : trustPage
-        ? (lang === 'ur' ? trustPage.descriptionUr : trustPage.descriptionEn)
+        ? lang === 'ur' ? trustPage.descriptionUr : metaCopy ? metaCopy.trust[trustPage.slug].description : trustPage.descriptionEn
         : isFormPhotoHub
-      ? loc(FORM_PHOTO_HUB_SEO_DESCRIPTION, lang)
+      ? metaCopy ? metaCopy.formPhoto.seoDescription : loc(FORM_PHOTO_HUB_SEO_EN_UR.description, lang)
       : isInvoiceHub
-        ? loc(INVOICE_HUB_SEO_DESCRIPTION, lang)
+        ? metaCopy ? metaCopy.invoice.seoDescription : loc(INVOICE_HUB_SEO_EN_UR.description, lang)
       : activeTool
         ? (lang === 'es' && isEsIndexableView(view))
           || (lang === 'hi' && isHiIndexableView(view))
           || (lang === 'bn' && isBnIndexableView(view))
           || (lang === 'ar' && isArIndexableView(view))
+          || (lang === 'fr' && isFrIndexableView(view))
+          || (lang === 'pt' && isPtIndexableView(view))
+          || (lang === 'id' && isIdIndexableView(view))
+          || (lang === 'ru' && isRuIndexableView(view))
+          || (lang === 'de' && isDeIndexableView(view))
+          || (lang === 'ja' && isJaIndexableView(view))
+          || (lang === 'vi' && isViIndexableView(view))
+          || (lang === 'tr' && isTrIndexableView(view))
+          || (lang === 'ko' && isKoIndexableView(view))
+          || (lang === 'zh' && isZhIndexableView(view))
+          || (lang === 'th' && isThIndexableView(view))
+          || (lang === 'fa' && isFaIndexableView(view))
+          || (lang === 'tl' && isTlIndexableView(view))
+          || (lang === 'sw' && isSwIndexableView(view))
+          || (lang === 'pa' && isPaIndexableView(view))
+          || (lang === 'ps' && isPsIndexableView(view))
+          || (lang === 'sd' && isSdIndexableView(view))
+          || (lang === 'ms' && isMsIndexableView(view))
+          || (lang === 'it' && isItIndexableView(view))
+          || (lang === 'nl' && isNlIndexableView(view))
+          || (lang === 'pl' && isPlIndexableView(view))
+          || (lang === 'uk' && isUkIndexableView(view))
+          || (lang === 'ta' && isTaIndexableView(view))
+          || (lang === 'te' && isTeIndexableView(view))
           ? loc(activeTool.summary, lang)
           : loc(activeTool.seoDescription, lang) || loc(activeTool.summary, lang)
-        : t.heroSubhead;
+        : metaCopy && metaCopy.categories[view] && activeCategory
+          ? fillMetaTemplate(
+              metaCopy.categorySummary,
+              metaCopy.categories[view],
+              activeCategory.count,
+            )
+          : view === 'home' && metaCopy
+            ? metaCopy.home.description
+            : t.heroSubhead;
 
-    window.document.title = pageTitle;
+    if (metaReady) window.document.title = pageTitle;
 
     const origin = window.location.origin;
     // DEC-148 (F-20): a not-found page must not canonicalise to a
@@ -661,7 +821,7 @@ export default function App() {
     const canonicalUrl = `${origin}${buildLocalePath(lang, canonicalView)}`;
     const enUrl = `${origin}${buildLocalePath('en', canonicalView)}`;
 
-    upsertHeadMeta(
+    if (metaReady) upsertHeadMeta(
       'meta[name="description"]',
       () => {
         const m = window.document.createElement('meta');
@@ -670,7 +830,7 @@ export default function App() {
       },
       (el) => el.setAttribute('content', pageDesc),
     );
-    upsertHeadMeta(
+    if (metaReady) upsertHeadMeta(
       'meta[property="og:title"]',
       () => {
         const m = window.document.createElement('meta');
@@ -679,7 +839,7 @@ export default function App() {
       },
       (el) => el.setAttribute('content', pageTitle),
     );
-    upsertHeadMeta(
+    if (metaReady) upsertHeadMeta(
       'meta[property="og:description"]',
       () => {
         const m = window.document.createElement('meta');
@@ -697,9 +857,11 @@ export default function App() {
       },
       (el) => el.setAttribute('href', canonicalUrl),
     );
-    // DEC-140: hreflang only for the indexed tier (EN+UR, plus ES/HI/BN/AR
-    // for translated priority tools); drop any stale alternates left
-    // by older prerendered HTML.
+    // DEC-140: hreflang only for the indexed tier (EN+UR, plus
+    // ES/HI/BN/AR/FR/PT/ID/RU/DE/JA/VI/TR/KO/ZH/TH/FA/TL/SW/PA/PS/
+    // SD/MS/IT/NL/PL/UK/TA/TE for translated priority tools and
+    // home/hubs/categories/trust); drop any stale
+    // alternates left by older prerendered HTML.
     const indexedAltLangs = [
       'en',
       'ur',
@@ -707,6 +869,30 @@ export default function App() {
       ...(isHiIndexableView(view) ? ['hi'] : []),
       ...(isBnIndexableView(view) ? ['bn'] : []),
       ...(isArIndexableView(view) ? ['ar'] : []),
+      ...(isFrIndexableView(view) ? ['fr'] : []),
+      ...(isPtIndexableView(view) ? ['pt'] : []),
+      ...(isIdIndexableView(view) ? ['id'] : []),
+      ...(isRuIndexableView(view) ? ['ru'] : []),
+      ...(isDeIndexableView(view) ? ['de'] : []),
+      ...(isJaIndexableView(view) ? ['ja'] : []),
+      ...(isViIndexableView(view) ? ['vi'] : []),
+      ...(isTrIndexableView(view) ? ['tr'] : []),
+      ...(isKoIndexableView(view) ? ['ko'] : []),
+      ...(isZhIndexableView(view) ? ['zh'] : []),
+      ...(isThIndexableView(view) ? ['th'] : []),
+      ...(isFaIndexableView(view) ? ['fa'] : []),
+      ...(isTlIndexableView(view) ? ['tl'] : []),
+      ...(isSwIndexableView(view) ? ['sw'] : []),
+      ...(isPaIndexableView(view) ? ['pa'] : []),
+      ...(isPsIndexableView(view) ? ['ps'] : []),
+      ...(isSdIndexableView(view) ? ['sd'] : []),
+      ...(isMsIndexableView(view) ? ['ms'] : []),
+      ...(isItIndexableView(view) ? ['it'] : []),
+      ...(isNlIndexableView(view) ? ['nl'] : []),
+      ...(isPlIndexableView(view) ? ['pl'] : []),
+      ...(isUkIndexableView(view) ? ['uk'] : []),
+      ...(isTaIndexableView(view) ? ['ta'] : []),
+      ...(isTeIndexableView(view) ? ['te'] : []),
     ] as Lang[];
     for (const stale of window.document.head.querySelectorAll('link[rel="alternate"][hreflang]')) {
       const code = stale.getAttribute('hreflang');
@@ -714,8 +900,11 @@ export default function App() {
       if (code !== 'x-default' && !keepCodes.includes(code ?? '')) stale.remove();
     }
     for (const altLang of indexedAltLangs) {
-      // Match prerender/sitemap exactly: en + ur-PK (+ es/hi/bn/ar on
-      // translated priority tools) + x-default; others are noindex.
+      // Match prerender/sitemap exactly: en + ur-PK (+ es/hi/bn/ar/
+      // fr/pt/id/ru/de/ja/vi/tr/ko/zh/th/fa/tl/sw/pa/ps/sd/ms/it/nl/
+      // pl/uk/ta/te on translated priority tools and
+      // home/hubs/categories/trust) + x-default; others
+      // are noindex.
       const hreflangCode = altLang === 'ur' ? 'ur-PK' : altLang;
       upsertHeadMeta(
         `link[rel="alternate"][hreflang="${hreflangCode}"]`,
@@ -746,7 +935,7 @@ export default function App() {
     }
     const raf = window.requestAnimationFrame(() => benchMotionLoop.refreshScrollMetrics());
     return () => window.cancelAnimationFrame(raf);
-  }, [lang, view, catalogTools, activeEngineBenchItem, engineRouteMissing]);
+  }, [lang, view, catalogTools, activeEngineBenchItem, engineRouteMissing, activeCategory, metaTick]);
 
   // Listen to browser Back/Forward
   useEffect(() => {
@@ -1173,12 +1362,22 @@ export default function App() {
         ) : activeCategory ? (
           <section className="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
             <h1 className="text-3xl sm:text-4xl font-bold tracking-tight tv-ff-font-display tv-c-ink">
-              {lang === 'ur' ? activeCategory.nameUr.replace(/\s*\([^)]*\)\s*$/, '') : activeCategory.nameEn}
+              {lang === 'ur'
+                ? activeCategory.nameUr.replace(/\s*\([^)]*\)\s*$/, '')
+                : metaCopy && metaCopy.categories[activeCategory.slug]
+                  ? metaCopy.categories[activeCategory.slug]
+                  : activeCategory.nameEn}
             </h1>
             <p className="mt-4 text-base leading-relaxed max-w-3xl tv-c-ink-muted">
               {lang === 'ur'
                 ? `اس زمرے میں ${activeCategory.count} مفت ٹولز ہیں۔ سب براؤزر میں چلتے ہیں، بغیر لاگ ان، اور آپ کی فائلیں اپلوڈ نہیں ہوتیں۔`
-                : `${activeCategory.count} free tools in this category. Every tool runs in your browser, needs no login, and your files are not uploaded.`}
+                : metaCopy && metaCopy.categories[activeCategory.slug]
+                  ? fillMetaTemplate(
+                      metaCopy.categorySummary,
+                      metaCopy.categories[activeCategory.slug],
+                      activeCategory.count,
+                    )
+                  : `${activeCategory.count} free tools in this category. Every tool runs in your browser, needs no login, and your files are not uploaded.`}
             </p>
             <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {catalogTools.filter((t) => t.categorySlug === activeCategory.slug && t.status === 'live').slice(0, 60).map((tool) => (

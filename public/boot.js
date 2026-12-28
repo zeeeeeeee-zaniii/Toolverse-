@@ -58,6 +58,11 @@
 
   try {
     var root = document.documentElement;
+    // DEC-158: mark JS before first paint so prerendered pages show the
+    // app-matching loading shell instead of flashing the static SEO
+    // card ("Free PDF, Image & Text Tools Online") until React mounts.
+    // No-JS visitors and crawlers without JS keep the static body.
+    root.classList.add('tv-js');
     root.setAttribute('data-tv-palette', 'forest-cream');
     try {
       if (localStorage.getItem('tv-theme') === 'dark') root.classList.add('dark');

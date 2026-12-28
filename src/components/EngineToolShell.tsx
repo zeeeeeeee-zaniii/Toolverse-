@@ -376,6 +376,9 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
     const prevTo = toUnitId;
     setFromUnitId(prevTo);
     setToUnitId(prevFrom);
+    // Manual currency rate was entered for the old direction; keeping it
+    // after swap would invert the result. Clear it.
+    setManualRateText('');
     if (isColorTool) {
       if (colorOutput?.formattedResult) {
         setInputColorText(colorOutput.formattedResult);
@@ -612,7 +615,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
               <select
                 id={fromSelectId}
                 value={fromUnitId}
-                onChange={(e) => setFromUnitId(e.target.value)}
+                onChange={(e) => { setFromUnitId(e.target.value); setManualRateText(''); }}
                 className="tv-control w-full min-h-[48px] px-3.5 border text-sm font-medium tv-bg-surface-lift tv-bc-hairline-strong tv-c-ink"
               >
                 {unitTable.units.map((u) => (
@@ -642,7 +645,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
               <select
                 id={toSelectId}
                 value={toUnitId}
-                onChange={(e) => setToUnitId(e.target.value)}
+                onChange={(e) => { setToUnitId(e.target.value); setManualRateText(''); }}
                 className="tv-control w-full min-h-[48px] px-3.5 border text-sm font-medium tv-bg-surface-lift tv-bc-hairline-strong tv-c-ink"
               >
                 {unitTable.units.map((u) => (
@@ -831,7 +834,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
               <select
                 id={fromSelectId}
                 value={fromUnitId}
-                onChange={(e) => setFromUnitId(e.target.value)}
+                onChange={(e) => { setFromUnitId(e.target.value); setManualRateText(''); }}
                 className="tv-control w-full min-h-[48px] px-3.5 border text-sm font-medium tv-bg-surface-lift tv-bc-hairline-strong tv-c-ink"
               >
                 {unitTable.units.map((u) => (
@@ -861,7 +864,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
               <select
                 id={toSelectId}
                 value={toUnitId}
-                onChange={(e) => setToUnitId(e.target.value)}
+                onChange={(e) => { setToUnitId(e.target.value); setManualRateText(''); }}
                 className="tv-control w-full min-h-[48px] px-3.5 border text-sm font-medium tv-bg-surface-lift tv-bc-hairline-strong tv-c-ink"
               >
                 {unitTable.units.map((u) => (
@@ -1689,7 +1692,7 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
               <select
                 id={toSelectId}
                 value={toUnitId}
-                onChange={(e) => setToUnitId(e.target.value)}
+                onChange={(e) => { setToUnitId(e.target.value); setManualRateText(''); }}
                 className="tv-control w-full min-h-[48px] px-3.5 border text-sm font-medium tv-bg-surface-lift tv-bc-hairline-strong tv-c-ink"
               >
                 {COLOR_FORMATS.map((fmtItem) => (
