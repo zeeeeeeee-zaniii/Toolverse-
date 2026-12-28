@@ -20,6 +20,7 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
   const isFirstRunSetup = authStatus.mode === 'first-run-open';
   const [passcode, setPasscode] = useState('');
   const [confirmCode, setConfirmCode] = useState('');
+  const [bootstrapToken, setBootstrapToken] = useState('');
   const [showSecret, setShowSecret] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -47,12 +48,13 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
     setSubmitting(true);
     try {
       if (isFirstRunSetup) {
-        await bootstrapPasscode(passcode);
+        await bootstrapPasscode(passcode, bootstrapToken.trim());
       } else {
         await loginWithPasscode(passcode);
       }
       setPasscode('');
       setConfirmCode('');
+      setBootstrapToken('');
       onAuthenticated();
     } catch (err) {
       if (err instanceof AdminRequestError) {
@@ -165,6 +167,30 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
                   placeholder="Re-enter your passphrase"
                   className="tv-control w-full min-h-[46px] px-3.5 border text-sm tv-bg-surface-lift tv-bc-hairline-strong tv-c-ink"
                 />
+              </div>
+            )}
+
+            {isFirstRunSetup && (
+              <div>
+                <label
+                  htmlFor="owner-bootstrap-token"
+                  className="block text-xs font-medium mb-1.5 tv-c-ink"
+                >
+                  Bootstrap token (from your Cloudflare secret)
+                </label>
+                <input
+                  id="owner-bootstrap-token"
+                  name="bootstrapToken"
+                  type="password"
+                  autoComplete="off"
+                  value={bootstrapToken}
+                  onChange={(e) => setBootstrapToken(e.target.value)}
+                  placeholder="The ADMIN_BOOTSTRAP_TOKEN value you set in Cloudflare"
+                  className="tv-control w-full min-h-[46px] px-3.5 border text-sm tv-bg-surface-lift tv-bc-hairline-strong tv-c-ink"
+                />
+                <p className="text-xs mt-1.5 tv-c-ink-muted">
+                  One-time only, so nobody else can claim this workbench before you.
+                </p>
               </div>
             )}
 

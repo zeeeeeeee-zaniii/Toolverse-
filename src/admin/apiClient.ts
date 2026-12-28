@@ -86,7 +86,7 @@ export async function fetchAuthStatus(): Promise<AuthStatusResponse> {
   return requestJson<AuthStatusResponse>('/api/admin/auth/status');
 }
 
-export async function bootstrapPasscode(passcode: string): Promise<{
+export async function bootstrapPasscode(passcode: string, bootstrapToken = ''): Promise<{
   token: string;
   actor: string;
   role: RoleKey;
@@ -99,7 +99,7 @@ export async function bootstrapPasscode(passcode: string): Promise<{
     expiresAt: string;
   }>('/api/admin/auth/bootstrap', {
     method: 'POST',
-    body: JSON.stringify({ passcode }),
+    body: JSON.stringify({ passcode, bootstrapToken }),
   });
   setAdminSessionToken(res.token);
   return res;
