@@ -5,6 +5,19 @@
 # of a soft-404 homepage. Unknown paths inside a locale render the
 # in-app not-found view with noindex.
 / /en/ 301
+# DEC-188 (master report 2026-12-30, verified live): root trust paths
+# returned the real 404 while /en/<page>/ serves 200. Send the bare
+# paths people and directories actually type to the canonical page.
+/about /en/about/ 301
+/about/ /en/about/ 301
+/privacy /en/privacy/ 301
+/privacy/ /en/privacy/ 301
+/terms /en/terms/ 301
+/terms/ /en/terms/ 301
+/contact /en/contact/ 301
+/contact/ /en/contact/ 301
+/dmca /en/dmca/ 301
+/dmca/ /en/dmca/ 301
 # No /admin rewrite: Cloudflare pretty-URLs serves dist/admin.html at
 # /admin itself; an explicit rewrite to /admin.html loops (308 cycle,
 # verified live 2026-12-27).

@@ -23,7 +23,8 @@ import { fileURLToPath } from 'node:url';
 import { discoverServerEngineTools } from '../src/server/toolDiscovery.ts';
 import { FORM_PHOTO_HUB_VIEW, INVOICE_HUB_VIEW } from '../src/data/hubTypes.ts';
 import { PRIORITY_ENGINE_SLUGS, prerenderPriorityPages } from './prerender.ts';
-import { TRUST_PAGE_SLUGS } from '../src/data/trustPages.ts';
+import { TRUST_PAGES, TRUST_PAGE_SLUGS } from '../src/data/trustPages.ts';
+import { BENCH_TOOLS } from '../src/data/benchData.ts';
 import { ES_INDEXED_TOOL_SLUGS } from '../src/data/esIndexedSlugs.ts';
 import { HI_INDEXED_TOOL_SLUGS } from '../src/data/hiIndexedSlugs.ts';
 import { BN_INDEXED_TOOL_SLUGS } from '../src/data/bnIndexedSlugs.ts';
@@ -249,6 +250,23 @@ async function main(): Promise<void> {
   const priorityTools = PRIORITY_ENGINE_SLUGS
     .map((slug) => engine.find((t) => t.slug === slug))
     .filter((t): t is NonNullable<typeof t> => Boolean(t));
+  // DEC-187 (AIO/GEO): the 18 core workspaces (word counter, PDF merger,
+  // image compressor, ...) were missing from llms.txt — only engine
+  // priority tools were listed, so AI answer engines never saw some of
+  // the most-searched pages on the site. Generated from BENCH_TOOLS (the
+  // same source the prerender uses); a missing core slug fails the build
+  // loudly instead of silently dropping the link (DEC-148 pattern).
+  const coreTools = CORE_VIEWS.map((slug) =>
+    BENCH_TOOLS.find((t) => t.slug === slug && t.status === 'live'),
+  );
+  if (coreTools.some((t) => !t)) {
+    console.error('[seo] core tool missing from BENCH_TOOLS; llms.txt would be incomplete');
+    process.exit(1);
+  }
+  const coreToolList = coreTools.filter(
+    (t): t is NonNullable<typeof t> => Boolean(t),
+  );
+  const guidePages = TRUST_PAGES.filter((p) => p.slug.startsWith('guide-'));
   const llms = [
     `# ToolKoraHub`,
     ``,
@@ -259,15 +277,25 @@ async function main(): Promise<void> {
     `- Privacy: tools run in the browser; user files stay on the user's device.`,
     `- Languages: 30 (${liveLocales.join(', ')}), Urdu first with RTL.`,
     `- Owner/builder: Zainab Fatima.`,
-    `- URL pattern: ${origin}/<language>/<category>/<tool>/ (e.g. ${origin}/en/ and ${origin}/ur/ are the English and Urdu homepages).`,
+    `- URL pattern: ${origin}/<language>/<category>/<tool>/ (e.g. ${origin}/en/ and ${origin}/ur/ are the English and Urdu homepages). Core tools live at ${origin}/<language>/<tool>/ (e.g. ${origin}/en/word-counter/).`,
     ``,
     `## Hubs`,
     `- [Form Photo / ID Photo Hub](${origin}/en/form-photo-hub/): passport, ID and online-form photo tools (exact KB and size for NADRA, FPSC, PPSC, NTS and visa forms). Urdu: ${origin}/ur/form-photo-hub/`,
     `- [Invoice Generator Hub](${origin}/en/invoice-generator-hub/): invoice, receipt and quotation makers plus tax/discount calculators and amount-in-words. Urdu: ${origin}/ur/invoice-generator-hub/`,
     ``,
+    `## Core tools (English)`,
+    ...coreToolList.map(
+      (t) => `- [${cleanName(t.title.en)}](${origin}/en/${t.slug}/)`,
+    ),
+    ``,
     `## Popular tools (English)`,
     ...priorityTools.map(
       (t) => `- [${cleanName(t.metadata.title.en)}](${origin}/en/${t.categorySlug}/${t.slug}/)`,
+    ),
+    ``,
+    `## Core tools (Urdu)`,
+    ...coreToolList.map(
+      (t) => `- [${cleanName(t.title.ur)}](${origin}/ur/${t.slug}/)`,
     ),
     ``,
     `## Popular tools (Urdu)`,
@@ -275,11 +303,17 @@ async function main(): Promise<void> {
       (t) => `- [${cleanName(t.metadata.title.ur)}](${origin}/ur/${t.categorySlug}/${t.slug}/)`,
     ),
     ``,
+    `## Guides`,
+    ...guidePages.map(
+      (p) =>
+        `- [${p.titleEn}](${origin}/en/${p.slug}/) · Urdu: [${p.titleUr}](${origin}/ur/${p.slug}/)`,
+    ),
+    ``,
     `## Trust pages`,
-    `- [Privacy Policy](${origin}/en/privacy/) · [About](${origin}/en/about/) · [Terms](${origin}/en/terms/) · [Contact](${origin}/en/contact/) · [Copyright/DMCA](${origin}/en/dmca/)`,
+    `- [Privacy Policy](${origin}/en/privacy/) · [About](${origin}/en/about/) · [Terms](${origin}/en/terms/) · [Contact](${origin}/en/contact/) · [Copyright/DMCA](${origin}/en/dmca/) · [Privacy Proof](${origin}/en/privacy-proof/)`,
     ``,
     `## Sitemap`,
-    `- ${origin}/sitemap.xml (English + Urdu prerendered pages, plus Spanish/Hindi/Bengali/Arabic/French/Portuguese/Indonesian/Russian/German/Japanese/Vietnamese/Turkish/Korean/Chinese/Thai/Persian/Tagalog/Swahili/Punjabi/Pashto/Sindhi/Malay/Italian/Dutch/Polish/Ukrainian/Tamil/Telugu priority tools and home/hub/trust pages; other pages work on-site and are added to search as translation quality improves)`,
+    `- ${origin}/sitemap.xml (${urls.length} prerendered priority pages: home, hubs, categories, trust and guide pages plus the priority tools above, in each of the 30 languages; the batch image processor is English + Urdu only. The remaining catalogue tools work on-site and stay out of the sitemap until their content is deep enough for search.)`,
     ``,
   ].join('\n');
 
@@ -351,7 +385,7 @@ async function main(): Promise<void> {
     categoryMap.set(t.categorySlug, entry);
   }
   fs.writeFileSync(path.join(dist, 'categories.json'), JSON.stringify([...categoryMap.values()]));
-  console.log(`[seo] llms.txt written (${priorityTools.length} priority tools, EN+UR)`);
+  console.log(`[seo] llms.txt written (${coreToolList.length} core + ${priorityTools.length} priority tools + ${guidePages.length} guides, EN+UR)`);
   console.log(
     `[seo] sitemap index + ${childCount} child sitemaps (${URLS_PER_SITEMAP} urls each max)`,
   );
