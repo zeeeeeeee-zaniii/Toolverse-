@@ -319,6 +319,13 @@ export const TextDiffCheckerWorkspace: React.FC<TextDiffCheckerWorkspaceProps> =
                 ref={cssomStyle({ backgroundColor: bg, color: fg })}
               >
                 <span className="shrink-0 w-8 text-right opacity-60">{d.num}</span>
+                {/* DEC-196: diff state is not colour-only — a text
+                    marker (+ added, − removed, ~ modified) with a
+                    screen-reader label, per accessibility audit. */}
+                <span className="shrink-0 w-4 text-center font-bold" aria-hidden="true">
+                  {d.type === 'added' ? '+' : d.type === 'removed' ? '−' : d.type === 'modified' ? '~' : ''}
+                </span>
+                {d.type !== 'same' && <span className="sr-only">{d.type}: </span>}
                 <div className="grid grid-cols-2 gap-4 flex-1 min-w-0">
                   <div className="truncate" dir="auto">{d.lineA || '(empty)'}</div>
                   <div className="truncate border-s ps-3 tv-bc-hairline" dir="auto">

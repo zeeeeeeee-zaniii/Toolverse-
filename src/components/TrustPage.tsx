@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import type { Lang } from '../data/benchData';
 import {
   TRUST_PAGES,
+  TRUST_PAGES_UPDATED,
   getTrustPage,
   type TrustPageSlug,
   type TrustSection,
@@ -138,6 +139,11 @@ export const TrustPage: React.FC<{
       >
         {title}
       </h1>
+      <p className="mt-3 text-sm tv-c-ink-muted">
+        {lang === 'ur' ? 'آخری تازہ کاری' : 'Last updated'}:{' '}
+        <time dateTime={TRUST_PAGES_UPDATED}>{TRUST_PAGES_UPDATED}</time>
+        {' · '}Zainab Fatima
+      </p>
       {sections.map((section) => (
         <section key={section.heading} className="mt-8">
           <h2

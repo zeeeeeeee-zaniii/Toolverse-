@@ -24,6 +24,8 @@ export interface TrustPage {
 }
 
 export const TRUST_CONTACT_EMAIL = 'fatima@toolkorahub.app';
+/** DEC-197: visible freshness date for trust/guide pages (schema + sitemap use the same value). */
+export const TRUST_PAGES_UPDATED = '2026-12-30';
 export const TRUST_INSTAGRAM = 'https://www.instagram.com/buildwithzainab_/';
 
 export const TRUST_PAGES: TrustPage[] = [
@@ -357,7 +359,7 @@ export const TRUST_PAGES: TrustPage[] = [
       {
         heading: 'Reporting a concern',
         body: [
-          `If you believe material on this site itself (text, images or code) infringes your copyright, email ${TRUST_CONTACT_EMAIL} with: your name and contact, identification of the work, the exact page URL, and a statement that you believe in good faith the use is not authorised. We will review and respond, and remove or correct material where the claim is valid.`,
+          `If you believe material on this site itself (text, images or code) infringes your copyright, email ${TRUST_CONTACT_EMAIL} with: your name and contact, identification of the work, the exact page URL, a statement that you believe in good faith the use is not authorised, a statement that the information in your notice is accurate and, under penalty of perjury, that you are the copyright owner or authorised to act for them, and your physical or electronic signature. We will review and respond, and remove or correct material where the claim is valid.`,
           'The ToolKoraHub name, logo and site content belong to Zainab Fatima unless stated otherwise. Open-source libraries used by the site remain under their own licences.',
         ],
       },
@@ -372,7 +374,7 @@ export const TRUST_PAGES: TrustPage[] = [
       {
         heading: 'شکایت کا طریقہ',
         body: [
-          `اگر آپ سمجھتے ہیں کہ سائٹ کا اپنا مواد (متن، تصاویر یا کوڈ) آپ کے کاپی رائٹ کی خلاف ورزی ہے تو ${TRUST_CONTACT_EMAIL} پر ای میل کریں: اپنا نام و رابطہ، کام کی شناخت، صفحے کا درست URL، اور یہ بیان کہ آپ نیک نیتی سے سمجھتے ہیں کہ استعمال مجاز نہیں۔ ہم جائزہ لے کر جواب دیں گے اور درست دعوے پر مواد ہٹا یا درست کر دیں گے۔`,
+          `اگر آپ سمجھتے ہیں کہ سائٹ کا اپنا مواد (متن، تصاویر یا کوڈ) آپ کے کاپی رائٹ کی خلاف ورزی ہے تو ${TRUST_CONTACT_EMAIL} پر ای میل کریں: اپنا نام و رابطہ، کام کی شناخت، صفحے کا درست URL، یہ بیان کہ آپ نیک نیتی سے سمجھتے ہیں کہ استعمال مجاز نہیں، یہ بیان کہ نوٹس کی معلومات درست ہیں اور آپ کاپی رائٹ مالک یا ان کے مجاز نمائندے ہیں، اور آپ کے دستخط (اصل یا الیکٹرانک)۔ ہم جائزہ لے کر جواب دیں گے اور درست دعوے پر مواد ہٹا یا درست کر دیں گے۔`,
           'ToolKoraHub کا نام، لوگو اور سائٹ مواد Zainab Fatima کا ہے، جب تک کہیں اور نہ لکھا ہو۔ سائٹ میں استعمال شدہ اوپن سورس لائبریریاں اپنے لائسنس کے تحت رہتی ہیں۔',
         ],
       },

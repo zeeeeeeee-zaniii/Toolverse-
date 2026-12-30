@@ -116,3 +116,27 @@ test('middleware: www and uppercase locale canonicalise, apex untouched', () => 
   assert.equal(canonicalRedirect(new URL('https://toolkorahub.app/en/')), null);
   assert.equal(canonicalRedirect(new URL('https://toolkorahub.app/About')), null);
 });
+
+import { buildSearchablePdf } from '../src/lib/searchablePdf.ts';
+
+test('searchable PDF: OCR words become an extractable invisible text layer', async () => {
+  const png = Uint8Array.from(
+    atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAwMCAO+ip1sAAAAASUVORK5CYII='),
+    (c) => c.charCodeAt(0),
+  );
+  const out = await buildSearchablePdf([{
+    png, widthPt: 612, heightPt: 792, imageWidthPx: 1224,
+    words: [
+      { text: 'Hello', x0: 100, y0: 100, x1: 300, y1: 140 },
+      { text: 'Zakat', x0: 320, y0: 100, x1: 500, y1: 140 },
+    ],
+  }]);
+  assert.ok(out.length > 500);
+  const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs');
+  const doc = await pdfjs.getDocument({ data: out.slice() }).promise;
+  const page = await doc.getPage(1);
+  const tc = await page.getTextContent();
+  const text = tc.items.map((i) => ('str' in i ? i.str : '')).join(' ');
+  assert.match(text, /Hello/);
+  assert.match(text, /Zakat/);
+});

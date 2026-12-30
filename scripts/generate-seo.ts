@@ -23,7 +23,7 @@ import { fileURLToPath } from 'node:url';
 import { discoverServerEngineTools } from '../src/server/toolDiscovery.ts';
 import { FORM_PHOTO_HUB_VIEW, INVOICE_HUB_VIEW } from '../src/data/hubTypes.ts';
 import { PRIORITY_ENGINE_SLUGS, prerenderPriorityPages } from './prerender.ts';
-import { TRUST_PAGES, TRUST_PAGE_SLUGS } from '../src/data/trustPages.ts';
+import { TRUST_PAGES, TRUST_PAGES_UPDATED, TRUST_PAGE_SLUGS } from '../src/data/trustPages.ts';
 import { BENCH_TOOLS } from '../src/data/benchData.ts';
 import { ES_INDEXED_TOOL_SLUGS } from '../src/data/esIndexedSlugs.ts';
 import { HI_INDEXED_TOOL_SLUGS } from '../src/data/hiIndexedSlugs.ts';
@@ -126,9 +126,15 @@ async function main(): Promise<void> {
           `    <xhtml:link rel="alternate" hreflang="${a === 'ur' ? 'ur-PK' : a}" href="${esc(origin)}${p ? `/${a}/${p}/` : `/${a}/`}"/>`,
       )
       .join('\n');
-    const lastmod = new Date().toISOString().slice(0, 10);
+    // DEC-197 (freshness honesty): lastmod was the build date on
+    // every URL, claiming all 6,692 pages changed daily. Only
+    // trust/guide pages carry a real reviewed date; the rest omit
+    // lastmod rather than invent one.
+    const lastmod = TRUST_PAGE_SLUGS.includes(p as never)
+      ? `\n    <lastmod>${TRUST_PAGES_UPDATED}</lastmod>`
+      : '';
     urls.push(
-      `  <url>\n    <loc>${esc(origin)}${locPath}</loc>\n    <lastmod>${lastmod}</lastmod>\n${links}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${esc(origin)}/en/${p ? `${p}/` : ''}"/>${p ? '' : '\n    <priority>1.0</priority>'}\n  </url>`,
+      `  <url>\n    <loc>${esc(origin)}${locPath}</loc>${lastmod}\n${links}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${esc(origin)}/en/${p ? `${p}/` : ''}"/>${p ? '' : '\n    <priority>1.0</priority>'}\n  </url>`,
     );
   };
 
@@ -358,6 +364,18 @@ async function main(): Promise<void> {
   }
   fs.writeFileSync(path.join(dist, 'robots.txt'), robots);
   fs.writeFileSync(path.join(dist, 'llms.txt'), llms);
+  // DEC-197 (retention): RSS changelog of real shipped improvements.
+  // Entries are added by hand when a batch ships; no invented dates.
+  const changelog: Array<[string, string, string]> = [
+    ['2026-12-30', 'Category pages now list every tool', 'Each category page server-renders its complete A-Z tool list, so the claimed count equals the listed count. Urdu titles for top Pakistan tools (bijli, zakat, salary tax, marla) now use the words people search.'],
+    ['2026-12-30', 'Calculator worked examples', 'Bijli, zakat and salary-tax calculators now show worked examples with real numbers, in English and Urdu.'],
+    ['2026-12-28', 'All 30 languages complete', 'Home, categories, trust pages, guides and 194 priority tools are translated and index-open in all 30 languages, Urdu first with full RTL.'],
+  ];
+  const feedItems = changelog.map(([date, title, body]) =>
+    `    <item>\n      <title>${esc(title)}</title>\n      <link>${esc(origin)}/en/</link>\n      <guid isPermaLink="false">toolkorahub-${date}-${esc(title.toLowerCase().replace(/[^a-z0-9]+/g, '-'))}</guid>\n      <pubDate>${new Date(`${date}T12:00:00Z`).toUTCString()}</pubDate>\n      <description>${esc(body)}</description>\n    </item>`,
+  ).join('\n');
+  fs.writeFileSync(path.join(dist, 'feed.xml'),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>\n    <title>ToolKoraHub updates</title>\n    <link>${esc(origin)}/en/</link>\n    <description>New tools and improvements on ToolKoraHub, free browser tools by Zainab Fatima.</description>\n    <language>en</language>\n${feedItems}\n  </channel></rss>\n`);
   // DEC-140 (F-31): metadata-only catalog for homepage/search. The app
   // fetches this JSON instead of bundling every tool's compute code
   // into the initial JS; full definitions lazy-load on tool routes.

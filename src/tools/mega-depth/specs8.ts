@@ -81,7 +81,8 @@ function autoEnhance(r: Raster): Raster {
   return sharpen(saturation(stretched, 115), 0.7);
 }
 
-async function ocrBytes(bytes: Uint8Array, lang: string): Promise<string> {
+interface OcrResult { text: string; words: Array<{ text: string; x0: number; y0: number; x1: number; y1: number }> }
+async function ocrData(bytes: Uint8Array, lang: string): Promise<OcrResult> {
   const codes = (lang || 'eng').split('+').map((c) => c.trim()).filter(Boolean);
   for (const c of codes) if (!/^[a-z]{3}$/.test(c)) throw new Error('Language must look like eng, urd or eng+urd.');
   // Multi-language (eng+urd): each language data lives in its own jsDelivr
@@ -89,8 +90,9 @@ async function ocrBytes(bytes: Uint8Array, lang: string): Promise<string> {
   // language separately (pinned paths) and join the results.
   if (codes.length > 1) {
     const parts: string[] = [];
-    for (const c of codes) { const t = await ocrBytes(bytes, c); if (t) parts.push(t); }
-    return parts.join('\n');
+    const words: OcrResult['words'] = [];
+    for (const c of codes) { const r = await ocrData(bytes, c); if (r.text) parts.push(r.text); words.push(...r.words); }
+    return { text: parts.join('\n'), words };
   }
   const Tesseract = (await import('tesseract.js')).default;
   const code = codes[0];
@@ -109,11 +111,30 @@ async function ocrBytes(bytes: Uint8Array, lang: string): Promise<string> {
   };
   const worker = await Tesseract.createWorker(code, undefined, options);
   try {
-    const { data } = await worker.recognize(new Blob([bytes.slice().buffer as ArrayBuffer]));
-    return data.text.trim();
+    // blocks:true is required for word bounding boxes (searchable PDF
+    // text layer); default output is text only.
+    const { data } = await worker.recognize(
+      new Blob([bytes.slice().buffer as ArrayBuffer]),
+      {},
+      { text: true, blocks: true } as never,
+    );
+    type RawWord = { text?: string; bbox?: { x0: number; y0: number; x1: number; y1: number } };
+    type RawBlock = { paragraphs?: Array<{ lines?: Array<{ words?: RawWord[] }> }> };
+    const blocks = ((data as unknown as { blocks?: RawBlock[] }).blocks ?? []) as RawBlock[];
+    const words = blocks
+      .flatMap((b) => b.paragraphs ?? [])
+      .flatMap((para) => para.lines ?? [])
+      .flatMap((line) => line.words ?? [])
+      .filter((w) => w.text?.trim() && w.bbox)
+      .map((w) => ({ text: w.text as string, x0: w.bbox!.x0, y0: w.bbox!.y0, x1: w.bbox!.x1, y1: w.bbox!.y1 }));
+    return { text: data.text.trim(), words };
   } finally {
     await worker.terminate();
   }
+}
+
+async function ocrBytes(bytes: Uint8Array, lang: string): Promise<string> {
+  return (await ocrData(bytes, lang)).text;
 }
 
 export const imageMega95: ImageToolSpec[] = [
@@ -292,19 +313,39 @@ export const pdfMega95: PdfToolSpec[] = [
         downloadBytes: out, downloadName: `${fileName.replace(/\.pdf$/i, '') || 'document'}-grayscale.pdf`, downloadMime: 'application/pdf',
       };
     }, 'pdf.js render + grayscale + rebuild, lazy-loaded'),
-  pdfSpec('pdf-ocr-converter', 'OCR PDF to Text', 'Run OCR on a scanned PDF and download the extracted text, free in your browser.',
-    ['ocr pdf', 'scanned pdf to text', 'pdf ocr converter'], [pnum('pages', 'Pages to OCR (max 10)', 3)],
+  pdfSpec('pdf-ocr-converter', 'OCR PDF to Text', 'Run OCR on a scanned PDF and download the extracted text or a searchable PDF, free in your browser.',
+    ['ocr pdf', 'scanned pdf to text', 'pdf ocr converter', 'searchable pdf'], [pnum('pages', 'Pages to OCR (max 10)', 3), { name: 'output', labelEn: 'Output: text or searchable-pdf', labelUr: 'Output: text or searchable-pdf', kind: 'text', defaultValue: 'text' }],
     async (bytes, values, fileName) => {
       browserOnly('PDF OCR');
       const maxPages = Math.max(1, Math.min(10, Math.floor(num(values.pages, 'Pages', 1))));
       const pdfjs = await loadPdfJs();
       const doc = await pdfjs.getDocument({ data: bytes.slice() }).promise;
       const count = Math.min(doc.numPages, maxPages);
+      const output = String(values.output || 'text').trim().toLowerCase();
+      if (output !== 'text' && output !== 'searchable-pdf') throw new Error('Output must be text or searchable-pdf.');
       const parts: string[] = [];
+      const searchablePages = [];
       for (let p = 1; p <= count; p++) {
-        const { png } = await renderPdfPagePng(bytes, p, 2);
-        const text = await ocrBytes(png, 'eng');
-        parts.push(`--- Page ${p} ---\n${text || '(no text found)'}`);
+        const rendered = await renderPdfPagePng(bytes, p, 2);
+        const ocr = await ocrData(rendered.png, 'eng');
+        parts.push(`--- Page ${p} ---\n${ocr.text || '(no text found)'}`);
+        searchablePages.push({
+          png: rendered.png,
+          widthPt: rendered.width / 2,
+          heightPt: rendered.height / 2,
+          imageWidthPx: rendered.width,
+          words: ocr.words,
+        });
+      }
+      if (output === 'searchable-pdf') {
+        if (searchablePages.every((pg) => pg.words.length === 0)) throw new Error('No readable text found in this PDF. Try a sharper scan.');
+        const { buildSearchablePdf } = await import('../../lib/searchablePdf.ts');
+        const out = await buildSearchablePdf(searchablePages);
+        return {
+          formattedResult: `Searchable PDF ready — ${count} page(s), ${formatBytes(out.length)}`,
+          detailText: `OCR text layer added over the scanned pages locally; the PDF looks like the scan but text is searchable and selectable. Pages beyond ${count} are not included. Your PDF is never uploaded.`,
+          downloadBytes: out, downloadName: `${fileName.replace(/\.pdf$/i, '') || 'document'}-searchable.pdf`, downloadMime: 'application/pdf',
+        };
       }
       if (parts.every((part) => part.includes('(no text found)'))) throw new Error('No readable text found in this PDF. Try a sharper scan.');
       const all = parts.join('\n\n');

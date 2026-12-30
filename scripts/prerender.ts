@@ -51,7 +51,7 @@ import {
   INVOICE_HUB_TITLE,
   INVOICE_HUB_VIEW,
 } from '../src/data/invoiceHub.ts';
-import { TRUST_PAGES } from '../src/data/trustPages.ts';
+import { TRUST_PAGES, TRUST_PAGES_UPDATED } from '../src/data/trustPages.ts';
 import {
   TRUST_I18N_LANGS,
   TRUST_META_I18N,
@@ -2290,6 +2290,9 @@ function renderPage(
             }),
         ...(toolKeywords(page, lang) ? { keywords: toolKeywords(page, lang) } : {}),
         author: { '@id': `${origin}/#zainab-fatima` },
+        ...(page.bodySections
+          ? { dateModified: TRUST_PAGES_UPDATED, inLanguage: lang }
+          : {}),
       },
       {
         '@type': 'Organization',
@@ -2708,6 +2711,9 @@ function renderPage(
     `</p>` +
     `<h1 class="tv-static-h1">${escText(heading)}</h1>` +
     `<p class="tv-static-p">${escText(description)}</p>` +
+    (page.bodySections
+      ? `<p class="tv-static-small">${escText(lang === 'ur' ? 'آخری تازہ کاری' : 'Last updated')}: <time datetime="${TRUST_PAGES_UPDATED}">${TRUST_PAGES_UPDATED}</time> · Zainab Fatima</p>`
+      : '') +
     (page.isHome
       ? `<form action="/${lang}/" method="get" role="search" class="tv-static-form"><label for="tkh-search" class="tv-static-label">${escText(tr(lang, 'Search tools', {
           ur: 'ٹول تلاش کریں',
