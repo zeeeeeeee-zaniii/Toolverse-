@@ -2054,7 +2054,9 @@ export const EngineToolShell: React.FC<EngineToolShellProps> = ({
             </h2>
           </div>
           <p className="text-sm m-0 leading-relaxed tv-c-ink-muted">
-            {tr(lang, "Every conversion computes directly inside your browser from exact mathematical factors — zero server calls and zero bytes uploaded.", "تمام اکائیوں کی تبدیلی خالص ریاضیاتی فارمولے کے تحت براہِ راست آپ کے براؤزر میں ہوتی ہے — صفر بائٹس اپلوڈ کے ساتھ۔")}
+            {toolDef.layout === 'unit-converter' || toolDef.layout === 'color-converter'
+              ? tr(lang, "Every conversion computes directly inside your browser from exact mathematical factors — your input is not uploaded.", "تمام اکائیوں کی تبدیلی خالص ریاضیاتی فارمولے کے تحت براہِ راست آپ کے براؤزر میں ہوتی ہے — آپ کا متن اپلوڈ نہیں ہوتا۔")
+              : tr(lang, "This tool runs directly inside your browser — your input and files are not uploaded.", "یہ ٹول براہِ راست آپ کے براؤزر میں چلتا ہے — آپ کا متن اور فائلیں اپلوڈ نہیں ہوتیں۔")}
           </p>
         </div>
         <div className="shrink-0">

@@ -55,6 +55,10 @@ export const onRequest = async (ctx: Ctx): Promise<Response> => {
       'Cache-Control',
       'public, max-age=60, s-maxage=300, stale-while-revalidate=86400',
     );
+    // Pages may rewrite Cache-Control on static HTML; the CDN-specific
+    // header is what the edge actually honours for shared caching.
+    headers.set('CDN-Cache-Control', 'public, s-maxage=300, stale-while-revalidate=86400');
+    headers.set('Cloudflare-CDN-Cache-Control', 'public, s-maxage=300, stale-while-revalidate=86400');
     return new Response(response.body, {
       status: response.status,
       statusText: response.statusText,

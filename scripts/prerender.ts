@@ -1361,7 +1361,7 @@ function pageDescription(page: PrerenderPage, lang: Lang): string {
   const seo = page.seoDescription ? loc(page.seoDescription, lang) : '';
   const base = seo || loc(page.summary, lang);
   if (lang === 'en' && !/no login/i.test(base)) {
-    return `${base.replace(/\.?\s*$/, '.')} Free online, no login, runs in your browser — your files are not uploaded.`;
+    return `${base.replace(/\.?\s*$/, '.')} Free online, no login, in your browser.`;
   }
   return base;
 }
@@ -1373,8 +1373,9 @@ function howToLine(page: PrerenderPage, lang: Lang): string {
   // batches) so hub pages opened to indexing carry no English copy.
   const cat = (page.category?.en ?? '').toLowerCase();
   const fileTool = /pdf|image|photo|file|video|audio/.test(cat);
-  if (fileTool) {
-    return tr(
+  const calculatorTool = /calculator/.test(cat) || /calculator|unit-converter/.test(page.slug ?? '');
+  const text = fileTool
+    ? tr(
       lang,
       'How to use: choose your file, pick the options, and download the result. The file is processed in your browser and is not uploaded. Free, no login. Keep your original file; editing can change signatures, bookmarks or metadata.',
       {
@@ -1408,9 +1409,8 @@ function howToLine(page: PrerenderPage, lang: Lang): string {
         ta: 'பயன்படுத்தும் முறை: உங்கள் கோப்பைத் தேர்ந்தெடுத்து, விருப்பங்களைத் தேர்ந்தெடுத்து, முடிவைப் பதிவிறக்கவும். கோப்பு உங்கள் உலாவியில் செயலாக்கப்பட்டு பதிவேற்றப்படாது. இலவசம், உள்நுழைவு இல்லை. உங்கள் அசல் கோப்பை வைத்திருங்கள்; திருத்துவது கையொப்பங்கள், புத்தகக்குறிகள் அல்லது மெட்டாடேட்டாவை மாற்றலாம்.',
         te: 'ఉపయోగించే విధానం: మీ ఫైల్‌ను ఎంచుకుని, ఎంపికలను ఎంచుకుని, ఫలితాన్ని డౌన్‌లోడ్ చేయండి. ఫైల్ మీ బ్రౌజర్‌లో ప్రాసెస్ చేయబడి అప్‌లోడ్ కాదు. ఉచితం, లాగిన్ లేదు. మీ అసలు ఫైల్‌ను ఉంచుకోండి; సవరణ సంతకాలు, బుక్‌మార్క్‌లు లేదా మెటాడేటాను మార్చవచ్చు.',
       },
-    );
-  }
-  return tr(
+      )
+    : tr(
     lang,
     'How to use: enter your text or values, check the result, then copy or download it. Everything runs in your browser and your input is not uploaded. Free, no login. Calculator results are estimates — confirm important figures with the official source.',
     {
@@ -1443,8 +1443,19 @@ function howToLine(page: PrerenderPage, lang: Lang): string {
       uk: 'Як користуватися: введіть текст або значення, перевірте результат, потім скопіюйте або завантажте його. Усе працює у вашому браузері, а ваш ввід не завантажується. Безкоштовно, без входу. Результати калькуляторів — оцінки: підтверджуйте важливі цифри за офіційним джерелом.',
       ta: 'பயன்படுத்தும் முறை: உங்கள் உரை அல்லது மதிப்புகளை உள்ளிட்டு, முடிவைச் சரிபார்த்து, பின்னர் நகலெடுக்கவும் அல்லது பதிவிறக்கவும். எல்லாம் உங்கள் உலாவியில் இயங்கும், உங்கள் உள்ளீடு பதிவேற்றப்படாது. இலவசம், உள்நுழைவு இல்லை. கால்குலேட்டர் முடிவுகள் மதிப்பீடுகள் — முக்கிய எண்களை அதிகாரப்பூர்வ மூலத்தில் உறுதிப்படுத்தவும்.',
       te: 'ఉపయోగించే విధానం: మీ వచనం లేదా విలువలను నమోదు చేసి, ఫలితాన్ని తనిఖీ చేసి, తర్వాత కాపీ చేయండి లేదా డౌన్‌లోడ్ చేయండి. అంతా మీ బ్రౌజర్‌లో నడుస్తుంది, మీ ఇన్‌పుట్ అప్‌లోడ్ కాదు. ఉచితం, లాగిన్ లేదు. కాలిక్యులేటర్ ఫలితాలు అంచనాలు — ముఖ్యమైన సంఖ్యలను అధికారిక మూలంతో ధృవీకరించండి.',
-    },
+      },
+      );
+  // DEC-190: the last sentence of each branch is category-specific
+  // (PDF signatures/bookmarks, calculator estimates). Drop it where it
+  // does not apply, in every locale, instead of showing wrong copy.
+  const keepTail = fileTool ? /pdf/.test(cat) : calculatorTool;
+  if (keepTail) return text;
+  const cut = Math.max(
+    text.lastIndexOf('. '),
+    text.lastIndexOf('۔ '),
+    text.lastIndexOf('。'),
   );
+  return cut > 0 ? text.slice(0, cut + 1) : text;
 }
 
 function ownerLine(lang: Lang): string {
@@ -2286,7 +2297,7 @@ function renderPage(
     ? [...popular, ...hubs]
     : page.isHub
       ? hubs
-      : [...(ownHub ? [ownHub] : []), ...sameCategory, ...popular];
+      : [...(ownHub ? [ownHub] : []), ...sameCategory, ...(sameCategory.length >= 3 ? [] : popular)];
   const seenRoutes = new Set<string>();
   const relatedPages = linkPool
     .filter((r) => {
@@ -2963,6 +2974,27 @@ export function prerenderPriorityPages(
       });
     }
     categories.set(tool.categorySlug, entry);
+  }
+  // DEC-190: core flagship workspaces (PDF merger, image compressor,
+  // JSON formatter...) live outside the engine registry, so category
+  // pages neither listed nor counted them. Pin them first, count them.
+  const CORE_CATEGORY: Record<string, string> = {
+    'pdf-merger': 'pdf-utilities', 'pdf-splitter': 'pdf-utilities',
+    'pdf-to-image': 'pdf-utilities', 'image-to-pdf': 'pdf-utilities',
+    'image-compressor': 'image-utilities', 'image-resizer': 'image-utilities',
+    'image-format-converter': 'image-utilities', 'batch-image-processor': 'image-utilities',
+    'json-formatter': 'developer-utilities', 'base64-encoder': 'developer-utilities',
+    'uuid-generator': 'developer-utilities',
+  };
+  for (const [slug, categorySlug] of Object.entries(CORE_CATEGORY)) {
+    const core = BENCH_TOOLS.find((t) => t.slug === slug && t.status === 'live');
+    const entry = categories.get(categorySlug);
+    if (!core || !entry) continue;
+    entry.total += 1;
+    entry.tools.unshift({
+      routePath: slug, slug, title: core.title, summary: core.summary,
+      category: core.category, categorySlug,
+    });
   }
   for (const [categorySlug, entry] of categories) {
     if (entry.tools.length === 0) continue;
