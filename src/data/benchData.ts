@@ -2240,7 +2240,7 @@ export const BENCH_TOOLS: BenchToolItem[] = [
     clusterId: 'work',
     title: {
       en: 'Combined Word & Character Counter',
-      ur: 'لفظ اور حرف شمار کنندہ',
+      ur: 'ورڈ کاؤنٹر — الفاظ اور حروف گنیں',
       hi: 'शब्द और अक्षर काउंटर',
       ar: 'عداد الكلمات والحروف المشترك',
       bn: 'যৌথ শব্দ ও অক্ষর গণনাকারী',
@@ -2304,7 +2304,7 @@ export const BENCH_TOOLS: BenchToolItem[] = [
     },
     seoTitle: {
       en: 'Combined Word & Character Counter — ToolKoraHub',
-      ur: 'لفظ اور حرف شمار کنندہ — ToolKoraHub',
+      ur: 'ورڈ کاؤنٹر — الفاظ اور حروف گنیں — ToolKoraHub',
       hi: 'शब्द और अक्षर काउंटर — ToolKoraHub',
       ar: 'عداد الكلمات والحروف المشترك — ToolKoraHub',
       bn: 'যৌথ শব্দ ও অক্ষর গণনাকারী — ToolKoraHub',
@@ -3537,7 +3537,7 @@ const UI_COPY_BASE = {
     ],
     zeroResultsTitle: 'ابھی اس تلاش کے مطابق کوئی آلہ بینچ پر موجود نہیں۔',
     zeroResultsRelax: 'مختصر لفظ آزمائیں جیسے "الفاظ"، "حروف"، یا "مطالعہ"۔',
-    zeroResultsNearest: 'قریب ترین فعال آلہ: لفظ اور حرف شمار کنندہ',
+    zeroResultsNearest: 'قریب ترین فعال آلہ: ورڈ کاؤنٹر',
     zeroResultsOffer: 'ابھی آف لائن الفاظ، حروف یا فائل کا حجم جانچنے کے لیے لفظ شمار کھولیں۔',
     zeroResultsRequestLabel: 'اگلا کون سا آلہ بنانا چاہیے؟ (آپ کے براؤزر میں محفوظ ہوگا):',
     zeroResultsRequestPlaceholder: 'مثلاً پی ڈی ایف کو 200 KB سے کم کرنا',
@@ -3547,7 +3547,7 @@ const UI_COPY_BASE = {
     footerColophon: 'زینب فاطمہ کے زیرِ انتظام · ہمیشہ مفت، بغیر لاگ ان',
     // Word Counter Workspace
     backToBench: 'مرکزی بینچ پر واپس',
-    toolTitle: 'لفظ اور حرف شمار کنندہ',
+    toolTitle: 'ورڈ کاؤنٹر — الفاظ اور حروف گنیں',
     toolJob: 'الفاظ، حروف، جملے، مطالعہ کا وقت اور UTF-8 حجم براؤزر میں گنیں، ایک بائٹ اپلوڈ کیے بغیر۔',
     inputLabel: 'آپ کا متن',
     inputPlaceholder: 'یہاں اردو، انگریزی، عربی یا ملا جلا متن لکھیں یا پیسٹ کریں...',

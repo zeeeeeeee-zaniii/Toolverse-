@@ -11,6 +11,7 @@ import {
   loadMetaCopy,
 } from './data/metaI18n';
 import { INDEXED_CATEGORY_SLUGS } from './data/indexedNonToolViews';
+import { UR_TOOL_TITLES } from './data/urToolTitles';
 import { isEsIndexableView } from './data/esIndexedSlugs';
 import { isHiIndexableView } from './data/hiIndexedSlugs';
 import { isBnIndexableView } from './data/bnIndexedSlugs';
@@ -698,9 +699,13 @@ export default function App() {
       : isInvoiceHub
         ? metaCopy ? metaCopy.invoice.seoTitle : loc(INVOICE_HUB_SEO_EN_UR.title, lang)
       : activeTool
+        // DEC-195: Urdu search-vocabulary title (matches prerender).
+        ? lang === 'ur' && UR_TOOL_TITLES[activeTool.slug]
+          ? `${UR_TOOL_TITLES[activeTool.slug]} — مفت آن لائن — ${t.brand}`
+        :
         // ES/HI/BN/AR/FR/PT/ID/RU/DE/JA/VI/TR/KO/ZH/TH/FA/TL/SW/PA/PS/SD/MS/IT/NL/PL/UK/TA/TE indexed tools: reviewed title/summary, not the
         // unreviewed seo strings (matches prerender).
-        ? lang === 'es' && isEsIndexableView(view)
+        lang === 'es' && isEsIndexableView(view)
           ? `${loc(activeTool.title, lang)} — Gratis en línea — ${t.brand}`
           : lang === 'hi' && isHiIndexableView(view)
             ? `${loc(activeTool.title, lang)} — मुफ़्त ऑनलाइन — ${t.brand}`
@@ -894,12 +899,15 @@ export default function App() {
       ...(isTaIndexableView(view) ? ['ta'] : []),
       ...(isTeIndexableView(view) ? ['te'] : []),
     ] as Lang[];
+    // DEC-195: a noindex locale page emits no hreflang cluster
+    // (reciprocity); indexed pages unchanged. Matches prerender.
+    const selfIndexed = indexedAltLangs.includes(lang);
     for (const stale of window.document.head.querySelectorAll('link[rel="alternate"][hreflang]')) {
       const code = stale.getAttribute('hreflang');
       const keepCodes: string[] = indexedAltLangs.map((l) => (l === 'ur' ? 'ur-PK' : l));
-      if (code !== 'x-default' && !keepCodes.includes(code ?? '')) stale.remove();
+      if (!selfIndexed || (code !== 'x-default' && !keepCodes.includes(code ?? ''))) stale.remove();
     }
-    for (const altLang of indexedAltLangs) {
+    for (const altLang of selfIndexed ? indexedAltLangs : []) {
       // Match prerender/sitemap exactly: en + ur-PK (+ es/hi/bn/ar/
       // fr/pt/id/ru/de/ja/vi/tr/ko/zh/th/fa/tl/sw/pa/ps/sd/ms/it/nl/
       // pl/uk/ta/te on translated priority tools and
@@ -917,7 +925,7 @@ export default function App() {
         (el) => el.setAttribute('href', `${origin}${buildLocalePath(altLang, view)}`),
       );
     }
-    upsertHeadMeta(
+    if (selfIndexed) upsertHeadMeta(
       'link[rel="alternate"][hreflang="x-default"]',
       () => {
         const l = window.document.createElement('link');

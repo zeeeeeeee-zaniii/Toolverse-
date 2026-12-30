@@ -86,6 +86,7 @@ import { TRUST_SECTIONS_UK } from '../src/data/trustSectionsUk.ts';
 import { TRUST_SECTIONS_TA } from '../src/data/trustSectionsTa.ts';
 import { TRUST_SECTIONS_TE } from '../src/data/trustSectionsTe.ts';
 import { INDEXED_CATEGORY_SLUGS } from '../src/data/indexedNonToolViews.ts';
+import { UR_TOOL_TITLES } from '../src/data/urToolTitles.ts';
 import {
   FORM_PHOTO_HUB_SEO_EN_UR,
   INVOICE_HUB_SEO_EN_UR,
@@ -2219,7 +2220,12 @@ function renderPage(
     ...(teIndexable ? ['te'] : []),
   ] as Lang[];
   const hreflangTag = (l: Lang) => (l === 'ur' ? 'ur-PK' : l);
-  const hreflang = indexedLangs.map(
+  // DEC-195 (hreflang full verify, all 6,720 pages): the 28 noindex
+  // batch-image-processor pages emitted alternates to en/ur, but en/ur
+  // never linked back — 84 non-reciprocal links. A noindex page now
+  // emits no hreflang cluster at all; indexed pages are unchanged.
+  const selfIndexed = indexedLangs.includes(lang);
+  const hreflang = (selfIndexed ? indexedLangs : []).map(
     (l) => `    <link rel="alternate" hreflang="${hreflangTag(l)}" href="${escAttr(urlFor(l))}" />`,
   ).join('\n');
 
@@ -2898,8 +2904,9 @@ function renderPage(
           ? `    <meta property="og:locale:alternate" content="en_US" />\n`
           : '') +
       `    <link rel="canonical" href="${escAttr(canonical)}" />\n` +
-      `${hreflang}\n` +
-      `    <link rel="alternate" hreflang="x-default" href="${escAttr(urlFor('en'))}" />\n` +
+      (selfIndexed
+        ? `${hreflang}\n    <link rel="alternate" hreflang="x-default" href="${escAttr(urlFor('en'))}" />\n`
+        : '') +
       `    <meta name="twitter:title" content="${escAttr(title)}" />\n` +
       `    <meta name="twitter:description" content="${escAttr(description)}" />\n` +
       `    <script type="application/ld+json">${jsonLd}</script>\n` +
@@ -2959,12 +2966,15 @@ export function prerenderPriorityPages(
       missing.push(`engine:${slug}`);
       continue;
     }
+    const urTitle = UR_TOOL_TITLES[tool.slug];
     pages.push({
       routePath: `${tool.categorySlug}/${tool.slug}`,
       slug: tool.slug,
-      title: tool.metadata.title,
+      title: urTitle ? { ...tool.metadata.title, ur: urTitle } : tool.metadata.title,
       summary: tool.metadata.summary,
-      seoTitle: tool.metadata.seoTitle,
+      seoTitle: urTitle
+        ? { ...tool.metadata.seoTitle, ur: `${urTitle} — مفت آن لائن — ToolKoraHub` }
+        : tool.metadata.seoTitle,
       seoDescription: tool.metadata.seoDescription,
       category: tool.metadata.categoryName,
       categorySlug: tool.categorySlug,
