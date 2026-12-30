@@ -7980,6 +7980,18 @@ const SEARCH_SYNONYMS: Record<string, string[]> = {
   dastaveez: ['document', 'pdf'],
   faram: ['form'],
   form: ['form', 'photo'],
+  // DEC-192: plain intent words from the master report search audit.
+  combine: ['merge', 'join'],
+  hatana: ['remove'],
+  hatao: ['remove'],
+  saaf: ['clean', 'remove'],
+  ulta: ['reverse'],
+  ghumana: ['rotate'],
+  kaatna: ['crop', 'cut', 'split'],
+  bara: ['resize', 'upscale', 'enlarge'],
+  chota: ['compress', 'resize'],
+  likhna: ['writer', 'generator', 'text'],
+  parhna: ['reader', 'ocr', 'text'],
 };
 // DEC-140 (F-36): normalized haystacks cached per tool+language so a
 // keystroke does not re-normalize the whole catalogue.

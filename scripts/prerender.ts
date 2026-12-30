@@ -1993,6 +1993,40 @@ function faqFor(page: PrerenderPage, lang: Lang): Array<{ q: string; a: string }
   }));
 }
 
+// DEC-192: guides mentioned tools as plain text with no way to reach
+// them. Link each guide to the real tools it discusses (only routes
+// that exist in the prerendered set are emitted).
+const GUIDE_TOOLS: Record<string, string[]> = {
+  'guide-form-photo-sizes': ['passport-photo-maker', 'compress-image-to-50kb', 'image-compressor', 'image-resizer'],
+  'guide-pdf-for-online-forms': ['pdf-merger', 'pdf-compressor', 'pdf-splitter', 'image-to-pdf'],
+  'guide-bijli-bill-slab': ['bijli-bill-calculator-pakistan'],
+  'guide-zakat-calculation': ['zakat-calculator-pakistan'],
+  'guide-salary-tax-pakistan': ['pakistan-salary-tax-calculator'],
+  'guide-marla-kanal-acre': ['marla-kanal-acre-converter'],
+  'guide-invoice-for-freelancers': ['invoice-generator-hub'],
+  'guide-urdu-tools': ['word-counter', 'roman-urdu-to-urdu-converter'],
+};
+function guideToolLinks(page: PrerenderPage, lang: Lang, related: PrerenderPage[]): string {
+  const slugs = page.slug ? GUIDE_TOOLS[page.slug] : undefined;
+  if (!slugs) return '';
+  const items = slugs
+    .map((slug) => related.find((r) => r.slug === slug))
+    .filter((r): r is PrerenderPage => Boolean(r))
+    .map((r) => `<li><a href="/${lang}/${r.routePath}/">${escText(cleanTitle(loc(r.title, lang)))}</a></li>`)
+    .join('');
+  if (!items) return '';
+  const heading = tr(lang, 'Tools in this guide', {
+    ur: 'اس گائیڈ کے ٹولز',
+    es: 'Herramientas de esta guía', hi: 'इस गाइड के टूल', bn: 'এই গাইডের টুল',
+    ar: 'أدوات هذا الدليل', fr: 'Outils de ce guide', pt: 'Ferramentas deste guia',
+    id: 'Alat dalam panduan ini', ru: 'Инструменты из этого руководства',
+    de: 'Tools in dieser Anleitung', ja: 'このガイドのツール', vi: 'Công cụ trong hướng dẫn này',
+    tr: 'Bu rehberdeki araçlar', ko: '이 가이드의 도구', zh: '本指南中的工具',
+    th: 'เครื่องมือในคู่มือนี้', fa: 'ابزارهای این راهنما',
+  });
+  return `<h2 class="tv-static-h2">${escText(heading)}</h2><ul class="tv-static-ul">${items}</ul>`;
+}
+
 function renderPage(
   template: string,
   origin: string,
@@ -2713,6 +2747,7 @@ function renderPage(
     (page.bodySections
       ? page.bodySections.map((sec) => `<h2 class="tv-static-h2">${escText(sec.heading)}</h2>` + sec.body.map((para) => `<p class="tv-static-body-p">${escText(para)}</p>`).join('')).join('')
       : '') +
+    guideToolLinks(page, lang, related) +
     contentBlock +
     `<p class="tv-static-small">${escText(ownerLine(lang))}</p>` +
     // Visible Q&A (DEC-140: no templated FAQPage schema, report F-11).

@@ -1666,3 +1666,6 @@
 - **Verification:** guide titles tool suffix se 100+ chars thay, schema offers mein priceCurrency USD tha (crawler "Price 0 USD" dikhata tha), breadcrumb mein category level ghayab tha halanke category URLs maujood hain, HTML ab bhi max-age=0/DYNAMIC tha (middleware header Pages ne override kiya). Double-brand title aur FAQPage schema walay daway puranay niklay.
 - **Fix:** guides/trust titles saaf brand title; offers se USD hata, browserRequirements jora; Person entity @id ke saath author/founder link; breadcrumb Home > Category > Tool; _headers mein 30 locale paths par HTML Cache-Control.
 - **Verification:** build 0, sitemap 6,692; dist: bijli guide title 78 chars, priceCurrency ghayab, person @id maujood, breadcrumb category link maujood. Batch 2 live verify: /EN/ 301, www 301, word-counter calculator copy 0, pdf category mein pdf-merger link maujood.
+## DEC-192 — Master Report Batch 4: Guide Tool Links + Search Synonyms (2026-12-30)
+- **Fix:** 8 guides ab un asal tools ko link karti hain jin ka zikr karti hain (sirf prerendered routes, 18 locales heading translated, baaki machine layer); search synonyms mein combine/hatana/saaf/ulta/ghumana/kaatna/bara/chota/likhna/parhna joray.
+- **Verification:** build/lint/tests pass, sitemap 6,692; dist bijli guide mein calculator link, form-photo guide mein passport-photo-maker link maujood.
