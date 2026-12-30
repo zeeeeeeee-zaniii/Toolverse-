@@ -273,7 +273,7 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       s('Salary income tax in Pakistan, slab by slab',
         'Enter monthly salary and the calculator annualises it, applies the salaried-individual slab rates (tax rises in steps as annual income crosses each threshold), then divides back to a monthly withholding estimate. Allowances that are part of taxable salary, and any tax already deducted, affect the final figure.'),
       s('Methodology and caution',
-        'Formula: annual taxable salary = monthly salary × 12; tax = slab calculation on that annual amount; monthly deduction ≈ annual tax ÷ 12. Rates used here are the FY 2026-27 salaried slabs from the Finance Act 2026 (effective 1 Jul 2026; last verified 2026-12-27): 0% up to Rs 600,000 a year, then 1%, 11%, 20%, 25%, 29%, 32% and 35% above Rs 7,000,000. Rates and thresholds are set in the Finance Act and can change each budget year; non-salary income, tax credits (for example on donations or investment) and adjustable withholding are not included.',
+        'Formula: annual taxable salary = monthly salary × 12; tax = slab calculation on that annual amount; monthly deduction ≈ annual tax ÷ 12. Rates used here are the FY 2026-27 salaried slabs from the Finance Act 2026 (effective 1 Jul 2026; last verified 2026-12-27): 0% up to Rs 600,000 a year; 1% from Rs 600,001 to 1,200,000; Rs 6,000 + 11% above Rs 1,200,000 up to 2,200,000; Rs 116,000 + 20% above Rs 2,200,000 up to 3,200,000; Rs 316,000 + 25% above Rs 3,200,000 up to 4,100,000; Rs 541,000 + 29% above Rs 4,100,000 up to 5,600,000; Rs 976,000 + 32% above Rs 5,600,000 up to 7,000,000; and Rs 1,424,000 + 35% above Rs 7,000,000. Rates and thresholds are set in the Finance Act and can change each budget year; non-salary income, tax credits (for example on donations or investment) and adjustable withholding are not included.',
         'This is an estimate for planning. Your employer\'s payroll and the FBR return calculation are the authoritative figures.'),
     ],
     ur: [
@@ -2826,8 +2826,8 @@ export const CALCULATOR_METHOD: Record<string, { en: string; ur: string; es?: st
     ur: 'طریقہ: حاضری ٪ = حاضر کلاسیں ÷ کل کلاسیں × 100۔ اہلیت کا فیصلہ آپ کے ادارے کی پالیسی سے ہوتا ہے۔',
   },
   'electricity-bill-calculator': {
-    en: 'Method: slab-based estimate from units consumed, like the Pakistan bijli bill calculator. Fixed charges, fuel adjustment and taxes vary by month and company; your official bill is authoritative.',
-    ur: 'طریقہ: یونٹس کے حساب سے سلیب اندازہ۔ فکسڈ چارجز اور ٹیکس ہر مہینے بدلتے ہیں؛ اصل بل حتمی ہے۔',
+    en: 'Method: flat-rate estimate — units × the per-unit rate you enter, plus fixed charges. This generic tool does not apply Pakistan slab rates; for those use the Bijli Bill Calculator Pakistan. Taxes and adjustments vary; your official bill is authoritative.',
+    ur: 'طریقہ: فلیٹ ریٹ اندازہ — یونٹس × آپ کی لکھی فی یونٹ قیمت، جمع فکسڈ چارجز۔ یہ عام ٹول پاکستان سلیب شرحیں نہیں لگاتا؛ ان کے لیے Bijli Bill Calculator Pakistan استعمال کریں۔ اصل بل حتمی ہے۔',
   },
   'date-difference-calculator': {
     en: 'Method: exact calendar days between the two dates, accounting for month lengths and leap years. Whether both end dates are counted depends on your purpose (for example leave or notice periods), so check the convention you need.',

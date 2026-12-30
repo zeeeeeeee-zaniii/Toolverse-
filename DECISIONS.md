@@ -1669,3 +1669,7 @@
 ## DEC-192 — Master Report Batch 4: Guide Tool Links + Search Synonyms (2026-12-30)
 - **Fix:** 8 guides ab un asal tools ko link karti hain jin ka zikr karti hain (sirf prerendered routes, 18 locales heading translated, baaki machine layer); search synonyms mein combine/hatana/saaf/ulta/ghumana/kaatna/bara/chota/likhna/parhna joray.
 - **Verification:** build/lint/tests pass, sitemap 6,692; dist bijli guide mein calculator link, form-photo guide mein passport-photo-maker link maujood.
+## DEC-193 — Master Report Batch 5: Calculator Truth, Privacy Storage, Sensitive Recents (2026-12-30)
+- **Verification:** generic electricity calculator flat-rate hai lekin methodology note slab kehta tha; salary slab table copy mein adhoori thi; privacy storage list mein requests/error-notes/currency cache ghayab thay; password/signature/invoice tools recent history mein ja rahe thay; App trust title double-brand banta tha. Zakat nisab lower-of-gold/silver hai — default badalna Zara ka faisla hai, nahi chhera. PDF-to-Word labelling pehle se honest partial hai.
+- **Fix:** bijli methodology flat-rate saaf (EN/UR), salary poori slab table code se, privacy storage saari keys naam se, sensitive tools recent se bahar, App trust title double-brand guard.
+- **Verification:** build/lint/tests/budgets pass, sitemap 6,692.

@@ -71,7 +71,7 @@ export const TRUST_PAGES: TrustPage[] = [
       {
         heading: 'Storage on your device',
         body: [
-          'The site saves small preferences in your browser\'s local storage: your language, light/dark theme, saved and recently used tools, and a cached tool list so pages load faster and can work offline after a first visit. This stays on your device, is not sent to us, and you can clear it any time in your browser\'s site-data settings.',
+          'The site saves small items in your browser\'s local storage: your language, light/dark theme, saved and recently used tools, tool requests you type, error-report notes you write, cached currency rates, and a cached tool list so pages load faster and can work offline after a first visit. Tool inputs and files are never stored. This stays on your device, is not sent to us, and you can clear it any time in your browser\'s site-data settings.',
         ],
       },
       {

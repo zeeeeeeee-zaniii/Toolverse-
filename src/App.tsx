@@ -692,7 +692,7 @@ export default function App() {
     const pageTitle = view === 'not-found'
       ? `${lang === 'ur' ? 'صفحہ نہیں ملا' : 'Page not found'} — ${t.brand}`
       : trustPage
-        ? `${lang === 'ur' ? trustPage.titleUr : metaCopy ? metaCopy.trust[trustPage.slug].title : trustPage.titleEn} — ${t.brand}`
+        ? (() => { const n = lang === 'ur' ? trustPage.titleUr : metaCopy ? metaCopy.trust[trustPage.slug].title : trustPage.titleEn; return n.includes(t.brand) ? n : `${n} — ${t.brand}`; })()
         : isFormPhotoHub
       ? metaCopy ? metaCopy.formPhoto.seoTitle : loc(FORM_PHOTO_HUB_SEO_EN_UR.title, lang)
       : isInvoiceHub
@@ -1016,7 +1016,9 @@ export default function App() {
     (targetView: PageView, sectionId?: string) => {
       setView(targetView);
       syncLocaleUrl(lang, targetView);
-      if (targetView !== 'home' && targetView !== 'not-found' && !getTrustPage(targetView) && targetView !== FORM_PHOTO_HUB_VIEW && targetView !== INVOICE_HUB_VIEW) {
+      // DEC-193: sensitive tools never enter recent history (shared devices).
+      const sensitiveRecent = /password|signature|invoice|cnic|zakat|salary/.test(targetView);
+      if (!sensitiveRecent && targetView !== 'home' && targetView !== 'not-found' && !getTrustPage(targetView) && targetView !== FORM_PHOTO_HUB_VIEW && targetView !== INVOICE_HUB_VIEW) {
         setRecentIds((prev) => {
           const next = [targetView, ...prev.filter((id) => id !== targetView)].slice(0, 6);
           try {
