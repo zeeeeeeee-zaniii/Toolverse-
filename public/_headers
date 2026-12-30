@@ -79,3 +79,67 @@
 
 /og/*
   Cache-Control: public, max-age=604800
+
+# DEC-191: prerendered HTML edge cache (Pages default was max-age=0
+# DYNAMIC on every request). Locale paths are HTML only; assets live
+# under /assets, admin/API outside locale prefixes.
+/en/*
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=86400
+/ur/*
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=86400
+/hi/*
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=86400
+/ar/*
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=86400
+/bn/*
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=86400
+/es/*
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=86400
+/fr/*
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=86400
+/pt/*
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=86400
+/id/*
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=86400
+/ru/*
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=86400
+/de/*
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=86400
+/ja/*
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=86400
+/vi/*
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=86400
+/tr/*
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=86400
+/ko/*
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=86400
+/zh/*
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=86400
+/th/*
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=86400
+/fa/*
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=86400
+/tl/*
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=86400
+/sw/*
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=86400
+/pa/*
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=86400
+/ps/*
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=86400
+/sd/*
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=86400
+/ms/*
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=86400
+/it/*
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=86400
+/nl/*
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=86400
+/pl/*
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=86400
+/uk/*
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=86400
+/ta/*
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=86400
+/te/*
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=86400

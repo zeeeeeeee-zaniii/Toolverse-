@@ -1259,7 +1259,12 @@ function pageTitle(page: PrerenderPage, lang: Lang): string {
     const name = raw.replace(/^(Browser|Combined)\s+/i, '');
     // Trust pages are not tools: "Privacy Policy Online Free — No Login"
     // reads templated. Clean brand title instead.
-    if (page.slug && ['privacy', 'about', 'terms', 'contact', 'dmca'].includes(page.slug)) {
+    if (
+      page.bodySections ||
+      (page.slug && ['privacy', 'about', 'terms', 'contact', 'dmca'].includes(page.slug))
+    ) {
+      // DEC-191: guides/trust are articles, not tools — the tool suffix
+      // pushed guide titles past 100 chars and read templated.
       return name.includes('ToolKoraHub') ? name : `${name} | ToolKoraHub`;
     }
     return `${name} Online Free — No Login | ToolKoraHub`;
@@ -2225,10 +2230,11 @@ function renderPage(
               operatingSystem: 'Any',
               isAccessibleForFree: true,
               ...(page.slug ? { image: `${origin}/og/${page.slug}.png` } : {}),
-              offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+              offers: { '@type': 'Offer', price: '0' },
+              browserRequirements: 'Requires JavaScript. Requires HTML5.',
             }),
         ...(toolKeywords(page, lang) ? { keywords: toolKeywords(page, lang) } : {}),
-        author: { '@type': 'Person', name: 'Zainab Fatima' },
+        author: { '@id': `${origin}/#zainab-fatima` },
       },
       {
         '@type': 'Organization',
@@ -2236,7 +2242,14 @@ function renderPage(
         name: 'ToolKoraHub',
         url: `${origin}/`,
         logo: `${origin}/logo.webp`,
-        founder: { '@type': 'Person', name: 'Zainab Fatima' },
+        founder: { '@id': `${origin}/#zainab-fatima` },
+        sameAs: ['https://www.instagram.com/buildwithzainab_/'],
+      },
+      {
+        '@type': 'Person',
+        '@id': `${origin}/#zainab-fatima`,
+        name: 'Zainab Fatima',
+        url: `${origin}/${lang}/about/`,
         sameAs: ['https://www.instagram.com/buildwithzainab_/'],
       },
       ...(page.isHome
@@ -2251,7 +2264,22 @@ function renderPage(
                   name: 'ToolKoraHub',
                   item: `${origin}/${lang}/`,
                 },
-                { '@type': 'ListItem', position: 2, name: heading, item: canonical },
+                ...(page.categorySlug && page.category && !page.isHub
+                  ? [
+                      {
+                        '@type': 'ListItem',
+                        position: 2,
+                        name: cleanTitle(loc(page.category, lang)),
+                        item: `${origin}/${lang}/${page.categorySlug}/`,
+                      },
+                    ]
+                  : []),
+                {
+                  '@type': 'ListItem',
+                  position: page.categorySlug && page.category && !page.isHub ? 3 : 2,
+                  name: heading,
+                  item: canonical,
+                },
               ],
             },
           ]),
