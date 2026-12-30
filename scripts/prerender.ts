@@ -1083,6 +1083,8 @@ interface PrerenderPage {
     heading: LocalizedText;
     description: LocalizedText;
     tools: PrerenderPage[];
+    /** DEC-194: complete A-Z list stays visible; schema keeps Popular only. */
+    excludeFromSchema?: boolean;
   }>;
 }
 
@@ -1514,6 +1516,12 @@ function ownerLine(lang: Lang): string {
 function faqFor(page: PrerenderPage, lang: Lang): Array<{ q: string; a: string }> {
   const name = page.isHome ? 'ToolKoraHub' : cleanTitle(loc(page.title, lang));
   const fill = (s: string) => s.replaceAll('{0}', name);
+  // DEC-194 (FAQ noun): "Are my files uploaded when I use {0}?" is the
+  // wrong noun for text/developer/calculator tools and for category
+  // hubs. Those pages use the home upload Q/A, already hand-translated
+  // in all twenty-eight i18n languages, instead of inventing new copy.
+  const FILE_CATEGORIES = new Set(['pdf-utilities', 'image-utilities', 'audio-video-utilities', 'file-utilities']);
+  const fileNoun = !page.isHub && page.categorySlug ? FILE_CATEGORIES.has(page.categorySlug) : false;
   const pairs: Array<[string, string, string, string]> = page.isHome
     ? [
         [
@@ -1548,12 +1556,19 @@ function faqFor(page: PrerenderPage, lang: Lang): Array<{ q: string; a: string }
           'کیا {0} مفت ہے؟',
           'جی ہاں۔ ToolKoraHub پر {0} بالکل مفت ہے، بغیر لاگ ان اور بغیر کسی پیڈ پلان کے۔',
         ],
-        [
-          'Are my files uploaded when I use {0}?',
-          'No. {0} runs in your browser, so your files stay on your device and are not uploaded.',
-          'کیا {0} استعمال کرتے وقت میری فائلیں اپلوڈ ہوتی ہیں؟',
-          'نہیں۔ {0} آپ کے براؤزر میں چلتا ہے، اس لیے آپ کی فائلیں آپ کے آلے پر ہی رہتی ہیں اور اپلوڈ نہیں ہوتیں۔',
-        ],
+        fileNoun
+          ? [
+              'Are my files uploaded when I use {0}?',
+              'No. {0} runs in your browser, so your files stay on your device and are not uploaded.',
+              'کیا {0} استعمال کرتے وقت میری فائلیں اپلوڈ ہوتی ہیں؟',
+              'نہیں۔ {0} آپ کے براؤزر میں چلتا ہے، اس لیے آپ کی فائلیں آپ کے آلے پر ہی رہتی ہیں اور اپلوڈ نہیں ہوتیں۔',
+            ]
+          : [
+              'Are my files uploaded to a server?',
+              'No. Tools run in your browser, so your files stay on your device and are not uploaded.',
+              'کیا میری فائلیں سرور پر اپلوڈ ہوتی ہیں؟',
+              'نہیں۔ ٹولز آپ کے براؤزر میں چلتے ہیں، اس لیے آپ کی فائلیں آپ کے آلے پر ہی رہتی ہیں اور اپلوڈ نہیں ہوتیں۔',
+            ],
         [
           'Do I need to install anything or create an account for {0}?',
           'No. Open {0} in your browser and use it straight away — no installation, no login. It works in 30 languages, including Urdu.',
@@ -2244,7 +2259,7 @@ function renderPage(
               mainEntity: {
                 '@type': 'ItemList',
                 itemListElement: page.hubSections
-                  .flatMap((sec) => sec.tools)
+                  .filter((sec) => !sec.excludeFromSchema).flatMap((sec) => sec.tools)
                   .map((t, i) => ({
                     '@type': 'ListItem',
                     position: i + 1,
@@ -2583,7 +2598,7 @@ function renderPage(
                 : method[lang]],
       });
     }
-    const guidance = page.categorySlug ? CATEGORY_GUIDANCE[page.categorySlug] : undefined;
+    const guidance = page.categorySlug && !page.isHub ? CATEGORY_GUIDANCE[page.categorySlug] : undefined;
     // DEC-148 (F-44/F-45): category guidance (PDF limits/signatures,
     // image EXIF/formats) appends on every such page, not only when
     // unique content is absent.
@@ -3022,10 +3037,18 @@ export function prerenderPriorityPages(
   // tools (gated converter categories stay noindex/out of sitemap).
   // Breadcrumb category text becomes a real link to these hubs.
   const prioritySlugSet = new Set(PRIORITY_ENGINE_SLUGS);
-  const categories = new Map<string, { name: LocalizedText; tools: PrerenderPage[]; total: number }>();
+  const categories = new Map<string, { name: LocalizedText; tools: PrerenderPage[]; allTools: PrerenderPage[]; total: number }>();
   for (const tool of engine) {
-    const entry = categories.get(tool.categorySlug) ?? { name: tool.metadata.categoryName, tools: [], total: 0 };
+    const entry = categories.get(tool.categorySlug) ?? { name: tool.metadata.categoryName, tools: [], allTools: [], total: 0 };
     entry.total += 1;
+    entry.allTools.push({
+      routePath: `${tool.categorySlug}/${tool.slug}`,
+      slug: tool.slug,
+      title: tool.metadata.title,
+      summary: tool.metadata.summary,
+      category: tool.metadata.categoryName,
+      categorySlug: tool.categorySlug,
+    });
     if (prioritySlugSet.has(tool.slug)) {
       entry.tools.push({
         routePath: `${tool.categorySlug}/${tool.slug}`,
@@ -3058,6 +3081,10 @@ export function prerenderPriorityPages(
       routePath: slug, slug, title: core.title, summary: core.summary,
       category: core.category, categorySlug,
     });
+    entry.allTools.unshift({
+      routePath: slug, slug, title: core.title, summary: core.summary,
+      category: core.category, categorySlug,
+    });
   }
   for (const [categorySlug, entry] of categories) {
     if (entry.tools.length === 0) continue;
@@ -3077,6 +3104,18 @@ export function prerenderPriorityPages(
         categorySummaryI18n(l, namesI18n[l], entry.total),
       ]),
     );
+    // DEC-194: claimed count must equal listed count. Popular stays
+    // first; a complete A-Z section lists every real tool in the
+    // category (core flagships included), server-rendered as plain
+    // links. Measured: largest category (developer, 187) grows the
+    // static HTML by roughly one short link per tool; schema ItemList
+    // keeps Popular only so JSON-LD does not double the page.
+    const allSorted = [...entry.allTools].sort((a, b) =>
+      cleanTitle(a.title.en).localeCompare(cleanTitle(b.title.en)),
+    );
+    if (allSorted.length !== entry.total) {
+      throw new Error(`[prerender] category count drift: ${categorySlug} listed=${allSorted.length} total=${entry.total}`);
+    }
     pages.push({
       routePath: categorySlug,
       slug: categorySlug,
@@ -3116,6 +3155,21 @@ export function prerenderPriorityPages(
           ...CATEGORY_POPULAR_DESCRIPTION_I18N,
         },
         tools: entry.tools.slice(0, 40),
+      }, {
+        heading: {
+          en: `All ${cleanName} (${entry.total})`,
+          ur: `تمام ${cleanTitle(entry.name.ur)} (${entry.total})`,
+          ...Object.fromEntries(
+            TRUST_I18N_LANGS.map((l) => [l, `${namesI18n[l]} (${entry.total})`]),
+          ),
+        },
+        description: {
+          en: `Complete A-Z list of all ${entry.total} tools in this category. Every tool is free, needs no login, and runs in your browser.`,
+          ur: `اس زمرے کے تمام ${entry.total} ٹولز کی مکمل فہرست۔ ہر ٹول مفت ہے، لاگ ان نہیں چاہیے، اور براؤزر میں چلتا ہے۔`,
+          ...summaryI18n,
+        },
+        tools: allSorted,
+        excludeFromSchema: true,
       }],
     });
   }
