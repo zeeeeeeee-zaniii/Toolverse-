@@ -101,3 +101,18 @@ test('pta: editable-rate estimate is labelled an example', () => {
   assert.match(res.formattedResult, /Estimated PTA tax: Rs 37,500/);
   assert.match(res.detailText, /example only/);
 });
+
+import { canonicalRedirect } from '../functions/_middleware.ts';
+
+test('middleware: www and uppercase locale canonicalise, apex untouched', () => {
+  assert.equal(
+    canonicalRedirect(new URL('https://www.toolkorahub.app/en/word-counter/?x=1')),
+    'https://toolkorahub.app/en/word-counter/?x=1',
+  );
+  assert.equal(
+    canonicalRedirect(new URL('https://toolkorahub.app/EN/word-counter/')),
+    'https://toolkorahub.app/en/word-counter/',
+  );
+  assert.equal(canonicalRedirect(new URL('https://toolkorahub.app/en/')), null);
+  assert.equal(canonicalRedirect(new URL('https://toolkorahub.app/About')), null);
+});

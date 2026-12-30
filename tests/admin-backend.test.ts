@@ -4,9 +4,9 @@ import { DatabaseSync } from 'node:sqlite';
 import { onRequest } from '../functions/api/admin/[[path]].ts';
 
 const sqlite = new DatabaseSync(':memory:');
-function stmt(sql, params = []) {
+function stmt(sql: string, params: any[] = []): any {
   return {
-    bind: (...v) => stmt(sql, v),
+    bind: (...v: any[]) => stmt(sql, v),
     first: async () => sqlite.prepare(sql).get(...params) ?? null,
     all: async () => ({ results: sqlite.prepare(sql).all(...params), success: true }),
     run: async () => { sqlite.prepare(sql).run(...params); return { results: [], success: true }; },
@@ -14,12 +14,12 @@ function stmt(sql, params = []) {
   };
 }
 const DB = {
-  prepare: (sql) => stmt(sql),
-  batch: async (stmts) => { for (const s of stmts) sqlite.prepare(s._sql).run(...s._params); return []; },
+  prepare: (sql: string) => stmt(sql),
+  batch: async (stmts: any[]) => { for (const s of stmts) sqlite.prepare(s._sql).run(...s._params); return []; },
 };
-const env = { DB, ADMIN_BOOTSTRAP_TOKEN: 'test-bootstrap-token-123' };
+const env = { DB: DB as any, ADMIN_BOOTSTRAP_TOKEN: 'test-bootstrap-token-123' };
 let cookie = '';
-async function call(method, path, body, headers = {}) {
+async function call(method: string, path: string, body?: unknown, headers: Record<string,string> = {}): Promise<any> {
   const req = new Request('https://toolkorahub.app/api/admin/' + path, {
     method,
     headers: { 'Content-Type': 'application/json', 'cf-connecting-ip': '1.2.3.4', ...(cookie ? { cookie } : {}), ...headers },
@@ -30,7 +30,7 @@ async function call(method, path, body, headers = {}) {
   if (setCookie) cookie = setCookie.split(';')[0];
   return { status: res.status, body: await res.json().catch(() => ({})) };
 }
-const assert = (name, cond, extra='') => { console.log((cond ? 'PASS' : 'FAIL') + ' ' + name + ' ' + extra); if (!cond) process.exitCode = 1; };
+const assert = (name: string, cond: unknown, extra='') => { console.log((cond ? 'PASS' : 'FAIL') + ' ' + name + ' ' + extra); if (!cond) process.exitCode = 1; };
 
 let r = await call('GET', 'auth/status');
 assert('status first-run-open', r.body.mode === 'first-run-open', JSON.stringify(r.body));
@@ -78,6 +78,6 @@ assert('rate limit after failures', r.status === 429 || r.status === 401, String
 r = await call('POST', 'auth/login', { passcode: 'my-long-passphrase-1' });
 assert('login blocked during lockout 429', r.status === 429, String(r.status));
 // hash stored, not plaintext
-const cred = sqlite.prepare('SELECT salt, hash FROM admin_credential').get();
+const cred = sqlite.prepare('SELECT salt, hash FROM admin_credential').get() as { hash: string };
 assert('passcode hashed only', cred.hash.length === 64 && !cred.hash.includes('my-long'));
 console.log('DONE');
